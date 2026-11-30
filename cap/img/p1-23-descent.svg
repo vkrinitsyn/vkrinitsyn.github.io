@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 494" width="720" height="494"
+     role="img" aria-labelledby="t d">
+  <title id="t">The descent from the key range to one row: bounds, frames, the differing frame, the descent, the row</title>
+  <desc id="d">Four levels. The bounds are the key range the table actually occupies. The
+    range is split into frames by equal row count rather than equal key width, so the
+    frames have unequal widths; each is compared by checksum and all but one match. The
+    differing frame is split again and compared again, and the differing one of those is
+    split until the comparison names rows. One row differs, and the peers vote on it.
+    Below, the price: a full index scan over the key, per table, per round, which is why
+    the sweep runs on an interval rather than continuously.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .cl   { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .1em; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .bar  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bart { font-size: 10px; fill: var(--ink2); }
+    .cell { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .celw { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.6; }
+    .eq   { font-size: 12px; font-weight: 700; fill: var(--ink3); }
+    .ne   { font-size: 12px; font-weight: 700; fill: var(--warn); }
+    .tick { stroke: var(--rule); stroke-width: 1; }
+    .mag  { stroke: var(--warn); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .key  { fill: var(--accent); }
+    .keyt { font-size: 10px; font-weight: 700; fill: var(--onaccent); letter-spacing: .08em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">FINDING WHICH ROW DIFFERS, WITHOUT COMPARING EVERY ROW</text>
+
+  <!-- bounds -->
+  <text class="cl" x="8" y="59">BOUNDS</text>
+  <rect class="bar" x="150" y="40" width="562" height="26" rx="4"/>
+  <text class="bart" x="431" y="57" text-anchor="middle">the key range the table actually occupies</text>
+
+  <path class="tick" d="M150 66 V86 M192 66 V86 M346 66 V86 M420 66 V86 M534 66 V86 M598 66 V86 M710 66 V86"/>
+
+  <!-- frames -->
+  <text class="cl" x="8" y="100">FRAMES</text>
+  <text class="lab" x="8" y="115">equal row counts,</text>
+  <text class="lab" x="8" y="128">unequal key widths</text>
+  <rect class="cell" x="150" y="86" width="40"  height="32" rx="3"/><text class="eq" x="170" y="107" text-anchor="middle">=</text>
+  <rect class="cell" x="194" y="86" width="150" height="32" rx="3"/><text class="eq" x="269" y="107" text-anchor="middle">=</text>
+  <rect class="cell" x="348" y="86" width="70"  height="32" rx="3"/><text class="eq" x="383" y="107" text-anchor="middle">=</text>
+  <rect class="celw" x="422" y="86" width="110" height="32" rx="3"/><text class="ne" x="477" y="107" text-anchor="middle">&#8800;</text>
+  <rect class="cell" x="536" y="86" width="60"  height="32" rx="3"/><text class="eq" x="566" y="107" text-anchor="middle">=</text>
+  <rect class="cell" x="600" y="86" width="110" height="32" rx="3"/><text class="eq" x="655" y="107" text-anchor="middle">=</text>
+
+  <path class="mag" d="M422 120 L152 160 M532 120 L708 160"/>
+
+  <!-- descend -->
+  <text class="cl" x="8" y="176">DESCEND</text>
+  <text class="lab" x="8" y="191">split it again</text>
+  <rect class="cell" x="150" y="162" width="90"  height="32" rx="3"/><text class="eq" x="195" y="183" text-anchor="middle">=</text>
+  <rect class="cell" x="244" y="162" width="60"  height="32" rx="3"/><text class="eq" x="274" y="183" text-anchor="middle">=</text>
+  <rect class="celw" x="308" y="162" width="130" height="32" rx="3"/><text class="ne" x="373" y="183" text-anchor="middle">&#8800;</text>
+  <rect class="cell" x="442" y="162" width="70"  height="32" rx="3"/><text class="eq" x="477" y="183" text-anchor="middle">=</text>
+  <rect class="cell" x="516" y="162" width="100" height="32" rx="3"/><text class="eq" x="566" y="183" text-anchor="middle">=</text>
+  <rect class="cell" x="620" y="162" width="90"  height="32" rx="3"/><text class="eq" x="665" y="183" text-anchor="middle">=</text>
+
+  <path class="mag" d="M308 196 L152 238 M438 196 L708 238"/>
+
+  <!-- rows -->
+  <text class="cl" x="8" y="252">ROWS</text>
+  <text class="lab" x="8" y="267">until it names rows</text>
+  <rect class="cell" x="150" y="238" width="85" height="32" rx="3"/><text class="eq" x="192" y="259" text-anchor="middle">=</text>
+  <rect class="cell" x="245" y="238" width="85" height="32" rx="3"/><text class="eq" x="287" y="259" text-anchor="middle">=</text>
+  <rect class="cell" x="340" y="238" width="85" height="32" rx="3"/><text class="eq" x="382" y="259" text-anchor="middle">=</text>
+  <rect class="celw" x="435" y="238" width="85" height="32" rx="3"/><text class="ne" x="477" y="259" text-anchor="middle">&#8800;</text>
+  <rect class="cell" x="530" y="238" width="85" height="32" rx="3"/><text class="eq" x="572" y="259" text-anchor="middle">=</text>
+  <rect class="cell" x="625" y="238" width="85" height="32" rx="3"/><text class="eq" x="667" y="259" text-anchor="middle">=</text>
+
+  <path class="ar" d="M477 272 V290" marker-end="url(#a-g)"/>
+  <rect class="key" x="434" y="294" width="86" height="22" rx="4"/>
+  <text class="keyt" x="477" y="309" text-anchor="middle">VOTE</text>
+  <text class="lab" x="424" y="309" text-anchor="end">the peers answer for the row, and a majority decides</text>
+
+  <rect class="bx" x="8" y="334" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="353">The price: a full index scan over the key, per table, per round.</text>
+  <text class="t" x="20" y="370">That is the honest cost of not keeping a tree maintained on the write path, and it is why the sweep runs on an interval</text>
+  <text class="t" x="20" y="383">rather than continuously. Nothing in the test estate runs it against a table where that price would matter.</text>
+
+  <text class="cap" x="8" y="418">Each frame carries its low and high bound, a row count, two commutative folds - an exclusive-or and a sum - and the</text>
+  <text class="cap" x="8" y="434">newest timestamp it saw, so a handful of numbers stands for a bucket. Both folds commute because two nodes never scan</text>
+  <text class="cap" x="8" y="450">in the same physical order, and the per-row basis is the row as a document, not a text rendering of it.</text>
+  <text class="cap" x="8" y="470">Before any checksum there is a schema gate: a column skew reports as one schema difference, not N divergent rows.</text>
+  <text class="cap" x="8" y="490">Six frames per level is an illustration; the unequal widths are the point, and the split by ordered position is the chapter's.</text>
+</svg>

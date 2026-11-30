@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" width="720" height="374"
+     role="img" aria-labelledby="t d">
+  <title id="t">Two tables, two levels, one transaction, one price</title>
+  <desc id="d">On the left, two separate transactions: one writes the ledger at half and
+    pays 18.257 milliseconds, the other writes telemetry at nodes=0 and pays 2.577. On the
+    right, one transaction writes both tables, and both rows pay the ledger's level - the
+    short dashed bar shows what telemetry would have paid alone, and it is not what it
+    pays. The cheap table's level is not a discount applied statement by statement; it is
+    a ceiling the strongest table in the transaction raises.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .rl   { font-size: 10.5px; fill: var(--ink2); }
+    .big  { fill: var(--warn); }
+    .sml  { fill: var(--accent); }
+    .gh   { fill: none; stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .inw  { font-size: 11.5px; fill: var(--onaccent); font-weight: 700; }
+    .inb  { font-size: 11.5px; font-weight: 700; }
+    .ing  { font-size: 10px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="20">ONE TRANSACTION TAKES THE STRONGEST LEVEL OF ITS TABLES</text>
+
+  <!-- left: two transactions -->
+  <rect class="pn" x="8" y="30" width="344" height="144" rx="5"/>
+  <text class="pt" x="20" y="52">two transactions</text>
+
+  <text class="rl" x="20" y="74">T1 - writes ledger, level half</text>
+  <rect class="big" x="20" y="80" width="280" height="22"/>
+  <text class="inw" x="292" y="96" text-anchor="end">18.257 ms</text>
+
+  <text class="rl" x="20" y="130">T2 - writes telemetry, level nodes=0</text>
+  <rect class="sml" x="20" y="136" width="39.5" height="22"/>
+  <text class="inb" x="68" y="152">2.577 ms</text>
+
+  <!-- right: one transaction -->
+  <rect class="pn" x="368" y="30" width="344" height="144" rx="5"/>
+  <text class="pt" x="380" y="52">one transaction, both tables</text>
+
+  <text class="rl" x="380" y="74">T - writes ledger and telemetry</text>
+  <rect class="big" x="380" y="80" width="280" height="22"/>
+  <text class="inw" x="652" y="96" text-anchor="end">18.257 ms for both rows</text>
+
+  <text class="rl" x="380" y="130">what telemetry's own level would have cost</text>
+  <rect class="gh" x="380" y="136" width="39.5" height="22"/>
+  <text class="ing" x="428" y="152">2.577 ms - and it is not what it pays</text>
+
+  <!-- the rule -->
+  <rect class="bx" x="8" y="190" width="704" height="48" rx="4"/>
+  <text class="b" x="20" y="209">The cheap table's level is not a discount that applies statement by statement. It is a ceiling the strongest table raises.</text>
+  <text class="lab" x="20" y="227">So the rule for an application is chapter 18's rule for latency: keep the long cheap writes out of the short expensive transactions.</text>
+
+  <!-- the recovery half -->
+  <rect class="note" x="8" y="248" width="704" height="58" rx="4"/>
+  <text class="b" x="20" y="267">And the level is a statement about truth, not only about waiting.</text>
+  <text class="lab" x="20" y="283">When a transaction's outcome is lost - a gap - the rule for deciding it comes from the configuration of the tables it wrote, and a</text>
+  <text class="lab" x="20" y="296">gap follows the strongest of them. That rule was written into the system after a Jepsen run committed nothing at all for 300 seconds.</text>
+
+  <text class="cap" x="8" y="328">Writing one telemetry row inside a ledger transaction does not get telemetry's cheap level; it gets the ledger's expensive one, for</text>
+  <text class="cap" x="8" y="344">both rows, for that transaction.</text>
+  <text class="cap" x="8" y="364">The two levels here are an illustration; the prices beside them are the chapter's own - 2.577 ms at nodes=0 and 18.257 at half with a local leader.</text>
+</svg>

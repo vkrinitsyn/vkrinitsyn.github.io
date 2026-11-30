@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 513" width="720" height="513"
+     role="img" aria-labelledby="t d">
+  <title id="t">Six questions, in an order that matters, and the options each answer removes</title>
+  <desc id="d">Six numbered questions in sequence. Question 1 is the only one whose yes
+    forces two-phase commit. Question 2 rules out every level where a second writer goes
+    unnoticed. Question 3 - how many sources write a given row - unlocks the cheapest
+    level on one and closes it permanently on more than one. Question 5 is a placement
+    question whose answer narrows question 4 above it, drawn as an arrow pointing back
+    up. A seventh step follows that is not a question about a table at all: list the
+    transactions.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .bdg  { fill: var(--accent); }
+    .bn   { font-size: 12px; font-weight: 700; fill: var(--onaccent); }
+    .q    { font-size: 12px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .chip { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .ct   { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .up   { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="q-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="20">EACH QUESTION CAN ONLY BE ANSWERED HONESTLY IF THE PREVIOUS ONE HAS BEEN</text>
+
+  <circle class="bdg" cx="30" cy="48" r="12"/>
+  <text class="bn" x="30" y="52" text-anchor="middle">1</text>
+  <text class="q" x="52" y="52">Must a constraint on this table hold across rows that live on different nodes?</text>
+  <text class="lab" x="52" y="69">If yes, the level has to make those nodes parties to one transaction, and chapter 24 is the mechanism. This is the only</text>
+  <text class="lab" x="52" y="82">question whose yes forces two-phase commit, and it is rarer than it sounds: a check constraint over one row, or a</text>
+  <text class="lab" x="52" y="95">foreign key to a row on the same node, does not need it.</text>
+  <path class="rule" d="M8 99 H712"/>
+
+  <circle class="bdg" cx="30" cy="125" r="12"/>
+  <text class="bn" x="30" y="129" text-anchor="middle">2</text>
+  <text class="q" x="52" y="129">Is a read of this table ever an input to a write of it?</text>
+  <text class="lab" x="52" y="146">Chapter 08's rule. If a transaction writes a value derived from what it read, two writers that both read the old</text>
+  <text class="lab" x="52" y="159">value must not both succeed - so conflicts are refused rather than merged: sequential consistency on.</text>
+  <rect class="chip" x="400.2" y="115" width="311.8" height="17" rx="8"/>
+  <text class="ct" x="704" y="127" text-anchor="end">rules out every level where a second writer goes unnoticed</text>
+  <path class="rule" d="M8 163 H712"/>
+
+  <circle class="bdg" cx="30" cy="189" r="12"/>
+  <text class="bn" x="30" y="193" text-anchor="middle">3</text>
+  <text class="q" x="52" y="193">How many sources write a given row?</text>
+  <text class="lab" x="52" y="210">A question about the application's routing, not about the data, and the one most schemas get wrong by not asking.</text>
+  <text class="lab" x="52" y="223">A row written from two places under nodes=0 has no right copy and ends up blocked for an operator to resolve by hand.</text>
+  <rect class="chip" x="349.2" y="179" width="362.8" height="17" rx="8"/>
+  <text class="ct" x="704" y="191" text-anchor="end">one unlocks the cheapest level - more than one closes it permanently</text>
+  <path class="rule" d="M8 227 H712"/>
+
+  <circle class="bdg" cx="30" cy="253" r="12"/>
+  <text class="bn" x="30" y="257" text-anchor="middle">4</text>
+  <text class="q" x="52" y="257">How many copies must survive the loss of one machine?</text>
+  <text class="lab" x="52" y="274">Usually one more than the origin - two copies total. A table where losing the last minute of writes is an incident</text>
+  <text class="lab" x="52" y="287">needs that second synchronous copy; a table that can be rebuilt from somewhere else does not.</text>
+  <path class="rule" d="M8 291 H712"/>
+
+  <circle class="bdg" cx="30" cy="317" r="12"/>
+  <text class="bn" x="30" y="321" text-anchor="middle">5</text>
+  <text class="q" x="52" y="321">Does every node need the rows, or only some?</text>
+  <text class="lab" x="52" y="338">A placement question, not a level question, and keeping them apart is what chapters 20 and 21 are for. A table placed</text>
+  <text class="lab" x="52" y="351">by zone or by shard cannot take half or all, because its party is sized from its holders rather than from the cluster.</text>
+  <rect class="chip" x="512.4" y="307" width="199.6" height="17" rx="8"/>
+  <text class="ct" x="704" y="319" text-anchor="end">decided first, it narrows question 4</text>
+  <path class="rule" d="M8 355 H712"/>
+
+  <circle class="bdg" cx="30" cy="381" r="12"/>
+  <text class="bn" x="30" y="385" text-anchor="middle">6</text>
+  <text class="q" x="52" y="385">Is it worth replicating at all?</text>
+  <text class="lab" x="52" y="402">The question nobody asks. A table no online reader queries on another node, and that something else consumes</text>
+  <text class="lab" x="52" y="415">afterwards, may be better off registered, trigger firing, synchronisation skipped, and a commit hook shipping it.</text>
+
+  <path class="up" d="M12 317 V257" marker-end="url(#q-u)"/>
+
+  <rect class="bx" x="8" y="429" width="704" height="46" rx="4"/>
+  <text class="b" x="20" y="448">And a seventh step that is not a question about a table at all: list the transactions.</text>
+  <text class="lab" x="20" y="464">A level belongs to a table and a price belongs to a transaction, so these six answers describe what each table costs alone.</text>
+
+  <text class="cap" x="8" y="497">Answering them out of order is how a schema ends up uniformly configured at the strongest level "to be safe" - the expensive mistake chapter 16 priced.</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Joining and leaving as one reversible path, with the single restart and the condition that removes it</title>
+  <desc id="de">Above: the three settings a node needs, each with what it applies on - a
+    restart, the next restart whenever it comes, and a reload. Middle: a plain PostgreSQL
+    server and a node in the cluster, joined by an arrow in each direction. Below: the four
+    steps out, one node at a time, and the check that belongs in the last one.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 11.5px; font-weight: 650; }
+    .cfg  { font-size: 9.5px; }
+    .why  { font-size: 10px; fill: var(--ink2); }
+    .bR   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .bN   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bL   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .bt   { font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+    .cond { font-size: 9.5px; fill: var(--ok); font-weight: 650; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .end  { fill: var(--panel); stroke: var(--ink2); stroke-width: 1.25; }
+    .et   { font-size: 10.5px; fill: var(--ink); }
+    .fwd  { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .bwd  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .fl   { font-size: 9.5px; fill: var(--accent); font-weight: 650; }
+    .bl   { font-size: 9.5px; fill: var(--warn); font-weight: 650; }
+    .num  { fill: var(--ink2); }
+    .nn   { fill: var(--onaccent2); font-size: 9px; font-weight: 700; }
+    .st   { font-size: 10px; fill: var(--ink); }
+    .chk  { font-size: 10px; fill: var(--warn); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="24" y="32">IN - three settings, and only one of them is a restart</text>
+
+  <text class="mono cfg" x="32" y="64">max_prepared_transactions = 100</text>
+  <text class="why" x="356" y="64">the cluster commit is a two-phase commit</text>
+  <rect class="bR" x="636" y="52" width="60" height="16" rx="3"/>
+  <text class="bt" x="666" y="64" text-anchor="middle" fill="var(--warn)">RESTART</text>
+  <text class="cond" x="356" y="78">and none at all where it is already set</text>
+
+  <text class="mono cfg" x="32" y="100">shared_preload_libraries = &apos;&lt;the server&apos;s own&gt;,yt_cluster&apos;</text>
+  <text class="why" x="356" y="100">only for a client&#8217;s own two-phase commit</text>
+  <rect class="bN" x="604" y="88" width="92" height="16" rx="3"/>
+  <text class="bt" x="650" y="100" text-anchor="middle" fill="var(--ink2)">NEXT RESTART</text>
+
+  <text class="mono cfg" x="32" y="128">yt.node = &apos;&lt;uuid&gt;&apos;</text>
+  <text class="why" x="356" y="128">the node&#8217;s identity in the roster</text>
+  <rect class="bL" x="644" y="116" width="52" height="16" rx="3"/>
+  <text class="bt" x="670" y="128" text-anchor="middle" fill="var(--accent)">RELOAD</text>
+
+  <path class="rule" d="M24 150 H696"/>
+
+  <rect class="end" x="16"  y="182" width="164" height="48" rx="6"/>
+  <text class="et" x="98" y="202" text-anchor="middle">a plain PostgreSQL</text>
+  <text class="et" x="98" y="218" text-anchor="middle">server, with its data</text>
+  <rect class="end" x="540" y="182" width="164" height="48" rx="6"/>
+  <text class="et" x="622" y="210" text-anchor="middle">a node in the cluster</text>
+
+  <text class="fl" x="360" y="182" text-anchor="middle">install, back up, carry a dump to the next box, restore, add the node - with no downtime</text>
+  <path class="fwd" d="M188 192 H530" marker-end="url(#aa)"/>
+  <path class="bwd" d="M530 220 H188" marker-end="url(#aw)"/>
+  <text class="bl" x="360" y="238" text-anchor="middle">move the connections off, retire, drop, purge - one node at a time</text>
+
+  <text class="hd" x="24" y="268">OUT - the way back, in four steps</text>
+
+  <circle class="num" cx="32" cy="288" r="8"/><text class="nn" x="32" y="291" text-anchor="middle">1</text>
+  <text class="st" x="46" y="292">Move the application&#8217;s connections off the node.</text>
+  <circle class="num" cx="32" cy="310" r="8"/><text class="nn" x="32" y="313" text-anchor="middle">2</text>
+  <text class="st" x="46" y="314">Delete the node&#8217;s roster row on the leader. The members retire it at once: not pinged, not counted, not waited for.</text>
+  <circle class="num" cx="32" cy="332" r="8"/><text class="nn" x="32" y="335" text-anchor="middle">3</text>
+  <text class="st" x="46" y="336">In each database it replicated, <tspan class="mono">DROP EXTENSION yt_cluster CASCADE</tspan>. The triggers go. The data stays.</text>
+  <circle class="num" cx="32" cy="354" r="8"/><text class="nn" x="32" y="357" text-anchor="middle">4</text>
+  <text class="st" x="46" y="358"><tspan class="mono">ytctl --purge</tspan> on the node: the daemon stops, and its files, the cluster WAL and the include file are removed.</text>
+
+  <text class="chk" x="46" y="380">Before that next restart, <tspan class="mono">pg_prepared_xacts</tspan> must be empty: a prepared transaction with no slot to hold it stops PostgreSQL from starting.</text>
+
+  <text class="cap" x="24" y="404">In between, a reload away: <tspan class="mono">yt.node = local</tspan> puts the cluster side to sleep without uninstalling anything. Nothing is queued while a node is paused.</text>
+</svg>

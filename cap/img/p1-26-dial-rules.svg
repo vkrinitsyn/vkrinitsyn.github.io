@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 624" width="720" height="624"
+     role="img" aria-labelledby="t d">
+  <title id="t">Down, up and sideways: who may dial what, and the deputy that keeps a link through an election</title>
+  <desc id="d">A tier number says where rows belong and composes; it says nothing about who
+    opens a connection to whom, so connectivity gets its own rules. Downward, any node of
+    the upper cluster may dial the leader of the lower cluster and optionally its
+    deputies. Upward, the leader of the lower cluster dials an ordinary node of the upper
+    cluster. Sideways, a leader dials only the leader of a same-tier cluster and
+    optionally its deputies. Today's flat mesh dials nothing of the sort and is the
+    default. Downward being leader-terminated is what makes hierarchy cheap: the lower
+    cluster's membership can change entirely without the upper cluster reconfiguring
+    anything.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .clh  { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .zn   { fill: none; stroke: var(--accent2); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .znl  { font-size: 9px; fill: var(--ink2); letter-spacing: .08em; }
+    .nd   { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .ndl  { fill: var(--accent); }
+    .ndd  { fill: var(--accent2); }
+    .ndt  { font-size: 9.5px; font-weight: 700; fill: var(--onaccent); }
+    .ar   { stroke: var(--ink2); stroke-width: 1.8; fill: none; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="a-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M10 1.5 L1 5 L10 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">A TIER NUMBER SAYS WHERE ROWS BELONG - IT SAYS NOTHING ABOUT WHO DIALS WHOM</text>
+
+  <text class="clh" x="20" y="44">DIRECTION</text>
+  <text class="clh" x="150" y="44">WHO MAY DIAL</text>
+  <text class="clh" x="390" y="44">WHAT THEY MAY DIAL</text>
+
+  <rect class="bx" x="8" y="50" width="704" height="32" rx="4"/>
+  <text class="b" x="20" y="71">down</text>
+  <text class="t" x="150" y="71">any node of the upper cluster</text>
+  <text class="t" x="390" y="71">the leader of the lower cluster, and optionally its deputies</text>
+
+  <rect class="bx" x="8" y="86" width="704" height="32" rx="4"/>
+  <text class="b" x="20" y="107">up</text>
+  <text class="t" x="150" y="107">the leader of the lower cluster</text>
+  <text class="t" x="390" y="107">an ordinary node of the upper cluster</text>
+
+  <rect class="bx" x="8" y="122" width="704" height="32" rx="4"/>
+  <text class="b" x="20" y="143">sideways</text>
+  <text class="t" x="150" y="143">a leader only</text>
+  <text class="t" x="390" y="143">the leader of a same-tier cluster, and optionally its deputies</text>
+
+  <rect class="bx" x="8" y="158" width="704" height="32" rx="4"/>
+  <text class="b" x="20" y="179">none</text>
+  <text class="t" x="150" y="179">-</text>
+  <text class="t" x="390" y="179">today's flat mesh, which is the default</text>
+
+  <text class="clh" x="8" y="210">THE SAME RULES, DRAWN</text>
+
+  <!-- upper cluster -->
+  <rect class="zn" x="20" y="216" width="300" height="58" rx="5"/>
+  <text class="znl" x="170" y="232" text-anchor="middle">UPPER CLUSTER</text>
+  <circle class="ndl" cx="60"  cy="254" r="11"/><text class="ndt" x="60"  y="258" text-anchor="middle">L</text>
+  <circle class="ndd" cx="115" cy="254" r="11"/><text class="ndt" x="115" y="258" text-anchor="middle">D</text>
+  <circle class="nd"  cx="170" cy="254" r="11"/>
+  <circle class="nd"  cx="225" cy="254" r="11"/>
+  <circle class="nd"  cx="280" cy="254" r="11"/>
+
+  <!-- lower west -->
+  <rect class="zn" x="20" y="312" width="300" height="58" rx="5"/>
+  <text class="znl" x="170" y="328" text-anchor="middle">LOWER WEST</text>
+  <circle class="nd"  cx="60"  cy="350" r="11"/>
+  <circle class="nd"  cx="115" cy="350" r="11"/>
+  <circle class="nd"  cx="170" cy="350" r="11"/>
+  <circle class="ndd" cx="225" cy="350" r="11"/><text class="ndt" x="225" y="354" text-anchor="middle">D</text>
+  <circle class="ndl" cx="280" cy="350" r="11"/><text class="ndt" x="280" y="354" text-anchor="middle">L</text>
+
+  <!-- lower east -->
+  <rect class="zn" x="400" y="312" width="300" height="58" rx="5"/>
+  <text class="znl" x="550" y="328" text-anchor="middle">LOWER EAST</text>
+  <circle class="ndl" cx="440" cy="350" r="11"/><text class="ndt" x="440" y="354" text-anchor="middle">L</text>
+  <circle class="ndd" cx="495" cy="350" r="11"/><text class="ndt" x="495" y="354" text-anchor="middle">D</text>
+  <circle class="nd"  cx="550" cy="350" r="11"/>
+  <circle class="nd"  cx="605" cy="350" r="11"/>
+  <circle class="nd"  cx="660" cy="350" r="11"/>
+
+  <!-- down and up -->
+  <path class="ar" d="M274 268 V334" marker-end="url(#a-g)"/>
+  <path class="ar" d="M292 334 V270" marker-end="url(#a-g)"/>
+  <text class="lab" x="266" y="296" text-anchor="end">down - any upper node, to the lower leader</text>
+  <text class="lab" x="302" y="296">up - the lower leader, to an ordinary upper node</text>
+
+  <!-- sideways -->
+  <path class="ar" d="M280 362 V386 H440 V362" marker-end="url(#a-g)" marker-start="url(#a-s)"/>
+  <text class="lab" x="360" y="400" text-anchor="middle">sideways - leader to leader only</text>
+
+  <text class="lab" x="20" y="414">D - a deputy. The far side already holds a connection to the node that will take over, so a failover is a switch, not a rediscovery.</text>
+
+  <rect class="bxh" x="8" y="428" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="447">Downward is leader-terminated, and sideways is leader-to-leader only.</text>
+  <text class="t" x="20" y="464">So the lower cluster's membership can change entirely - every node replaced - without the upper cluster reconfiguring</text>
+  <text class="t" x="20" y="477">anything, and the number of cross-boundary connections is bounded by the number of clusters, not of nodes.</text>
+
+  <rect class="note" x="8" y="504" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="523">Every dial rule is a claim about another cluster's present state.</text>
+  <text class="t" x="20" y="539">And this cluster can only know that state as of the last answer. Rules written as if the far side were static turn into</text>
+  <text class="t" x="20" y="552">rules that permit four targets, dial a dead node forever, or stop a feed without reporting it.</text>
+
+  <text class="cap" x="8" y="588">A member never dials sideways, because a member dialling sideways is a second, unscoped mesh wearing a hierarchy's name.</text>
+  <text class="cap" x="8" y="608">Five nodes per cluster, with L for leader and D for deputy, are an illustration; the three relations are the chapter's.</text>
+</svg>

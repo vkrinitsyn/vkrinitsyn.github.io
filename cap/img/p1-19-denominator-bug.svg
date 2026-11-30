@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462"
+     role="img" aria-labelledby="t d">
+  <title id="t">Ten nodes, five asked for, one eligible - and the same picture after the fix</title>
+  <desc id="d">Two panels of ten node glyphs. A table is routed to one zone holding two of
+    them, at the default commit level of half. Before the fix the party was drawn from the
+    node set but sized from the whole cluster, so it asked for five peers while the scope
+    offered one, filled its single slot, found four unfilled and aborted with a message
+    saying the cluster did not have enough working nodes - which was false. After the fix
+    it asks for one, gets one and commits. A second copy of the same mistake sat one phase
+    later, in the prepare and commit acknowledgement thresholds.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pnw  { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .ptw  { font-size: 11.5px; font-weight: 700; fill: var(--warn); }
+    .nd   { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; }
+    .ndz  { fill: var(--accent); }
+    .ndo  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.6; }
+    .nl   { font-size: 8px; fill: var(--ink3); letter-spacing: .06em; }
+    .zone { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .chip { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .chipw{ fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .cn   { font-size: 17px; font-weight: 700; }
+    .cnw  { font-size: 17px; font-weight: 700; fill: var(--warn); }
+    .cl   { font-size: 8.5px; fill: var(--ink3); letter-spacing: .06em; }
+    .out  { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .outo { font-size: 11px; font-weight: 700; fill: var(--ok); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">TEN NODES, A TABLE ROUTED TO A ZONE THAT HOLDS TWO OF THEM, COMMIT LEVEL half</text>
+
+  <!-- BEFORE -->
+  <rect class="pnw" x="8" y="26" width="344" height="190" rx="5"/>
+  <text class="ptw" x="20" y="46">sized from the cluster</text>
+  <text class="lab" x="20" y="60">the party drawn from the node set, the number taken from ten</text>
+
+  <rect class="zone" x="24" y="68" width="68" height="36" rx="5"/>
+  <rect class="ndo" x="30" y="74" width="24" height="24" rx="4"/>
+  <rect class="ndz" x="62" y="74" width="24" height="24" rx="4"/>
+  <text class="nl" x="58" y="114" text-anchor="middle">THE ZONE</text>
+  <rect class="nd" x="106" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="136" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="166" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="196" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="226" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="256" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="286" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="316" y="74" width="24" height="24" rx="4"/>
+  <text class="nl" x="223" y="114" text-anchor="middle">NOT ROUTED TO THIS TABLE</text>
+
+  <rect class="chipw" x="24" y="124" width="100" height="40" rx="4"/>
+  <text class="cnw" x="74" y="146" text-anchor="middle">5</text>
+  <text class="cl"  x="74" y="159" text-anchor="middle">PEERS ASKED FOR</text>
+  <rect class="chip" x="132" y="124" width="100" height="40" rx="4"/>
+  <text class="cn"  x="182" y="146" text-anchor="middle">1</text>
+  <text class="cl"  x="182" y="159" text-anchor="middle">PEERS ELIGIBLE</text>
+  <text class="out" x="244" y="141">4 slots unfilled</text>
+  <text class="out" x="244" y="155">ABORTED</text>
+  <text class="lab" x="24" y="182">"the cluster does not have enough working nodes" -</text>
+  <text class="lab" x="24" y="194">which was false, and which named a requirement the</text>
+  <text class="lab" x="24" y="206">table's own configuration had already made impossible.</text>
+
+  <!-- AFTER -->
+  <rect class="pn" x="368" y="26" width="344" height="190" rx="5"/>
+  <text class="pt" x="380" y="46">sized from the node set</text>
+  <text class="lab" x="380" y="60">one definition of "which nodes may this table's rows go to"</text>
+
+  <rect class="zone" x="384" y="68" width="68" height="36" rx="5"/>
+  <rect class="ndo" x="390" y="74" width="24" height="24" rx="4"/>
+  <rect class="ndz" x="422" y="74" width="24" height="24" rx="4"/>
+  <text class="nl" x="418" y="114" text-anchor="middle">THE ZONE</text>
+  <rect class="nd" x="466" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="496" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="526" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="556" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="586" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="616" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="646" y="74" width="24" height="24" rx="4"/>
+  <rect class="nd" x="676" y="74" width="24" height="24" rx="4"/>
+
+  <rect class="chip" x="384" y="124" width="100" height="40" rx="4"/>
+  <text class="cn" x="434" y="146" text-anchor="middle">1</text>
+  <text class="cl" x="434" y="159" text-anchor="middle">PEERS ASKED FOR</text>
+  <rect class="chip" x="492" y="124" width="100" height="40" rx="4"/>
+  <text class="cn" x="542" y="146" text-anchor="middle">1</text>
+  <text class="cl" x="542" y="159" text-anchor="middle">PEERS ELIGIBLE</text>
+  <text class="outo" x="604" y="148">COMMITS</text>
+  <text class="lab" x="384" y="182">Latent rather than a regression: an unconfigured table</text>
+  <text class="lab" x="384" y="194">has no scope to disagree with, and the flat path was</text>
+  <text class="lab" x="384" y="206">unchanged. Configure one zone, and every write failed.</text>
+
+  <!-- the second copy -->
+  <rect class="note" x="8" y="230" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="249">And the same mistake lived one phase later.</text>
+  <text class="t" x="20" y="265">Even with the party fixed, the prepare and the commit sized their acknowledgement thresholds from the peer list too - so a</text>
+  <text class="t" x="20" y="278">correctly built party of one would have gone on to wait for five acks and hung. One bug concealed another.</text>
+
+  <!-- the fix -->
+  <rect class="bx" x="8" y="302" width="704" height="74" rx="4"/>
+  <text class="b" x="20" y="321">What closed it was not a patch at each site but a single definition in each of two places.</text>
+  <text class="t" x="20" y="338">One function answering "which nodes may this table's rows go to", lifted out of party selection, so that the size and the filter</text>
+  <text class="t" x="20" y="351">cannot drift. And one copy of the threshold arithmetic - party_size_for - replacing the four private copies that four call sites</text>
+  <text class="t" x="20" y="364">each carried. Four call sites became four calls.</text>
+
+  <text class="cap" x="8" y="398">A party slot floors at one: with no eligible peer the party is this node, because a transaction must have somewhere to be.</text>
+  <text class="cap" x="8" y="414">An acknowledgement threshold floors at zero: there is nobody to acknowledge, and waiting for one ack from an empty set is</text>
+  <text class="cap" x="8" y="430">waiting forever. Folding the two into one arithmetic makes a sole-holder node hang on every write, so the shared function</text>
+  <text class="cap" x="8" y="446">carries a flag that keeps them apart - and a unit test whose name is the assertion that they diverge only there.</text>
+</svg>

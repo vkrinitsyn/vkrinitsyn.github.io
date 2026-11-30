@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three groups, with write rate and required agreement width opposed</title>
+  <desc id="de">Three bands. Entity-local tables take the bulk of all writes and need
+    agreement with only a small number of nodes. Reference tables take a trickle of writes
+    and need agreement across a large share of the cluster. Cross-boundary tables take a
+    minority of writes and need genuine cross-node agreement. The band that needs the
+    widest agreement is the one written least. The widths are relative; the chapter states
+    no figures.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .grp  { font-size: 12.5px; font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11px; font-weight: 600; fill: var(--ink); }
+    .inw  { font-size: 11px; font-weight: 600; fill: var(--onaccent); }
+    .out  { font-size: 11px; font-weight: 600; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .wri  { fill: var(--rest); }
+    .agr  { fill: var(--accent); }
+    .agw  { fill: var(--warn); }
+    .ctr  { fill: var(--panel); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="290" y="56" text-anchor="end">WRITES</text>
+  <text class="hd" x="430" y="56">AGREEMENT IT NEEDS</text>
+  <path class="sp" d="M290 64 V268 M430 64 V268"/>
+
+  <rect class="ctr" x="290" y="74"  width="140" height="44"/>
+  <rect class="ctr" x="290" y="144" width="140" height="44"/>
+  <rect class="ctr" x="290" y="214" width="140" height="44"/>
+  <text class="grp" x="360" y="101" text-anchor="middle">Entity-local</text>
+  <text class="grp" x="360" y="171" text-anchor="middle">Reference</text>
+  <text class="grp" x="360" y="241" text-anchor="middle">Cross-boundary</text>
+
+  <rect class="wri" x="40"  y="82" width="250" height="28"/>
+  <rect class="agr" x="430" y="82" width="60"  height="28"/>
+  <text class="inb" x="52"  y="101">the bulk of all writes, and disjoint between instances</text>
+  <text class="out" x="498" y="101">a small number of nodes</text>
+
+  <rect class="wri" x="260" y="152" width="30"  height="28"/>
+  <rect class="agr" x="430" y="152" width="240" height="28"/>
+  <text class="out" x="252" y="171" text-anchor="end">a trickle</text>
+  <text class="inw" x="442" y="171">a large share of the cluster</text>
+
+  <rect class="wri" x="220" y="222" width="70"  height="28"/>
+  <rect class="agw" x="430" y="222" width="268" height="28"/>
+  <text class="out" x="212" y="241" text-anchor="end">a minority, and the expensive one</text>
+  <text class="inw" x="442" y="241">genuine cross-node agreement</text>
+
+  <text class="note" x="360" y="288" text-anchor="middle">Widths are relative. The chapter gives no figure for any of the six.</text>
+</svg>

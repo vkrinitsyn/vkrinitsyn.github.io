@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Following the foreign keys upward, counting the arrivals, and filtering out attribution</title>
+  <desc id="de">A foreign-key graph. Four written tables reference two intermediates,
+    which reference a parentless table called account: six arrivals. Every one of those six
+    also carries a created_by column pointing at users, so users scores six as well and the
+    count alone cannot choose between them. The created_by edges are greyed out, because
+    the referencing column takes part in no primary key or unique constraint of its own
+    table, which is where ownership shows and attribution does not.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .tbl  { fill: var(--panel); stroke: var(--ink3); stroke-width: 1.5; }
+    .cand { fill: var(--accentbg); stroke: var(--accent); stroke-width: 2.5; }
+    .fals { fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .nm   { font-size: 12px; font-weight: 650;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .nmg  { font-size: 12px; font-weight: 650; fill: var(--ink3);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .own  { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .att  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+    .cnt  { fill: var(--accent); }
+    .cntg { fill: none; stroke: var(--ink3); stroke-width: 1.75; }
+    .cn   { fill: var(--onaccent); font-size: 12px; font-weight: 700; }
+    .cng  { fill: var(--ink3); font-size: 12px; font-weight: 700; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .capa { font-size: 11px; fill: var(--accent); font-weight: 650; }
+    .capg { font-size: 11px; fill: var(--ink3); font-weight: 650; }
+    .strk { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .mn   { font-size: 10px; fill: var(--ink3);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <!-- every written table also points at users, which is the trap -->
+  <path class="att" d="M105 254 C105 200 420 168 514 94"  marker-end="url(#ag)"/>
+  <path class="att" d="M215 254 C215 206 430 174 516 99"  marker-end="url(#ag)"/>
+  <path class="att" d="M325 254 C325 214 440 182 518 104" marker-end="url(#ag)"/>
+  <path class="att" d="M435 254 C435 222 452 192 520 109" marker-end="url(#ag)"/>
+  <path class="att" d="M160 156 C160 142 400 138 514 88"  marker-end="url(#ag)"/>
+  <path class="att" d="M300 156 C300 146 410 142 516 92"  marker-end="url(#ag)"/>
+  <text class="mn" x="398" y="214">created_by</text>
+
+  <!-- and the references that actually describe ownership -->
+  <path class="own" d="M160 254 V194" marker-end="url(#ao)"/>
+  <path class="own" d="M380 254 C380 222 316 212 300 196" marker-end="url(#ao)"/>
+  <path class="own" d="M160 156 C160 130 200 122 212 108" marker-end="url(#ao)"/>
+  <path class="own" d="M300 156 C300 130 272 122 258 108" marker-end="url(#ao)"/>
+
+  <!-- the parentless candidate -->
+  <rect class="cand" x="176" y="62" width="118" height="44" rx="6"/>
+  <text class="nm" x="235" y="90" text-anchor="middle">account</text>
+  <circle class="cnt" cx="308" cy="66" r="15"/><text class="cn" x="308" y="71" text-anchor="middle">6</text>
+  <text class="capa" x="176" y="44">the candidate boundary</text>
+
+  <!-- and the one that scores the same and means nothing -->
+  <rect class="fals" x="520" y="62" width="118" height="44" rx="6"/>
+  <text class="nmg" x="579" y="90" text-anchor="middle">users</text>
+  <circle class="cntg" cx="652" cy="66" r="15"/><text class="cng" x="652" y="71" text-anchor="middle">6</text>
+  <path class="strk" d="M512 100 L646 56"/>
+  <text class="capg" x="520" y="44">the same count, and no ownership</text>
+
+  <rect class="tbl" x="112" y="156" width="96" height="40" rx="5"/>
+  <rect class="tbl" x="252" y="156" width="96" height="40" rx="5"/>
+
+  <rect class="tbl" x="60"  y="254" width="90" height="40" rx="5"/>
+  <rect class="tbl" x="170" y="254" width="90" height="40" rx="5"/>
+  <rect class="tbl" x="280" y="254" width="90" height="40" rx="5"/>
+  <rect class="tbl" x="390" y="254" width="90" height="40" rx="5"/>
+  <text class="cap" x="60" y="314">the tables that take INSERT, UPDATE or DELETE in production</text>
+
+  <text class="cap"  x="60" y="344">The filter, and the count alone cannot do it: does the referencing column take part in</text>
+  <text class="cap"  x="60" y="358">this table&#8217;s own primary key or unique constraints? <tspan fill="var(--accent)">Ownership shows up there. Attribution does not.</tspan></text>
+</svg>

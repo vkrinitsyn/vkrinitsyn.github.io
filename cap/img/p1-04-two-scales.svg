@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The measured write latencies and the thresholds a human can perceive, on one logarithmic axis</title>
+  <desc id="de">A logarithmic axis from 0.1 milliseconds to 10 seconds. The three measured
+    write latencies - 2.577, 4.410 and 18.257 milliseconds - sit together near the left.
+    The thresholds of human response-time perception, 0.1, 1 and 10 seconds, and a five
+    second client timeout, sit near the right. Between them the axis is empty.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .val  { font-size: 11.5px; font-weight: 650; }
+    .cfg  { font-size: 11px; fill: var(--ink2);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tl   { font-size: 11px; fill: var(--ink2); }
+    .thr  { font-size: 12.5px; font-weight: 650; }
+    .note { font-size: 10.5px; fill: var(--ink2); }
+    .ax   { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+    .tick { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .band { fill: var(--accentbg); }
+    .stem { stroke: var(--accent); stroke-width: 1.25; fill: none; }
+    .dot  { fill: var(--accent); }
+    .tstem{ stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .brk  { stroke: var(--accent); stroke-width: 1.25; fill: none; }
+    .gap  { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .tmo  { fill: var(--warn); }
+  </style>
+  <defs>
+    <marker id="g1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <!-- the decade axis -->
+  <rect class="band" x="60" y="160" width="280" height="20"/>
+  <path class="ax" d="M60 170 H660"/>
+  <path class="tick" d="M60 164 V182 M180 164 V182 M300 164 V182 M420 164 V182 M540 164 V182 M660 164 V182"/>
+  <text class="tl" x="60"  y="198" text-anchor="middle">0.1 ms</text>
+  <text class="tl" x="180" y="198" text-anchor="middle">1 ms</text>
+  <text class="tl" x="300" y="198" text-anchor="middle">10 ms</text>
+  <text class="tl" x="420" y="198" text-anchor="middle">100 ms</text>
+  <text class="tl" x="540" y="198" text-anchor="middle">1 s</text>
+  <text class="tl" x="660" y="198" text-anchor="middle">10 s</text>
+
+  <!-- everything Part 1 accounts for -->
+  <path class="stem" d="M229.4 164 V150"/>
+  <path class="stem" d="M257.3 164 V116"/>
+  <path class="stem" d="M331.4 164 V82"/>
+  <circle class="dot" cx="229.4" cy="170" r="4.5"/>
+  <circle class="dot" cx="257.3" cy="170" r="4.5"/>
+  <circle class="dot" cx="331.4" cy="170" r="4.5"/>
+  <text class="val" x="225" y="144" text-anchor="end">2.577 ms</text>
+  <text class="cfg" x="225" y="156" text-anchor="end">nodes=0</text>
+  <text class="val" x="253" y="110" text-anchor="end">4.410 ms</text>
+  <text class="note" x="253" y="122" text-anchor="end">PostgreSQL sync, 2 standbys</text>
+  <text class="val" x="327" y="76" text-anchor="end">18.257 ms</text>
+  <text class="cfg" x="327" y="88" text-anchor="end">nodes=half</text>
+
+  <path class="brk" d="M229.4 66 V58 H331.4 V66"/>
+  <text class="note" x="280" y="50" text-anchor="middle" fill="var(--accent)">the whole 7x spread Part 1 accounts for</text>
+
+  <!-- what a person can actually perceive -->
+  <path class="tstem" d="M420 182 V214"/>
+  <path class="tstem" d="M540 182 V236"/>
+  <path class="tstem" d="M660 182 V214"/>
+  <text class="thr"  x="420" y="228" text-anchor="middle">0.1 s</text>
+  <text class="note" x="420" y="242" text-anchor="middle">feels instantaneous</text>
+  <text class="thr"  x="540" y="250" text-anchor="middle">1 s</text>
+  <text class="note" x="540" y="264" text-anchor="middle">flow of thought unbroken</text>
+  <text class="thr"  x="660" y="228" text-anchor="end">10 s</text>
+  <text class="note" x="660" y="242" text-anchor="end">attention gone</text>
+
+  <!-- and the event an availability promise is actually about -->
+  <path class="tmo" d="M623.9 158 l8 -14 l-16 0 Z"/>
+  <text class="val" x="616" y="148" text-anchor="end" fill="var(--warn)">5 s client timeout</text>
+  <path class="gap" d="M340 290 H616" marker-start="url(#g1)" marker-end="url(#g1)"/>
+  <text class="note" x="478" y="282" text-anchor="middle" fill="var(--warn)">three orders of magnitude, and nothing in it</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436"
+     role="img" aria-labelledby="t d">
+  <title id="t">One check-in, three prices: the remote hop, the leased local mint, and the in-process call</title>
+  <desc id="d">Three panels showing the same write statement asking for a subterm. With a
+    remote leader it is a round trip across the network and costs 2,500 microseconds. With
+    a lease the node mints from a pre-assigned block in process and reports to the leader
+    in the background, costing 650. With the leader on the writing node it is a function
+    call in the same process, costing 212. Below, the three check-ins drawn to scale
+    against the transaction time and throughput they produce: 23.07 ms at 43.3 tps, 20.77
+    at 48.2, and 16.14 at 62.0.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11px; font-weight: 700; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .net  { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 3 4; }
+    .ar   { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .arl  { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .arb  { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .t    { font-size: 10px; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labg { font-size: 9.5px; fill: var(--ink3); }
+    .barw { fill: var(--warn); }
+    .bara { fill: var(--accent2); }
+    .barg { fill: var(--accent); }
+    .inw  { font-size: 10.5px; fill: var(--onaccent); font-weight: 700; }
+    .num  { font-size: 10.5px; font-weight: 700; }
+    .rl   { font-size: 10px; fill: var(--ink2); }
+    .note { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="p-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+    <marker id="p-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="p-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">ONE WRITE STATEMENT ASKING FOR A SUBTERM, THREE WAYS</text>
+
+  <!-- 1: remote hop -->
+  <rect class="pn" x="8" y="26" width="232" height="148" rx="5"/>
+  <text class="pt" x="20" y="45">remove nothing: the remote hop</text>
+  <rect class="bx" x="20" y="56" width="92" height="34" rx="4"/>
+  <text class="t" x="66" y="77" text-anchor="middle">origin</text>
+  <path class="net" d="M124 50 V164"/>
+  <text class="labg" x="124" y="170" text-anchor="middle">the network</text>
+  <rect class="bx" x="136" y="56" width="92" height="34" rx="4"/>
+  <text class="t" x="182" y="77" text-anchor="middle">leader</text>
+  <path class="ar" d="M112 66 H130" marker-end="url(#p-w)"/>
+  <path class="ar" d="M136 80 H118" marker-end="url(#p-w)"/>
+  <text class="lab" x="20" y="112">One round trip per write statement,</text>
+  <text class="lab" x="20" y="125">to fetch a number.</text>
+
+  <!-- 2: lease -->
+  <rect class="pn" x="244" y="26" width="232" height="148" rx="5"/>
+  <text class="pt" x="256" y="45">amortise it: the leased local mint</text>
+  <rect class="bxa" x="256" y="56" width="92" height="34" rx="4"/>
+  <text class="t" x="302" y="71" text-anchor="middle">origin</text>
+  <text class="lab" x="302" y="84" text-anchor="middle">a block of subterms</text>
+  <path class="net" d="M360 50 V164"/>
+  <text class="labg" x="360" y="170" text-anchor="middle">the network</text>
+  <rect class="bx" x="372" y="56" width="92" height="34" rx="4"/>
+  <text class="t" x="418" y="77" text-anchor="middle">leader</text>
+  <path class="arl" d="M268 96 V108 H290" marker-end="url(#p-a)"/>
+  <text class="lab" x="296" y="112">mints in process</text>
+  <path class="arb" d="M348 134 H418 V96" marker-end="url(#p-g)"/>
+  <text class="lab" x="256" y="148">Reported to the leader in the background,</text>
+  <text class="lab" x="256" y="161">with no wait.</text>
+
+  <!-- 3: local leader -->
+  <rect class="pn" x="480" y="26" width="232" height="148" rx="5"/>
+  <text class="pt" x="492" y="45">remove it: the leader is the writer</text>
+  <rect class="bxa" x="492" y="56" width="208" height="54" rx="4"/>
+  <text class="t" x="596" y="74" text-anchor="middle">one node - origin and leader</text>
+  <path class="arl" d="M540 86 H640" marker-end="url(#p-a)"/>
+  <text class="lab" x="596" y="103" text-anchor="middle">a function call in the same process</text>
+  <text class="lab" x="492" y="130">No lease, no code change, no restart:</text>
+  <text class="lab" x="492" y="143">one operator command moves the leader.</text>
+
+  <!-- the measured prices -->
+  <text class="h" x="8" y="198">THE CHECK-IN, TO SCALE</text>
+  <text class="h" x="560" y="198">TRANSACTION</text>
+  <text class="h" x="676" y="198">tps</text>
+
+  <rect class="barw" x="158" y="206" width="380" height="22"/>
+  <text class="inw" x="530" y="222" text-anchor="end">2,500 µs</text>
+  <text class="rl"  x="150" y="221" text-anchor="end">remote leader, no lease</text>
+  <text class="num" x="640" y="221" text-anchor="end">23.07 ms</text>
+  <text class="num" x="708" y="221" text-anchor="end">43.3</text>
+
+  <rect class="bara" x="158" y="240" width="98.8" height="22"/>
+  <text class="num" x="264" y="255">650 µs</text>
+  <text class="rl"  x="150" y="255" text-anchor="end">remote leader, with a lease</text>
+  <text class="num" x="640" y="255" text-anchor="end">20.77 ms</text>
+  <text class="num" x="708" y="255" text-anchor="end">48.2</text>
+
+  <rect class="barg" x="158" y="274" width="32.2" height="22"/>
+  <text class="num" x="198" y="289">212 µs</text>
+  <text class="rl"  x="150" y="289" text-anchor="end">leader on node1, the write origin</text>
+  <text class="num" x="640" y="289" text-anchor="end">16.14 ms</text>
+  <text class="num" x="708" y="289" text-anchor="end">62.0</text>
+
+  <rect class="note" x="8" y="310" width="704" height="58" rx="4"/>
+  <text class="b" x="20" y="329">Co-locating the leader with the writer is +43% on throughput against the remote baseline and +29% against the lease -</text>
+  <text class="b" x="20" y="343">and it needs no lease at all.</text>
+  <text class="lab" x="20" y="359">In the same session's terms it moves the cluster from 18% of PostgreSQL's own synchronous-replication throughput to 26%.</text>
+
+  <text class="cap" x="8" y="390">One rig, one session: three nodes 0.75 ms apart, commit level half, the cluster converged, the statement cache at ten entries with a</text>
+  <text class="cap" x="8" y="406">98.4% hit rate, and the load generator on node1 - the node that originates every write.</text>
+  <text class="cap" x="8" y="426">A separate session measured 18.257 ms for the same level. The two must not be averaged; what is comparable is the check-in column.</text>
+</svg>

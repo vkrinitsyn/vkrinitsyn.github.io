@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456"
+     role="img" aria-labelledby="t d">
+  <title id="t">Two tiers, a table marked "do not go up", and the three points that refuse it</title>
+  <desc id="d">Tier 0 above and tier 1 below. An edge table in a tier 1 zone is marked do
+    not go up, and its path to the tier above meets three barriers: party scoping, where a
+    peer above is not a candidate; the write gate, where the leader refuses a write
+    originating in a zone that may not write the table; and the apply, where a record that
+    arrives anyway is dropped rather than stored and hidden. Below, the three shapes the
+    marking can take, only one of which the rule is really about, and the default that
+    keeps a flat cluster from ever being filtered by accident.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .tier { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .tl   { font-size: 10px; font-weight: 700; fill: var(--ink2); letter-spacing: .06em; }
+    .zn   { fill: none; stroke: var(--accent2); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .znl  { font-size: 9.5px; fill: var(--ink2); }
+    .nd   { fill: var(--accent); }
+    .tbl  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .tbt  { font-size: 10.5px; font-weight: 700; }
+    .path { stroke: var(--warn); stroke-width: 2.4; fill: none; stroke-dasharray: 6 4; }
+    .bar  { stroke: var(--warn); stroke-width: 3.2; fill: none; stroke-linecap: round; }
+    .bn   { fill: var(--warn); }
+    .bnt  { font-size: 10px; font-weight: 700; fill: var(--onaccent); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">ZONES CARRY A TIER NUMBER, AND ZERO IS THE TOP - WHICH IS WHAT GIVES "UP" A MEANING</text>
+
+  <!-- tier 0 -->
+  <rect class="tier" x="8" y="28" width="704" height="62" rx="5"/>
+  <text class="tl" x="20" y="47">TIER 0</text>
+  <rect class="zn" x="92" y="36" width="150" height="46" rx="5"/>
+  <text class="znl" x="167" y="52" text-anchor="middle">zone core</text>
+  <circle class="nd" cx="145" cy="68" r="9"/>
+  <circle class="nd" cx="189" cy="68" r="9"/>
+  <text class="lab" x="266" y="66">the dictionaries, the catalogues, the rate cards: written once here, read everywhere below</text>
+
+  <!-- the three barriers on the way up -->
+  <path class="path" d="M167 232 V96"/>
+
+  <circle class="bn" cx="167" cy="210" r="10"/>
+  <text class="bnt" x="167" y="214" text-anchor="middle">1</text>
+  <path class="bar" d="M139 190 H195"/>
+  <text class="labw" x="205" y="194">party scoping - a peer above is not a candidate</text>
+
+  <circle class="bn" cx="167" cy="166" r="10"/>
+  <text class="bnt" x="167" y="170" text-anchor="middle">2</text>
+  <path class="bar" d="M139 146 H195"/>
+  <text class="labw" x="205" y="150">the write gate - the leader refuses a write from a zone that may not write this table</text>
+
+  <circle class="bn" cx="167" cy="122" r="10"/>
+  <text class="bnt" x="167" y="126" text-anchor="middle">3</text>
+  <path class="bar" d="M139 102 H195"/>
+  <text class="labw" x="205" y="106">the apply - a record that arrives anyway is dropped, not stored and hidden</text>
+
+  <!-- tier 1 -->
+  <rect class="tier" x="8" y="236" width="704" height="76" rx="5"/>
+  <text class="tl" x="20" y="255">TIER 1</text>
+  <rect class="zn" x="92" y="244" width="150" height="60" rx="5"/>
+  <text class="znl" x="167" y="260" text-anchor="middle">zone west, the edge</text>
+  <rect class="tbl" x="106" y="268" width="122" height="28" rx="4"/>
+  <text class="tbt" x="167" y="287" text-anchor="middle">events - do not go up</text>
+  <text class="lab" x="266" y="268">The edge event table, the device telemetry, the per-user history: tables whose whole point</text>
+  <text class="lab" x="266" y="282">is that they stay where they are generated. Without a direction rule, a table replicated to a</text>
+  <text class="lab" x="266" y="296">zone that happens to sit a tier above is a table being copied upward forever.</text>
+
+  <!-- the three shapes -->
+  <text class="h" x="8" y="336">THE MARKING ONLY BITES WHERE A CROSSING EXISTS - THREE SHAPES, AND ONLY THE THIRD IS WHAT THE RULE IS ABOUT</text>
+  <rect class="bx" x="8" y="344" width="228" height="62" rx="4"/>
+  <text class="b" x="20" y="362">held in its own zone only</text>
+  <text class="t" x="20" y="379">Membership already refuses every</text>
+  <text class="t" x="20" y="392">candidate above. The marking is redundant.</text>
+
+  <rect class="bx" x="246" y="344" width="228" height="62" rx="4"/>
+  <text class="b" x="258" y="362">held in every zone</text>
+  <text class="t" x="258" y="379">Membership admits the whole cluster, so</text>
+  <text class="t" x="258" y="392">direction is the only thing stopping the climb.</text>
+
+  <rect class="bxh" x="484" y="344" width="228" height="62" rx="4"/>
+  <text class="b" x="496" y="362">held in its own zone and above</text>
+  <text class="t" x="496" y="379">Membership admits the upward peer, and</text>
+  <text class="t" x="496" y="392">direction is what withholds the record from it.</text>
+
+  <text class="cap" x="8" y="430">The direction is neither for a node in the same zone, for an unzoned node and for an untiered zone - so a flat cluster can never</text>
+  <text class="cap" x="8" y="446">be filtered by accident. The crossing test is membership and the tier hop together, and the scope computation calls it per peer.</text>
+</svg>

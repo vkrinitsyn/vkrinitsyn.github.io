@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="t d">
+  <title id="t">415 microseconds on the local socket against 0.0022 milliseconds of protobuf, to scale</title>
+  <desc id="d">Top: two bars sharing one scale. One unix-socket gRPC call fills the full
+    width at 415 microseconds; the protobuf codec for all four operations of a round trip
+    is three pixels wide at 0.0022 milliseconds. Middle: one call decomposed - lock 0.15,
+    setup 7.9, the call itself 415, post-processing 1.3 and protobuf codec 8.0 - with 96
+    per cent of it inside libcurl's curl_easy_perform. Bottom: four calls per transaction,
+    about 1.7 milliseconds, as a share of three different wholes.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .bar  { fill: var(--accent); }
+    .barw { fill: var(--warn); }
+    .seg  { fill: var(--accent2); }
+    .trk  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .in   { font-size: 10.5px; fill: var(--onaccent); font-weight: 600; }
+    .in2  { font-size: 10px; fill: var(--onaccent2); font-weight: 600; }
+    .rl   { font-size: 10px; fill: var(--ink2); }
+    .rn   { font-size: 12px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .labw { font-size: 10px; fill: var(--warn); font-weight: 600; }
+    .ldr  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .pct  { font-size: 13px; font-weight: 700; fill: var(--accent); }
+    .st   { font-size: 10.5px; font-weight: 600; }
+    .pcti { font-size: 13px; font-weight: 700; fill: var(--onaccent); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <!-- ============ the contrast, to scale ============ -->
+  <text class="h" x="8" y="18">ONE SCALE: THE FULL WIDTH IS 415 MICROSECONDS</text>
+
+  <rect class="bar" x="150" y="30" width="550" height="28"/>
+  <text class="in" x="162" y="48">one unix-socket gRPC call to the daemon on the same machine</text>
+  <text class="rl" x="142" y="42" text-anchor="end">the local socket</text>
+  <text class="rn" x="142" y="56" text-anchor="end">415 µs</text>
+
+  <rect class="bar" x="150" y="70" width="2.9" height="28"/>
+  <text class="rl" x="142" y="82" text-anchor="end">protobuf on the wire</text>
+  <text class="rn" x="142" y="96" text-anchor="end">0.0022 ms</text>
+  <path class="ldr" d="M153 84 H196"/>
+  <text class="lab" x="202" y="81">All four operations of a round trip: 0.15% of a hop, measured directly on a</text>
+  <text class="lab" x="202" y="94">149-byte row message. At this scale it is three pixels wide, and that is the point.</text>
+
+  <path class="rule" d="M8 114 H712"/>
+
+  <!-- ============ one call, decomposed ============ -->
+  <text class="h" x="8" y="132">ONE CALL, IN MICROSECONDS - THE FULL WIDTH IS THE TOTAL</text>
+
+  <rect class="seg"  x="150"   y="140" width="0.2"   height="26"/>
+  <rect class="seg"  x="150.2" y="140" width="9.9"   height="26"/>
+  <rect class="barw" x="160.1" y="140" width="518.3" height="26"/>
+  <rect class="seg"  x="678.4" y="140" width="1.6"   height="26"/>
+  <rect class="seg"  x="680"   y="140" width="10"    height="26"/>
+  <text class="in" x="172" y="157">the call itself - 415 - and 96% of the total is inside libcurl's curl_easy_perform</text>
+  <text class="rl" x="142" y="150" text-anchor="end">one call, total</text>
+  <text class="rn" x="142" y="164" text-anchor="end">430 µs</text>
+
+  <path class="ldr" d="M155 166 V184"/>
+  <text class="lab" x="150" y="188" text-anchor="end">lock 0.15, setup 7.9</text>
+  <path class="ldr" d="M684 166 V184"/>
+  <text class="lab" x="690" y="188" text-anchor="end">post-processing 1.3, protobuf codec 8.0</text>
+
+  <text class="lab" x="8" y="208">About eleven syscalls per call: a reuse-check preamble that asks the socket's own name twice and polls it twice, then a split send for</text>
+  <text class="lab" x="8" y="221">HTTP/2 headers and data. The rows are as the chapter prints them; they sum to 432.35 against its stated total of 430.</text>
+
+  <path class="rule" d="M8 236 H712"/>
+
+  <!-- ============ four calls per transaction ============ -->
+  <text class="h" x="8" y="254">FOUR CALLS PER TRANSACTION - ABOUT 1.7 ms - AS A SHARE OF</text>
+
+  <text class="st" x="8" y="274">the nodes=half transaction</text>
+  <text class="lab" x="228" y="274" text-anchor="end">23.6 ms</text>
+  <rect class="bar" x="8" y="280" width="15.8" height="20"/>
+  <rect class="trk" x="8" y="280" width="220" height="20"/>
+  <text class="pct" x="32" y="295">7%</text>
+
+  <text class="st" x="250" y="274">the nodes=0 transaction</text>
+  <text class="lab" x="470" y="274" text-anchor="end">8.3 ms</text>
+  <rect class="bar" x="250" y="280" width="45.1" height="20"/>
+  <rect class="trk" x="250" y="280" width="220" height="20"/>
+  <text class="pct" x="302" y="295">20%</text>
+
+  <text class="st" x="492" y="274">a single-node install, propagation off</text>
+  <rect class="bar" x="492" y="280" width="220" height="20"/>
+  <rect class="trk" x="492" y="280" width="220" height="20"/>
+  <text class="pcti" x="602" y="295" text-anchor="middle">100%</text>
+
+  <text class="cap" x="8" y="326">The expensive part of talking to your own daemon is not the format; it is the protocol stack wrapped around it.</text>
+  <text class="cap" x="8" y="342">This is the one line on the bill that no network, no leader placement and no consistency setting can reduce.</text>
+  <text class="cap" x="8" y="358">Measured with propagation switched off, so the local path runs alone; under load, with the daemon also fanning out, it may not be the same number.</text>
+</svg>

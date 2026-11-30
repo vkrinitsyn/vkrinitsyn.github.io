@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472"
+     role="img" aria-labelledby="t d">
+  <title id="t">A table sliced over the whole integer line, with the boundary taken at the next bucket's first key</title>
+  <desc id="d">A row of five partitions spanning the whole integer line, the first unbounded
+    below and the last unbounded above. One boundary is magnified: this bucket's keys, a
+    run of keys strictly between the two buckets, and the next bucket's keys. The cut is
+    taken at the next bucket's first key; a cut at this bucket's maximum is drawn struck
+    through, because it loses the keys in the gap - and with a gappy identity sequence
+    that interval is wide.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .seg  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .segh { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .pl   { font-size: 10.5px; font-weight: 600; }
+    .inf  { font-size: 13px; font-weight: 700; fill: var(--accent); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .laba { font-size: 9.5px; fill: var(--accent); font-weight: 600; }
+    .zoom { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .key  { fill: var(--accent); }
+    .keyg { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 2 2; }
+    .cutok{ stroke: var(--accent); stroke-width: 2.6; fill: none; }
+    .cutno{ stroke: var(--warn); stroke-width: 2.2; fill: none; stroke-dasharray: 4 3; }
+    .brk  { stroke: var(--ink2); stroke-width: 1.1; fill: none; }
+    .xm   { stroke: var(--warn); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">THE PARTITION SET COVERS THE WHOLE INTEGER LINE</text>
+
+  <text class="inf" x="20" y="74">-∞</text>
+  <rect class="seg"  x="44"  y="52" width="128" height="32" rx="3"/>
+  <rect class="seg"  x="176" y="52" width="128" height="32" rx="3"/>
+  <rect class="segh" x="308" y="52" width="128" height="32" rx="3"/>
+  <rect class="segh" x="440" y="52" width="128" height="32" rx="3"/>
+  <rect class="seg"  x="572" y="52" width="100" height="32" rx="3"/>
+  <text class="inf" x="684" y="74">+∞</text>
+  <text class="pl" x="108" y="72" text-anchor="middle">p1</text>
+  <text class="pl" x="240" y="72" text-anchor="middle">p2</text>
+  <text class="pl" x="372" y="72" text-anchor="middle">p3</text>
+  <text class="pl" x="504" y="72" text-anchor="middle">p4</text>
+  <text class="pl" x="622" y="72" text-anchor="middle">p5</text>
+  <text class="lab" x="108" y="100" text-anchor="middle">unbounded below</text>
+  <text class="lab" x="622" y="100" text-anchor="middle">unbounded above</text>
+  <text class="lab" x="365" y="100" text-anchor="middle">each with a low bound, a high bound, a row estimate and its WHERE clause</text>
+
+  <!-- zoom bracket on the p3 / p4 boundary -->
+  <path class="zoom" d="M408 86 V116 H60 V140 M468 86 V116 H660 V140"/>
+  <text class="h" x="8" y="136">ONE BOUNDARY, MAGNIFIED</text>
+
+  <rect class="pn" x="60" y="142" width="600" height="122" rx="5"/>
+
+  <path class="xm" d="M194 150 L206 162 M194 162 L206 150"/>
+  <text class="labw" x="214" y="162">cut here and the gap is lost</text>
+  <text class="laba" x="442" y="162">the boundary - the next bucket's first key</text>
+
+  <path class="cutno" d="M200 170 V222"/>
+  <path class="cutok" d="M432 170 V222"/>
+
+  <text class="lab" x="136" y="184" text-anchor="middle">this bucket</text>
+  <text class="lab" x="496" y="184" text-anchor="middle">the next bucket</text>
+
+  <rect class="key" x="80"  y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="104" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="128" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="152" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="176" y="190" width="16" height="22" rx="2"/>
+
+  <rect class="keyg" x="212" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="236" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="260" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="284" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="308" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="332" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="356" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="380" y="190" width="16" height="22" rx="2"/>
+  <rect class="keyg" x="404" y="190" width="16" height="22" rx="2"/>
+
+  <rect class="key" x="440" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="464" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="488" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="512" y="190" width="16" height="22" rx="2"/>
+  <rect class="key" x="536" y="190" width="16" height="22" rx="2"/>
+
+  <path class="brk" d="M212 222 V228 H420 V222"/>
+  <text class="lab" x="316" y="242" text-anchor="middle">keys strictly between the two buckets: real, and addressable -</text>
+  <text class="lab" x="316" y="254" text-anchor="middle">with a gappy identity sequence this interval is wide</text>
+
+  <!-- two findings -->
+  <rect class="bx" x="8" y="278" width="348" height="92" rx="4"/>
+  <text class="b" x="20" y="297">Why the whole line, and not what is there now.</text>
+  <text class="t" x="20" y="314">Slicing the observed minimum to maximum would be</text>
+  <text class="t" x="20" y="327">correct only for the instant it was planned. A row</text>
+  <text class="t" x="20" y="340">inserted outside that range afterwards falls into no</text>
+  <text class="t" x="20" y="353">partition, and the query returns fewer rows with no</text>
+  <text class="t" x="20" y="366">error anywhere.</text>
+
+  <rect class="bx" x="364" y="278" width="348" height="92" rx="4"/>
+  <text class="b" x="376" y="297">A table with no placement rule is the easy case.</text>
+  <text class="t" x="376" y="314">With no shard rule every holder holds every row, so a</text>
+  <text class="t" x="376" y="327">partition is a scheduling decision rather than a placement</text>
+  <text class="t" x="376" y="340">fact, and a node joining or leaving does not invalidate a</text>
+  <text class="t" x="376" y="353">plan. With ring-hash placement the ring is built from the</text>
+  <text class="t" x="376" y="366">live peer set, so a plan may name a node that lost the slice.</text>
+
+  <text class="cap" x="8" y="398">The split function reports both the maximum and the next first key, and the boundary is always the next bucket's first key.</text>
+  <text class="cap" x="8" y="418">The ordered split is a full index scan, the same price the repair's sweep pays, so a planner should cache the layout for the life of</text>
+  <text class="cap" x="8" y="434">a query rather than ask per fragment. The handler runs the scan off the serial path: the caller waits for its answer, the state</text>
+  <text class="cap" x="8" y="450">machine does not, because an ordered full index scan run inline would stall every cluster commit behind it.</text>
+  <text class="cap" x="8" y="470">A table with no single integer primary key is given the hash expression instead - stable only within one PostgreSQL major version.</text>
+</svg>

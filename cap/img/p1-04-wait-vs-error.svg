@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same transient failure, handled two ways</title>
+  <desc id="de">Two timelines. In the first the client waits and retries: an attempt
+    fails, a second attempt fifty milliseconds later succeeds, and the whole exchange stays
+    inside a tenth of a second. In the second the failure is shown to the user as an error
+    with a button: the user reads it, decides, resubmits seconds later, and the outcome is
+    ambiguous because nobody knows whether the first attempt landed.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .gl   { font-size: 11px; font-weight: 650; }
+    .trk  { stroke: var(--ink3); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .band { fill: var(--accentbg); }
+    .try  { fill: var(--accent); }
+    .stop { fill: var(--warn); }
+    .okl  { stroke: var(--ok); stroke-width: 3; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .gap  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .ui   { fill: var(--panel); stroke: var(--warn); stroke-width: 1.5; }
+    .bar  { fill: var(--ink3); }
+    .btn  { fill: var(--warn); }
+    .usr  { fill: var(--ink); }
+    .q    { fill: var(--warn); }
+    .qt   { fill: var(--onaccent); font-size: 14px; font-weight: 700; }
+  </style>
+
+  <!-- 1. wait and retry -->
+  <text class="ttl" x="20" y="54">wait and retry</text>
+  <rect class="band" x="92" y="88" width="276" height="26" rx="4"/>
+  <path class="trk" d="M100 101 H420"/>
+  <circle class="try"  cx="100" cy="101" r="6"/>
+  <circle class="stop" cx="180" cy="101" r="9"/>
+  <rect fill="var(--panel)" x="174" y="99" width="12" height="4" rx="2"/>
+  <circle class="try"  cx="260" cy="101" r="6"/>
+  <path class="okl" d="M332 100 l6 7 l12 -15"/>
+  <path class="gap" d="M180 82 V74 H260 V82"/>
+  <text class="cap" x="220" y="68" text-anchor="middle">50 ms</text>
+  <text class="cap" x="230" y="132" text-anchor="middle">the whole exchange inside 0.1 s</text>
+  <text class="gl"  x="378" y="105" fill="var(--ok)">one success</text>
+
+  <!-- 2. an error with a button on it -->
+  <text class="ttl" x="20" y="196">an error with a button on it</text>
+  <path class="trk" d="M100 240 H620"/>
+  <circle class="try"  cx="100" cy="240" r="6"/>
+  <circle class="stop" cx="180" cy="240" r="9"/>
+  <rect fill="var(--panel)" x="174" y="238" width="12" height="4" rx="2"/>
+
+  <rect class="ui" x="228" y="206" width="76" height="30" rx="5"/>
+  <rect class="bar" x="236" y="212" width="54" height="5" rx="2.5"/>
+  <rect class="btn" x="236" y="222" width="30" height="9" rx="4.5"/>
+  <path class="gap" d="M266 240 V236"/>
+
+  <circle class="usr" cx="400" cy="240" r="11"/>
+  <path class="gap" d="M304 262 V270 H496 V262"/>
+  <text class="cap" x="400" y="284" text-anchor="middle">seconds of the user&#8217;s attention, and a decision only they can make</text>
+
+  <circle class="try" cx="500" cy="240" r="6"/>
+  <circle class="q"   cx="580" cy="240" r="13"/>
+  <text class="qt" x="580" y="245" text-anchor="middle">?</text>
+  <text class="gl" x="600" y="214" fill="var(--warn)">did the first one land?</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464"
+     role="img" aria-labelledby="t d">
+  <title id="t">A majority repair beside a split vote, with the block and the re-check loop</title>
+  <desc id="d">On the left, a majority agrees: the minority copy is rewritten from it,
+    delete then insert, locally, under a lock the leader can see, and every divergence
+    puts the row under recovery whatever the table's configuration says. On the right, no
+    majority: three nodes hold one value and three another, so the row is blocked
+    cluster-wide, writes are refused with the dedicated SQL state, a critical alert is
+    filed, and the row is re-checked every minute until the copies agree. Below, why
+    blocking is the mechanism working, and the warning that a blocked row does not say
+    whether the cluster disagreed or the repair failed.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pnw  { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .na   { fill: var(--accent); }
+    .nbv  { fill: var(--warn); }
+    .nvt  { font-size: 12px; font-weight: 700; fill: var(--onaccent); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .loop { stroke: var(--warn); stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">THE PEERS THAT HOLD THE ROW VOTE - AND A ROW WITH NO MAJORITY IS NOT GUESSED</text>
+
+  <!-- a majority agrees -->
+  <rect class="pn" x="8" y="26" width="344" height="224" rx="5"/>
+  <text class="pt" x="20" y="48">a majority agrees</text>
+  <circle class="na" cx="48"  cy="80" r="14"/><text class="nvt" x="48"  y="85" text-anchor="middle">A</text>
+  <circle class="na" cx="102" cy="80" r="14"/><text class="nvt" x="102" y="85" text-anchor="middle">A</text>
+  <circle class="na" cx="156" cy="80" r="14"/><text class="nvt" x="156" y="85" text-anchor="middle">A</text>
+  <circle class="na" cx="210" cy="80" r="14"/><text class="nvt" x="210" y="85" text-anchor="middle">A</text>
+  <circle class="na" cx="264" cy="80" r="14"/><text class="nvt" x="264" y="85" text-anchor="middle">A</text>
+  <circle class="nbv" cx="318" cy="80" r="14"/><text class="nvt" x="318" y="85" text-anchor="middle">B</text>
+  <text class="lab" x="20" y="112">five hold one value, one holds another</text>
+
+  <rect class="bx" x="20" y="126" width="316" height="62" rx="4"/>
+  <text class="b" x="30" y="145">the minority copy is rewritten from it</text>
+  <text class="t" x="30" y="162">delete then insert, locally, under a lock the</text>
+  <text class="t" x="30" y="175">leader can see</text>
+
+  <text class="lab" x="20" y="208">Every divergence puts the row under recovery,</text>
+  <text class="lab" x="20" y="221">whatever the table's configuration says.</text>
+  <text class="lab" x="20" y="240">A table can turn off the looking, not the answer.</text>
+
+  <!-- no majority -->
+  <rect class="pnw" x="368" y="26" width="344" height="224" rx="5"/>
+  <text class="pt" x="380" y="48">no majority</text>
+  <circle class="na"  cx="408" cy="80" r="14"/><text class="nvt" x="408" y="85" text-anchor="middle">A</text>
+  <circle class="na"  cx="462" cy="80" r="14"/><text class="nvt" x="462" y="85" text-anchor="middle">A</text>
+  <circle class="na"  cx="516" cy="80" r="14"/><text class="nvt" x="516" y="85" text-anchor="middle">A</text>
+  <circle class="nbv" cx="570" cy="80" r="14"/><text class="nvt" x="570" y="85" text-anchor="middle">B</text>
+  <circle class="nbv" cx="624" cy="80" r="14"/><text class="nvt" x="624" y="85" text-anchor="middle">B</text>
+  <circle class="nbv" cx="678" cy="80" r="14"/><text class="nvt" x="678" y="85" text-anchor="middle">B</text>
+  <text class="labw" x="408" y="112">three against three on six nodes - the live check</text>
+
+  <rect class="note" x="398" y="126" width="298" height="76" rx="4"/>
+  <text class="bw" x="408" y="145">the row is blocked cluster-wide</text>
+  <text class="t" x="408" y="162">writes refused with the dedicated SQL</text>
+  <text class="t" x="408" y="175">state, filed as a critical alert, and</text>
+  <text class="t" x="408" y="188">released once the copies agree</text>
+
+  <path class="loop" d="M547 202 V222 H384 V92" marker-end="url(#a-w)"/>
+  <text class="labw" x="490" y="238" text-anchor="middle">re-checked every minute</text>
+
+  <rect class="bxh" x="8" y="264" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="283">Blocking a row is not a failure of the mechanism. It is the mechanism refusing to invent an answer.</text>
+  <text class="t" x="20" y="300">A cluster that guesses is a cluster that destroys the evidence an operator needs. The difference is bounded while it is</text>
+  <text class="t" x="20" y="313">open rather than resolved, and it is closed only when it can be closed honestly.</text>
+
+  <rect class="note" x="8" y="336" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="355">Blocked because the repair failed and blocked because the cluster disagreed look identical here.</text>
+  <text class="t" x="20" y="371">That is how a completely broken repair presented as a cluster doing its job for the product's whole life until then. Repair</text>
+  <text class="t" x="20" y="384">failure has no counter of its own; it is named in the project's notes as worth surfacing.</text>
+
+  <text class="cap" x="8" y="420">The three-against-three split on six nodes is the live check for the unrepairable case: two distinct values, no majority,</text>
+  <text class="cap" x="8" y="436">the row blocked for writes and filed as critical.</text>
+  <text class="cap" x="8" y="456">The five-to-one on the left is an illustration; the rule - a majority decides, and no majority blocks - is the chapter's.</text>
+</svg>

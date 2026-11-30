@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One row per class of table, and the one column that is never a trade</title>
+  <desc id="de">Five classes of table. Each has its own configuration, its own normal
+    latency and its own behaviour on the minority side of a partition. The last column, loss
+    of an acknowledged write, reads never for four of the five. Telemetry is the exception,
+    and its row says so.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .06em; }
+    .cls  { font-size: 12px; font-weight: 650; }
+    .cel  { font-size: 10.5px; fill: var(--ink2); }
+    .cfg  { font-size: 10.5px; fill: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .band { fill: var(--panel); }
+    .col  { fill: var(--accentbg); }
+    .nev  { font-size: 11.5px; font-weight: 700; fill: var(--ok); }
+    .exc  { font-size: 11.5px; font-weight: 700; fill: var(--warn); }
+    .sep  { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .okb  { fill: none; stroke: var(--ok); stroke-width: 2; }
+    .wb   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 2; }
+    .stop { fill: var(--warn); }
+    .okl  { stroke: var(--ok); stroke-width: 2.5; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .dash { stroke: var(--ink3); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- the column the whole figure is about -->
+  <rect class="col" x="556" y="30" width="150" height="250" rx="6"/>
+
+  <text class="hd" x="16"  y="44">CLASS</text>
+  <text class="hd" x="152" y="44">CONFIGURATION</text>
+  <text class="hd" x="300" y="44">NORMAL LATENCY</text>
+  <text class="hd" x="440" y="44">MINORITY SIDE</text>
+  <text class="hd" x="568" y="44">LOSS OF AN</text>
+  <text class="hd" x="568" y="56">ACKNOWLEDGED WRITE</text>
+
+  <rect class="band" x="10" y="68"  width="540" height="38" rx="5"/>
+  <rect class="band" x="10" y="154" width="540" height="38" rx="5"/>
+  <rect class="band" x="10" y="240" width="540" height="38" rx="5"/>
+
+  <!-- ledger -->
+  <text class="cls" x="16"  y="91">Ledger</text>
+  <text class="cel" x="152" y="91">two nodes confirm</text>
+  <text class="cel" x="300" y="91">single-digit ms</text>
+  <circle class="stop" cx="448" cy="87" r="7"/>
+  <rect fill="var(--panel)" x="443" y="85" width="10" height="4" rx="2"/>
+  <text class="cel" x="462" y="91">refused, visibly</text>
+  <text class="nev" x="568" y="92">never</text>
+
+  <!-- session, cart, presence -->
+  <text class="cls" x="16"  y="134">Session, cart, presence</text>
+  <text class="cfg" x="152" y="134">nodes=0</text>
+  <text class="cel" x="300" y="134">~2.6 ms measured</text>
+  <path class="okl" d="M442 133 l5 6 l9 -12"/>
+  <text class="cel" x="462" y="134">accepted; reads stale</text>
+  <text class="nev" x="568" y="135">never</text>
+
+  <!-- dictionary -->
+  <text class="cls" x="16"  y="177">Dictionary</text>
+  <text class="cel" x="152" y="177">half the cluster or more</text>
+  <text class="cel" x="300" y="177">~18 ms, monthly write</text>
+  <circle class="stop" cx="448" cy="173" r="7"/>
+  <rect fill="var(--panel)" x="443" y="171" width="10" height="4" rx="2"/>
+  <text class="cel" x="462" y="177">refused, visibly</text>
+  <text class="nev" x="568" y="178">never</text>
+
+  <!-- telemetry: the exception, and it is written down -->
+  <text class="cls" x="16"  y="220" fill="var(--warn)">Telemetry</text>
+  <text class="cel" x="152" y="220">asynchronous</text>
+  <text class="cel" x="300" y="220">sub-ms, backpressure refused</text>
+  <path class="okl" d="M442 219 l5 6 l9 -12"/>
+  <text class="cel" x="462" y="220">accepted; may drop</text>
+  <rect class="wb" x="560" y="202" width="142" height="40" rx="6"/>
+  <text class="exc" x="568" y="217">rows may be dropped,</text>
+  <text class="exc" x="568" y="231">by declaration</text>
+
+  <!-- analytical reads -->
+  <text class="cls" x="16"  y="263">Analytical reads</text>
+  <text class="cel" x="152" y="263">stabilised data</text>
+  <text class="cel" x="300" y="263">seconds to minutes, by design</text>
+  <path class="okl" d="M442 262 l5 6 l9 -12"/>
+  <text class="cel" x="462" y="263">served</text>
+  <path class="dash" d="M568 259 H588"/>
+</svg>

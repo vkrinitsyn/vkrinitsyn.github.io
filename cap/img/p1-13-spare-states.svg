@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" width="720" height="322"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Spare: three ways in, one way out, and the two thresholds that keep them apart</title>
+  <desc id="de">A full member and a Spare, with three arrows into the Spare state - a new
+    node while it copies, a member whose gap exceeded the whole budget, and an operator
+    parking it - and one arrow out, taken when the gap is back within half the budget and
+    the leader grants it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .st   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .sp   { fill: var(--panel); stroke: var(--ink2); stroke-width: 1.5; }
+    .chip { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .sn   { font-size: 12px; fill: var(--ink); font-weight: 650; }
+    .ss   { font-size: 9.5px; fill: var(--ink2); }
+    .bu   { font-size: 10px; fill: var(--ink); }
+    .dem  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .adm  { stroke: var(--ok); stroke-width: 2; fill: none; }
+    .inn  { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .dl   { font-size: 9.5px; fill: var(--warn); font-weight: 650; }
+    .al   { font-size: 9.5px; fill: var(--ok); font-weight: 650; }
+    .num  { fill: var(--ink2); }
+    .nn   { fill: var(--onaccent2); font-size: 9px; font-weight: 700; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ok)"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="ttl" x="24" y="28">One state, three ways in, one way out</text>
+
+  <rect class="st" x="40" y="104" width="170" height="72" rx="8"/>
+  <text class="sn" x="125" y="132" text-anchor="middle">a full member</text>
+  <text class="ss" x="125" y="150" text-anchor="middle">votes, and a write</text>
+  <text class="ss" x="125" y="163" text-anchor="middle">can wait for it</text>
+
+  <rect class="sp" x="470" y="58" width="230" height="146" rx="8"/>
+  <text class="sn" x="585" y="82" text-anchor="middle">Spare</text>
+  <text class="bu" x="490" y="104">has a row</text>
+  <text class="bu" x="490" y="122">is pinged</text>
+  <text class="bu" x="490" y="140">replicates</text>
+  <text class="bu" x="490" y="158">does not vote</text>
+  <text class="bu" x="490" y="176">is not waited for</text>
+  <text class="ss" x="585" y="194" text-anchor="middle">a member that is not counted for quorum</text>
+
+  <path class="dem" d="M214 118 H464" marker-end="url(#aw)"/>
+  <circle class="num" cx="236" cy="118" r="8"/><text class="nn" x="236" y="121" text-anchor="middle">2</text>
+  <text class="dl" x="350" y="110" text-anchor="middle">falling behind: its gap exceeded the whole budget</text>
+
+  <path class="adm" d="M464 160 H214" marker-end="url(#ag)"/>
+  <circle class="num" cx="442" cy="160" r="8"/><text class="nn" x="442" y="163" text-anchor="middle">4</text>
+  <text class="al" x="330" y="178" text-anchor="middle">catching up: its gap is within half the budget</text>
+  <text class="al" x="330" y="192" text-anchor="middle">and the leader grants it</text>
+
+  <rect class="chip" x="300" y="30" width="150" height="26" rx="5"/>
+  <text class="bu" x="375" y="47" text-anchor="middle">a new node, copying</text>
+  <circle class="num" cx="286" cy="43" r="8"/><text class="nn" x="286" y="46" text-anchor="middle">1</text>
+  <path class="inn" d="M454 43 H464 Q476 43 476 55 V62" marker-end="url(#an)"/>
+
+  <rect class="chip" x="300" y="222" width="150" height="26" rx="5"/>
+  <text class="bu" x="375" y="239" text-anchor="middle">an operator parks it</text>
+  <circle class="num" cx="286" cy="235" r="8"/><text class="nn" x="286" y="238" text-anchor="middle">3</text>
+  <path class="inn" d="M454 235 H464 Q476 235 476 223 V208" marker-end="url(#an)"/>
+
+  <text class="cap" x="24" y="272">There is no second path out, no partial state and no &#8220;almost caught up&#8221;. The two thresholds differ on purpose: a single one would</text>
+  <text class="cap" x="24" y="286">flap, and every transition changes the denominator a write is counted against. The gap between half and whole is how long a</text>
+  <text class="cap" x="24" y="300">node has to prove it is keeping up. A node that wants to park needs the leader&#8217;s grant, so a cluster cannot be talked down to</text>
+  <text class="cap" x="24" y="314">no quorum one polite request at a time.</text>
+</svg>

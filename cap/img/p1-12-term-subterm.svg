@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Terms as bands, subterms as ticks inside them, and why the two cannot share a scale</title>
+  <desc id="de">Three term bands on one timeline. Each is filled with subterm ticks so
+    dense that they read as solid, because a term lasts hours or weeks and subterms are
+    issued thousands per second. A magnified callout below shows a few milliseconds of one
+    band, where the individual subterms are separate marks. One band ends in an election;
+    the next ends because the term filled.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .band { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .bl   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .bk   { stroke: var(--ink2); stroke-width: 1.5; fill: none; }
+    .bkl  { font-size: 9.5px; fill: var(--ink2); }
+    .lens { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .cbox { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stk  { fill: var(--accent); }
+    .ct   { font-size: 9.5px; fill: var(--ink2); }
+    .rn   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .rt   { font-size: 10px; fill: var(--ink2); }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <pattern id="sub" width="2.5" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0 V10" stroke="var(--accent)" stroke-width="1.1" opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <text class="ttl" x="24" y="30">Two counters, at two very different rates</text>
+
+  <rect class="band" x="40"  y="70" width="256" height="40" rx="4"/>
+  <rect x="40"  y="70" width="256" height="40" fill="url(#sub)" stroke="none"/>
+  <rect class="band" x="302" y="70" width="256" height="40" rx="4"/>
+  <rect x="302" y="70" width="256" height="40" fill="url(#sub)" stroke="none"/>
+  <rect class="band" x="564" y="70" width="120" height="40" rx="4"/>
+  <rect x="564" y="70" width="120" height="40" fill="url(#sub)" stroke="none"/>
+
+  <text class="bl" x="168" y="128" text-anchor="middle">term 7</text>
+  <text class="bl" x="430" y="128" text-anchor="middle">term 8</text>
+  <text class="bl" x="624" y="128" text-anchor="middle">term 9</text>
+
+  <path class="bk" d="M299 62 V54"/>
+  <text class="bkl" x="299" y="48" text-anchor="middle">an election</text>
+  <path class="bk" d="M561 62 V54"/>
+  <text class="bkl" x="561" y="48" text-anchor="middle">the term filled: 131,070 subterms, no election and no change of leader</text>
+
+  <path class="lens" d="M404 112 L216 168 M416 112 L504 168"/>
+  <rect class="cbox" x="200" y="168" width="320" height="62" rx="5"/>
+  <rect class="stk" x="216" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="252" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="288" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="324" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="360" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="396" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="432" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="468" y="186" width="3" height="26" rx="1.5"/>
+  <rect class="stk" x="504" y="186" width="3" height="26" rx="1.5"/>
+  <text class="ct" x="360" y="224" text-anchor="middle">the same band, magnified: a few milliseconds, one tick per cluster transaction</text>
+
+  <path class="rule" d="M24 248 H696"/>
+  <text class="rn" x="24" y="270">term</text>
+  <text class="rt" x="96" y="270">increments on election</text>
+  <text class="rt" x="260" y="270">once per leader change</text>
+  <text class="rt" x="420" y="270">refuses a message whose authority has lapsed</text>
+  <text class="rn" x="24" y="290">subterm</text>
+  <text class="rt" x="96" y="290">increments per transaction</text>
+  <text class="rt" x="260" y="290">thousands per second</text>
+  <text class="rt" x="420" y="290">refuses a write that would apply out of order</text>
+
+  <text class="cap" x="24" y="320">A subterm is a cluster transaction. The pair - the term it was issued in, and the subterm inside that term - is the transaction&#8217;s name everywhere.</text>
+</svg>

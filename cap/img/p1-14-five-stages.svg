@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476"
+     role="img" aria-labelledby="t d">
+  <title id="t">The five stages of one write, across the five participants</title>
+  <desc id="d">A sequence diagram with five lifelines - origin backend, local daemon,
+    leader, party and remaining members. The first three stages (checkin, set_data and
+    the modify fan-out) sit in a band marked per statement and costing 11.34 ms; prepare
+    and complete sit in a band marked per transaction and costing 8.16 ms. A dashed
+    arrow afterwards carries committed row images to the remaining members, outside the
+    client's wait.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ht   { font-size: 11px; font-weight: 600; }
+    .ll   { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+    .band { fill: var(--panel); stroke: none; }
+    .bandb{ fill: none; stroke: var(--rule); stroke-width: 1; }
+    .ar   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .arb  { stroke: var(--ink2); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .arw  { stroke: var(--warn); stroke-width: 2.2; fill: none; }
+    .ag   { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    .st   { font-size: 11.5px; font-weight: 600; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .labw { font-size: 10px; fill: var(--warn); font-weight: 600; }
+    .n    { font-size: 9.5px; fill: var(--ink3); letter-spacing: .1em; }
+    .num  { font-size: 12px; font-weight: 700; fill: var(--accent); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .tick { stroke: var(--ink3); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="h-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="h-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+    <marker id="h-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <!-- lifeline headers -->
+  <g>
+    <rect class="hd" x="142" y="14" width="98" height="34" rx="4"/>
+    <text class="ht" x="191" y="30" text-anchor="middle">origin</text>
+    <text class="ht" x="191" y="42" text-anchor="middle">backend</text>
+
+    <rect class="hd" x="259" y="14" width="98" height="34" rx="4"/>
+    <text class="ht" x="308" y="30" text-anchor="middle">local daemon</text>
+    <text class="lab" x="308" y="42" text-anchor="middle">unix socket</text>
+
+    <rect class="hd" x="376" y="14" width="98" height="34" rx="4"/>
+    <text class="ht" x="425" y="30" text-anchor="middle">leader</text>
+    <text class="lab" x="425" y="42" text-anchor="middle">one number</text>
+
+    <rect class="hd" x="493" y="14" width="98" height="34" rx="4"/>
+    <text class="ht" x="542" y="30" text-anchor="middle">party</text>
+    <text class="lab" x="542" y="42" text-anchor="middle">all / half / none</text>
+
+    <rect class="hd" x="610" y="14" width="98" height="34" rx="4"/>
+    <text class="ht" x="659" y="30" text-anchor="middle">remaining</text>
+    <text class="ht" x="659" y="42" text-anchor="middle">members</text>
+  </g>
+
+  <!-- lifelines -->
+  <path class="ll" d="M191 48 V400 M308 48 V400 M425 48 V400 M542 48 V400 M659 48 V400"/>
+
+  <!-- band 1: per statement -->
+  <rect class="band" x="8" y="58" width="704" height="166" rx="5"/>
+  <rect class="bandb" x="8" y="58" width="704" height="166" rx="5"/>
+  <text class="n" x="18" y="73">PER STATEMENT</text>
+  <text class="num" x="702" y="74" text-anchor="end">11.34 ms</text>
+  <text class="lab" x="702" y="87" text-anchor="end">transaction still open; no COMMIT yet</text>
+
+  <!-- checkin -->
+  <text class="st" x="134" y="106" text-anchor="end">1  checkin</text>
+  <path class="ar" d="M191 102 H419" marker-end="url(#h-a)"/>
+  <text class="lab" x="305" y="96" text-anchor="middle">"about to write", and the rows' boundary</text>
+  <path class="arb" d="M425 120 H197" marker-end="url(#h-b)"/>
+  <text class="lab" x="311" y="134" text-anchor="middle">a subterm - or 40001 if the leader sees a collision</text>
+
+  <!-- set_data -->
+  <text class="st" x="134" y="162" text-anchor="end">2  set_data</text>
+  <path class="ar" d="M191 158 H302" marker-end="url(#h-a)"/>
+  <text class="lab" x="247" y="151" text-anchor="middle">row images</text>
+  <text class="lab" x="247" y="172" text-anchor="middle">local, cheap</text>
+
+  <!-- fan-out -->
+  <text class="st" x="134" y="200" text-anchor="end">3  modify fan-out</text>
+  <path class="arw" d="M308 196 H536" marker-end="url(#h-w)"/>
+  <text class="labw" x="422" y="189" text-anchor="middle">row images; each member applies synchronously and leaves its transaction open</text>
+  <text class="lab" x="542" y="210" text-anchor="middle">scales with party size and row count</text>
+
+  <!-- band 2: per transaction -->
+  <rect class="band" x="8" y="232" width="704" height="112" rx="5"/>
+  <rect class="bandb" x="8" y="232" width="704" height="112" rx="5"/>
+  <text class="n" x="18" y="247">PER TRANSACTION</text>
+  <text class="num" x="702" y="248" text-anchor="end">8.16 ms</text>
+  <text class="lab" x="702" y="261" text-anchor="end">the smaller half: the data is already sent and applied</text>
+
+  <!-- prepare -->
+  <text class="st" x="134" y="284" text-anchor="end">4  prepare</text>
+  <path class="ar" d="M191 280 H536" marker-end="url(#h-a)"/>
+  <text class="lab" x="364" y="274" text-anchor="middle">PREPARE TRANSACTION - ready, or refuse</text>
+
+  <!-- complete -->
+  <text class="st" x="134" y="320" text-anchor="end">5  complete</text>
+  <path class="ar" d="M191 316 H536" marker-end="url(#h-a)"/>
+  <text class="lab" x="364" y="310" text-anchor="middle">the outcome: commit or roll back the prepared transaction</text>
+  <text class="lab" x="364" y="332" text-anchor="middle">and the origin's own commit returns to the client</text>
+
+  <!-- the asynchronous tail -->
+  <path class="tick" d="M12 356 H712"/>
+  <text class="n" x="18" y="372">AFTER</text>
+  <path class="ag" d="M308 372 H653" marker-end="url(#h-g)"/>
+  <text class="lab" x="480" y="366" text-anchor="middle">committed row images, in subterm order</text>
+  <text class="lab" x="480" y="385" text-anchor="middle">afterwards - nothing the client waits for</text>
+
+  <!-- the honesty note -->
+  <text class="lab" x="12" y="408">The chapter names who takes part in each stage, not which process relays it: the arrows join participants, not sockets.</text>
+
+  <text class="cap" x="12" y="436">Two stages per statement, two per transaction - which is why cost scales with statement count, not with transaction count.</text>
+  <text class="cap" x="12" y="452">The 11.34 and 8.16 are the two halves of the 19.50 ms a two-statement transaction waits, remote leader, nodes=half, concurrency 1.</text>
+  <text class="cap" x="12" y="468">The leader appears once, for a number. The party appears three times, for the data.</text>
+</svg>

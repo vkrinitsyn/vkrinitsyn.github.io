@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Throughput against client count: the signature of a disjoint write set</title>
+  <desc id="de">Two lines on one axis of transactions per second against concurrent
+    clients. Under nodes=0 throughput climbs: three runs of 333 to 378 at one client, 496.8
+    at four, 577.8 at eight. Under nodes=half the same workload is flat: 52.4 to 54.3 at one
+    client, 60.9 at four, 57.2 at eight. The gap between the lines is shaded.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 11.5px; font-weight: 600; }
+    .val  { font-size: 11px; font-weight: 650; }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .tl   { font-size: 10px; fill: var(--ink2); }
+    .ax   { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .gap  { fill: var(--accentbg); }
+    .l0   { stroke: var(--accent); stroke-width: 2.5; fill: none;
+            stroke-linejoin: round; stroke-linecap: round; }
+    .lh   { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-dasharray: 7 5;
+            stroke-linejoin: round; stroke-linecap: round; }
+    .rng  { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .d0   { fill: var(--accent); }
+    .dh   { fill: none; stroke: var(--warn); stroke-width: 2; }
+  </style>
+
+  <!-- the gap between the two lines is the finding -->
+  <path class="gap" d="M120 165.1 L325.7 109.6 L600 78.5 L600 278.1 L325.7 276.7 L120 279.4 Z"/>
+
+  <!-- axes -->
+  <path class="ax" d="M112 70 V300 H600"/>
+  <path class="ax" d="M106 300 H112 M106 223.3 H112 M106 146.7 H112 M106 70 H112"/>
+  <text class="tl" x="102" y="304" text-anchor="end">0</text>
+  <text class="tl" x="102" y="227" text-anchor="end">200</text>
+  <text class="tl" x="102" y="150" text-anchor="end">400</text>
+  <text class="tl" x="102" y="74"  text-anchor="end">600</text>
+  <text class="tl" x="112" y="58"  text-anchor="middle">tps</text>
+  <path class="ax" d="M120 300 V306 M325.7 300 V306 M600 300 V306"/>
+  <text class="tl" x="120"   y="318" text-anchor="middle">1</text>
+  <text class="tl" x="325.7" y="318" text-anchor="middle">4</text>
+  <text class="tl" x="600"   y="318" text-anchor="middle">8</text>
+  <text class="tl" x="620"   y="318">clients</text>
+
+  <!-- nodes=0: climbs with concurrency -->
+  <path class="l0" d="M120 165.1 L325.7 109.6 L600 78.5"/>
+  <path class="rng" d="M114 155.1 H126 M120 155.1 V172.4 M114 172.4 H126"/>
+  <circle class="d0" cx="120"   cy="155.1" r="3"/>
+  <circle class="d0" cx="120"   cy="167.8" r="3"/>
+  <circle class="d0" cx="120"   cy="172.4" r="3"/>
+  <circle class="d0" cx="325.7" cy="109.6" r="4"/>
+  <circle class="d0" cx="600"   cy="78.5"  r="4"/>
+  <text class="val" x="132"   y="193">333 - 378, three runs</text>
+  <text class="val" x="325.7" y="100" text-anchor="middle">496.8</text>
+  <text class="val" x="600"   y="68"  text-anchor="middle">577.8</text>
+  <text class="mono" x="608" y="82" fill="var(--accent)">nodes=0</text>
+
+  <!-- nodes=half: flat, then slightly down -->
+  <path class="lh" d="M120 279.4 L325.7 276.7 L600 278.1"/>
+  <rect class="dh" x="116.5" y="275.9" width="7" height="7"/>
+  <rect class="dh" x="322.2" y="273.2" width="7" height="7"/>
+  <rect class="dh" x="596.5" y="274.6" width="7" height="7"/>
+  <text class="val" x="126"   y="295">52.4 - 54.3</text>
+  <text class="val" x="325.7" y="295" text-anchor="middle">60.9</text>
+  <text class="val" x="600"   y="295" text-anchor="middle">57.2</text>
+  <text class="mono" x="608" y="282" fill="var(--warn)">nodes=half</text>
+
+  <text class="sub" x="112" y="344">Per TFLOP the curve does not bend: 1,530 - 1,737 &#8594; 2,283 &#8594; 2,655 against a flat 250 &#8594; 280 &#8594; 263.</text>
+</svg>

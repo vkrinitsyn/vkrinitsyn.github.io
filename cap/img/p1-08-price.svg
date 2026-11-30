@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" width="720" height="374"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Write latency for four configurations of the 80/20 mix, with read latency on its own scale</title>
+  <desc id="de">Four horizontal bars of write latency per statement: plain local PostgreSQL
+    1.471 milliseconds, nodes=0 2.686, PostgreSQL synchronous replication with two standbys
+    4.366, and nodes=half 16.134. An inset at the top right shows the read latency of the
+    same four rows on a scale of its own, all of them under 0.2 milliseconds.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .cfg  { font-size: 11px; fill: var(--ink); }
+    .tps  { font-size: 9.5px; fill: var(--ink2); }
+    .bar  { fill: var(--accent); }
+    .bar2 { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .barw { fill: var(--warn); }
+    .val  { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .tag  { font-size: 10px; fill: var(--ink2); }
+    .inb  { font-size: 10px; fill: var(--onaccent); font-weight: 650; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .tk   { font-size: 9.5px; fill: var(--ink2); }
+    .ins  { font-size: 9.5px; fill: var(--ink2); }
+    .insv { font-size: 8.5px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="ttl" x="24" y="28">Write latency per statement</text>
+  <text class="sub" x="24" y="44">80/20 read/write mix at concurrency 1; three-node rig, 0.2176 TFLOP, 1 Gb/s, 0.75 ms round trip</text>
+
+  <!-- read latency, its own scale -->
+  <text class="ins" x="460" y="68">read latency, ms - the same four rows, on its own scale</text>
+  <rect class="bar"  x="460" y="75"  width="107" height="6"/>
+  <rect class="bar"  x="460" y="85"  width="53"  height="6"/>
+  <rect class="bar2" x="460" y="95"  width="137" height="6"/>
+  <rect class="barw" x="460" y="105" width="125" height="6"/>
+  <text class="insv" x="573" y="81">0.153</text>
+  <text class="insv" x="519" y="91">0.075</text>
+  <text class="insv" x="603" y="101">0.196</text>
+  <text class="insv" x="591" y="111">0.179</text>
+  <text class="insv" x="460" y="126">0.075 below plain PostgreSQL&#8217;s 0.153 is recorded, not explained.</text>
+
+  <!-- write latency -->
+  <text class="cfg" x="236" y="152" text-anchor="end">plain local PostgreSQL</text>
+  <text class="tps" x="236" y="166" text-anchor="end">2360.3 tps overall</text>
+  <rect class="bar" x="248" y="138" width="35.3" height="20" rx="2"/>
+  <text class="val" x="292" y="152">1.471 ms</text>
+  <text class="tag" x="348" y="152">no cluster trigger at all</text>
+
+  <text class="mono cfg" x="236" y="200" text-anchor="end">nodes=0</text>
+  <text class="tps" x="236" y="214" text-anchor="end">1509.3 tps - the near side</text>
+  <rect class="bar" x="248" y="186" width="64.5" height="20" rx="2"/>
+  <text class="val" x="321" y="200">2.686 ms</text>
+  <text class="tag" x="377" y="200">staying on the near side of the line</text>
+
+  <text class="cfg" x="236" y="248" text-anchor="end">PostgreSQL sync replication</text>
+  <text class="tps" x="236" y="262" text-anchor="end">932.7 tps - 2 standbys</text>
+  <rect class="bar2" x="248" y="234" width="104.8" height="20" rx="2"/>
+  <text class="val" x="361" y="248">4.366 ms</text>
+  <text class="tag" x="417" y="248">PostgreSQL&#8217;s own mechanism, for comparison</text>
+
+  <text class="mono cfg" x="236" y="296" text-anchor="end">nodes=half</text>
+  <text class="tps" x="236" y="310" text-anchor="end">263.2 tps - the far side</text>
+  <rect class="barw" x="248" y="282" width="387.2" height="20" rx="2"/>
+  <text class="inb" x="258" y="296">crossing the line - six times the write</text>
+  <text class="val" x="643" y="296">16.134 ms</text>
+
+  <path class="ax" d="M248 314 H635.2 M248 314 V320 M368 314 V320 M488 314 V320 M608 314 V320"/>
+  <text class="tk" x="248" y="331" text-anchor="middle">0</text>
+  <text class="tk" x="368" y="331" text-anchor="middle">5</text>
+  <text class="tk" x="488" y="331" text-anchor="middle">10</text>
+  <text class="tk" x="608" y="331" text-anchor="middle">15 ms</text>
+
+  <text class="cap" x="24" y="354">Crossing the line costs six times the write latency, and overall throughput falls from 1509 to 263 tps - a factor of 5.7.</text>
+  <text class="cap" x="24" y="368">The near-side configuration is faster than PostgreSQL&#8217;s own synchronous replication on the same hardware.</text>
+</svg>

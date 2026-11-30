@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Four severe findings, and all of them on the same side of the same disagreement</title>
+  <desc id="de">A two-by-two. One axis is whether the database still holds the prepared
+    transaction; the other is what the record of its fate says. Findings 20, 25 and 26 land
+    where the database still holds it and the record says it is settled. Finding 22 lands
+    where the database still holds it and no record exists. The whole right-hand column,
+    where the database no longer holds it, is empty.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .q    { fill: none; stroke: var(--rule); stroke-width: 1.25; }
+    .qbad { fill: var(--warnbg); }
+    .qmid { fill: var(--panel); }
+    .ax   { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .al   { font-size: 11px; font-weight: 650; }
+    .ag   { font-size: 11px; font-weight: 650; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .fin  { fill: var(--warn); }
+    .fn   { fill: var(--onaccent2); font-size: 12px; font-weight: 700; }
+    .fc   { font-size: 10.5px; fill: var(--ink); }
+    .emp  { font-size: 11px; fill: var(--ink3); font-style: italic; }
+    .fix  { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+  </style>
+
+  <rect class="qbad" x="142" y="62"  width="310" height="120"/>
+  <rect class="qmid" x="142" y="182" width="310" height="120"/>
+  <rect class="q" x="142" y="62"  width="310" height="120"/>
+  <rect class="q" x="452" y="62"  width="248" height="120"/>
+  <rect class="q" x="142" y="182" width="310" height="120"/>
+  <rect class="q" x="452" y="182" width="248" height="120"/>
+  <path class="ax" d="M142 62 V302 M142 302 H700 M452 62 V302 M142 182 H700"/>
+
+  <!-- findings 20, 25, 26: the database holds it and the record says otherwise -->
+  <circle class="fin" cx="168" cy="88" r="13"/><text class="fn" x="168" y="93" text-anchor="middle">20</text>
+  <text class="fc" x="188" y="92">the rollback was recorded and never applied</text>
+  <circle class="fin" cx="168" cy="124" r="13"/><text class="fn" x="168" y="129" text-anchor="middle">25</text>
+  <text class="fc" x="188" y="128">the rollback was remembered, not performed</text>
+  <circle class="fin" cx="168" cy="160" r="13"/><text class="fn" x="168" y="165" text-anchor="middle">26</text>
+  <text class="fc" x="188" y="164">marked committed; never committed</text>
+
+  <!-- finding 22: the database holds it and nothing was written down -->
+  <circle class="fin" cx="168" cy="216" r="13"/><text class="fn" x="168" y="221" text-anchor="middle">22</text>
+  <text class="fc" x="188" y="220">prepared, with no record of its subterm</text>
+
+  <text class="emp" x="576" y="128" text-anchor="middle">where all four were supposed to end up</text>
+  <text class="emp" x="576" y="248" text-anchor="middle">nothing happened, and nothing claims it did</text>
+
+  <!-- axes, in the chapter&#8217;s own terms -->
+  <text class="al" x="297" y="326" text-anchor="middle">the database still holds the prepared transaction</text>
+  <text class="ag" x="576" y="326" text-anchor="middle">the database does not hold it</text>
+  <text class="al" transform="rotate(-90 132 122)" x="132" y="122" text-anchor="middle">the record says it is settled</text>
+  <text class="ag" transform="rotate(-90 132 242)" x="132" y="242" text-anchor="middle">no record of it</text>
+
+  <text class="fix" x="142" y="356">Every fix is the same correction: reconcile the decision with the transaction&#8217;s actual state, by name,</text>
+  <text class="fix" x="142" y="370">against the database - not with a process&#8217;s memory of it, and not with a record written separately.</text>
+</svg>

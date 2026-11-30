@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" width="720" height="442"
+     role="img" aria-labelledby="t d">
+  <title id="t">The unary path and the single stream, with the blocked operation and the ones behind it</title>
+  <desc id="d">Two panels. On the left, the unary path: five independent per-operation
+    calls from leader to follower, one of which stalls while the other four complete. On
+    the right, one long-lived stream per peer: the same five operations in one ordered
+    queue, where the stalled apply blocks every operation behind it. Below, what the
+    single stream produced under back-to-back load - ten apply failures in a row, the
+    follower at zero rows, and the node wedged at thirty transactions - and the conclusion
+    the design recorded: it is worse than the unary path, not better.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ok   { stroke: var(--ok); stroke-width: 2; fill: none; }
+    .stall{ stroke: var(--warn); stroke-width: 2.4; fill: none; }
+    .op   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .opw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.4; }
+    .opd  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; }
+    .on   { font-size: 10px; font-weight: 600; }
+    .ong  { font-size: 10px; font-weight: 600; fill: var(--ink3); }
+    .onw  { font-size: 10px; font-weight: 600; fill: var(--warn); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .labo { font-size: 9.5px; fill: var(--ok); font-weight: 600; }
+    .xm   { stroke: var(--warn); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .cnt  { font-size: 15px; font-weight: 700; fill: var(--warn); }
+    .cl   { font-size: 9px; fill: var(--warn); letter-spacing: .06em; }
+  </style>
+  <defs>
+    <marker id="s-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ok)"/></marker>
+    <marker id="s-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">THE SAME FIVE OPERATIONS, TWO TRANSPORTS</text>
+
+  <!-- left: unary -->
+  <rect class="pn" x="8" y="26" width="344" height="200" rx="5"/>
+  <text class="pt" x="20" y="46">the unary path - one call per operation</text>
+  <text class="lab" x="20" y="61">shipped, and the default</text>
+
+  <rect class="bx" x="20" y="72" width="74" height="132" rx="4"/>
+  <text class="on" x="57" y="142" text-anchor="middle">leader</text>
+  <rect class="bx" x="266" y="72" width="74" height="132" rx="4"/>
+  <text class="on" x="303" y="142" text-anchor="middle">follower</text>
+
+  <path class="ok"    d="M96 86  H260" marker-end="url(#s-o)"/>
+  <path class="ok"    d="M96 110 H260" marker-end="url(#s-o)"/>
+  <path class="stall" d="M96 134 H200"/>
+  <path class="xm"    d="M202 128 L214 140 M202 140 L214 128"/>
+  <path class="ok"    d="M96 166 H260" marker-end="url(#s-o)"/>
+  <path class="ok"    d="M96 190 H260" marker-end="url(#s-o)"/>
+  <text class="labw" x="110" y="152">op 3 stalls</text>
+  <text class="labo" x="226" y="76">the other four arrive</text>
+  <text class="lab" x="20" y="220">Independent per-operation tasks fail independently.</text>
+
+  <!-- right: one stream -->
+  <rect class="pn" x="368" y="26" width="344" height="200" rx="5"/>
+  <text class="pt" x="380" y="46">one long-lived stream per peer</text>
+  <text class="lab" x="380" y="61">in the tree, gated off</text>
+
+  <rect class="bx" x="380" y="72" width="60" height="132" rx="4"/>
+  <text class="on" x="410" y="142" text-anchor="middle">leader</text>
+  <rect class="bx" x="640" y="72" width="60" height="132" rx="4"/>
+  <text class="on" x="670" y="142" text-anchor="middle">follower</text>
+
+  <path class="stall" d="M442 138 H630" marker-end="url(#s-w)"/>
+  <rect class="opw" x="596" y="124" width="30" height="28" rx="3"/>
+  <text class="onw" x="611" y="143" text-anchor="middle">1</text>
+  <rect class="opd" x="562" y="124" width="30" height="28" rx="3"/>
+  <text class="ong" x="577" y="143" text-anchor="middle">2</text>
+  <rect class="opd" x="528" y="124" width="30" height="28" rx="3"/>
+  <text class="ong" x="543" y="143" text-anchor="middle">3</text>
+  <rect class="opd" x="494" y="124" width="30" height="28" rx="3"/>
+  <text class="ong" x="509" y="143" text-anchor="middle">4</text>
+  <rect class="opd" x="460" y="124" width="30" height="28" rx="3"/>
+  <text class="ong" x="475" y="143" text-anchor="middle">5</text>
+
+  <text class="labw" x="611" y="116" text-anchor="middle">this apply stalls</text>
+  <text class="lab"  x="518" y="100" text-anchor="middle">and these cannot pass it</text>
+  <text class="lab"  x="518" y="172" text-anchor="middle">every operation behind it timed out</text>
+  <text class="lab" x="380" y="220">One ordered stream, one task, one place to get stuck.</text>
+
+  <!-- what it produced -->
+  <text class="h" x="8" y="250">WHAT IT PRODUCED UNDER BACK-TO-BACK LOAD</text>
+  <rect class="note" x="8" y="258" width="168" height="48" rx="4"/>
+  <text class="cnt" x="92" y="282" text-anchor="middle">10</text>
+  <text class="cl"  x="92" y="298" text-anchor="middle">APPLY FAILURES IN A ROW</text>
+
+  <rect class="note" x="186" y="258" width="168" height="48" rx="4"/>
+  <text class="cnt" x="270" y="282" text-anchor="middle">0</text>
+  <text class="cl"  x="270" y="298" text-anchor="middle">ROWS ON THE FOLLOWER</text>
+
+  <rect class="note" x="364" y="258" width="168" height="48" rx="4"/>
+  <text class="cnt" x="448" y="282" text-anchor="middle">30</text>
+  <text class="cl"  x="448" y="298" text-anchor="middle">TRANSACTIONS, THEN WEDGED</text>
+
+  <rect class="note" x="542" y="258" width="170" height="48" rx="4"/>
+  <text class="cnt" x="627" y="282" text-anchor="middle">DIVERGED</text>
+  <text class="cl"  x="627" y="298" text-anchor="middle">UNDER LOAD - SERIAL WAS FINE</text>
+
+  <rect class="bx" x="8" y="318" width="704" height="58" rx="4"/>
+  <text class="b" x="20" y="337">Worse than the unary path, not better.</text>
+  <text class="t" x="20" y="353">A single ordered stream converts the receiver's own serialization into explicit head-of-line blocking, while independent</text>
+  <text class="t" x="20" y="366">per-operation tasks at least fail independently. It stays in the tree, gated off.</text>
+
+  <text class="cap" x="8" y="398">The apply stalled on the same serialized bottleneck chapter 14 measured on the local socket. When 96% of a local call is spent inside</text>
+  <text class="cap" x="8" y="414">the client library and the receiver applies serially, the wire protocol is not the constraint, and optimising it can remove the</text>
+  <text class="cap" x="8" y="430">accidental parallelism that was covering for the real bottleneck. One-phase commit is also present, also off, with no published numbers.</text>
+</svg>

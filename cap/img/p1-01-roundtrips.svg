@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Round-trip accounting: one segment per sequential hop, and what a faster network would buy</title>
+  <desc id="de">Above: three configurations as stacked bars. PostgreSQL synchronous
+    replication to two standbys is one hop and 4.15 milliseconds, and the report does not
+    decompose it. The eventual configuration is two hops and 8.29 milliseconds. Synchronous
+    two-phase commit is six hops and 23.6 milliseconds. Each hop is drawn as 0.76
+    milliseconds of wire, hatched, plus 0.70 milliseconds of async stack, solid. Below: the
+    same hop under three networks. The wire shrinks to nothing and the async stack does not
+    move, which is the ceiling on what a network purchase can return.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --wire:#1f6fb2; --wirebg:#e8f1f9; --async:#4f88b5; --rest:#ccd6e0;
+          --badgeink:#ffffff; --rule:#c9d1da; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --wire:#78b7e9; --wirebg:#152a3b; --async:#3d6c96; --rest:#262d35;
+            --badgeink:#10151a; --rule:#39414a; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .name { font-size: 12.5px; }
+    .note { font-size: 10.5px; fill: var(--ink2); }
+    .val  { font-size: 12.5px; font-weight: 650; }
+    .seg  { font-size: 10px; font-weight: 600; }
+    .lgd  { font-size: 10.5px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); letter-spacing: .12em; font-weight: 600; }
+    .rest { fill: var(--rest); }
+    .asy  { fill: var(--async); }
+    .wir  { fill: url(#hatch); }
+    .edge { stroke: var(--wire); stroke-width: .75; fill: none; }
+    .brk  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .badge{ fill: var(--ink); }
+    .bn   { fill: var(--badgeink); font-size: 13px; font-weight: 700; }
+  </style>
+
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"
+             patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--wirebg)"/>
+      <path d="M0 0 V6" stroke="var(--wire)" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+
+  <!-- legend -->
+  <rect class="wir"  x="206" y="44" width="20" height="13"/>
+  <rect class="edge" x="206" y="44" width="20" height="13"/>
+  <text class="lgd" x="231" y="54">wire, by ICMP &#183; 0.76 ms &#183; 52%</text>
+  <rect class="asy" x="396" y="44" width="20" height="13"/>
+  <text class="lgd" x="421" y="54">async stack &#183; 0.70 ms &#183; 48%</text>
+  <rect class="rest" x="570" y="44" width="20" height="13"/>
+  <text class="lgd" x="595" y="54">the rest of it</text>
+
+  <!-- ============ row A: the baseline, one hop, not decomposed ============ -->
+  <text class="name" x="164" y="88"  text-anchor="end">PostgreSQL</text>
+  <text class="note" x="164" y="102" text-anchor="end">sync, 2 standbys</text>
+  <circle class="badge" cx="186" cy="92" r="13"/>
+  <text class="bn" x="186" y="97" text-anchor="middle">1</text>
+  <rect class="rest" x="206" y="80" width="74.7" height="24"/>
+  <text class="val" x="289" y="97">4.15 ms</text>
+  <text class="note" x="206" y="120">one hop, and to both standbys in parallel &#183; the report does not decompose it</text>
+
+  <!-- ============ row B: eventual, two hops ============ -->
+  <text class="name" x="164" y="155" text-anchor="end">yt, eventual</text>
+  <circle class="badge" cx="186" cy="150" r="13"/>
+  <text class="bn" x="186" y="155" text-anchor="middle">2</text>
+  <rect class="rest" x="258.6" y="138" width="96.6" height="24"/>
+  <rect class="wir"  x="206"    y="138" width="13.68" height="24"/>
+  <rect class="asy"  x="219.68" y="138" width="12.6"  height="24"/>
+  <rect class="wir"  x="232.28" y="138" width="13.68" height="24"/>
+  <rect class="asy"  x="245.96" y="138" width="12.6"  height="24"/>
+  <text class="val" x="363" y="155">8.29 ms</text>
+  <path class="brk" d="M206 167 V172 H258.6 V167"/>
+  <text class="note" x="264" y="176">2 x 1.46 = 2.92 ms predicted, 2.96 ms measured &#183; 34% of the transaction</text>
+
+  <!-- ============ row C: synchronous 2PC, six hops ============ -->
+  <text class="name" x="164" y="213" text-anchor="end">yt, synchronous 2PC</text>
+  <circle class="badge" cx="186" cy="208" r="13"/>
+  <text class="bn" x="186" y="213" text-anchor="middle">6</text>
+  <rect class="rest" x="363.7" y="196" width="267.1" height="24"/>
+  <rect class="wir" x="206"    y="196" width="13.68" height="24"/><rect class="asy" x="219.68" y="196" width="12.6" height="24"/>
+  <rect class="wir" x="232.28" y="196" width="13.68" height="24"/><rect class="asy" x="245.96" y="196" width="12.6" height="24"/>
+  <rect class="wir" x="258.56" y="196" width="13.68" height="24"/><rect class="asy" x="272.24" y="196" width="12.6" height="24"/>
+  <rect class="wir" x="284.84" y="196" width="13.68" height="24"/><rect class="asy" x="298.52" y="196" width="12.6" height="24"/>
+  <rect class="wir" x="311.12" y="196" width="13.68" height="24"/><rect class="asy" x="324.80" y="196" width="12.6" height="24"/>
+  <rect class="wir" x="337.40" y="196" width="13.68" height="24"/><rect class="asy" x="351.08" y="196" width="12.6" height="24"/>
+  <text class="val" x="639" y="213">23.6 ms</text>
+  <path class="brk" d="M206 225 V230 H363.7 V225"/>
+  <text class="note" x="370" y="234">6 x 1.46 = 8.76 ms predicted, 8.30 ms measured &#183; 34% of the transaction</text>
+
+  <path class="rule" d="M206 258 H690"/>
+
+  <!-- ============ the same hop under three networks ============ -->
+  <text class="hd" x="206" y="282">ONE HOP, THREE NETWORKS</text>
+
+  <text class="note" x="194" y="316" text-anchor="end">this lab, as measured</text>
+  <rect class="wir"  x="206"   y="302" width="197.6" height="22"/>
+  <rect class="edge" x="206"   y="302" width="197.6" height="22"/>
+  <rect class="asy"  x="403.6" y="302" width="182"   height="22"/>
+  <text class="seg" x="304"   y="317" text-anchor="middle">0.76</text>
+  <text class="seg" x="494.6" y="317" text-anchor="middle" fill="#ffffff">0.70</text>
+  <text class="val" x="600" y="317">23.6 ms</text>
+
+  <text class="note" x="194" y="354" text-anchor="end">a healthy gigabit LAN</text>
+  <rect class="wir"  x="206" y="340" width="39"  height="22"/>
+  <rect class="edge" x="206" y="340" width="39"  height="22"/>
+  <rect class="asy"  x="245" y="340" width="182" height="22"/>
+  <text class="seg" x="225.5" y="334" text-anchor="middle">0.15</text>
+  <text class="seg" x="336"   y="355" text-anchor="middle" fill="#ffffff">0.70</text>
+  <text class="val" x="600" y="355">~20 ms</text>
+  <text class="note" x="660" y="355">&#8722;15%</text>
+
+  <text class="note" x="194" y="392" text-anchor="end">the wire removed entirely</text>
+  
+  <rect class="asy" x="206" y="378" width="182" height="22"/>
+  <text class="seg" x="297" y="393" text-anchor="middle" fill="#ffffff">0.70</text>
+  <text class="val" x="600" y="393">~19 ms</text>
+  <text class="note" x="660" y="393">&#8722;19%</text>
+
+  <text class="note" x="206" y="420">The solid block never moves: 48% of every hop is this process&#8217;s own async stack.</text>
+</svg>

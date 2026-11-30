@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396"
+     role="img" aria-labelledby="t d">
+  <title id="t">Three layouts were designed; one is built</title>
+  <desc id="d">Three panels. A flat tag - a label used to scope rows, with one election and
+    one term - is shipped. A sub-cluster with a relay, where nodes share a zone and one of
+    them relays for the group but there is still one election, is not built. A zone that
+    is its own cluster, with its own term, its own leader and parent and child edges, is
+    not built either: the owner's ruling is that a node needing its own leader and terms
+    is a neighbour cluster, not a zone inside this one, which is what chapter 26's linked
+    clusters became.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 4; }
+    .pnb  { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .ptg  { font-size: 11.5px; font-weight: 700; fill: var(--ink3); }
+    .tag  { fill: var(--ok); }
+    .tagg { fill: var(--rest); }
+    .tagt { font-size: 9px; font-weight: 700; fill: var(--onaccent); letter-spacing: .08em; }
+    .taggt{ font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .08em; }
+    .nd   { fill: var(--accent); }
+    .ndg  { fill: none; stroke: var(--ink3); stroke-width: 1.2; }
+    .ldr  { fill: var(--warn); }
+    .ldt  { font-size: 9px; font-weight: 700; fill: var(--onaccent); }
+    .zn   { fill: none; stroke: var(--accent2); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .zng  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .lnk  { stroke: var(--accent2); stroke-width: 1.6; fill: none; }
+    .lnkg { stroke: var(--ink3); stroke-width: 1.4; fill: none; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labg { font-size: 9.5px; fill: var(--ink3); }
+    .nl   { font-size: 8px; fill: var(--ink3); letter-spacing: .06em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">THREE WAYS A ZONE COULD RELATE TO THE CLUSTER</text>
+
+  <!-- 1: flat tag, shipped -->
+  <rect class="pnb" x="8" y="26" width="228" height="198" rx="5"/>
+  <rect class="tag" x="20" y="38" width="62" height="16" rx="8"/>
+  <text class="tagt" x="51" y="50" text-anchor="middle">SHIPPED</text>
+  <text class="pt" x="20" y="76">a flat tag</text>
+  <text class="lab" x="20" y="92">a label used to scope rows</text>
+
+  <rect class="zn" x="20" y="104" width="94" height="52" rx="5"/>
+  <text class="nl" x="67" y="118" text-anchor="middle">ZONE WEST</text>
+  <circle class="nd" cx="48" cy="138" r="9"/>
+  <circle class="ldr" cx="86" cy="138" r="9"/>
+  <text class="ldt" x="86" y="141" text-anchor="middle">L</text>
+  <rect class="zn" x="124" y="104" width="100" height="52" rx="5"/>
+  <text class="nl" x="174" y="118" text-anchor="middle">ZONE EAST</text>
+  <circle class="nd" cx="155" cy="138" r="9"/>
+  <circle class="nd" cx="193" cy="138" r="9"/>
+
+  <text class="lab" x="20" y="180">One election, one term, one leader -</text>
+  <text class="lab" x="20" y="193">marked L here - for the whole cluster.</text>
+  <text class="lab" x="20" y="206">The zones only scope rows.</text>
+  <text class="lab" x="20" y="219">It is the cheapest of the three, on purpose.</text>
+
+  <!-- 2: sub-cluster with a relay, not built -->
+  <rect class="pn" x="246" y="26" width="228" height="198" rx="5"/>
+  <rect class="tagg" x="258" y="38" width="76" height="16" rx="8"/>
+  <text class="taggt" x="296" y="50" text-anchor="middle">NOT BUILT</text>
+  <text class="ptg" x="258" y="76">a sub-cluster with a relay</text>
+  <text class="labg" x="258" y="92">one node relays for the group</text>
+
+  <rect class="zng" x="258" y="104" width="94" height="52" rx="5"/>
+  <text class="nl" x="305" y="118" text-anchor="middle">ZONE WEST</text>
+  <circle class="ndg" cx="286" cy="138" r="9"/>
+  <circle class="ndg" cx="324" cy="138" r="9"/>
+  <rect class="zng" x="362" y="104" width="100" height="52" rx="5"/>
+  <text class="nl" x="412" y="118" text-anchor="middle">ZONE EAST</text>
+  <circle class="ndg" cx="393" cy="138" r="9"/>
+  <circle class="ndg" cx="431" cy="138" r="9"/>
+  <path class="lnkg" d="M333 138 H384"/>
+  <text class="labg" x="358" y="132" text-anchor="middle">relay</text>
+
+  <text class="labg" x="258" y="180">Nodes share a zone and one of them</text>
+  <text class="labg" x="258" y="193">relays for the group - but there is still</text>
+  <text class="labg" x="258" y="206">one election for the whole cluster.</text>
+
+  <!-- 3: a zone that is its own cluster, not built -->
+  <rect class="pn" x="484" y="26" width="228" height="198" rx="5"/>
+  <rect class="tagg" x="496" y="38" width="76" height="16" rx="8"/>
+  <text class="taggt" x="534" y="50" text-anchor="middle">NOT BUILT</text>
+  <text class="ptg" x="496" y="76">a zone that is its own cluster</text>
+  <text class="labg" x="496" y="92">its own term, its own leader</text>
+
+  <rect class="zng" x="496" y="104" width="94" height="52" rx="5"/>
+  <text class="nl" x="543" y="118" text-anchor="middle">CLUSTER A</text>
+  <circle class="ndg" cx="524" cy="138" r="9"/>
+  <circle class="ndg" cx="562" cy="138" r="9"/>
+  <rect class="zng" x="600" y="104" width="100" height="52" rx="5"/>
+  <text class="nl" x="650" y="118" text-anchor="middle">CLUSTER B</text>
+  <circle class="ndg" cx="631" cy="138" r="9"/>
+  <circle class="ndg" cx="669" cy="138" r="9"/>
+  <path class="lnkg" d="M571 138 H622"/>
+  <text class="labg" x="596" y="132" text-anchor="middle">parent</text>
+
+  <text class="labg" x="496" y="180">A real per-zone sub-cluster needs its own</text>
+  <text class="labg" x="496" y="193">term counter and its own leader triad,</text>
+  <text class="labg" x="496" y="206">with parent and child edges.</text>
+
+  <!-- the ruling -->
+  <rect class="bx" x="8" y="238" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="257">The owner's ruling: a node that needs its own leader and terms is a neighbour cluster, not a zone inside this one.</text>
+  <text class="t" x="20" y="274">That decision is what chapter 26 became - linked clusters, each with its own consensus, joined by a relay rather than nested</text>
+  <text class="t" x="20" y="287">inside one election. The two unbuilt layouts are not prerequisites for anything in this part.</text>
+
+  <text class="cap" x="8" y="322">A node may still take a lease on a shard's subterms and issue them as a holder. That is chapter 18's lease, and it is not a</text>
+  <text class="cap" x="8" y="338">leadership: the numbers were granted by the one leader, and they go back to it.</text>
+  <text class="cap" x="8" y="358">The shipped layout is the one that covers the cases this chapter is about: configuration flowing down and not coming back,</text>
+  <text class="cap" x="8" y="374">big tables that do not climb, and a zone that owns its users' rows.</text>
+  <text class="cap" x="8" y="394">Four nodes are drawn per layout as an illustration; nothing here depends on that count.</text>
+</svg>

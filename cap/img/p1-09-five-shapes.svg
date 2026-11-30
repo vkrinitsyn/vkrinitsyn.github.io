@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" width="720" height="428"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Five shapes the bill takes: what the business sees, what the data shows, who pays</title>
+  <desc id="de">Five bands, one per failure: a double booking, an oversell, a second
+    account on one address, the acknowledged write that is gone, and the operation that
+    never returns. Each band carries what the business sees, what the data shows, and who
+    receives the bill. The fourth band is marked apart, because it is the one with no
+    symptom.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .band { fill: var(--panel); }
+    .bandw{ fill: var(--warn); fill-opacity: .10; }
+    .edge { fill: var(--warn); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .06em; }
+    .nm   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .tx   { font-size: 10px; fill: var(--ink2); }
+    .sep  { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="34"  y="34">WHAT THE BUSINESS SEES</text>
+  <text class="hd" x="296" y="34">WHAT THE DATA SHOWS</text>
+  <text class="hd" x="536" y="34">WHO PAYS</text>
+
+  <rect class="band"  x="16" y="44"  width="688" height="56" rx="5"/>
+  <rect class="band"  x="16" y="104" width="688" height="56" rx="5"/>
+  <rect class="band"  x="16" y="164" width="688" height="56" rx="5"/>
+  <rect class="bandw" x="16" y="224" width="688" height="56" rx="5"/>
+  <rect class="edge"  x="16" y="224" width="4"   height="56" rx="2"/>
+  <rect class="band"  x="16" y="284" width="688" height="56" rx="5"/>
+  <path class="sep" d="M284 44 V100 M284 104 V160 M284 164 V220 M284 224 V280 M284 284 V340"/>
+  <path class="sep" d="M524 44 V100 M524 104 V160 M524 164 V220 M524 224 V280 M524 284 V340"/>
+
+  <text class="nm" x="34"  y="64">a double booking</text>
+  <text class="tx" x="34"  y="80">two customers hold one room, one seat,</text>
+  <text class="tx" x="34"  y="93">one slot</text>
+  <text class="tx" x="296" y="68">two rows, both valid, both committed,</text>
+  <text class="tx" x="296" y="81">neither one wrong on its own</text>
+  <text class="tx" x="536" y="68">support, then whoever is</text>
+  <text class="tx" x="536" y="81">compensated</text>
+
+  <text class="nm" x="34"  y="124">an oversell</text>
+  <text class="tx" x="34"  y="140">more units sold than exist</text>
+  <text class="tx" x="296" y="128">a quantity that went negative, or orders</text>
+  <text class="tx" x="296" y="141">exceeding stock</text>
+  <text class="tx" x="536" y="128">fulfilment and finance</text>
+
+  <text class="nm" x="34"  y="184">a second account on one address</text>
+  <text class="tx" x="34"  y="200">the uniqueness that was supposed to be</text>
+  <text class="tx" x="34"  y="213">a uniqueness</text>
+  <text class="tx" x="296" y="188">two rows with the same key, both</text>
+  <text class="tx" x="296" y="201">referenced, so neither can be deleted</text>
+  <text class="tx" x="536" y="188">the user, then whoever merges</text>
+  <text class="tx" x="536" y="201">two histories by hand</text>
+
+  <text class="nm" x="34"  y="244">the acknowledged write that is gone</text>
+  <text class="tx" x="34"  y="260">a receipt was issued and there is no row</text>
+  <text class="tx" x="296" y="248">nothing. No error, no log line, no anomaly</text>
+  <text class="tx" x="296" y="261">to query for - only a user with evidence</text>
+  <text class="tx" x="536" y="248">the business, and it cannot</text>
+  <text class="tx" x="536" y="261">count how often this happened</text>
+
+  <text class="nm" x="34"  y="304">the operation that never returns</text>
+  <text class="tx" x="34"  y="320">a screen that hangs, a row nobody can touch</text>
+  <text class="tx" x="296" y="308">a transaction left prepared, its rows</text>
+  <text class="tx" x="296" y="321">locked, no decision recorded</text>
+  <text class="tx" x="536" y="308">everyone queued behind that row;</text>
+  <text class="tx" x="536" y="321">charged as availability</text>
+
+  <text class="cap" x="24" y="366">The first three are visible: somebody notices, there is a ticket, and the bad data can be found with a query. The fourth is</text>
+  <text class="cap" x="24" y="380">invisible by construction - a lost write leaves no trace of itself, so the only instrument that detects it is a customer with a</text>
+  <text class="cap" x="24" y="394">receipt. That is why losing an acknowledged write is treated as disqualifying rather than tunable: it is the one failure whose</text>
+  <text class="cap" x="24" y="408">rate the business cannot measure. The fifth is a bill too; it is simply charged to a different account.</text>
+</svg>

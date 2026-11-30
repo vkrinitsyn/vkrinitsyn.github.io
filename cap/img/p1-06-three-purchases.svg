@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three separable guarantees, and a non-money example that needs each one</title>
+  <desc id="de">Atomicity: five rows in four tables are one decision or none, as in a
+    sign-up. Isolation: two concurrent decisions must not interleave, as when two warehouse
+    workers reach for the last unit. A durable point of no return: an instant before which
+    the decision can be abandoned and after which it cannot, as when a device either runs
+    version 8 or it does not. The three are bought separately.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 13px; font-weight: 650; }
+    .ex   { font-size: 10.5px; fill: var(--ink2); }
+    .exa  { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+    .chip { fill: var(--rest); }
+    .brc  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .one  { fill: var(--accent); }
+    .on   { fill: var(--onaccent); font-size: 11px; font-weight: 700; }
+    .arw  { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .blk  { stroke: var(--warn); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .stop { fill: var(--warn); }
+    .before { stroke: var(--ink3); stroke-width: 2.5; fill: none; stroke-dasharray: 6 4;
+              stroke-linecap: round; }
+    .after  { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .pnr  { stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <rect class="pan" x="16"  y="26" width="224" height="244" rx="8"/>
+  <rect class="pan" x="248" y="26" width="224" height="244" rx="8"/>
+  <rect class="pan" x="480" y="26" width="224" height="244" rx="8"/>
+  <text class="ttl" x="128" y="54" text-anchor="middle">Atomicity</text>
+  <text class="ttl" x="360" y="54" text-anchor="middle">Isolation</text>
+  <text class="ttl" x="592" y="54" text-anchor="middle">A durable point of no return</text>
+
+  <!-- one decision or none -->
+  <rect class="chip" x="86" y="80"  width="120" height="13" rx="3"/>
+  <rect class="chip" x="86" y="99"  width="120" height="13" rx="3"/>
+  <rect class="chip" x="86" y="118" width="120" height="13" rx="3"/>
+  <rect class="chip" x="86" y="137" width="120" height="13" rx="3"/>
+  <rect class="chip" x="86" y="156" width="120" height="13" rx="3"/>
+  <path class="brc" d="M78 80 H66 V162 H78 M66 121 H54"/>
+  <rect class="one" x="26" y="114" width="28" height="14" rx="3"/>
+  <text class="exa" x="34" y="200">a user signs up</text>
+  <text class="ex"  x="34" y="216">the account row, the profile, the default</text>
+  <text class="ex"  x="34" y="230">settings, the audit entry and the welcome</text>
+  <text class="ex"  x="34" y="244">job are one decision or none</text>
+
+  <!-- two decisions that must not interleave -->
+  <rect class="chip" x="330" y="112" width="60" height="26" rx="4"/>
+  <path class="arw" d="M282 125 H322" marker-end="url(#aa)"/>
+  <path class="arw" d="M438 125 H404"/>
+  <circle class="stop" cx="412" cy="125" r="11"/>
+  <rect fill="var(--panel)" x="405" y="122.5" width="14" height="5" rx="2.5"/>
+  <text class="exa" x="266" y="200">an order advances</text>
+  <text class="ex"  x="266" y="216">two warehouse workers must not</text>
+  <text class="ex"  x="266" y="230">both pick the last unit</text>
+
+  <!-- the instant, and it has to be a fact -->
+  <path class="before" d="M506 125 H588"/>
+  <path class="after"  d="M596 125 H678"/>
+  <path class="pnr" d="M592 100 V150"/>
+  <circle class="one" cx="592" cy="94" r="7"/>
+  <text class="ex" x="506" y="172">abandonable</text>
+  <text class="ex" x="678" y="172" text-anchor="end">not abandonable</text>
+  <text class="exa" x="498" y="200">a device fleet is reconfigured</text>
+  <text class="ex"  x="498" y="216">the device either runs version 8</text>
+  <text class="ex"  x="498" y="230">or it does not</text>
+</svg>

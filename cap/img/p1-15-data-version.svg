@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372"
+     role="img" aria-labelledby="t d">
+  <title id="t">A node's data version: per term, which subterms are complete, which are missing, the least and the last</title>
+  <desc id="d">A row of subterm cells for one term, eleven filled and two empty, with the
+    empty pair bracketed as missed, the first filled cell marked least and the last filled
+    cell marked last. A counter beside it shows the missed count, which is the number to
+    alarm on. Below, an entire earlier term drawn as one dashed empty block: a node that
+    missed a whole leadership epoch reports a term it does not hold. Three consequences
+    follow, and one thing does not: the bound is on transactions, not on bytes.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .ok   { fill: var(--accent); }
+    .gap  { fill: none; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .cn   { font-size: 10px; fill: var(--onaccent); font-weight: 600; }
+    .cg   { font-size: 10px; fill: var(--warn); font-weight: 600; }
+    .brk  { stroke: var(--warn); stroke-width: 1.4; fill: none; }
+    .ldr  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .rl   { font-size: 11px; font-weight: 600; }
+    .an   { font-size: 10px; fill: var(--ink2); }
+    .anw  { font-size: 10px; fill: var(--warn); font-weight: 700; }
+    .cntb { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .cntn { font-size: 18px; font-weight: 700; fill: var(--warn); }
+    .cntl { font-size: 9px; fill: var(--warn); letter-spacing: .08em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">ONE NODE'S DATA VERSION, PER TERM - WHAT yt_info RENDERS ON REQUEST</text>
+
+  <!-- the missed bracket -->
+  <text class="anw" x="444" y="34" text-anchor="middle">missing</text>
+  <path class="brk" d="M409 44 V38 H480 V44"/>
+
+  <!-- term 7: eleven complete, two missing -->
+  <text class="rl" x="142" y="68" text-anchor="end">term 7</text>
+  <rect class="ok"  x="150" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="187" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="224" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="261" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="298" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="335" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="372" y="48" width="34" height="32" rx="2"/>
+  <rect class="gap" x="409" y="48" width="34" height="32" rx="2"/>
+  <rect class="gap" x="446" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="483" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="520" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="557" y="48" width="34" height="32" rx="2"/>
+  <rect class="ok"  x="594" y="48" width="34" height="32" rx="2"/>
+  <text class="cn" x="167" y="68" text-anchor="middle">1</text>
+  <text class="cn" x="204" y="68" text-anchor="middle">2</text>
+  <text class="cn" x="241" y="68" text-anchor="middle">3</text>
+  <text class="cn" x="278" y="68" text-anchor="middle">4</text>
+  <text class="cn" x="315" y="68" text-anchor="middle">5</text>
+  <text class="cn" x="352" y="68" text-anchor="middle">6</text>
+  <text class="cn" x="389" y="68" text-anchor="middle">7</text>
+  <text class="cg" x="426" y="68" text-anchor="middle">8</text>
+  <text class="cg" x="463" y="68" text-anchor="middle">9</text>
+  <text class="cn" x="500" y="68" text-anchor="middle">10</text>
+  <text class="cn" x="537" y="68" text-anchor="middle">11</text>
+  <text class="cn" x="574" y="68" text-anchor="middle">12</text>
+  <text class="cn" x="611" y="68" text-anchor="middle">13</text>
+
+  <path class="ldr" d="M167 80 V94 M241 80 V94 M611 80 V94"/>
+  <text class="an" x="167" y="106" text-anchor="middle">least</text>
+  <text class="an" x="241" y="106" text-anchor="middle">complete</text>
+  <text class="an" x="611" y="106" text-anchor="middle">last</text>
+
+  <rect class="cntb" x="640" y="48" width="72" height="32" rx="4"/>
+  <text class="cntn" x="676" y="70" text-anchor="middle">2</text>
+  <text class="cntl" x="676" y="94" text-anchor="middle">MISSED</text>
+
+  <!-- term 6: the whole epoch -->
+  <text class="rl" x="142" y="146" text-anchor="end">term 6</text>
+  <rect class="gap" x="150" y="126" width="478" height="32" rx="3"/>
+  <text class="cg" x="389" y="146" text-anchor="middle">this node does not hold term 6 at all - one entry, not a very large number of rows</text>
+
+  <!-- three consequences -->
+  <rect class="bx" x="8" y="180" width="224" height="82" rx="4"/>
+  <text class="b" x="20" y="198">No clock is involved.</text>
+  <text class="lab" x="20" y="214">"How far behind is this node?" is</text>
+  <text class="lab" x="20" y="227">answered by subtracting positions, not</text>
+  <text class="lab" x="20" y="240">timestamps. Two nodes whose clocks</text>
+  <text class="lab" x="20" y="253">disagree disagree about nothing here.</text>
+
+  <rect class="bx" x="248" y="180" width="224" height="82" rx="4"/>
+  <text class="b" x="260" y="198">The missed count is the alarm.</text>
+  <text class="lab" x="260" y="214">An application that cannot tolerate a</text>
+  <text class="lab" x="260" y="227">node being n transactions behind has</text>
+  <text class="lab" x="260" y="240">a number to alarm on - which is more</text>
+  <text class="lab" x="260" y="253">than "eventually" gives anyone.</text>
+
+  <rect class="bx" x="488" y="180" width="224" height="82" rx="4"/>
+  <text class="b" x="500" y="198">A term-sized hole reads as a term.</text>
+  <text class="lab" x="500" y="214">Because the record is per term, a node</text>
+  <text class="lab" x="500" y="227">that missed a whole leadership epoch</text>
+  <text class="lab" x="500" y="240">reports the term - not a very large number of</text>
+  <text class="lab" x="500" y="253">rows. It is the shape a catch-up takes.</text>
+
+  <rect class="note" x="8" y="274" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="291">What the number does not tell you is how much data those subterms carry.</text>
+  <text class="lab" x="20" y="306">One missing subterm can be a single-row update or a hundred-megabyte batch, so the bound is on transactions and not on bytes -</text>
+  <text class="lab" x="20" y="319">and sizing a catch-up from it is guesswork.</text>
+
+  <text class="cap" x="8" y="348">The subterm numbers here are illustrative; the shape - complete, missing, least, last, per term - is the system's.</text>
+  <text class="cap" x="8" y="364">A node cut off for a while shows the gap as a list of missing subterms in the term it was cut off during, not as an estimate.</text>
+</svg>

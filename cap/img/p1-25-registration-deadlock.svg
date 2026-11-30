@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476"
+     role="img" aria-labelledby="t d">
+  <title id="t">Trigger creation and the configuration write sharing one transaction, the refusal, and what each node is left holding</title>
+  <desc id="d">Registering a table creates a trigger, which is local data definition, and
+    writes a configuration row. Once the configuration table is itself registered, that
+    second write is a cluster write, and on a node that is not the leader it is refused.
+    The statement aborts and the rollback takes the trigger creation with it, so the node
+    ends up with neither while the leader's copy says the table is registered. On the
+    right, the measured bootstrap on a fresh six-node cluster: five nodes got the trigger
+    and one did not, leaving that one as the only node on which the next registration
+    could succeed. The fix suppresses the trigger for the configuration write and puts it
+    in its own subtransaction.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .txn  { fill: none; stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .ar   { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .nn   { font-size: 9px; font-weight: 700; fill: var(--ink2); }
+    .gl   { font-size: 17px; font-weight: 700; fill: var(--accent); }
+    .glw  { font-size: 17px; font-weight: 700; fill: var(--warn); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">REGISTERING A TABLE DOES TWO THINGS - AND THEY SHARED A TRANSACTION</text>
+
+  <!-- one transaction -->
+  <rect class="pn" x="8" y="26" width="344" height="238" rx="5"/>
+  <text class="pt" x="20" y="48">a control plane stored in the thing it controls</text>
+
+  <rect class="txn" x="20" y="60" width="316" height="92" rx="5"/>
+  <text class="cl" x="30" y="76">ONE TRANSACTION</text>
+  <rect class="nb" x="30" y="84" width="296" height="28" rx="4"/>
+  <text class="b" x="40" y="103">CREATE TRIGGER</text>
+  <text class="lab" x="136" y="103">local data definition</text>
+  <rect class="nb" x="30" y="116" width="296" height="28" rx="4"/>
+  <text class="b" x="40" y="135">INSERT the configuration row</text>
+  <text class="lab" x="220" y="135">a cluster write</text>
+
+  <path class="ar" d="M178 152 V162" marker-end="url(#a-w)"/>
+  <rect class="note" x="20" y="168" width="316" height="24" rx="4"/>
+  <text class="bw" x="178" y="185" text-anchor="middle">REFUSED ON A NON-LEADER</text>
+
+  <text class="labw" x="20" y="214">The statement aborts - and the rollback takes</text>
+  <text class="labw" x="20" y="227">the trigger creation with it.</text>
+  <text class="lab" x="20" y="246">The node ends up with neither, while the leader's</text>
+  <text class="lab" x="20" y="259">copy says the table is registered.</text>
+
+  <!-- the measured bootstrap -->
+  <rect class="pn" x="368" y="26" width="344" height="238" rx="5"/>
+  <text class="pt" x="380" y="48">the measured bootstrap</text>
+  <text class="lab" x="380" y="64">a fresh six-node cluster, the configuration</text>
+  <text class="lab" x="380" y="77">table registering itself</text>
+
+  <rect class="nb" x="380" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="404" y="102" text-anchor="middle">node-1</text>
+  <text class="gl" x="404" y="127" text-anchor="middle">T</text>
+  <rect class="nb" x="434" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="458" y="102" text-anchor="middle">node-2</text>
+  <text class="gl" x="458" y="127" text-anchor="middle">T</text>
+  <rect class="nb" x="488" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="512" y="102" text-anchor="middle">node-3</text>
+  <text class="gl" x="512" y="127" text-anchor="middle">T</text>
+  <rect class="nb" x="542" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="566" y="102" text-anchor="middle">node-4</text>
+  <text class="gl" x="566" y="127" text-anchor="middle">T</text>
+  <rect class="nb" x="596" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="620" y="102" text-anchor="middle">node-5</text>
+  <text class="gl" x="620" y="127" text-anchor="middle">T</text>
+  <rect class="note" x="650" y="88" width="48" height="46" rx="4"/>
+  <text class="nn" x="674" y="102" text-anchor="middle">node-6</text>
+  <text class="glw" x="674" y="127" text-anchor="middle">0</text>
+
+  <text class="lab" x="380" y="152">T - got the configuration trigger       0 - got neither</text>
+
+  <text class="labw" x="380" y="178">The one node that failed is the only node</text>
+  <text class="labw" x="380" y="191">without a configuration trigger - and therefore</text>
+  <text class="labw" x="380" y="204">the only one on which the next registration</text>
+  <text class="labw" x="380" y="217">could succeed.</text>
+  <text class="lab" x="380" y="240">One node in six could originate a write.</text>
+  <text class="lab" x="380" y="253">The other five were silently inert.</text>
+
+  <rect class="bxh" x="8" y="278" width="704" height="76" rx="4"/>
+  <text class="b" x="20" y="297">The fix: suppress the trigger for the configuration write, and put that write in its own subtransaction.</text>
+  <text class="t" x="20" y="314">So it can never roll back the data definition. Registration is now purely node-local, which is the correct semantics rather</text>
+  <text class="t" x="20" y="327">than a convenient shortcut: creating a trigger is local data definition and never replicates, so letting only the configuration</text>
+  <text class="t" x="20" y="340">row travel produced the worst of both worlds - peers holding a configuration row for a table with no trigger.</text>
+
+  <rect class="bx" x="8" y="364" width="704" height="46" rx="4"/>
+  <text class="b" x="20" y="383">A cluster that cannot elect a leader must still be installable.</text>
+  <text class="t" x="20" y="399">Chapter 20 recorded that the zone and shard configuration modules are not leader-restricted; this is the other side of it.</text>
+
+  <text class="cap" x="8" y="436">Every later write on an affected node failed with a message that named neither the table nor the reason - and which nodes</text>
+  <text class="cap" x="8" y="452">were affected depended on which node won the last election.</text>
+  <text class="cap" x="8" y="472">Five of six and one of six are the measured bootstrap; the six boxes stand for that run, not for a general ratio.</text>
+</svg>

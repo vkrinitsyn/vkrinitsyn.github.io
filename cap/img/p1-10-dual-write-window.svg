@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The dual write: two independent commits, and the three states a crash can leave</title>
+  <desc id="de">A timeline with two commits on it - the database first, the other store
+    second - and the interval between them shaded. Three crash points are marked. A crash
+    before the first commit leaves neither write; a crash after the second leaves both; a
+    crash in the shaded interval leaves the database correct, the other store wrong, and no
+    record anywhere that the pair was intended.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .code { font-size: 9.5px; fill: var(--ink2); }
+    .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .act  { fill: var(--accent); }
+    .mlab { font-size: 10.5px; fill: var(--ink); font-weight: 650; }
+    .shade{ fill: var(--warn); fill-opacity: .14; stroke: var(--warn);
+            stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wl   { font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .crash{ stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .drop { stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .card { fill: var(--panel); }
+    .cardw{ fill: var(--warn); fill-opacity: .10; stroke: var(--warn); stroke-width: 1.25; }
+    .ct   { font-size: 10px; fill: var(--ink2); }
+    .cg   { font-size: 11px; fill: var(--ok); font-weight: 650; }
+    .cb   { font-size: 11px; fill: var(--warn); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="mono code" x="24" y="30">BEGIN;  UPDATE orders SET state = &apos;paid&apos; WHERE id = 42;  COMMIT;</text>
+  <text class="mono code" x="24" y="44">index.update(42, state: &apos;paid&apos;);     -- and if this never runs?</text>
+
+  <rect class="shade" x="242" y="70" width="178" height="42" rx="4"/>
+  <path class="lane" d="M80 92 H650"/>
+  <path class="ax" d="M80 128 H656"/>
+
+  <text class="wl" x="280" y="96" text-anchor="middle">the window</text>
+  <rect class="act" x="222" y="82" width="20" height="20" rx="3"/>
+  <text class="mlab" x="232" y="68" text-anchor="middle">the database</text>
+  <rect class="act" x="420" y="82" width="20" height="20" rx="3"/>
+  <text class="mlab" x="430" y="68" text-anchor="middle">the other store</text>
+
+  <path class="crash" d="M144 82 l14 14 M158 82 l-14 14"/>
+  <path class="crash" d="M324 82 l14 14 M338 82 l-14 14"/>
+  <path class="crash" d="M524 82 l14 14 M538 82 l-14 14"/>
+  <path class="drop" d="M151 104 V148 M331 104 V148 M531 104 V148"/>
+
+  <rect class="card"  x="62"  y="150" width="178" height="74" rx="6"/>
+  <rect class="cardw" x="246" y="150" width="192" height="74" rx="6"/>
+  <rect class="card"  x="444" y="150" width="178" height="74" rx="6"/>
+
+  <text class="cg" x="151" y="174" text-anchor="middle">neither write happened</text>
+  <text class="ct" x="151" y="192" text-anchor="middle">consistent, and nothing</text>
+  <text class="ct" x="151" y="205" text-anchor="middle">has to be found later</text>
+
+  <text class="cb" x="342" y="174" text-anchor="middle">one write happened</text>
+  <text class="ct" x="342" y="192" text-anchor="middle">the database is correct, the</text>
+  <text class="ct" x="342" y="205" text-anchor="middle">other store is wrong, and nothing</text>
+  <text class="ct" x="342" y="218" text-anchor="middle">records that the pair was intended</text>
+
+  <text class="cg" x="533" y="174" text-anchor="middle">both writes happened</text>
+  <text class="ct" x="533" y="192" text-anchor="middle">consistent, which is the</text>
+  <text class="ct" x="533" y="205" text-anchor="middle">case everyone pictures</text>
+
+
+  <text class="cap" x="24" y="258">There is no sequence of two independent commits with the property that either both happen or neither does. That is not an</text>
+  <text class="cap" x="24" y="272">implementation detail to be fixed with a better client library; it is the thing two-phase commit exists for. The middle case is</text>
+  <text class="cap" x="24" y="286">invisible after the fact, and the only way to find it later is a reconciliation job - which converts the constraint into a</text>
+  <text class="cap" x="24" y="300">scheduled search.</text>
+</svg>

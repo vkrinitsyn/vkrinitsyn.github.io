@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Jepsen finding 1: a unanimous refusal that did not reach the decision, and the three-part fix</title>
+  <desc id="de">Above: three party members each refuse the insert, the refusals arrive at
+    the leader, and the decision is to commit. Below: the same sequence after the fix, where
+    the decision is to veto. Three numbered marks show where each part of the fix acts - at
+    the member, at the leader's check, and at the decision itself.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .hd   { font-size: 12.5px; font-weight: 650; }
+    .bx   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.25; }
+    .nm   { font-size: 11px; fill: var(--ink); }
+    .sub  { font-size: 10px; fill: var(--ink2); }
+    .arw  { stroke: var(--warn); stroke-width: 1.75; fill: none; }
+    .arn  { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .no   { font-size: 11px; fill: var(--warn); font-weight: 700; }
+    .bad  { font-size: 12px; fill: var(--warn); font-weight: 700; }
+    .good { font-size: 12px; fill: var(--ok); font-weight: 700; }
+    .mk   { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .ok   { stroke: var(--ok); stroke-width: 2.25; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .bdg  { fill: var(--accent); }
+    .bn   { fill: var(--onaccent); font-size: 11px; font-weight: 700; }
+    .fx   { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <!-- ============ what happened ============ -->
+  <text class="hd" x="34" y="32">What happened: finding 1, severe</text>
+
+  <rect class="bx" x="40" y="64" width="110" height="26" rx="4"/>
+  <rect class="bx" x="40" y="98" width="110" height="26" rx="4"/>
+  <rect class="bx" x="40" y="132" width="110" height="26" rx="4"/>
+  <text class="nm" x="95" y="81"  text-anchor="middle">member</text>
+  <text class="nm" x="95" y="115" text-anchor="middle">member</text>
+  <text class="nm" x="95" y="149" text-anchor="middle">member</text>
+
+  <path class="arw" d="M152 77  H246" marker-end="url(#aw)"/>
+  <path class="arw" d="M152 111 H246" marker-end="url(#aw)"/>
+  <path class="arw" d="M152 145 H246" marker-end="url(#aw)"/>
+  <text class="no" x="199" y="72"  text-anchor="middle">no</text>
+  <text class="no" x="199" y="106" text-anchor="middle">no</text>
+  <text class="no" x="199" y="140" text-anchor="middle">no</text>
+
+  <rect class="bx" x="250" y="66" width="120" height="90" rx="5"/>
+  <text class="nm"  x="310" y="98" text-anchor="middle">leader</text>
+  <text class="sub" x="310" y="118" text-anchor="middle">an INSERT refusal</text>
+  <text class="sub" x="310" y="132" text-anchor="middle">did not count</text>
+
+  <path class="arn" d="M372 111 H466" marker-end="url(#an)"/>
+  <rect class="bx" x="470" y="94" width="170" height="34" rx="5"/>
+  <path class="mk" d="M494 106 l12 12 M506 106 l-12 12"/>
+  <text class="bad" x="520" y="116">committed</text>
+
+  <text class="cap" x="40" y="176">The constraint held on every copy. The duplicate was written anyway.</text>
+  <path class="rule" d="M34 196 H686"/>
+
+  <!-- ============ after the fix ============ -->
+  <text class="hd" x="34" y="224">After the fix: a refusal that reaches the decision</text>
+
+  <rect class="bxa" x="40" y="252" width="110" height="26" rx="4"/>
+  <rect class="bxa" x="40" y="286" width="110" height="26" rx="4"/>
+  <rect class="bxa" x="40" y="320" width="110" height="26" rx="4"/>
+  <text class="nm" x="95" y="269" text-anchor="middle">member</text>
+  <text class="nm" x="95" y="303" text-anchor="middle">member</text>
+  <text class="nm" x="95" y="337" text-anchor="middle">member</text>
+  <circle class="bdg" cx="30" cy="299" r="11"/>
+  <text class="bn" x="30" y="303" text-anchor="middle">1</text>
+
+  <path class="arw" d="M152 265 H246" marker-end="url(#aw)"/>
+  <path class="arw" d="M152 299 H246" marker-end="url(#aw)"/>
+  <path class="arw" d="M152 333 H246" marker-end="url(#aw)"/>
+  <text class="no" x="199" y="260" text-anchor="middle">no</text>
+  <text class="no" x="199" y="294" text-anchor="middle">no</text>
+  <text class="no" x="199" y="328" text-anchor="middle">no</text>
+
+  <rect class="bxa" x="250" y="254" width="120" height="90" rx="5"/>
+  <text class="nm"  x="310" y="292" text-anchor="middle">leader</text>
+  <text class="sub" x="310" y="312" text-anchor="middle">counts all three refusals</text>
+  <circle class="bdg" cx="250" cy="254" r="11"/>
+  <text class="bn" x="250" y="258" text-anchor="middle">2</text>
+
+  <path class="arn" d="M372 299 H466" marker-end="url(#an)"/>
+  <rect class="bxa" x="470" y="282" width="170" height="34" rx="5"/>
+  <path class="ok" d="M492 299 l6 7 l13 -16"/>
+  <text class="good" x="520" y="304">vetoed</text>
+  <circle class="bdg" cx="470" cy="282" r="11"/>
+  <text class="bn" x="470" y="286" text-anchor="middle">3</text>
+
+  <text class="fx" x="95"  y="366" text-anchor="middle">refuses as a conflict</text>
+  <text class="fx" x="310" y="366" text-anchor="middle">an INSERT is checked as an UPDATE is</text>
+  <text class="fx" x="555" y="366" text-anchor="middle">losing every member vetoes the party</text>
+
+  <text class="cap" x="34" y="388">A constraint is a rule plus a path by which its refusal reaches the decision. In a cluster, that path has to be built.</text>
+</svg>

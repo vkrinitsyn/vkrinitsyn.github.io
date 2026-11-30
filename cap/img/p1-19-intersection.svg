@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412"
+     role="img" aria-labelledby="t d">
+  <title id="t">The node set is an intersection; the fan-out, during a move, is a superset of it</title>
+  <desc id="d">On the left, two overlapping regions: zone routing, which decides which
+    nodes may hold this table, and shard placement, which decides which of them holds this
+    row. Their intersection, peers only, is the node set. On the right, the same node set
+    during a placement move, with an incoming node inside a dashed outer boundary: it
+    receives the records but stays out of the quorum denominator until a content
+    comparison proves it holds the rows. Below, the three points where the rule is
+    enforced - at the party, at the gate and at the apply - and the flat case.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .cA   { fill: var(--accent); fill-opacity: .13; stroke: var(--accent); stroke-width: 1.4; }
+    .cB   { fill: var(--accent2); fill-opacity: .16; stroke: var(--accent2); stroke-width: 1.4; }
+    .nd   { fill: var(--accent); }
+    .ndg  { fill: none; stroke: var(--ink3); stroke-width: 1.2; }
+    .ndi  { fill: none; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .set  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .fan  { fill: none; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .ba   { font-size: 11px; font-weight: 700; fill: var(--accent); }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">THE SET OF NODES ONE WRITE STATEMENT INVOLVES, DERIVED WHEN THE STATEMENT RUNS</text>
+
+  <!-- left: the intersection -->
+  <rect class="pn" x="8" y="26" width="344" height="186" rx="5"/>
+  <text class="pt" x="20" y="46">an intersection</text>
+
+  <ellipse class="cA" cx="140" cy="142" rx="78" ry="52"/>
+  <ellipse class="cB" cx="222" cy="142" rx="78" ry="52"/>
+  <text class="ba" x="92"  y="66" text-anchor="middle">zone routing</text>
+  <text class="lab" x="92" y="79" text-anchor="middle">which nodes may hold this table</text>
+  <text class="ba" x="268" y="66" text-anchor="middle">shard placement</text>
+  <text class="lab" x="268" y="79" text-anchor="middle">which of them holds this row</text>
+
+  <text class="b" x="181" y="138" text-anchor="middle">the</text>
+  <text class="b" x="181" y="152" text-anchor="middle">node set</text>
+  <text class="lab" x="181" y="166" text-anchor="middle">peers only</text>
+  <text class="lab" x="181" y="208" text-anchor="middle">and the commit level is measured against its size</text>
+
+  <!-- right: the fan-out -->
+  <rect class="pn" x="368" y="26" width="344" height="186" rx="5"/>
+  <text class="pt" x="380" y="46">a superset, while placement is moving</text>
+
+  <rect class="fan" x="388" y="80" width="306" height="80" rx="10"/>
+  <rect class="set" x="400" y="94" width="196" height="52" rx="6"/>
+  <circle class="nd" cx="432" cy="120" r="11"/>
+  <circle class="nd" cx="470" cy="120" r="11"/>
+  <circle class="nd" cx="508" cy="120" r="11"/>
+  <text class="lab" x="470" y="108" text-anchor="middle">the node set</text>
+  <circle class="ndi" cx="644" cy="120" r="11"/>
+  <text class="bw" x="644" y="102" text-anchor="middle">incoming</text>
+
+  <text class="lab" x="388" y="170">Inside the dashed boundary it receives the records.</text>
+  <text class="lab" x="388" y="182">Outside the solid one it is not counted: it stays out of the</text>
+  <text class="lab" x="388" y="194">quorum denominator until a content comparison proves it holds</text>
+  <text class="lab" x="388" y="206">the rows. The same shape as a Spare, promoted by evidence.</text>
+
+  <!-- three enforcement points -->
+  <text class="h" x="8" y="236">AND THE RULE IS CHECKED IN THREE PLACES, NOT ONE</text>
+  <rect class="bx" x="8" y="244" width="228" height="64" rx="4"/>
+  <text class="b" x="20" y="262">at the party</text>
+  <text class="t" x="20" y="278">A peer outside the set is</text>
+  <text class="t" x="20" y="291">not offered a slot.</text>
+
+  <rect class="bx" x="246" y="244" width="228" height="64" rx="4"/>
+  <text class="b" x="258" y="262">at the gate</text>
+  <text class="t" x="258" y="278">A write originating where the</text>
+  <text class="t" x="258" y="291">table may not be written is refused.</text>
+
+  <rect class="bx" x="484" y="244" width="228" height="64" rx="4"/>
+  <text class="b" x="496" y="262">at the apply</text>
+  <text class="t" x="496" y="278">A record that arrives anyway is</text>
+  <text class="t" x="496" y="291">dropped, not stored and hidden.</text>
+
+  <rect class="bx" x="8" y="320" width="704" height="46" rx="4"/>
+  <text class="b" x="20" y="339">A table with no zone rule and no shard rule resolves to flat: every node, exactly as if the feature did not exist.</text>
+  <text class="t" x="20" y="355">And it is the same code rather than a parallel branch - a cluster that never names a zone must not execute a line of scope resolution.</text>
+
+  <text class="cap" x="8" y="388">A rule checked only at the sender is a rule a stale sender breaks; a rule checked only at the receiver wastes a round trip to break.</text>
+  <text class="cap" x="8" y="404">This is not PostgreSQL's declarative partitioning, which splits a table's rows across local child tables. This splits them across nodes.</text>
+</svg>

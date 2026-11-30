@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Throughput per TFLOP against concurrency, for both sides of the line</title>
+  <desc id="de">Two lines over client concurrency 1, 4 and 8. The near-side configuration
+    rises from the range measured at one client - 1,530 to 1,737 over three runs - through
+    2,283 to 2,655 per TFLOP. The far-side configuration is flat at 250, 280 and 263.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .tk   { font-size: 9.5px; fill: var(--ink2); }
+    .at   { font-size: 10.5px; fill: var(--ink2); }
+    .near { stroke: var(--accent); stroke-width: 2.5; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .far  { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-dasharray: 7 4;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .dn   { fill: var(--accent); }
+    .df   { fill: var(--warn); }
+    .rng  { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .vn   { font-size: 11px; fill: var(--accent); font-weight: 650; }
+    .vf   { font-size: 11px; fill: var(--warn); font-weight: 650; }
+    .nm   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="ttl" x="24" y="28">Throughput per TFLOP as clients are added</text>
+  <text class="sub" x="24" y="44">multi-row workload, same three-node rig</text>
+
+  <path class="grid" d="M120 182.1 H580 M120 114.3 H580"/>
+  <path class="ax" d="M120 66 V250 H580"/>
+  <path class="ax" d="M120 250 V256 M317 250 V256 M580 250 V256"/>
+  <text class="tk" x="112" y="254" text-anchor="end">0</text>
+  <text class="tk" x="112" y="186" text-anchor="end">1,000</text>
+  <text class="tk" x="112" y="118" text-anchor="end">2,000</text>
+  <text class="at" x="24" y="62">tps per TFLOP</text>
+  <text class="tk" x="120" y="270" text-anchor="middle">1</text>
+  <text class="tk" x="317" y="270" text-anchor="middle">4</text>
+  <text class="tk" x="580" y="270" text-anchor="middle">8</text>
+  <text class="at" x="350" y="290" text-anchor="middle">clients (pgbench concurrency)</text>
+
+  <!-- near side: nodes=0 -->
+  <path class="near" d="M120 132.1 L317 95.1 L580 69.8"/>
+  <path class="rng" d="M120 132.1 V146.2"/>
+  <circle class="dn" cx="120" cy="132.1" r="3.5"/>
+  <circle class="dn" cx="120" cy="142.4" r="3.5"/>
+  <circle class="dn" cx="120" cy="146.2" r="3.5"/>
+  <circle class="dn" cx="317" cy="95.1" r="3.5"/>
+  <circle class="dn" cx="580" cy="69.8" r="3.5"/>
+  <text class="vn" x="134" y="162">1,530-1,737, three runs</text>
+  <text class="vn" x="317" y="86" text-anchor="middle">2,283</text>
+  <text class="vn" x="590" y="74">2,655</text>
+  <text class="note" x="590" y="92">1.5x from one</text>
+  <text class="note" x="590" y="105">client to eight</text>
+  <text class="nm" x="400" y="116"><tspan class="mono">nodes=0</tspan> - the near side</text>
+
+  <!-- far side: nodes=half -->
+  <path class="far" d="M120 233.0 L317 231.0 L580 232.2"/>
+  <circle class="df" cx="120" cy="233.0" r="3.5"/>
+  <circle class="df" cx="317" cy="231.0" r="3.5"/>
+  <circle class="df" cx="580" cy="232.2" r="3.5"/>
+  <text class="vf" x="128" y="226">250</text>
+  <text class="vf" x="317" y="222" text-anchor="middle">280</text>
+  <text class="vf" x="590" y="236">263</text>
+  <text class="note" x="590" y="254">noise around</text>
+  <text class="note" x="590" y="267">a constant</text>
+  <text class="nm" x="400" y="214"><tspan class="mono">nodes=half</tspan> - the far side</text>
+
+  <text class="cap" x="24" y="314">The near side scales as concurrency fills the gaps between round trips. The far side does not: adding clients to a workload</text>
+  <text class="cap" x="24" y="328">that needs cross-node agreement on every write adds a queue, because the thing being waited for is sequential and shared.</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 576" width="720" height="576"
+     role="img" aria-labelledby="t d">
+  <title id="t">A row committed on this node, and the four destinations the table's configuration row names</title>
+  <desc id="d">Four fields on the table's configuration row name four destinations for a
+    row this node has locally committed: a stored function, versioned by checksum and
+    invoked by the event rather than called by anyone; the key-value surface, which speaks
+    the etcd protocol on its own port; a queue, whose prefix maps onto an analytical
+    table; and the analytical store, which receives rows as JSON over HTTP, appends on
+    both insert and update, and never sees a delete or a truncate. They fire on rows this
+    node holds, so the shard and zone rules have already filtered the stream.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .key  { fill: var(--accent); }
+    .keyt { font-size: 11px; font-weight: 700; fill: var(--onaccent); }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">FOUR FIELDS ON THE TABLE'S CONFIGURATION ROW NAME FOUR DESTINATIONS</text>
+
+  <rect class="key" x="8" y="138" width="160" height="44" rx="5"/>
+  <text class="keyt" x="88" y="157" text-anchor="middle">a row committed</text>
+  <text class="keyt" x="88" y="173" text-anchor="middle">on this node</text>
+
+  <path class="ar" d="M170 152 L212 66" marker-end="url(#a-g)"/>
+  <path class="ar" d="M170 156 L212 130" marker-end="url(#a-g)"/>
+  <path class="ar" d="M170 166 L212 190" marker-end="url(#a-g)"/>
+  <path class="ar" d="M170 172 L212 254" marker-end="url(#a-g)"/>
+
+  <rect class="bx" x="216" y="36" width="496" height="56" rx="4"/>
+  <text class="b" x="230" y="56">a stored function</text>
+  <text class="t" x="230" y="73">Stored in the cluster, versioned by checksum, bound to a table and a topic, given a queue and a priority,</text>
+  <text class="t" x="230" y="86">and invoked by the event rather than called by anyone. You deploy a function, not a service.</text>
+
+  <rect class="bx" x="216" y="100" width="496" height="56" rx="4"/>
+  <text class="b" x="230" y="120">the key-value surface</text>
+  <text class="t" x="230" y="137">The cluster speaks the etcd protocol on its own port, so cluster state and queues are addressable without</text>
+  <text class="t" x="230" y="150">inventing - or asking anyone to adopt - a bespoke client.</text>
+
+  <rect class="bx" x="216" y="164" width="496" height="56" rx="4"/>
+  <text class="b" x="230" y="184">a queue</text>
+  <text class="t" x="230" y="201">A queue prefix maps onto an analytical table, so a writer that knows only how to put a key can feed the</text>
+  <text class="t" x="230" y="214">analytical store through it.</text>
+
+  <rect class="bx" x="216" y="228" width="496" height="56" rx="4"/>
+  <text class="b" x="230" y="248">the analytical store</text>
+  <text class="t" x="230" y="265">Rows converted to JSON and posted to its HTTP interface. An insert and an update both append; a delete</text>
+  <text class="t" x="230" y="278">and a truncate do not travel at all. A failed send is logged and is never fatal.</text>
+
+  <rect class="bxh" x="8" y="300" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="319">They fire on rows this node has locally committed - which matters more than it looks.</text>
+  <text class="t" x="20" y="336">The shard rule of chapter 21 and the zone rule of chapter 20 have already decided what this node holds, so a sink sees a</text>
+  <text class="t" x="20" y="349">correctly filtered stream without knowing that either rule exists.</text>
+
+  <rect class="bx" x="8" y="372" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="391">That is also why the services around the cluster stay cluster-level and are not sharded again.</text>
+  <text class="t" x="20" y="407">Their input is already partitioned by the layer beneath them. Partitioning them a second time would not be</text>
+  <text class="t" x="20" y="420">redundant; it would be wrong.</text>
+
+  <rect class="note" x="8" y="446" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="465">The services do not scale with the cluster.</text>
+  <text class="t" x="20" y="481">The function runtime and the key-value layer stay cluster-level, and chapter 26 recorded the project's own statement</text>
+  <text class="t" x="20" y="494">that neither is designed for a thousand nodes.</text>
+
+  <text class="cap" x="8" y="530">No polling, no external change-capture process, no second copy of the schema to keep in step with the first.</text>
+  <text class="cap" x="8" y="550">A function and the table it is bound to are rows in the same cluster, changed by the same mechanism and replicated by</text>
+  <text class="cap" x="8" y="566">the same rules - so there is no separate deployment that can drift from the schema it reads.</text>
+</svg>

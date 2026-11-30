@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" width="720" height="650"
+     role="img" aria-labelledby="t d">
+  <title id="t">Every test suite that runs, by node count, and the empty space above seven</title>
+  <desc id="d">The nine suites with a definite node count, drawn as bars: resilience and
+    membership and the topology jobs at eleven to seventeen nodes across three linked
+    clusters, document comparison at eight as two clusters of four, topology at seven,
+    many-to-many writers and the language-model suite at six, Jepsen at five plus a
+    control node, migration at four and replication cost at three. Five more suites have
+    no node count: unit tests, hierarchy, packages, the on-commit chain and the nightly
+    run. The largest single cluster anywhere is seven nodes and the largest arrangement of
+    any kind is three linked clusters of seventeen, so chapter 26's thousand-node
+    arithmetic has no estate behind it.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .sn   { font-size: 10px; }
+    .bar  { fill: var(--accent2); }
+    .barh { fill: var(--accent); }
+    .grid { stroke: var(--rule); stroke-width: 1; }
+    .axl  { stroke: var(--ink2); stroke-width: 1.2; }
+    .ref  { stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .tick { font-size: 9px; fill: var(--ink3); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .val  { font-size: 9.5px; fill: var(--ink2); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">EVERY SUITE THAT RUNS, BY NODE COUNT</text>
+  <text class="cl" x="8" y="42">SUITE</text>
+  <text class="cl" x="200" y="42">NODES IN ONE ARRANGEMENT</text>
+
+  <path class="grid" d="M200 48 V300 M305 300 V307 M410 300 V307 M515 300 V307 M620 300 V307"/>
+  <path class="ref" d="M347 48 V167 M347 180 V195 M347 208 V223 M347 236 V251 M347 264 V300"/>
+  <path class="ref" d="M557 48 V300"/>
+
+  <text class="sn"  x="8"   y="64">resilience and membership</text>
+  <rect class="bar" x="431" y="52" width="126" height="16" rx="2"/>
+  <text class="val" x="563" y="64">11 - 17, three linked clusters</text>
+
+  <text class="sn"  x="8"   y="92">topology jobs</text>
+  <rect class="bar" x="431" y="80" width="126" height="16" rx="2"/>
+  <text class="val" x="563" y="92">11 - 17, the same layout</text>
+
+  <text class="sn"  x="8"   y="120">document comparison</text>
+  <rect class="bar" x="200" y="108" width="168" height="16" rx="2"/>
+  <text class="val" x="374" y="120">8, as two clusters of four</text>
+
+  <text class="sn"  x="8"   y="148">topology</text>
+  <rect class="barh" x="200" y="136" width="147" height="16" rx="2"/>
+  <text class="val" x="353" y="148">7, in containers - the largest single cluster</text>
+
+  <text class="sn"  x="8"   y="176">many-to-many writers</text>
+  <rect class="bar" x="200" y="164" width="126" height="16" rx="2"/>
+  <text class="val" x="332" y="176">6, over two hosts</text>
+
+  <text class="sn"  x="8"   y="204">language model</text>
+  <rect class="bar" x="200" y="192" width="126" height="16" rx="2"/>
+  <text class="val" x="332" y="204">6: three cluster nodes, three analytical</text>
+
+  <text class="sn"  x="8"   y="232">Jepsen</text>
+  <rect class="bar" x="200" y="220" width="105" height="16" rx="2"/>
+  <text class="val" x="311" y="232">5, plus a control node</text>
+
+  <text class="sn"  x="8"   y="260">migration</text>
+  <rect class="bar" x="200" y="248" width="84" height="16" rx="2"/>
+  <text class="val" x="290" y="260">4, in containers</text>
+
+  <text class="sn"  x="8"   y="288">replication cost</text>
+  <rect class="bar" x="200" y="276" width="63" height="16" rx="2"/>
+  <text class="val" x="269" y="288">3</text>
+
+  <path class="axl" d="M200 300 H640"/>
+  <text class="tick" x="200" y="316" text-anchor="middle">0</text>
+  <text class="tick" x="305" y="316" text-anchor="middle">5</text>
+  <text class="tick" x="410" y="316" text-anchor="middle">10</text>
+  <text class="tick" x="515" y="316" text-anchor="middle">15</text>
+  <text class="tick" x="620" y="316" text-anchor="middle">20</text>
+  <text class="labw" x="347" y="334" text-anchor="middle">the largest single cluster: 7</text>
+  <text class="labw" x="557" y="334" text-anchor="middle">the largest arrangement: 17</text>
+
+  <text class="cl" x="8" y="360">AND THE FIVE SUITES WITH NO NODE COUNT</text>
+  <text class="t" x="20" y="376">unit tests - one process: the workspace's own tests, the tool's console interface among them</text>
+  <text class="t" x="20" y="390">hierarchy - three linked clusters: relations, quorum, dialling, tables across a boundary, neighbours, failover</text>
+  <text class="t" x="20" y="404">packages - containers: install, unattended install, purge and reinstall, and the failure cases of each</text>
+  <text class="t" x="20" y="418">the on-commit chain - one pipeline: a benchmark write, a function, a queue, a function, the analytical store</text>
+  <text class="t" x="20" y="432">the nightly run - every suite above but two, and it is what gates a release</text>
+
+  <rect class="note" x="8" y="450" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="469">Chapter 26's thousand-node arithmetic has no estate.</text>
+  <text class="t" x="20" y="485">The largest single cluster here is seven nodes, and the largest arrangement of any kind is three linked clusters of</text>
+  <text class="t" x="20" y="498">seventeen. Nothing in this book runs a hierarchy at a scale where the hierarchy would be the point.</text>
+
+  <rect class="bxh" x="8" y="524" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="543">A test of a known gap fails until the gap is fixed, so it blocks the release too.</text>
+  <text class="t" x="20" y="560">Set that beside chapter 25's finding - that a test which cannot fail is more dangerous than no test - and you have the</text>
+  <text class="t" x="20" y="573">pair an estate needs: a passing suite must be able to fail, and a known defect must be a failure.</text>
+
+  <text class="cap" x="8" y="608">Several estates run by hand. The Jepsen suite contributes four cases to the nightly and is otherwise run deliberately, and</text>
+  <text class="cap" x="8" y="624">a by-hand suite is evidence of what happened when it was run, not of what is true today.</text>
+  <text class="cap" x="8" y="644">Coverage excludes the migration suite and the fault-injection suite - the two estates that look most like a bad day.</text>
+</svg>

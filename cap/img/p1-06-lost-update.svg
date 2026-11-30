@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two correct-looking decisions, and the first one erased with no error anywhere</title>
+  <desc id="de">Two clients read the same value v from one row. Each decides correctly
+    against what it read: the first writes v plus a, the second writes v plus b. Both are
+    told yes. The row ends holding v plus b, and the first decision is gone. There is no
+    error on either line.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .who  { font-size: 15px; font-weight: 700; fill: var(--onaccent); }
+    .val  { font-size: 12px; font-weight: 650; }
+    .chip { fill: var(--panel); stroke: var(--ink); stroke-width: 1.75; }
+    .chipw{ fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.75; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .head { fill: var(--accent); }
+    .cbox { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+    .row  { fill: var(--rest); }
+    .life { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 5; }
+    .req  { stroke: var(--ink); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .res  { stroke: var(--ink2); stroke-width: 1.75; fill: none; stroke-dasharray: 6 4;
+            stroke-linecap: round; }
+    .okl  { stroke: var(--ok); stroke-width: 3; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .gone { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .er   { stroke: var(--warn); stroke-width: 1.75; fill: none; }
+    .erl  { font-size: 11px; font-weight: 650; fill: var(--warn); }
+  </style>
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink)"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <circle class="head" cx="100" cy="46" r="19"/><text class="who" x="100" y="52" text-anchor="middle">1</text>
+  <circle class="head" cx="620" cy="46" r="19"/><text class="who" x="620" y="52" text-anchor="middle">2</text>
+  <rect class="cbox" x="314" y="28" width="92" height="36" rx="6"/>
+  <rect class="row" x="328" y="38" width="64" height="6" rx="3"/>
+  <rect class="row" x="328" y="48" width="64" height="6" rx="3"/>
+  <path class="life" d="M100 70 V312 M360 70 V312 M620 70 V312"/>
+
+  <rect class="chip" x="336" y="80" width="48" height="22" rx="4"/>
+  <text class="val" x="360" y="96" text-anchor="middle">v</text>
+
+  <path class="req" d="M112 122 H330" marker-end="url(#ai)"/>
+  <path class="res" d="M330 138 H118" marker-end="url(#ar)"/>
+  <text class="val" x="220" y="134" text-anchor="middle">v</text>
+  <path class="req" d="M608 160 H390" marker-end="url(#ai)"/>
+  <path class="res" d="M390 176 H602" marker-end="url(#ar)"/>
+  <text class="val" x="500" y="172" text-anchor="middle">v</text>
+
+  <path class="req" d="M112 202 H330" marker-end="url(#ai)"/>
+  <text class="val" x="220" y="196" text-anchor="middle">write v + a</text>
+  <path class="res" d="M330 220 H118" marker-end="url(#ar)"/>
+  <path class="okl" d="M206 218 l6 7 l12 -15"/>
+
+  <rect class="chipw" x="330" y="230" width="60" height="22" rx="4"/>
+  <text class="val" x="360" y="246" text-anchor="middle">v + a</text>
+  <path class="gone" d="M326 252 L394 228"/>
+
+  <path class="req" d="M608 274 H390" marker-end="url(#ai)"/>
+  <text class="val" x="500" y="268" text-anchor="middle">write v + b</text>
+  <path class="okl" d="M486 282 l6 7 l12 -15"/>
+
+  <path class="res" d="M390 292 H602" marker-end="url(#ar)"/>
+  <path class="okl" d="M486 290 l6 7 l12 -15"/>
+  <rect class="chip" x="330" y="258" width="60" height="22" rx="4"/>
+  <text class="val" x="360" y="274" text-anchor="middle">v + b</text>
+  <path class="er" d="M440 241 H400" marker-end="url(#aw)"/>
+  <text class="erl" x="448" y="245">the first decision is erased here, silently</text>
+
+  <text class="cap" x="100" y="336">No error on either line. Both clients were told yes, and each was right about what it read.</text>
+</svg>

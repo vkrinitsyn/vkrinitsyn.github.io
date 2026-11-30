@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A fork, a reimplementation, a proxy and an extension, with what each one replaces hatched</title>
+  <desc id="de">Four stacks. Under a fork and under a reimplementation the server itself is
+    hatched, because it is no longer the reader&#8217;s PostgreSQL. Under a proxy an extra
+    hatched process sits between the application and an unchanged server. Under an
+    extension nothing on the path is hatched; three insertion points are added inside the
+    server and a separate process sits beside it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 11.5px; font-weight: 650; }
+    .keep { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .gone { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .ins  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .dmn  { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.25; }
+    .bt   { font-size: 10px; fill: var(--ink); }
+    .bs   { font-size: 9px; fill: var(--ink2); }
+    .it   { font-size: 9px; fill: var(--ink); }
+    .arn  { stroke: var(--ink2); stroke-width: 1.5; fill: none; }
+    .tag  { font-size: 9.5px; fill: var(--ink2); }
+    .sep  { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <pattern id="hz" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0 V7" stroke="var(--warn)" stroke-width="1.3" opacity=".45"/>
+    </pattern>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <path class="sep" d="M184 30 V300 M358 30 V300 M532 30 V300"/>
+
+  <!-- ===== a fork ===== -->
+  <text class="ttl" x="97" y="40" text-anchor="middle">A fork</text>
+  <rect class="keep" x="32" y="56" width="130" height="24" rx="4"/>
+  <text class="bt" x="97" y="72" text-anchor="middle">the application</text>
+  <path class="arn" d="M97 82 V94" marker-end="url(#an)"/>
+  <rect class="gone" x="20" y="100" width="154" height="102" rx="5"/>
+  <rect x="20" y="100" width="154" height="102" rx="5" fill="url(#hz)" stroke="none"/>
+  <text class="bt" x="97" y="136" text-anchor="middle">a patched postgres</text>
+  <text class="bt" x="97" y="152" text-anchor="middle">binary, built and</text>
+  <text class="bt" x="97" y="168" text-anchor="middle">shipped by the vendor</text>
+  <text class="tag" x="97" y="256" text-anchor="middle">the vendor&#8217;s release cadence,</text>
+  <text class="tag" x="97" y="269" text-anchor="middle">no PGDG packages, extensions</text>
+  <text class="tag" x="97" y="282" text-anchor="middle">that may not load, and a version</text>
+  <text class="tag" x="97" y="295" text-anchor="middle">only ever as new as the fork</text>
+
+  <!-- ===== a reimplementation ===== -->
+  <text class="ttl" x="271" y="40" text-anchor="middle">A reimplementation</text>
+  <rect class="keep" x="206" y="56" width="130" height="24" rx="4"/>
+  <text class="bt" x="271" y="72" text-anchor="middle">the application</text>
+  <path class="arn" d="M271 82 V94" marker-end="url(#an)"/>
+  <rect class="keep" x="194" y="100" width="154" height="24" rx="4"/>
+  <text class="bs" x="271" y="116" text-anchor="middle">the wire protocol, kept</text>
+  <rect class="gone" x="194" y="128" width="154" height="74" rx="5"/>
+  <rect x="194" y="128" width="154" height="74" rx="5" fill="url(#hz)" stroke="none"/>
+  <text class="bt" x="271" y="152" text-anchor="middle">a different engine:</text>
+  <text class="bt" x="271" y="168" text-anchor="middle">planner, storage and</text>
+  <text class="bt" x="271" y="184" text-anchor="middle">ecosystem all new</text>
+  <text class="tag" x="271" y="256" text-anchor="middle">the planner, the storage, the</text>
+  <text class="tag" x="271" y="269" text-anchor="middle">ecosystem and the operational</text>
+  <text class="tag" x="271" y="282" text-anchor="middle">knowledge are all new, however</text>
+  <text class="tag" x="271" y="295" text-anchor="middle">familiar the SQL looks</text>
+
+  <!-- ===== a proxy in front ===== -->
+  <text class="ttl" x="445" y="40" text-anchor="middle">A proxy in front</text>
+  <rect class="keep" x="380" y="56" width="130" height="24" rx="4"/>
+  <text class="bt" x="445" y="72" text-anchor="middle">the application</text>
+  <path class="arn" d="M445 82 V94" marker-end="url(#an)"/>
+  <rect class="gone" x="368" y="100" width="154" height="52" rx="5"/>
+  <rect x="368" y="100" width="154" height="52" rx="5" fill="url(#hz)" stroke="none"/>
+  <text class="bt" x="445" y="120" text-anchor="middle">a proxy owns the</text>
+  <text class="bt" x="445" y="136" text-anchor="middle">connection and routes</text>
+  <path class="arn" d="M445 154 V166" marker-end="url(#an)"/>
+  <rect class="keep" x="368" y="172" width="154" height="30" rx="5"/>
+  <text class="bt" x="445" y="191" text-anchor="middle">PostgreSQL, unchanged</text>
+  <text class="tag" x="445" y="256" text-anchor="middle">a second thing on the hot path</text>
+  <text class="tag" x="445" y="269" text-anchor="middle">of every query, its own failure</text>
+  <text class="tag" x="445" y="282" text-anchor="middle">mode, and a translation layer</text>
+  <text class="tag" x="445" y="295" text-anchor="middle">between what was sent and run</text>
+
+  <!-- ===== an extension ===== -->
+  <text class="ttl" x="619" y="40" text-anchor="middle">An extension</text>
+  <rect class="keep" x="554" y="56" width="130" height="24" rx="4"/>
+  <text class="bt" x="619" y="72" text-anchor="middle">the application</text>
+  <path class="arn" d="M619 82 V94" marker-end="url(#an)"/>
+  <rect class="keep" x="542" y="100" width="154" height="102" rx="5"/>
+  <text class="bt" x="619" y="116" text-anchor="middle">PostgreSQL, unchanged</text>
+  <rect class="ins" x="552" y="124" width="134" height="22" rx="3"/>
+  <text class="it" x="619" y="139" text-anchor="middle">row triggers</text>
+  <rect class="ins" x="552" y="150" width="134" height="22" rx="3"/>
+  <text class="it" x="619" y="165" text-anchor="middle">a transaction callback</text>
+  <rect class="ins" x="552" y="176" width="134" height="22" rx="3"/>
+  <text class="it" x="619" y="191" text-anchor="middle">SQL functions</text>
+  <path class="arn" d="M619 204 V214"/>
+  <rect class="dmn" x="566" y="214" width="106" height="24" rx="4"/>
+  <text class="mono it" x="619" y="230" text-anchor="middle">ytserv</text>
+  <text class="tag" x="619" y="256" text-anchor="middle">the planner, executor, storage,</text>
+  <text class="tag" x="619" y="269" text-anchor="middle">indexes, WAL, roles, pg_dump,</text>
+  <text class="tag" x="619" y="282" text-anchor="middle">replication, other extensions and</text>
+  <text class="tag" x="619" y="295" text-anchor="middle">the version policy are untouched</text>
+
+  <text class="cap" x="24" y="324">Each of the first three is a legitimate design with real products behind it. The point is not that they are wrong; it is that</text>
+  <text class="cap" x="24" y="338">they each move the engine - and the reader&#8217;s backups, monitoring, extensions, roles and habits are attached to the engine.</text>
+</svg>

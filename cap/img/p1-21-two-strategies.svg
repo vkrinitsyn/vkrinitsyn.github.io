@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="t d">
+  <title id="t">The declarative column and the ring, with a node joining and what each one does about it</title>
+  <desc id="d">Two panels. On the left, the column names the owner: five keys sit on three
+    nodes because a column in each row says so, and when a fourth node joins nothing
+    moves. On the right, the ring: the same five keys are scored by rendezvous hashing
+    over the live peer set, and when a fourth node joins the keys re-score, so a plan made
+    a moment ago may name a node that no longer owns the slice. The first is plannable;
+    the second is not.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .sub  { font-size: 9.5px; fill: var(--ink2); }
+    .chip { fill: var(--ok); }
+    .chipn{ fill: var(--warn); }
+    .ctxt { font-size: 9px; font-weight: 700; fill: var(--onaccent); letter-spacing: .08em; }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nbn  { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .nn   { font-size: 9px; font-weight: 700; fill: var(--ink2); }
+    .k    { fill: var(--accent); }
+    .km   { fill: var(--warn); }
+    .kt   { font-size: 9px; font-weight: 700; fill: var(--onaccent); }
+    .rl   { font-size: 9.5px; fill: var(--ink3); letter-spacing: .08em; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .labo { font-size: 9.5px; fill: var(--ok); font-weight: 600; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">TWO WAYS TO DECIDE WHICH NODE HOLDS A ROW - AND THE DIFFERENCE IS NOT PERFORMANCE</text>
+
+  <!-- left: declarative -->
+  <rect class="pn" x="8" y="26" width="344" height="226" rx="5"/>
+  <text class="pt" x="20" y="48">the column names the owner</text>
+  <rect class="chip" x="266" y="36" width="74" height="16" rx="8"/>
+  <text class="ctxt" x="303" y="48" text-anchor="middle">PLANNABLE</text>
+  <text class="sub" x="20" y="64">a zone name, a full node identifier, or a short prefix</text>
+
+  <text class="rl" x="20" y="84">THREE NODES</text>
+  <rect class="nb" x="20"  y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="26" y="103">node-1</text>
+  <rect class="k" x="26" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="40" y="119" text-anchor="middle">k1</text>
+  <rect class="k" x="58" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="72" y="119" text-anchor="middle">k4</text>
+  <rect class="nb" x="102" y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="108" y="103">node-2</text>
+  <rect class="k" x="108" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="122" y="119" text-anchor="middle">k2</text>
+  <rect class="nb" x="184" y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="190" y="103">node-3</text>
+  <rect class="k" x="190" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="204" y="119" text-anchor="middle">k3</text>
+  <rect class="k" x="222" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="236" y="119" text-anchor="middle">k5</text>
+
+  <text class="rl" x="20" y="152">A FOURTH NODE JOINS</text>
+  <rect class="nb" x="20"  y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="26" y="171">node-1</text>
+  <rect class="k" x="26" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="40" y="187" text-anchor="middle">k1</text>
+  <rect class="k" x="58" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="72" y="187" text-anchor="middle">k4</text>
+  <rect class="nb" x="102" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="108" y="171">node-2</text>
+  <rect class="k" x="108" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="122" y="187" text-anchor="middle">k2</text>
+  <rect class="nb" x="184" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="190" y="171">node-3</text>
+  <rect class="k" x="190" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="204" y="187" text-anchor="middle">k3</text>
+  <rect class="k" x="222" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="236" y="187" text-anchor="middle">k5</text>
+  <rect class="nbn" x="266" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="272" y="171">node-4</text>
+
+  <text class="labo" x="20" y="216">Nothing moves. The owner is a value in a row.</text>
+  <text class="lab" x="20" y="232">A planner can read the column and know where to look -</text>
+  <text class="lab" x="20" y="245">and still be right a minute later.</text>
+
+  <!-- right: the ring -->
+  <rect class="pn" x="368" y="26" width="344" height="226" rx="5"/>
+  <text class="pt" x="380" y="48">the ring</text>
+  <rect class="chipn" x="612" y="36" width="88" height="16" rx="8"/>
+  <text class="ctxt" x="656" y="48" text-anchor="middle">NOT PLANNABLE</text>
+  <text class="sub" x="380" y="64">rendezvous hashing over the key and the live nodes</text>
+
+  <text class="rl" x="380" y="84">THREE NODES</text>
+  <rect class="nb" x="380" y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="386" y="103">node-1</text>
+  <rect class="k" x="386" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="400" y="119" text-anchor="middle">k1</text>
+  <rect class="k" x="418" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="432" y="119" text-anchor="middle">k4</text>
+  <rect class="nb" x="462" y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="468" y="103">node-2</text>
+  <rect class="k" x="468" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="482" y="119" text-anchor="middle">k2</text>
+  <rect class="nb" x="544" y="90" width="74" height="40" rx="4"/>
+  <text class="nn" x="550" y="103">node-3</text>
+  <rect class="k" x="550" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="564" y="119" text-anchor="middle">k3</text>
+  <rect class="k" x="582" y="108" width="28" height="15" rx="3"/>
+  <text class="kt" x="596" y="119" text-anchor="middle">k5</text>
+
+  <text class="rl" x="380" y="152">A FOURTH NODE JOINS - AND THE KEYS RE-SCORE</text>
+  <rect class="nb" x="380" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="386" y="171">node-1</text>
+  <rect class="k" x="386" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="400" y="187" text-anchor="middle">k1</text>
+  <rect class="nb" x="462" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="468" y="171">node-2</text>
+  <rect class="k" x="468" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="482" y="187" text-anchor="middle">k2</text>
+  <rect class="nb" x="544" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="550" y="171">node-3</text>
+  <rect class="k" x="550" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="564" y="187" text-anchor="middle">k3</text>
+  <rect class="nbn" x="626" y="158" width="74" height="40" rx="4"/>
+  <text class="nn" x="632" y="171">node-4</text>
+  <rect class="km" x="632" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="646" y="187" text-anchor="middle">k4</text>
+  <rect class="km" x="664" y="176" width="28" height="15" rx="3"/>
+  <text class="kt" x="678" y="187" text-anchor="middle">k5</text>
+
+  <text class="labw" x="380" y="216">The owner is a function of the cluster's membership.</text>
+  <text class="lab" x="380" y="232">A plan made a moment ago may name a node that no longer</text>
+  <text class="lab" x="380" y="245">owns the slice.</text>
+
+  <!-- what the ring is for -->
+  <rect class="bx" x="8" y="266" width="344" height="76" rx="4"/>
+  <text class="b" x="20" y="285">What the ring is genuinely good at.</text>
+  <text class="t" x="20" y="302">It spreads evenly without a coordinator, and removing a</text>
+  <text class="t" x="20" y="315">node moves only the keys that node owned - there is a</text>
+  <text class="t" x="20" y="328">unit test whose name says exactly that.</text>
+
+  <rect class="bx" x="368" y="266" width="344" height="76" rx="4"/>
+  <text class="b" x="380" y="285">And the rule that follows.</text>
+  <text class="t" x="380" y="302">Place by a column the schema already owns, and use the</text>
+  <text class="t" x="380" y="315">ring only where no planner will ever need to know. A table</text>
+  <text class="t" x="380" y="328">with no placement rule at all remains the most plannable.</text>
+
+  <text class="cap" x="8" y="364">The ring is right for spreading a large table's write load across nodes with no coordinator and no declared mapping. It is wrong</text>
+  <text class="cap" x="8" y="380">as the foundation of anything that has to be planned, cached, or reasoned about across a membership change.</text>
+  <text class="cap" x="8" y="400">Five keys on three nodes is an illustration; the assignment is not a measurement, and only the behaviour on either side of the</text>
+  <text class="cap" x="8" y="416">join is the chapter's.</text>
+</svg>

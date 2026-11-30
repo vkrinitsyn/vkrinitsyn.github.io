@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 302" width="720" height="302"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A row whose copies disagree: blocked, repaired where a majority exists, reported where none does</title>
+  <desc id="de">Left: six rows of one table, each receiving a write. Five are accepted; the
+    hatched row, whose copies disagree, is refused and every retry meets the same refusal.
+    Middle: where two of three copies agree, a repair round overwrites the outlier from a
+    winner and the row converges. Right: where all three differ there is no winner, and the
+    row is blocked for good and reported.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12px; font-weight: 650; }
+    .bar  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .barw { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .chip { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .chipw{ fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .cv   { font-size: 11px; fill: var(--ink); }
+    .arn  { stroke: var(--ink2); stroke-width: 1.5; fill: none; }
+    .ara  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .ok   { stroke: var(--ok); stroke-width: 2.25; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .mk   { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .sql  { font-size: 11px; fill: var(--warn); font-weight: 700; }
+    .lb   { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0 V7" stroke="var(--warn)" stroke-width="1.4" opacity=".55"/>
+    </pattern>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <!-- ============ the row is blocked, its neighbours are not ============ -->
+  <rect class="pan" x="14" y="20" width="316" height="230" rx="8"/>
+  <text class="ttl" x="172" y="42" text-anchor="middle">One row refuses. The rest write on.</text>
+
+  <path class="arn" d="M22 71  H34" marker-end="url(#an)"/>
+  <path class="arn" d="M22 93  H34" marker-end="url(#an)"/>
+  <path class="arn" d="M22 115 H34" marker-end="url(#an)"/>
+  <path class="arn" d="M22 137 H34" marker-end="url(#an)"/>
+  <path class="arn" d="M22 159 H34" marker-end="url(#an)"/>
+  <path class="arn" d="M22 181 H34" marker-end="url(#an)"/>
+
+  <rect class="bar"  x="40" y="64"  width="210" height="14" rx="3"/>
+  <rect class="bar"  x="40" y="86"  width="210" height="14" rx="3"/>
+  <rect class="barw" x="40" y="108" width="210" height="14" rx="3"/>
+  <rect x="40" y="108" width="210" height="14" rx="3" fill="url(#hx)" stroke="none"/>
+  <rect class="bar"  x="40" y="130" width="210" height="14" rx="3"/>
+  <rect class="bar"  x="40" y="152" width="210" height="14" rx="3"/>
+  <rect class="bar"  x="40" y="174" width="210" height="14" rx="3"/>
+
+  <path class="ok" d="M258 70  l5 6 l11 -14"/>
+  <path class="ok" d="M258 92  l5 6 l11 -14"/>
+  <path class="mk" d="M258 110 l11 11 M269 110 l-11 11"/>
+  <path class="ok" d="M258 136 l5 6 l11 -14"/>
+  <path class="ok" d="M258 158 l5 6 l11 -14"/>
+  <path class="ok" d="M258 180 l5 6 l11 -14"/>
+
+  <text class="sql" x="280" y="119">40001</text>
+
+  <text class="cap" x="40" y="208">The hatched row is the one whose copies disagree.</text>
+  <text class="cap" x="40" y="222">Every retry meets the same refusal. Other rows</text>
+  <text class="cap" x="40" y="236">carry on writing normally.</text>
+
+  <!-- ============ a strict majority exists ============ -->
+  <rect class="pan" x="342" y="20" width="182" height="230" rx="8"/>
+  <text class="ttl" x="433" y="42" text-anchor="middle">A strict majority exists</text>
+
+  <rect class="chip"  x="356" y="60"  width="64" height="22" rx="4"/>
+  <rect class="chip"  x="356" y="88"  width="64" height="22" rx="4"/>
+  <rect class="chipw" x="356" y="116" width="64" height="22" rx="4"/>
+  <text class="mono cv" x="388" y="75"  text-anchor="middle">v1</text>
+  <text class="mono cv" x="388" y="103" text-anchor="middle">v1</text>
+  <text class="mono cv" x="388" y="131" text-anchor="middle">v2</text>
+
+  <text class="lb" x="443" y="86" text-anchor="middle">repair</text>
+  <path class="ara" d="M426 99 H448" marker-end="url(#aa)"/>
+
+  <rect class="chip" x="454" y="60"  width="64" height="22" rx="4"/>
+  <rect class="chip" x="454" y="88"  width="64" height="22" rx="4"/>
+  <rect class="chip" x="454" y="116" width="64" height="22" rx="4"/>
+  <text class="mono cv" x="486" y="75"  text-anchor="middle">v1</text>
+  <text class="mono cv" x="486" y="103" text-anchor="middle">v1</text>
+  <text class="mono cv" x="486" y="131" text-anchor="middle">v1</text>
+
+  <path class="ok" d="M479 154 l6 7 l13 -16"/>
+
+  <text class="cap" x="356" y="194">The outlier is overwritten from a</text>
+  <text class="cap" x="356" y="208">winner, the row converges, and it</text>
+  <text class="cap" x="356" y="222">accepts writes again.</text>
+
+  <!-- ============ no majority ============ -->
+  <rect class="pan" x="536" y="20" width="170" height="230" rx="8"/>
+  <text class="ttl" x="621" y="42" text-anchor="middle">No majority</text>
+
+  <rect class="chipw" x="589" y="60"  width="64" height="22" rx="4"/>
+  <rect class="chipw" x="589" y="88"  width="64" height="22" rx="4"/>
+  <rect class="chipw" x="589" y="116" width="64" height="22" rx="4"/>
+  <text class="mono cv" x="621" y="75"  text-anchor="middle">v1</text>
+  <text class="mono cv" x="621" y="103" text-anchor="middle">v2</text>
+  <text class="mono cv" x="621" y="131" text-anchor="middle">v3</text>
+
+  <path class="mk" d="M610 152 l22 22 M632 152 l-22 22"/>
+  <text class="sql" x="621" y="194" text-anchor="middle">55000</text>
+
+  <text class="cap" x="552" y="216">No winner exists, so the row</text>
+  <text class="cap" x="552" y="230">is blocked for good, and said so.</text>
+
+  <text class="cap" x="24" y="274">Blocking is a property of divergence rather than an opt-in. The leader blocks the row cluster-wide, it is re-checked</text>
+  <text class="cap" x="24" y="288">every minute, repaired from a majority, and released once the copies agree.</text>
+</svg>

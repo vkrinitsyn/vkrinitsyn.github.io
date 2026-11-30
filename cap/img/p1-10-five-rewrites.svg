@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Five application patterns, and the one declaration each of them stands in for</title>
+  <desc id="de">Five bands. Each names a pattern, lists the parts it puts into application
+    code, and sets that list against the single declared form that replaces it. Four of the
+    five declared forms are shipped; the outbox has no declared form in this chapter.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .band { fill: var(--panel); }
+    .sep  { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .06em; }
+    .nm   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .bul  { fill: var(--warn); }
+    .pt   { font-size: 10px; fill: var(--ink2); }
+    .chip { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .chipn{ fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .dc   { font-size: 10px; fill: var(--ink); }
+    .dn   { font-size: 10px; fill: var(--ink3); font-style: italic; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="138" y="56" text-anchor="end">THE PATTERN</text>
+  <text class="hd" x="162" y="56">WHAT IT PUTS IN THE APPLICATION</text>
+  <text class="hd" x="458" y="56">THE DECLARATION IT REPLACES</text>
+
+  <rect class="band" x="16" y="72" width="688" height="62" rx="5"/>
+  <path class="sep" d="M150 80 V126 M446 80 V126"/>
+  <text class="nm" x="138" y="92" text-anchor="end">shard router</text>
+  <rect class="bul" x="162" y="82" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="88">a topology map</text>
+  <rect class="bul" x="162" y="94" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="100">a client per shard</text>
+  <rect class="bul" x="162" y="106" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="112">a key-to-shard function in every language</text>
+  <rect class="chip" x="458" y="78" width="242" height="50" rx="5"/>
+  <text class="dc" x="468" y="94">every node takes writes; a client connects to</text>
+  <text class="dc" x="468" y="107">any node and writes any row the node holds</text>
+  <text class="st" x="468" y="122">SHIPPED</text>
+  <rect class="band" x="16" y="140" width="688" height="62" rx="5"/>
+  <path class="sep" d="M150 148 V194 M446 148 V194"/>
+  <text class="nm" x="138" y="160" text-anchor="end">dual write</text>
+  <rect class="bul" x="162" y="150" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="156">a second client</text>
+  <rect class="bul" x="162" y="162" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="168">a retry loop</text>
+  <rect class="bul" x="162" y="174" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="180">an error path per store</text>
+  <rect class="chip" x="458" y="146" width="242" height="50" rx="5"/>
+  <text class="dc" x="468" y="162">one cluster transaction, with per-table</text>
+  <text class="dc" x="468" y="175">nodes / at_least deciding how far it reaches</text>
+  <text class="st" x="468" y="190">SHIPPED</text>
+  <rect class="band" x="16" y="208" width="688" height="62" rx="5"/>
+  <path class="sep" d="M150 216 V262 M446 216 V262"/>
+  <text class="nm" x="138" y="228" text-anchor="end">saga</text>
+  <rect class="bul" x="162" y="218" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="224">one compensating action per step</text>
+  <rect class="bul" x="162" y="230" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="236">a state machine</text>
+  <rect class="bul" x="162" y="242" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="248">a persistent instance per workflow</text>
+  <rect class="chip" x="458" y="214" width="242" height="50" rx="5"/>
+  <text class="dc" x="468" y="230">two-phase commit, entered only when the</text>
+  <text class="dc" x="468" y="243">transaction’s own boundary spans nodes</text>
+  <text class="st" x="468" y="258">SHIPPED</text>
+  <rect class="band" x="16" y="276" width="688" height="62" rx="5"/>
+  <path class="sep" d="M150 284 V330 M446 284 V330"/>
+  <text class="nm" x="138" y="296" text-anchor="end">outbox</text>
+  <rect class="bul" x="162" y="286" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="292">an events table</text>
+  <rect class="bul" x="162" y="298" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="304">a delivery worker</text>
+  <rect class="bul" x="162" y="310" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="316">a consumer idempotency key</text>
+  <rect class="chipn" x="458" y="282" width="242" height="50" rx="5"/>
+  <text class="dn" x="579" y="304" text-anchor="middle">this chapter offers no declared</text>
+  <text class="dn" x="579" y="317" text-anchor="middle">form for the outbox</text>
+  <rect class="band" x="16" y="344" width="688" height="62" rx="5"/>
+  <path class="sep" d="M150 352 V398 M446 352 V398"/>
+  <text class="nm" x="138" y="364" text-anchor="end">reconciliation job</text>
+  <rect class="bul" x="162" y="354" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="360">a nightly diff</text>
+  <rect class="bul" x="162" y="366" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="372">a report</text>
+  <rect class="bul" x="162" y="378" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="384">a repair script</text>
+  <rect class="bul" x="162" y="390" width="5" height="5" rx="1"/>
+  <text class="pt" x="174" y="396">somebody to read it</text>
+  <rect class="chip" x="458" y="350" width="242" height="50" rx="5"/>
+  <text class="dc" x="468" y="366">a row whose copies differ is blocked, repaired</text>
+  <text class="dc" x="468" y="379">from a majority, or reported</text>
+  <text class="st" x="468" y="394">SHIPPED</text>
+
+  <text class="cap" x="24" y="432">None of the five is a mistake, and four are the standard answer. Each one moves a database concern into application code,</text>
+  <text class="cap" x="24" y="446">where it is written once per service, differently each time, and where nothing holds it to the rule it came from.</text>
+</svg>

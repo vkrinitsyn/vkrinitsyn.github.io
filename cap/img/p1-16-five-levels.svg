@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560"
+     role="img" aria-labelledby="t d">
+  <title id="t">The five commit levels: who acknowledges before the client is answered</title>
+  <desc id="d">Five rows, one per level - none, nodes with count 0, nodes with count n,
+    half and all - each drawn as six node glyphs. A filled glyph acknowledges before the
+    client is answered; an outlined glyph applies the write afterwards; a dashed glyph
+    receives nothing. One glyph is marked S for Spare, which half excludes from its
+    denominator, and one is marked D for Down, which takes no slot under all. Beside
+    each row, what the other nodes get and what the level refuses. Four details follow:
+    the count parameterises every mode, all means every node online now and is floored
+    at a majority, half counts a Down member in its denominator while excluding Spares,
+    and nodes with count 0 is not no replication.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9px; letter-spacing: .1em; fill: var(--ink3); }
+    .lv   { font-size: 11.5px; font-weight: 700; }
+    .F    { fill: var(--accent); }
+    .o    { fill: none; stroke: var(--accent2); stroke-width: 1.5; }
+    .d    { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; }
+    .S    { fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .D    { fill: none; stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .mkS  { font-size: 11px; font-weight: 700; fill: var(--ink3); }
+    .mkD  { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .gl   { font-size: 8.5px; fill: var(--ink3); letter-spacing: .06em; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="26">LEVEL</text>
+  <text class="h" x="110" y="26">WHO ACKNOWLEDGES</text>
+  <text class="h" x="300" y="26">THE OTHERS GET</text>
+  <text class="h" x="492" y="26">WHAT IT REFUSES</text>
+  <path class="rule" d="M8 32 H712"/>
+  <text class="gl" x="110" y="40">ORIGIN</text>
+
+  <!-- none -->
+  <text class="lv" x="8" y="60">none</text>
+  <rect class="d" x="110" y="44" width="24" height="24" rx="4"/>
+  <rect class="d" x="141" y="44" width="24" height="24" rx="4"/>
+  <rect class="d" x="172" y="44" width="24" height="24" rx="4"/>
+  <rect class="d" x="203" y="44" width="24" height="24" rx="4"/>
+  <rect class="d" x="234" y="44" width="24" height="24" rx="4"/>
+  <rect class="d" x="265" y="44" width="24" height="24" rx="4"/>
+  <text class="t" x="300" y="56">nothing; the table is registered</text>
+  <text class="t" x="300" y="69">and not replicated</text>
+  <text class="t" x="492" y="56">nothing</text>
+  <path class="rule" d="M8 76 H712"/>
+
+  <!-- nodes, 0 -->
+  <text class="lv" x="8" y="102">nodes, 0</text>
+  <rect class="F" x="110" y="86" width="24" height="24" rx="4"/>
+  <rect class="o" x="141" y="86" width="24" height="24" rx="4"/>
+  <rect class="o" x="172" y="86" width="24" height="24" rx="4"/>
+  <rect class="o" x="203" y="86" width="24" height="24" rx="4"/>
+  <rect class="o" x="234" y="86" width="24" height="24" rx="4"/>
+  <rect class="o" x="265" y="86" width="24" height="24" rx="4"/>
+  <text class="t" x="300" y="98">the write, by asynchronous apply</text>
+  <text class="t" x="492" y="98">a write of a row another</text>
+  <text class="t" x="492" y="111">source also writes</text>
+  <path class="rule" d="M8 118 H712"/>
+
+  <!-- nodes, n -->
+  <text class="lv" x="8" y="144">nodes, n</text>
+  <rect class="F" x="110" y="128" width="24" height="24" rx="4"/>
+  <rect class="F" x="141" y="128" width="24" height="24" rx="4"/>
+  <rect class="F" x="172" y="128" width="24" height="24" rx="4"/>
+  <rect class="o" x="203" y="128" width="24" height="24" rx="4"/>
+  <rect class="o" x="234" y="128" width="24" height="24" rx="4"/>
+  <rect class="o" x="265" y="128" width="24" height="24" rx="4"/>
+  <text class="t" x="300" y="140">the rest, by asynchronous apply</text>
+  <text class="t" x="492" y="140">a commit that cannot reach</text>
+  <text class="t" x="492" y="153">n-1 others</text>
+  <path class="rule" d="M8 160 H712"/>
+
+  <!-- half -->
+  <text class="lv" x="8" y="186">half</text>
+  <rect class="F" x="110" y="170" width="24" height="24" rx="4"/>
+  <rect class="F" x="141" y="170" width="24" height="24" rx="4"/>
+  <rect class="F" x="172" y="170" width="24" height="24" rx="4"/>
+  <rect class="F" x="203" y="170" width="24" height="24" rx="4"/>
+  <rect class="o" x="234" y="170" width="24" height="24" rx="4"/>
+  <rect class="S" x="265" y="170" width="24" height="24" rx="4"/>
+  <text class="mkS" x="277" y="187" text-anchor="middle">S</text>
+  <text class="t" x="300" y="182">the rest by apply, and by</text>
+  <text class="t" x="300" y="195">pull after a restart</text>
+  <text class="t" x="492" y="182">a commit that cannot reach</text>
+  <text class="t" x="492" y="195">a majority</text>
+  <path class="rule" d="M8 202 H712"/>
+
+  <!-- all -->
+  <text class="lv" x="8" y="228">all</text>
+  <rect class="F" x="110" y="212" width="24" height="24" rx="4"/>
+  <rect class="F" x="141" y="212" width="24" height="24" rx="4"/>
+  <rect class="F" x="172" y="212" width="24" height="24" rx="4"/>
+  <rect class="F" x="203" y="212" width="24" height="24" rx="4"/>
+  <rect class="F" x="234" y="212" width="24" height="24" rx="4"/>
+  <rect class="D" x="265" y="212" width="24" height="24" rx="4"/>
+  <text class="mkD" x="277" y="229" text-anchor="middle">D</text>
+  <text class="t" x="300" y="224">-</text>
+  <text class="t" x="492" y="224">a commit that cannot reach every online</text>
+  <text class="t" x="492" y="237">node, and any party below a majority</text>
+  <path class="rule" d="M8 256 H712"/>
+
+  <!-- legend -->
+  <rect class="F" x="8" y="268" width="14" height="14" rx="3"/>
+  <text class="lab" x="28" y="279">acknowledges before the client is answered</text>
+  <rect class="o" x="250" y="268" width="14" height="14" rx="3"/>
+  <text class="lab" x="270" y="279">applies the write afterwards</text>
+  <rect class="d" x="440" y="268" width="14" height="14" rx="3"/>
+  <text class="lab" x="460" y="279">receives nothing</text>
+  <text class="lab" x="8" y="298">S = a Spare, which half excludes from its denominator.  D = a node that is Down, which takes no slot under all.</text>
+  <text class="lab" x="8" y="311">Six nodes are drawn, and the shaded counts are illustrative.</text>
+  <rect class="bx" x="8" y="324" width="348" height="86" rx="4"/>
+  <text class="b" x="20" y="343">The count parameterises every mode.</text>
+  <text class="lab" x="20" y="360">Not only nodes. half with a count below half uses</text>
+  <text class="lab" x="20" y="373">half; all with a count of zero uses the maximum.</text>
+  <text class="lab" x="20" y="386">A count of zero means it was not configured, not</text>
+  <text class="lab" x="20" y="399">that zero nodes are wanted.</text>
+  <rect class="bx" x="364" y="324" width="348" height="86" rx="4"/>
+  <text class="b" x="376" y="343">all is every node online now.</text>
+  <text class="lab" x="376" y="360">Not every node configured. A node that is Down takes</text>
+  <text class="lab" x="376" y="373">no slot and the cluster runs smaller while it is off -</text>
+  <text class="lab" x="376" y="386">safe node restart is normal. It is floored, though:</text>
+  <text class="lab" x="376" y="399">never below a majority of the node set.</text>
+  <rect class="bx" x="8" y="418" width="348" height="86" rx="4"/>
+  <text class="b" x="20" y="437">half and all count absence differently.</text>
+  <text class="lab" x="20" y="454">half is half of the cluster, so a Down member still</text>
+  <text class="lab" x="20" y="467">counts in the denominator - which is what makes half</text>
+  <text class="lab" x="20" y="480">a durability statement rather than a liveness one.</text>
+  <text class="lab" x="20" y="493">Spares are excluded. all is the online set.</text>
+  <rect class="bx" x="364" y="418" width="348" height="86" rx="4"/>
+  <text class="b" x="376" y="437">nodes with count 0 is not "no replication".</text>
+  <text class="lab" x="376" y="454">It is strong on write and eventual on read: the origin</text>
+  <text class="lab" x="376" y="467">commits alone, the peers apply afterwards, and a peer</text>
+  <text class="lab" x="376" y="480">serving a stale read still blocks before writing those</text>
+  <text class="lab" x="376" y="493">rows. Three writable nodes at 388 tps against one at 227.</text>
+
+  <text class="cap" x="8" y="532">A level answers who must commit before the client is answered - and, less obviously, what recovery treats as valid data.</text>
+  <text class="cap" x="8" y="548">It answers nothing about who may read: there is no read side to this configuration at all.</text>
+</svg>

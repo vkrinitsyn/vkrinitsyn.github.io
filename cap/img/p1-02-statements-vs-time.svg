@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">An 80/20 statement mix is a 4/96 time mix</title>
+  <desc id="de">Two stacked bars on one percentage scale. The left bar is the statement
+    mix: 80 reads, 20 writes. The right bar is the share of elapsed time at yt nodes=half:
+    reads 4 per cent, writes 96 per cent. Two further lines cross the right bar at the write
+    share measured for plain local PostgreSQL, 71 per cent, and for PostgreSQL synchronous
+    replication, 85 per cent.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 11px; }
+    .hd   { font-size: 12.5px; font-weight: 650; }
+    .inb  { font-size: 12.5px; font-weight: 650; fill: var(--onaccent); }
+    .inr  { font-size: 12.5px; font-weight: 650; fill: var(--ink); }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .tl   { font-size: 10px; fill: var(--ink2); }
+    .mark { font-size: 11px; font-weight: 650; }
+    .rd   { fill: var(--rest); }
+    .wr   { fill: var(--accent); }
+    .ref  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 6 4; }
+    .refa { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .ribw { fill: var(--accent); fill-opacity: .20; }
+    .ribr { fill: var(--rest); fill-opacity: .55; }
+    .ax   { stroke: var(--ink3); stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- percentage scale -->
+  <path class="ax" d="M136 80 V320 M130 80 H136 M130 200 H136 M130 320 H136"/>
+  <text class="tl" x="126" y="84"  text-anchor="end">100%</text>
+  <text class="tl" x="126" y="204" text-anchor="end">50%</text>
+  <text class="tl" x="126" y="324" text-anchor="end">0</text>
+
+  <!-- left bar: the statement mix -->
+  <text class="hd" x="200" y="66" text-anchor="middle">statement mix</text>
+  <rect class="rd" x="150" y="128" width="100" height="192"/>
+  <rect class="wr" x="150" y="80"  width="100" height="48"/>
+  <text class="inr" x="200" y="229" text-anchor="middle">80 reads</text>
+  <text class="inb" x="200" y="109" text-anchor="middle">20 writes</text>
+
+  <!-- the same split, relocated: twenty statements, ninety-six per cent of the time -->
+  <path class="ribw" d="M250 80 H360 V310.4 L250 128 Z"/>
+  <path class="ribr" d="M250 128 L360 310.4 V320 H250 Z"/>
+
+  <!-- right bar: the time mix -->
+  <text class="hd" x="410" y="66" text-anchor="middle">share of elapsed time</text>
+  <rect class="rd" x="360" y="310.4" width="100" height="9.6"/>
+  <rect class="wr" x="360" y="80"    width="100" height="230.4"/>
+  <text class="inb" x="410" y="200" text-anchor="middle">96% writes</text>
+  <text class="sub" x="354" y="322" text-anchor="end">4%</text>
+
+  <!-- the write share of elapsed time, three configurations, one scale -->
+  <path class="ref"  d="M360 250.4 H520"/>
+  <text class="mark" x="364" y="245">71%</text>
+  <text class="sub"  x="528" y="254">plain local PostgreSQL</text>
+
+  <path class="ref"  d="M360 284 H520"/>
+  <text class="mark" x="364" y="278.5">85%</text>
+  <text class="sub"  x="528" y="288">PostgreSQL, 2 standbys</text>
+
+  <path class="refa" d="M460 310.4 H520"/>
+  <text class="mono" x="528" y="314">yt nodes=half</text>
+
+  <!-- the arithmetic, from the chapter's own per-statement figures -->
+  <text class="sub" x="150" y="352">80 reads x 0.179 ms = 14.3 ms</text>
+  <text class="sub" x="150" y="368">20 writes x 16.134 ms = 322.7 ms</text>
+</svg>

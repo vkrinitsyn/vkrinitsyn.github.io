@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 594" width="720" height="594"
+     role="img" aria-labelledby="t d">
+  <title id="t">The five blob modes as a matrix of who holds the bytes, and when</title>
+  <desc id="d">Each blob column gets a mode, and the mode is the durability contract.
+    Ignore sends the bytes nowhere and keeps them only where they were written. Sync sends
+    them to other nodes and keeps them on every node. Copy sends them to other nodes and
+    to the object store outside the transaction, without waiting. Move sends them only to
+    the store, inside the transaction, waits for the acknowledgement, and keeps them
+    nowhere in the database. Quick sends them only to the store, outside the transaction,
+    waits, and keeps them nowhere. Quick can lose a committed blob and move can leave an
+    orphan object; both are documented and neither is prevented.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .clh  { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .mode { font-size: 11.5px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">EACH BLOB COLUMN GETS A MODE - AND THE MODE IS THE DURABILITY CONTRACT</text>
+
+  <text class="clh" x="20" y="44">MODE</text>
+  <text class="clh" x="118" y="44">TO OTHER NODES</text>
+  <text class="clh" x="216" y="44">TO THE STORE</text>
+  <text class="clh" x="300" y="44">WHEN</text>
+  <text class="clh" x="470" y="44">WAITS FOR ACK</text>
+  <text class="clh" x="560" y="44">KEPT IN THE DATABASE</text>
+
+  <rect class="bx" x="8" y="52" width="704" height="32" rx="4"/>
+  <text class="mode" x="20" y="73">ignore</text>
+  <text class="t" x="118" y="73">no</text>
+  <text class="t" x="216" y="73">no</text>
+  <text class="t" x="300" y="73">-</text>
+  <text class="t" x="470" y="73">no</text>
+  <text class="t" x="560" y="73">only where it was written</text>
+
+  <rect class="bx" x="8" y="88" width="704" height="32" rx="4"/>
+  <text class="mode" x="20" y="109">sync</text>
+  <text class="t" x="118" y="109">yes</text>
+  <text class="t" x="216" y="109">no</text>
+  <text class="t" x="300" y="109">-</text>
+  <text class="t" x="470" y="109">no</text>
+  <text class="t" x="560" y="109">on every node</text>
+
+  <rect class="bx" x="8" y="124" width="704" height="32" rx="4"/>
+  <text class="mode" x="20" y="145">copy</text>
+  <text class="t" x="118" y="145">yes</text>
+  <text class="t" x="216" y="145">yes</text>
+  <text class="t" x="300" y="145">outside the transaction</text>
+  <text class="t" x="470" y="145">no</text>
+  <text class="t" x="560" y="145">on every node</text>
+
+  <rect class="bxw" x="8" y="160" width="704" height="32" rx="4"/>
+  <text class="mode" x="20" y="181">move</text>
+  <text class="t" x="118" y="181">no</text>
+  <text class="t" x="216" y="181">yes</text>
+  <text class="t" x="300" y="181">inside the transaction</text>
+  <text class="t" x="470" y="181">yes</text>
+  <text class="t" x="560" y="181">nowhere</text>
+
+  <rect class="bxw" x="8" y="196" width="704" height="32" rx="4"/>
+  <text class="mode" x="20" y="217">quick</text>
+  <text class="t" x="118" y="217">no</text>
+  <text class="t" x="216" y="217">yes</text>
+  <text class="t" x="300" y="217">outside the transaction</text>
+  <text class="t" x="470" y="217">yes</text>
+  <text class="t" x="560" y="217">nowhere</text>
+
+  <rect class="note" x="8" y="244" width="344" height="120" rx="4"/>
+  <text class="bw" x="20" y="263">quick can lose a committed blob</text>
+  <text class="t" x="20" y="279">The client does not wait. If the node is lost before</text>
+  <text class="t" x="20" y="292">the acknowledgement, or a reboot clears the spill</text>
+  <text class="t" x="20" y="305">directory, the blob is gone although its row</text>
+  <text class="t" x="20" y="318">committed.</text>
+  <text class="t" x="20" y="338">Whoever chooses quick accepts that, and the</text>
+  <text class="t" x="20" y="351">result tickets record it.</text>
+
+  <rect class="note" x="368" y="244" width="344" height="120" rx="4"/>
+  <text class="bw" x="380" y="263">move can leave an orphan object</text>
+  <text class="t" x="380" y="279">A write that rolls back after the acknowledgement</text>
+  <text class="t" x="380" y="292">has put an object in the store with no row behind it.</text>
+  <text class="t" x="380" y="305">The cluster deletes it ten seconds later - but only</text>
+  <text class="t" x="380" y="318">when every member says it has no row of that key,</text>
+  <text class="t" x="380" y="331">no write of that key is under way here, and the</text>
+  <text class="t" x="380" y="344">object is still the one this write sent.</text>
+
+  <rect class="bxh" x="8" y="378" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="397">Blobs leave, and nothing comes back.</text>
+  <text class="t" x="20" y="414">It is deliberately one-way: applications read them through the store's own API by the computed key. A blob is a byte</text>
+  <text class="t" x="20" y="427">column of a synchronised table; large objects are out of scope because they are not rows a synchronisation trigger sees.</text>
+
+  <rect class="bx" x="8" y="450" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="469">The credentials are not settings.</text>
+  <text class="t" x="20" y="485">A setting names a secret and the keys never appear in a configuration value. The spill file that move and quick use is</text>
+  <text class="t" x="20" y="498">plain content on a filesystem that may be memory, so the feature refuses to start if it cannot read back a test file.</text>
+
+  <text class="cap" x="8" y="534">Tested against an implementation that is not the original service - the useful kind of test, because it proves the cluster</text>
+  <text class="cap" x="8" y="550">is a client of a protocol rather than of a vendor.</text>
+  <text class="cap" x="8" y="570">Both named failures are documented and neither is prevented. The orphan check cannot be shortened, because a row can</text>
+  <text class="cap" x="8" y="586">commit with this node left out and the object is then the only copy.</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 588" width="720" height="588"
+     role="img" aria-labelledby="t d">
+  <title id="t">The view, the native table, the copies' parent and its children, and who may write which</title>
+  <desc id="d">The application writes one name: a view. Own rows pass straight through to
+    the native table as the ordinary cluster write. Foreign rows are forwarded to the
+    key's owners, and the resulting image is kept in a local copy table - an inherited
+    child of a parent that is empty by construction and that the view reads. Normally
+    there are at most two copies: the current one, which takes new rows for the configured
+    seconds, and its predecessor until its rows expire. The application is granted the
+    view and the function; the parent and the copies are granted to nobody, which is what
+    keeps writes off them.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nbd  { fill: none; stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vw   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.6; }
+    .own  { fill: none; stroke: var(--accent2); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .arf  { stroke: var(--accent2); stroke-width: 1.6; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="a-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">ONE NAME THE APPLICATION WRITES, AND THE OBJECTS BEHIND IT</text>
+
+  <rect class="nb" x="8" y="110" width="110" height="40" rx="4"/>
+  <text class="b" x="63" y="135" text-anchor="middle">the application</text>
+  <path class="ar" d="M120 130 H138" marker-end="url(#a-g)"/>
+
+  <rect class="vw" x="142" y="60" width="150" height="140" rx="5"/>
+  <text class="b" x="157" y="84">the view</text>
+  <text class="lab" x="157" y="102">the native table and</text>
+  <text class="lab" x="157" y="115">the parent, together</text>
+  <text class="cl" x="157" y="140">OWN ROWS</text>
+  <text class="cl" x="157" y="186">FOREIGN ROWS</text>
+
+  <path class="ar" d="M294 134 L326 108" marker-end="url(#a-g)"/>
+  <rect class="nb" x="330" y="76" width="372" height="52" rx="4"/>
+  <text class="b" x="342" y="96">the native table</text>
+  <text class="lab" x="342" y="113">own rows pass straight through - the ordinary cluster write of chapter 14</text>
+
+  <path class="arf" d="M294 180 L326 176" marker-end="url(#a-b)"/>
+  <rect class="own" x="330" y="152" width="372" height="46" rx="4"/>
+  <text class="b" x="342" y="172">the key's owners</text>
+  <text class="lab" x="342" y="189">the write is forwarded, and the resulting image comes back</text>
+
+  <path class="arf" d="M360 198 L318 214 V313 H324" marker-end="url(#a-b)"/>
+
+  <rect class="nb" x="330" y="226" width="372" height="46" rx="4"/>
+  <text class="b" x="342" y="246">the copies' parent</text>
+  <text class="lab" x="342" y="263">empty by construction - a constraint that cannot hold, not inherited</text>
+
+  <path class="ar" d="M455 272 V282 M428 282 H636 M428 282 V300" marker-end="url(#a-g)"/>
+  <path class="ar" d="M532 282 V300" marker-end="url(#a-g)"/>
+  <path class="ar" d="M636 282 V300" marker-end="url(#a-g)"/>
+  <text class="cl" x="322" y="290" text-anchor="end">INHERITED CHILDREN, ONE PER WINDOW</text>
+
+  <rect class="nb" x="330" y="304" width="196" height="44" rx="4"/>
+  <text class="b" x="342" y="322">copy - current</text>
+  <text class="lab" x="342" y="338">takes new rows for N seconds</text>
+  <rect class="nb" x="538" y="304" width="164" height="44" rx="4"/>
+  <text class="b" x="550" y="322">copy - previous</text>
+  <text class="lab" x="550" y="338">until its rows expire</text>
+
+  <rect class="bx" x="8" y="364" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="383">The application gets the view and the function. The parent and the copies are granted to nobody.</text>
+  <text class="t" x="20" y="399">That, and not a convention, is what keeps writes off the copies. The local objects live in their own schema, so the</text>
+  <text class="t" x="20" y="412">cleanup can never drop anything outside it, and their names are recorded in configuration rather than composed.</text>
+
+  <rect class="bxh" x="8" y="438" width="704" height="76" rx="4"/>
+  <text class="b" x="20" y="457">The details that make a copy not a replica.</text>
+  <text class="t" x="20" y="474">Indexes are not inherited, so each copy gets the primary key, the unique indexes and an index on the timestamp column.</text>
+  <text class="t" x="20" y="487">Foreign keys are not copied - they are checked at the owner. No triggers at all, so a copy never replicates and the native</text>
+  <text class="t" x="20" y="500">table's own triggers never run on one. One side per key: the native table holds owned rows, the copies only foreign ones.</text>
+
+  <text class="cap" x="8" y="536">The view carries the native table's column defaults explicitly, because an insert through a view fills omitted columns from</text>
+  <text class="cap" x="8" y="552">the view's defaults and not from the table's - which would otherwise turn every identity column into a null.</text>
+  <text class="cap" x="8" y="572">There is no code: this is revision fourteen of an analysis, with four phases planned and their test criteria written.</text>
+</svg>

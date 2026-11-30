@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" width="720" height="378"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A rollback and a compensation on the same timeline</title>
+  <desc id="de">Above: four steps inside one transaction, drawn as hollow marks because
+    nothing they wrote was visible outside it, and a rollback that leaves no trace. Below:
+    the same four steps as separate committed transactions, drawn as filled marks because
+    each one was visible, with two compensating actions at the end and brackets showing how
+    long each wrong state was real.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .hollow { stroke: var(--accent); stroke-width: 2.25; fill: var(--panel); }
+    .solid  { fill: var(--accent); }
+    .comp   { fill: var(--warn); }
+    .sl   { font-size: 10px; fill: var(--ink2); }
+    .back { stroke: var(--ok); stroke-width: 2; fill: none; }
+    .bl   { font-size: 10.5px; fill: var(--ok); font-weight: 650; }
+    .fail { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .brk  { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .brl  { font-size: 10px; fill: var(--warn); font-weight: 650; }
+    .det  { font-size: 10.5px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ok)"/></marker>
+  </defs>
+
+  <!-- ============ one transaction, rolled back ============ -->
+  <rect class="pan" x="16" y="16" width="688" height="140" rx="8"/>
+  <text class="ttl" x="34" y="42">One transaction that rolls back</text>
+
+  <path class="lane" d="M100 78 H660"/>
+  <circle class="hollow" cx="140" cy="78" r="9"/>
+  <circle class="hollow" cx="240" cy="78" r="9"/>
+  <circle class="hollow" cx="340" cy="78" r="9"/>
+  <path class="fail" d="M433 71 l14 14 M447 71 l-14 14"/>
+  <text class="sl" x="140" y="62" text-anchor="middle">step 1</text>
+  <text class="sl" x="240" y="62" text-anchor="middle">step 2</text>
+  <text class="sl" x="340" y="62" text-anchor="middle">step 3</text>
+  <text class="sl" x="440" y="62" text-anchor="middle">step 4 fails</text>
+
+  <path class="back" d="M440 100 H140" marker-end="url(#ag)"/>
+  <text class="bl" x="290" y="116" text-anchor="middle">ROLLBACK</text>
+
+  <text class="det" x="34" y="142">Hollow marks: nothing any step wrote was visible outside the transaction, so there is nothing to undo and no trace to read.</text>
+
+  <!-- ============ four transactions, compensated ============ -->
+  <rect class="pan" x="16" y="168" width="688" height="156" rx="8"/>
+  <text class="ttl" x="34" y="194">Four transactions, compensated backwards</text>
+
+  <path class="lane" d="M100 230 H660"/>
+  <rect class="solid" x="131" y="221" width="18" height="18" rx="3"/>
+  <rect class="solid" x="231" y="221" width="18" height="18" rx="3"/>
+  <rect class="solid" x="331" y="221" width="18" height="18" rx="3"/>
+  <path class="fail" d="M433 223 l14 14 M447 223 l-14 14"/>
+  <rect class="comp" x="531" y="221" width="18" height="18" rx="3"/>
+  <rect class="comp" x="601" y="221" width="18" height="18" rx="3"/>
+  <rect class="comp" x="671" y="221" width="18" height="18" rx="3"/>
+  <text class="sl" x="140" y="214" text-anchor="middle">step 1</text>
+  <text class="sl" x="240" y="214" text-anchor="middle">step 2</text>
+  <text class="sl" x="340" y="214" text-anchor="middle">step 3</text>
+  <text class="sl" x="440" y="214" text-anchor="middle">step 4 fails</text>
+  <text class="sl" x="540" y="214" text-anchor="middle">undo 3</text>
+  <text class="sl" x="610" y="214" text-anchor="middle">undo 2</text>
+  <text class="sl" x="680" y="214" text-anchor="middle">undo 1</text>
+
+  <path class="brk" d="M140 248 V256 H680 V248"/>
+  <text class="brl" x="410" y="270" text-anchor="middle">what step 1 wrote was real for this long</text>
+  <path class="brk" d="M340 278 V286 H540 V278"/>
+  <text class="brl" x="440" y="300" text-anchor="middle">and what step 3 wrote, for this long</text>
+
+  <text class="det" x="34" y="316">Each step committed, so each one was visible to anything that looked while it stood.</text>
+
+  <text class="cap" x="24" y="346">A rollback leaves no trace; a compensating action is a new, visible event. Between the step and its undo the wrong state was</text>
+  <text class="cap" x="24" y="360">real, and anything that read it - a person, a report, another service - acted on it. And some steps have no undo at all -</text>
+  <text class="cap" x="24" y="374">sending a message, calling an API that charges, printing a document - so the saga&#8217;s discipline is to order those last.</text>
+</svg>

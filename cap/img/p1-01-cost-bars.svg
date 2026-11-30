@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three measured configurations as latency bars against the PostgreSQL synchronous baseline</title>
+  <desc id="de">Horizontal bars of write latency. PostgreSQL built-in synchronous
+    replication to two standbys measures 4.410 milliseconds and sets the baseline, marked by
+    a vertical rule. The configuration nodes=0, wal=half, sc=0 measures 2.577 milliseconds,
+    1.7 times faster. The configuration nodes=half, wal=half, sc=0 measures 18.257
+    milliseconds, 4.1 times slower. The axis stops at the largest value measured.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --base:#98a2ad; --fast:#1f6fb2; --slow:#a8481f; --rule:#c9d1da; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --base:#6e7883; --fast:#78b7e9; --slow:#df9262; --rule:#39414a; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 11.5px; letter-spacing: -.01em; }
+    .name { font-size: 12.5px; }
+    .note { font-size: 10.5px; fill: var(--ink2); }
+    .val  { font-size: 13px; font-weight: 650; }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .axis { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .tick { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .tl   { font-size: 10px; fill: var(--ink2); }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .b0 { fill: var(--base); }
+    .b1 { fill: var(--fast); }
+    .b2 { fill: var(--slow); }
+  </style>
+
+  <!-- the baseline rule, drawn first so no type sits under a line -->
+  <path class="rule" d="M336.4 64 V244"/>
+  <text class="tl" x="336.4" y="56" text-anchor="middle">1.0x</text>
+
+  <!-- row 1: the baseline itself -->
+  <text class="name" x="252" y="100" text-anchor="end">PostgreSQL</text>
+  <text class="note" x="252" y="115" text-anchor="end">built-in synchronous replication, 2 standbys</text>
+  <rect class="b0" x="268" y="96.5" width="68.4" height="15"/>
+  <text class="val" x="348" y="105">4.410 ms</text>
+  <text class="sub" x="348" y="120">226.8 tps &#183; 1,042 tps/TFLOP &#183; the baseline</text>
+
+  <!-- row 2: faster than the baseline -->
+  <text class="mono" x="252" y="158" text-anchor="end">nodes=0  wal=half  sc=0</text>
+  <text class="note" x="252" y="173" text-anchor="end">strong on write, eventual on read</text>
+  <rect class="b1" x="268" y="150.5" width="39.9" height="15"/>
+  <path class="b1" d="M322 158 l9 -5 l0 10 Z"/>
+  <text class="val" x="338" y="159">2.577 ms</text>
+  <text class="sub" x="338" y="174">388.0 tps &#183; 1,783 tps/TFLOP &#183; 1.7x faster, 171%</text>
+
+  <!-- row 3: slower than the baseline -->
+  <text class="mono" x="252" y="212" text-anchor="end">nodes=half  wal=half  sc=0</text>
+  <text class="note" x="252" y="227" text-anchor="end">synchronous cross-node two-phase commit</text>
+  <rect class="b2" x="268" y="204.5" width="283" height="15"/>
+  <path class="b2" d="M565 212 l-9 -5 l0 10 Z"/>
+  <text class="val" x="572" y="205">18.257 ms</text>
+  <text class="sub" x="572" y="220">54.8 tps &#183; 252 tps/TFLOP</text>
+  <text class="sub" x="572" y="233">4.1x slower, 24%</text>
+
+  <!-- range frame: the axis stops where the data does -->
+  <path class="axis" d="M268 256 H551"/>
+  <path class="tick" d="M268 256 V261 M345.5 256 V261 M423 256 V261 M500.5 256 V261 M551 256 V262.5"/>
+  <text class="tl" x="268"   y="274" text-anchor="middle">0</text>
+  <text class="tl" x="345.5" y="274" text-anchor="middle">5</text>
+  <text class="tl" x="423"   y="274" text-anchor="middle">10</text>
+  <text class="tl" x="500.5" y="274" text-anchor="middle">15</text>
+  <text class="tl" x="551"   y="274" text-anchor="middle">18.257</text>
+  <text class="tl" x="596"   y="274">ms</text>
+</svg>

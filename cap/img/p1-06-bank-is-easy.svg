@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The transfer against the sign-up, on four measures, and the bank is the easy case</title>
+  <desc id="de">Four opposed bars. A transfer touches two rows; a sign-up touches five
+    rows in four tables, one of them a queue. A transfer has an arithmetic invariant; a
+    sign-up has a structural one. A transfer has no side effect outside the database; a
+    sign-up sends a welcome e-mail that cannot be un-sent. When a transfer goes wrong there
+    is a reversing entry; when a sign-up goes wrong there is weeks of support time and a
+    churned customer. The widths are relative.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .mes  { font-size: 10.5px; font-weight: 650; }
+    .inb  { font-size: 10px; font-weight: 600; fill: var(--onaccent); }
+    .ind  { font-size: 10px; font-weight: 600; fill: var(--ink); }
+    .out  { font-size: 10px; font-weight: 600; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .easy { fill: var(--rest); }
+    .hard { fill: var(--accent); }
+    .hard2{ fill: var(--warn); }
+    .ctr  { fill: var(--panel); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .nil  { stroke: var(--ink3); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  </style>
+
+  <text class="hd" x="290" y="54" text-anchor="end">A TRANSFER</text>
+  <text class="hd" x="430" y="54">A SIGN-UP</text>
+  <path class="sp" d="M290 62 V294 M430 62 V294"/>
+
+  <rect class="ctr" x="290" y="72"  width="140" height="44"/>
+  <rect class="ctr" x="290" y="130" width="140" height="44"/>
+  <rect class="ctr" x="290" y="188" width="140" height="44"/>
+  <rect class="ctr" x="290" y="246" width="140" height="44"/>
+  <text class="mes" x="360" y="98"  text-anchor="middle">rows touched</text>
+  <text class="mes" x="360" y="156" text-anchor="middle">the invariant</text>
+  <text class="mes" x="360" y="208" text-anchor="middle">side effects</text>
+  <text class="mes" x="360" y="221" text-anchor="middle">outside the database</text>
+  <text class="mes" x="360" y="272" text-anchor="middle">when it goes wrong</text>
+
+  <rect class="easy" x="250" y="81"  width="40"  height="26"/>
+  <rect class="hard" x="430" y="81"  width="118" height="26"/>
+  <text class="out" x="244" y="98" text-anchor="end">2 rows</text>
+  <text class="inb" x="440" y="98">5 rows in 4 tables</text>
+  <text class="out" x="556" y="98">one of them a queue</text>
+
+  <rect class="easy" x="222" y="139" width="68"  height="26"/>
+  <rect class="hard" x="430" y="139" width="176" height="26"/>
+  <text class="out" x="216" y="156" text-anchor="end">arithmetic: the sum does not change</text>
+  <text class="inb" x="440" y="156">structural, so nothing can be summed</text>
+
+  <path class="nil" d="M274 201 H290"/>
+  <rect class="hard" x="430" y="194" width="232" height="26"/>
+  <text class="out" x="268" y="205" text-anchor="end">none</text>
+  <text class="inb" x="440" y="211">the welcome e-mail, and it cannot be un-sent</text>
+
+  <rect class="easy" x="230" y="252" width="60"  height="26"/>
+  <rect class="hard2" x="430" y="252" width="248" height="26"/>
+  <text class="out" x="224" y="269" text-anchor="end">a reversing entry, an industry standard</text>
+  <text class="inb" x="440" y="269">weeks of support time, one churned customer</text>
+
+  <text class="note" x="360" y="310" text-anchor="middle">The four comparisons are the chapter&#8217;s. The bar lengths are relative and are not measured.</text>
+</svg>

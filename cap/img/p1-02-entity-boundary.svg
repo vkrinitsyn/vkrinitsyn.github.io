@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" width="720" height="344"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three entities, the writes that stay inside one, and the two that cross every boundary</title>
+  <desc id="de">Three panels, one per entity: user, order and account. In each, a write
+    arrives from outside and lands on that entity's own rows and no others. Below, two
+    shared objects numbered one and two: a constraint that must hold across every entity,
+    and a single row that every entity increments. Six arrows run from the three entities
+    into them, crossing each other, drawn dashed and in the colour this book reserves for
+    statements that have to be configured deliberately.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 13px; font-weight: 600; }
+    .pan  { fill: var(--panel); }
+    .row  { fill: var(--rest); }
+    .in   { stroke: var(--accent); stroke-width: 2.5; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .out  { stroke: var(--warn); stroke-width: 2.25; fill: none;
+            stroke-dasharray: 7 5; stroke-linecap: round; }
+    .obj  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 2; }
+    .objr { fill: var(--warn); opacity: .45; }
+    .cnum { fill: var(--warn); }
+    .cn   { fill: var(--warnbg); font-size: 14px; font-weight: 700; }
+    .gly  { fill: var(--warn); font-size: 19px; font-weight: 700; }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== three entities ===== -->
+  <rect class="pan" x="40"  y="46" width="200" height="160" rx="8"/>
+  <rect class="pan" x="260" y="46" width="200" height="160" rx="8"/>
+  <rect class="pan" x="480" y="46" width="200" height="160" rx="8"/>
+  <text class="mono" x="140" y="70" text-anchor="middle">user</text>
+  <text class="mono" x="360" y="70" text-anchor="middle">order</text>
+  <text class="mono" x="580" y="70" text-anchor="middle">account</text>
+
+  <!-- this entity's rows -->
+  <rect class="row" x="110" y="86"  width="115" height="12" rx="2"/>
+  <rect class="row" x="110" y="106" width="115" height="12" rx="2"/>
+  <rect class="row" x="110" y="126" width="115" height="12" rx="2"/>
+  <rect class="row" x="110" y="146" width="115" height="12" rx="2"/>
+  <rect class="row" x="330" y="86"  width="115" height="12" rx="2"/>
+  <rect class="row" x="330" y="106" width="115" height="12" rx="2"/>
+  <rect class="row" x="330" y="126" width="115" height="12" rx="2"/>
+  <rect class="row" x="330" y="146" width="115" height="12" rx="2"/>
+  <rect class="row" x="550" y="86"  width="115" height="12" rx="2"/>
+  <rect class="row" x="550" y="106" width="115" height="12" rx="2"/>
+  <rect class="row" x="550" y="126" width="115" height="12" rx="2"/>
+  <rect class="row" x="550" y="146" width="115" height="12" rx="2"/>
+
+  <!-- a write arrives and stays inside the entity it arrived for -->
+  <path class="in" d="M75 22 V152"/>
+  <path class="in" d="M75 92  H106" marker-end="url(#ai)"/>
+  <path class="in" d="M75 132 H106" marker-end="url(#ai)"/>
+  <path class="in" d="M295 22 V152"/>
+  <path class="in" d="M295 92  H326" marker-end="url(#ai)"/>
+  <path class="in" d="M295 132 H326" marker-end="url(#ai)"/>
+  <path class="in" d="M515 22 V152"/>
+  <path class="in" d="M515 92  H546" marker-end="url(#ai)"/>
+  <path class="in" d="M515 132 H546" marker-end="url(#ai)"/>
+
+  <!-- ===== and the two that cross every boundary ===== -->
+  <path class="out" d="M140 206 C140 236 190 238 190 264" marker-end="url(#aw)"/>
+  <path class="out" d="M360 206 C360 236 240 238 240 264" marker-end="url(#aw)"/>
+  <path class="out" d="M580 206 C580 236 290 238 290 264" marker-end="url(#aw)"/>
+  <path class="out" d="M190 206 C190 236 430 238 430 264" marker-end="url(#aw)"/>
+  <path class="out" d="M410 206 C410 236 480 238 480 264" marker-end="url(#aw)"/>
+  <path class="out" d="M630 206 C630 236 530 238 530 264" marker-end="url(#aw)"/>
+
+  <!-- (1) a constraint no entity owns -->
+  <rect class="obj" x="150" y="268" width="180" height="48" rx="7"/>
+  <circle class="cnum" cx="172" cy="292" r="13"/>
+  <text class="cn" x="172" y="297" text-anchor="middle">1</text>
+  <rect class="objr" x="200" y="275" width="90" height="8" rx="2"/>
+  <rect class="objr" x="200" y="288" width="90" height="8" rx="2"/>
+  <rect class="objr" x="200" y="301" width="90" height="8" rx="2"/>
+  <text class="gly" x="310" y="299" text-anchor="middle">&#8800;</text>
+
+  <!-- (2) one row every entity increments -->
+  <rect class="obj" x="390" y="268" width="180" height="48" rx="7"/>
+  <circle class="cnum" cx="412" cy="292" r="13"/>
+  <text class="cn" x="412" y="297" text-anchor="middle">2</text>
+  <rect class="objr" x="442" y="287" width="78" height="10" rx="2"/>
+  <text class="gly" x="546" y="299" text-anchor="middle">+1</text>
+</svg>

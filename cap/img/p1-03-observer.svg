@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What a user can actually detect</title>
+  <desc id="de">Three panels on one axis of detectability. A stale read returns an old
+    value and the reader cannot tell; it is invisible and acceptable. A refusal says no and
+    is visible, and acceptable. An acknowledged write that is silently lost is invisible,
+    and the only one of the three that is not acceptable.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 12px; font-weight: 650; }
+    .tl   { font-size: 10.5px; fill: var(--ink2); }
+    .vl   { font-size: 12px; font-weight: 650; }
+    .num  { font-size: 11px; font-weight: 700; fill: var(--panel); }
+    .pan  { fill: var(--panel); }
+    .cli  { fill: var(--ink); }
+    .chip { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .ghost{ fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .arw  { stroke: var(--ink); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .okl  { stroke: var(--ok); stroke-width: 3; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .wl   { stroke: var(--warn); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .stop { fill: var(--warn); }
+    .msg  { fill: var(--ink3); }
+    .bok  { fill: var(--ok); }
+    .bw   { fill: var(--warn); }
+    .bn   { fill: var(--ink2); }
+    .ax   { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .dot  { fill: var(--ink); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+
+  <rect class="pan" x="36"  y="36" width="212" height="160" rx="8"/>
+  <rect class="pan" x="254" y="36" width="212" height="160" rx="8"/>
+  <rect class="pan" x="472" y="36" width="212" height="160" rx="8"/>
+
+  <circle class="bn" cx="56"  cy="56" r="11"/><text class="num" x="56"  y="60" text-anchor="middle">1</text>
+  <circle class="bn" cx="274" cy="56" r="11"/><text class="num" x="274" y="60" text-anchor="middle">2</text>
+  <circle class="bn" cx="492" cy="56" r="11"/><text class="num" x="492" y="60" text-anchor="middle">3</text>
+
+  <text class="hd" x="150" y="60" text-anchor="middle">stale read</text>
+  <text class="hd" x="368" y="60" text-anchor="middle">refusal</text>
+  <text class="hd" x="586" y="60" text-anchor="middle">acknowledged, then lost</text>
+
+  <!-- 1. an old value, and no way to tell -->
+  <rect class="ghost" x="155" y="82" width="46" height="26" rx="4"/>
+  <text class="vl" x="178" y="100" text-anchor="middle" fill="var(--ink3)">v1</text>
+  <rect class="cli" x="64" y="124" width="28" height="20" rx="4"/>
+  <path class="arw" d="M98 134 H150" marker-end="url(#a)"/>
+  <rect class="chip" x="155" y="121" width="46" height="26" rx="4"/>
+  <text class="vl" x="178" y="139" text-anchor="middle">v0</text>
+  <path class="okl" d="M212 168 l6 7 l11 -15"/>
+
+  <!-- 2. told no, and told why -->
+  <rect class="cli" x="282" y="124" width="28" height="20" rx="4"/>
+  <path class="arw" d="M316 134 H362" marker-end="url(#a)"/>
+  <circle class="stop" cx="388" cy="134" r="17"/>
+  <rect fill="var(--panel)" x="378" y="131" width="20" height="6" rx="3"/>
+  <rect class="msg" x="356" y="162" width="64" height="5" rx="2.5"/>
+  <rect class="msg" x="356" y="172" width="44" height="5" rx="2.5"/>
+  <path class="okl" d="M430 168 l6 7 l11 -15"/>
+
+  <!-- 3. told yes, and it was not true -->
+  <rect class="cli" x="500" y="124" width="28" height="20" rx="4"/>
+  <path class="arw" d="M534 134 H580" marker-end="url(#a)"/>
+  <path class="okl" d="M590 132 l6 7 l11 -15"/>
+  <rect class="ghost" x="572" y="156" width="46" height="26" rx="4"/>
+  <path class="wl" d="M578 162 L612 176 M612 162 L578 176"/>
+  <circle class="bw" cx="652" cy="170" r="13"/>
+  <path d="M646 164 L658 176 M658 164 L646 176" stroke="var(--panel)" stroke-width="2.5"
+        stroke-linecap="round" fill="none"/>
+
+  <!-- one axis: can the user see it at all -->
+  <path class="ax" d="M90 244 H630 M90 238 V250 M630 238 V250"/>
+  <circle class="dot" cx="130" cy="244" r="5"/>
+  <circle class="dot" cx="180" cy="244" r="5"/>
+  <circle class="dot" cx="580" cy="244" r="5"/>
+  <text class="tl" x="130" y="232" text-anchor="middle" fill="var(--ink)">1</text>
+  <text class="tl" x="180" y="232" text-anchor="middle" fill="var(--ink)">3</text>
+  <text class="tl" x="580" y="232" text-anchor="middle" fill="var(--ink)">2</text>
+  <text class="tl" x="155" y="268" text-anchor="middle">invisible to the user</text>
+  <text class="tl" x="580" y="268" text-anchor="middle">visible to the user</text>
+</svg>

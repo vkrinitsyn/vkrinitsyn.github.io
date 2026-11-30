@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Who decides and where the data flows, as one question and as two</title>
+  <desc id="de">Left: a primary-and-replicas system, where every client writes to the
+    primary and the primary feeds the replicas, so deciding and holding the data are the
+    same node. Right: clients write to whichever node is nearest, the nodes exchange data
+    directly, and a separate arbiter answers only who leads, who is in and what order
+    applies - reached by thin lines carrying numbers, not data.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .cl   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .nd   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .pr   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.5; }
+    .ar   { fill: var(--panel); stroke: var(--ink2); stroke-width: 1.5; }
+    .nt   { font-size: 10px; fill: var(--ink); }
+    .ns   { font-size: 9px; fill: var(--ink2); }
+    .data { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .flow { stroke: var(--warn); stroke-width: 1.75; fill: none; }
+    .thin { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+    .tl   { font-size: 9.5px; fill: var(--ink2); }
+    .tag  { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <!-- ===== primary and replicas ===== -->
+  <rect class="pan" x="16" y="20" width="336" height="248" rx="8"/>
+  <text class="ttl" x="184" y="44" text-anchor="middle">A primary, and replicas</text>
+
+  <circle class="cl" cx="76"  cy="70" r="10"/>
+  <circle class="cl" cx="184" cy="70" r="10"/>
+  <circle class="cl" cx="292" cy="70" r="10"/>
+  <text class="ns" x="184" y="92" text-anchor="middle">clients</text>
+
+  <path class="flow" d="M76 82 V100 H140" marker-end="url(#aw)"/>
+  <path class="flow" d="M184 82 V104" marker-end="url(#aw)"/>
+  <path class="flow" d="M292 82 V100 H228" marker-end="url(#aw)"/>
+
+  <rect class="pr" x="100" y="110" width="168" height="44" rx="6"/>
+  <text class="nt" x="184" y="130" text-anchor="middle">the primary</text>
+  <text class="ns" x="184" y="145" text-anchor="middle">decides, and holds the data</text>
+
+  <path class="flow" d="M140 158 V184 H92 V196" marker-end="url(#aw)"/>
+  <path class="flow" d="M228 158 V184 H276 V196" marker-end="url(#aw)"/>
+  <rect class="cl" x="44"  y="200" width="96" height="28" rx="5"/>
+  <rect class="cl" x="228" y="200" width="96" height="28" rx="5"/>
+  <text class="nt" x="92"  y="218" text-anchor="middle">a replica</text>
+  <text class="nt" x="276" y="218" text-anchor="middle">a replica</text>
+
+  <text class="tag" x="32" y="248">One answer to both questions, so failover has to move both at once.</text>
+
+  <!-- ===== every node takes writes ===== -->
+  <rect class="pan" x="368" y="20" width="336" height="248" rx="8"/>
+  <text class="ttl" x="536" y="44" text-anchor="middle">Every node takes writes</text>
+
+  <circle class="cl" cx="428" cy="70" r="10"/>
+  <circle class="cl" cx="536" cy="70" r="10"/>
+  <circle class="cl" cx="644" cy="70" r="10"/>
+  <text class="ns" x="536" y="92" text-anchor="middle">clients, each on the nearest node</text>
+
+  <path class="data" d="M428 82 V104" marker-end="url(#aa)"/>
+  <path class="data" d="M536 82 V104" marker-end="url(#aa)"/>
+  <path class="data" d="M644 82 V104" marker-end="url(#aa)"/>
+
+  <rect class="nd" x="388" y="110" width="80" height="30" rx="5"/>
+  <rect class="nd" x="496" y="110" width="80" height="30" rx="5"/>
+  <rect class="nd" x="604" y="110" width="80" height="30" rx="5"/>
+  <text class="nt" x="428" y="130" text-anchor="middle">a node</text>
+  <text class="nt" x="536" y="130" text-anchor="middle">a node</text>
+  <text class="nt" x="644" y="130" text-anchor="middle">a node</text>
+
+  <path class="data" d="M468 125 H492" marker-start="url(#aa)" marker-end="url(#aa)"/>
+  <path class="data" d="M576 125 H600" marker-start="url(#aa)" marker-end="url(#aa)"/>
+  <path class="data" d="M428 144 V160 H644 V144" marker-start="url(#aa)" marker-end="url(#aa)"/>
+  <text class="tl" x="536" y="172" text-anchor="middle">the data goes straight from the node that took the</text>
+  <text class="tl" x="536" y="184" text-anchor="middle">statement to the nodes that hold the table</text>
+
+  <path class="thin" d="M428 194 V206 H500"/>
+  <path class="thin" d="M536 194 V206"/>
+  <path class="thin" d="M644 194 V206 H572"/>
+  <rect class="ar" x="454" y="210" width="164" height="38" rx="6"/>
+  <text class="nt" x="536" y="226" text-anchor="middle">the arbiter</text>
+  <text class="ns" x="536" y="240" text-anchor="middle">who leads, who is in, what order applies</text>
+  <text class="tl" x="536" y="260" text-anchor="middle">thin lines: numbers, not data</text>
+
+  <text class="cap" x="24" y="296">Three things need a single answer across the cluster: who leads, who is in, and what order applies. Three do not: where a</text>
+  <text class="cap" x="24" y="310">write is issued, where the row lives, and which path the data takes. The arbiter answers the first three, and the data never</text>
+  <text class="cap" x="24" y="324">passes through it to satisfy the second three.</text>
+</svg>

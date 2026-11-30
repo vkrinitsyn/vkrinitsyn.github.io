@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456"
+     role="img" aria-labelledby="t d">
+  <title id="t">Two nodes scoring one key with two hash versions, and the row with two owners that results</title>
+  <desc id="d">The same key is scored on two nodes compiled against different library
+    versions. Each hash produces a different value, so each node names a different owner
+    for the row. Neither reports an error: each is certain, both are wrong about the
+    other, and rows start being refused or dropped at the apply with nothing pointing at
+    a hash. The rule drawn from it: a hash whose output crosses a process boundary is a
+    wire format, so the ring uses a hand-written FNV-1a rather than the standard
+    library's default hasher.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nt   { font-size: 11.5px; font-weight: 700; }
+    .mn   { font-size: 10.5px; }
+    .mng  { font-size: 10.5px; fill: var(--ink2); }
+    .key  { fill: var(--accent); }
+    .keyt { font-size: 11px; font-weight: 700; fill: var(--onaccent); }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .own  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.4; }
+    .ownt { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .row  { fill: none; stroke: var(--warn); stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="w-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">THE SAME KEY, SCORED ON TWO NODES COMPILED AGAINST DIFFERENT LIBRARY VERSIONS</text>
+
+  <rect class="key" x="310" y="28" width="100" height="28" rx="4"/>
+  <text class="keyt" x="360" y="47" text-anchor="middle">one key</text>
+
+  <path class="ar" d="M330 60 L220 84" marker-end="url(#w-g)"/>
+  <path class="ar" d="M390 60 L500 84" marker-end="url(#w-g)"/>
+
+  <!-- node A -->
+  <rect class="nb" x="28" y="90" width="300" height="104" rx="5"/>
+  <text class="nt" x="44" y="112">node-a</text>
+  <text class="lab" x="44" y="128">the standard library's default hasher, release 1</text>
+  <text class="mn" x="44" y="150">hash(key) = 0x7f3a...</text>
+  <rect class="own" x="44" y="158" width="268" height="24" rx="4"/>
+  <text class="ownt" x="178" y="175" text-anchor="middle">owner = node-1</text>
+
+  <!-- node B -->
+  <rect class="nb" x="392" y="90" width="300" height="104" rx="5"/>
+  <text class="nt" x="408" y="112">node-b</text>
+  <text class="lab" x="408" y="128">the standard library's default hasher, release 2</text>
+  <text class="mn" x="408" y="150">hash(key) = 0xc104...</text>
+  <rect class="own" x="408" y="158" width="268" height="24" rx="4"/>
+  <text class="ownt" x="542" y="175" text-anchor="middle">owner = node-2</text>
+
+  <text class="lab" x="360" y="152" text-anchor="middle">and</text>
+
+  <!-- the row with two owners -->
+  <rect class="row" x="168" y="210" width="384" height="40" rx="6"/>
+  <text class="bw" x="360" y="235" text-anchor="middle">one row, two owners - and no error anywhere</text>
+
+  <rect class="note" x="8" y="262" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="281">Each node is certain, both are wrong about the other.</text>
+  <text class="t" x="20" y="297">Rows start being refused or dropped at the apply with nothing pointing at a hash. Worse: upgrading one node's toolchain</text>
+  <text class="t" x="20" y="310">relocates every row's owner from that node's point of view, all at once, with no change to any configuration row.</text>
+
+  <rect class="bx" x="8" y="330" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="349">A hash whose output crosses a process boundary is a wire format.</text>
+  <text class="t" x="20" y="365">So the ring uses a hand-written FNV-1a rather than the standard library's default hasher, which makes no guarantee that its</text>
+  <text class="t" x="20" y="378">output is the same across releases - irrelevant for a hash table, and catastrophic for a placement ring.</text>
+
+  <text class="cap" x="8" y="412">Chapter 19's hash-based partition fallback is the same class of thing, and it is honest about being stable only within one</text>
+  <text class="cap" x="8" y="428">PostgreSQL major version. A wire format needs a version-stable definition written down, not a convenience borrowed from a</text>
+  <text class="cap" x="8" y="444">library that reserves the right to change it. The hash values here are an illustration; the failure they produce is the chapter's.</text>
+</svg>

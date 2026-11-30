@@ -1,0 +1,393 @@
+/* Solving CAP - book layout.
+   Two columns: a persistent contents sidebar and a 750px reading column,
+   after the mdBook layout the Rust Book uses. Light and dark, system by
+   default, overridable by the toggle (stored in localStorage as cap-theme). */
+
+:root {
+  --bg:        #ffffff;
+  --fg:        #1a1a1a;
+  --fg-soft:   #595959;
+  --fg-faint:  #8a8a8a;
+  --rule:      #e3e3e3;
+  --side-bg:   #fafafa;
+  --side-fg:   #3b3b3b;
+  --side-hov:  #ececec;
+  --accent:    #9a2b17;
+  --accent-bg: #f4e7e4;
+  --code-bg:   #f5f5f5;
+  --code-fg:   #1a1a1a;
+  --quote-bg:  #f7f7f5;
+  --sidebar-w: 310px;
+  --read-w:    750px;
+}
+
+:root[data-theme="dark"] {
+  --bg:        #141617;
+  --fg:        #d9d9d6;
+  --fg-soft:   #a7a7a2;
+  --fg-faint:  #74746f;
+  --rule:      #2b2e30;
+  --side-bg:   #1b1e1f;
+  --side-fg:   #b6b6b1;
+  --side-hov:  #262a2c;
+  --accent:    #e2795b;
+  --accent-bg: #2d2220;
+  --code-bg:   #1d2021;
+  --code-fg:   #d9d9d6;
+  --quote-bg:  #1b1e1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #141617;
+    --fg:        #d9d9d6;
+    --fg-soft:   #a7a7a2;
+    --fg-faint:  #74746f;
+    --rule:      #2b2e30;
+    --side-bg:   #1b1e1f;
+    --side-fg:   #b6b6b1;
+    --side-hov:  #262a2c;
+    --accent:    #e2795b;
+    --accent-bg: #2d2220;
+    --code-bg:   #1d2021;
+    --code-fg:   #d9d9d6;
+    --quote-bg:  #1b1e1f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans",
+        Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+#sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--side-bg);
+  border-right: 1px solid var(--rule);
+  padding: 18px 0 32px;
+  font-size: 14px;
+  transform: translateX(calc(-1 * var(--sidebar-w)));
+  transition: transform .18s ease;
+  z-index: 20;
+}
+
+#sidebar-toggle:checked ~ #sidebar { transform: translateX(0); }
+
+.book-title {
+  display: block;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--fg);
+  text-decoration: none;
+}
+.book-sub {
+  margin: 2px 0 14px;
+  padding: 0 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-faint);
+}
+
+.filter { display: block; padding: 0 16px 12px; }
+.filter input {
+  width: 100%;
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.filter input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.toc, .subtoc { list-style: none; margin: 0; padding: 0; }
+
+.toc a {
+  display: block;
+  padding: 5px 20px 5px 20px;
+  color: var(--side-fg);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc a:hover { background: var(--side-hov); color: var(--fg); }
+
+.toc .num {
+  display: inline-block;
+  min-width: 2.6em;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc .part { margin-top: 16px; }
+.toc .part > a {
+  font-weight: 700;
+  color: var(--fg);
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.toc .part:first-child { margin-top: 0; }
+.toc .part:first-child > a { border-top: 0; }
+
+.toc .chapter > a { padding-left: 20px; }
+
+.toc li.active > a { color: var(--accent); background: var(--accent-bg); }
+
+/* chapters the plan lists but step 2 has not reached yet: present in the
+   contents, visibly not written. mdBook marks draft chapters the same way. */
+.toc li.planned > a { color: var(--fg-faint); }
+.toc li.planned > a:hover { color: var(--fg-soft); }
+.toc li.planned .num::after { content: " ·"; }
+
+
+/* the current chapter's own H2s, filled in by book.js */
+.subtoc a {
+  padding: 3px 20px 3px 56px;
+  font-size: 13px;
+  color: var(--fg-soft);
+}
+.subtoc a.here { color: var(--accent); }
+
+.toc-empty { padding: 8px 20px; color: var(--fg-faint); font-size: 13px; }
+
+.sidebar-foot {
+  margin-top: 26px;
+  padding: 12px 20px 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+}
+.sidebar-foot a { color: var(--fg-faint); text-decoration: none; }
+.sidebar-foot a:hover { color: var(--accent); }
+
+/* ------------------------------------------------------------------- page */
+
+#page {
+  margin-left: 0;
+  transition: margin-left .18s ease;
+  min-height: 100vh;
+}
+#sidebar-toggle:checked ~ #page { margin-left: var(--sidebar-w); }
+
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+#topbar .spacer { flex: 1; }
+#topbar .crumb {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--fg-faint);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fg-soft);
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+}
+.icon:hover { background: var(--side-hov); color: var(--fg); }
+
+.status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  color: var(--fg-faint);
+}
+.status-shipped { color: #2e7d32; border-color: #2e7d3255; }
+.status-tested  { color: #1565c0; border-color: #1565c055; }
+.status-design  { color: #b26a00; border-color: #b26a0055; }
+.status-mixed   { color: var(--fg-faint); }
+.status-planned { color: var(--fg-faint); border-style: dashed; }
+
+/* big previous / next chevrons at the edges, as in mdBook */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  color: var(--fg-faint);
+  text-decoration: none;
+  z-index: 5;
+}
+.nav-arrow:hover { color: var(--accent); }
+.nav-arrow.prev { left: calc(var(--sidebar-w) + 8px); }
+#sidebar-toggle:not(:checked) ~ #page .nav-arrow.prev { left: 8px; }
+.nav-arrow.next { right: 8px; }
+
+/* ---------------------------------------------------------------- content */
+
+#content {
+  max-width: var(--read-w);
+  margin: 0 auto;
+  padding: 26px 20px 60px;
+}
+
+article h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 10px 0 24px;
+  font-weight: 700;
+}
+article h2 {
+  font-size: 22px;
+  margin: 42px 0 12px;
+  padding-top: 4px;
+  font-weight: 700;
+  scroll-margin-top: 60px;
+}
+article h3 { font-size: 18px; margin: 28px 0 10px; scroll-margin-top: 60px; }
+
+article p { margin: 0 0 16px; }
+
+article a { color: var(--accent); text-decoration: none; }
+article a:hover { text-decoration: underline; }
+
+article blockquote {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  color: var(--fg-soft);
+}
+article blockquote p:last-child { margin-bottom: 0; }
+
+article code {
+  font: 13.5px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+article pre {
+  background: var(--code-bg);
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+article pre code { background: none; padding: 0; }
+
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 24px;
+  font-size: 14.5px;
+}
+article th, article td {
+  border: 1px solid var(--rule);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+article th { background: var(--side-bg); font-weight: 700; }
+
+article hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
+
+article ul, article ol { margin: 0 0 16px; padding-left: 26px; }
+article li { margin-bottom: 5px; }
+
+article img { max-width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- figures */
+
+article figure { margin: 30px 0; }
+article figure img { display: block; width: 100%; }
+article figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg-soft);
+}
+article figcaption b { color: var(--fg); font-weight: 700; }
+
+/* ----------------------------------------------------------------- pager */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.pager-link {
+  display: block;
+  max-width: 46%;
+  text-decoration: none;
+  color: var(--fg-soft);
+}
+.pager-link.next { text-align: right; }
+.pager-dir { display: block; font-size: 12px; color: var(--fg-faint); }
+.pager-title { display: block; color: var(--accent); }
+.pager-link:hover .pager-title { text-decoration: underline; }
+
+.page-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--fg-faint);
+}
+.page-foot a { color: var(--fg-faint); }
+
+/* ---------------------------------------------------------------- narrow */
+
+@media (max-width: 1080px) {
+  #sidebar { transform: translateX(calc(-1 * var(--sidebar-w))); box-shadow: 0 0 24px #0003; }
+  #sidebar-toggle:checked ~ #sidebar { transform: translateX(0); }
+  #sidebar-toggle:checked ~ #page { margin-left: 0; }
+  .nav-arrow.prev { left: 2px; }
+  .nav-arrow.next { right: 2px; }
+}
+
+@media (max-width: 760px) {
+  #content { padding: 20px 16px 48px; }
+  article h1 { font-size: 25px; }
+  article h2 { font-size: 20px; }
+  .nav-arrow { display: none; }
+  #topbar .crumb { display: none; }
+  article table { display: block; overflow-x: auto; }
+}

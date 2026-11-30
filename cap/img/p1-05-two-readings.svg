@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The two sentences that start with P, over the same four machines</title>
+  <desc id="de">The same cluster drawn twice. On the left the word means the network
+    splitting: the link between the second and third machine is cut and the rows are
+    undifferentiated. On the right it means the schema already divided: the links are
+    intact and every machine owns a disjoint set of rows.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .box  { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .lnk  { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+    .cut  { stroke: var(--warn); stroke-width: 3; fill: none; stroke-dasharray: 7 5;
+            stroke-linecap: round; }
+    .x    { stroke: var(--warn); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .rgy  { fill: var(--rest); }
+    .rac  { fill: var(--accent); }
+    .tag  { font-size: 11px; font-weight: 700; fill: var(--ink2); }
+    .tagc { font-size: 11px; font-weight: 700; fill: var(--accent); }
+  </style>
+
+  <rect class="pan" x="16"  y="26" width="332" height="196" rx="8"/>
+  <rect class="pan" x="372" y="26" width="332" height="196" rx="8"/>
+  <text class="ttl" x="182" y="52" text-anchor="middle">the network splitting</text>
+  <text class="ttl" x="538" y="52" text-anchor="middle">the schema already divided</text>
+
+  <path class="lnk" d="M96 146 H120 M176 146 H200 M256 146 H280"/>
+  <path class="cut" d="M188 100 V192"/>
+  <path class="x" d="M180 138 L196 154 M196 138 L180 154"/>
+  <rect class="box" x="40"  y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="120" y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="200" y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="280" y="110" width="56" height="72" rx="6"/>
+  <text class="tag" x="68"  y="130" text-anchor="middle">A</text>
+  <text class="tag" x="148" y="130" text-anchor="middle">B</text>
+  <text class="tag" x="228" y="130" text-anchor="middle">C</text>
+  <text class="tag" x="308" y="130" text-anchor="middle">D</text>
+  <rect class="rgy" x="48"  y="140" width="40" height="7" rx="3"/><rect class="rgy" x="48"  y="152" width="40" height="7" rx="3"/><rect class="rgy" x="48"  y="164" width="40" height="7" rx="3"/>
+  <rect class="rgy" x="128" y="140" width="40" height="7" rx="3"/><rect class="rgy" x="128" y="152" width="40" height="7" rx="3"/><rect class="rgy" x="128" y="164" width="40" height="7" rx="3"/>
+  <rect class="rgy" x="208" y="140" width="40" height="7" rx="3"/><rect class="rgy" x="208" y="152" width="40" height="7" rx="3"/><rect class="rgy" x="208" y="164" width="40" height="7" rx="3"/>
+  <rect class="rgy" x="288" y="140" width="40" height="7" rx="3"/><rect class="rgy" x="288" y="152" width="40" height="7" rx="3"/><rect class="rgy" x="288" y="164" width="40" height="7" rx="3"/>
+  <text class="cap" x="182" y="208" text-anchor="middle">an event, and it may never happen</text>
+
+  <path class="lnk" d="M452 146 H476 M532 146 H556 M612 146 H636"/>
+  <rect class="box" x="396" y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="476" y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="556" y="110" width="56" height="72" rx="6"/>
+  <rect class="box" x="636" y="110" width="56" height="72" rx="6"/>
+  <text class="tagc" x="424" y="130" text-anchor="middle">A</text>
+  <text class="tagc" x="504" y="130" text-anchor="middle">B</text>
+  <text class="tagc" x="584" y="130" text-anchor="middle">C</text>
+  <text class="tagc" x="664" y="130" text-anchor="middle">D</text>
+  <rect class="rac" x="404" y="140" width="40" height="7" rx="3"/><rect class="rac" x="404" y="152" width="40" height="7" rx="3"/><rect class="rac" x="404" y="164" width="40" height="7" rx="3"/>
+  <rect class="rac" x="484" y="140" width="40" height="7" rx="3"/><rect class="rac" x="484" y="152" width="40" height="7" rx="3"/><rect class="rac" x="484" y="164" width="40" height="7" rx="3"/>
+  <rect class="rac" x="564" y="140" width="40" height="7" rx="3"/><rect class="rac" x="564" y="152" width="40" height="7" rx="3"/><rect class="rac" x="564" y="164" width="40" height="7" rx="3"/>
+  <rect class="rac" x="644" y="140" width="40" height="7" rx="3"/><rect class="rac" x="644" y="152" width="40" height="7" rx="3"/><rect class="rac" x="644" y="164" width="40" height="7" rx="3"/>
+  <text class="cap" x="538" y="208" text-anchor="middle">a standing property of the data, true before anything fails</text>
+</svg>

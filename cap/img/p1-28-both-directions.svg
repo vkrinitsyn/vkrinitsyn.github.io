@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 538" width="720" height="538"
+     role="img" aria-labelledby="t d">
+  <title id="t">The spawning layout handler and the dropping sink queue, as one rule applied twice</title>
+  <desc id="d">One rule in both directions. The state-machine consumer that serves cluster
+    calls is strictly serial, and the partition layout is produced by an index scan over
+    the whole key, so running it inline would stall every cluster commit behind it: the
+    layout handler is the only handler of its kind that spawns, and the caller still waits
+    on its channel while the state machine does not. Pointed the other way, committed rows
+    are queued for the analytical store on a queue bounded at ten thousand rows that drops
+    rather than grows, because a sink that grew would apply back-pressure to the
+    transactional path.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .key  { fill: var(--accent); }
+    .keyt { font-size: 10px; font-weight: 700; fill: var(--onaccent); }
+    .ch   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .cha  { fill: var(--accent); }
+    .cht  { font-size: 9.5px; font-weight: 700; fill: var(--ink2); }
+    .chat { font-size: 9.5px; font-weight: 700; fill: var(--onaccent); }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .arw  { stroke: var(--warn); stroke-width: 1.8; fill: none; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <marker id="a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">ONE RULE, ENFORCED IN BOTH DIRECTIONS</text>
+
+  <rect class="bxh" x="8" y="26" width="704" height="46" rx="4"/>
+  <text class="b" x="20" y="45">Analytics must never block a transaction - and an analytical sink must never become back-pressure on the write path.</text>
+  <text class="t" x="20" y="61">The two mechanisms that enforce it are mirror images.</text>
+
+  <!-- a long read must not stop a commit -->
+  <rect class="pn" x="8" y="86" width="344" height="220" rx="5"/>
+  <text class="pt" x="20" y="108">a long read must not stop a commit</text>
+  <text class="cl" x="20" y="128">THE STATE MACHINE - STRICTLY SERIAL BY DEFAULT</text>
+
+  <rect class="ch"  x="20"  y="136" width="74" height="26" rx="4"/><text class="cht"  x="57"  y="153" text-anchor="middle">a call</text>
+  <rect class="ch"  x="102" y="136" width="74" height="26" rx="4"/><text class="cht"  x="139" y="153" text-anchor="middle">a call</text>
+  <rect class="cha" x="184" y="136" width="74" height="26" rx="4"/><text class="chat" x="221" y="153" text-anchor="middle">layout</text>
+  <rect class="ch"  x="266" y="136" width="74" height="26" rx="4"/><text class="cht"  x="303" y="153" text-anchor="middle">a call</text>
+
+  <path class="ar" d="M221 164 V186" marker-end="url(#a-g)"/>
+  <text class="lab" x="20" y="186">the caller still waits</text>
+  <text class="lab" x="20" y="199">on its channel -</text>
+  <text class="lab" x="20" y="212">the state machine</text>
+  <text class="lab" x="20" y="225">does not</text>
+
+  <rect class="nb" x="150" y="190" width="186" height="42" rx="4"/>
+  <text class="b" x="160" y="208">the index scan, spawned</text>
+  <text class="lab" x="160" y="224">over the whole key</text>
+
+  <text class="lab" x="20" y="256">Running the scan inline would stall every cluster</text>
+  <text class="lab" x="20" y="269">commit behind it for its duration. It is the only</text>
+  <text class="lab" x="20" y="282">handler of its kind that spawns.</text>
+
+  <!-- a slow destination must not stop a commit -->
+  <rect class="pn" x="368" y="86" width="344" height="220" rx="5"/>
+  <text class="pt" x="380" y="108">a slow destination must not either</text>
+  <text class="cl" x="380" y="128">COMMITTED ROWS, QUEUED FOR THE ANALYTICAL STORE</text>
+
+  <rect class="key" x="380" y="136" width="70" height="26" rx="4"/>
+  <text class="keyt" x="415" y="153" text-anchor="middle">a commit</text>
+  <path class="ar" d="M452 149 H462" marker-end="url(#a-g)"/>
+  <rect class="nb" x="468" y="136" width="132" height="26" rx="4"/>
+  <text class="cl" x="534" y="153" text-anchor="middle">BOUNDED: 10,000 ROWS</text>
+  <path class="ar" d="M602 149 H612" marker-end="url(#a-g)"/>
+  <rect class="nb" x="618" y="136" width="78" height="26" rx="4"/>
+  <text class="cht" x="657" y="153" text-anchor="middle">the store</text>
+
+  <path class="arw" d="M534 164 V186" marker-end="url(#a-w)"/>
+  <rect class="note" x="474" y="190" width="120" height="24" rx="4"/>
+  <text class="bw" x="534" y="207" text-anchor="middle">DROPPED</text>
+
+  <text class="lab" x="380" y="238">A sink that grew would eventually apply</text>
+  <text class="lab" x="380" y="251">back-pressure to the transactional path -</text>
+  <text class="lab" x="380" y="264">which is the thing the sink exists to stay</text>
+  <text class="lab" x="380" y="277">out of.</text>
+
+  <rect class="bx" x="8" y="320" width="704" height="76" rx="4"/>
+  <text class="b" x="20" y="339">The analytical semantics are not a replication's, and must not be mistaken for one.</text>
+  <text class="t" x="20" y="356">An insert and an update both append a row, so a table that needs only the latest version needs the right engine on the</text>
+  <text class="t" x="20" y="369">analytical side to collapse them. A delete and a truncate do not travel at all, because there is nothing to append. A failed</text>
+  <text class="t" x="20" y="382">send is logged and is never fatal - by the time it runs, the cluster transaction has already committed.</text>
+
+  <rect class="note" x="8" y="410" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="429">The dropping queue is correct and lossy.</text>
+  <text class="t" x="20" y="445">Bounding it is the right decision, and the consequence is that rows are discarded under pressure. This chapter cannot</text>
+  <text class="t" x="20" y="458">tell you how a consumer learns that happened, which is a worse gap than the loss itself.</text>
+
+  <text class="cap" x="8" y="494">An analytical copy is outside every guarantee in this part: chapter 23's reconciliation does not check it, chapter 16's</text>
+  <text class="cap" x="8" y="510">commit levels do not cover it, and deletes never travel - so it accumulates rows the transactional side no longer has.</text>
+  <text class="cap" x="8" y="530">Nothing here is measured. The sinks are shipped as fields and mechanisms; this book has no numbers for any of them.</text>
+</svg>

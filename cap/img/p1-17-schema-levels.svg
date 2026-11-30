@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476"
+     role="img" aria-labelledby="t d">
+  <title id="t">Six tables with their levels, and the transactions drawn across them</title>
+  <desc id="d">Seven table columns across the top, each with the level chosen for it:
+    accounts and postings at nodes 1 with sequential consistency on, sessions at nodes 0,
+    products at nodes 1, events not replicated, patients at nodes 1 by zone, and rates at
+    half. Below, six transactions, each drawn as a bar across the tables it writes, with
+    the level it actually runs at. The highlighted row - sign in, and touch
+    accounts.last_seen - spans sessions and accounts, so a write designed to cost nothing
+    runs at the ledger's level.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .col  { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .hb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .tn   { font-size: 11px; font-weight: 700; }
+    .lv   { font-size: 9.5px; fill: var(--ink2); }
+    .rn   { font-size: 10px; fill: var(--ink2); }
+    .rv   { font-size: 10.5px; font-weight: 700; }
+    .rvw  { font-size: 10.5px; font-weight: 700; fill: var(--warn); }
+    .span { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .spanw{ stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .dot  { fill: var(--accent); }
+    .dotw { fill: var(--warn); }
+    .hl   { fill: var(--warn); fill-opacity: .10; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">THE SIX TABLES AND THEIR LEVELS</text>
+  <rect class="hb" x="208.0" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="242.0" y="42" text-anchor="middle">accounts</text>
+  <text class="lv" x="242.0" y="56" text-anchor="middle">nodes 1</text>
+  <text class="lv" x="242.0" y="68" text-anchor="middle">SC on</text>
+  <rect class="hb" x="280.3" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="314.3" y="42" text-anchor="middle">postings</text>
+  <text class="lv" x="314.3" y="56" text-anchor="middle">nodes 1</text>
+  <text class="lv" x="314.3" y="68" text-anchor="middle">SC on</text>
+  <rect class="hb" x="352.6" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="386.6" y="42" text-anchor="middle">sessions</text>
+  <text class="lv" x="386.6" y="56" text-anchor="middle">nodes 0</text>
+  <text class="lv" x="386.6" y="68" text-anchor="middle">SC off</text>
+  <rect class="hb" x="424.9" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="458.9" y="42" text-anchor="middle">products</text>
+  <text class="lv" x="458.9" y="56" text-anchor="middle">nodes 1</text>
+  <text class="lv" x="458.9" y="68" text-anchor="middle">SC off</text>
+  <rect class="hb" x="497.2" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="531.2" y="42" text-anchor="middle">events</text>
+  <text class="lv" x="531.2" y="56" text-anchor="middle">none</text>
+  <text class="lv" x="531.2" y="68" text-anchor="middle">+ hook</text>
+  <rect class="hb" x="569.5" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="603.5" y="42" text-anchor="middle">patients</text>
+  <text class="lv" x="603.5" y="56" text-anchor="middle">nodes 1</text>
+  <text class="lv" x="603.5" y="68" text-anchor="middle">by zone</text>
+  <rect class="hb" x="641.8" y="26" width="68" height="46" rx="4"/>
+  <text class="tn" x="675.8" y="42" text-anchor="middle">rates</text>
+  <text class="lv" x="675.8" y="56" text-anchor="middle">half</text>
+  <text class="lv" x="675.8" y="68" text-anchor="middle">SC on</text>
+
+  <text class="h" x="8" y="96">AND THE TRANSACTIONS THAT WRITE THEM - EACH RUNS AT THE STRONGEST LEVEL IT TOUCHES</text>
+  <path class="col" d="M242.0 102 V322"/>
+  <path class="col" d="M314.3 102 V322"/>
+  <path class="col" d="M386.6 102 V322"/>
+  <path class="col" d="M458.9 102 V322"/>
+  <path class="col" d="M531.2 102 V322"/>
+  <path class="col" d="M603.5 102 V322"/>
+  <path class="col" d="M675.8 102 V322"/>
+  <text class="rn" x="12" y="119">post a payment</text>
+  <text class="rv" x="12" y="133">nodes 1, SC on</text>
+  <path class="span" d="M242.0 121 H314.3"/>
+  <circle class="dot" cx="242.0" cy="121" r="6"/>
+  <circle class="dot" cx="314.3" cy="121" r="6"/>
+  <path class="rule" d="M8 138 H712"/>
+  <text class="rn" x="12" y="155">post a payment, and log it to events</text>
+  <text class="rv" x="12" y="169">nodes 1, SC on</text>
+  <path class="span" d="M242.0 157 H531.2"/>
+  <circle class="dot" cx="242.0" cy="157" r="6"/>
+  <circle class="dot" cx="314.3" cy="157" r="6"/>
+  <circle class="dot" cx="531.2" cy="157" r="6"/>
+  <path class="rule" d="M8 174 H712"/>
+  <text class="rn" x="12" y="191">sign in</text>
+  <text class="rv" x="12" y="205">nodes 0</text>
+  <circle class="dot" cx="386.6" cy="193" r="6"/>
+  <path class="rule" d="M8 210 H712"/>
+  <rect class="hl" x="8" y="212" width="704" height="34" rx="4"/>
+  <text class="rn" x="12" y="227">sign in, and touch accounts.last_seen</text>
+  <text class="rvw" x="12" y="241">nodes 1, SC on</text>
+  <path class="spanw" d="M242.0 229 H386.6"/>
+  <circle class="dotw" cx="242.0" cy="229" r="6"/>
+  <circle class="dotw" cx="386.6" cy="229" r="6"/>
+  <path class="rule" d="M8 246 H712"/>
+  <text class="rn" x="12" y="263">publish a price change</text>
+  <text class="rv" x="12" y="277">nodes 1, SC off</text>
+  <circle class="dot" cx="458.9" cy="265" r="6"/>
+  <path class="rule" d="M8 282 H712"/>
+  <text class="rn" x="12" y="299">monthly rate update</text>
+  <text class="rv" x="12" y="313">half, SC on</text>
+  <circle class="dot" cx="675.8" cy="301" r="6"/>
+
+  <rect class="note" x="8" y="334" width="704" height="72" rx="4"/>
+  <text class="b" x="20" y="353">The fourth row is the one to put on a wall.</text>
+  <text class="lab" x="20" y="369">A single harmless-looking column update - stamping a last-seen time on the account - takes a write that was designed to cost</text>
+  <text class="lab" x="20" y="382">nothing and prices it at the ledger's level, on every sign-in, forever. The fix is not a configuration change; it is to stop</text>
+  <text class="lab" x="20" y="395">writing the two tables in one transaction.</text>
+
+  <text class="cap" x="8" y="428">Six tables, five different answers - and the only one that reaches for a cluster-wide guarantee is the one written twelve times a</text>
+  <text class="cap" x="8" y="444">year. SC = sequential consistency.</text>
+  <text class="cap" x="8" y="460">The schema and the answers are the book's own: the six shapes cover the decision space, and the justifications are arguments, not test results.</text>
+</svg>

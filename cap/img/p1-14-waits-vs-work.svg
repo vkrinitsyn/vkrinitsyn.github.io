@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" width="720" height="336"
+     role="img" aria-labelledby="t d">
+  <title id="t">What the origin waits, against what the remote nodes report working</title>
+  <desc id="d">Two pairs of horizontal bars to scale in milliseconds. For nodes=half the
+    origin waits 19.50 ms, stacked as checkin 4.48, modify 6.86, PREPARE 3.05 and COMMIT
+    5.11; the remote nodes report working 11.20, leaving a dashed gap of 8.30, or 34 per
+    cent. For nodes=0 the origin waits 4.50 against 1.54 of work, leaving 2.96 - also 34
+    per cent. The gap tracks round-trip count: six crossings against two.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .gl   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ax   { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .s1   { fill: var(--accent); }
+    .s2   { fill: var(--warn); }
+    .s3   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .s4   { fill: var(--accent2); }
+    .wk   { fill: var(--rest); }
+    .gp   { fill: var(--warn); fill-opacity: .13; stroke: var(--warn);
+            stroke-width: 1.2; stroke-dasharray: 5 3; }
+    .in1  { font-size: 10px; fill: var(--onaccent); font-weight: 600; }
+    .in2  { font-size: 10px; fill: var(--ink); font-weight: 600; }
+    .in4  { font-size: 10px; fill: var(--onaccent2); font-weight: 600; }
+    .rl   { font-size: 10px; fill: var(--ink2); }
+    .rn   { font-size: 12px; font-weight: 700; }
+    .gt   { font-size: 11px; font-weight: 600; }
+    .gn   { font-size: 9.5px; fill: var(--ink3); letter-spacing: .1em; }
+    .gapt { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .lab  { font-size: 10px; fill: var(--ink2); }
+    .tk   { font-size: 9.5px; fill: var(--ink3); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .ldr  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- gridlines at 5, 10, 15 ms -->
+  <path class="gl" d="M303.3 20 V194 M436.7 20 V194 M570 20 V194"/>
+  <path class="ax" d="M170 20 V198"/>
+  <path class="ax" d="M170 194 H694"/>
+  <text class="tk" x="170" y="208" text-anchor="middle">0</text>
+  <text class="tk" x="303.3" y="208" text-anchor="middle">5</text>
+  <text class="tk" x="436.7" y="208" text-anchor="middle">10</text>
+  <text class="tk" x="570" y="208" text-anchor="middle">15</text>
+  <text class="tk" x="700" y="198" text-anchor="end">ms</text>
+
+  <!-- ============ group A: nodes=half ============ -->
+  <text class="gt" x="8" y="18">nodes=half</text>
+  <text class="gn" x="86" y="18">SIX REMOTE CROSSINGS</text>
+
+  <!-- waited -->
+  <rect class="s1" x="170"   y="24" width="119.5" height="26"/>
+  <rect class="s2" x="289.5" y="24" width="182.9" height="26"/>
+  <rect class="s3" x="472.4" y="24" width="81.3"  height="26"/>
+  <rect class="s4" x="553.7" y="24" width="136.3" height="26"/>
+  <text class="in1" x="229" y="41" text-anchor="middle">checkin 4.48</text>
+  <text class="in1" x="381" y="41" text-anchor="middle">modify 6.86</text>
+  <text class="in2" x="513" y="41" text-anchor="middle">PREPARE 3.05</text>
+  <text class="in4" x="622" y="41" text-anchor="middle">COMMIT 5.11</text>
+  <text class="rl" x="162" y="35" text-anchor="end">what the origin waited</text>
+  <text class="rn" x="162" y="49" text-anchor="end">19.50 ms</text>
+
+  <!-- worked, and the gap -->
+  <rect class="wk" x="170"   y="58" width="298.7" height="26"/>
+  <rect class="gp" x="468.7" y="58" width="221.3" height="26"/>
+  <text class="in2" x="319" y="75" text-anchor="middle">11.20</text>
+  <text class="gapt" x="579" y="75" text-anchor="middle">the gap: 8.30 = 34%</text>
+  <text class="rl" x="162" y="69" text-anchor="end">what the remote nodes worked</text>
+  <text class="rn" x="162" y="83" text-anchor="end">11.20 ms</text>
+
+  <!-- ============ group B: nodes=0 ============ -->
+  <text class="gt" x="8" y="112">nodes=0</text>
+  <text class="gn" x="72" y="112">TWO REMOTE CROSSINGS</text>
+
+  <rect class="s1" x="170"   y="118" width="115.7" height="26"/>
+  <rect class="s2" x="285.7" y="118" width="0.6"   height="26"/>
+  <rect class="s3" x="286.3" y="118" width="3.7"   height="26"/>
+  <text class="in1" x="228" y="135" text-anchor="middle">checkin 4.34</text>
+  <text class="rl" x="162" y="129" text-anchor="end">what the origin waited</text>
+  <text class="rn" x="162" y="143" text-anchor="end">4.50 ms</text>
+  <path class="ldr" d="M290 131 H316"/>
+  <text class="lab" x="322" y="127">modify 0.02 and PREPARE 0.14 - the two XA stages,</text>
+  <text class="lab" x="322" y="139">four pixels of bar between them. No COMMIT row is reported.</text>
+
+  <rect class="wk" x="170"   y="152" width="41.1" height="26"/>
+  <rect class="gp" x="211.1" y="152" width="78.9" height="26"/>
+  <text class="rl" x="162" y="163" text-anchor="end">what the remote nodes worked</text>
+  <text class="rn" x="162" y="177" text-anchor="end">1.54 ms</text>
+  <path class="ldr" d="M296 165 H316"/>
+  <text class="gapt" x="322" y="169">the gap: 2.96 = 34%</text>
+
+  <!-- notes -->
+  <text class="lab" x="8" y="232">The same percentage in both, and that is the finding: the gap tracks round-trip count and nothing else. Checkin costs the same either</text>
+  <text class="lab" x="8" y="246">way - one round trip per statement - so in nodes=0 it is essentially the whole transaction. The fan-out is the difference between the levels.</text>
+
+  <text class="cap" x="8" y="276">Two statements in one transaction, remote leader, concurrency 1, three-node rig. Each stacked bar sums to the wait above it.</text>
+  <text class="cap" x="8" y="292">The worked bar is not decomposed: the chapter reports one figure for what the remote nodes spent, not a per-stage split.</text>
+  <text class="cap" x="8" y="308">For comparison, PostgreSQL's own synchronous replication does the durability job in one crossing: 4.03 ms to one standby, 4.15 to two.</text>
+  <text class="cap" x="8" y="324">Six crossings to one, and 5.7 times the latency - the ratio of round trips predicts the ratio of latencies almost exactly.</text>
+</svg>

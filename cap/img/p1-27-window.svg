@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 502" width="720" height="502"
+     role="img" aria-labelledby="t d">
+  <title id="t">Two copy windows, a row moving forward into the current one, and the drop that waits for a transaction</title>
+  <desc id="d">Expiry is windowed rather than per row. A copy table takes new rows for the
+    configured seconds after its creation; an update moves a row's image into the current
+    copy and out of an older one; and a copy is dropped whole once its window is over and
+    its newest timestamp is older than the configured age. The drop takes an exclusive
+    lock on that copy only - never the parent, never the view - so it waits for every
+    transaction still holding that table, runs with a short lock timeout and is retried on
+    the next tick. There are no row deletes and no vacuum: an ephemeral table is cheaper
+    to drop than to clean.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .win  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .winc { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .k    { fill: var(--accent); }
+    .kg   { fill: var(--rest); }
+    .kt   { font-size: 9px; font-weight: 700; fill: var(--onaccent); }
+    .ktg  { font-size: 9px; font-weight: 700; fill: var(--ink2); }
+    .kout { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; }
+    .ktx  { font-size: 9px; fill: var(--ink3); }
+    .ar   { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+    .axl  { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">EXPIRY IS WINDOWED, NOT PER ROW</text>
+
+  <text class="cl" x="200" y="42" text-anchor="middle">THE PREVIOUS COPY</text>
+  <text class="cl" x="510" y="42" text-anchor="middle">THE CURRENT COPY</text>
+
+  <rect class="win"  x="60"  y="50" width="280" height="76" rx="5"/>
+  <rect class="winc" x="360" y="50" width="300" height="76" rx="5"/>
+
+  <rect class="kg" x="76"  y="70" width="70" height="20" rx="3"/><text class="ktg" x="111" y="84" text-anchor="middle">a row</text>
+  <rect class="kg" x="156" y="70" width="70" height="20" rx="3"/><text class="ktg" x="191" y="84" text-anchor="middle">a row</text>
+  <rect class="kout" x="236" y="70" width="70" height="20" rx="3"/><text class="ktx" x="271" y="84" text-anchor="middle">moved out</text>
+
+  <rect class="k" x="376" y="70" width="70" height="20" rx="3"/><text class="kt" x="411" y="84" text-anchor="middle">a row</text>
+  <rect class="k" x="456" y="70" width="70" height="20" rx="3"/><text class="kt" x="491" y="84" text-anchor="middle">a row</text>
+  <rect class="k" x="536" y="70" width="70" height="20" rx="3"/><text class="kt" x="571" y="84" text-anchor="middle">a row</text>
+
+  <path class="ar" d="M271 96 V112 H571 V96" marker-end="url(#a-a)"/>
+  <text class="lab" x="420" y="146" text-anchor="middle">an update moves a row's image into the current copy and out of an older one</text>
+
+  <path class="axl" d="M40 164 H700" marker-end="url(#a-g)"/>
+  <text class="cl" x="40" y="180">TIME. A COPY TAKES NEW ROWS FOR THE CONFIGURED SECONDS AFTER ITS CREATION.</text>
+
+  <rect class="note" x="8" y="196" width="344" height="116" rx="4"/>
+  <text class="bw" x="20" y="215">the drop takes an exclusive lock on that copy only</text>
+  <text class="t" x="20" y="231">never the parent, never the view - so it waits for every</text>
+  <text class="t" x="20" y="244">transaction still holding that table, and a transaction</text>
+  <text class="t" x="20" y="257">keeps every copy it wrote, pulled or read until it ends.</text>
+  <text class="t" x="20" y="277">It runs with a short lock timeout and is retried on the</text>
+  <text class="t" x="20" y="290">next tick, so a statement that meets a pending drop waits</text>
+  <text class="t" x="20" y="303">at most that long and then reads the parent without it.</text>
+
+  <rect class="bx" x="368" y="196" width="344" height="116" rx="4"/>
+  <text class="b" x="380" y="215">dropped whole, once two things are true</text>
+  <text class="t" x="380" y="233">1    its window is over</text>
+  <text class="t" x="380" y="250">2    its newest timestamp is older than the configured age</text>
+  <text class="t" x="380" y="277">There are no row deletes and no vacuum, which is the</text>
+  <text class="t" x="380" y="290">real reason for the window: an ephemeral table is</text>
+  <text class="t" x="380" y="303">cheaper to drop than to clean.</text>
+
+  <rect class="bxh" x="8" y="326" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="345">This node is not an owner and receives no later changes of these rows, so a copy can be stale while it lives.</text>
+  <text class="t" x="20" y="362">Writes are always checked at the owner. A stale copy is caught at the write, by the owner's compare-and-set - and before</text>
+  <text class="t" x="20" y="375">that failure reaches the client the server refreshes the copy from the owner's row, so the retry works on fresh data.</text>
+
+  <rect class="note" x="8" y="398" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="417">Stale reads are permitted by design: within the window, for foreign rows, on a node that is not an owner.</text>
+  <text class="t" x="20" y="433">An application that reads a foreign row through the view and treats what it sees as current has misunderstood the</text>
+  <text class="t" x="20" y="446">feature - and nothing in the design prevents that reading.</text>
+
+  <text class="cap" x="8" y="482">A null in the timestamp column counts as expired. Three rows and three rows are an illustration; the window rule and the</text>
+  <text class="cap" x="8" y="498">drop's two conditions are the chapter's.</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same table, with the rule enforced in the application and in the schema</title>
+  <desc id="de">Both panels show the writers that reach one table: the application, a
+    migration, a back-fill, an admin screen, a support script, a late-night data-fix, an
+    acquisition import, a second service, and the ones not added yet. On the left the rule
+    sits in the application, so it stands in one writer's path and the other arrows reach
+    the table untouched. On the right the rule sits in the schema, so it stands in the path
+    of every arrow.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .wr   { font-size: 10.5px; fill: var(--ink); }
+    .wrf  { font-size: 10.5px; fill: var(--ink3); font-style: italic; }
+    .on   { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .off  { stroke: var(--ink3); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+    .tbl  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .tn   { font-size: 11px; fill: var(--ink); letter-spacing: .04em; }
+    .gate { stroke: var(--warn); stroke-width: 5; fill: none; stroke-linecap: round; }
+    .gl   { font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="aof" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <!-- ============ left: the rule lives in the application ============ -->
+  <rect class="pan" x="16" y="20" width="336" height="296" rx="8"/>
+  <text class="ttl" x="184" y="44" text-anchor="middle">The rule lives in the application</text>
+
+  <text class="wr"  x="164" y="80"  text-anchor="end">the application</text>
+  <text class="wr"  x="164" y="102" text-anchor="end">a migration</text>
+  <text class="wr"  x="164" y="124" text-anchor="end">a back-fill</text>
+  <text class="wr"  x="164" y="146" text-anchor="end">an admin screen</text>
+  <text class="wr"  x="164" y="168" text-anchor="end">a support script</text>
+  <text class="wr"  x="164" y="190" text-anchor="end">a data-fix at 2 a.m.</text>
+  <text class="wr"  x="164" y="212" text-anchor="end">an acquisition import</text>
+  <text class="wr"  x="164" y="234" text-anchor="end">a second service</text>
+  <text class="wrf" x="164" y="256" text-anchor="end">and the ones not added yet</text>
+
+  <text class="gl" x="182" y="64" text-anchor="middle">the rule</text>
+  <path class="gate" d="M182 70 V88"/>
+
+  <path class="on"  d="M190 76  H262" marker-end="url(#aon)"/>
+  <path class="off" d="M172 98  H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 120 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 142 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 164 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 186 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 208 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 230 H262" marker-end="url(#aof)"/>
+  <path class="off" d="M172 252 H262" marker-end="url(#aof)"/>
+
+  <rect class="tbl" x="266" y="62" width="62" height="200" rx="5"/>
+  <text class="mono tn" transform="rotate(-90 297 162)" x="297" y="162" text-anchor="middle">account</text>
+
+  <text class="cap" x="34" y="288">The rule is enforced on the paths somebody</text>
+  <text class="cap" x="34" y="302">remembered. The exceptions are not counted.</text>
+
+  <!-- ============ right: the rule lives in the schema ============ -->
+  <rect class="pan" x="368" y="20" width="336" height="296" rx="8"/>
+  <text class="ttl" x="536" y="44" text-anchor="middle">The rule lives in the schema</text>
+
+  <text class="wr"  x="516" y="80"  text-anchor="end">the application</text>
+  <text class="wr"  x="516" y="102" text-anchor="end">a migration</text>
+  <text class="wr"  x="516" y="124" text-anchor="end">a back-fill</text>
+  <text class="wr"  x="516" y="146" text-anchor="end">an admin screen</text>
+  <text class="wr"  x="516" y="168" text-anchor="end">a support script</text>
+  <text class="wr"  x="516" y="190" text-anchor="end">a data-fix at 2 a.m.</text>
+  <text class="wr"  x="516" y="212" text-anchor="end">an acquisition import</text>
+  <text class="wr"  x="516" y="234" text-anchor="end">a second service</text>
+  <text class="wrf" x="516" y="256" text-anchor="end">and the ones not added yet</text>
+
+  <path class="on"  d="M524 76  H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 98  H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 120 H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 142 H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 164 H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 186 H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 208 H614" marker-end="url(#aon)"/>
+  <path class="on"  d="M524 230 H614" marker-end="url(#aon)"/>
+  <path class="off" d="M524 252 H614" marker-end="url(#aof)"/>
+
+  <text class="gl" x="602" y="56" text-anchor="middle">the rule</text>
+  <path class="gate" d="M602 62 V262"/>
+
+  <rect class="tbl" x="618" y="62" width="62" height="200" rx="5"/>
+  <text class="mono tn" transform="rotate(-90 649 162)" x="649" y="162" text-anchor="middle">account</text>
+
+  <text class="cap" x="386" y="288">Enforcement has to sit where every write</text>
+  <text class="cap" x="386" y="302">passes, and that place is the database.</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">CAP as a triangle, and the same trade as PACELC's two sequential decisions</title>
+  <desc id="de">Left: a triangle with vertices C, A and P, each edge labelled with the
+    pair it keeps; below it a dashed empty area marking what the triangle has no room for.
+    Right: the same trade as a flow. One condition - is the network partitioned - branches
+    two ways: the P branch trades A against C, and the else branch, drawn heavier because it
+    is the common case, trades L against C.</desc>
+
+  <style>
+    svg { --ink:#1a1d21; --ink2:#5b6470; --line:#9aa4b0; --grid:#dfe5ec;
+          --accent:#1f6fb2; --ghost:#b9c1cb; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e8ecf1; --ink2:#9aa6b4; --line:#6b7784; --grid:#262d35;
+            --accent:#74b6ea; --ghost:#4c5663; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .g  { stroke: var(--grid); stroke-width: 1; fill: none; }
+    .ln { stroke: var(--line); stroke-width: 1.25; fill: none; }
+    .hair { stroke: var(--line); stroke-width: .75; fill: none; }
+    .tick { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .ac { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+    .acth { stroke: var(--accent); stroke-width: 1.25; fill: none; }
+    .gh { stroke: var(--ghost); stroke-width: 1.25; fill: none; stroke-dasharray: 5 4; }
+    .ghs { stroke: var(--ghost); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .cutln { stroke: var(--ink2); stroke-width: 2.5; fill: none; stroke-dasharray: 5 4;
+             stroke-linecap: round; }
+    .dot { fill: var(--ink); }
+    .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+    .boxa { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .v  { font-size: 19px; font-weight: 600; letter-spacing: .06em; }
+    .e  { font-size: 13px; fill: var(--ink2); letter-spacing: .14em; }
+    .ea { font-size: 13px; fill: var(--accent); font-weight: 600; letter-spacing: .14em; }
+    .n  { font-size: 11px; fill: var(--ink2); letter-spacing: .1em; }
+    .arwf { fill: var(--line); }
+    .arwa { fill: var(--accent); }
+  </style>
+
+  <defs>
+    <pattern id="grid12" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path class="g" d="M12 0 H0 V12"/>
+    </pattern>
+    <marker id="a-l" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="arwf" d="M0 1.5 L9 5 L0 8.5 Z"/>
+    </marker>
+    <marker id="a-a" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="arwa" d="M0 1.5 L9 5 L0 8.5 Z"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="360" fill="url(#grid12)"/>
+
+  <!-- ============ panel 1: the triangle ============ -->
+  <rect class="hair" x="24" y="28" width="324" height="308"/>
+  <path class="tick" d="M24 42 V28 H38 M334 28 H348 V42 M348 322 V336 H334 M38 336 H24 V322"/>
+
+  <!-- the triangle -->
+  <path class="ln" d="M186 92 L96 236 L276 236 Z"/>
+  <circle class="dot" cx="186" cy="92" r="3.5"/>
+  <circle class="dot" cx="96"  cy="236" r="3.5"/>
+  <circle class="dot" cx="276" cy="236" r="3.5"/>
+
+  <text class="v" x="186" y="78"  text-anchor="middle">C</text>
+  <text class="v" x="84"  y="256" text-anchor="middle">A</text>
+  <text class="v" x="288" y="256" text-anchor="middle">P</text>
+
+  <!-- each edge keeps the two it joins -->
+  <text class="e" x="124" y="162" text-anchor="end">C A</text>
+  <text class="e" x="248" y="162" text-anchor="start">C P</text>
+  <text class="e" x="186" y="222" text-anchor="middle">A P</text>
+
+  <!-- the space the triangle has no branch for, at panel 2's coordinates -->
+  <rect class="gh" x="96" y="282" width="180" height="40" rx="5"/>
+  <circle class="ghs" cx="186" cy="302" r="13"/>
+  <path class="ghs" d="M177 311 L195 293"/>
+
+  <!-- ============ panel 2: two sequential decisions ============ -->
+  <rect class="hair" x="372" y="28" width="324" height="308"/>
+  <path class="tick" d="M372 42 V28 H386 M682 28 H696 V42 M696 322 V336 H682 M386 336 H372 V322"/>
+
+  <!-- the condition, drawn as the partition itself rather than named -->
+  <path class="ln" d="M534 56 L578 92 L534 128 L490 92 Z"/>
+  <path class="ln" d="M520 78 a18 18 0 0 0 0 28"/>
+  <path class="ln" d="M548 78 a18 18 0 0 1 0 28"/>
+  <path class="cutln" d="M534 68 V116"/>
+
+  <!-- fork -->
+  <path class="ln" d="M534 128 V146 H450 V170"/>
+  <path class="ac" d="M534 128 V146 H618 V170"/>
+  <text class="e"  x="470" y="141" text-anchor="middle">P</text>
+  <text class="ea" x="600" y="141" text-anchor="middle">E</text>
+
+  <!-- P branch: A traded against C -->
+  <rect class="box" x="392" y="176" width="44" height="30" rx="4"/>
+  <rect class="box" x="464" y="176" width="44" height="30" rx="4"/>
+  <text class="v" x="414" y="198" text-anchor="middle">A</text>
+  <text class="v" x="486" y="198" text-anchor="middle">C</text>
+  <path class="ln" d="M440 191 H460" marker-start="url(#a-l)" marker-end="url(#a-l)"/>
+
+  <!-- else branch: L traded against C -->
+  <rect class="boxa" x="560" y="176" width="44" height="30" rx="4"/>
+  <rect class="boxa" x="632" y="176" width="44" height="30" rx="4"/>
+  <text class="v" x="582" y="198" text-anchor="middle">L</text>
+  <text class="v" x="654" y="198" text-anchor="middle">C</text>
+  <path class="ac" d="M608 191 H628" marker-start="url(#a-a)" marker-end="url(#a-a)"/>
+
+  <!-- the else subtree sits exactly where panel 1 has nothing -->
+  <rect class="boxa" x="468" y="282" width="180" height="40" rx="5" stroke-dasharray="none"/>
+  <text class="ea" x="558" y="307" text-anchor="middle">E L C</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 666" width="720" height="666"
+     role="img" aria-labelledby="t d">
+  <title id="t">The write-cost half of the price list, plotted against sequential remote round trips</title>
+  <desc id="d">Every write-cost figure in Part 1's price list, drawn against the number of
+    sequential remote round trips it needs. At zero round trips a write costs 2.577 ms;
+    PostgreSQL's own synchronous replication costs 4.03 to 4.41 ms in one parallel round
+    trip; two sequential hops after the ordered-apply fix cost 8.29 ms; one statement at
+    the half level costs 22.70 ms over four round trips, two statements 39.31 ms over six,
+    and three statements 44.08 ms over eight. A second two-statement measurement from a
+    different round reads 23.6 ms at the same six round trips. The dashed line is
+    transport alone at 1.46 ms a hop, and every measured point sits well above it. All of
+    these come from one estate; the other five estates produced the correctness and scale
+    findings instead.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .cl   { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .grid { stroke: var(--rule); stroke-width: 1; }
+    .axl  { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .hop  { stroke: var(--accent2); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+    .fit  { stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 2 3; fill: none; }
+    .pt   { fill: var(--accent); }
+    .ptw  { fill: var(--warn); }
+    .tick { font-size: 9px; fill: var(--ink3); }
+    .pl   { font-size: 9.5px; fill: var(--ink2); }
+    .plw  { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .rg   { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">THE COST IS A COUNT OF SEQUENTIAL ROUND TRIPS</text>
+
+  <path class="grid" d="M60 208 H600 M60 167 H600 M60 125 H600 M60 83 H600"/>
+  <path class="axl" d="M60 50 V250 H600"/>
+  <text class="tick" x="54" y="253" text-anchor="end">0</text>
+  <text class="tick" x="54" y="211" text-anchor="end">10</text>
+  <text class="tick" x="54" y="170" text-anchor="end">20</text>
+  <text class="tick" x="54" y="128" text-anchor="end">30</text>
+  <text class="tick" x="54" y="86" text-anchor="end">40</text>
+  <text class="cl" x="22" y="150" text-anchor="middle" transform="rotate(-90 22 150)">MILLISECONDS</text>
+
+  <text class="tick" x="60"  y="266" text-anchor="middle">0</text>
+  <text class="tick" x="185" y="266" text-anchor="middle">2</text>
+  <text class="tick" x="310" y="266" text-anchor="middle">4</text>
+  <text class="tick" x="435" y="266" text-anchor="middle">6</text>
+  <text class="tick" x="560" y="266" text-anchor="middle">8</text>
+  <text class="cl" x="310" y="284" text-anchor="middle">SEQUENTIAL REMOTE ROUND TRIPS</text>
+
+  <path class="hop" d="M60 250 L560 201"/>
+  <text class="pl" x="566" y="204">1.46 ms a hop</text>
+
+  <path class="fit" d="M310 160 L560 70"/>
+  <text class="pl" x="470" y="120">chapter 01's fit, over the statement series</text>
+
+  <circle class="pt" cx="60" cy="239" r="4.5"/>
+  <text class="pl" x="60" y="218">2.577   nodes=0, write-only</text>
+
+  <circle class="pt" cx="123" cy="232" r="4.5"/>
+  <text class="pl" x="123" y="204">4.03 - 4.41   PostgreSQL sync replication, one or two standbys</text>
+
+  <circle class="pt" cx="185" cy="216" r="4.5"/>
+  <text class="pl" x="185" y="190">8.29   two sequential hops, after the ordered-apply fix</text>
+
+  <circle class="pt" cx="310" cy="155" r="4.5"/>
+  <text class="pl" x="302" y="150" text-anchor="end">22.70   one statement at half</text>
+
+  <circle class="ptw" cx="435" cy="152" r="4.5"/>
+  <text class="plw" x="445" y="156">23.6   two statements, leader remote - a different round</text>
+
+  <circle class="pt" cx="435" cy="86" r="4.5"/>
+  <text class="pl" x="445" y="90">39.31   two statements at half</text>
+
+  <circle class="pt" cx="560" cy="66" r="4.5"/>
+  <text class="pl" x="550" y="62" text-anchor="end">44.08   three statements at half</text>
+
+  <text class="cl" x="8" y="316">THE SIX ESTATES BEHIND THE WHOLE PRICE LIST</text>
+  <text class="rg" x="20" y="338">A</text>
+  <text class="t" x="40" y="338">three nodes about 0.75 ms apart, one Intel Core i5-4670, PostgreSQL 18, September 2026, single samples - every point above</text>
+  <text class="rg" x="20" y="356">B</text>
+  <text class="t" x="40" y="356">six nodes in three zones and two tiers, PostgreSQL 18, September 2026 - the 6,613 demotions and the nine defects</text>
+  <text class="rg" x="20" y="374">C</text>
+  <text class="t" x="40" y="374">seven nodes in containers - the largest single cluster anywhere in the estate</text>
+  <text class="rg" x="20" y="392">D</text>
+  <text class="t" x="40" y="392">five nodes and a control node under Jepsen - the 51 findings, every one fixed and retested</text>
+  <text class="rg" x="20" y="410">E</text>
+  <text class="t" x="40" y="410">three linked clusters growing from eleven nodes to seventeen, over two days in October 2026 - the 883 checks</text>
+  <text class="rg" x="20" y="428">F</text>
+  <text class="t" x="40" y="428">six nodes on two hosts</text>
+
+  <rect class="bxh" x="8" y="446" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="465">Figures from different rigs may be read side by side. They may not be added.</text>
+  <text class="t" x="20" y="482">Six estates, different hardware, different months, different sample counts. The ladder above is one estate's, and the</text>
+  <text class="t" x="20" y="495">correctness and scale findings in the price list come from the other five.</text>
+
+  <rect class="note" x="8" y="522" width="704" height="60" rx="4"/>
+  <text class="bw" x="20" y="541">Past two round trips the position on this axis is chapter 24's decomposition, not a second measurement.</text>
+  <text class="t" x="20" y="557">A statement at half costs a check-in and a modify fan-out, and the transaction adds prepare and commit: two per</text>
+  <text class="t" x="20" y="570">statement plus two. The costs are measured; where they sit on this axis is that rule applied to chapter 01's series.</text>
+
+  <text class="cap" x="8" y="606">The two points at six round trips are two rounds of the same shape - 39.31 ms in chapter 01's series and 23.6 ms on 13</text>
+  <text class="cap" x="8" y="622">September. Neither is wrong, and they are not the same measurement.</text>
+  <text class="cap" x="8" y="642">The dashed line is transport alone at 1.46 ms a hop, measured on the isolated single-hop configuration. Every measured</text>
+  <text class="cap" x="8" y="658">point sits well above it, which is the part's result: the cost is the count of round trips, not the wire.</text>
+</svg>

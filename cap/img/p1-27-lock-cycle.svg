@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 506" width="720" height="506"
+     role="img" aria-labelledby="t d">
+  <title id="t">The rejected design's wait-on-itself, beside the inherited child that conflicts with nothing</title>
+  <desc id="d">On the left, the rejected design: swapping the view each time a copy table
+    appears. Replacing a view takes an exclusive lock on it, and a writer inside a
+    statement on the view holds a row-exclusive lock on the view until its transaction
+    ends, so a writer that waits for the swap it needs is waiting on itself. Writers
+    bounce with a serialization failure every time a copy table is created. On the right,
+    the settled design: one parent joins the view once, and copy tables join the parent as
+    inherited children, which takes a lock that does not conflict with the view's readers
+    or writers. The view changes exactly once in its life.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pnw  { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+    .pnb  { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .chipr{ fill: var(--rest); }
+    .chip { fill: var(--ok); }
+    .ctr  { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .08em; }
+    .ct   { font-size: 9px; font-weight: 700; fill: var(--onaccent); letter-spacing: .08em; }
+    .nb   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nbd  { fill: none; stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .arw  { stroke: var(--warn); stroke-width: 1.8; fill: none; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .labo { font-size: 9.5px; fill: var(--ok); font-weight: 600; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--warn)"/></marker>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">A LOCK YOU MUST TAKE TO CHANGE A SHARED OBJECT IS A LOCK YOU MUST NOT ALREADY BE HOLDING</text>
+
+  <!-- rejected -->
+  <rect class="pnw" x="8" y="26" width="344" height="264" rx="5"/>
+  <text class="pt" x="20" y="48">swap the view per copy table</text>
+  <rect class="chipr" x="266" y="36" width="74" height="16" rx="8"/>
+  <text class="ctr" x="303" y="48" text-anchor="middle">REJECTED</text>
+
+  <rect class="nb" x="110" y="76" width="140" height="30" rx="4"/>
+  <text class="b" x="180" y="96" text-anchor="middle">the view</text>
+
+  <rect class="nb" x="20" y="144" width="120" height="44" rx="4"/>
+  <text class="b" x="80" y="163" text-anchor="middle">a writer</text>
+  <text class="labw" x="80" y="179" text-anchor="middle">holds ROW EXCLUSIVE</text>
+  <rect class="nb" x="216" y="144" width="120" height="44" rx="4"/>
+  <text class="b" x="276" y="163" text-anchor="middle">replace the view</text>
+  <text class="labw" x="276" y="179" text-anchor="middle">needs EXCLUSIVE</text>
+
+  <path class="arw" d="M90 140 L140 110" marker-end="url(#a-w)"/>
+  <path class="arw" d="M266 140 L220 110" marker-end="url(#a-w)"/>
+  <path class="arw" d="M214 166 H146" marker-end="url(#a-w)"/>
+
+  <text class="labw" x="180" y="204" text-anchor="middle">the writer waits for the swap it needs</text>
+
+  <text class="bw" x="20" y="226">So the writer is waiting on itself.</text>
+  <text class="lab" x="20" y="244">Writers bounce with a serialization failure every time</text>
+  <text class="lab" x="20" y="257">a copy table is created - a retry storm built into the</text>
+  <text class="lab" x="20" y="270">design. Partitions fail for the same reason: attaching</text>
+  <text class="lab" x="20" y="283">a partition takes an exclusive lock on its parent.</text>
+
+  <!-- settled -->
+  <rect class="pnb" x="368" y="26" width="344" height="264" rx="5"/>
+  <text class="pt" x="380" y="48">one parent, inherited children</text>
+  <rect class="chip" x="640" y="36" width="60" height="16" rx="8"/>
+  <text class="ct" x="670" y="48" text-anchor="middle">SETTLED</text>
+
+  <rect class="nb" x="380" y="70" width="150" height="30" rx="4"/>
+  <text class="b" x="455" y="90" text-anchor="middle">the view</text>
+  <text class="lab" x="542" y="82">changes exactly once in</text>
+  <text class="lab" x="542" y="95">its life - one serialization</text>
+  <text class="lab" x="542" y="108">failure per view, ever</text>
+
+  <path class="ar" d="M455 100 V126" marker-end="url(#a-g)"/>
+  <rect class="nb" x="380" y="130" width="150" height="30" rx="4"/>
+  <text class="b" x="455" y="150" text-anchor="middle">the parent</text>
+  <text class="lab" x="542" y="150">joins the view once</text>
+
+  <path class="ar" d="M455 160 V172 M428 172 H636 M428 172 V182" marker-end="url(#a-g)"/>
+  <path class="ar" d="M532 172 V182" marker-end="url(#a-g)"/>
+  <path class="ar" d="M636 172 V182" marker-end="url(#a-g)"/>
+
+  <rect class="nb" x="380" y="186" width="96" height="26" rx="4"/>
+  <text class="b" x="428" y="204" text-anchor="middle">copy</text>
+  <rect class="nb" x="484" y="186" width="96" height="26" rx="4"/>
+  <text class="b" x="532" y="204" text-anchor="middle">copy</text>
+  <rect class="nbd" x="588" y="186" width="96" height="26" rx="4"/>
+  <text class="lab" x="636" y="204" text-anchor="middle">the next one</text>
+
+  <text class="labo" x="380" y="234">Joining a child takes a lock that does not conflict</text>
+  <text class="labo" x="380" y="247">with the view's readers or writers.</text>
+  <text class="lab" x="380" y="266">A writer that needs a new copy waits on a per-view</text>
+  <text class="lab" x="380" y="279">mutex while the server creates it, instead of bouncing.</text>
+
+  <rect class="bxh" x="8" y="304" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="323">A lock you must take to change a shared object is a lock you must not already be holding.</text>
+  <text class="t" x="20" y="340">And in PostgreSQL a view is a shared object that every writer on it holds. The same per-view mutex then serialises the</text>
+  <text class="t" x="20" y="353">parent's first join, the drops, and the rebuild after a schema change - the whole of the concurrency design in one sentence.</text>
+
+  <rect class="bx" x="8" y="376" width="704" height="60" rx="4"/>
+  <text class="b" x="20" y="395">The writer's own transaction sees the new table at once.</text>
+  <text class="t" x="20" y="411">The planner takes the parent's children from the catalog rather than from the transaction's snapshot, and prepared</text>
+  <text class="t" x="20" y="424">statements re-plan on the change by themselves.</text>
+
+  <text class="cap" x="8" y="462">Revisions eleven to thirteen did the natural thing - swap the view each time a copy table appears. It cannot work, and</text>
+  <text class="cap" x="8" y="478">the reason is a lock ordering that cannot be rearranged.</text>
+  <text class="cap" x="8" y="498">The settled design removes the conflict instead of scheduling around it.</text>
+</svg>

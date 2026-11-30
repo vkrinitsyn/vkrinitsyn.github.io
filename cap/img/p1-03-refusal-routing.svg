@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two refusals that look identical to the write path and route to different places</title>
+  <desc id="de">A write arrives and the constraint refuses it. One decision then sends it
+    two ways. A duplicate or transient collision goes to a bounded client retry, and the
+    interface shows nothing but one extra wait. A changed premise goes to the user in this
+    interaction, and the interface shows a sentence and a next step.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .lab  { font-size: 11.5px; font-weight: 600; }
+    .dst  { font-size: 12px; font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .cli  { fill: var(--ink); }
+    .arw  { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .dia  { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .stop { fill: var(--warn); }
+    .pk   { stroke: var(--ok); stroke-width: 2.5; fill: none; stroke-dasharray: 7 5;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .pu   { stroke: var(--accent); stroke-width: 2.5; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .bk   { fill: none; stroke: var(--ok); stroke-width: 2; }
+    .bu   { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .pan  { fill: var(--panel); }
+    .bar  { fill: var(--ink3); }
+    .spin { stroke: var(--ok); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .btn  { fill: var(--accent); }
+  </style>
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink)"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ok)"/></marker>
+    <marker id="au" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <!-- one write, refused by the constraint -->
+  <rect class="cli" x="344" y="22" width="32" height="20" rx="4"/>
+  <path class="arw" d="M360 44 V64" marker-end="url(#ai)"/>
+  <circle class="stop" cx="360" cy="88" r="19"/>
+  <rect fill="var(--panel)" x="349" y="85" width="22" height="6" rx="3"/>
+  <path class="arw" d="M360 109 V130" marker-end="url(#ai)"/>
+
+  <!-- one decision, two destinations -->
+  <path class="dia" d="M360 134 L396 158 L360 182 L324 158 Z"/>
+  <path class="pk" d="M360 182 V200 H200 V222" marker-end="url(#ak)"/>
+  <path class="pu" d="M360 182 V200 H520 V222" marker-end="url(#au)"/>
+  <text class="lab" x="278" y="194" text-anchor="middle" fill="var(--ok)">duplicate or transient</text>
+  <text class="lab" x="446" y="194" text-anchor="middle" fill="var(--accent)">premise changed</text>
+
+  <rect class="bk" x="110" y="226" width="180" height="46" rx="7"/>
+  <text class="dst" x="200" y="254" text-anchor="middle">bounded client retry</text>
+  <rect class="bu" x="430" y="226" width="180" height="46" rx="7"/>
+  <text class="dst" x="520" y="254" text-anchor="middle">the user, now</text>
+
+  <path class="pk" d="M200 272 V292" marker-end="url(#ak)"/>
+  <path class="pu" d="M520 272 V292" marker-end="url(#au)"/>
+
+  <!-- what each path renders -->
+  <rect class="pan" x="110" y="296" width="180" height="52" rx="6"/>
+  <path class="spin" d="M146 322 A 14 14 0 1 1 160 336"/>
+  <rect class="bar" x="178" y="314" width="92" height="6" rx="3"/>
+  <rect class="bar" x="178" y="326" width="62" height="6" rx="3"/>
+  <text class="cap" x="200" y="368" text-anchor="middle">one extra wait, and no error</text>
+
+  <rect class="pan" x="430" y="296" width="180" height="52" rx="6"/>
+  <rect class="bar" x="446" y="308" width="148" height="6" rx="3"/>
+  <rect class="bar" x="446" y="319" width="104" height="6" rx="3"/>
+  <rect class="btn" x="446" y="331" width="62" height="12" rx="6"/>
+  <text class="cap" x="520" y="368" text-anchor="middle">a sentence, and a next step</text>
+</svg>

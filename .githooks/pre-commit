@@ -1,0 +1,21 @@
+#!/bin/sh
+# The book's record of changes: each chapter this commit changes gets its line in cap/changes.md,
+# which dbinvent.com/book/ follows (cap/changes.md, cap/changes.py). On with:
+#   git config core.hooksPath .githooks
+#
+# `python3` is a Microsoft Store stub on Windows: on PATH, exits 49, runs nothing. So each candidate
+# is tried for real, and a commit is never lost to this hook - if none of them runs, or changes.py
+# fails, it says so and lets the commit through. Make the last line `exit 1` to make it strict.
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+for py in python3 python py; do
+    command -v "$py" >/dev/null 2>&1 || continue
+    "$py" -c "" >/dev/null 2>&1 || continue          # the Store stub fails here
+    "$py" "$root/cap/changes.py" && exit 0
+    echo "pre-commit: cap/changes.py failed - committing anyway, changes.md not updated" >&2
+    exit 0
+done
+
+echo "pre-commit: no working python found - committing anyway, changes.md not updated" >&2
+exit 0

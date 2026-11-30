@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The check-then-act window, and the constraint that leaves no window</title>
+  <desc id="de">Above: two sessions each run a check and then a write. The second session's
+    check falls inside the interval between the first session's check and its write, so both
+    checks find nothing and both writes succeed. Below: the same two sessions with the rule
+    declared as a constraint. No check runs; the rule is evaluated inside the write, drawn as
+    a wall crossing the second write, which is refused.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .hd   { font-size: 12.5px; font-weight: 650; }
+    .lg   { font-size: 10.5px; fill: var(--ink2); }
+    .ln   { font-size: 10.5px; fill: var(--ink2); }
+    .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .brk  { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .chk  { stroke: var(--accent); stroke-width: 2.25; fill: var(--panel); }
+    .act  { fill: var(--accent); }
+    .shade{ fill: var(--accent); fill-opacity: .14; stroke: var(--accent2);
+            stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wall { stroke: var(--warn); stroke-width: 4.5; fill: none; stroke-linecap: round; }
+    .ok   { stroke: var(--ok); stroke-width: 2.25; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .res  { font-size: 10.5px; fill: var(--ink); }
+    .no   { font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+    .wl   { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+  </style>
+
+  <defs>
+    <marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <!-- ===== what the application does ===== -->
+  <rect class="pan" x="16" y="10" width="688" height="196" rx="8"/>
+  <text class="hd" x="34" y="36">What the application does</text>
+  <circle class="chk" cx="402" cy="32" r="7"/>
+  <text class="lg" x="414" y="36">the check,</text>
+  <text class="mono lg" x="470" y="36">SELECT</text>
+  <rect class="act" x="540" y="25" width="14" height="14" rx="3"/>
+  <text class="lg" x="560" y="36">the act,</text>
+  <text class="mono lg" x="604" y="36">INSERT</text>
+
+  <rect class="shade" x="179" y="58" width="211" height="88" rx="4"/>
+  <path class="lane" d="M110 84 H650 M110 122 H650"/>
+  <text class="ln" x="100" y="88"  text-anchor="end">session A</text>
+  <text class="ln" x="100" y="126" text-anchor="end">session B</text>
+
+  <circle class="chk" cx="170" cy="84" r="9"/>
+  <rect class="act" x="390" y="74" width="20" height="20" rx="3"/>
+  <circle class="chk" cx="250" cy="122" r="9"/>
+  <rect class="act" x="470" y="112" width="20" height="20" rx="3"/>
+
+  <path class="ok" d="M424 84 l5 6 l11 -14"/>
+  <text class="res" x="446" y="88">account created</text>
+  <path class="ok" d="M504 122 l5 6 l11 -14"/>
+  <text class="res" x="526" y="126">account created</text>
+
+  <path class="ax" d="M110 146 H662" marker-end="url(#at)"/>
+  <text class="cap" x="668" y="150">time</text>
+  <path class="brk" d="M179 154 V160 H390 V154"/>
+  <text class="wl" x="284" y="176" text-anchor="middle">the window between the check and the act</text>
+
+  <text class="cap" x="34" y="196">Both checks found nothing, because neither write had happened yet. Two accounts for one address, and no error anywhere.</text>
+
+  <!-- ===== the same rule, declared ===== -->
+  <rect class="pan" x="16" y="222" width="688" height="142" rx="8"/>
+  <text class="hd" x="34" y="248">The same rule, declared as a constraint</text>
+  <rect class="act" x="540" y="237" width="14" height="14" rx="3"/>
+  <text class="lg" x="560" y="248">the act,</text>
+  <text class="mono lg" x="604" y="248">INSERT</text>
+
+
+  <path class="lane" d="M110 288 H650 M110 326 H650"/>
+  <text class="ln" x="100" y="292" text-anchor="end">session A</text>
+  <text class="ln" x="100" y="330" text-anchor="end">session B</text>
+
+  <rect class="act" x="390" y="278" width="20" height="20" rx="3"/>
+  <path class="ok" d="M424 288 l5 6 l11 -14"/>
+  <text class="res" x="446" y="292">account created</text>
+
+  <rect class="act" x="470" y="316" width="20" height="20" rx="3"/>
+  <path class="wall" d="M480 310 V342"/>
+  <text class="no" x="504" y="330">refused</text>
+  <path class="brk" d="M488 311 H544"/>
+  <text class="wl" x="550" y="315">evaluated inside the write</text>
+
+  <text class="cap" x="34" y="356">The rule is evaluated inside the write rather than before it. There is no check to go stale, and no interval to fall into.</text>
+</svg>

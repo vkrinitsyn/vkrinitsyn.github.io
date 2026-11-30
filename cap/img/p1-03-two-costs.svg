@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Ordering and durability agreement are two dials, not one slider</title>
+  <desc id="de">Two independent gauges, both scaled 0 to 3 milliseconds. Deciding the
+    order costs 0.12 milliseconds with a local leader and 2.50 with a remote one. Waiting
+    for other copies to hold the data costs 0.00 milliseconds at nodes=0 and 2.95 at
+    nodes=half. Beneath them, a single slider crossed out.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12px; font-weight: 650; }
+    .val  { font-size: 13px; font-weight: 650; }
+    .cfg  { font-size: 10.5px; fill: var(--ink2); }
+    .cfgm { font-size: 10.5px; fill: var(--ink2);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tl   { font-size: 10px; fill: var(--ink2); }
+    .trk  { stroke: var(--rest); stroke-width: 11; fill: none; stroke-linecap: round; }
+    .spn  { stroke: var(--accent); stroke-width: 11; fill: none; stroke-linecap: butt; }
+    .tick { stroke: var(--ink3); stroke-width: 1.5; fill: none; }
+    .nlo  { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .nhi  { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round;
+            stroke-dasharray: 6 4; }
+    .hub  { fill: var(--ink); }
+    .sl   { stroke: var(--ink3); stroke-width: 7; fill: none; stroke-linecap: round; }
+    .slk  { fill: var(--ink3); }
+    .no   { stroke: var(--warn); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+  </style>
+
+  <!-- dial 1: deciding the order -->
+  <path class="trk" d="M90 210 A 90 90 0 0 1 270 210"/>
+  <path class="spn" d="M90.70 198.72 A 90 90 0 0 1 257.94 165"/>
+  <path class="tick" d="M90 210 H100 M135 132.06 L140 140.72 M225 132.06 L220 140.72 M270 210 H260"/>
+  <text class="tl" x="76"  y="214" text-anchor="end">0</text>
+  <text class="tl" x="284" y="214">3 ms</text>
+  <path class="nlo" d="M180 210 L96.66 199.47"/>
+  <path class="nhi" d="M180 210 L252.75 168"/>
+  <circle class="hub" cx="180" cy="210" r="5"/>
+  <text class="val"  x="78"  y="194" text-anchor="end">0.12 ms</text>
+  <text class="cfg"  x="78"  y="180" text-anchor="end">local leader</text>
+  <text class="val"  x="282" y="151">2.50 ms</text>
+  <text class="cfg"  x="282" y="165">remote leader</text>
+  <text class="ttl"  x="180" y="258" text-anchor="middle">deciding the order</text>
+
+  <!-- dial 2: waiting for other copies to hold the data -->
+  <path class="trk" d="M450 210 A 90 90 0 0 1 630 210"/>
+  <path class="spn" d="M450 210 A 90 90 0 0 1 629.88 205.29"/>
+  <path class="tick" d="M450 210 H460 M495 132.06 L500 140.72 M585 132.06 L580 140.72 M630 210 H620"/>
+  <text class="tl" x="436" y="214" text-anchor="end">0</text>
+  <text class="tl" x="644" y="228">3 ms</text>
+  <path class="nlo" d="M540 210 L456 210"/>
+  <path class="nhi" d="M540 210 L623.88 205.60"/>
+  <circle class="hub" cx="540" cy="210" r="5"/>
+  <text class="val"  x="434" y="194" text-anchor="end">0.00 ms</text>
+  <text class="cfgm" x="434" y="180" text-anchor="end">nodes=0</text>
+  <text class="val"  x="648" y="186">2.95 ms</text>
+  <text class="cfgm" x="648" y="200">nodes=half</text>
+  <text class="ttl"  x="540" y="258" text-anchor="middle">waiting for other copies to hold the data</text>
+
+  <!-- what this is not -->
+  <path class="sl" d="M180 294 H440"/>
+  <circle class="slk" cx="310" cy="294" r="11"/>
+  <path class="no" d="M168 306 L452 282"/>
+  <text class="cfg" x="466" y="298">not one slider</text>
+</svg>

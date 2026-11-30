@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The four-step impossibility argument, one panel per step</title>
+  <desc id="de">Four panels. One: the network is cut into halves and no message crosses.
+    Two: a client writes a new value on the left half and is acknowledged, so the system
+    stayed available. Three: a client reads on the right half and is answered with the old
+    value, because nothing crossed the cut. Four: one register, two clients, two different
+    answers.</desc>
+
+  <style>
+    svg { --panel:#eef2f7; --ink:#14181c; --ink2:#5d6773; --half:#dde4ec;
+          --v0face:#ffffff; --v0ink:#14181c; --v1face:#1f6fb2; --v1ink:#ffffff;
+          --cut:#b23c28; --ok:#2f7d4f; }
+    @media (prefers-color-scheme: dark) {
+      svg { --panel:#191e24; --ink:#eef2f7; --ink2:#99a4b1; --half:#232a32;
+            --v0face:#2b323a; --v0ink:#eef2f7; --v1face:#79b8ea; --v1ink:#10151a;
+            --cut:#e4866c; --ok:#6fbe8c; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
+    .pan  { fill: var(--panel); }
+    .half { fill: var(--half); }
+    .badge{ fill: var(--ink); }
+    .bnum { fill: var(--panel); font-size: 13px; }
+    .n0   { fill: var(--v0face); stroke: var(--ink); stroke-width: 2; }
+    .n1   { fill: var(--v1face); stroke: var(--v1face); stroke-width: 2; }
+    .t0   { fill: var(--v0ink); font-size: 11px; }
+    .t1   { fill: var(--v1ink); font-size: 11px; }
+    .cut  { stroke: var(--cut); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .cutd { stroke: var(--cut); stroke-width: 3; fill: none; stroke-dasharray: 7 6;
+            stroke-linecap: round; }
+    .cli  { fill: var(--ink); }
+    .arw  { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+    .ok   { stroke: var(--ok); stroke-width: 3; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .reg  { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 5; }
+    .ne   { fill: var(--cut); font-size: 30px; }
+    .sub  { fill: var(--ink2); font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== panel 1: cut the network in half ===== -->
+  <rect class="pan"  x="12" y="24" width="162" height="228" rx="8"/>
+  <circle class="badge" cx="30" cy="42" r="11"/>
+  <text class="bnum" x="30" y="47" text-anchor="middle">1</text>
+  <rect class="half" x="22"  y="64" width="64" height="104" rx="5"/>
+  <rect class="half" x="100" y="64" width="64" height="104" rx="5"/>
+  <path class="cutd" d="M93 54 V178"/>
+  <circle class="n0" cx="54"  cy="92"  r="14"/><text class="t0" x="54"  y="96"  text-anchor="middle">v0</text>
+  <circle class="n0" cx="54"  cy="140" r="14"/><text class="t0" x="54"  y="144" text-anchor="middle">v0</text>
+  <circle class="n0" cx="132" cy="92"  r="14"/><text class="t0" x="132" y="96"  text-anchor="middle">v0</text>
+  <circle class="n0" cx="132" cy="140" r="14"/><text class="t0" x="132" y="144" text-anchor="middle">v0</text>
+  <path class="arw" d="M70 116 H82"/>
+  <path class="arw" d="M104 116 H116"/>
+  <path class="cut" d="M86 109 L100 123 M100 109 L86 123"/>
+
+  <!-- ===== panel 2: write on the left half, and it must terminate ===== -->
+  <rect class="pan"  x="190" y="24" width="162" height="228" rx="8"/>
+  <circle class="badge" cx="208" cy="42" r="11"/>
+  <text class="bnum" x="208" y="47" text-anchor="middle">2</text>
+  <rect class="half" x="200" y="64" width="64" height="104" rx="5"/>
+  <rect class="half" x="278" y="64" width="64" height="104" rx="5"/>
+  <path class="cutd" d="M271 54 V178"/>
+  <circle class="n1" cx="232" cy="92"  r="14"/><text class="t1" x="232" y="96"  text-anchor="middle">v1</text>
+  <circle class="n1" cx="232" cy="140" r="14"/><text class="t1" x="232" y="144" text-anchor="middle">v1</text>
+  <circle class="n0" cx="310" cy="92"  r="14"/><text class="t0" x="310" y="96"  text-anchor="middle">v0</text>
+  <circle class="n0" cx="310" cy="140" r="14"/><text class="t0" x="310" y="144" text-anchor="middle">v0</text>
+  <path class="cut" d="M264 109 L278 123 M278 109 L264 123"/>
+  <!-- client writes -->
+  <rect class="cli" x="216" y="214" width="32" height="20" rx="4"/>
+  <path class="arw" d="M226 212 V178" marker-end="url(#ah)"/>
+  <path class="ok"  d="M240 196 l5 6 l9 -13"/>
+
+  <!-- ===== panel 3: read on the right half, and it must terminate ===== -->
+  <rect class="pan"  x="368" y="24" width="162" height="228" rx="8"/>
+  <circle class="badge" cx="386" cy="42" r="11"/>
+  <text class="bnum" x="386" y="47" text-anchor="middle">3</text>
+  <rect class="half" x="378" y="64" width="64" height="104" rx="5"/>
+  <rect class="half" x="456" y="64" width="64" height="104" rx="5"/>
+  <path class="cutd" d="M449 54 V178"/>
+  <circle class="n1" cx="410" cy="92"  r="14"/><text class="t1" x="410" y="96"  text-anchor="middle">v1</text>
+  <circle class="n1" cx="410" cy="140" r="14"/><text class="t1" x="410" y="144" text-anchor="middle">v1</text>
+  <circle class="n0" cx="488" cy="92"  r="14"/><text class="t0" x="488" y="96"  text-anchor="middle">v0</text>
+  <circle class="n0" cx="488" cy="140" r="14"/><text class="t0" x="488" y="144" text-anchor="middle">v0</text>
+  <path class="cut" d="M442 109 L456 123 M456 109 L442 123"/>
+  <!-- client reads -->
+  <rect class="cli" x="472" y="214" width="32" height="20" rx="4"/>
+  <path class="arw" d="M482 178 V212" marker-end="url(#ah)"/>
+  <circle class="n0" cx="512" cy="196" r="13"/>
+  <text class="t0" x="512" y="200" text-anchor="middle">v0</text>
+
+  <!-- ===== panel 4: one register, two answers ===== -->
+  <rect class="pan"  x="546" y="24" width="162" height="228" rx="8"/>
+  <circle class="badge" cx="564" cy="42" r="11"/>
+  <text class="bnum" x="564" y="47" text-anchor="middle">4</text>
+  <rect class="reg" x="556" y="66" width="142" height="38" rx="7"/>
+  <path class="arw" d="M590 106 V132"/>
+  <path class="arw" d="M664 106 V132"/>
+  <circle class="n1" cx="590" cy="152" r="18"/><text class="t1" x="590" y="157" text-anchor="middle" font-size="13">v1</text>
+  <circle class="n0" cx="664" cy="152" r="18"/><text class="t0" x="664" y="157" text-anchor="middle" font-size="13">v0</text>
+  <text class="ne" x="627" y="162" text-anchor="middle">&#8800;</text>
+  <rect class="cli" x="574" y="214" width="32" height="20" rx="4"/>
+  <rect class="cli" x="648" y="214" width="32" height="20" rx="4"/>
+  <path class="arw" d="M590 170 V212"/>
+  <path class="arw" d="M664 170 V212"/>
+</svg>

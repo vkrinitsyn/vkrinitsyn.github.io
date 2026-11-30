@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="t d">
+  <title id="t">A lease, from grant to withdrawal</title>
+  <desc id="d">Two lanes, leader above and holder below. The leader grants a block of
+    subterms under a uuid, blocked from ordinary issue. The holder mints from it without
+    calling anyone, and reports each use to the leader in the background with no wait; a
+    report that cannot be sent is kept and goes with the next one, or on the next ping
+    tick. Before the roughly twenty-second horizon runs out the holder asks to extend.
+    Three endings follow: extended, expired on the leader's own clock, or withdrawn as
+    force majeure at a term change.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .lane { stroke: var(--rule); stroke-width: 1.2; fill: none; }
+    .ll   { font-size: 11px; font-weight: 700; }
+    .ar   { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+    .arb  { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .tick { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+    .blk  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .brk  { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .ldr  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .xm   { stroke: var(--warn); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .labw { font-size: 9.5px; fill: var(--warn); font-weight: 600; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .ba   { font-size: 11px; font-weight: 700; fill: var(--accent); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="l-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="l-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">ONE LEASE, FROM GRANT TO WITHDRAWAL</text>
+
+  <!-- annotations sit above the leader lane, so the corridor below holds only arrows -->
+  <text class="lab" x="320" y="32" text-anchor="middle">each use reported in the background, with no wait</text>
+  <text class="ba"  x="104" y="58">grant</text>
+  <text class="labw" x="476" y="48" text-anchor="middle">this one could not be sent: it is kept, and carried with the next report,</text>
+  <text class="labw" x="476" y="60" text-anchor="middle">or on the next ping tick if no write follows</text>
+  <text class="ba"  x="700" y="32" text-anchor="end">asks to extend</text>
+
+  <text class="ll" x="8" y="80">leader</text>
+  <path class="lane" d="M96 76 H700"/>
+  <text class="ll" x="8" y="186">holder</text>
+  <path class="lane" d="M96 182 H700"/>
+
+  <path class="ar"  d="M130 82 V174" marker-end="url(#l-a)"/>
+  <path class="arb" d="M300 178 V82" marker-end="url(#l-g)"/>
+  <path class="arb" d="M350 178 V82" marker-end="url(#l-g)"/>
+  <path class="arb" d="M440 178 V126"/>
+  <path class="xm"  d="M434 132 L446 120 M434 120 L446 132"/>
+  <path class="arb" d="M512 178 V82" marker-end="url(#l-g)"/>
+  <path class="ar"  d="M636 178 V82" marker-end="url(#l-a)"/>
+
+  <!-- the block the holder owns -->
+  <rect class="blk" x="150" y="190" width="510" height="20" rx="3"/>
+  <text class="lab" x="405" y="204" text-anchor="middle">the holder mints from this block without calling anyone</text>
+  <path class="tick" d="M170 214 V224 M198 214 V224 M226 214 V224 M254 214 V224 M282 214 V224 M310 214 V224 M338 214 V224 M366 214 V224 M394 214 V224 M422 214 V224 M450 214 V224 M478 214 V224 M506 214 V224 M534 214 V224 M562 214 V224 M590 214 V224 M618 214 V224"/>
+  <text class="lab" x="150" y="240">a block of subterms pre-assigned under a uuid, and blocked from ordinary issue while the lease stands</text>
+
+  <path class="brk" d="M150 252 V260 H660 V252"/>
+  <text class="lab" x="405" y="274" text-anchor="middle">about twenty seconds, and never more than half the subterms remaining in the current term</text>
+
+  <!-- three endings -->
+  <text class="h" x="8" y="298">THREE ENDINGS</text>
+  <rect class="bx" x="8" y="306" width="228" height="72" rx="4"/>
+  <text class="b" x="20" y="324">extended</text>
+  <text class="t" x="20" y="340">The holder asked in time and the</text>
+  <text class="t" x="20" y="353">leader granted it. The block runs on.</text>
+
+  <rect class="bx" x="246" y="306" width="228" height="72" rx="4"/>
+  <text class="b" x="258" y="324">expired</text>
+  <text class="t" x="258" y="340">The holder did not ask, and the</text>
+  <text class="t" x="258" y="353">leader expires it on its own clock.</text>
+
+  <rect class="note" x="484" y="306" width="228" height="72" rx="4"/>
+  <text class="b" x="496" y="324">withdrawn - force majeure</text>
+  <text class="t" x="496" y="340">At a term change or a new election.</text>
+  <text class="t" x="496" y="353">The withdrawal hands back the subterms</text>
+  <text class="t" x="496" y="366">in use, or finished but unreported.</text>
+
+  <text class="cap" x="8" y="400">A gap inside a lease's run is normal, and it closes: the leader goes on issuing numbers to transactions that do not touch the leased</text>
+  <text class="cap" x="8" y="416">rows, so the leased subterms are used out of sequence with them, and each one ends used or withdrawn.</text>
+  <text class="cap" x="8" y="436">A write outside the lease's agreement must amend the lease synchronously, and if that transaction already sits in another subterm the</text>
+  <text class="cap" x="8" y="452">two are mutually exclusive: that ends in a rollback, and the caller retries outside the lease.</text>
+</svg>

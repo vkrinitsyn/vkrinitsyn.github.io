@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Declarative partitioning and cluster sharding compose, because they divide different things</title>
+  <desc id="de">A grid. Each column is one machine holding one tenant, which is what
+    cluster sharding decides. Each row is one monthly child partition inside that database,
+    which is what PostgreSQL declarative partitioning decides. Neither division does the
+    other job.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .cap  { font-size: 11px; fill: var(--ink2); }
+    .lab  { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mach { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+    .cell { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .fill { fill: var(--accent); opacity: .16; }
+    .brk  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .brk2 { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .tag  { font-size: 12px; font-weight: 700; fill: var(--onaccent); }
+    .tagb { fill: var(--accent); }
+  </style>
+
+  <path class="brk" d="M146 68 V58 H672 V68"/>
+  <text class="lab" x="409" y="48" text-anchor="middle" fill="var(--accent)">cluster sharding decides this division</text>
+  <text class="cap" x="409" y="30" text-anchor="middle">rows among nodes, and nodes among groups</text>
+
+  <path class="brk2" d="M84 90 H74 V306 H84"/>
+  <text class="lab" transform="rotate(-90 54 198)" x="54" y="198" text-anchor="middle">declarative partitioning decides this one</text>
+
+  <rect class="mach" x="146" y="90" width="162" height="216" rx="8"/>
+  <rect class="mach" x="328" y="90" width="162" height="216" rx="8"/>
+  <rect class="mach" x="510" y="90" width="162" height="216" rx="8"/>
+  <circle class="tagb" cx="168" cy="112" r="13"/><text class="tag" x="168" y="117" text-anchor="middle">A</text>
+  <circle class="tagb" cx="350" cy="112" r="13"/><text class="tag" x="350" y="117" text-anchor="middle">B</text>
+  <circle class="tagb" cx="532" cy="112" r="13"/><text class="tag" x="532" y="117" text-anchor="middle">C</text>
+
+  <rect class="fill" x="158" y="134" width="138" height="38" rx="4"/><rect class="cell" x="158" y="134" width="138" height="38" rx="4"/><text class="dt" x="168" y="158">2026-01</text>
+  <rect class="fill" x="158" y="178" width="138" height="38" rx="4"/><rect class="cell" x="158" y="178" width="138" height="38" rx="4"/><text class="dt" x="168" y="202">2026-02</text>
+  <rect class="fill" x="158" y="222" width="138" height="38" rx="4"/><rect class="cell" x="158" y="222" width="138" height="38" rx="4"/><text class="dt" x="168" y="246">2026-03</text>
+  <rect class="fill" x="158" y="266" width="138" height="30" rx="4"/><rect class="cell" x="158" y="266" width="138" height="30" rx="4"/><text class="dt" x="168" y="286">2026-04</text>
+
+  <rect class="fill" x="340" y="134" width="138" height="38" rx="4"/><rect class="cell" x="340" y="134" width="138" height="38" rx="4"/><text class="dt" x="350" y="158">2026-01</text>
+  <rect class="fill" x="340" y="178" width="138" height="38" rx="4"/><rect class="cell" x="340" y="178" width="138" height="38" rx="4"/><text class="dt" x="350" y="202">2026-02</text>
+  <rect class="fill" x="340" y="222" width="138" height="38" rx="4"/><rect class="cell" x="340" y="222" width="138" height="38" rx="4"/><text class="dt" x="350" y="246">2026-03</text>
+  <rect class="fill" x="340" y="266" width="138" height="30" rx="4"/><rect class="cell" x="340" y="266" width="138" height="30" rx="4"/><text class="dt" x="350" y="286">2026-04</text>
+
+  <rect class="fill" x="522" y="134" width="138" height="38" rx="4"/><rect class="cell" x="522" y="134" width="138" height="38" rx="4"/><text class="dt" x="532" y="158">2026-01</text>
+  <rect class="fill" x="522" y="178" width="138" height="38" rx="4"/><rect class="cell" x="522" y="178" width="138" height="38" rx="4"/><text class="dt" x="532" y="202">2026-02</text>
+  <rect class="fill" x="522" y="222" width="138" height="38" rx="4"/><rect class="cell" x="522" y="222" width="138" height="38" rx="4"/><text class="dt" x="532" y="246">2026-03</text>
+  <rect class="fill" x="522" y="266" width="138" height="30" rx="4"/><rect class="cell" x="522" y="266" width="138" height="30" rx="4"/><text class="dt" x="532" y="286">2026-04</text>
+
+  <text class="cap" x="227" y="328" text-anchor="middle">one database, one machine</text>
+  <text class="cap" x="409" y="328" text-anchor="middle">one database, one machine</text>
+  <text class="cap" x="591" y="328" text-anchor="middle">one database, one machine</text>
+</svg>

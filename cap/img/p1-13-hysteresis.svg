@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One node&#8217;s gap against both thresholds, and the flapping a single threshold would cause</title>
+  <desc id="de">A gap that rises past the whole budget, wanders around it for a while and
+    then falls away. Read against one threshold at the budget, the node changes state six
+    times. Read against two - demote above the whole budget, admit only below half - it
+    changes twice. The curve is illustrative; the thresholds are the system&#8217;s.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .thW  { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .thH  { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .gap  { stroke: var(--ink); stroke-width: 2; fill: none;
+             stroke-linejoin: round; stroke-linecap: round; }
+    .lw   { font-size: 9.5px; fill: var(--warn); font-weight: 650; }
+    .lh   { font-size: 9.5px; fill: var(--accent); font-weight: 650; }
+    .at   { font-size: 10px; fill: var(--ink2); }
+    .mem  { fill: var(--accent); }
+    .spr  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .sl   { font-size: 9px; font-weight: 650; }
+    .rl   { font-size: 10px; fill: var(--ink); font-weight: 650; }
+    .rc   { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="ttl" x="24" y="28">A node&#8217;s gap, read against one threshold and against two</text>
+  <text class="at" x="24" y="52">the node&#8217;s gap</text>
+
+  <path class="thW" d="M90 96 H600"/>
+  <path class="thH" d="M90 140 H600"/>
+  <text class="lw" x="606" y="92">the whole budget</text>
+  <text class="lw" x="606" y="104">demote above this</text>
+  <text class="lh" x="606" y="136">half the budget</text>
+  <text class="lh" x="606" y="148">admit below this</text>
+
+  <path class="ax" d="M90 60 V190 H606" marker-end="url(#an)"/>
+  <polyline class="gap" points="90,172 126,160 153,140 188,116 215,96 247,84 278,105 305,96 323,90 350,104 368,106 385,92 412,95 430,96 466,120 493,140 528,158 565,168 600,172"/>
+  <text class="at" x="612" y="194">time</text>
+
+  <text class="rl" x="84" y="225" text-anchor="end">one threshold</text>
+  <rect class="mem" x="90" y="212" width="125" height="18" rx="2"/>
+  <text class="sl" x="152" y="225" text-anchor="middle" fill="var(--onaccent)">member</text>
+  <rect class="spr" x="215" y="212" width="52" height="18" rx="2"/>
+  <rect class="mem" x="267" y="212" width="38" height="18" rx="2"/>
+  <rect class="spr" x="305" y="212" width="33" height="18" rx="2"/>
+  <rect class="mem" x="338" y="212" width="37" height="18" rx="2"/>
+  <rect class="spr" x="375" y="212" width="55" height="18" rx="2"/>
+  <rect class="mem" x="430" y="212" width="170" height="18" rx="2"/>
+  <text class="sl" x="515" y="225" text-anchor="middle" fill="var(--onaccent)">member</text>
+  <text class="rc" x="606" y="225">six changes of state</text>
+
+  <text class="rl" x="84" y="261" text-anchor="end">two thresholds</text>
+  <rect class="mem" x="90" y="248" width="125" height="18" rx="2"/>
+  <text class="sl" x="152" y="261" text-anchor="middle" fill="var(--onaccent)">member</text>
+  <rect class="spr" x="215" y="248" width="278" height="18" rx="2"/>
+  <text class="sl" x="354" y="261" text-anchor="middle" fill="var(--ink2)">Spare</text>
+  <rect class="mem" x="493" y="248" width="107" height="18" rx="2"/>
+  <text class="sl" x="546" y="261" text-anchor="middle" fill="var(--onaccent)">member</text>
+  <text class="rc" x="606" y="261">two</text>
+
+  <text class="cap" x="24" y="294">The gap between half and whole is hysteresis, and its width is how long a node has to prove it is keeping up rather than</text>
+  <text class="cap" x="24" y="308">touching the line. Each change of state changes the denominator a write is counted against. The leader measures the gap from</text>
+  <text class="cap" x="24" y="322">its own ring of closed subterms, because a node that is behind is the one least able to say how far behind it is.</text>
+</svg>

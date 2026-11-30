@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One node: the engine&#8217;s own parts, the extension&#8217;s three insertion points, and the daemon beside it</title>
+  <desc id="de">Inside one PostgreSQL server: a row of the engine&#8217;s own parts, left
+    untouched, and below them the three places the extension inserts itself - row
+    triggers, one transaction callback, and SQL functions. Beside the server, a separate
+    process reached over a unix socket, which speaks to the other nodes over TCP.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .srv  { fill: none; stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .sl   { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .05em; }
+    .keep { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .kt   { font-size: 9.5px; fill: var(--ink); }
+    .ins  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .it   { font-size: 10.5px; fill: var(--ink); font-weight: 650; }
+    .id   { font-size: 9px; fill: var(--ink2); }
+    .dmn  { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.5; }
+    .dt   { font-size: 11px; fill: var(--ink); }
+    .dd   { font-size: 9.5px; fill: var(--ink2); }
+    .sock { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .skl  { font-size: 9.5px; fill: var(--accent); font-weight: 650; }
+    .tcp  { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="sl" x="16" y="34">one PostgreSQL server</text>
+  <rect class="srv" x="16" y="44" width="454" height="212" rx="8"/>
+
+  <text class="hd" x="26" y="64">POSTGRESQL&#8217;S OWN - UNTOUCHED</text>
+  <rect class="keep" x="26"  y="72" width="84" height="20" rx="3"/>
+  <rect class="keep" x="114" y="72" width="84" height="20" rx="3"/>
+  <rect class="keep" x="202" y="72" width="84" height="20" rx="3"/>
+  <rect class="keep" x="290" y="72" width="84" height="20" rx="3"/>
+  <rect class="keep" x="378" y="72" width="84" height="20" rx="3"/>
+  <text class="kt" x="68"  y="86" text-anchor="middle">planner</text>
+  <text class="kt" x="156" y="86" text-anchor="middle">executor</text>
+  <text class="kt" x="244" y="86" text-anchor="middle">storage</text>
+  <text class="kt" x="332" y="86" text-anchor="middle">indexes</text>
+  <text class="kt" x="420" y="86" text-anchor="middle">the WAL</text>
+  <rect class="keep" x="26"  y="96" width="84" height="20" rx="3"/>
+  <rect class="keep" x="114" y="96" width="84" height="20" rx="3"/>
+  <rect class="keep" x="202" y="96" width="84" height="20" rx="3"/>
+  <rect class="keep" x="290" y="96" width="84" height="20" rx="3"/>
+  <rect class="keep" x="378" y="96" width="84" height="20" rx="3"/>
+  <text class="kt" x="68"  y="110" text-anchor="middle">roles</text>
+  <text class="mono kt" x="156" y="110" text-anchor="middle">pg_dump</text>
+  <text class="mono kt" x="244" y="110" text-anchor="middle">basebackup</text>
+  <text class="kt" x="332" y="110" text-anchor="middle">replication</text>
+  <text class="kt" x="420" y="110" text-anchor="middle">extensions</text>
+
+  <text class="hd" x="26" y="142">WHAT THE EXTENSION ADDS, INSIDE THE DATABASE</text>
+  <rect class="ins" x="26"  y="150" width="140" height="94" rx="5"/>
+  <rect class="ins" x="174" y="150" width="140" height="94" rx="5"/>
+  <rect class="ins" x="322" y="150" width="140" height="94" rx="5"/>
+
+  <text class="it" x="96"  y="170" text-anchor="middle">row triggers</text>
+  <text class="id" x="96"  y="188" text-anchor="middle">one per synchronized table,</text>
+  <text class="id" x="96"  y="201" text-anchor="middle">firing per row change while</text>
+  <text class="id" x="96"  y="214" text-anchor="middle">the transaction is still open</text>
+  <text class="id" x="96"  y="233" text-anchor="middle">an ordinary trigger, in the catalog</text>
+
+  <text class="it" x="244" y="170" text-anchor="middle">a transaction callback</text>
+  <text class="id" x="244" y="188" text-anchor="middle">at commit: prepare, commit</text>
+  <text class="id" x="244" y="201" text-anchor="middle">or roll back the cluster side</text>
+  <text class="id" x="244" y="233" text-anchor="middle">the only place in the lifecycle</text>
+
+  <text class="it" x="392" y="170" text-anchor="middle">SQL functions</text>
+  <text class="mono id" x="392" y="188" text-anchor="middle">yt_info, yt_setup,</text>
+  <text class="mono id" x="392" y="201" text-anchor="middle">yt_merge, yt_nextval,</text>
+  <text class="mono id" x="392" y="214" text-anchor="middle">yt_advisory_lock</text>
+  <text class="id" x="392" y="233" text-anchor="middle">ordinary signatures</text>
+
+  <path class="sock" d="M472 150 H544" marker-start="url(#aa)" marker-end="url(#aa)"/>
+  <text class="skl" x="508" y="142" text-anchor="middle">unix socket</text>
+
+  <rect class="dmn" x="546" y="98" width="158" height="104" rx="6"/>
+  <text class="mono dt" x="625" y="124" text-anchor="middle">ytserv</text>
+  <text class="dd" x="625" y="144" text-anchor="middle">the Rust process</text>
+  <text class="dd" x="625" y="157" text-anchor="middle">on the node</text>
+  <text class="dd" x="625" y="176" text-anchor="middle">a separate process with</text>
+  <text class="dd" x="625" y="189" text-anchor="middle">a separate lifecycle</text>
+
+  <path class="tcp" d="M625 206 V232" marker-end="url(#an)"/>
+  <text class="dd" x="625" y="248" text-anchor="middle">TCP to the other nodes</text>
+
+  <text class="cap" x="24" y="290">Nothing in the replication path lives in PostgreSQL&#8217;s address space. A row trigger sees the change while the transaction is</text>
+  <text class="cap" x="24" y="304">still open, so the node has the data before the commit and can start the network work with the client&#8217;s transaction still</text>
+  <text class="cap" x="24" y="318">running - which is what replication driven by the write-ahead log, ordered by the commit, cannot be arranged to do.</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Moving the decision into the write, and what reaches the other nodes either way</title>
+  <desc id="de">Left: the application reads a balance, decides against what it read, and
+    writes the computed number; the interval between the two statements is marked as the
+    window. Right: the same business decision written as one statement whose WHERE clause
+    re-reads and re-decides against the current row, so there is no window. Below: what
+    travels to the other nodes is the computed result, not the instruction to subtract.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .sb   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .sql  { font-size: 10px; }
+    .win  { fill: var(--accent); fill-opacity: .14; stroke: var(--accent2);
+            stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .nowin{ fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wl   { font-size: 10.5px; fill: var(--accent); font-weight: 650; }
+    .gl   { font-size: 10.5px; fill: var(--ink3); }
+    .det  { font-size: 10.5px; fill: var(--ink2); }
+    .mark { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .hl   { font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .box  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .nm   { font-size: 11px; fill: var(--ink); }
+    .wire { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .chip { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .chipx{ fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .cv   { font-size: 11px; fill: var(--ink); }
+    .cvx  { font-size: 11px; fill: var(--ink3); }
+    .strk { stroke: var(--warn); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .ok   { stroke: var(--ok); stroke-width: 2.25; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <!-- ============ the application decides ============ -->
+  <rect class="pan" x="16" y="16" width="344" height="194" rx="8"/>
+  <text class="ttl" x="188" y="42" text-anchor="middle">The application decides</text>
+
+  <rect class="sb" x="32" y="54" width="312" height="24" rx="4"/>
+  <text class="mono sql" x="40" y="70">SELECT balance FROM account WHERE id = $1;</text>
+
+  <rect class="win" x="32" y="84" width="312" height="42" rx="4"/>
+  <text class="wl"  x="188" y="101" text-anchor="middle">the window</text>
+  <text class="det" x="188" y="117" text-anchor="middle">the application decides: 100 &#8805; 30, so allow</text>
+
+  <rect class="sb" x="32" y="132" width="312" height="24" rx="4"/>
+  <text class="mono sql" x="40" y="148">UPDATE account SET balance = 70 WHERE id = $1;</text>
+
+  <text class="cap" x="32" y="176">The 70 came from the read, and nothing re-checks</text>
+  <text class="cap" x="32" y="190">it. Two sessions can both pass the same check.</text>
+
+  <!-- ============ the write decides ============ -->
+  <rect class="pan" x="376" y="16" width="328" height="194" rx="8"/>
+  <text class="ttl" x="540" y="42" text-anchor="middle">The write decides</text>
+
+  <rect class="sb" x="392" y="54" width="296" height="42" rx="4"/>
+  <text class="mono sql" x="400" y="70">UPDATE account SET balance = balance - 30</text>
+  <text class="mono sql" x="400" y="86">  WHERE id = $1 AND balance &gt;= 30;</text>
+  <path class="mark" d="M520 90 H598"/>
+  <text class="hl" x="392" y="112">the same decision, evaluated inside the write</text>
+
+  <rect class="nowin" x="392" y="120" width="296" height="36" rx="4"/>
+  <text class="gl" x="540" y="135" text-anchor="middle">no window: the row is re-read and</text>
+  <text class="gl" x="540" y="149" text-anchor="middle">re-decided under a lock</text>
+
+  <text class="cap" x="392" y="176">Correct for a single account with no cluster-wide</text>
+  <text class="cap" x="392" y="190">agreement, because the node decides against the row.</text>
+
+  <!-- ============ what leaves the deciding node ============ -->
+  <rect class="pan" x="16" y="222" width="688" height="124" rx="8"/>
+  <text class="ttl" x="34" y="248">What reaches the other nodes, either way</text>
+
+  <rect class="box" x="34" y="268" width="132" height="36" rx="5"/>
+  <text class="nm" x="100" y="290" text-anchor="middle">the node that decided</text>
+
+  <path class="wire" d="M170 286 H556" marker-end="url(#aa)"/>
+  <rect class="chip" x="300" y="272" width="128" height="28" rx="4"/>
+  <text class="mono cv" x="364" y="290" text-anchor="middle">balance = 70</text>
+  <path class="ok" d="M436 284 l5 6 l11 -14"/>
+
+  <rect class="box" x="560" y="268" width="128" height="36" rx="5"/>
+  <text class="nm" x="624" y="290" text-anchor="middle">the other nodes</text>
+
+  <rect class="chipx" x="300" y="310" width="128" height="26" rx="4"/>
+  <text class="mono cvx" x="364" y="327" text-anchor="middle">balance - 30</text>
+  <path class="strk" d="M306 332 L422 314"/>
+  <text class="cap" x="440" y="327">the instruction to subtract never travels</text>
+
+  <text class="cap" x="24" y="366">The arithmetic runs once, on the node that evaluated the statement against its own copy of the row. The copies cannot</text>
+  <text class="cap" x="24" y="380">re-derive the value, which is why the order in which changes are applied is load-bearing rather than an optimisation.</text>
+</svg>

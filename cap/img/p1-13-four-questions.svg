@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Member, reachable, voter and party: four questions over the same five nodes</title>
+  <desc id="de">Four rows, one per question, and five node columns. A filled mark means
+    yes and a hollow one no. No two rows answer alike: a quiet node keeps its row and its
+    vote, a Spare has a row and no vote, a node outside a table&#8217;s level is a member no
+    write waits for, and a node that answers the ping is not thereby a member at all.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .rowbg{ fill: var(--panel); }
+    .q    { font-size: 11px; fill: var(--ink); font-weight: 650; }
+    .by   { font-size: 9px; fill: var(--ink2); }
+    .yes  { fill: var(--accent); }
+    .no   { fill: none; stroke: var(--ink3); stroke-width: 1.75; stroke-dasharray: 3 3; }
+    .nl   { font-size: 12px; fill: var(--ink); font-weight: 700; }
+    .nd   { font-size: 9px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink2); }
+    .nk   { font-size: 10px; fill: var(--ink); font-weight: 700; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="ttl" x="24" y="30">Four questions, and no two of them answer alike</text>
+
+  <text class="nl" x="200" y="60" text-anchor="middle">A</text>
+  <text class="nl" x="300" y="60" text-anchor="middle">B</text>
+  <text class="nl" x="400" y="60" text-anchor="middle">C</text>
+  <text class="nl" x="500" y="60" text-anchor="middle">D</text>
+  <text class="nl" x="600" y="60" text-anchor="middle">E</text>
+  <text class="nd" x="400" y="76" text-anchor="middle">five nodes</text>
+
+  <rect class="rowbg" x="176" y="80" width="448" height="40" rx="5"/>
+  <text class="q"  x="164" y="98" text-anchor="end">is this node a member?</text>
+  <text class="by" x="164" y="112" text-anchor="end">a row in the roster</text>
+  <circle class="yes" cx="200" cy="100" r="9"/>
+  <circle class="yes" cx="300" cy="100" r="9"/>
+  <circle class="yes" cx="400" cy="100" r="9"/>
+  <circle class="yes" cx="500" cy="100" r="9"/>
+  <circle class="no"  cx="600" cy="100" r="9"/>
+  <rect class="rowbg" x="176" y="128" width="448" height="40" rx="5"/>
+  <text class="q"  x="164" y="146" text-anchor="end">can we reach it right now?</text>
+  <text class="by" x="164" y="160" text-anchor="end">the ping</text>
+  <circle class="yes" cx="200" cy="148" r="9"/>
+  <circle class="no"  cx="300" cy="148" r="9"/>
+  <circle class="yes" cx="400" cy="148" r="9"/>
+  <circle class="yes" cx="500" cy="148" r="9"/>
+  <circle class="yes" cx="600" cy="148" r="9"/>
+  <rect class="rowbg" x="176" y="176" width="448" height="40" rx="5"/>
+  <text class="q"  x="164" y="194" text-anchor="end">may it vote?</text>
+  <text class="by" x="164" y="208" text-anchor="end">the roster, and its position</text>
+  <circle class="yes" cx="200" cy="196" r="9"/>
+  <circle class="yes" cx="300" cy="196" r="9"/>
+  <circle class="no"  cx="400" cy="196" r="9"/>
+  <circle class="yes" cx="500" cy="196" r="9"/>
+  <circle class="no"  cx="600" cy="196" r="9"/>
+  <rect class="rowbg" x="176" y="224" width="448" height="40" rx="5"/>
+  <text class="q"  x="164" y="242" text-anchor="end">does a write wait for it?</text>
+  <text class="by" x="164" y="256" text-anchor="end">the per-table level and state</text>
+  <circle class="yes" cx="200" cy="244" r="9"/>
+  <circle class="no"  cx="300" cy="244" r="9"/>
+  <circle class="yes" cx="400" cy="244" r="9"/>
+  <circle class="no"  cx="500" cy="244" r="9"/>
+  <circle class="no"  cx="600" cy="244" r="9"/>
+
+  <text class="nk" x="24" y="292">B</text>
+  <text class="note" x="40" y="292">quiet, and still in the denominator: an unreachable member keeps its row, keeps being counted and keeps being pinged.</text>
+  <text class="nk" x="24" y="308">C</text>
+  <text class="note" x="40" y="308">a Spare: a member that is not counted for quorum - and, in today&#8217;s code, one a write can still wait for while it copies.</text>
+  <text class="nk" x="24" y="324">D</text>
+  <text class="note" x="40" y="324">a member the table&#8217;s own level does not reach, so no write on that table waits for it.</text>
+  <text class="nk" x="24" y="340">E</text>
+  <text class="note" x="40" y="340">it answers the ping and it is not a member. Membership is declared in a row, never inferred from who replies.</text>
+
+  <text class="cap" x="24" y="362">Going quiet changes a node&#8217;s state, which is measured. It does not change the roster, which is declared.</text>
+</svg>

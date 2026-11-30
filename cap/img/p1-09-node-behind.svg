@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same constraint, evaluated correctly on two nodes, with two different answers</title>
+  <desc id="de">Two nodes receive the same write. The node that holds every row also holds
+    the row that conflicts with it, evaluates the constraint and refuses. The node that is
+    behind does not hold that row; its copy of the constraint is evaluated just as
+    correctly and the write is accepted. Below, the fix: a node that is behind is refused
+    until it holds what the members hold.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .ttl  { font-size: 12.5px; font-weight: 650; }
+    .row  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .rowk { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .gap  { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 4 4; }
+    .lb   { font-size: 10px; fill: var(--accent); font-weight: 650; }
+    .lbg  { font-size: 10px; fill: var(--ink3); font-style: italic; }
+    .arn  { stroke: var(--ink2); stroke-width: 1.75; fill: none; }
+    .wc   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .wt   { font-size: 11px; fill: var(--ink); }
+    .ok   { stroke: var(--ok); stroke-width: 2.5; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .mk   { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .vg   { font-size: 13px; fill: var(--ok); font-weight: 700; }
+    .vb   { font-size: 13px; fill: var(--warn); font-weight: 700; }
+    .sub  { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <defs>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <!-- ============ the node that holds everything ============ -->
+  <rect class="pan" x="16" y="20" width="336" height="216" rx="8"/>
+  <text class="ttl" x="184" y="44" text-anchor="middle">The node that holds every row</text>
+
+  <rect class="wc" x="124" y="56" width="120" height="24" rx="4"/>
+  <text class="wt" x="184" y="73" text-anchor="middle">a write arrives</text>
+  <path class="arn" d="M184 84 V98" marker-end="url(#an)"/>
+
+  <rect class="row"  x="40" y="104" width="166" height="18" rx="3"/>
+  <rect class="row"  x="40" y="128" width="166" height="18" rx="3"/>
+  <rect class="rowk" x="40" y="152" width="166" height="18" rx="3"/>
+  <rect class="row"  x="40" y="176" width="166" height="18" rx="3"/>
+  <text class="lb" x="214" y="165">the row that says no</text>
+
+  <path class="ok" d="M44 210 l7 8 l15 -18"/>
+  <text class="vg"  x="76" y="216">refused</text>
+  <text class="sub" x="140" y="216">correct, and the business is safe</text>
+
+  <!-- ============ the node that is behind ============ -->
+  <rect class="pan" x="368" y="20" width="336" height="216" rx="8"/>
+  <text class="ttl" x="536" y="44" text-anchor="middle">The node that is behind</text>
+
+  <rect class="wc" x="476" y="56" width="120" height="24" rx="4"/>
+  <text class="wt" x="536" y="73" text-anchor="middle">the same write</text>
+  <path class="arn" d="M536 84 V98" marker-end="url(#an)"/>
+
+  <rect class="row" x="392" y="104" width="166" height="18" rx="3"/>
+  <rect class="row" x="392" y="128" width="166" height="18" rx="3"/>
+  <rect class="gap" x="392" y="152" width="166" height="18" rx="3"/>
+  <rect class="row" x="392" y="176" width="166" height="18" rx="3"/>
+  <text class="lbg" x="566" y="165">not here yet</text>
+
+  <path class="mk" d="M396 208 l14 14 M410 208 l-14 14"/>
+  <text class="vb"  x="420" y="216">accepted</text>
+  <text class="sub" x="492" y="216">also correct - against a smaller world</text>
+
+  <text class="cap" x="24" y="262">Both nodes evaluated the constraint correctly. A constraint is enforced against the data the evaluating node has, and a node</text>
+  <text class="cap" x="24" y="276">that is behind has a smaller world, in which the invariant is satisfied. The fix is the only one available: a node that is behind</text>
+  <text class="cap" x="24" y="290">is refused until it holds what the members hold - a refusal, not a repair.</text>
+</svg>

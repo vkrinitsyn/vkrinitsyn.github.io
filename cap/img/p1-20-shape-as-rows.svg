@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424"
+     role="img" aria-labelledby="t d">
+  <title id="t">The shape is rows: two kinds of configuration row, and the placement map every node builds from them</title>
+  <desc id="d">On the left, the rows: one per node saying which zone it is in, one per zone
+    saying which tier it sits on, and a per-table routing rule with four parts - which
+    zones hold the table, which may originate writes to it, and whether its rows may
+    travel up or down a tier. On the right, three nodes each building the same placement
+    map from the same rows, without asking anyone and without a new protocol. Below, the
+    alternative that was designed first and abandoned: a zone as a field on the peer
+    record, which would have needed a wire field, a gossip path and a reconciliation
+    story.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .pn   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pt   { font-size: 11.5px; font-weight: 700; }
+    .card { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .cardn{ fill: none; stroke: var(--rule); stroke-width: 1; }
+    .ct   { font-size: 10.5px; font-weight: 700; }
+    .mn   { font-size: 9.5px; }
+    .lab  { font-size: 9.5px; fill: var(--ink2); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .ar   { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+    .tier0{ fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .tier1{ fill: none; stroke: var(--accent2); stroke-width: 1.2; }
+    .nd   { fill: var(--accent); }
+    .tl   { font-size: 8px; fill: var(--ink3); letter-spacing: .06em; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .xm   { stroke: var(--warn); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="z-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">A ZONE IS A STRING, A TIER IS AN INTEGER, AND BOTH LIVE IN ORDINARY CONFIGURATION ROWS</text>
+
+  <!-- left: the rows -->
+  <rect class="pn" x="8" y="26" width="332" height="238" rx="5"/>
+  <text class="pt" x="20" y="46">the rows, which replicate like any other</text>
+
+  <rect class="card" x="20" y="56" width="308" height="60" rx="4"/>
+  <text class="ct" x="32" y="73">one row per node: which zone it is in</text>
+  <text class="mn" x="32" y="90">node-a - west     node-b - west</text>
+  <text class="mn" x="32" y="105">node-c - east     node-d - core</text>
+
+  <rect class="card" x="20" y="124" width="308" height="60" rx="4"/>
+  <text class="ct" x="32" y="141">one row per zone: which tier it sits on</text>
+  <text class="mn" x="32" y="158">core - tier 0, the top</text>
+  <text class="mn" x="32" y="173">west - tier 1      east - tier 1</text>
+
+  <rect class="card" x="20" y="192" width="308" height="60" rx="4"/>
+  <text class="ct" x="32" y="209">per table: one routing field, four parts</text>
+  <text class="lab" x="32" y="226">the zones that hold it; the zones that may originate</text>
+  <text class="lab" x="32" y="239">writes to it; may it go up; may it go down</text>
+
+  <path class="ar" d="M344 142 H370" marker-end="url(#z-a)"/>
+
+  <!-- right: the map -->
+  <rect class="pn" x="380" y="26" width="332" height="238" rx="5"/>
+  <text class="pt" x="392" y="46">the map every node builds for itself</text>
+
+  <rect class="cardn" x="392" y="56" width="98" height="120" rx="4"/>
+  <text class="ct" x="441" y="74" text-anchor="middle">node-a</text>
+  <rect class="tier0" x="402" y="84" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="441" cy="99" r="7"/>
+  <text class="tl" x="441" y="126" text-anchor="middle">TIER 0</text>
+  <rect class="tier1" x="402" y="132" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="425" cy="147" r="7"/>
+  <circle class="nd" cx="457" cy="147" r="7"/>
+  <text class="tl" x="441" y="172" text-anchor="middle">TIER 1</text>
+
+  <rect class="cardn" x="497" y="56" width="98" height="120" rx="4"/>
+  <text class="ct" x="546" y="74" text-anchor="middle">node-b</text>
+  <rect class="tier0" x="507" y="84" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="546" cy="99" r="7"/>
+  <text class="tl" x="546" y="126" text-anchor="middle">TIER 0</text>
+  <rect class="tier1" x="507" y="132" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="530" cy="147" r="7"/>
+  <circle class="nd" cx="562" cy="147" r="7"/>
+  <text class="tl" x="546" y="172" text-anchor="middle">TIER 1</text>
+
+  <rect class="cardn" x="602" y="56" width="98" height="120" rx="4"/>
+  <text class="ct" x="651" y="74" text-anchor="middle">node-c</text>
+  <rect class="tier0" x="612" y="84" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="651" cy="99" r="7"/>
+  <text class="tl" x="651" y="126" text-anchor="middle">TIER 0</text>
+  <rect class="tier1" x="612" y="132" width="78" height="30" rx="3"/>
+  <circle class="nd" cx="635" cy="147" r="7"/>
+  <circle class="nd" cx="667" cy="147" r="7"/>
+  <text class="tl" x="651" y="172" text-anchor="middle">TIER 1</text>
+
+  <text class="t" x="392" y="198">The same map, from the same rows, without asking anyone</text>
+  <text class="t" x="392" y="212">and without a new protocol. A node learns one thing from</text>
+  <text class="t" x="392" y="226">its own instance configuration - the name of its zone -</text>
+  <text class="t" x="392" y="240">and everything else from rows that already replicate,</text>
+  <text class="t" x="392" y="254">already resolve at read time, and already have recovery.</text>
+
+  <!-- the alternative that was abandoned -->
+  <rect class="note" x="8" y="278" width="704" height="62" rx="4"/>
+  <path class="xm" d="M22 292 L34 304 M22 304 L34 292"/>
+  <text class="bw" x="44" y="303">The design originally called for a zone to be a field on the peer record, filled in as nodes met each other.</text>
+  <text class="t" x="44" y="320">That needs a wire field, a gossip path and a reconciliation story for when two nodes disagree. Three per-node fields from it are</text>
+  <text class="t" x="44" y="333">still in the tree, unwired, and the recorded decision is to delete them: a dead field beside a live map is the confusing half-state.</text>
+
+  <text class="cap" x="8" y="364">A shape that is data can be read by the same code that reads a commit level, changed by a job, and audited with a SELECT.</text>
+  <text class="cap" x="8" y="380">The routing field resolves sparsely, with the same read-time fallback as every other field on the row, and is inert when absent.</text>
+  <text class="cap" x="8" y="400">Adding a zone applies live. Deleting one is refused while a node is still placed in it or a table still routed to it - and the</text>
+  <text class="cap" x="8" y="416">refusal names the nodes and the tables, so the operator knows what to move first.</text>
+</svg>

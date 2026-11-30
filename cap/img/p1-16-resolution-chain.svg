@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404"
+     role="img" aria-labelledby="t d">
+  <title id="t">The four places an effective value can come from, and the one query that says which</title>
+  <desc id="d">Four boxes in a chain: the table's own row, the database's override, the
+    catalog default and the compiled-in default. The first two are drawn empty and marked
+    not set, so the effective value comes from the third. Below, two readings contrasted:
+    reading the stored row tells you what was written, while yt_info tells you what is in
+    effect - and the difference has cost real debugging time.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .bx   { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bxw  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.8; }
+    .bxp  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bg   { font-size: 11px; font-weight: 700; fill: var(--ink3); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .tg   { font-size: 10px; fill: var(--ink3); }
+    .mn   { font-size: 10.5px; }
+    .ar   { stroke: var(--ink3); stroke-width: 1.4; fill: none; }
+    .ara  { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .n    { font-size: 9px; fill: var(--ink3); letter-spacing: .06em; }
+    .win  { font-size: 10.5px; font-weight: 700; fill: var(--accent); }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="c-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+    <marker id="c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="20">THE EFFECTIVE VALUE IS THE FIRST OF THESE THAT IS PRESENT</text>
+
+  <rect class="bx"  x="8"   y="34" width="149" height="58" rx="4"/>
+  <text class="bg" x="82" y="56" text-anchor="middle">the table's own row</text>
+  <text class="tg" x="82" y="76" text-anchor="middle">- not set -</text>
+
+  <path class="ar" d="M163 63 H187" marker-end="url(#c-g)"/>
+  <text class="n" x="175" y="52" text-anchor="middle">FALL</text>
+
+  <rect class="bx"  x="193" y="34" width="149" height="58" rx="4"/>
+  <text class="bg" x="267" y="56" text-anchor="middle">the database's override</text>
+  <text class="tg" x="267" y="76" text-anchor="middle">- not set -</text>
+
+  <path class="ar" d="M348 63 H372" marker-end="url(#c-g)"/>
+  <text class="n" x="360" y="52" text-anchor="middle">FALL</text>
+
+  <rect class="bxw" x="378" y="34" width="149" height="58" rx="4"/>
+  <text class="b" x="452" y="56" text-anchor="middle">the catalog default</text>
+  <text class="mn" x="452" y="76" text-anchor="middle">def_sql_timeout_sec</text>
+
+  <path class="ar" d="M533 63 H557"/>
+  <text class="n" x="545" y="52" text-anchor="middle">STOP</text>
+
+  <rect class="bx"  x="563" y="34" width="149" height="58" rx="4"/>
+  <text class="bg" x="637" y="56" text-anchor="middle">the compiled-in default</text>
+  <text class="tg" x="637" y="76" text-anchor="middle">never reached here</text>
+
+  <path class="ara" d="M452 92 V114" marker-end="url(#c-a)"/>
+  <text class="win" x="462" y="110">the effective value</text>
+
+  <!-- two readings -->
+  <text class="h" x="8" y="146">TWO WAYS TO ASK, AND THEY DO NOT ANSWER THE SAME QUESTION</text>
+
+  <rect class="bxp" x="8" y="156" width="344" height="78" rx="4"/>
+  <text class="mn" x="20" y="176">SELECT ... FROM the configuration row</text>
+  <text class="b"  x="20" y="196">tells you what was written</text>
+  <text class="t"  x="20" y="213">A stored timeout_sec of 0 means the field was</text>
+  <text class="t"  x="20" y="226">never set - not that there is no timeout.</text>
+
+  <rect class="bxp" x="368" y="156" width="344" height="78" rx="4"/>
+  <text class="mn" x="380" y="176">yt_info('a:&lt;table&gt;')</text>
+  <text class="b"  x="380" y="196">tells you what is in effect</text>
+  <text class="t"  x="380" y="213">The only reading that walks the chain above</text>
+  <text class="t"  x="380" y="226">and reports which of the four answered.</text>
+
+  <!-- the ripple -->
+  <rect class="bxp" x="8" y="246" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="264">Sparse, and resolved at read time: a field that is not set is not "off".</text>
+  <text class="t" x="20" y="279">Change def_sql_timeout_sec in the catalog and every table that never set timeout_sec changes with it, with no row rewritten anywhere.</text>
+
+  <!-- the caveat -->
+  <rect class="note" x="8" y="298" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="316">The worst failure this design admits is not a wrong value - it is a value that was never found.</text>
+  <text class="t" x="20" y="331">The difference between what was written and what is in effect has cost real debugging time, including one setup whose settings</text>
+  <text class="t" x="20" y="344">never took effect on one node at all, which a Jepsen build found and chapter 25 counts.</text>
+
+  <text class="cap" x="8" y="374">The configuration is one row per table - module A, keyed by schema.table, holding a base64 CfgTabl message - and it lives in</text>
+  <text class="cap" x="8" y="390">the table's own database, because a PostgreSQL function cannot write across databases.</text>
+</svg>

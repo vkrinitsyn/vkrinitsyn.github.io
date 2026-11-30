@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 484" width="720" height="484"
+     role="img" aria-labelledby="t d">
+  <title id="t">The shape of the bill: about 11 milliseconds fixed plus about 10.7 per statement, with the three measured points</title>
+  <desc id="d">A chart of milliseconds against the number of statements in the
+    transaction. The chapter's fit line starts at about 11 milliseconds with no statements
+    and rises about 10.7 for each one. Three measured points are plotted on it: 22.70
+    milliseconds for one statement, 39.31 for two and 44.08 for three. The two-statement
+    point sits above the line. The fixed part is the two phases - 3.05 milliseconds of
+    prepare and 5.11 of commit, 8.16 together, 42 per cent of all the waiting the origin
+    does - so a statement added to the transaction buys roughly the same bill as the whole
+    two-phase commit does.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .axl  { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .tk   { font-size: 9px; fill: var(--ink3); }
+    .cl   { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .08em; }
+    .fit  { stroke: var(--accent2); stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+    .dot  { fill: var(--accent); }
+    .dotw { fill: var(--warn); }
+    .dl   { font-size: 10px; font-weight: 700; }
+    .dlw  { font-size: 10px; font-weight: 700; fill: var(--warn); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">ABOUT 11 MS FIXED, PLUS ABOUT 10.7 MS FOR EVERY STATEMENT YOU ADD</text>
+
+  <!-- grid and axes -->
+  <path class="grid" d="M80 50 H470 M80 90 H470 M80 130 H470 M80 170 H470 M80 210 H470"/>
+  <path class="axl" d="M80 44 V250 M72 250 H470"/>
+  <text class="tk" x="72" y="253" text-anchor="end">0</text>
+  <text class="tk" x="72" y="213" text-anchor="end">10</text>
+  <text class="tk" x="72" y="173" text-anchor="end">20</text>
+  <text class="tk" x="72" y="133" text-anchor="end">30</text>
+  <text class="tk" x="72" y="93"  text-anchor="end">40</text>
+  <text class="tk" x="72" y="53"  text-anchor="end">50</text>
+  <text class="cl" x="80" y="36">MILLISECONDS</text>
+
+  <path class="axl" d="M190 250 V256 M300 250 V256 M410 250 V256"/>
+  <text class="tk" x="190" y="268" text-anchor="middle">1</text>
+  <text class="tk" x="300" y="268" text-anchor="middle">2</text>
+  <text class="tk" x="410" y="268" text-anchor="middle">3</text>
+  <text class="cl" x="275" y="286" text-anchor="middle">STATEMENTS IN THE TRANSACTION</text>
+
+  <!-- the fit -->
+  <path class="fit" d="M80 206 L443 65"/>
+  <circle class="dot" cx="80" cy="206" r="3.5"/>
+  <path class="grid" d="M82 212 L92 222"/>
+  <text class="tk" x="94" y="226">11 ms fixed - the two phases</text>
+  <text class="tk" x="443" y="60" text-anchor="end">the chapter's fit: 11 + 10.7 per statement</text>
+
+  <!-- the three measured points -->
+  <circle class="dot"  cx="190" cy="159" r="5.5"/>
+  <text class="dl" x="200" y="156">22.70</text>
+  <circle class="dotw" cx="300" cy="93" r="5.5"/>
+  <text class="dlw" x="310" y="90">39.31</text>
+  <circle class="dot"  cx="410" cy="74" r="5.5"/>
+  <text class="dl" x="420" y="71">44.08</text>
+
+  <!-- the conclusion -->
+  <rect class="bx" x="490" y="44" width="222" height="206" rx="4"/>
+  <text class="b" x="502" y="66">A statement added to the</text>
+  <text class="b" x="502" y="80">transaction buys roughly the</text>
+  <text class="b" x="502" y="94">same bill as the whole</text>
+  <text class="b" x="502" y="108">two-phase commit does.</text>
+  <text class="t" x="502" y="132">The fixed part is the two</text>
+  <text class="t" x="502" y="145">phases: 3.05 ms of prepare</text>
+  <text class="t" x="502" y="158">and 5.11 of commit - 8.16</text>
+  <text class="t" x="502" y="171">together, 42% of all the</text>
+  <text class="t" x="502" y="184">waiting the origin does.</text>
+  <text class="t" x="502" y="208">Chapter 14 derives the same</text>
+  <text class="t" x="502" y="221">number from the other</text>
+  <text class="t" x="502" y="234">direction.</text>
+
+  <rect class="bxh" x="8" y="296" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="315">The price is not a property of the cluster. It is a property of the table you turned it on for.</text>
+  <text class="t" x="20" y="332">At the eventual level the entire two-phase apparatus costs 0.14 ms, because there is no party and nothing to prepare. For a</text>
+  <text class="t" x="20" y="345">dictionary every node reads, the same mechanism applies - and the write is monthly, so the price does not matter.</text>
+
+  <rect class="note" x="8" y="368" width="704" height="46" rx="4"/>
+  <text class="bw" x="20" y="387">The two-statement point sits above the chapter's own fit line.</text>
+  <text class="t" x="20" y="403">The three values are plotted as the chapter prints them; the line is the fit as it states it - about 11 fixed, 10.7 each.</text>
+
+  <text class="cap" x="8" y="440">Nothing here measures a two-participant transaction as such: every figure comes from a three-node cluster at half, which</text>
+  <text class="cap" x="8" y="456">happens to be two members of three.</text>
+  <text class="cap" x="8" y="476">There is a cluster-level knob for a one-phase commit with a single participant. It exists, it is off, and nothing is published.</text>
+</svg>

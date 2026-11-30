@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three transactions in flight on one six-node cluster, and the nodes none of them touches</title>
+  <desc id="de">The same six nodes drawn three times. In the first, a transaction inside
+    one entity boundary involves two of the six. In the second, a transaction inside a
+    disjoint boundary involves two others. In the third, a dictionary write involves four.
+    In every panel the nodes not involved are drawn hollow, and in the first two that is
+    four of the six.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .pan  { fill: var(--panel); }
+    .bnum { fill: var(--ink2); }
+    .bn   { fill: var(--panel); font-size: 11px; font-weight: 700; }
+    .cnt  { font-size: 13px; font-weight: 700; fill: var(--ink2); }
+    .on   { fill: var(--accent); }
+    .onr  { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .ont  { fill: var(--onaccent); font-size: 13px; font-weight: 650; }
+    .off  { fill: none; stroke: var(--rest); stroke-width: 2.5; }
+    .offt { fill: var(--ink3); font-size: 13px; font-weight: 650; }
+  </style>
+
+  <rect class="pan" x="36"  y="36" width="212" height="200" rx="8"/>
+  <rect class="pan" x="254" y="36" width="212" height="200" rx="8"/>
+  <rect class="pan" x="472" y="36" width="212" height="200" rx="8"/>
+
+  <circle class="bnum" cx="56"  cy="56" r="11"/><text class="bn" x="56"  y="60" text-anchor="middle">1</text>
+  <circle class="bnum" cx="274" cy="56" r="11"/><text class="bn" x="274" y="60" text-anchor="middle">2</text>
+  <circle class="bnum" cx="492" cy="56" r="11"/><text class="bn" x="492" y="60" text-anchor="middle">3</text>
+  <text class="cnt" x="228" y="61" text-anchor="end">2 / 6</text>
+  <text class="cnt" x="446" y="61" text-anchor="end">2 / 6</text>
+  <text class="cnt" x="664" y="61" text-anchor="end">4 / 6</text>
+
+  <!-- panel 1: one entity boundary, two nodes -->
+  <circle class="onr" cx="86"  cy="126" r="26"/><circle class="on" cx="86"  cy="126" r="21"/><text class="ont" x="86"  y="131" text-anchor="middle">1</text>
+  <circle class="onr" cx="142" cy="126" r="26"/><circle class="on" cx="142" cy="126" r="21"/><text class="ont" x="142" y="131" text-anchor="middle">2</text>
+  <circle class="off" cx="198" cy="126" r="21"/><text class="offt" x="198" y="131" text-anchor="middle">3</text>
+  <circle class="off" cx="86"  cy="192" r="21"/><text class="offt" x="86"  y="197" text-anchor="middle">4</text>
+  <circle class="off" cx="142" cy="192" r="21"/><text class="offt" x="142" y="197" text-anchor="middle">5</text>
+  <circle class="off" cx="198" cy="192" r="21"/><text class="offt" x="198" y="197" text-anchor="middle">6</text>
+
+  <!-- panel 2: a disjoint boundary, two different nodes -->
+  <circle class="off" cx="304" cy="126" r="21"/><text class="offt" x="304" y="131" text-anchor="middle">1</text>
+  <circle class="off" cx="360" cy="126" r="21"/><text class="offt" x="360" y="131" text-anchor="middle">2</text>
+  <circle class="off" cx="416" cy="126" r="21"/><text class="offt" x="416" y="131" text-anchor="middle">3</text>
+  <circle class="onr" cx="304" cy="192" r="26"/><circle class="on" cx="304" cy="192" r="21"/><text class="ont" x="304" y="197" text-anchor="middle">4</text>
+  <circle class="onr" cx="360" cy="192" r="26"/><circle class="on" cx="360" cy="192" r="21"/><text class="ont" x="360" y="197" text-anchor="middle">5</text>
+  <circle class="off" cx="416" cy="192" r="21"/><text class="offt" x="416" y="197" text-anchor="middle">6</text>
+
+  <!-- panel 3: a dictionary write, four nodes -->
+  <circle class="onr" cx="522" cy="126" r="26"/><circle class="on" cx="522" cy="126" r="21"/><text class="ont" x="522" y="131" text-anchor="middle">1</text>
+  <circle class="onr" cx="578" cy="126" r="26"/><circle class="on" cx="578" cy="126" r="21"/><text class="ont" x="578" y="131" text-anchor="middle">2</text>
+  <circle class="onr" cx="634" cy="126" r="26"/><circle class="on" cx="634" cy="126" r="21"/><text class="ont" x="634" y="131" text-anchor="middle">3</text>
+  <circle class="onr" cx="522" cy="192" r="26"/><circle class="on" cx="522" cy="192" r="21"/><text class="ont" x="522" y="197" text-anchor="middle">4</text>
+  <circle class="off" cx="578" cy="192" r="21"/><text class="offt" x="578" y="197" text-anchor="middle">5</text>
+  <circle class="off" cx="634" cy="192" r="21"/><text class="offt" x="634" y="197" text-anchor="middle">6</text>
+</svg>

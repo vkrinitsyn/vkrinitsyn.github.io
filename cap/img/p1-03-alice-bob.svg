@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two parties, one counter: both are shown 100, one deduction lands, one is refused</title>
+  <desc id="de">Two parties, A and B, and the counter between them. Each reads and is
+    answered 100. Each submits a deduction of 70. One commits and the counter becomes 30.
+    The other is refused and told why. On the right, the counter before and after, and the
+    minus 40 that was never reached, drawn below the zero line and struck out. There is no
+    clock in this diagram.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .who  { font-size: 15px; font-weight: 700; fill: var(--onaccent); }
+    .val  { font-size: 12px; font-weight: 650; }
+    .chip { fill: var(--panel); stroke: var(--ink); stroke-width: 1.75; }
+    .tl   { font-size: 10.5px; fill: var(--ink2); }
+    .head { fill: var(--accent); }
+    .cbox { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+    .life { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 5; }
+    .req  { stroke: var(--ink); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .res  { stroke: var(--ink2); stroke-width: 1.75; fill: none; stroke-dasharray: 6 4;
+            stroke-linecap: round; }
+    .okl  { stroke: var(--ok); stroke-width: 3; fill: none;
+            stroke-linecap: round; stroke-linejoin: round; }
+    .stop { fill: var(--warn); }
+    .bar  { fill: var(--ink3); }
+    .row  { fill: var(--rest); }
+    .b4   { fill: var(--rest); }
+    .af   { fill: var(--accent); }
+    .neg  { fill: url(#hw); stroke: var(--warn); stroke-width: 1.5; }
+    .zero { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+    .no   { stroke: var(--warn); stroke-width: 3; fill: none; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink)"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+    <pattern id="hw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--warnbg)"/>
+      <path d="M0 0 V6" stroke="var(--warn)" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- the two parties and the counter they share -->
+  <circle class="head" cx="90"  cy="46" r="19"/><text class="who" x="90"  y="52" text-anchor="middle">A</text>
+  <circle class="head" cx="490" cy="46" r="19"/><text class="who" x="490" y="52" text-anchor="middle">B</text>
+  <rect class="cbox" x="254" y="28" width="92" height="36" rx="6"/>
+  <rect class="row" x="268" y="38" width="64" height="6" rx="3"/>
+  <rect class="row" x="268" y="48" width="64" height="6" rx="3"/>
+  <path class="life" d="M90 70 V352 M300 70 V352 M490 70 V352"/>
+
+  <rect class="chip" x="274" y="78" width="52" height="22" rx="4"/>
+  <text class="val" x="300" y="94" text-anchor="middle">100</text>
+
+  <!-- both read, neither waits for the other -->
+  <path class="req" d="M100 118 H284" marker-end="url(#ai)"/>
+  <path class="res" d="M284 134 H106" marker-end="url(#ar)"/>
+  <text class="val" x="196" y="130" text-anchor="middle">100</text>
+  <path class="req" d="M480 118 H316" marker-end="url(#ai)"/>
+  <path class="res" d="M316 134 H474" marker-end="url(#ar)"/>
+  <text class="val" x="396" y="130" text-anchor="middle">100</text>
+
+  <!-- both deduct 70; one lands -->
+  <path class="req" d="M100 176 H284" marker-end="url(#ai)"/>
+  <text class="val" x="196" y="170" text-anchor="middle">&#8722;70</text>
+  <path class="res" d="M284 196 H106" marker-end="url(#ar)"/>
+  <path class="okl" d="M186 194 l6 7 l11 -15"/>
+
+  <rect class="chip" x="280" y="214" width="40" height="22" rx="4"/>
+  <text class="val" x="300" y="230" text-anchor="middle">30</text>
+
+  <!-- and the other is refused, with a message -->
+  <path class="req" d="M480 262 H316" marker-end="url(#ai)"/>
+  <text class="val" x="396" y="256" text-anchor="middle">&#8722;70</text>
+  <path class="res" d="M316 286 H474" marker-end="url(#ar)"/>
+  <circle class="stop" cx="396" cy="286" r="13"/>
+  <rect fill="var(--panel)" x="388" y="283" width="16" height="5" rx="2.5"/>
+  <rect class="bar" x="366" y="306" width="76" height="5" rx="2.5"/>
+  <rect class="bar" x="366" y="316" width="52" height="5" rx="2.5"/>
+
+  <!-- the counter, and the value it never reached -->
+  <rect class="b4"  x="594" y="120" width="42" height="180"/>
+  <rect class="af"  x="652" y="246" width="42" height="54"/>
+  <rect class="neg" x="652" y="300" width="42" height="72"/>
+  <path class="no"  d="M648 368 L698 304"/>
+  <path class="zero" d="M582 300 H704"/>
+  <text class="tl"  x="576" y="304" text-anchor="end">0</text>
+  <text class="val" x="615" y="112" text-anchor="middle">100</text>
+  <text class="val" x="673" y="238" text-anchor="middle">30</text>
+  <text class="val" x="673" y="388" text-anchor="middle" fill="var(--warn)">&#8722;40</text>
+</svg>

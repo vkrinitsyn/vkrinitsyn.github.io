@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The Backup&#8217;s Takeover against the four grant conditions, in two cases</title>
+  <desc id="de">The Backup sends one Takeover to every node. A node grants it only if all
+    four conditions hold. In the ordinary loss all four hold and the grant is given. Where
+    the leader has lost only its link to the Backup, the first condition fails because the
+    majority still hears the leader, the grant is refused, and the leader keeps its term.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .msg  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .mt   { font-size: 10.5px; fill: var(--ink); }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .05em; }
+    .colA { fill: var(--accent); fill-opacity: .07; }
+    .colB { fill: var(--warn); fill-opacity: .07; }
+    .cond { font-size: 10.5px; fill: var(--ink); }
+    .num  { font-size: 9.5px; fill: var(--ink3); font-weight: 700; }
+    .ok   { stroke: var(--ok); stroke-width: 2.5; fill: none; stroke-linecap: round;
+            stroke-linejoin: round; }
+    .mk   { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .vg   { font-size: 12px; fill: var(--ok); font-weight: 700; letter-spacing: .06em; }
+    .vb   { font-size: 12px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .vd   { font-size: 9.5px; fill: var(--ink2); }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <rect class="msg" x="24" y="24" width="672" height="36" rx="5"/>
+  <text class="mt" x="360" y="46" text-anchor="middle">The Backup sends one Takeover to every node, naming the next term, the position it holds, and the leader it lost.</text>
+
+  <rect class="colA" x="432" y="76" width="124" height="266" rx="5"/>
+  <rect class="colB" x="564" y="76" width="132" height="266" rx="5"/>
+
+  <text class="hd" x="24" y="92">A NODE GRANTS IT IF ALL FOUR HOLD</text>
+  <text class="hd" x="494" y="92" text-anchor="middle">THE ORDINARY LOSS</text>
+  <text class="hd" x="630" y="86" text-anchor="middle">ONLY THE LINK TO THE</text>
+  <text class="hd" x="630" y="98" text-anchor="middle">BACKUP IS LOST</text>
+  <path class="rule" d="M24 106 H696"/>
+
+  <text class="num"  x="30" y="132">1</text>
+  <text class="cond" x="48" y="132">it no longer hears that leader either</text>
+  <path class="ok" d="M486 126 l5 7 l13 -16"/>
+  <path class="mk" d="M622 121 l15 15 M637 121 l-15 15"/>
+
+  <text class="num"  x="30" y="168">2</text>
+  <text class="cond" x="48" y="168">the requester is the Backup its leader last named</text>
+  <path class="ok" d="M486 162 l5 7 l13 -16"/>
+  <path class="ok" d="M622 162 l5 7 l13 -16"/>
+
+  <text class="num"  x="30" y="204">3</text>
+  <text class="cond" x="48" y="204">the requester is not behind it</text>
+  <path class="ok" d="M486 198 l5 7 l13 -16"/>
+  <path class="ok" d="M622 198 l5 7 l13 -16"/>
+
+  <text class="num"  x="30" y="240">4</text>
+  <text class="cond" x="48" y="240">the term is new</text>
+  <path class="ok" d="M486 234 l5 7 l13 -16"/>
+  <path class="ok" d="M622 234 l5 7 l13 -16"/>
+
+  <path class="rule" d="M432 256 H696"/>
+  <text class="vg" x="494" y="276" text-anchor="middle">GRANTED</text>
+  <text class="vb" x="630" y="276" text-anchor="middle">REFUSED</text>
+
+  <text class="vd" x="494" y="298" text-anchor="middle">with a majority of grants the</text>
+  <text class="vd" x="494" y="310" text-anchor="middle">Backup leads at the new term</text>
+  <text class="vd" x="494" y="322" text-anchor="middle">at once, and names its own</text>
+  <text class="vd" x="494" y="334" text-anchor="middle">Backup and Reserve</text>
+
+  <text class="vd" x="630" y="298" text-anchor="middle">the majority still hears the</text>
+  <text class="vd" x="630" y="310" text-anchor="middle">leader, so it keeps its term.</text>
+  <text class="vd" x="630" y="322" text-anchor="middle">No second leader, and the</text>
+  <text class="vd" x="630" y="334" text-anchor="middle">switch declines to fire</text>
+
+  <text class="cap" x="24" y="298">A voter that is satisfied grants at once: no bouncing</text>
+  <text class="cap" x="24" y="312">guard, no rank, no ordering of candidates. No candidacy,</text>
+  <text class="cap" x="24" y="326">no round of voting, and no waiting out a timeout that</text>
+  <text class="cap" x="24" y="340">has not expired.</text>
+</svg>

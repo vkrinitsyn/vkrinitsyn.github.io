@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520"
+     role="img" aria-labelledby="t d">
+  <title id="t">One prepared transaction recorded in two stores, and the five ways they fell out of step</title>
+  <desc id="d">A prepared transaction's existence is recorded in two places: the
+    database's own prepared-transaction list, which is authoritative because it holds the
+    rows locked, and the cluster's record of the subterm, which is a convenience. They can
+    disagree, and the code kept believing the cheaper one. Five of the published suite's
+    twenty-four severe findings are that shape: a prepared transaction left behind, a
+    prepared transaction with no record, a rollback that missed a prepared transaction, a
+    prepared record closed as committed, and a record closed for statements that never
+    prepared. Every fix moves the code from the record to the database.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .key  { fill: var(--accent); }
+    .keyt { font-size: 11px; font-weight: 700; fill: var(--onaccent); }
+    .ar   { stroke: var(--ink2); stroke-width: 1.6; fill: none; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .chip { fill: var(--ok); }
+    .chipr{ fill: var(--rest); }
+    .ct   { font-size: 9px; font-weight: 700; fill: var(--onaccent); letter-spacing: .08em; }
+    .ctr  { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .08em; }
+    .labw { font-size: 10.5px; fill: var(--warn); font-weight: 700; }
+    .cl   { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .1em; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="h" x="8" y="18">A PREPARED TRANSACTION IS THE ONLY STATE THIS SYSTEM KEEPS IN TWO STORES AT ONCE</text>
+
+  <rect class="key" x="280" y="28" width="160" height="24" rx="4"/>
+  <text class="keyt" x="360" y="45" text-anchor="middle">one prepared transaction</text>
+  <path class="ar" d="M322 54 L250 70" marker-end="url(#a-g)"/>
+  <path class="ar" d="M398 54 L470 70" marker-end="url(#a-g)"/>
+
+  <rect class="bxh" x="48" y="74" width="290" height="56" rx="4"/>
+  <text class="b" x="60" y="96">the database's prepared-transaction list</text>
+  <rect class="chip" x="60" y="104" width="94" height="16" rx="8"/>
+  <text class="ct" x="107" y="116" text-anchor="middle">AUTHORITATIVE</text>
+  <text class="t" x="162" y="117">a lock is a fact</text>
+
+  <rect class="bx" x="382" y="74" width="290" height="56" rx="4"/>
+  <text class="b" x="394" y="96">the cluster's record of the subterm</text>
+  <rect class="chipr" x="394" y="104" width="94" height="16" rx="8"/>
+  <text class="ctr" x="441" y="116" text-anchor="middle">A CONVENIENCE</text>
+  <text class="t" x="496" y="117">a record is a convenience</text>
+
+  <text class="labw" x="360" y="152" text-anchor="middle">They can disagree - and the code kept believing the cheaper one.</text>
+
+  <text class="cl" x="8" y="178">FIVE OF THE SUITE'S TWENTY-FOUR SEVERE FINDINGS ARE THAT SHAPE</text>
+
+  <rect class="bx" x="8" y="186" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="203">a prepared transaction left behind</text>
+  <text class="t" x="20" y="219">A member stopped right after its prepare; the rollback that reached it later was only recorded. Now the database is asked.</text>
+
+  <rect class="bx" x="8" y="230" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="247">a prepared transaction with no record</text>
+  <text class="t" x="20" y="263">It came back with no record and the transaction still prepared. Those found at start-up are now looked up and finished.</text>
+
+  <rect class="bx" x="8" y="274" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="291">a rollback that missed a prepared transaction</text>
+  <text class="t" x="20" y="307">The member's process no longer listed it, so the rollback was only remembered. A decision now finishes it by name.</text>
+
+  <rect class="bx" x="8" y="318" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="335">a prepared record closed as committed</text>
+  <text class="t" x="20" y="351">The origin's close settled a record whose transaction was still prepared. A close now leaves a prepared record to its outcome.</text>
+
+  <rect class="bx" x="8" y="362" width="704" height="40" rx="4"/>
+  <text class="b" x="20" y="379">a record closed for statements that never prepared</text>
+  <text class="t" x="20" y="395">The same close from the other side. The record now goes back to its initial state and the catch-up brings the outcome.</text>
+
+  <rect class="bxh" x="8" y="414" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="433">A record is a convenience; a lock is a fact.</text>
+  <text class="t" x="20" y="450">Every fix moves the code from the record to the database - ask it, look it up at start-up, finish by name, and leave the</text>
+  <text class="t" x="20" y="463">record alone when the database still holds the transaction. The authoritative copy is always the database's.</text>
+
+  <text class="cap" x="8" y="498">Why the family is severe rather than inconvenient: every one of its failures ends with rows locked by a transaction no</text>
+  <text class="cap" x="8" y="514">session owns. The whole family was found only under faults; the unit tests passed throughout.</text>
+</svg>

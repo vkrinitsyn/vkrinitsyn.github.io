@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 832" width="720" height="832"
+     role="img" aria-labelledby="t d">
+  <title id="t">The module letters of one configuration table, and the nine letters that are only an answer</title>
+  <desc id="d">Sixteen letters name a kind of stored configuration row, and the letter
+    decides who may write it, whether it travels and where it lives: S server facts, C
+    the cluster knobs, N the roster, K node keys, Z the az map, G shard groups, A the
+    per-table rule, W schema version, J a pending join, X sealed secrets, Y soft locks, B
+    an object store, M what the schema tool may do, U the databases to replicate, F small
+    maps by prefix and Q this node's sequence marks. Only nine of them are
+    leader-restricted. Nine further letters - H R O E I T D P V - are only ever an answer
+    and nothing is stored under them. A call may ask for several letters at once, except
+    T and D, each of which must be asked for alone.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .clh  { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.1; }
+    .ltr  { font-size: 12px; font-weight: 700; }
+    .rl   { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .lw   { font-size: 10px; fill: var(--warn); font-weight: 700; }
+    .note { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bw   { font-size: 11px; font-weight: 700; fill: var(--warn); }
+    .b    { font-size: 11px; font-weight: 700; }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">ONE TABLE, A LETTER PER KIND OF ROW</text>
+  <text class="clh" x="14" y="46">LETTER</text>
+  <text class="clh" x="76" y="46">WHAT IT HOLDS</text>
+  <text class="clh" x="480" y="46">TRAVELS</text>
+  <text class="clh" x="712" y="46" text-anchor="end">LEADER-ONLY</text>
+  <rect class="bx" x="8" y="52" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="68">S</text>
+  <text class="t" x="76" y="67">server facts injected at load; node_run, and the operator's command</text>
+  <text class="t" x="480" y="67">never</text>
+  <text class="t" x="712" y="67" text-anchor="end">no</text>
+  <rect class="bx" x="8" y="77" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="93">C</text>
+  <text class="t" x="76" y="92">the cluster knobs - 116 names - plus runtime rows and per-node values</text>
+  <text class="t" x="480" y="92">when synced - not runtime rows</text>
+  <text class="t" x="712" y="92" text-anchor="end">yes</text>
+  <rect class="bx" x="8" y="102" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="118">N</text>
+  <text class="t" x="76" y="117">the roster: uuid = host:port, with an optional mac and description</text>
+  <text class="t" x="480" y="117">when synced</text>
+  <text class="t" x="712" y="117" text-anchor="end">yes</text>
+  <rect class="bxw" x="8" y="127" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="143">K</text>
+  <text class="t" x="76" y="142">approved node keys, and key material named by C rows</text>
+  <text class="t" x="480" y="142">when synced</text>
+  <text class="lw" x="712" y="142" text-anchor="end">uuid-named only</text>
+  <rect class="bxw" x="8" y="152" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="168">Z</text>
+  <text class="t" x="76" y="167">the az map: node to az, and the tier, link and public key of an az</text>
+  <text class="t" x="480" y="167">when synced</text>
+  <text class="lw" x="712" y="167" text-anchor="end">no</text>
+  <rect class="bxw" x="8" y="177" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="193">G</text>
+  <text class="t" x="76" y="192">shard groups</text>
+  <text class="t" x="480" y="192">when synced</text>
+  <text class="lw" x="712" y="192" text-anchor="end">no</text>
+  <rect class="bx" x="8" y="202" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="218">A</text>
+  <text class="t" x="76" y="217">the per-table rule of chapters 16 to 21, as an encoded value</text>
+  <text class="t" x="480" y="217">with its table's database</text>
+  <text class="t" x="712" y="217" text-anchor="end">yes</text>
+  <rect class="bxw" x="8" y="227" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="243">W</text>
+  <text class="t" x="76" y="242">schema version, for the schema tool</text>
+  <text class="t" x="480" y="242">computed, not stored yet</text>
+  <text class="lw" x="712" y="242" text-anchor="end">-</text>
+  <rect class="bx" x="8" y="252" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="268">J</text>
+  <text class="t" x="76" y="267">a pending join record</text>
+  <text class="t" x="480" y="267">never</text>
+  <text class="t" x="712" y="267" text-anchor="end">yes</text>
+  <rect class="bx" x="8" y="277" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="293">X</text>
+  <text class="t" x="76" y="292">sealed secrets - names and versions, never values</text>
+  <text class="t" x="480" y="292">needs the synced table</text>
+  <text class="t" x="712" y="292" text-anchor="end">yes</text>
+  <rect class="bxw" x="8" y="302" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="318">Y</text>
+  <text class="t" x="76" y="317">soft locks: a node declares its own, the leader expires them</text>
+  <text class="t" x="480" y="317">when synced</text>
+  <text class="lw" x="712" y="317" text-anchor="end">no</text>
+  <rect class="bx" x="8" y="327" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="343">B</text>
+  <text class="t" x="76" y="342">an object store, one row per setting</text>
+  <text class="t" x="480" y="342">when synced</text>
+  <text class="t" x="712" y="342" text-anchor="end">yes</text>
+  <rect class="bx" x="8" y="352" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="368">M</text>
+  <text class="t" x="76" y="367">what the schema tool may do, one row per setting</text>
+  <text class="t" x="480" y="367">when synced</text>
+  <text class="t" x="712" y="367" text-anchor="end">yes</text>
+  <rect class="bx" x="8" y="377" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="393">U</text>
+  <text class="t" x="76" y="392">the databases to replicate, one row each</text>
+  <text class="t" x="480" y="392">when synced</text>
+  <text class="t" x="712" y="392" text-anchor="end">yes</text>
+  <rect class="bx" x="8" y="402" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="418">F</text>
+  <text class="t" x="76" y="417">small maps by prefix - the feed, tracing, the reconciliation</text>
+  <text class="t" x="480" y="417">when synced</text>
+  <text class="t" x="712" y="417" text-anchor="end">yes</text>
+  <rect class="bxw" x="8" y="427" width="704" height="22" rx="3"/>
+  <text class="ltr" x="20" y="443">Q</text>
+  <text class="t" x="76" y="442">this node's marks for the cluster sequences</text>
+  <text class="t" x="480" y="442">never</text>
+  <text class="lw" x="712" y="442" text-anchor="end">no</text>
+
+  <text class="clh" x="8" y="476">AND NINE LETTERS THAT ARE ONLY EVER AN ANSWER - NOTHING IS STORED UNDER THEM</text>
+  <text class="rl" x="20" y="494">H</text>
+  <text class="t" x="36" y="494">help - and any letter the server does not know answers this</text>
+  <text class="rl" x="20" y="510">R</text>
+  <text class="t" x="36" y="510">this node's runtime: the config table's name, the catalog database</text>
+  <text class="rl" x="20" y="526">O</text>
+  <text class="t" x="36" y="526">the cluster in one line</text>
+  <text class="rl" x="20" y="542">E</text>
+  <text class="t" x="36" y="542">the cluster in detail: three lines, plus one per node</text>
+  <text class="rl" x="20" y="558">I</text>
+  <text class="t" x="36" y="558">the leader's answer, fetched by a network call</text>
+  <text class="rl" x="368" y="494">T</text>
+  <text class="t" x="384" y="494">what a trigger needs - no server call</text>
+  <text class="rl" x="368" y="510">D</text>
+  <text class="t" x="384" y="510">the defaults, with their descriptions</text>
+  <text class="rl" x="368" y="526">P</text>
+  <text class="t" x="384" y="526">where a table lives - computed, never stored</text>
+  <text class="rl" x="368" y="542">V</text>
+  <text class="t" x="384" y="542">the stored checkpoint of the data version</text>
+  <rect class="note" x="8" y="578" width="344" height="100" rx="4"/>
+  <text class="bw" x="20" y="597">Only nine of the sixteen are leader-only.</text>
+  <text class="t" x="20" y="613">C, N, A, J, X, B, M, U and F. The az map and the shard</text>
+  <text class="t" x="20" y="626">groups - the rules chapters 20 and 21 enforce at three</text>
+  <text class="t" x="20" y="639">points each - can be written on any node, and so can a</text>
+  <text class="t" x="20" y="652">soft lock, which a node declares for itself.</text>
+  <text class="t" x="20" y="670">A K row named by a uuid is the one partial case.</text>
+
+  <rect class="note" x="368" y="578" width="344" height="100" rx="4"/>
+  <text class="bw" x="380" y="597">The same table holds rows that travel</text>
+  <text class="bw" x="380" y="610">and rows that never do.</text>
+  <text class="t" x="380" y="626">The runtime rows - the term, the leader, the current</text>
+  <text class="t" x="380" y="639">reshape - are written with the replication trigger off</text>
+  <text class="t" x="380" y="652">and are node-local by design, and so is every Q row.</text>
+  <text class="t" x="380" y="670">A row of the wrong letter for its database is inert.</text>
+
+  <rect class="bxh" x="8" y="692" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="711">One call may ask for several letters at once - except T and D, which must each be asked for alone.</text>
+  <text class="t" x="20" y="728">T answers a trigger with no server call at all, and D answers the defaults; neither composes with anything else. A letter</text>
+  <text class="t" x="20" y="741">the server does not know answers H, so a typo returns the help rather than nothing.</text>
+
+  <text class="cap" x="8" y="788">A table that mixes cluster-wide configuration with node-local state is convenient, and is also a trap for anyone who</text>
+  <text class="cap" x="8" y="804">assumes that everything in it means the same thing everywhere.</text>
+  <text class="cap" x="8" y="824">W is computed in the answer surface today rather than stored, which is why its last two columns are a dash.</text>
+</svg>

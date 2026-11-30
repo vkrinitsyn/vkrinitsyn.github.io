@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 548" width="720" height="548"
+     role="img" aria-labelledby="t d">
+  <title id="t">One roster read as peers and as members, and the four loops that had to be asked which they meant</title>
+  <desc id="d">One roster holds this cluster's members and its cross-cluster links. Read as
+    members it is this cluster only; read as peers it is everything in the roster, links
+    included. Four separate loops meant members and enumerated peers: an unrouted table
+    drew its party from every peer, the catch-up pull crossed boundaries and applied
+    another cluster's term N as this one's, a routed table's party took in the upper nodes
+    it crossed to, and a broadcast to more than ten peers never returned because the reply
+    channel had ten slots. A member now refuses a commit, an apply, an election or a pull
+    that arrives from a link.</desc>
+
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .h    { font-size: 9.5px; letter-spacing: .12em; fill: var(--ink3); }
+    .clh  { font-size: 8.5px; font-weight: 700; fill: var(--ink3); letter-spacing: .1em; }
+    .mem  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .lnk  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .et   { font-size: 10px; font-weight: 700; }
+    .brk  { fill: none; stroke: var(--ok); stroke-width: 1.4; }
+    .brkw { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+    .labo { font-size: 10px; fill: var(--ok); font-weight: 700; letter-spacing: .04em; }
+    .labw { font-size: 10px; fill: var(--warn); font-weight: 700; letter-spacing: .04em; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .b    { font-size: 11px; font-weight: 700; }
+    .t    { font-size: 10px; fill: var(--ink2); }
+    .bxh  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .cap  { font-size: 10.5px; fill: var(--ink2); }
+  </style>
+
+  <text class="h" x="8" y="18">A CLUSTER BOUNDARY IS NOT A LABEL ON A ROSTER</text>
+
+  <text class="clh" x="8" y="44">ONE ROSTER</text>
+  <rect class="mem" x="28"  y="52" width="104" height="28" rx="4"/><text class="et" x="80"  y="71" text-anchor="middle">node-1</text>
+  <rect class="mem" x="140" y="52" width="104" height="28" rx="4"/><text class="et" x="192" y="71" text-anchor="middle">node-2</text>
+  <rect class="mem" x="252" y="52" width="104" height="28" rx="4"/><text class="et" x="304" y="71" text-anchor="middle">node-3</text>
+  <rect class="mem" x="364" y="52" width="104" height="28" rx="4"/><text class="et" x="416" y="71" text-anchor="middle">node-4</text>
+  <rect class="lnk" x="476" y="52" width="104" height="28" rx="4"/><text class="et" x="528" y="71" text-anchor="middle">upper-1</text>
+  <rect class="lnk" x="588" y="52" width="104" height="28" rx="4"/><text class="et" x="640" y="71" text-anchor="middle">east-1</text>
+
+  <path class="brk" d="M28 86 V94 H468 V86"/>
+  <text class="labo" x="248" y="108" text-anchor="middle">MEMBERS - this cluster</text>
+  <path class="brkw" d="M28 116 V124 H692 V116"/>
+  <text class="labw" x="360" y="138" text-anchor="middle">PEERS - everything in the roster, links included</text>
+
+  <text class="b" x="8" y="162">Every loop that iterates peers has to be asked whether it means members. Four separate loops had to be asked here.</text>
+
+  <rect class="bx" x="8" y="174" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="192">an unrouted table drew its party from every peer</text>
+  <text class="t" x="20" y="208">In this layout the unrouted table is the configuration table itself, so a lower leader's party took in real nodes of the</text>
+  <text class="t" x="20" y="221">other clusters, every runtime configuration write failed, and the lower clusters lost their leaders.</text>
+
+  <rect class="bx" x="8" y="230" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="248">the catch-up pull crossed boundaries</text>
+  <text class="t" x="20" y="264">A node behind pulled the missing subterms of its term from every peer - and another cluster's term N is a different</text>
+  <text class="t" x="20" y="277">term N. Five upper rows appeared on the west leader, four on each lower copy. Pulls now go to members only.</text>
+
+  <rect class="bx" x="8" y="286" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="304">a routed table's party took in the upper nodes it crossed to</text>
+  <text class="t" x="20" y="320">Those are links of the lower cluster, not its members, so every write to the shared table failed with no response from</text>
+  <text class="t" x="20" y="333">any nodes. A routed party now comes from members too; what crosses a boundary is the cross-cluster feed's job.</text>
+
+  <rect class="bx" x="8" y="342" width="704" height="52" rx="4"/>
+  <text class="b" x="20" y="360">a broadcast to more than ten peers never returned</text>
+  <text class="t" x="20" y="376">The reply channel had ten slots and every send was joined before any reply was read - and a lower cluster's liveness</text>
+  <text class="t" x="20" y="389">sweep reaches twelve peers with its links included. A fixed-size buffer is a node-count assumption in disguise.</text>
+
+  <rect class="bxh" x="8" y="408" width="704" height="62" rx="4"/>
+  <text class="b" x="20" y="427">A member now refuses a commit, an apply, an election or a pull that arrives from a link.</text>
+  <text class="t" x="20" y="444">Chapter 19's unconfigured collapses to flat is exactly right inside one cluster and exactly wrong across a boundary. Four</text>
+  <text class="t" x="20" y="457">separate loops had to be asked which they meant - chapter 25's rule about leak points, wearing a different costume.</text>
+
+  <text class="cap" x="8" y="492">The links were tested on three linked clusters - an upper one with an east and a west below it - starting at eleven nodes</text>
+  <text class="cap" x="8" y="508">and growing to seventeen, in thirty-nine runs over two days of October 2026, which found forty-three faults.</text>
+  <text class="cap" x="8" y="540">Four members and two links are an illustration; the four loops and what each one did are the chapter's.</text>
+</svg>
