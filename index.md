@@ -3,14 +3,14 @@ layout: default
 title: "Articles"
 ---
 
+# Solving CAP
+[link](/cap/) 
+**CAP: Consistency, Availability and Partition tolerance as per-table configuration - and what it costs.**
+The theorem stands; what the book disputes is the habit of resolving the trade-off once, for a whole cluster, at design time, 
+and then living inside that decision for the life of the system. 
+Part 1 of five is written - 30 chapters.
+
 # [Articles](https://vkrinitsyn.github.io)
-
-
-## Solving CAP
-[link](/cap/) &middot; [Русский](/cap/ru/)
-**Consistency, availability and partition tolerance as per-table configuration - and what it costs.**
-The theorem stands; what the book disputes is the habit of resolving the trade-off once, for a whole cluster, at design time, and then living inside that decision for the life of the system. Part 1 of five is written - 30 chapters, in English and Russian - [the article it grew from](/cap.md)
-
 
 ## YT Cluster
 [link](/yt#yt-cluster)
