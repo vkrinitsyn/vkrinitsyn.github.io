@@ -22,6 +22,25 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Two access systems, and neither one is the other**
+2. **What the interface is allowed to know about a person**
+3. **The decision lives at the connection, not on the screen**
+4. **A level is a number compared with the row's number**
+5. **The action scale and the approval scale are the same six numbers**
+6. **A hidden parent denies, so the browser cannot compute what it may show**
+7. **What the interface may do: hide, grey out, and re-check at submit**
+8. **Asking for less than you hold**
+9. **The subject is a row with a version, and a stale token is refused**
+10. **The key the interface was supposed to watch is not built**
+11. **`Why` is the interface's real job: explaining a refusal it did not
+    make**
+12. **What is built, and what the second phase would cost**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 21 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

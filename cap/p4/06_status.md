@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.06 Mixing declarative and imperative - status
+# 4.06 etcd API v3 as the cluster's key-value store - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

@@ -30,5 +30,5 @@ in [the outline](../part_plan.md); the bullet-to-chapter mapping is in
 [the plan](../PLAN.md) §4 Part 3.
 
 <!-- nav -->
-*[&larr; 2.21 Measured model quality, and the guardrail](../p2/21-measured-model-quality-and-the-guardrail.md) &middot; [up: Solving CAP](../README.md) &middot; [3.01 A threat model for a multi-writer cluster &rarr;](01-a-threat-model-for-a-multi-writer-cluster.md)*
+*[&larr; 2.17 Verified, and not built](../p2/17-verified-and-not-built.md) &middot; [up: Solving CAP](../README.md) &middot; [3.01 A threat model for a multi-writer cluster &rarr;](01-a-threat-model-for-a-multi-writer-cluster.md)*
 <!-- /nav -->

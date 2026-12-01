@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.14 The lite node as a leaf AZ - status
+# 2.14 Checking state, and recovering a halted roll - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

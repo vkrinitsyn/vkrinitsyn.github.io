@@ -91,7 +91,7 @@ One binding inside that runtime closes a loop worth naming. A function that
 receives a committed row can turn around and query the *whole* cluster through
 the analytical engine, using the partition layout of chapter 19: a transactional
 event goes in, an analytical answer comes out, and neither engine has left its
-lane. Part 2 owns the runtime itself. This chapter owns the boundary it sits on.
+lane. Part 4 owns the runtime itself. This chapter owns the boundary it sits on.
 
 ## The analytical side, and three choices worth stealing
 

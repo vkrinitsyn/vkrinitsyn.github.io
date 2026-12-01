@@ -23,6 +23,28 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **SQL answered the API question and left the interface question open**
+2. **Three views and 29 functions: everything a face has to draw**
+3. **The UI's reads are five queries, printed in its own README**
+4. **The face is a PostgreSQL client, and the connection is the whole
+   integration**
+5. **The database's own metadata is the form definition**
+6. **Two faces over one row: a terminal and a browser that must not disagree**
+7. **The UI was replaced wholesale, and the cluster did not notice**
+8. **The console's own state is an encrypted blob, and two tools write it**
+9. **What the web UI calls a job is not a row, and does not survive a
+   restart**
+10. **Re-typing an operation's SQL is how a view becomes a second control
+    plane**
+11. **Four routes that print and return 200, and a dialog that reports
+    success**
+12. **What the face is today: six views, four of them a door**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 22 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

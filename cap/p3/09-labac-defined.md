@@ -22,6 +22,27 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **LABAC ships in signon and is tested there; everything outside signon is
+   dated separately**
+2. **Seven tables are the whole model**
+3. **An attribute says which rows; a level says how far up**
+4. **The subject is what labac knows of a person**
+5. **The action scale is cumulative; the ceiling caps it and no named level**
+6. **Named levels: `sal`, and any other name a table declares**
+7. **A level asked for is never above your own**
+8. **The evaluator takes the highest matching entry, then caps it**
+9. **An entry on `*` crosses every department, and the level still holds**
+10. **What a level buys over plain ABAC: one comparison instead of a list of
+    ids**
+11. **The same six numbers read as what people decide**
+12. **OPA answers a named level when clearance lives elsewhere**
+13. **Six people, four tables: the model as a fixture**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 28 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

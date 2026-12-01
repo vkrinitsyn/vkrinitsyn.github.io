@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.02 The industry standard, and what is kept - status
+# 4.02 Server functions: Python next to the data - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

@@ -29,5 +29,5 @@ permalink: /cap/ru/5/
 [плане](../../PLAN.md) §4, часть 5.
 
 <!-- nav -->
-*[&larr; 4.17 Проверено и не построено](../p4/17-verified-and-not-built.md) &middot; [вверх: Solving CAP](../README.md) &middot; [5.01 Зачем кластеру лицо и почему API остаётся SQL &rarr;](01-why-a-cluster-needs-a-face-and-why-sql-stays-the-api.md)*
+*[&larr; 4.21 Измеренное качество модели и ограждение](../p4/21-measured-model-quality-and-the-guardrail.md) &middot; [вверх: Solving CAP](../README.md) &middot; [5.01 Зачем кластеру лицо и почему API остаётся SQL &rarr;](01-why-a-cluster-needs-a-face-and-why-sql-stays-the-api.md)*
 <!-- /nav -->

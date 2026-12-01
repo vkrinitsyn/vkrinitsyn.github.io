@@ -267,7 +267,7 @@ of what to run.
   subject from a bound that is wrong.
 * Nothing here executes a partition. The chapter is explicit that
   the surface describes and does not execute, and that running the
-  slices is an external engine's job - Part 2's subject.
+  slices is an external engine's job - Part 4's subject.
 * The cost is quoted, not measured: a full index scan. No timing
   appears in this file and none could without a cluster.
 
@@ -321,7 +321,7 @@ psql -f plan.sql -v tbl=mytable -v col=id -v parts=8     # any PostgreSQL
   that is wrong.
 - **Nothing here executes a partition.** The chapter is explicit that the
   surface describes and does not execute, and that running the slices is an
-  external engine's job - Part 2's subject.
+  external engine's job - Part 4's subject.
 - **The cost is quoted, not measured.** A full index scan; no timing appears in
   `layout.py` and none could without a database. `plan.sql` would produce one.
 - **Neither refusal is modelled**, only described: the hash fallback is printed

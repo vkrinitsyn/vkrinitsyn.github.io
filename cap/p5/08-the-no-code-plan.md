@@ -22,6 +22,25 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Nothing in this chapter is built**
+2. **Where the code would live, and what it would not touch**
+3. **The engine keeps itself in five replicated tables**
+4. **The phase table, and the order the dependencies force**
+5. **The critical path runs through another repository**
+6. **The approval gate exists; the process around it does not**
+7. **Forms are usable before any flow exists**
+8. **The plan is costed in days and in model tokens**
+9. **Nine decisions that have to be answered before the first line**
+10. **Two of the open questions are licence readings, not engineering**
+11. **Four other repositories get a version bump**
+12. **The end-to-end suite is a phase, not an afterthought**
+13. **The model drafts the form, the validator refuses it**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 20 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

@@ -23,6 +23,28 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **What is verified here, and what the nightly does not run**
+2. **Six containers and one path**
+3. **The smallest site signon can be mounted in**
+4. **The fixture is the specification**
+5. **What a sign-in makes of a person, and what is not an id_token**
+6. **Department, action and level decide; no level decides nothing**
+7. **A hidden parent denies**
+8. **Composition does not leak, and a write is checked at its action's level**
+9. **The level a session works at, and the ceiling it cannot raise**
+10. **Both modes give the same rows, and the one place they answer
+    differently**
+11. **Groups change at the provider, and the token from before dies**
+12. **An SBOM is a build artifact, and a crate without a license stops the
+    run**
+13. **What a release must pass before it is published, and what is watched
+    after**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 26 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

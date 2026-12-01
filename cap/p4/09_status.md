@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.09 Dump, compare, reverse engineer - status
+# 4.09 Notification or stored message? - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

@@ -44,7 +44,7 @@ SELECT relname, n_live_tup AS live_rows, n_tup_upd AS updates,
 \echo ''
 \echo '=== 2. queue table: churn in the hundreds, deletes keeping pace ==='
 -- Technically a shared register, practically a contention point on one machine
--- too. Part 2 keeps this pattern outside the relational tables it collides with.
+-- too. Part 4 keeps this pattern outside the relational tables it collides with.
 
 SELECT relname, n_live_tup AS live_rows, n_tup_upd AS updates,
        n_tup_del AS deletes,

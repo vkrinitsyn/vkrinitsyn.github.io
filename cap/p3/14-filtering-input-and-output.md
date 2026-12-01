@@ -22,6 +22,25 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Why the plain value may exist only in the proxy**
+2. **The rewrite happens on the parse tree, never on the text**
+3. **The way in was always rewritten; the way out was only forwarded**
+4. **The filter reaches what the statement names, and nothing else**
+5. **Failing closed is a list of refusals, and the list is the design**
+6. **The statements ytproxy answers itself and never passes on**
+7. **Sealing on the way in: a literal, a Bind, and a key taken first**
+8. **Opening on the way out: a pack that carries the statement's own tag**
+9. **The envelope's AAD, and what the CHECK cannot prove**
+10. **What the column can no longer do - in the database, and in the cluster**
+11. **A refusal is three texts: the client's, the log's and the audit's**
+12. **Keys live in the session, not in the pool**
+13. **Status: built and unit-tested, absent from the end-to-end check**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 28 K characters across 15 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

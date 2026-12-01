@@ -137,7 +137,7 @@ etcd protocol on its own port without printing either surface.
 
 **The stored function is barely covered.** "Versioned by checksum, bound to a
 table and a topic, given a queue and a priority" is four properties and the
-script checks none of them - Part 2 owns the runtime. The one loop the chapter
+script checks none of them - Part 4 owns the runtime. The one loop the chapter
 names, where a function queries the whole cluster through the analytical engine,
 needs the engine, which `ex/p1/28-plan-against-it/` records as absent from the
 distribution.

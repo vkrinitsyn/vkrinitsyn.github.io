@@ -31,5 +31,5 @@ permalink: /cap/ru/3/
 [плане](../../PLAN.md) §4, часть 3.
 
 <!-- nav -->
-*[&larr; 2.21 Измеренное качество модели и ограждение](../p2/21-measured-model-quality-and-the-guardrail.md) &middot; [вверх: Solving CAP](../README.md) &middot; [3.01 Модель угроз для кластера со многими писателями &rarr;](01-a-threat-model-for-a-multi-writer-cluster.md)*
+*[&larr; 2.17 Проверено и не построено](../p2/17-verified-and-not-built.md) &middot; [вверх: Solving CAP](../README.md) &middot; [3.01 Модель угроз для кластера со многими писателями &rarr;](01-a-threat-model-for-a-multi-writer-cluster.md)*
 <!-- /nav -->

@@ -22,6 +22,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Two mappings, not one: a role onto a key range, a claim onto a subject**
+2. **A role is a name, re-read on every request**
+3. **`role_permissions`: a range of keys in one key space**
+4. **Adjacent grants cover together: what `permits` decides**
+5. **The TOML file is a working backup, and it can be out of step**
+6. **A mapping rule reads one claim and gives four things**
+7. **The subject is the result; the version is its identity**
+8. **Named levels: the highest rule, and a person's own row above it**
+9. **A ceiling caps actions, not levels; no rule means no subject**
+10. **The token carries an account, a version and the levels asked**
+11. **A level asked lives in the session, never in the shared ids**
+12. **Groups change at the provider: five people, two modes, the old token
+    refused**
+13. **Three consumers, three staleness windows**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 27 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

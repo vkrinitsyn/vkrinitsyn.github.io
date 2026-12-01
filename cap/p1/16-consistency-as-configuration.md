@@ -204,7 +204,7 @@ what the refusal looks like from SQL.
 Which is also why the merge is opt-in and narrow rather than a better default.
 Whether a write commutes is a fact about the shape of the write and not about
 the cluster, and only the schema's owner knows whether theirs does.
-[Part 2's chapter on it](../p2/16-commuting-patches-the-row-change-that-blocks-nobody.md) is the theory: a row change
+[Part 4's chapter on it](../p4/16-commuting-patches-the-row-change-that-blocks-nobody.md) is the theory: a row change
 that is transactional and blocks nobody, which is a different idea from a lock
 held for a shorter time.
 

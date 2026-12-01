@@ -446,7 +446,7 @@ Project material:
   throughputs, the synchronous-replication baseline and its settings, and
   finding 3.
 - `resilience.md` - cadence, circuit breaker and traffic shaper: the adaptive
-  limits around a pipeline that keeps failing. Part 2 covers them; they are the
+  limits around a pipeline that keeps failing. Part 4 covers them; they are the
   server-side counterpart to this chapter's client-side retry.
 - `health.md` - what the cluster considers a healthy node, and the rank and
   membership questions that replace promotion. Chapter 13.

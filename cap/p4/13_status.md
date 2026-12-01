@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.13 Rolling across the cluster - status
+# 4.13 Embedded configuration: SQLite and Turso - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

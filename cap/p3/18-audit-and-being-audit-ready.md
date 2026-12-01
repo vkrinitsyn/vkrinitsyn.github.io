@@ -22,6 +22,24 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **What an audit record has to answer, and to whom**
+2. **`yt_audit`: one table, eight columns, and no value in any of them**
+3. **Append-only is a trigger in the database - and a trigger can be missing**
+4. **Why the record never holds the value**
+5. **Who writes a row: ytproxy on the path, ytserv on the job**
+6. **The one place the audit table decides something**
+7. **Three tables, three contracts: audit, job, alert**
+8. **Whose name is in the row: identity has to survive the proxy**
+9. **The authentication trail is a different table, with a weaker promise**
+10. **What leaves no record**
+11. **Audit-ready in the other sense: the code, under either license**
+12. **What a reviewer gets today, and what is still a plan**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 20 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

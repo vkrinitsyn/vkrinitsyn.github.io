@@ -22,6 +22,24 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Three keys, and the question each one answers**
+2. **Why a master key at all, when every node already holds the app key**
+3. **The node key is an identity, not a key store**
+4. **The master key exists in two places only: memory, and a wrap**
+5. **How a node gets it: a wrap in a replicated row**
+6. **Wrap for the key we approved, not the key we found**
+7. **Two doors, one approval: join and enroll**
+8. **What a node keeps on disk, and what never leaves the database**
+9. **A restart needs nothing from the network**
+10. **Paused keeps its key; retired loses the next one, not the last one**
+11. **What retirement cannot take back: the app key and module K**
+12. **Status: built, tested, and not in the nightly**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 29 K characters across 14 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

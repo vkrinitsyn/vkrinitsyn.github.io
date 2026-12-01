@@ -22,6 +22,24 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **The ask, and what it rules out before any candidate is read**
+2. **What already exists, so a base only has to supply a definition format**
+3. **Twenty-three candidates, in one table**
+4. **A licence decides more than a feature list**
+5. **A format with no spec is a dependency on someone's next release**
+6. **The four measures, and what each one actually found**
+7. **Flows: OpenFlow as the format, the executor ours**
+8. **Forms: JSON Schema plus a UI schema, one row per form**
+9. **BPMN 2.0: import and export, not an engine**
+10. **The imports that stay read-only, and the files in git**
+11. **SQLPage, measured against the requirements**
+12. **Why SQLPage was refused, and where it stays**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 26 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

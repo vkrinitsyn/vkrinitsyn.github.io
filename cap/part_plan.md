@@ -141,7 +141,7 @@ Answered with the arithmetic rather than the assertion, because the project's
 own measurements decompose it:
 
 - the explanatory variable is the **number of sequential round trips**, not the
-  speed of any component: 1 / 2 / 6 hops against 4.15 / 8.29 / 23.6 ms, and the
+  speed of any component: 1 / 2 / 6 hops against 2.15 / 8.29 / 23.6 ms, and the
   transport share is 34% in every configuration because it tracks hop count and
   nothing else
 - one round trip is 1.46 ms, and it is **half wire (0.76 ms) and half local
@@ -210,18 +210,21 @@ chapters in [PLAN.md](PLAN.md) §4 Part 1.*
 
 ---
 
-## Part 2. Microservices and beyond.
+## Part 2. SGE
 
-- Serverless functions: embedding Python
-- KeyVault etcd as cache and message queue
-- messaging for notification vs storing message
-- message bridge: Kafka, JMS etc
-- Embedded configuration: SQLite
-- Hybrid clusters with MySQL
-- data placement: Mongo vs Clickhouse vs S3
-- llm for glue them
+- industry standard and best usage
+- immutable versioning vs repeatable
+- app dependencies, backward compatibles, security and no downtime deployments
+- non versioning schema control
+- table templates and custom sql in schema
+- schema dump, compare and migration
+- build-in dictionary vs ETL
+- mixing declarative and imperative way, and best practices
+- control rppd functions schema version requirements
+- schema rollout by nodes - true HA cluster
+- hybrid approach - same schema for different DB: Postgres, MySQL and SQLite
 
-*8 bullets, mapped to 20 chapters in [PLAN.md](PLAN.md) §4 Part 2.*
+*11 bullets, mapped to 17 chapters in [PLAN.md](PLAN.md) §4 Part 2.*
 
 ---
 
@@ -243,21 +246,18 @@ chapters in [PLAN.md](PLAN.md) §4 Part 1.*
 
 ---
 
-## Part 4. SGE
+## Part 4. Microservices and beyond.
 
-- industry standard and best usage
-- immutable versioning vs repeatable
-- app dependencies, backward compatibles, security and no downtime deployments
-- non versioning schema control
-- table templates and custom sql in schema
-- schema dump, compare and migration
-- build-in dictionary vs ETL
-- mixing declarative and imperative way, and best practices
-- control rppd functions schema version requirements
-- schema rollout by nodes - true HA cluster
-- hybrid approach - same schema for different DB: Postgres, MySQL and SQLite
+- Serverless functions: embedding Python
+- KeyVault etcd as cache and message queue
+- messaging for notification vs storing message
+- message bridge: Kafka, JMS etc
+- Embedded configuration: SQLite
+- Hybrid clusters with MySQL
+- data placement: Mongo vs Clickhouse vs S3
+- llm for glue them
 
-*11 bullets, mapped to 17 chapters in [PLAN.md](PLAN.md) §4 Part 4.*
+*8 bullets, mapped to 20 chapters in [PLAN.md](PLAN.md) §4 Part 4.*
 
 ---
 
@@ -285,7 +285,7 @@ them:
 | File | `title:` |
 |---|---|
 | `part1.md` | `Solving CAP - practical guide.` |
-| `part2.md` | `Microservices and beyond.` |
+| `part4.md` | `Microservices and beyond.` |
 | `part3.md` | `Security: LABAC - Leveled Attribute Based Access Control` |
-| `part4.md` | `SGE in cluster` |
+| `part2.md` | `SGE in cluster` |
 | `part5.md` | `YUI: Cluster ` |

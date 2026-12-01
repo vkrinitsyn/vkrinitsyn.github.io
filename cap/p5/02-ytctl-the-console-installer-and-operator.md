@@ -22,6 +22,31 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Three modes in one binary, and no path between them**
+2. **What it checks before it changes anything: GLIBC, PostgreSQL 14 to 19,
+   and a binary that matches both**
+3. **The eight steps of `--batch`, in the order it runs them**
+4. **`--batch` is the primary mode because the primary caller is a script**
+5. **"Shows every command it runs" means `-v`, `-n` and `--nosudo`, not the
+   default**
+6. **The exit code is the whole interface for an unattended run**
+7. **The wizard is thirteen checks with a fix behind each, and the fifth is
+   five checks of its own**
+8. **The control TUI keeps its own encrypted configuration, and shares the row
+   with the web UI**
+9. **Uninstall is a mode of its own, and `--dry_run` does not reach it**
+10. **`--copy`: a node cloned with `pg_basebackup`, in ten steps that each say
+    how to undo them**
+11. **Six locales, and an audit that proves only that the keys exist**
+12. **What the nightly asserts about the installer, and what it never
+    touches**
+13. **The agentic walk: how the terminal interface got its first real test**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 30 K characters across 15 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

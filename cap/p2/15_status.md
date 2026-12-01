@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.15 Hybrid clusters: PostgreSQL, MySQL, SQLite - status
+# 2.15 Server functions and schema version requirements - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

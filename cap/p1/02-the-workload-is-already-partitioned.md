@@ -311,7 +311,7 @@ they can get one without the other four hundred tables paying for it.
 
 **The queue table.** Every worker updates the head. Churn per row in the hundreds
 or thousands. Technically a shared register, practically a contention point even
-on one machine. Part 2's chapter on etcd as a queue surface exists partly
+on one machine. Part 4's chapter on etcd as a queue surface exists partly
 because this pattern belongs outside the relational tables it keeps colliding
 with.
 

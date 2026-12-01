@@ -22,6 +22,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Encryption is declared by a group, not by a table**
+2. **What the group's JSON says about each column**
+3. **The declaration holds a secret's name, never a key**
+4. **`enc` is a second level, beside `sal`**
+5. **Cumulative levels are weak separation of duties, and that was the
+   decision**
+6. **The envelope binds a value to its column, its key and its row**
+7. **The column map refuses before a session starts**
+8. **What the database and the cluster give up on an encrypted column**
+9. **Apply, revert and rotate are cluster jobs, not a migration script**
+10. **A column is not encrypted until the older plaintext is gone**
+11. **Refusal is the default answer, and a value that will not open ends the
+    session**
+12. **What is built, what is covered, and what is not published**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 28 K characters across 14 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

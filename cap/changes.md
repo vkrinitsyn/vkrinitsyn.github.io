@@ -21,6 +21,21 @@ the contents as coming.
 |---|---|
 | en | 1 |
 
+## 2026-12-01
+
+- en: the front page
+- en: Part 1, 8 chapters
+- en: Part 2, 17 chapters and the part page
+- en: Part 3, 19 chapters and the part page
+- en: Part 4, 21 chapters and the part page
+- en: Part 5, 14 chapters and the part page
+- ru: the front page
+- ru: Part 1, 8 chapters
+- ru: Part 2, 17 chapters and the part page
+- ru: Part 3, 19 chapters and the part page
+- ru: Part 4, 21 chapters and the part page
+- ru: Part 5, 14 chapters and the part page
+
 ## 2026-11-30
 
 - en: Part 1 on dbinvent.com/book/ - the front page, the part page and its 30 chapters

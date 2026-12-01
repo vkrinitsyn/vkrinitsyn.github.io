@@ -155,7 +155,7 @@ and one that fired three hundred times; §The skip rule: do not call a moving
 target divergent; §Detection is the apply, not a scanner; §The repair had
 never once run, for the zero phase 4 also has to rule out. Chapter 1.22 for
 the refused split that has to name the table, which is the same argument about
-an actionable report. Part 4, *SGE: schema in a cluster*, is where a schema
+an actionable report. Part 2, *SGE: schema in a cluster*, is where a schema
 difference stops being a detection problem and becomes a migration one.
 `ex/p1/23-corrupt-and-heal/` is the row-level counterpart. The evidence tags
 for every claim the chapter makes are in `p1/23_status.md`.

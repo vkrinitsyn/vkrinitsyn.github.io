@@ -18,7 +18,7 @@ corrected together, in both editions.
 | Four configuration fields name four destinations: a stored function, the key-value surface, a queue, and the analytical store | **shipped** as fields - chapter 16 |
 | The sinks fire on rows this node has locally committed, so the zone and shard rules have already filtered the stream | **shipped** |
 | The services around the cluster stay cluster-level and are not partitioned again, because their input is already partitioned beneath them | **asserted** by the project as a design rule |
-| Functions are stored in the cluster, versioned by checksum, bound to a table and a topic, given a queue and a priority, and invoked by the event | **shipped** - Part 2's subject |
+| Functions are stored in the cluster, versioned by checksum, bound to a table and a topic, given a queue and a priority, and invoked by the event | **shipped** - Part 4's subject |
 | A function and the table it is bound to are rows in the same cluster, so no separate deployment can drift from the schema it reads | **derived** |
 | A function that receives a committed row can query the whole cluster through the analytical engine, using the published partition layout | **design** - the surface is shipped, the engine is not |
 | Committed rows are converted to JSON and posted to the analytical store's HTTP interface as a row-per-line insert | **shipped** |

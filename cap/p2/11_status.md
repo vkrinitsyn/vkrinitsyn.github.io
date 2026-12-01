@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.11 ClickHouse: queues, and the shadow cluster - status
+# 2.11 Dry run, plan, approval - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

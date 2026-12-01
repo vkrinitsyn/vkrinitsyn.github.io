@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.08 Dictionaries and built-in ETL - status
+# 4.08 Key to queue to Python, with no SQL on the way - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

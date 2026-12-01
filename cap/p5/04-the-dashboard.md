@@ -23,6 +23,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Everything on the dashboard comes from three statements**
+2. **Every node speaks for itself, not through the node you are connected to**
+3. **One colour per node: the worse of two ladders**
+4. **The node table: eight columns, and a term per node**
+5. **"ok" from a monitor that is off means nothing**
+6. **Eleven metrics, their slope, and the time to the threshold**
+7. **Lag is a missed-subterm count; a blocked row is a refusal**
+8. **The reconciliation panel says absent, off or running - and speaks for one
+   node**
+9. **There are two alert lists, and the dashboard reads the shorter one**
+10. **`rank` is computed, published, and read by nothing**
+11. **The sampler is the dashboard's own, and it runs on every screen**
+12. **The web dashboard: the API is mounted, the screens are not drawn**
+13. **Alert delivery is designed, not built**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 26 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

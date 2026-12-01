@@ -22,6 +22,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Three ways in, one row, and no way in until one is set**
+2. **Client credentials: RFC 6749 §4.4, and nothing above it**
+3. **The token is a claim; the row is the authority**
+4. **The algorithm is the key's, never the token's**
+5. **An API key is looked up by its hash, never compared**
+6. **The PostgreSQL password is argon2, and a wrong name costs a wrong
+   password's time**
+7. **Rotation and the switch are the whole of revocation**
+8. **A machine's subject: its groups, one role, version 1 forever**
+9. **In the proxy, a machine is its database user name**
+10. **The cluster's own jobs hold service accounts**
+11. **The other machine surface: a daemon that authenticates people**
+12. **What the token does not say**
+13. **Status: shipped in signon, unused in the test estate**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 21 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

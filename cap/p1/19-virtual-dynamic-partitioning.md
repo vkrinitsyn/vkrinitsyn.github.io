@@ -328,7 +328,7 @@ what that means for durability.
 
 **The layout surface describes and does not execute.** There is no
 fragment-execution path in the cluster; running the slices is an external
-engine's job, which is Part 2's subject. Describing partitions is useful before
+engine's job, which is Part 4's subject. Describing partitions is useful before
 any distributed execution exists, and it is not distributed execution.
 
 **The thousand-node table is arithmetic.** Nothing in this book measures a

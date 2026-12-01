@@ -22,6 +22,25 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **The button this chapter refuses**
+2. **A gate is not a process: what etcd ships, and what it does not**
+3. **Six levels, and why the interface may not invent a seventh**
+4. **Nothing of BPMN runs: the status, stated before the design**
+5. **BPMN as an exchange format, and the subset that maps onto a flow**
+6. **Why there is no BPMN engine here: size, and licences**
+7. **The process is an OpenFlow document; the diagram is a projection of it**
+8. **What a step needs that the gate does not have**
+9. **Editor, run view, inbox - and how a step reaches a person**
+10. **The sign-off is a row; the state key is not the record**
+11. **The interface decides nothing: provider groups become levels in three
+    tables**
+12. **What is tested, and what the recorded demo shows**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 24 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

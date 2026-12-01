@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.12 MPP: DataFusion against a declared topology - status
+# 2.12 Backward compatibility: the rule that matters - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

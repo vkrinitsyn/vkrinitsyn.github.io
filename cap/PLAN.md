@@ -35,10 +35,11 @@ defensible:
 > procurement one. Then measure what each choice costs, and publish both numbers.
 
 Everything else in five parts follows from that sentence: the cluster core
-(Part 1), the platform that grows around it once the database can hold
-application logic (Part 2), the security model that becomes necessary once it
-does (Part 3), the schema discipline without which a multi-writer cluster
-cannot be changed (Part 4), and the operator's surface (Part 5).
+(Part 1), the schema discipline without which a multi-writer cluster cannot be
+changed (Part 2), the security model that becomes necessary once application
+logic lives in the database (Part 3), the platform that grows around the core
+once the database can hold that logic (Part 4), and the operator's surface
+(Part 5).
 
 ### Why this book can be written at all
 
@@ -320,6 +321,8 @@ is the expected ratio for a faithful chapter.
 cap/
   README.md            front page: annotation, how to read it, part index   (step 1)
   PLAN.md              this document                                         (step 1)
+  SIZE.md              what the four unwritten parts come to, measured       (step 1)
+  VERIFY.md            the queue of evidence tags that are not settled       (step 2)
   part1.md .. part5.md generated index: a list of links to the part's chapters (step 2)
   book.md              generated: the whole book joined, for conversion       (step 2)
   p1/ .. p5/           the chapters, one file each: NN-slug.md               (step 2)
@@ -367,6 +370,20 @@ Writing happens in `pN/NN-slug.md`, and everything else is **generated**:
   links to it**. The chapter glob is `[0-9][0-9]-*.md`, which the underscore
   name does not match, so the build ignores these files; `--check` requires one
   per chapter and refuses a chapter that has grown a `## Status` section back.
+- `pN/NN_outline.md` - the chapter's **step 1**, written the same way and for
+  the same reason: `published: false`, beside the chapter, **linked from
+  nowhere**, invisible to the chapter glob. It carries the sections the named
+  sources actually support, one line each on what the section settles and which
+  file carries it, what no source provides, the fragments of the chapter's own
+  contract that no source read supports, and the Russian titles for the
+  mirrored chapter. The stub carries the titles and the size projection; this
+  carries the reasoning under them, so a gap is decided before writing rather
+  than discovered halfway through. **Step 2 consumes it**, as the `## Figures`
+  block is consumed by step 4.
+- `pN/00_outline.md` - the **part's** step 1: the projected total against the §3
+  floor, the chapters whose sources cannot fill them, the sections two chapters
+  both claim, and what in the author's verbatim outline no chapter carries.
+  `SIZE.md` is the four of these read together.
 - `book.md` - the whole book **joined** into one document: generated contents,
   then every chapter in order with its nav trailer stripped. This form exists
   for conversion - `pandoc` to the single HTML file and the PDF that §7
@@ -458,14 +475,40 @@ is therefore ordered so that **Part 1 is independently publishable** - it is the
 book the `cap.md` article promises, and it can go out while Parts 2-5 are
 written.
 
+### Where the source material is
+
+Part 1's sources were almost all in `yt-cluster/`. Part 4's are spread across
+sibling repositories beside it, and two of them also have an abridged copy on
+this site, which is **not** the source:
+
+| the plan says | it means | not |
+|---|---|---|
+| `rppd/README.md` | `../../rppd/README.md`, 20.6 K, with the `CH`, `SECRET`, DataFusion, `test(level)`, cadence, circuit-breaker and traffic-shaper sections | `../rppd/README.md` on this site, 4.2 K, an older cut with none of them |
+| `etcd/*.md` | `../../etcd/`: `agent.md` (49 K), `queue.md`, `queue-p2p-route.md`, `bridge.md`, `clickhouse.md` | `../etcd/README.md` on this site, 610 bytes |
+| `diff-doc-rs/**` | `../../diff-doc-rs/`, including `tests/` | - |
+| `sge`, `schema_guard` | `../../sge/` and `../../schema_guard/` | - |
+| `sge/rollout.md` | `../../sge/rollout.md`, the change request for the rollout chapters - **design, nothing built yet** | chapter 13's current prose, which is the *today* half of it |
+| `p4old/NN-slug.md` | the author's Russian article series, **in this repository** at `cap/p4old/`, with its figures as files in `cap/p4old/img/` | the `use2-ru (N).md` exports beside them, where each 3 K article is a 600 K file because its figures are inline base64 |
+| everything else | `../../yt-cluster/` as in Part 1 | - |
+
+`etcd-skv/` holds a second copy of `queue.md` and `queue-p2p-route.md`; `etcd/`
+is the one to cite. Checked 2026-11-30: every source this section's table names
+exists.
+
+`p4old/` is the one source that lives in the book's own repository, because it
+has no other home: it is a Google Docs series, not a repository's
+documentation. The exports are kept unchanged and the extracted prose beside
+them is what chapters cite. The articles predate the current `sge`, so a claim
+read there is checked against `../../sge/` before it reaches a chapter.
+
 ### Source volume per part, and what it implies
 
 | Part | Source material | Ratio to 500 KB | Consequence |
 |---|---|---|---|
 | 1 | ~650 KB (topology, where-rows-live, arch, config, az/shard, resilience, health, alerts, infinite-dml, three cost tests, Jepsen, RMC) | abundant | documentary: the job is selection and ordering, not invention |
-| 2 | ~375 KB (rppd, etcd + queue + bridge + clickhouse, sqlite, yt-lite, mongo, s3, llm, df) | sufficient | documentary with worked integrations |
+| 2 | ~145 KB (sge, sge_worker, migration, tpl2, rdbm) plus 16 example directories | thin on prose, rich on examples | tutorial-led: the examples carry the volume |
 | 3 | ~220 KB (secrets, signon, DESIGN, labac schema, approval) minus what R4 withholds | thin | needs standards background (OAuth2, SAML, DPoP, argon2, RLS) and a written threat model; most of the LABAC enforcement story is **Design** |
-| 4 | ~145 KB (sge, sge_worker, migration, tpl2, rdbm) plus 16 example directories | thin on prose, rich on examples | tutorial-led: the examples carry the volume |
+| 4 | ~375 KB (rppd, etcd + queue + bridge + clickhouse, sqlite, yt-lite, mongo, s3, llm, df) | sufficient | documentary with worked integrations |
 | 5 | ~95 KB (ytcluster_ui, nocode, vue-plan) | thinnest | most original writing; leans on dashboard and operator-interface practice, and on honest roadmap status |
 
 Parts 3-5 are not padded to length. Where the system has less to say, the
@@ -656,7 +699,7 @@ of getting it wrong is the seven-fold spread in chapter 03's table.
 |---|---|---|---|---|
 | 12 | No single entry point: RAFT, terms, subterms | the coordinator arbitrates and assigns; it is not on the write path. **Author corrections, 2026-11-28.** (a) A subterm *is* a cluster transaction, and the (term, subterm) pair is its name across the cluster - so position, a term's log, the age measurement of ch13 and the apply order of ch14 are all expressed in subterms. (b) The counter is consulted once per write statement **or less often, when a lease block is in hand**. (c) Leadership moves three ways and only one is an election: a **planned** move while the current leader still serves (the cluster agrees on the successor, then the term advances - no interruption, no dropped connections: the author's statement, tagged asserted, not in any document read for this book); a **loss**, where the named Backup takes over without an election, a satisfied voter granting at once and the switch reaching each follower on its confirm rather than at the next tick, the external view moving at the same moment for one load (built 2026-11-21, unit-tested, failover topology and Jepsen runs the nightly's - *not* "unreleased", which was unsupported); and the **ordinary election** as the fallback only. The "an election still stalls writes" caveat narrows to that fallback. (d) A term ends not only with its leader: at most 131,070 subterms, then a new term opens with no election; a limit by elapsed time is the author's statement. (e) The apply key is `(term, subterm, version)` - the third number separates the statements inside one transaction; whether `version` still means that is an open question for the author. (f) The subterm is the unit of the **data version**, which with sequential consistency off is a per-term list (complete / missing / least / last) rather than a number: **ch12 names it, ch15 owns the observer's side of it, ch16 owns the field, ch23 owns the repair diff** - the author asked where it belongs and that is the answer | basics | `arch1_22.md` §3, `health.md`, `ytserv/recovery.md`, `ytserv/disdoc.md`, `yt-lite.md`, Jepsen term/vote findings (42, 13, 4, 44, 33, 46) |
 | 13 | Roster, membership, rank | who is in the cluster, who may vote, who is spare; admission and retirement as rows. **Author corrections, 2026-11-28.** (a) "A minority cannot elect" holds only while the number to reach is a majority of the roster: `min_cluster_size` is the **cold-start** election's floor, so a five-node cluster whose floor is 2 has decided two of its nodes may bring it up. That field is not on the write path - it also refuses a pause, refuses a zone split and governs single-node mode. (b) **Two ways in**, and the second is not a variation of the first: a *cold start*, where every node already carries the full server list, dials the others and runs the first election from startup with no admission at all and with a term the next above the highest any participant holds (its own, the terms it holds data of, every term named in the last ping round - bought by the run that reissued term 9's subterms); and *runtime admission*, the J row, the leader's approval, the N row, the Spare catch-up, which is what the chapter describes. (c) The key, the approval that turns a key into eligibility and the signature on a joining node's traffic belong to the **security part (SKV)**, named here only as a boundary - and a cold start's members are never asked for them | basics | `health.md`, `combined-config.md`, `ytserv/membership.md`, `az.md` §min_cluster_size, Jepsen 46, 11, 24; `rmc/` |
-| 14 | The write path, statement by statement | checkin, `set_data`, modify fan-out, prepare, complete - and where each microsecond goes. Carries claim 16 in full, which chapter 01 states in summary: the per-hop decomposition (0.76 ms wire / 0.70 ms async stack / 0.0022 ms protobuf), the hop counts 1 / 2 / 6 against 4.15 / 8.29 / 23.6 ms, the 34% transport share that tracks hop count and nothing else, and the per-statement scaling - 11 ms fixed plus 10.7 ms a statement. **What crosses the wire is the computed value, not the delta** (author, 2026-11-28): `SET amount = amount - 10` is evaluated once, on the node that holds the row, and the peers receive the result of that evaluation. Hence the deciding node must not be behind - chapter 09's severe finding - and apply order is load-bearing, which is what the ordered-apply fix closed. Chapter 08 states it where the rewrite is introduced; 15, 16, 19 and 23 must not contradict it. **Division settled 2026-11-28:** chapter 01 turned out to carry the per-hop decomposition table, the hop-count table, the 34%, the per-statement scaling and the network-purchase arithmetic in full, so under R2's one-sentence-once rule chapter 14 cites those rather than restating them, and owns instead what 01 does not have: the five stages and their participants, the per-stage table across `nodes=0` / local leader / remote leader, the per-transaction waits-against-work breakdown, the ordered-apply high-water mark and its both-paths subtlety, and the local unix-socket share (4 calls/tx at ~415 us, 96% inside libcurl). Claim 16 is carried in full across 01 and 14 together | writing vs reading, 16 | `cluster-test1.md` §Why, `cluster-test3.md` §Where the time goes |
+| 14 | The write path, statement by statement | checkin, `set_data`, modify fan-out, prepare, complete - and where each microsecond goes. Carries claim 16 in full, which chapter 01 states in summary: the per-hop decomposition (0.76 ms wire / 0.70 ms async stack / 0.0022 ms protobuf), the hop counts 1 / 2 / 6 against 2.15 / 8.29 / 23.6 ms, the 34% transport share that tracks hop count and nothing else, and the per-statement scaling - 11 ms fixed plus 10.7 ms a statement. **What crosses the wire is the computed value, not the delta** (author, 2026-11-28): `SET amount = amount - 10` is evaluated once, on the node that holds the row, and the peers receive the result of that evaluation. Hence the deciding node must not be behind - chapter 09's severe finding - and apply order is load-bearing, which is what the ordered-apply fix closed. Chapter 08 states it where the rewrite is introduced; 15, 16, 19 and 23 must not contradict it. **Division settled 2026-11-28:** chapter 01 turned out to carry the per-hop decomposition table, the hop-count table, the 34%, the per-statement scaling and the network-purchase arithmetic in full, so under R2's one-sentence-once rule chapter 14 cites those rather than restating them, and owns instead what 01 does not have: the five stages and their participants, the per-stage table across `nodes=0` / local leader / remote leader, the per-transaction waits-against-work breakdown, the ordered-apply high-water mark and its both-paths subtlety, and the local unix-socket share (4 calls/tx at ~415 us, 96% inside libcurl). Claim 16 is carried in full across 01 and 14 together | writing vs reading, 16 | `cluster-test1.md` §Why, `cluster-test3.md` §Where the time goes |
 | 15 | The read path, and what "eventual on read" costs | the 80/20 Ratio profile measured, read latency under each configuration, staleness bounds - and what an observer can and cannot conclude from a stale read. **Author corrections, 2026-11-28.** (a) The Russian edition calls the workload a *profile* and not a *mix*, and **2026-11-29** the author narrowed it further: the full term is «профиль нагрузки 80/20», not «профиль 80/20» alone. Fixed through every RU chapter that carries the figure. The one place the bare word stays is the ch15 heading's second half, «не профиль 80/20 по времени», which renders "an 80/20 time mix" - a profile in time rather than a profile of load, and the contrast is the heading's whole point. (b) The chapter now carries the scaling claim that follows from a local read plus a derived party: horizontal scaling that the author states is **linear**, with a ceiling of about **a hundred nodes in one cluster** (his figure, in no document read for this book, and this book measures only three nodes with Jepsen at five), the note that the single subterm counter does not set that ceiling because of chapter 18's lease and local leader, and the escape - a limit of a hundred need not be approached, because growth past one cluster is by sharding (ch21) and by clusters as neighbours (ch26). (c) The hard part of that is the **switch**: moving a live workload from one shard to another under multi-master, where there is no single writer to stop. The author's ruling is that it belongs in its own chapter, which is **ch22**, and ch15 only names it | writing vs reading | `cluster-test3.md` 80/20 table, site consistency model |
 | 16 | Consistency as configuration | `nodes`, `half`, `at_least`, `sc`, `wal`, async: what each refuses, per table, and what `wal=half` did not do - with Chapter 03's finding that two nodes is the ordinary answer and half the cluster the rare one | eventual vs strong, 11 | `combined-config.md`, `cap.md` §3.3, `cluster-test3.md` finding 1, Jepsen 29, 37, 41 |
 | 17 | Choosing a level per table | the procedure: ledger, session, catalogue, telemetry, residency-scoped, dictionary - worked end to end on one schema, applying Chapter 08's rule and Chapter 03's boundary | eventual vs strong, 11 | `cap.md` §3.3, §4; pillar 8 |
@@ -689,45 +732,79 @@ definition of a letter differs from Gilbert and Lynch's, the chapter says which
 it is using and why, rather than letting the two senses share a word.
 ---
 
-### Part 2 - Microservices and beyond
+### Part 2 - SGE: schema in a cluster
 
 **Author's outline, verbatim:**
 ```
-- Serverless functions: embedding Python
-- KeyVault etcd as cache and message queue
-- messaging for notification vs storing message
-- message bridge: Kafka, JMS etc
-- Embedded configuration: SQLite
-- Hybrid clusters with MySQL
-- data placement: Mongo vs Clickhouse vs S3
-- llm for glue them
+- industry standard and best usage
+- immutable versioning vs repeatable
+- app dependencies, backward compatibles, security and no downtime deployments
+- non versioning schema control
+- table templates and custom sql in schema
+- schema dump, compare and migration
+- build-in dictionary vs ETL
+- mixing declarative and imperative way, and best practices
+- control rppd functions schema version requirements
+- schema rollout by nodes - true HA cluster
+- hybrid approach - same schema for different DB: Postgres, MySQL and SQLite
 ```
+
+**Author's note, 2026-11-30 - the rollout chapters are open.** Chapter 13,
+*Rolling across the cluster*, is being changed, and **two further chapters are
+reserved** for the questions that pass turned up:
+
+- restricting a rollout to the cluster;
+- checking that nodes and versions are compatible;
+- what to do when they are not.
+
+Those two are being specified in a separate session and are not written from
+here. The part therefore runs to **19 chapters**, two of them unnumbered until
+that session names them, and 13's own contract is provisional. `p2/00_outline.md`
+counts them at a stated assumption rather than leaving them out of the total.
+
+Their source is **`../../sge/rollout.md`**, *Change request: a schema rollout
+across nodes*, which the book had not been citing: it dates itself 2026-12-01,
+settles all three questions in a table of the owner's own answers, and states
+plainly that **nothing is built yet**. Everything taken from it is tagged
+**design**, never shipped - including the compatibility rules themselves, the
+trial on a follower paused to spare, the refusal below quorum, and the forced
+all-at-once roll with writes to the changed tables paused. What `rollout.md`
+describes as *today* is the part that is shipped, and chapter 13 as written
+today describes only that. `p2/00_rollout.md` collects it with what the article
+series and the worker's own code add.
+
+**Author's note, 2026-11-30 - the article series is source material.** Seven
+Russian articles of the author's own, exported from Google Docs, are in
+`p4old/`: parallel backend development, pre- and post-scripts and versioning,
+code in the database, pet project to production, microservices and monitoring,
+migrating off Flyway and Liquibase, and ETL. They are **design position and
+worked practice, not measurement** - a screenshot in an article is not a
+benchmark - and they name the product by its older name, Rumba[rdbm], which the
+book maps forward to YT Cluster and `sge`. `p4old/README.md` says which chapters
+each article feeds. The ETL article covers the `sge/examples/{etl` source §4
+listed and the repository does not have.
 
 | # | Chapter | Thesis | Main sources |
 |---|---|---|---|
-| 01 | The glue moved into the database | why a cluster that already has consensus, a queue and a runtime does not need six more services beside it | pillars 10-13, site *The platform around it* |
-| 02 | Server functions: Python next to the data | `rppd`: triggers on insert, update, delete; kwargs; what a function requires of the schema | `rppd/README.md` |
-| 03 | The bindings: `DB`, `CH`, `SECRET`, DataFusion | what a function can reach, and what it must not | `rppd/README.md` §§ClickHouse, Secrets, DataFusion |
-| 04 | Testing a function, and `test(level)` | the discipline that makes server-side code maintainable | `rppd/README.md` §Test a function |
-| 05 | Cadence, circuit breaker, traffic shaper | a pipeline that keeps failing, and the adaptive limits around it | `resilience.md`, `rppd/README.md` |
-| 06 | etcd API v3 as the cluster's key-value store | a standard interface instead of a bespoke one; what is supported and what will not be | `etcd/README.md` |
-| 07 | Queues with order and delivery guarantee | queue, consumer, producer, ordered delivery, consumer-affinity routing, acknowledgement | `etcd/queue.md`, `etcd/queue-p2p-route.md` |
-| 08 | Key to queue to Python, with no SQL on the way | the latency argument, measured | pillar 13, `etcd/queue.md` |
-| 09 | Notification or stored message? | two different contracts, and the cost of confusing them | `etcd/queue.md`, `alerts.md` |
-| 10 | The bridge: AMQP 1.0/JMS, MQTT 5, Kafka, HTTP, CloudEvents | one prefix, five wires; TLS and logins; what delivery means on each | `etcd/bridge.md` |
-| 11 | ClickHouse: queues, and the shadow cluster | `JSONEachRow` over HTTP, a bounded queue that drops rather than grows, `cluster.xml` in `yt_config` | `etcd/clickhouse.md`, `clickhouse-cluster.md` |
-| 12 | MPP: DataFusion against a declared topology | planning against placement; stabilised data only, and the stability window in the plan header | `df-todo.md`, *Where Rows Live* Part 07 |
-| 13 | Embedded configuration: SQLite and Turso | the engine choice, and what a library-embedded node can and cannot do | `sqlite.md` |
-| 14 | The lite node as a leaf AZ | `yt-lite` open source: one database under a cluster above it; the proto split and the limits | `yt-lite.md`, `yt-cluster-lite/**` |
-| 15 | Hybrid clusters: PostgreSQL, MySQL, SQLite | one topology, several engines; what has to be given up at each boundary | `yt-lite.md`, `sqlite.md`, Part 4 ch. 15 |
-| 16 | Commuting patches: the row change that blocks nobody | **Added 2026-11-29 on the author's instruction**, inserted *before* the document chapter because it is the theory that chapter and chapter 1.16's merge path both stand on: a row change that is transactional and blocks nobody, which is a different idea from a lock held for a shorter time. The mechanism is a published library, so the theory can be stated against something a reader runs. Its law is the chapter in one line: `Base + patch_A + patch_B` = `Base + patch_B + patch_A` **whenever the patches are disjoint**, and the later one is refused when they are not. To deliver: why three-way compare-apply rather than last-writer-wins or a lock; what disjoint means on a map and on a list, with list indices as the hard case - a delete at an index below another patch's update is the shape that does not commute; the vocabulary beyond insert/update/delete, where **swap** and **clone** exist to shrink a patch rather than to add expressiveness; what happens to a refused patch and why refusing is the design; and the two uses already in the cluster - the schema gate comparing a node's live schema with the leader's before any data is compared, and two writers on one `jsonb` document. **Theory with a reference implementation, not an API tour.** 1.23's `diff_data` is the row-level cousin and a different problem: it reconciles two databases after the fact, where this keeps two writers from needing reconciliation at all | `diff-doc-rs/README.md`, `diff-doc-rs/tests`, `cap.md` §3.3 merge rule |
-| 17 | Documents: MongoDB API, `jsonb`, and commuting patches | two writers on different paths of one document, both landing, neither waiting; same-path refused - the surface built on chapter 16's theory | `mongo-document.md`, `diff-doc-rs`, pillar 28 |
-| 18 | Data placement: PostgreSQL, ClickHouse, Mongo, S3 | a decision method, with the watermark and lifecycle rules | `s3.md`, `s3_dm.md`, `osi_watermark.md`, `bson.md` |
-| 19 | Service discovery: DNS | what the cluster expects of the network | `dns.md`, `yt/dns.md` |
-| 20 | LLM as glue | `yt_llm()`: plain language to PostgreSQL SQL, ClickHouse SQL or a DataFusion script, chosen by where the data lives; the catalog goes to the model, never a row | `llm/agent.md`, `llm/llm2.md`, `yt/llm.md`, `yt-cluster-tests/llm/report.md` |
-| 21 | Measured model quality, and the guardrail | what the test suite actually got right, and the refusals that are still **Design** | `yt-cluster-tests/llm/results.md`, `arch1_22.md` |
+| 01 | Why schema is the hard part of high availability | **Contract corrected 2026-12-01, against the sources.** It read "a multi-writer cluster whose nodes disagree about what a column means has no consistency to defend", and that overstates the shipped system. The S0 schema gate compares columns and the primary key before any checksum and holds a drifted table out of comparison and repair, on a three-valued verdict in which `Unknown` explicitly does not block - a gate failing closed would stop recon cluster-wide on every leader restart. It does not refuse writes: `32_schema_change.sh` rolls a change under writes and its per-node counters assert that no row ends up blocked, and `86_schema_block.sh` asserts that an undrifted table beside the drifted one is not held. So what a disagreeing cluster loses is the machinery that would notice divergence, not its data path. The chapter settles the narrower claim - **the consistency check stops** - and says in one sentence that the stronger form is the author's position rather than a description of what is built. The window in which nodes disagree cannot be removed, only shortened, and no source states its length. | `sge_worker.md` §§0, 6; `topology-todo.md` §1.4; topology `32_schema_change.sh`, `86_schema_block.sh` |
+| 02 | The industry standard, and what is kept | Flyway and Liquibase: the model that works, the JVM that does not have to come with it | `sge/README.md`, dbinvent.com/rdbm comparison |
+| 03 | Versioned, immutable, repeatable | the script types, their execution order, and history by checksum per environment | `sge/README.md` §§Usage, Schema files |
+| 04 | Non-versioned schema control | the declarative YAML schema: one file, no changeset chain, no version required | `sge/README.md`, `schema_guard_tokio` |
+| 05 | What the generator will not do | no `DROP`; absent means unchanged; the primary-key bug that proved the rule | `sge_worker.md`, *Where Rows Live* Part 09 |
+| 06 | Mixing declarative and imperative | the practices that keep a hybrid schema reviewable | `sge/README.md` §sql-and-yaml, examples |
+| 07 | Table templates and custom SQL in a schema | templates, and the escape hatch that keeps `psql` features reachable | `tpl2.md`, `sge/README.md` |
+| 08 | Dictionaries and built-in ETL | CSV with the schema, and when ETL belongs in migration at all | `sge/examples/{etl,s1etl,s2etl,s3etl}` |
+| 09 | Dump, compare, reverse engineer | YAML snapshots, cross-environment comparison, and the catalog limits that bound it | `sge/README.md` §§snapshot, Checks |
+| 10 | Where scripts come from | git, zip or HTTP archive, signed package; the commit recorded; credentials by `*_secret` reference, never in the row | `sge_worker.md` §3, `sge/README.md` §§Git, zip |
+| 11 | Dry run, plan, approval | the double check, and the CI that runs it | `sge/README.md` §GitHub Actions, `sge_worker.md` §§4, 12 |
+| 12 | Backward compatibility: the rule that matters | expand and contract, what breaks, and writes to a table while it is changing | `sge_worker.md` §6 |
+| 13 | Rolling across the cluster | `sg_history` as the operator interface: a request row, one child row per node, the leader expands, the scheduler executes | `sge_worker.md` §5 |
+| 14 | Checking state, and recovering a halted roll | plan, snapshot and dump compared across every node | `sge_worker.md` §§7, 8 |
+| 15 | Server functions and schema version requirements | how `rppd` functions declare what schema they need, and what refuses a mismatch | `rppd/README.md` §What a function requires, `sge_worker.md` |
+| 16 | One schema, several engines | PostgreSQL, MySQL, SQLite from one declaration, and the honest limits of that | `sqlite.md`, `yt-lite.md` |
+| 17 | Verified, and not built | the migration test against live PostgreSQL 18; the per-node execution loop and the secret store that are **not** wired yet | `yt-cluster-tests/migrate/`, `sge_worker.md` §10 |
 
-21 chapters, the last of them added 2026-11-29. Examples: ~70 (this part is the most code-dense). Figures: ~20.
+17 chapters. Examples: ~85 (the 16 example directories plus CI workflows). Figures: ~12.
 
 ---
 
@@ -765,7 +842,7 @@ paragraph, chapter by chapter. R4 applies throughout.
 | 09 | LABAC defined | levels and attributes; why a level, and what it buys over plain ABAC | `signon/README.md` §LABAC, `schema_labac.yaml` |
 | 10 | Mapping roles to attributes | roles to key ranges, subject id and version in the token | `signon/README.md` §permissions, `arch1_22.md` |
 | 11 | RLS against LABAC | three places enforcement can live - Rust, SQL with optional RLS, or an SQL rewrite in `ytproxy` - and the trade each makes | `secrets.md` §Review: rls as a role switch; `arch1_22.md` |
-| 12 | Declaring levels in the schema | security level as a schema artifact, carried by Schema Guard | `sge`, `schema_labac.yaml`, Part 4 |
+| 12 | Declaring levels in the schema | security level as a schema artifact, carried by Schema Guard | `sge`, `schema_labac.yaml`, Part 2 |
 | 13 | Column encryption | groups that encrypt columns; transparent column encryption as a subproject | `signon/README.md` §`labac_groups`, `secrets.md` §Subproject |
 | 14 | Filtering input and output | what `ytproxy` may rewrite on the way in and redact on the way out | `secrets.md` §Review: encryption in ytproxy |
 | 15 | Key rotation, revocation, recovery | rotation online, revocation with a retired node, and the recovery key the operator keeps | `secrets.md`, pillar 23 |
@@ -778,44 +855,45 @@ paragraph, chapter by chapter. R4 applies throughout.
 
 ---
 
-### Part 4 - SGE: schema in a cluster
+### Part 4 - Microservices and beyond
 
 **Author's outline, verbatim:**
 ```
-- industry standard and best usage
-- immutable versioning vs repeatable
-- app dependencies, backward compatibles, security and no downtime deployments
-- non versioning schema control
-- table templates and custom sql in schema
-- schema dump, compare and migration
-- build-in dictionary vs ETL
-- mixing declarative and imperative way, and best practices
-- control rppd functions schema version requirements
-- schema rollout by nodes - true HA cluster
-- hybrid approach - same schema for different DB: Postgres, MySQL and SQLite
+- Serverless functions: embedding Python
+- KeyVault etcd as cache and message queue
+- messaging for notification vs storing message
+- message bridge: Kafka, JMS etc
+- Embedded configuration: SQLite
+- Hybrid clusters with MySQL
+- data placement: Mongo vs Clickhouse vs S3
+- llm for glue them
 ```
 
 | # | Chapter | Thesis | Main sources |
 |---|---|---|---|
-| 01 | Why schema is the hard part of high availability | a multi-writer cluster whose nodes disagree about what a column means has no consistency to defend | `sge_worker.md` §0, §6 |
-| 02 | The industry standard, and what is kept | Flyway and Liquibase: the model that works, the JVM that does not have to come with it | `sge/README.md`, dbinvent.com/rdbm comparison |
-| 03 | Versioned, immutable, repeatable | the script types, their execution order, and history by checksum per environment | `sge/README.md` §§Usage, Schema files |
-| 04 | Non-versioned schema control | the declarative YAML schema: one file, no changeset chain, no version required | `sge/README.md`, `schema_guard_tokio` |
-| 05 | What the generator will not do | no `DROP`; absent means unchanged; the primary-key bug that proved the rule | `sge_worker.md`, *Where Rows Live* Part 09 |
-| 06 | Mixing declarative and imperative | the practices that keep a hybrid schema reviewable | `sge/README.md` §sql-and-yaml, examples |
-| 07 | Table templates and custom SQL in a schema | templates, and the escape hatch that keeps `psql` features reachable | `tpl2.md`, `sge/README.md` |
-| 08 | Dictionaries and built-in ETL | CSV with the schema, and when ETL belongs in migration at all | `sge/examples/{etl,s1etl,s2etl,s3etl}` |
-| 09 | Dump, compare, reverse engineer | YAML snapshots, cross-environment comparison, and the catalog limits that bound it | `sge/README.md` §§snapshot, Checks |
-| 10 | Where scripts come from | git, zip or HTTP archive, signed package; the commit recorded; credentials by `*_secret` reference, never in the row | `sge_worker.md` §3, `sge/README.md` §§Git, zip |
-| 11 | Dry run, plan, approval | the double check, and the CI that runs it | `sge/README.md` §GitHub Actions, `sge_worker.md` §§4, 12 |
-| 12 | Backward compatibility: the rule that matters | expand and contract, what breaks, and writes to a table while it is changing | `sge_worker.md` §6 |
-| 13 | Rolling across the cluster | `sg_history` as the operator interface: a request row, one child row per node, the leader expands, the scheduler executes | `sge_worker.md` §5 |
-| 14 | Checking state, and recovering a halted roll | plan, snapshot and dump compared across every node | `sge_worker.md` §§7, 8 |
-| 15 | Server functions and schema version requirements | how `rppd` functions declare what schema they need, and what refuses a mismatch | `rppd/README.md` §What a function requires, `sge_worker.md` |
-| 16 | One schema, several engines | PostgreSQL, MySQL, SQLite from one declaration, and the honest limits of that | `sqlite.md`, `yt-lite.md` |
-| 17 | Verified, and not built | the migration test against live PostgreSQL 18; the per-node execution loop and the secret store that are **not** wired yet | `yt-cluster-tests/migrate/`, `sge_worker.md` §10 |
+| 01 | The glue moved into the database | **Contract corrected 2026-11-30, against the sources.** It read "why a cluster that already has consensus, a queue and a runtime does not need six more services beside it", and the premise is false: the cluster's consensus is about *tables*, and the key-value and queue surface does not use it. `etcd/agent.md` is explicit - "replication is a broadcast, not consensus", last write wins, no revisions, memory only with `data_dir` and `wal_dir` accepted and ignored, no messages surviving a dispatcher restart, delivery at least once, and without an embedder's leader nothing fencing two leaders across a split. rppd elects nothing either: whichever node updates itself as master first is master. So the chapter to write is the narrower and more useful one - **the stack collapses, the contracts do not travel with it**. It names what a conventional stack runs beside PostgreSQL and what of it moves inside, and then publishes each subsystem's contract the way Part 1 published each setting's price, so no reader carries Part 1's per-table guarantees into a queue that cannot keep them. It is the chapter the rest of Part 4 is read against | pillars 10-13, 27, 30; `etcd/agent.md` §§What it is, Supported API, Known gaps; `rppd/README.md` §§Top features, Overall architecture |
+| 02 | Server functions: Python next to the data | `rppd`: triggers on insert, update, delete; kwargs; what a function requires of the schema | `rppd/README.md` |
+| 03 | The bindings: `DB`, `CH`, `SECRET`, DataFusion | what a function can reach, and what it must not | `rppd/README.md` §§ClickHouse, Secrets, DataFusion |
+| 04 | Testing a function, and `test(level)` | the discipline that makes server-side code maintainable | `rppd/README.md` §Test a function |
+| 05 | Cadence, circuit breaker, traffic shaper | a pipeline that keeps failing, and the adaptive limits around it | `resilience.md`, `rppd/README.md` |
+| 06 | etcd API v3 as the cluster's key-value store | a standard interface instead of a bespoke one; what is supported and what will not be | `etcd/README.md` |
+| 07 | Queues with order and delivery guarantee | queue, consumer, producer, ordered delivery, consumer-affinity routing, acknowledgement | `etcd/queue.md`, `etcd/queue-p2p-route.md` |
+| 08 | Key to queue to Python, with no SQL on the way | the latency argument, measured | pillar 13, `etcd/queue.md` |
+| 09 | Notification or stored message? | two different contracts, and the cost of confusing them | `etcd/queue.md`, `alerts.md` |
+| 10 | The bridge: AMQP 1.0/JMS, MQTT 5, Kafka, HTTP, CloudEvents | one prefix, five wires; TLS and logins; what delivery means on each | `etcd/bridge.md` |
+| 11 | ClickHouse: queues, and the shadow cluster | `JSONEachRow` over HTTP, a bounded queue that drops rather than grows, `cluster.xml` in `yt_config` | `etcd/clickhouse.md`, `clickhouse-cluster.md` |
+| 12 | MPP: DataFusion against a declared topology | planning against placement; stabilised data only, and the stability window in the plan header | `df-todo.md`, *Where Rows Live* Part 07 |
+| 13 | Embedded configuration: SQLite and Turso | the engine choice, and what a library-embedded node can and cannot do | `sqlite.md` |
+| 14 | The lite node as a leaf AZ | `yt-lite` open source: one database under a cluster above it; the proto split and the limits | `yt-lite.md`, `yt-cluster-lite/**` |
+| 15 | Hybrid clusters: PostgreSQL, MySQL, SQLite | one topology, several engines; what has to be given up at each boundary | `yt-lite.md`, `sqlite.md`, Part 2 ch. 15 |
+| 16 | Commuting patches: the row change that blocks nobody | **Added 2026-11-29 on the author's instruction**, inserted *before* the document chapter because it is the theory that chapter and chapter 1.16's merge path both stand on: a row change that is transactional and blocks nobody, which is a different idea from a lock held for a shorter time. The mechanism is a published library, so the theory can be stated against something a reader runs. Its law is the chapter in one line: `Base + patch_A + patch_B` = `Base + patch_B + patch_A` **whenever the patches are disjoint**, and the later one is refused when they are not. To deliver: why three-way compare-apply rather than last-writer-wins or a lock; what disjoint means on a map and on a list, with list indices as the hard case - a delete at an index below another patch's update is the shape that does not commute; the vocabulary beyond insert/update/delete, where **swap** and **clone** exist to shrink a patch rather than to add expressiveness; what happens to a refused patch and why refusing is the design; and the two uses already in the cluster - the schema gate comparing a node's live schema with the leader's before any data is compared, and two writers on one `jsonb` document. **Theory with a reference implementation, not an API tour.** 1.23's `diff_data` is the row-level cousin and a different problem: it reconciles two databases after the fact, where this keeps two writers from needing reconciliation at all | `diff-doc-rs/README.md`, `diff-doc-rs/tests`, `cap.md` §3.3 merge rule |
+| 17 | Documents: MongoDB API, `jsonb`, and commuting patches | two writers on different paths of one document, both landing, neither waiting; same-path refused - the surface built on chapter 16's theory | `mongo-document.md`, `diff-doc-rs`, pillar 28 |
+| 18 | Data placement: PostgreSQL, ClickHouse, Mongo, S3 | a decision method, with the watermark and lifecycle rules | `s3.md`, `s3_dm.md`, `osi_watermark.md`, `bson.md` |
+| 19 | Service discovery: DNS | what the cluster expects of the network | `dns.md`, `yt/dns.md` |
+| 20 | LLM as glue | `yt_llm()`: plain language to PostgreSQL SQL, ClickHouse SQL or a DataFusion script, chosen by where the data lives; the catalog goes to the model, never a row | `llm/agent.md`, `llm/llm2.md`, `yt/llm.md`, `yt-cluster-tests/llm/report.md` |
+| 21 | Measured model quality, and the guardrail | what the test suite actually got right, and the refusals that are still **Design** | `yt-cluster-tests/llm/results.md`, `arch1_22.md` |
 
-17 chapters. Examples: ~85 (the 16 example directories plus CI workflows). Figures: ~12.
+21 chapters, the last of them added 2026-11-29. Examples: ~70 (this part is the most code-dense). Figures: ~20.
 
 ---
 
@@ -833,6 +911,15 @@ paragraph, chapter by chapter. R4 applies throughout.
 - labac
 - audit
 ```
+
+**Author's note, 2026-11-30 - this part is not settled.** Part 5 **will be
+changed substantially once the no-code work finishes**, so the fourteen rows
+below are the current reading and not a contract. Nothing in the book should
+lean on Part 5's chapter list, and the part's size verdict in
+`p5/00_outline.md` - it is the furthest of the four from the §3 floor - is
+provisional for the same reason: the subject is still being built, and the
+chapters that exist to describe it cannot be settled ahead of it. Step 2 does
+not start here until the no-code work is done.
 
 | # | Chapter | Thesis | Main sources |
 |---|---|---|---|
@@ -906,9 +993,9 @@ figure tally. `ex/README.md` holds the contract the per-example READMEs follow.
 | Part | Primary vehicles |
 |---|---|
 | 1 | three-node `docker compose` up and write-from-every-node; `yt_config` rows per consistency level; `yt_info` plans; forced leader handover; zone and tier declaration; a reshape watched from both sides; a divergence created, voted on and repaired; `pgbench` with `bench/stream.sql` |
-| 2 | a Python server function from trigger to `DB` binding; a queue with producer, consumer and ack; the bridge to Kafka, MQTT and an HTTP endpoint; a ClickHouse sink; a DataFusion query; `yt_llm()` on the test question set; a lite node joining as a leaf |
+| 2 | all 16 `sge/examples` walked through; a declarative YAML schema and its generated plan; a dry run and the approval workflow; an expand/contract migration rolled node by node through `sg_history`; a halted roll recovered; a cross-node snapshot comparison |
 | 3 | `signon` sign-in and an OAuth2 client-credentials grant; a secret written and read on an approved node and refused on another; a LABAC policy and the three enforcement sites; a column encrypted and the view a lower level sees; a key rotation; the `labac` end-to-end fixture |
-| 4 | all 16 `sge/examples` walked through; a declarative YAML schema and its generated plan; a dry run and the approval workflow; an expand/contract migration rolled node by node through `sg_history`; a halted roll recovered; a cross-node snapshot comparison |
+| 4 | a Python server function from trigger to `DB` binding; a queue with producer, consumer and ack; the bridge to Kafka, MQTT and an HTTP endpoint; a ClickHouse sink; a DataFusion query; `yt_llm()` on the test question set; a lite node joining as a leaf |
 | 5 | `ytctl` install transcript; the dashboard against a six-node lab; a `yt_config` cell edited through the sub-cell editor; an SSO sign-in; an approval routed through BPMN |
 
 Example files live in `cap/ex/pN/NN-*/`, one directory per example, each with a
@@ -1060,9 +1147,15 @@ built from those.
 1. **Part 1** end to end - prose, examples, figures - and published. It is the
    book `cap.md` already promises, it has the most source material, and it is
    the part that has to be right.
-2. **Part 4** next. It is the most self-contained, its examples already exist,
-   and it is the part a reader evaluating the product reaches for second.
-3. **Part 2**, which depends on Part 1's vocabulary.
+2. **Part 2** next, on the author's instruction of 2026-12-01, which renumbered
+   SGE from Part 4 to Part 2 and put it next in the writing order. It is the
+   most self-contained of the four remaining parts, its examples already exist,
+   and it is the part a reader evaluating the product reaches for second. Its
+   dependency - Part 1's vocabulary - is satisfied.
+3. **Part 4**, which the instruction of 2026-11-30 had put first among the four
+   remaining parts, on the grounds that its source material is the most
+   complete of them. The instruction of 2026-12-01 superseded that, and the
+   schema argument is now written before what is built on top of it.
 4. **Part 3**, once the disclosure boundary in R4 is confirmed and the LABAC
    design has moved further.
 5. **Part 5** last: it changes fastest, and its screenshots should be of the

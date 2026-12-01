@@ -22,6 +22,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **What yui's own login is, and why `--sso` exists**
+2. **One flag, and the doors it closes**
+3. **The file is the whole policy, and it is read before anything else**
+4. **A rule names an address or a role, and the first one decides**
+5. **Five groups, and the scope three of them must state**
+6. **The accounts become rows in yui's own database**
+7. **The providers are the environment's, and three of them need a mail
+   relay**
+8. **The rules name addresses, so the address must be vouched for**
+9. **Every request asks signon again**
+10. **A cookie, not a bound token: the origin guard stands in for DPoP**
+11. **What the interface is allowed to know**
+12. **signon's data key comes from yui's key file**
+13. **What is tested, and on what**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 27 K characters across 15 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

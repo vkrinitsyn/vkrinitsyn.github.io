@@ -232,7 +232,7 @@ algorithm rather than measurements of this implementation.
 
 **The placement surface describes; it does not route.** Knowing where rows live
 does not make a query go there. Chapter 27 is how a node reads and writes rows
-it does not hold, and Part 2 is where an engine plans against the layout. In
+it does not hold, and Part 4 is where an engine plans against the layout. In
 this part, placement is a replication rule with a reporting surface.
 
 *Example: `ex/p1/21-stale-holder/`.*

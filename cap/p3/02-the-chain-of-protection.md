@@ -23,6 +23,24 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **There is no single root: seven of them, each held somewhere different**
+2. **The four links inside the cluster, in order**
+3. **A wrap is not an envelope, and the AAD says where each one belongs**
+4. **No chain: `MK_(n+1)` is never sealed under `MK_n`**
+5. **Why a master key at all, when every node already has the app key**
+6. **Module `K` is a second store, and the app key cannot be taken back**
+7. **The app key's own root: a key file, or the hash of a typed word**
+8. **The master key is wrapped for `ytproxy` as it is for a node**
+9. **What the loss of each link costs**
+10. **What the chain does not protect against, stated**
+11. **Fail at boot, not at first read: the canary**
+12. **Off unless configured, mandatory for a hierarchy**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 26 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

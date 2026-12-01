@@ -23,6 +23,28 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **Enforcement is a deploy-time choice, not a property of LABAC**
+2. **The decision is one Rust function; the three places differ in who calls
+   it**
+3. **Place one: the application asks, and nothing in the database changes**
+4. **Place two: policies in SQL, and what schema_guard installs to make them
+   work**
+5. **Place three: ytproxy rewrites the parse tree, never the text**
+6. **What rls means here: ytproxy switches the role, the extension locks it**
+7. **The hole that made the lock necessary**
+8. **No key in the database: why the token left the rls path**
+9. **Seven places a value shows in PostgreSQL**
+10. **What the lsr rewrite cannot see**
+11. **What rls cannot do: a path back to its own table, and a role for every
+    group**
+12. **A hidden parent denies in both modes, and both return the same rows**
+13. **Choosing: the table**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 30 K characters across 15 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

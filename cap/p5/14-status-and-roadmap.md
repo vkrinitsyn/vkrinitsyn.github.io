@@ -22,6 +22,27 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **The roadmap has a date, and so does this chapter**
+2. **Works: the Vue app is the UI, and it lives inside the binary**
+3. **Ext JS is gone, and so are 5,801 lines of it**
+4. **What phase 1 shipped, and the writes the interface still refuses to
+   send**
+5. **Twenty-three screens the old interface had and the new one does not**
+6. **Phases 2 to 8 were overtaken before they started**
+7. **Three gates and six decisions, five of them still open**
+8. **Twelve findings, on the owner's own severity scale**
+9. **The dialog that returns 200 and does nothing**
+10. **What arrived after the plan was written: SSO and the second config
+    format**
+11. **The roadmap is costed in lines, days and tokens - and that is an
+    estimate**
+12. **What is tested, and what CI actually gates**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 26 K characters across 14 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

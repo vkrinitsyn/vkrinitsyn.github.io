@@ -22,6 +22,25 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **"Audit ready" means the source, not the log**
+2. **The one table the extension ships: `yt_audit`**
+3. **Append-only is a trigger, not a privilege**
+4. **Who writes a row, and what happens when the write fails**
+5. **What is actually recorded: seven actions on one subject**
+6. **Where the record replaces a second person**
+7. **The audit table is also a control channel**
+8. **No screen reads it; the installer only checks its triggers**
+9. **Three other records, three different contracts**
+10. **The one record the interface does read back**
+11. **The approval record is deleted when the approval succeeds**
+12. **What is designed: history tables, sign-offs and a hash**
+13. **Activity is not audit**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 25 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

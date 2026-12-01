@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.03 Versioned, immutable, repeatable - status
+# 4.03 The bindings: `DB`, `CH`, `SECRET`, DataFusion - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

@@ -22,6 +22,27 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **The editable unit is one cell of one row**
+2. **The database states a cell's default and its help, and nothing about its
+   type**
+3. **What the editor refuses outright, and what it only asks about**
+4. **A setting's scope decides which database the edit lands in**
+5. **One scope rule, three places that enforce it**
+6. **A JSON cell opens as a table of paths**
+7. **Two refusals that make the write-back safe**
+8. **A sealed cell is opened, edited and sealed again**
+9. **On a synced config table, the write comes from the leader**
+10. **An empty value is a delete, and a delete is a fall-back**
+11. **The same editor in the browser is not built**
+12. **The planned cell views, by what the cell holds**
+13. **The operator's own config is one cell too, and the save that used to
+    lose four fields**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 22 K characters across 15 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*

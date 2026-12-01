@@ -12,14 +12,15 @@ Each needs one answer from the author, and when an answer lands, the row in
 editions and the entry is struck here.
 
 Extracted from `p1/01_status.md` to `p1/30_status.md` on 2026-11-28 - 235
-entries. Those tables stay the source of truth; this file is the queue. They sit
+entries - and from `p2/01_status.md` on 2026-12-01, which added 22, for **257**.
+Those tables stay the source of truth; this file is the queue. They sit
 beside their chapters, carry `published: false`, and are linked from no
 chapter: an evidence tag is how the book was built and not something the book
 says.
 Chapters not yet written will add to it as they are written, and the three
 groups are by the kind of answer needed, not by chapter.
 
-## A. Does the code exist? (85)
+## A. Does the code exist? (98)
 
 Yes or no, and if yes, since which version and under which test. These are the
 entries where a wrong answer makes the book wrong about the product, so they
@@ -36,7 +37,7 @@ swapped - a design stated as a design reads differently from a mechanism.
 - [ ] **ch04** A bounded automatic retry is safe because duplicates are refused rather than merged
       *shipped for the refusal (Chapter 03, Chapter 16); the retry belongs to the client and is not built as a supplied library - it is the application's to implement*
 - [ ] **ch04** Analytical reads take no part in the write path, being served from stabilised data with a declared stability window
-      *design as of this writing - the mechanism is Chapter 28's and Part 2's, and its planning document is still a design document. Until it ships, the separation rests on routing discipline rather than on enforcement*
+      *design as of this writing - the mechanism is Chapter 28's and Part 4's, and its planning document is still a design document. Until it ships, the separation rests on routing discipline rather than on enforcement*
 - [ ] **ch05** Row-level shard configuration: partition groups, a hash, range, list or owner key, virtual and physical modes, membership resolved from the live peer set
       *design - the two configuration fields exist on a table today as booleans with nothing behind them, and no code path filters rows by shard or zone membership. The design is written; virtual mode is the proposed first step because it leaves the replication path untouched*
 - [ ] **ch08** `nodes`, `half`, `at_least`, `sc` and `wal` each answer a different question, resolved per table
@@ -197,8 +198,34 @@ swapped - a design stated as a design reads differently from a mechanism.
       *not built*
 - [ ] **ch29** Parts of the configuration surface's multi-database work are designed with tests specified and not all built
       *design*
+- [ ] **ch2.01** No cluster-side quiesce of writes to one table for the length of a roll
+      *no feature in any source - and not on the subsystem's own "Not built" list either, which has four items and none of them this. The documentation records the remedy, pause or retry, rather than the absence*
+- [ ] **ch2.01** A forced roll of an incompatible change, run all at once with writes to the changed tables paused
+      *design - the rollout change request of 2026-12-01, which states that nothing in it is built yet*
+- [ ] **ch2.01** A member not yet migrated dropping a column the roll's diff names as new, while the row holds that column's default or NULL
+      *design - the same document. It would relax the strict rule of 2026-10-12 that this chapter publishes as the contract, so the two need to be read together*
+- [ ] **ch2.01** A compatibility verdict from the schema a migration leaves, diffed against the schema before it and carried on the roll's row
+      *design for the cluster's part; **built but not in a release** for the tool's - `sge diff`, its rule set and the library entry are in `sge` 2.6.0, which is unpublished*
+- [ ] **ch2.01** No classification step on the plan-review-apply path: no history row, plan digest or config field carries the category a change was declared to be
+      *not built - the integration's own gap table, row 7*
+- [ ] **ch2.01** Nothing orders a migration against in-flight DML, and the operating instruction is not to roll under heavy write load on the tables the migration touches
+      *not built - the subsystem states both the non-coverage and the instruction*
+- [ ] **ch2.01** One WAL subterm per applied migration, the strongest commit mode, and a wait for the applied high-water mark
+      *design - the analysis of 2026-09-19, in a file headed "Analysis only - nothing here is implemented"*
+- [ ] **ch2.01** No HTTP way to start a roll: a database connection and an insert are the whole interface
+      *not built - the first item on the subsystem's own list*
+- [ ] **ch2.01** Nothing is tracked between a plan and its apply, so a database changed in between is not detected
+      *shipped for naming one commit on both rows; not built for the tracking*
+- [ ] **ch2.01** No down migration: transactional rollback inside a script only
+      *not built, and no source read describes one*
+- [ ] **ch2.01** Sequencing one migration across several databases of one cluster
+      *answered by no source read. Two rolls started in the same moment are documented as the operator's to avoid*
+- [ ] **ch2.01** `32_schema_change.sh` is held out of the nightly group run, since 2026-10-12, over a TCP-attached spare missing rows committed during a roll
+      *built but not gating a build - it is run by hand meanwhile. Is the hold still current, and has that failure been resolved or reclassified?*
+- [ ] **ch2.01** A cluster daemon must not acquire a subprocess dependency on a client binary, which `ytserv` does through `psql` and `git`
+      *design - the rule is stated of `ytserv` by name in the analysis file only; the dependency itself is shipped*
 
-## B. Is this your position, and is it said correctly? (75)
+## B. Is this your position, and is it said correctly? (78)
 
 These are tagged **asserted**, which in this book means: the author's statement
 or position, offered as such and not as a measurement. The question is not
@@ -356,8 +383,14 @@ paragraph.
       *asserted - assembled from the status tables of chapters 01 to 29*
 - [ ] **ch30** Parts 2 to 5 build on this vocabulary in the four directions stated
       *asserted - the book's plan, not a claim about code*
+- [ ] **ch2.01** A cluster whose nodes disagree about what a column means has no consistency left to defend
+      *asserted, and unconfirmed. The shipped gate suspends comparison and repair for that table and refuses no writes, so the chapter states the narrow form - the consistency check stops - and names the page the stronger one is published on. Is the stronger form your position?*
+- [ ] **ch2.01** Pillar 19: each migration is ordered against ordinary writes on every node, and it ships in the package and is configured in the same table
+      *external and contradicted - the subsystem's own status denies the ordering, and there is no setting either, because there is nothing to configure. Is the pillar corrected or restated?*
+- [ ] **ch2.01** The part page's own framing, that a schema change has to be ordered against ordinary writes on every node
+      *the same question as the row above, on the page this chapter's nav trailer links to as its parent*
 
-## C. Is this inference right? (75)
+## C. Is this inference right? (81)
 
 These are tagged **derived**: I reasoned them from something measured or from
 something stated elsewhere, and no document says them directly. The question is
@@ -514,3 +547,15 @@ plausible is the most dangerous kind of sentence in a book like this.
       *derived - this book's reading of the mechanism, not a defect the project records*
 - [ ] **ch30** Nine of the nineteen claims are the author's positions rather than measurements
       *derived - counted from the verdict column above*
+- [ ] **ch2.01** No published figure gives the length of a roll, and so none the length of the mixed window
+      *derived - the absence is the finding; no document read gives a duration, on any cluster size, and R3 forbids supplying one*
+- [ ] **ch2.01** The mixed window is at least the sum of the per-node runs, plus the thirty seconds the worker waits on a node that is away
+      *derived - arithmetic over the serial order and the away-wait. No source adds them up, and the chapter no longer calls the sum documented*
+- [ ] **ch2.01** The window is bounded from above by the migration, not by the cluster
+      *derived from the two bounds either side of it*
+- [ ] **ch2.01** The magnitude of failing writes across a real mixed window, as a share of the offered load
+      *derived - the mixed-window test asserts the behaviour and publishes no numbers, so the chapter states the gap instead of estimating*
+- [ ] **ch2.01** An incompatible change breaks the unmigrated and the migrated halves at once, so no deployment order rescues it
+      *derived - the strictness rule and the classification taken together; no source states it in one sentence*
+- [ ] **ch2.01** What a cluster whose nodes disagree about a column loses is the consistency check, not the data path
+      *derived - the three gate properties taken together. This is the narrow form of the chapter's thesis, against the stronger one queued in group B*

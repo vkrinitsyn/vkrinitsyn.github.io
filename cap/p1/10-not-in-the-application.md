@@ -287,7 +287,7 @@ not, it is doing its job.
 
 **Heterogeneous stores on purpose.** Rows in PostgreSQL, documents in a
 document store, events in a log, objects in S3, because each is genuinely
-better at its part. The dual write between them is a real dual write. Part 2
+better at its part. The dual write between them is a real dual write. Part 4
 is about the versions of this the cluster absorbs - a queue, a bridge, an
 analytical sink - and absorbing some of them does not absorb all of them.
 

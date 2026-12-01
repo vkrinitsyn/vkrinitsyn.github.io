@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 4.17 Verified, and not built - status
+# 4.17 Documents: MongoDB API, `jsonb`, and commuting patches - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the

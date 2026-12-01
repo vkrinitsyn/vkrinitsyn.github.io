@@ -122,8 +122,8 @@ Six things were named and left open, and five of them are a later part's job.
 |---|---|
 | Serializability - cross-node write skew stands, G-single and G2 allowed by design | nowhere; a workload that needs it needs something this book does not offer |
 | Security, named as mechanisms only throughout | **Part 3**, where protection is the subject |
-| The analytical contract - stabilised data with an advisory stability window, drawn and not tested | **Part 2**, which builds the other side of it |
-| Schema agreement across nodes, assumed by every consistency argument | **Part 4**, which makes it operational |
+| The analytical contract - stabilised data with an advisory stability window, drawn and not tested | **Part 4**, which builds the other side of it |
+| Schema agreement across nodes, assumed by every consistency argument | **Part 2**, which makes it operational |
 | Operating through rows, which works and works better with something reading them | **Part 5** |
 | Switching a live workload between shards with no single writer to stop | a later part's, and still the hard case |
 
@@ -131,12 +131,87 @@ That table is the honest handover. The four parts that follow are not
 continuations of this one; each takes a thing this part declared out of scope
 and makes it the subject.
 
-## Part 2. Microservices and beyond
+## Part 2. SGE: schema in a cluster
+
+**The unglamorous part that decides whether any of the rest works.** A cluster
+whose nodes disagree about what a column means has no consistency left to
+defend. Every argument in Part 1 quietly assumed schema agreement; Part 2 is
+where that assumption is paid for. A schema change has to be ordered against
+ordinary writes on every node, which is a distributed-systems problem wearing a
+DBA's clothes - and it is chapter 07's "the schema is not a suggestion" made
+operational.
+
+The industry standard is kept and the JVM is dropped: versioned, immutable and
+repeatable scripts, tracked by checksum per environment. Around that sit table
+templates, custom SQL inside a declared schema, dictionaries and built-in ETL,
+and the rule that matters - backward compatibility, expand and contract, and
+what breaks when it is skipped. But three things in this part have no equivalent
+anywhere else, and they are why it is a part rather than a chapter.
+
+**One tool across the whole life of a project.** Intensive collaborative
+development wants the declarative mode: a whole schema in one YAML file, several
+people changing it at once, no script order to argue about. Approaching a
+release the same project wants the opposite - versioning, immutable scripts and
+checksums, so that what was reviewed is what runs. Every other tool makes you
+choose a philosophy first and then change tools when the phase changes. Here the
+declarative and the imperative are two modes of one tool, and moving between them
+is a decision about how much control you want rather than a migration. The
+chapter on mixing them is not a caveat; it is the point of the part.
+
+**A YAML declaration that keeps working against several engines.** One schema
+against PostgreSQL, MySQL and SQLite - not a one-off generation but a continuing
+relationship: dump, compare and reverse engineer, so the declaration stays the
+thing that is true while the databases drift away from it and from each other.
+The limits of that are stated rather than implied.
+
+**A roll that is approved, and node by node.** A dry run, a plan and an approval
+before anything runs, as a Terraform user would expect - and then the roll goes
+node by node through rows in a table, which is chapter 22's job-as-a-row shape
+applied to DDL. Everyone else takes a lock across the whole cluster and waits.
+This does not, and the chapter on checking state and recovering a roll that
+halted halfway is the one that decides whether the design is usable.
+
+Then the rest of the operational half: where scripts come from, server functions
+with schema-version requirements closing the loop with Part 4, and a chapter on
+what is verified and what is not built.
+
+## Part 3. Security: LABAC
+
+**Every node accepts writes, so every node holds key material.** That is the
+threat model, and it is harsher than a single-primary one. Part 1 named security
+as mechanisms only: the key-material module letter, the object store's rule that
+credentials never live in a configuration value, the analytical store's secret,
+the publication gate. Nineteen chapters make it the subject.
+
+The chain of protection comes first - root to master key to node key to
+application key - with what the loss of each one costs, and the distinction
+between a master key and a node key, which is the distinction between losing a
+cluster and losing a machine. Admission, mutual TLS and the cluster's own
+certificate authority follow, and then SecretKV on the etcd key-value surface:
+secrets kept encrypted inside the cluster and readable only on nodes an operator
+approved, which is Part 1's module-X design finally built.
+
+Identity is its own run of chapters: the `signon` service, authentication for
+machines as a first-class case rather than an afterthought, and single sign-on
+through OAuth2, SAML and a broker.
+
+Then LABAC itself - leveled attribute-based access control - defined, mapped
+from the roles an organisation already has, and set against row-level security
+so the trade is visible. Enforcement can live in three places: in Rust, in SQL
+beside RLS, or as a rewrite in the proxy, each with a different thing to lose,
+and the part says which. Levels declared in the schema, column encryption,
+filtering on the way in and on the way out, and key rotation, revocation and
+recovery. It ends with approvals as a modelled flow, notifications, and an audit
+record meant to be read rather than merely retained - then a verification
+chapter, because parts of this are design rather than product and the chapters
+say which.
+
+## Part 4. Microservices and beyond
 
 **What becomes possible, and what becomes unnecessary, once the database has
 consensus, a queue and a runtime of its own.** Part 1 argued that a shard
 router, a dual write, a saga, an outbox and a nightly reconciliation job are
-business logic rewritten as infrastructure. Part 2 is what is left of the
+business logic rewritten as infrastructure. Part 4 is what is left of the
 service layer when the database already does those things - and it is a
 different question from "how do I distribute my data", which is why it needs
 twenty-one chapters of its own.
@@ -178,81 +253,6 @@ for the data that suits it. Data placement across PostgreSQL, ClickHouse, Mongo
 and S3, decided rather than defaulted. Service discovery through DNS. It closes
 with a local language model as glue, and - in the chapter that matters more -
 with that model's measured quality and the guardrail around it.
-
-## Part 3. Security: LABAC
-
-**Every node accepts writes, so every node holds key material.** That is the
-threat model, and it is harsher than a single-primary one. Part 1 named security
-as mechanisms only: the key-material module letter, the object store's rule that
-credentials never live in a configuration value, the analytical store's secret,
-the publication gate. Nineteen chapters make it the subject.
-
-The chain of protection comes first - root to master key to node key to
-application key - with what the loss of each one costs, and the distinction
-between a master key and a node key, which is the distinction between losing a
-cluster and losing a machine. Admission, mutual TLS and the cluster's own
-certificate authority follow, and then SecretKV on the etcd key-value surface:
-secrets kept encrypted inside the cluster and readable only on nodes an operator
-approved, which is Part 1's module-X design finally built.
-
-Identity is its own run of chapters: the `signon` service, authentication for
-machines as a first-class case rather than an afterthought, and single sign-on
-through OAuth2, SAML and a broker.
-
-Then LABAC itself - leveled attribute-based access control - defined, mapped
-from the roles an organisation already has, and set against row-level security
-so the trade is visible. Enforcement can live in three places: in Rust, in SQL
-beside RLS, or as a rewrite in the proxy, each with a different thing to lose,
-and the part says which. Levels declared in the schema, column encryption,
-filtering on the way in and on the way out, and key rotation, revocation and
-recovery. It ends with approvals as a modelled flow, notifications, and an audit
-record meant to be read rather than merely retained - then a verification
-chapter, because parts of this are design rather than product and the chapters
-say which.
-
-## Part 4. SGE: schema in a cluster
-
-**The unglamorous part that decides whether any of the rest works.** A cluster
-whose nodes disagree about what a column means has no consistency left to
-defend. Every argument in Part 1 quietly assumed schema agreement; Part 4 is
-where that assumption is paid for. A schema change has to be ordered against
-ordinary writes on every node, which is a distributed-systems problem wearing a
-DBA's clothes - and it is chapter 07's "the schema is not a suggestion" made
-operational.
-
-The industry standard is kept and the JVM is dropped: versioned, immutable and
-repeatable scripts, tracked by checksum per environment. Around that sit table
-templates, custom SQL inside a declared schema, dictionaries and built-in ETL,
-and the rule that matters - backward compatibility, expand and contract, and
-what breaks when it is skipped. But three things in this part have no equivalent
-anywhere else, and they are why it is a part rather than a chapter.
-
-**One tool across the whole life of a project.** Intensive collaborative
-development wants the declarative mode: a whole schema in one YAML file, several
-people changing it at once, no script order to argue about. Approaching a
-release the same project wants the opposite - versioning, immutable scripts and
-checksums, so that what was reviewed is what runs. Every other tool makes you
-choose a philosophy first and then change tools when the phase changes. Here the
-declarative and the imperative are two modes of one tool, and moving between them
-is a decision about how much control you want rather than a migration. The
-chapter on mixing them is not a caveat; it is the point of the part.
-
-**A YAML declaration that keeps working against several engines.** One schema
-against PostgreSQL, MySQL and SQLite - not a one-off generation but a continuing
-relationship: dump, compare and reverse engineer, so the declaration stays the
-thing that is true while the databases drift away from it and from each other.
-The limits of that are stated rather than implied.
-
-**A roll that is approved, and node by node.** A dry run, a plan and an approval
-before anything runs, as a Terraform user would expect - and then the roll goes
-node by node through rows in a table, which is chapter 22's job-as-a-row shape
-applied to DDL. Everyone else takes a lock across the whole cluster and waits.
-This does not, and the chapter on checking state and recovering a roll that
-halted halfway is the one that decides whether the design is usable.
-
-Then the rest of the operational half: where scripts come from, server functions
-with schema-version requirements closing the loop with Part 2, and a chapter on
-what is verified and what is not built.
 
 ## Part 5. YUI: the cluster's face
 
@@ -304,7 +304,7 @@ database still has to do once the bill is settled.
 
 - `cap/p1/00-part.md` - the part's own statement of what it is for, which the
   first section restates and does not extend.
-- `cap/p2/00-part.md`, `cap/p3/00-part.md`, `cap/p4/00-part.md`,
+- `cap/p4/00-part.md`, `cap/p3/00-part.md`, `cap/p2/00-part.md`,
   `cap/p5/00-part.md` - each part's scope in its own words, and its chapter
   count.
 - The chapter lists of Parts 2 to 5, which are the structure the four sections

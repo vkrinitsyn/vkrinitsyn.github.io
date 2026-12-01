@@ -23,6 +23,26 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **The gate is a configuration row, and it ships off**
+2. **Unconfirmed: visible to everyone, counted by no one**
+3. **The node keypair is the identity, and nothing replaces it quietly**
+4. **The approval is a signed row, written as SQL on the leader**
+5. **Who may approve is who may write the configuration table**
+6. **What an approval protects against, and the one thing it cannot**
+7. **Two more doors, and the record that arms them**
+8. **A proof proves a key, not a channel**
+9. **The CA is a cluster secret, one per master key version**
+10. **One port, both protocols - and the three calls that stay plaintext**
+11. **Across a link the upper countersigns the lower's CA; a lite node is
+    admitted by its CA alone**
+12. **What the operator reads, and the expiry nobody samples**
+13. **What was run: a gate in the suite, a transport in one lab**
+14. **Where the argument fails**
+15. **What follows**
+
+*Projected at about 30 K characters across 15 sections - the sources carry
+more than the chapter needs.*
+
 ## Examples
 
 *Step 3.*

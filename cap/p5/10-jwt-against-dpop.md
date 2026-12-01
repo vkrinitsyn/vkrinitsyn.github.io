@@ -23,6 +23,24 @@ reader should be able to do afterwards, and the written chapter has to deliver
 exactly that or the plan entry is wrong and gets corrected rather than quietly
 widened.*
 
+1. **A bearer token, and the single assumption under it**
+2. **The console's session is a cookie, not a header**
+3. **Where a bearer token is unavoidable: the path through the database**
+4. **Proof of possession, as RFC 9449 defines it**
+5. **What yui signs, field by field**
+6. **A proof is bound to the target the client sent**
+7. **One proof, one request**
+8. **Which threat each mechanism answers**
+9. **Proof of possession needs a secure context**
+10. **The key is registered per login, in memory**
+11. **A verifier that cannot mint**
+12. **What an operator console actually needs**
+13. **Where the argument fails**
+14. **What follows**
+
+*Projected at about 26 K characters across 14 sections - the sources carry the
+chapter.*
+
 ## Examples
 
 *Step 3.*
