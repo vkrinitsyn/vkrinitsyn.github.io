@@ -37,13 +37,14 @@ The declaration is one line beside the column list:
 ```
 
 The consequence is the category claim in the title: the rows are not a load
-step that follows the migration, they are part of what the migration deploys. They are versioned with
-the file that declares them, they run inside the deploy's transaction, they are
-recorded in the same history table as every script, and a later run skips them
-by the same checksum logic that skips an unchanged script. `sge`'s own feature
-list calls it "simple ETL for extraction on snapshot and load data on
-migration", and simple is doing real work in that sentence: this is **shipped**
-behaviour, and its shape is a table declaration rather than a loader.
+step that follows the migration, they are part of what the migration deploys.
+They are versioned with the file that declares them, they run inside the
+deploy's transaction, they are recorded in the same history table as every
+script, and a later run skips them by the same checksum logic that skips an
+unchanged script. `sge`'s own feature list calls it "simple ETL for extraction
+on snapshot and load data on migration", and simple is doing real work in that
+sentence: this is **shipped** behaviour, and its shape is a table declaration
+rather than a loader.
 
 The three letters split unevenly: extract is a side effect of a schema snapshot,
 transform is a view you write yourself, and load is the only one that is a pass

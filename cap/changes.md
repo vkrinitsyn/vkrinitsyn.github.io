@@ -12,14 +12,15 @@ deploy. A change that is not recorded here does not move the site.
 
 This repository keeps the file current: its pre-commit hook (`.githooks/pre-commit`, `cap/changes.py`)
 adds a line under today's date for each chapter, part page or front page the commit changes. What goes
-on the site is the table below - an edition (`en`, `ru`) and its parts; a part not listed is shown in
-the contents as coming.
+on the site is the table below - an edition (`en`, `ru`), its parts, and the parts whose contents - their
+chapters' titles, unlinked - are shown before their pages; a part in neither column is shown in the
+contents as coming.
 
 ## On the site
 
-| edition | parts |
-|---|---|
-| en | 1 |
+| edition | parts | contents |
+|---|---|---|
+| en | 1, 2 | 3, 4, 5 |
 
 ## 2026-12-01
 
@@ -35,6 +36,8 @@ the contents as coming.
 - ru: Part 3, 19 chapters and the part page
 - ru: Part 4, 21 chapters and the part page
 - ru: Part 5, 14 chapters and the part page
+- en 2.08 Dictionaries and built-in ETL
+- en 2.14 Checking state, and recovering a halted roll
 
 ## 2026-11-30
 

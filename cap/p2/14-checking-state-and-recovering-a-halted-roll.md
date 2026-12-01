@@ -260,11 +260,11 @@ update public.sge_history set msg = 'yt:pending', ok = false
  where target = '<the node>' and version = '1.4';
 ```
 
-Where the halt was a node that could not write its row at all, the operator's row
-goes back to `yt:roll` with `ok = false` instead, and the row the halt left beside
-it - source `halt` - can be set back by the same wider statement without harm.
-Both routes are **tested**: the blocking-table case, the missing-database case,
-and once more inside the refusal group.
+Where the halt was a node that could not write its row at all, the operator's
+row goes back to `yt:roll` with `ok = false` instead, and the row the halt left
+beside it - source `halt` - can be set back by the same wider statement without
+harm. Both routes are **tested**: the blocking-table case, the missing-database
+case, and once more inside the refusal group.
 
 **Abandon**, when the migration was wrong. On every node holding rows of that
 version, then roll a later one:
@@ -309,14 +309,15 @@ also restores a *file*, not an installed body - nothing records which function
 body a node is running, which is why the author marks a body with its version and
 ticket in a comment (**asserted**).
 
-The three never made are the invariants for anyone working unattended. Never mark
-a row `yt:done` that did not apply, because the history is the only record of
-which nodes carry which schema and a false entry is worse than the failure it
-hides. Never clear a `yt:failed` row to unblock yourself. Never start a roll while
-one is in progress or abandoned. Nor has either kind of edit a command behind it:
-`sge` has six subcommands - `migrate`, `prepare`, `plan`, `snapshot`, `info` and
-`diff` - and none treats the history as an interface, so every recovery here is
-hand-written SQL by someone who has read those three rules.
+The three never made are the invariants for anyone working unattended. Never
+mark a row `yt:done` that did not apply, because the history is the only record
+of which nodes carry which schema and a false entry is worse than the failure
+it hides. Never clear a `yt:failed` row to unblock yourself. Never start a roll
+while one is in progress or abandoned. Nor has either kind of edit a command
+behind it: `sge` has six subcommands - `migrate`, `prepare`, `plan`,
+`snapshot`, `info` and `diff` - and none treats the history as an interface, so
+every recovery here is hand-written SQL by someone who has read those three
+rules.
 
 Which leaves the failure this chapter would otherwise drop. A refused deploy and
 an interrupted one have nothing to reverse: a `V` script that opted out of the
