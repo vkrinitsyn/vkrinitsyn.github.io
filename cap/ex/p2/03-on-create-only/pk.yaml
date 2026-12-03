@@ -1,0 +1,32 @@
+# pk.yaml - the fifth row of the table, on its own, because it is the one that
+# does not go quietly.
+#
+# `customers` exists with a single-column primary key on `id`. This file
+# declares a composite one, `id` and `code`. The tool's own restriction notice
+# says the composite primary key is "only on create table", and what the
+# library does with a *different* primary key on an existing table is chapter
+# 05's: under default options it is not ignored - it is refused, because
+# dropping the existing constraint would drop the unique index behind it.
+# `with_index_drop` turns the refusal into a DROP CONSTRAINT and an ADD
+# PRIMARY KEY.
+#
+# Either way the composite key is never *expressed* as a composite key the way
+# CREATE TABLE expresses it, which is what the restriction notice is about.
+# Run this file by itself and read what the tool says.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: customers
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: code
+                type: varchar(3)
+                constraint:
+                  primaryKey: true

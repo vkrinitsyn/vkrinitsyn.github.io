@@ -1,0 +1,17 @@
+# two-at-one-version/S1__first.yaml - version part "1", which parses as 1.0.0.
+#
+# This file and S1_0__second.yaml beside it are one key in the loader's map:
+# a schema file's key compares its parsed version and nothing else, so the
+# second one read replaces the first and one of the two is never deployed.
+# Which one survives is the order fs::read_dir returned, which is not
+# specified. Nothing reports it.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: first_only
+          columns:
+            - column:
+                name: id
+                type: serial

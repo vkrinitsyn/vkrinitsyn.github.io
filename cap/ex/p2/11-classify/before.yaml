@@ -1,0 +1,21 @@
+# sge-mark: {"version":"1.0","tag":"v1.0"}
+# 11-classify/before.yaml - the schema before, in the shape `sge snapshot`
+# writes one: the mark comment first, then `source`, then the schemas. Written
+# for the book from the snapshot shape of sge's own tests; not taken off a
+# database. `sge diff` reads two of these and asks no server.
+source: postgres.18
+database:
+- schemaName: app
+  owner: app_owner
+  tables:
+  - table:
+      tableName: orders
+      description: one row per order
+      columns:
+      - column: {name: id, type: bigserial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: customer_id, type: int8, constraint: {nullable: false}}
+      - column: {name: city, type: varchar(50)}
+      - column: {name: region, type: varchar(50)}
+      - column: {name: channel, type: varchar(20)}
+      - column: {name: total, type: numeric(10,2)}
+      - column: {name: note, type: text, constraint: {nullable: false}}

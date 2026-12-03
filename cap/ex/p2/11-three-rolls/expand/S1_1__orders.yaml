@@ -1,0 +1,70 @@
+# 11-three-rolls/expand/S1_1__orders.yaml - roll 1 of 3: EXPAND.
+#
+# The whole declaration, not a delta: a declarative schema file states what the
+# schema should be, and sge generates what is missing. Against the 1.0 schema
+# the only statement this produces is
+#
+#   ALTER TABLE app.orders ADD COLUMN city_id int8
+#
+# plus CREATE TABLE app.cities, because `city_id` and `cities` are what 1.0
+# does not have. `city` is restated exactly as 1.0 has it, so no statement
+# touches it: the column the third roll drops is left alone by the first.
+#
+# Backward compatible by the first list: a nullable column added, a table
+# added. Old code never names a column it does not know, so this rolls node by
+# node under traffic. Writes to app.orders from a node that already has
+# `city_id` fail for the length of this roll all the same - that is the write
+# rule, not a classification, and ex/p2/11-write-asymmetry/ is it at its
+# smallest.
+#
+# Note what is NOT here and cannot be: a foreign key from city_id to cities.
+# A foreign key is expressible only as SQL in this format, so it belongs in a
+# V script - and by the rollout verdict's rules a foreign key given to a column
+# that was there before is not a compatible change, so if city_id is ever to
+# have one it is in the roll that creates the column or in no roll at all.
+database:
+  - schema:
+    schemaName: app
+    owner: app_owner
+    tables:
+      - table:
+          tableName: orders
+          description: one row per order
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: customer_id
+                type: int8
+                constraint:
+                  nullable: false
+            # restated as 1.0 has it: the third roll drops it, this one does not
+            - column:
+                name: city
+                type: varchar(50)
+            # the new column. Nullable, no default, nothing reads it yet.
+            - column:
+                name: city_id
+                type: int8
+            - column:
+                name: total
+                type: numeric(10,2)
+      - table:
+          tableName: cities
+          description: the city dictionary city_id points into
+          columns:
+            - column:
+                name: id
+                type: int8
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(200)
+                constraint:
+                  nullable: false

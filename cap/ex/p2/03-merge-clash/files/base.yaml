@@ -1,0 +1,18 @@
+# files/base.yaml - the table as both authors found it, and as the database
+# already has it. Nobody edits this file in the example; it is the starting
+# point the two branches diverge from.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)

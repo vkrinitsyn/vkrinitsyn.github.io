@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="720" height="334"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A halted serial roll in three states: halted, the failed node taken away, and set back</title>
+  <desc id="de">Six nodes in the roll's own order, the origin first and the leader last, drawn
+    three times. In the first state the first three nodes have their own rows saying yt:done, the
+    fourth says yt:failed, and the last two have no row of their own at all - the leader's row is
+    empty, so the leader was never reached. Underneath each node a second row carries the word
+    with no target, yt:failed halted naming the failed node and the database's own reason, and it
+    stands on every node and on the operator's row alike. In the second state the failed node is
+    stopped altogether and greyed out, and both the empty leader row and the halted rows are
+    unchanged, because no node's row it is to clear. In the third state one row is set back to
+    yt:pending by hand, the leader takes it up within fifteen seconds, and every halted row
+    closes as yt:done. The fifteen seconds is LEAD_CHECK, a limit read off a constant rather than
+    a measurement.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 9px; fill: var(--ink2); }
+    .c    { font-size: 8.5px; }
+    .cw   { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .co   { font-size: 8.5px; fill: var(--accent); font-weight: 650; }
+    .ck   { font-size: 8.5px; fill: var(--ok); font-weight: 650; }
+    .cg   { font-size: 8.5px; fill: var(--ink3); }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxe  { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .bxg  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .st   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .ar   { stroke: var(--accent); stroke-width: 1.4; fill: none; marker-end: url(#ao); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="24" y="30">THE ROLL'S OWN ORDER</text>
+  <text class="nd mono" x="136" y="46">n1 origin</text>
+  <text class="nd mono" x="232" y="46">n2</text>
+  <text class="nd mono" x="328" y="46">n3</text>
+  <text class="nd mono" x="424" y="46">n4</text>
+  <text class="nd mono" x="520" y="46">n5</text>
+  <text class="nd mono" x="616" y="46">n6 leader</text>
+
+  <text class="hd"  x="24" y="66">1 HALTED</text>
+  <text class="sub" x="24" y="80">the failing node says</text>
+  <text class="sub" x="24" y="91">why; the leader is</text>
+  <text class="sub" x="24" y="102">never reached</text>
+
+  <rect class="bx"  x="132" y="56" width="94" height="18"/>
+  <rect class="bx"  x="228" y="56" width="94" height="18"/>
+  <rect class="bx"  x="324" y="56" width="94" height="18"/>
+  <rect class="bxw" x="420" y="56" width="94" height="18"/>
+  <rect class="bxe" x="516" y="56" width="94" height="18"/>
+  <rect class="bxe" x="612" y="56" width="94" height="18"/>
+  <text class="c mono"  x="140" y="69">yt:done</text>
+  <text class="c mono"  x="236" y="69">yt:done</text>
+  <text class="c mono"  x="332" y="69">yt:done</text>
+  <text class="cw mono" x="428" y="69">yt:failed</text>
+  <text class="cg mono" x="524" y="69">no row</text>
+  <text class="cg mono" x="620" y="69">no row</text>
+
+  <rect class="bxw" x="132" y="76" width="94" height="18"/>
+  <rect class="bxw" x="228" y="76" width="94" height="18"/>
+  <rect class="bxw" x="324" y="76" width="94" height="18"/>
+  <rect class="bxw" x="420" y="76" width="94" height="18"/>
+  <rect class="bxw" x="516" y="76" width="94" height="18"/>
+  <rect class="bxw" x="612" y="76" width="94" height="18"/>
+  <text class="cw mono" x="140" y="89">halted n4</text>
+  <text class="cw mono" x="236" y="89">halted n4</text>
+  <text class="cw mono" x="332" y="89">halted n4</text>
+  <text class="cw mono" x="428" y="89">halted n4</text>
+  <text class="cw mono" x="524" y="89">halted n4</text>
+  <text class="cw mono" x="620" y="89">halted n4</text>
+
+  <rect class="bx" x="132" y="98" width="574" height="18"/>
+  <text class="sub" x="140" y="111">no target, on every node and on the operator's row:</text>
+  <text class="tag mono" x="378" y="111">yt:failed halted n4: already exists</text>
+
+  <path class="sp" d="M24 128 H706"/>
+
+  <text class="hd"  x="24" y="150">2 THE NODE GONE</text>
+  <text class="sub" x="24" y="164">stopped altogether,</text>
+  <text class="sub" x="24" y="175">and nothing moves</text>
+
+  <rect class="bx"  x="132" y="140" width="94" height="18"/>
+  <rect class="bx"  x="228" y="140" width="94" height="18"/>
+  <rect class="bx"  x="324" y="140" width="94" height="18"/>
+  <rect class="bxg" x="420" y="140" width="94" height="18"/>
+  <rect class="bxe" x="516" y="140" width="94" height="18"/>
+  <rect class="bxe" x="612" y="140" width="94" height="18"/>
+  <text class="c mono"  x="140" y="153">yt:done</text>
+  <text class="c mono"  x="236" y="153">yt:done</text>
+  <text class="c mono"  x="332" y="153">yt:done</text>
+  <text class="cg mono" x="428" y="153">node stopped</text>
+  <text class="cg mono" x="524" y="153">no row</text>
+  <text class="cg mono" x="620" y="153">no row</text>
+
+  <rect class="bxw" x="132" y="160" width="94" height="18"/>
+  <rect class="bxw" x="228" y="160" width="94" height="18"/>
+  <rect class="bxw" x="324" y="160" width="94" height="18"/>
+  <rect class="bxg" x="420" y="160" width="94" height="18"/>
+  <rect class="bxw" x="516" y="160" width="94" height="18"/>
+  <rect class="bxw" x="612" y="160" width="94" height="18"/>
+  <text class="cw mono" x="140" y="173">halted n4</text>
+  <text class="cw mono" x="236" y="173">halted n4</text>
+  <text class="cw mono" x="332" y="173">halted n4</text>
+  <text class="cg mono" x="428" y="173">unreachable</text>
+  <text class="cw mono" x="524" y="173">halted n4</text>
+  <text class="cw mono" x="620" y="173">halted n4</text>
+  <path class="st" d="M420 140 L514 178 M420 178 L514 140"/>
+
+  <rect class="bx" x="132" y="182" width="574" height="18"/>
+  <text class="sub" x="140" y="195">unchanged - no node's row to clear, and still no row on the leader:</text>
+  <text class="tag mono" x="456" y="195">yt:failed halted n4: already exists</text>
+
+  <path class="sp" d="M24 212 H706"/>
+
+  <text class="hd"  x="24" y="236">3 SET BACK</text>
+  <text class="sub" x="24" y="250">one row to yt:pending,</text>
+  <text class="sub" x="24" y="261">by hand</text>
+
+  <text class="sub" x="480" y="226">the leader takes it up within 15 s (LEAD_CHECK)</text>
+  <path class="ar" d="M660 232 H474"/>
+
+  <rect class="bx"  x="132" y="240" width="94" height="18"/>
+  <rect class="bx"  x="228" y="240" width="94" height="18"/>
+  <rect class="bx"  x="324" y="240" width="94" height="18"/>
+  <rect class="bxa" x="420" y="240" width="94" height="18"/>
+  <rect class="bx"  x="516" y="240" width="94" height="18"/>
+  <rect class="bx"  x="612" y="240" width="94" height="18"/>
+  <text class="c mono"  x="140" y="253">yt:done</text>
+  <text class="c mono"  x="236" y="253">yt:done</text>
+  <text class="c mono"  x="332" y="253">yt:done</text>
+  <text class="co mono" x="428" y="253">yt:pending</text>
+  <text class="ck mono" x="524" y="253">yt:done</text>
+  <text class="ck mono" x="620" y="253">yt:done</text>
+
+  <rect class="bx" x="132" y="260" width="94" height="18"/>
+  <rect class="bx" x="228" y="260" width="94" height="18"/>
+  <rect class="bx" x="324" y="260" width="94" height="18"/>
+  <rect class="bx" x="420" y="260" width="94" height="18"/>
+  <rect class="bx" x="516" y="260" width="94" height="18"/>
+  <rect class="bx" x="612" y="260" width="94" height="18"/>
+  <text class="ck mono" x="140" y="273">yt:done</text>
+  <text class="ck mono" x="236" y="273">yt:done</text>
+  <text class="ck mono" x="332" y="273">yt:done</text>
+  <text class="ck mono" x="428" y="273">yt:done</text>
+  <text class="ck mono" x="524" y="273">yt:done</text>
+  <text class="ck mono" x="620" y="273">yt:done</text>
+
+  <rect class="bx" x="132" y="282" width="574" height="18"/>
+  <text class="sub" x="140" y="295">every halted row closes, and the operator's row ends:</text>
+  <text class="c mono" x="386" y="295">yt:done</text>
+
+  <text class="note" x="24" y="316">A halt is a lock rather than a message: the word stands on every node and on the operator's row with no target of its own, so</text>
+  <text class="note" x="24" y="329">taking the failed node away changes nothing. The 15 seconds is LEAD_CHECK, a limit read off a constant and not a measurement.</text>
+</svg>

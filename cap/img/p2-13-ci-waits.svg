@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476"
+     role="img" aria-labelledby="t5 d5">
+  <title id="t5">The three-step release contract, its two waiting paths, and the case that sends no message</title>
+  <desc id="d5">Three numbered steps. Step one adds the operator's row before the app is
+    deployed, marked as a backward-compatible change only, with the contract step that
+    removes what the old code used drawn beside it as its own later roll. Step two is one
+    band holding two paths that rejoin, either of which satisfies the wait: along the upper
+    path the cluster worker puts one message on the etcd queue and the etcds bridge carries
+    it to the CI, annotated as said once at the sender and keyed by database, version and
+    outcome, as delivered at least once between so duplicates are dropped by that same tuple,
+    and as a memory-only queue, so the receiver keeps a timeout of its own; along the lower
+    path the CI polls the one node it wrote on, reading the sge row of yt_info of E and the
+    history row's own msg. A third branch, marked with a crossed-out envelope, shows that a
+    refused row, or one marked done because nothing was left to run, puts nothing at all on
+    the queue, which is why the polling path is not optional. Step three deploys the app, and
+    a failed outcome is drawn as a stop. A closing band says the worker sends the message
+    itself because the history table is node-local and an on-commit hook fires only for a
+    synced table, and that no timeout figure appears anywhere because none is published.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9px; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stp  { font-size: 12.5px; font-weight: 700; }
+    .inb  { font-size: 11px; font-weight: 600; fill: var(--ink); }
+    .inw  { font-size: 9.5px; font-weight: 650; fill: var(--onaccent); }
+    .out  { font-size: 10px; font-weight: 650; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .warnt{ font-size: 10.5px; font-weight: 650; fill: var(--warn); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .boxa { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .boxw { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.4; }
+    .band { fill: none; stroke: var(--rule); stroke-width: 1.4; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .arw  { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .arwd { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .env  { fill: none; stroke: var(--ink3); stroke-width: 1.2; }
+    .xw   { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .acc  { fill: var(--accent); }
+    .mk   { fill: var(--ink2); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse"><path class="mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <circle class="acc" cx="34" cy="26" r="11"/>
+  <text class="inw" x="34" y="30" text-anchor="middle">1</text>
+  <text class="stp" x="52" y="30">Add the row - before the app</text>
+  <rect class="boxa" x="24" y="44" width="330" height="54"/>
+  <text class="mono" x="34" y="62">insert ... version '1.4', msg 'yt:roll'</text>
+  <text class="note" x="34" y="78">a backward-compatible change only</text>
+  <text class="note" x="34" y="92">chapter 11 owns the plan and the approval before this step</text>
+  <rect class="box" x="372" y="44" width="324" height="54"/>
+  <text class="out"  x="382" y="62">the contract step is its own roll, afterwards</text>
+  <text class="note" x="382" y="78">what removes the column the old code used does not</text>
+  <text class="note" x="382" y="92">travel with the release that stops using it (chapter 12)</text>
+
+  <path class="arw" marker-end="url(#ah)" d="M70 100 V116"/>
+
+  <circle class="acc" cx="34" cy="132" r="11"/>
+  <text class="inw" x="34" y="136" text-anchor="middle">2</text>
+  <text class="stp" x="52" y="136">Wait - either path will do</text>
+
+  <rect class="band" x="24" y="148" width="672" height="186"/>
+
+  <text class="hd" x="36" y="168">THE MESSAGE PATH</text>
+  <rect class="box" x="36"  y="176" width="104" height="28"/>
+  <text class="out" x="44"  y="194">cluster worker</text>
+  <path class="arw" marker-end="url(#ah)" d="M142 190 H168"/>
+  <rect class="box" x="170" y="176" width="96" height="28"/>
+  <text class="out" x="178" y="194">etcd queue</text>
+  <path class="arw" marker-end="url(#ah)" d="M268 190 H294"/>
+  <rect class="box" x="296" y="176" width="100" height="28"/>
+  <text class="out" x="304" y="194">etcds bridge</text>
+  <path class="arw" marker-end="url(#ah)" d="M398 190 H424"/>
+  <rect class="boxa" x="426" y="176" width="86" height="28"/>
+  <text class="out" x="434" y="194">your CI</text>
+
+  <text class="note" x="528" y="168">said once at the sender,</text>
+  <text class="note" x="528" y="182">keyed db / version / outcome;</text>
+  <text class="note" x="528" y="196">at least once between, so drop</text>
+  <text class="note" x="528" y="210">duplicates by that same tuple;</text>
+  <text class="note" x="528" y="224">memory only, so keep a</text>
+  <text class="note" x="528" y="238">timeout of your own.</text>
+
+  <text class="hd" x="36" y="240">THE POLLING PATH - NEVER OPTIONAL</text>
+  <rect class="boxa" x="36"  y="248" width="160" height="28"/>
+  <text class="out" x="44"  y="266">your CI polls one node</text>
+  <path class="arw" marker-end="url(#ah)" d="M198 262 H224"/>
+  <rect class="box" x="226" y="248" width="150" height="28"/>
+  <text class="mono" x="234" y="266">yt_info('E') -&gt; sge row</text>
+  <path class="arw" marker-end="url(#ah)" d="M378 262 H404"/>
+  <rect class="box" x="406" y="248" width="106" height="28"/>
+  <text class="mono" x="414" y="266">the row's msg</text>
+  <text class="note" x="36" y="292">the one node it wrote its own row on - no node reads another's rows, so there is no other node to ask</text>
+
+  <path class="sp" d="M36 302 H684"/>
+  <rect class="env" x="40" y="310" width="30" height="18"/>
+  <path class="env" d="M40 310 L55 322 L70 310"/>
+  <path class="xw"  d="M41 311 L69 327 M69 311 L41 327"/>
+  <text class="warnt" x="82" y="317">a refused row, or one marked done because nothing was left to run,</text>
+  <text class="note"  x="82" y="330">puts nothing on the queue at all - which is why the polling path is not optional</text>
+
+  <path class="arw" marker-end="url(#ah)" d="M70 336 V352"/>
+
+  <circle class="acc" cx="34" cy="368" r="11"/>
+  <text class="inw" x="34" y="372" text-anchor="middle">3</text>
+  <text class="stp" x="52" y="372">Then deploy the app</text>
+  <rect class="box" x="24" y="384" width="300" height="26"/>
+  <text class="out" x="34" y="401">outcome finished - the release goes on</text>
+  <rect class="boxw" x="340" y="384" width="356" height="26"/>
+  <text class="warnt" x="350" y="401">outcome failed - the release stops here</text>
+
+  <path class="sp" d="M24 424 H696 M696 424 V468 M696 468 H24 M24 468 V424"/>
+  <text class="inb"  x="36" y="442">The worker sends the message itself: sge_history is node-local, and on-commit fires only for a synced table.</text>
+  <text class="note" x="36" y="458">No timeout figure appears here. What a roll costs, and so what a CI's timeout should be, is published nowhere.</text>
+</svg>

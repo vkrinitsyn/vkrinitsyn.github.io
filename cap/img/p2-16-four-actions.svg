@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three rule kinds against four actions, with the two refused combinations and the fail-closed default</title>
+  <desc id="de">A grid of three rule kinds - types, defaults, features - against the four actions a
+    rule may take: to, keep, drop and refuse. Nine cells are available and say what each action
+    does. Two are not: a types or a defaults rule that says drop, and a features rule that says to,
+    are both refused when the mapping file is loaded, each with the error text shown struck through
+    in its cell. The asymmetry is the whole design - a type or a default is never dropped, a
+    feature is never rewritten. A band below carries the fall-through: what no rule matched is
+    refused for a type and a default, and kept for a feature. One exception bypasses it, a literal
+    default - a number, a quoted string, true, false, null - which needs no rule and stays as
+    written. A strip on the left shows that the first matching rule decides, with a sized rule
+    standing above a bare one.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .note { font-size: 9px; fill: var(--ink3); }
+    .in   { font-size: 9.5px; fill: var(--ink); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .colh { font-size: 10.5px; font-weight: 700; fill: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .rowh { font-size: 11px; font-weight: 700; fill: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .err  { font-size: 8px; fill: var(--warn);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .cell { fill: var(--accentbg); stroke: none; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .okbx { fill: var(--panel); stroke: var(--ok); stroke-width: 1.25; }
+    .gr   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .go   { fill: none; stroke: var(--ink2); stroke-width: 1.25; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+    .fl2  { fill: none; stroke: var(--ink3); stroke-width: 1.25; }
+    .dot  { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .strk { stroke: var(--warn); stroke-width: 1.25; }
+    .warnt{ font-size: 10px; font-weight: 700; fill: var(--warn); }
+    .okt  { font-size: 10px; font-weight: 700; fill: var(--ok); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <!-- left strip: first match wins -->
+  <text class="hd" x="14" y="46">FIRST MATCH WINS</text>
+  <rect class="acc" x="14" y="56" width="106" height="24"/>
+  <text class="mn"  x="24" y="72">varchar(80)</text>
+  <rect class="pan" x="14" y="84" width="106" height="24"/>
+  <text class="mn"  x="24" y="100">varchar</text>
+  <path class="fl2" d="M8 58 V 104" marker-end="url(#ag)"/>
+  <text class="note" x="14" y="124">read top down: the</text>
+  <text class="note" x="14" y="136">sized rule maps, the</text>
+  <text class="note" x="14" y="148">bare one refuses</text>
+
+  <!-- column heads -->
+  <text class="colh" x="280" y="46" text-anchor="middle">to:</text>
+  <text class="colh" x="404" y="46" text-anchor="middle">keep</text>
+  <text class="colh" x="528" y="46" text-anchor="middle">drop</text>
+  <text class="colh" x="650" y="46" text-anchor="middle">refuse</text>
+
+  <!-- available cells -->
+  <rect class="cell" x="224" y="60" width="112" height="42"/>
+  <rect class="cell" x="348" y="60" width="112" height="42"/>
+  <rect class="cell" x="596" y="60" width="108" height="42"/>
+  <rect class="cell" x="224" y="114" width="112" height="42"/>
+  <rect class="cell" x="348" y="114" width="112" height="42"/>
+  <rect class="cell" x="596" y="114" width="108" height="42"/>
+  <rect class="cell" x="348" y="168" width="112" height="42"/>
+  <rect class="cell" x="472" y="168" width="112" height="42"/>
+  <rect class="cell" x="596" y="168" width="108" height="42"/>
+
+  <!-- unavailable cells, with the text each one is refused by -->
+  <rect class="wbx" x="472" y="60"  width="112" height="42"/>
+  <rect class="wbx" x="472" y="114" width="112" height="42"/>
+  <rect class="wbx" x="224" y="168" width="112" height="42"/>
+  <path class="strk" d="M472 102 L584 60 M472 156 L584 114 M224 210 L336 168"/>
+  <text class="err" x="478" y="74">a type or a default</text>
+  <text class="err" x="478" y="85">is mapped, kept or</text>
+  <text class="err" x="478" y="96">refused, not dropped</text>
+  <text class="err" x="478" y="128">a type or a default</text>
+  <text class="err" x="478" y="139">is mapped, kept or</text>
+  <text class="err" x="478" y="150">refused, not dropped</text>
+  <text class="err" x="230" y="188">a feature is kept,</text>
+  <text class="err" x="230" y="199">dropped or refused</text>
+
+  <!-- the grid -->
+  <rect class="go" x="132" y="54" width="578" height="162"/>
+  <path class="gr" d="M218 54 V 216 M342 54 V 216 M466 54 V 216 M590 54 V 216
+                      M132 108 H 710 M132 162 H 710"/>
+
+  <text class="rowh" x="142" y="80">types</text>
+  <text class="note" x="142" y="95">a column's type</text>
+  <text class="rowh" x="142" y="134">defaults</text>
+  <text class="note" x="142" y="149">a defaultValue</text>
+  <text class="rowh" x="142" y="188">features</text>
+  <text class="note" x="142" y="203">a named place</text>
+
+  <text class="in" x="230" y="78">the target's spelling</text>
+  <text class="in" x="230" y="92">with $1 of the match</text>
+  <text class="in" x="354" y="85">the same text</text>
+  <text class="in" x="602" y="78">its reason, and the</text>
+  <text class="in" x="602" y="92">schema not written</text>
+
+  <text class="in" x="230" y="132">rewritten, 0 to false</text>
+  <text class="in" x="230" y="146">for a boolean</text>
+  <text class="in" x="354" y="139">as written</text>
+  <text class="in" x="602" y="132">its reason, and the</text>
+  <text class="in" x="602" y="146">schema not written</text>
+
+  <text class="in" x="354" y="186">left in, with its</text>
+  <text class="in" x="354" y="200">note if it has one</text>
+  <text class="in" x="478" y="186">left out, and the</text>
+  <text class="in" x="478" y="200">drop reported</text>
+  <text class="in" x="602" y="186">its reason, and the</text>
+  <text class="in" x="602" y="200">schema not written</text>
+
+  <!-- the fall-through -->
+  <rect class="pan" x="132" y="230" width="578" height="96"/>
+  <text class="hd" x="142" y="250">NO RULE MATCHED</text>
+
+  <text class="mn" x="142" y="282">types, defaults</text>
+  <path class="fl2" d="M240 277 H 262" marker-end="url(#ag)"/>
+  <rect class="wbx" x="266" y="268" width="74" height="18"/>
+  <text class="warnt" x="303" y="281" text-anchor="middle">refused</text>
+  <text class="note" x="348" y="282">nothing written</text>
+
+  <text class="mn" x="142" y="308">features</text>
+  <path class="fl2" d="M240 303 H 262" marker-end="url(#ag)"/>
+  <rect class="okbx" x="266" y="294" width="74" height="18"/>
+  <text class="okt" x="303" y="307" text-anchor="middle">kept</text>
+  <text class="note" x="348" y="308">left alone</text>
+
+  <path class="dot" d="M238 274 C 300 244 420 244 466 260" marker-end="url(#ai)"/>
+  <text class="note" x="356" y="241" text-anchor="middle">the one exception</text>
+  <rect class="acc" x="466" y="254" width="240" height="60"/>
+  <text class="mn"   x="474" y="272">a literal default</text>
+  <text class="note" x="474" y="287">a number, a quoted string, true, false,</text>
+  <text class="note" x="474" y="300">null - it needs no rule and stays as written</text>
+
+  <text class="note" x="360" y="348" text-anchor="middle">A rule matches on an anchored, case-insensitive regex. Every refusal is collected, and the list is handed back before a single statement runs.</text>
+</svg>

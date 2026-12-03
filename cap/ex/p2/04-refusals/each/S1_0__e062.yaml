@@ -1,0 +1,26 @@
+# SG-E062 - a grant removed, with_revoke and without_failfast off.
+#
+# This is the one of the seven that is NOT about a different declaration. The
+# file names a grantee - rf_other - and says nothing about rf_report, which
+# holds SELECT and INSERT in the database. The branch that fires is headed, in
+# the source, "Handle grantees that exist in DB but not in YAML (revoke all)".
+#
+# So on this one path absence reads as removal, and the thing that keeps it
+# from being a loss is only that with_revoke defaults off. A declaration with
+# no grant: block at all reaches the same branch: run it with every line below
+# `grant:` deleted and SG-E062 arrives just the same.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+          grant:
+            - select: rf_other

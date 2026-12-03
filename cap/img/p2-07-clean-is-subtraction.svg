@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" width="720" height="366"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A table's rows with the file's keys kept and everything else shaded for deletion</title>
+  <desc id="de">A table of four rows on the left, the data file on the right, and the file's
+    keys drawn as a set over the table: the three rows whose keys the file carries are inside
+    it and kept, and the row an operator added by hand lies outside it, shaded and marked
+    gone. Between them the two fates one run can deal out: a row whose key the file does carry
+    has the file's value written over it by DO UPDATE SET, and a row whose key the file does
+    not carry is named in no statement the loader writes - it goes only as the complement of a
+    NOT IN list. The generated DELETE is shown as it is generated, with the key list
+    accumulated row by row as the file is read. Below it, the two bracketings: a single-column
+    key written bare, a composite key parenthesised on both sides, which is the only visible
+    difference in the statement text. Beside that, the same file's keyless table: no key list
+    to accumulate, so no DELETE at all and a warning logged instead, drawn inside the row loop
+    because it is logged once per row. No row count appears anywhere, because no test in
+    either repository runs clean against a database: this is a set difference, not a measured
+    outcome.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11px; font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .mn   { font-size: 10.5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hdr  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .gone { fill: var(--rest); }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .set  { fill: none; stroke: var(--accent); stroke-width: 2.25; }
+    .loop { fill: none; stroke: var(--warn); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .rl   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .tagk { font-size: 9.5px; font-weight: 700; fill: var(--accent); letter-spacing: .06em; }
+    .tagg { font-size: 9.5px; font-weight: 700; fill: var(--warn); letter-spacing: .06em; }
+    .warnt{ font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <!-- ===== the table, with the file's keys as a set over it ===== -->
+  <text class="hd" x="14" y="30">THE TABLE</text>
+  <rect class="pan" x="14" y="40" width="200" height="138"/>
+  <rect class="gone" x="15" y="151" width="198" height="26"/>
+  <rect class="hdr" x="14" y="40" width="200" height="26"/>
+  <text class="mn" x="24" y="58">id  name</text>
+  <path class="rl" d="M14 94 H214 M14 122 H214 M14 150 H214"/>
+  <text class="mn" x="24" y="84">1   basic</text>
+  <text class="mn" x="24" y="112">2   higher</text>
+  <text class="mn" x="24" y="140">3   additional</text>
+  <text class="mn" x="24" y="168">7   local</text>
+  <rect class="set" x="8" y="64" width="212" height="88" rx="9"/>
+  <text class="tagk" x="206" y="84" text-anchor="end">KEPT</text>
+  <text class="tagg" x="206" y="168" text-anchor="end">GONE</text>
+  <text class="warnt" x="14" y="194">row 7: added by hand, in no statement</text>
+
+  <!-- ===== the two fates ===== -->
+  <text class="hd" x="250" y="30">TWO FATES, ONE RUN</text>
+  <rect class="acc" x="250" y="40" width="210" height="64"/>
+  <text class="inb"  x="260" y="60">its key is in the file</text>
+  <text class="mn"   x="260" y="78">DO UPDATE SET</text>
+  <text class="note" x="260" y="94">the file's value written over it</text>
+
+  <rect class="pan" x="250" y="114" width="210" height="64"/>
+  <text class="inb"  x="260" y="134">its key is not in the file</text>
+  <text class="note" x="260" y="152">named in no statement at all -</text>
+  <text class="note" x="260" y="168">only in the NOT IN list's complement</text>
+
+  <!-- ===== the data file ===== -->
+  <text class="hd" x="480" y="30">THE DATA FILE</text>
+  <rect class="acc" x="480" y="40" width="226" height="138"/>
+  <text class="mn" x="490" y="60">id,name</text>
+  <path class="rl" d="M480 68 H706"/>
+  <text class="mn" x="490" y="86">1,basic</text>
+  <text class="mn" x="490" y="106">2,higher</text>
+  <text class="mn" x="490" y="126">3,additional</text>
+  <text class="note" x="490" y="152">three keys, accumulated row by</text>
+  <text class="note" x="490" y="168">row as the file is read - and no 7</text>
+
+  <!-- ===== the one statement ===== -->
+  <rect class="pan" x="14" y="206" width="692" height="60"/>
+  <text class="hd" x="24" y="223">THE ONE GENERATED STATEMENT THAT DELETES ROWS</text>
+  <text class="mn" x="24" y="244">DELETE FROM ref.tax_band WHERE  id  NOT IN (1, 2, 3)</text>
+  <text class="note" x="24" y="260">It computes what the file keeps. What to remove is the complement, and row 7 is not in it by name.</text>
+
+  <!-- ===== as generated: the two bracketings ===== -->
+  <text class="hd" x="14" y="286">AS GENERATED</text>
+  <rect class="pan" x="14" y="294" width="336" height="60"/>
+  <text class="mn" x="24" y="314">one column:  id NOT IN (1, 2)</text>
+  <text class="mn" x="24" y="332">composite:  (id, code) NOT IN ((1, 'A'), (2, 'B'))</text>
+  <text class="note" x="24" y="348">the only visible difference in the text</text>
+
+  <!-- ===== the keyless table ===== -->
+  <text class="hd" x="370" y="286">THE SAME FILE'S KEYLESS TABLE</text>
+  <rect class="pan" x="370" y="294" width="336" height="60"/>
+  <rect class="loop" x="380" y="300" width="316" height="34" rx="4"/>
+  <text class="mn"    x="390" y="316">etl.clean_no_pk</text>
+  <text class="warnt" x="500" y="316">logged once per row, in the loop</text>
+  <text class="note"  x="380" y="348">No key list to build, so no DELETE is emitted at all.</text>
+</svg>

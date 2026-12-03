@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A version ladder showing which case of a mapping file applies at five target versions</title>
+  <desc id="de">One mapping file holds a default block and two version cases, and one schema holds
+    one jsonb column. Up a ladder of MySQL server versions, the type that column comes out as:
+    at 5.7 the mysql.5 case applies and gives longtext; at 8.0 and at 9.1 the mysql.8 case applies,
+    because of a side's cases the newest at or below the server's version is the one that counts,
+    so a newer server takes what an older one takes; at 4.1 no case is at or below the version and
+    the vendor-wide default block gives json; and a bare vendor name with no version opts out of
+    the cases altogether and takes the default too. A band below records that in the real
+    postgres-mysql file the mysql.8 case is present and empty on purpose: without it, mysql.5's
+    refusals would be the newest case at or below 8.0 and would reach every modern server.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .in   { font-size: 9.5px; fill: var(--ink); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .rowh { font-size: 12px; font-weight: 700; fill: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .ax   { fill: none; stroke: var(--ink2); stroke-width: 1.5; }
+    .brk  { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .brk2 { fill: none; stroke: var(--accent2); stroke-width: 1.75; }
+    .dot  { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .tick { fill: none; stroke: var(--ink2); stroke-width: 1.25; }
+  </style>
+
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/>
+    </marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <!-- the file the ladder is read from -->
+  <rect class="pan" x="14" y="14" width="692" height="46"/>
+  <text class="hd" x="24" y="31">ONE MAPPING FILE, AND A SCHEMA OF ONE jsonb COLUMN</text>
+  <text class="mn" x="24"  y="51">default: jsonb -&gt; json</text>
+  <text class="mn" x="214" y="51">for: mysql.5: jsonb -&gt; longtext</text>
+  <text class="mn" x="444" y="51">for: mysql.8: jsonb -&gt; json /* 8 */</text>
+
+  <!-- column heads -->
+  <text class="hd" x="150" y="82" text-anchor="end">SERVER</text>
+  <text class="hd" x="204" y="82">CASE</text>
+  <text class="hd" x="330" y="82">jsonb COMES OUT AS</text>
+  <text class="hd" x="486" y="82">WHY THAT ONE</text>
+
+  <!-- the axis, oldest at the bottom -->
+  <path class="ax" d="M160 274 V 100" marker-end="url(#ag)"/>
+  <text class="note" x="174" y="98">newer</text>
+  <path class="tick" d="M154 116 H 166 M154 162 H 166 M154 208 H 166 M154 254 H 166"/>
+
+  <text class="rowh" x="146" y="120" text-anchor="end">9.1</text>
+  <text class="rowh" x="146" y="166" text-anchor="end">8.0</text>
+  <text class="rowh" x="146" y="212" text-anchor="end">5.7</text>
+  <text class="rowh" x="146" y="258" text-anchor="end">4.1</text>
+
+  <!-- the two case brackets -->
+  <path class="brk"  d="M196 104 H 180 V 178 H 196"/>
+  <text class="mn" x="204" y="137">for: mysql.8</text>
+  <text class="note" x="204" y="151">9.1 takes 8.0's</text>
+  <path class="brk2" d="M196 196 H 180 V 222 H 196"/>
+  <text class="mn" x="204" y="212">for: mysql.5</text>
+  <text class="note" x="204" y="258">no case this old</text>
+
+  <!-- what the column comes out as -->
+  <rect class="acc" x="330" y="104" width="140" height="26"/>
+  <text class="mn" x="400" y="121" text-anchor="middle">json /* 8 */</text>
+  <rect class="acc" x="330" y="150" width="140" height="26"/>
+  <text class="mn" x="400" y="167" text-anchor="middle">json /* 8 */</text>
+  <rect class="pan" x="330" y="196" width="140" height="26"/>
+  <text class="mn" x="400" y="213" text-anchor="middle">longtext</text>
+  <rect class="pan" x="330" y="242" width="140" height="26"/>
+  <text class="mn" x="400" y="259" text-anchor="middle">json</text>
+
+  <text class="in" x="486" y="121">the mysql.8 case: the newest at or below</text>
+  <text class="in" x="486" y="167">the mysql.8 case, its own version</text>
+  <text class="in" x="486" y="213">the mysql.5 case, before the default</text>
+  <text class="in" x="486" y="259">below every case: the default block</text>
+
+  <!-- the fifth entry, off the axis: a bare vendor name -->
+  <path class="dot" d="M160 280 V 306" marker-end="url(#ad)"/>
+  <text class="rowh" x="146" y="314" text-anchor="end">mysql</text>
+  <text class="note" x="204" y="314">no version, no case</text>
+  <rect class="pan" x="330" y="296" width="140" height="26"/>
+  <text class="mn" x="400" y="313" text-anchor="middle">json</text>
+  <text class="in" x="486" y="314">a bare vendor name opts out of cases</text>
+
+  <!-- the real file -->
+  <rect class="wbx" x="14" y="342" width="692" height="54"/>
+  <text class="hd" x="24" y="360">WHY THE REAL FILE CARRIES AN EMPTY mysql.8 CASE</text>
+  <text class="in" x="24" y="376">In src/mappings/postgres-mysql.yaml the mysql.8 case is there and holds nothing, on purpose. Without it,</text>
+  <text class="in" x="24" y="390">mysql.5's refusals would be the newest case at or below 8.0 and would reach every modern server.</text>
+</svg>

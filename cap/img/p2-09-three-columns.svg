@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two rows called a checksum: the archive's whole md5 and a script's base64 md5</title>
+  <desc id="de">Two rows of the same history table, drawn as rows. The upper one is a node's roll
+    row, with script_tag, checksum and size picked out and the other cells greyed: the tag reads
+    zip:rel.zip at twelve hex digits, and a bracket shows that those twelve digits are the first
+    twelve of the thirty-two in the checksum cell, while size is the bytes that node received. One
+    arrow into the checksum and size cells carries the single statement that fills them, update
+    hist set checksum = dollar one, size = dollar two where id = dollar three, marked as happening
+    after that node's run. The lower row is a script row; its checksum cell is visibly shorter,
+    twenty-four base64 characters, and its size is the script file's length. The two are never
+    compared with each other. Below, six node outlines, each holding its own copy of the upper
+    row, with the operator's read drawn as the same query asked six times rather than one query
+    asked once.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .cn   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; }
+    .cg   { font-size: 9.5px; fill: var(--ink3); font-weight: 650; }
+    .cell { font-size: 10px; }
+    .grey { font-size: 10px; fill: var(--ink3); }
+    .rl   { font-size: 11px; font-weight: 650; }
+    .lbl  { font-size: 10.5px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .okt  { font-size: 10.5px; fill: var(--ok); font-weight: 650; }
+    .rest { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .pick { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nodeb{ fill: none; stroke: var(--rule); stroke-width: 1.2; }
+    .minr { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .arr  { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+    .brk  { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+    .nev  { stroke: var(--warn); stroke-width: 1.4; fill: none; }
+    .q    { stroke: var(--accent2); stroke-width: 1.1; fill: none; }
+    .tiny { font-size: 7.5px; fill: var(--accent); }
+  </style>
+  <defs>
+    <marker id="d1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent)"/></marker>
+    <marker id="d2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent2)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="18">A ROLL ROW, ON ONE NODE</text>
+
+  <text class="cg" x="22"  y="40">id</text>
+  <text class="cg" x="66"  y="40">version</text>
+  <text class="cn" x="136" y="40">script_tag</text>
+  <text class="cn" x="296" y="40">checksum</text>
+  <text class="cn" x="534" y="40">size</text>
+  <text class="cg" x="612" y="40">state</text>
+
+  <rect class="rest" x="14"  y="46" width="46"  height="26"/>
+  <rect class="rest" x="60"  y="46" width="70"  height="26"/>
+  <rect class="pick" x="130" y="46" width="160" height="26"/>
+  <rect class="pick" x="290" y="46" width="238" height="26"/>
+  <rect class="pick" x="528" y="46" width="78"  height="26"/>
+  <rect class="rest" x="606" y="46" width="100" height="26"/>
+
+  <text class="grey mono" x="22"  y="63">31</text>
+  <text class="grey mono" x="68"  y="63">20.0</text>
+  <text class="cell mono" x="138" y="63">zip:rel.zip@9c1f4a0b7d32</text>
+  <text class="cell mono" x="298" y="63">9c1f4a0b7d3251e8aa64b907c2fd83e1</text>
+  <text class="cell mono" x="536" y="63">48219</text>
+  <text class="grey mono" x="614" y="63">yt:done</text>
+
+  <path class="brk" d="M292 74 V86 H604 V74"/>
+  <path class="arr" d="M448 136 V88" marker-end="url(#d1)"/>
+  <path class="brk" d="M138 94 V100 H290 V94"/>
+  <path class="brk" d="M298 94 V100"/>
+  <text class="lbl" x="138" y="116">the tag's twelve digits open these thirty-two</text>
+  <text class="lbl" x="706" y="116" text-anchor="end">size: the bytes this node received</text>
+  <rect class="pan" x="300" y="136" width="406" height="38" rx="4"/>
+  <text class="cell mono" x="312" y="154">update &lt;hist&gt; set checksum = $1, size = $2 where id = $3</text>
+  <text class="note" x="312" y="168">one statement, run after that node's own run - nothing else writes them</text>
+
+  <text class="hd" x="14" y="202">A SCRIPT ROW, THE SAME TABLE, A DIFFERENT CHECKSUM</text>
+
+  <text class="cg" x="22"  y="222">id</text>
+  <text class="cg" x="66"  y="222">version</text>
+  <text class="cg" x="136" y="222">script_tag</text>
+  <text class="cn" x="296" y="222">checksum</text>
+  <text class="cn" x="458" y="222">size</text>
+
+  <rect class="rest" x="14"  y="228" width="46"  height="26"/>
+  <rect class="rest" x="60"  y="228" width="70"  height="26"/>
+  <rect class="rest" x="130" y="228" width="160" height="26"/>
+  <rect class="pick" x="290" y="228" width="154" height="26"/>
+  <rect class="pick" x="452" y="228" width="78"  height="26"/>
+
+  <text class="grey mono" x="22"  y="245">32</text>
+  <text class="grey mono" x="68"  y="245">20.0</text>
+  <text class="grey mono" x="138" y="245">V20_0__z.sql</text>
+  <text class="cell mono" x="298" y="245">nBHKZ1pQ6ks8tLb4Wc0sxA==</text>
+  <text class="cell mono" x="460" y="245">214</text>
+
+  <text class="lbl" x="290" y="268">twenty-four base64 characters</text>
+  <text class="lbl" x="466" y="268">the script file's length</text>
+
+  <path class="nev" d="M292 60 H274 Q264 60 264 72 V234 Q264 246 274 246 H292"/>
+  <path class="nev" d="M256 145 L272 161 M272 145 L256 161"/>
+  <text class="note" x="14" y="286">Both columns are called a checksum. They are never compared with each other;</text>
+  <text class="note" x="14" y="298">the one an operator compares across nodes is the thirty-two hex digits.</text>
+
+  <text class="hd" x="14" y="314">AND EACH NODE HOLDS ITS OWN COPY OF THE ROLL ROW</text>
+
+  <rect class="nodeb" x="14"  y="334" width="104" height="44" rx="4"/>
+  <rect class="nodeb" x="126" y="334" width="104" height="44" rx="4"/>
+  <rect class="nodeb" x="238" y="334" width="104" height="44" rx="4"/>
+  <rect class="nodeb" x="350" y="334" width="104" height="44" rx="4"/>
+  <rect class="nodeb" x="462" y="334" width="104" height="44" rx="4"/>
+  <rect class="nodeb" x="574" y="334" width="104" height="44" rx="4"/>
+
+  <text class="rl" x="22"  y="349">n1</text>
+  <text class="rl" x="134" y="349">n2</text>
+  <text class="rl" x="246" y="349">n3</text>
+  <text class="rl" x="358" y="349">n4</text>
+  <text class="rl" x="470" y="349">n5</text>
+  <text class="rl" x="582" y="349">n6</text>
+
+  <rect class="minr" x="22"  y="356" width="88" height="14"/>
+  <rect class="minr" x="134" y="356" width="88" height="14"/>
+  <rect class="minr" x="246" y="356" width="88" height="14"/>
+  <rect class="minr" x="358" y="356" width="88" height="14"/>
+  <rect class="minr" x="470" y="356" width="88" height="14"/>
+  <rect class="minr" x="582" y="356" width="88" height="14"/>
+
+  <text class="tiny mono" x="66" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+  <text class="tiny mono" x="178" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+  <text class="tiny mono" x="290" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+  <text class="tiny mono" x="402" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+  <text class="tiny mono" x="514" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+  <text class="tiny mono" x="626" y="366" text-anchor="middle">9c1f4a0b7d32</text>
+
+  <path class="q" d="M66 334 V320" marker-end="url(#d2)"/>
+  <path class="q" d="M178 334 V320" marker-end="url(#d2)"/>
+  <path class="q" d="M290 334 V320" marker-end="url(#d2)"/>
+  <path class="q" d="M402 334 V320" marker-end="url(#d2)"/>
+  <path class="q" d="M514 334 V320" marker-end="url(#d2)"/>
+  <path class="q" d="M626 334 V320" marker-end="url(#d2)"/>
+
+  <text class="okt" x="14" y="394">the same checksum on every node's row is the same scripts</text>
+  <text class="note" x="706" y="394" text-anchor="end">one query, asked six times - not one query asked once</text>
+</svg>

@@ -1,0 +1,19 @@
+# files/wrong-side.yaml - collision 3, which passes: both authors edited the
+# same line. Each shipped a partial declaration widening `test` - Alice to
+# varchar(120), John to varchar(80) - the text merge reported a conflict on
+# that one line, and whoever resolved it kept John's.
+#
+# One line, one column name, so there is no duplicate for the parser to
+# refuse. A widening is a change the generator applies without an option. The
+# database ends at 80, and that 120 was asked for is recorded nowhere: not in
+# the file, not in the history, not in the plan.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: test
+                type: varchar(80)

@@ -1,0 +1,30 @@
+# PROJ-7
+# The declarative half, here only so that a data file has a table to load into.
+# The interesting half of this directory is V1_1__ask.sql.
+database:
+  - schema:
+    schemaName: ask
+    tables:
+      - table:
+          tableName: e
+          data_file: D1__e.csv
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: v
+                type: int
+      - table:
+          tableName: k
+          data_file: D1__k.csv
+          columns:
+            - column:
+                name: a
+                type: int
+            - column:
+                name: b
+                type: text

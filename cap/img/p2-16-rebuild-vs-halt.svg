@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same four edits as a table rebuild in one transaction on SQLite and one in-place statement on MySQL</title>
+  <desc id="de">One declaration edited four ways - a column widened, a column made NOT NULL, a
+    default changed, a nullable column added - reaching two engines. On SQLite the change is
+    SQLite's own documented table rebuild, inside one transaction with foreign keys off around it
+    and checked before the commit: the table made again under a new name with the columns it
+    should have, its rows copied over, the old one dropped, the new one renamed to it, its indexes
+    and triggers made again. The expensive operation is atomic. On MySQL there is no transaction
+    to put round it, because its DDL commits by itself; so everything is planned and every refusal
+    found before the first statement runs, the change goes in as one in-place statement, and a
+    statement that then fails stops the run and says how many ran before it - part of the change
+    stays. A band below carries the narrowings, which are opt-in on every engine.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ttl  { font-size: 13px; font-weight: 700; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .in   { font-size: 9.5px; fill: var(--ink); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stp  { fill: var(--panel); stroke: none; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .txn  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 2; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .okbx { fill: var(--panel); stroke: var(--ok); stroke-width: 1.5; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .fl2  { fill: none; stroke: var(--accent2); stroke-width: 1.75; }
+    .warnt{ font-size: 10.5px; font-weight: 700; fill: var(--warn); }
+    .okt  { font-size: 10.5px; font-weight: 700; fill: var(--ok); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent2)"/>
+    </marker>
+  </defs>
+
+  <!-- the four edits, listed once -->
+  <rect class="pan" x="14" y="14" width="692" height="54"/>
+  <text class="hd" x="24" y="32">THE SAME FOUR EDITS TO ONE DECLARATION</text>
+  <text class="mn" x="24"  y="56">varchar(20) -&gt; varchar(80)</text>
+  <text class="mn" x="200" y="56">nullable -&gt; NOT NULL</text>
+  <text class="mn" x="344" y="56">default changed</text>
+  <text class="mn" x="460" y="56">a nullable column added</text>
+
+  <path class="fl" d="M200 68 C 200 80 183 82 183 96" marker-end="url(#ai)"/>
+  <path class="fl" d="M520 68 C 520 80 537 82 537 96" marker-end="url(#ai)"/>
+
+  <!-- SQLite: the rebuild, in one transaction -->
+  <text class="ttl"  x="24" y="98">SQLite 3</text>
+  <text class="note" x="96" y="98">the rebuild its own ALTER TABLE page documents</text>
+  <rect class="txn" x="14" y="104" width="338" height="214"/>
+  <text class="hd" x="24" y="124">BEGIN - FOREIGN KEYS OFF</text>
+  <rect class="stp" x="30" y="130" width="306" height="22"/>
+  <rect class="stp" x="30" y="160" width="306" height="22"/>
+  <rect class="stp" x="30" y="190" width="306" height="22"/>
+  <rect class="stp" x="30" y="220" width="306" height="22"/>
+  <rect class="stp" x="30" y="250" width="306" height="22"/>
+  <text class="in" x="42" y="145">1   made again, with the columns it should have</text>
+  <text class="in" x="42" y="175">2   its rows copied over</text>
+  <text class="in" x="42" y="205">3   the old one dropped</text>
+  <text class="in" x="42" y="235">4   the new one renamed to it</text>
+  <text class="in" x="42" y="265">5   its indexes and triggers made again</text>
+  <path class="fl2" d="M22 134 V 266" marker-end="url(#a2)"/>
+  <text class="note" x="38" y="288">and after the mapping the widening above is invisible here</text>
+  <text class="hd" x="24" y="308">FOREIGN KEYS CHECKED, THEN COMMIT</text>
+
+  <!-- MySQL: one statement, no transaction -->
+  <text class="ttl"  x="368" y="98">MySQL 8.0</text>
+  <text class="note" x="452" y="98">its DDL is not transactional</text>
+  <rect class="pan" x="368" y="104" width="338" height="40"/>
+  <text class="hd" x="378" y="122">PLAN FIRST</text>
+  <text class="in" x="378" y="137">every refusal found before the first statement</text>
+  <path class="fl" d="M537 144 V 164" marker-end="url(#ai)"/>
+  <rect class="acc" x="368" y="164" width="338" height="44"/>
+  <text class="mn"    x="378" y="183">ALTER TABLE accounts MODIFY ..., ADD ...</text>
+  <text class="warnt" x="378" y="200">commits by itself - nothing to roll back</text>
+  <path class="fl" d="M537 208 V 228" marker-end="url(#ai)"/>
+  <rect class="wbx" x="368" y="228" width="338" height="46"/>
+  <text class="warnt" x="378" y="248">a statement that fails stops the run</text>
+  <text class="in"    x="378" y="265">and says how many ran before it</text>
+  <text class="note" x="378" y="294">no transaction brackets any of this</text>
+
+  <!-- the two verdicts -->
+  <rect class="okbx" x="14" y="326" width="338" height="36"/>
+  <text class="okt" x="24" y="348">ATOMIC</text>
+  <text class="in"  x="90" y="348">the expensive operation, or nothing at all</text>
+  <rect class="wbx" x="368" y="326" width="338" height="36"/>
+  <text class="warnt" x="378" y="348">NOT ATOMIC</text>
+  <text class="in"    x="468" y="348">part of the change stays, with a count</text>
+
+  <!-- the narrowings -->
+  <rect class="pan" x="14" y="376" width="692" height="62"/>
+  <text class="hd" x="24" y="394">AND THE NARROWINGS, OPT-IN ON EVERY ENGINE</text>
+  <text class="in" x="24" y="412">varchar(80) to varchar(40): refused on MySQL as a size reduction - and invisible on SQLite, where every sized varchar is text.</text>
+  <text class="in" x="24" y="428">numeric(12,2) to numeric(8,2): refused on both, since SQLite keeps both numbers. Either way with_size_cut is what accepts it.</text>
+</svg>

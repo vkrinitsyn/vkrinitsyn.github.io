@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" width="720" height="444"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three test scripts, each with its header count beside its run count and its standing in the nightly</title>
+  <desc id="de">Three bands, one per script, each showing three numbers over the same mechanism.
+    86_schema_block.sh states five numbered assertions in its header, reports ten checks in a run
+    - seven ok calls and three check calls - and the suite's own plan records it as ten of ten
+    passing; it is in the nightly, in topology-3. 38_sge_worker.sh states twenty-seven groups in
+    its header, carries 155 distinct labels at 157 call sites, and the suite reports a single
+    figure of 368 for this script and 39_s3_blob.sh together, drawn as one box spanning both, so
+    the roll's own share of it is visibly undrawable; it is in the nightly, in topology-2.
+    32_schema_change.sh states nine numbered assertions, has twenty-four call sites, and has no
+    suite number at all, because it is held out of the nightly group run on the owner's call of
+    2026-10-12 and run by hand until the TCP-attached spare stops missing rows committed during a
+    roll. A header count is what a script sets out to establish, a run count is what a run of it
+    reports, and a suite count is neither: tested, and nightly, are different facts.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nm   { font-size: 11.5px; font-weight: 700; }
+    .big  { font-size: 22px; font-weight: 700; fill: var(--accent); }
+    .bigm { font-size: 18px; font-weight: 700; fill: var(--accent); }
+    .bign { font-size: 13px; font-weight: 700; fill: var(--ink3); }
+    .cap  { font-size: 9.5px; fill: var(--ink2); }
+    .pil  { font-size: 9px; font-weight: 700; fill: var(--onaccent); letter-spacing: .05em; }
+    .pilw { font-size: 9px; font-weight: 700; fill: var(--warn); letter-spacing: .05em; }
+    .std  { font-size: 10px; fill: var(--ink); }
+    .stdw { font-size: 10px; fill: var(--warn); font-weight: 600; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .foot { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+    .splt { font-size: 7.5px; font-weight: 650; fill: var(--ink2); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .pin  { fill: var(--accent); }
+    .pout { fill: none; stroke: var(--warn); stroke-width: 1; }
+    .sbar { fill: var(--rest); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .div  { stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 2; fill: none; }
+    .fpan { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+  </style>
+  <defs>
+    <pattern id="h5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--panel)"/>
+      <path d="M0 0 V6" stroke="var(--rest)" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+
+  <text class="hd" x="16"  y="42">WHAT THE HEADER SETS OUT</text>
+  <text class="hd" x="232" y="42">WHAT A RUN REPORTS</text>
+  <text class="hd" x="448" y="42">WHAT THE SUITE REPORTS</text>
+
+  <text class="nm mono" x="16" y="70">86_schema_block.sh</text>
+  <rect class="box" x="16.5"  y="78.5"  width="199" height="51"/>
+  <text class="big" x="28" y="104">5</text>
+  <text class="cap" x="54" y="94">numbered assertions in its</text>
+  <text class="cap" x="54" y="106">header - what the script</text>
+  <text class="cap" x="54" y="118">sets out to establish</text>
+  <rect class="box" x="232.5" y="78.5"  width="199" height="51"/>
+  <text class="big" x="244" y="104">10</text>
+  <text class="cap" x="282" y="94">checks in its run record -</text>
+  <text class="cap" x="282" y="106">seven ok calls and three</text>
+  <text class="cap" x="282" y="118">check calls</text>
+  <rect class="box" x="448.5" y="78.5"  width="255" height="51"/>
+  <text class="bigm" x="460" y="104">10/10</text>
+  <text class="cap" x="516" y="94">PASS, in the suite's own plan.</text>
+  <text class="cap" x="516" y="106">The suite's published figure is</text>
+  <text class="cap" x="516" y="118">topology-3 at 473, for sixteen scripts</text>
+  <rect class="pin" x="16" y="136" width="96" height="14" rx="7"/>
+  <text class="pil" x="64" y="146" text-anchor="middle">IN THE NIGHTLY</text>
+  <text class="std" x="120" y="146">topology-3, with fifteen other scripts in its part</text>
+
+  <text class="nm mono" x="16" y="182">38_sge_worker.sh</text>
+  <rect class="box" x="16.5"  y="190.5" width="199" height="51"/>
+  <text class="big" x="28" y="216">27</text>
+  <text class="cap" x="62" y="206">numbered groups in its</text>
+  <text class="cap" x="62" y="218">header, set out by subject</text>
+  <text class="cap" x="62" y="230">rather than in order</text>
+  <rect class="box" x="232.5" y="190.5" width="199" height="51"/>
+  <text class="big" x="244" y="216">155</text>
+  <text class="cap" x="288" y="206">distinct labels, at 157 call</text>
+  <text class="cap" x="288" y="218">sites - a lower bound: one</text>
+  <text class="cap" x="288" y="230">inside a loop fires per node</text>
+  <rect class="box" x="448.5" y="190.5" width="255" height="51"/>
+  <text class="bigm" x="458" y="212">368</text>
+  <rect class="sbar" x="500" y="198" width="196" height="16"/>
+  <path class="div" d="M598 198 V214"/>
+  <text class="splt" x="549" y="209" text-anchor="middle">38_sge_worker.sh</text>
+  <text class="splt" x="647" y="209" text-anchor="middle">39_s3_blob.sh</text>
+  <text class="cap" x="458" y="226">one number for two scripts; the roll's own</text>
+  <text class="cap" x="458" y="237">share of it is published nowhere</text>
+  <rect class="pin" x="16" y="248" width="96" height="14" rx="7"/>
+  <text class="pil" x="64" y="258" text-anchor="middle">IN THE NIGHTLY</text>
+  <text class="std" x="120" y="258">topology-2, which holds this script and 39_s3_blob.sh and no other</text>
+
+  <text class="nm mono" x="16" y="294">32_schema_change.sh</text>
+  <rect class="box" x="16.5"  y="302.5" width="199" height="51"/>
+  <text class="big" x="28" y="328">9</text>
+  <text class="cap" x="54" y="322">numbered assertions in its</text>
+  <text class="cap" x="54" y="334">header, S1 to S9 - the schema</text>
+  <text class="cap" x="54" y="346">compare before, during, after</text>
+  <rect class="box" x="232.5" y="302.5" width="199" height="51"/>
+  <text class="big" x="244" y="328">24</text>
+  <text class="cap" x="282" y="322">ok and check call sites in</text>
+  <text class="cap" x="282" y="334">the script's text, and no run</text>
+  <text class="cap" x="282" y="346">record of its own</text>
+  <rect fill="url(#h5)" stroke="var(--rule)" stroke-width="1" x="448.5" y="302.5" width="255" height="51"/>
+  <text class="bign" x="460" y="324">no suite number at all</text>
+  <text class="cap" x="460" y="340">it is in no group run, so no suite</text>
+  <text class="cap" x="460" y="351">count contains it</text>
+  <rect class="pout" x="16.5" y="360.5" width="96" height="14" rx="7"/>
+  <text class="pilw" x="64" y="370" text-anchor="middle">HELD OUT</text>
+  <text class="stdw" x="120" y="370">of the nightly group run - the owner's call of 2026-10-12, run by hand</text>
+  <text class="note" x="16" y="386">until the TCP-attached spare stops missing rows committed during a roll: this script's own S7 and S8, on that node</text>
+
+  <rect class="fpan" x="16.5" y="398.5" width="687" height="23"/>
+  <text class="foot" x="360" y="414" text-anchor="middle">tested, and nightly, are different facts</text>
+  <text class="note" x="16" y="438">A header count is what a script sets out to establish; a run count is what a run reports; a suite count is neither, because a suite holds more than one script.</text>
+</svg>

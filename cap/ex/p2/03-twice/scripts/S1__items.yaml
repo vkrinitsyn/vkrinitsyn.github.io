@@ -1,0 +1,31 @@
+# 03-twice - one declaration, applied three times.
+#
+# The same table as schema_guard/tests/e2e_evolve.rs declares at its version 2,
+# written out as an sge schema file so that the tool can apply it as well as
+# the library: a primary key, a column with an index on it, and a plain column.
+#
+# Nothing in this file is a version of the database. It is a demand: make sure
+# these three columns, this primary key and this index exist. Apply it to an
+# empty database and it creates the table; apply it to the database it just
+# made and it has nothing to do; apply it a third time and still nothing. That
+# is what run.sh walks through.
+database:
+  - schema:
+    schemaName: public
+    tables:
+      - table:
+          tableName: e2e_items
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(80)
+                index:
+                  name: e2e_items_name_idx
+            - column:
+                name: note
+                type: text

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A leaf node's own column types with the cluster's PostgreSQL types kept beside them</title>
+  <desc id="de">Three bands. At the top, the cluster's schema as declared - table s_app.accounts with
+    id bigserial, name varchar(80) and at timestamptz - which is PostgreSQL's by omission, there
+    being no source field. In the middle, the same table on the leaf node after the mapping: it is
+    one local table named "s_app.accounts" in quotes, because SQLite has no schemas, and its
+    columns are integer, text and text; beside it a small yt_columns table holds the PostgreSQL
+    type of every column, written only when the two vendors differ. At the bottom, one row written
+    locally leaves tagged with the type id taken from yt_columns - 20, 1043, 1184 - rather than
+    with what the local engine would have inferred, which is why the mapping had to exist. A side
+    column carries the keyless second table, reported and not synced, the versioned script that is
+    not mapped, and the migration record that makes a second run do nothing.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .in   { font-size: 9.5px; fill: var(--ink); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mns  { font-size: 9px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mnb  { font-size: 11px; font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .key  { font-size: 11px; font-weight: 700; fill: var(--accent);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .cell { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .okbx { fill: var(--panel); stroke: var(--ok); stroke-width: 1.5; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .warnt{ font-size: 10px; font-weight: 700; fill: var(--warn); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- band 1: the cluster's schema as declared -->
+  <text class="hd" x="24" y="30">THE CLUSTER'S SCHEMA, AS DECLARED</text>
+  <rect class="pan" x="14" y="36" width="492" height="80"/>
+  <text class="mnb" x="24" y="56">s_app.accounts</text>
+  <text class="mn"  x="24" y="76">id</text>
+  <text class="mn"  x="120" y="76">bigserial</text>
+  <text class="mn"  x="24" y="92">name</text>
+  <text class="mn"  x="120" y="92">varchar(80)</text>
+  <text class="mn"  x="24" y="108">at</text>
+  <text class="mn"  x="120" y="108">timestamptz</text>
+  <text class="note" x="280" y="76">no source field, so the cluster's</text>
+  <text class="note" x="280" y="92">schemas are PostgreSQL's by</text>
+  <text class="note" x="280" y="108">omission</text>
+
+  <path class="fl" d="M134 116 V 162" marker-end="url(#ai)"/>
+  <text class="in" x="148" y="144">mapped for this node's engine, its custom SQL left out</text>
+
+  <!-- band 2: the node's own table, and the types kept beside it -->
+  <rect class="acc" x="14" y="162" width="240" height="94"/>
+  <text class="mnb" x="24" y="182">"s_app.accounts"</text>
+  <text class="note" x="24" y="196">quoted: SQLite has no schemas</text>
+  <text class="mn"  x="24" y="216">id</text>
+  <text class="mn"  x="120" y="216">integer</text>
+  <text class="mn"  x="24" y="232">name</text>
+  <text class="mn"  x="120" y="232">text</text>
+  <text class="mn"  x="24" y="248">at</text>
+  <text class="mn"  x="120" y="248">text</text>
+
+  <rect class="pan" x="266" y="162" width="240" height="94"/>
+  <text class="mnb" x="276" y="182">yt_columns</text>
+  <text class="note" x="276" y="196">one row a column, written only</text>
+  <text class="mn"  x="276" y="216">id</text>
+  <text class="mn"  x="376" y="216">int8</text>
+  <text class="mn"  x="276" y="232">name</text>
+  <text class="mn"  x="376" y="232">varchar</text>
+  <text class="mn"  x="276" y="248">at</text>
+  <text class="mn"  x="376" y="248">timestamptz</text>
+  <text class="note" x="266" y="272">when the two vendors differ - the cluster's type, per column</text>
+
+  <!-- band 3: one row, tagged with the cluster's type -->
+  <text class="hd" x="24" y="306">ONE ROW WRITTEN HERE, TAGGED AND SENT UP</text>
+  <rect class="acc" x="14" y="312" width="300" height="70"/>
+  <rect class="cell" x="24"  y="318" width="80"  height="24"/>
+  <rect class="cell" x="110" y="318" width="80"  height="24"/>
+  <rect class="cell" x="196" y="318" width="108" height="24"/>
+  <text class="mn"  x="64"  y="335" text-anchor="middle">2</text>
+  <text class="mn"  x="150" y="335" text-anchor="middle">'b'</text>
+  <text class="mns" x="250" y="335" text-anchor="middle">'2026-11-19 11:00'</text>
+  <rect class="okbx" x="24"  y="346" width="80"  height="20"/>
+  <rect class="okbx" x="110" y="346" width="80"  height="20"/>
+  <rect class="okbx" x="196" y="346" width="108" height="20"/>
+  <text class="key" x="64"  y="361" text-anchor="middle">20</text>
+  <text class="key" x="150" y="361" text-anchor="middle">1043</text>
+  <text class="key" x="250" y="361" text-anchor="middle">1184</text>
+  <text class="note" x="24" y="377">each id taken from yt_columns, resolved as the row is collected</text>
+
+  <path class="fl" d="M314 352 H 400 V 312" marker-end="url(#ai)"/>
+  <text class="in" x="408" y="332">up to the az</text>
+  <text class="in" x="408" y="346">above</text>
+
+  <rect class="pan" x="14" y="396" width="492" height="46"/>
+  <text class="note" x="24" y="414">Without yt_columns the row would go up as the local engine read it -</text>
+  <text class="note" x="24" y="430">integer, text, text - and the cluster's own three types would be lost here.</text>
+
+  <!-- the side column: what else the directory leaves behind -->
+  <rect class="wbx" x="520" y="36" width="186" height="116"/>
+  <text class="hd" x="530" y="54">THE SECOND TABLE</text>
+  <text class="mn" x="530" y="74">s_app.notes</text>
+  <text class="mn" x="530" y="90">line  text</text>
+  <text class="warnt" x="530" y="112">no primary key:</text>
+  <text class="in"  x="530" y="128">reported, not synced,</text>
+  <text class="note" x="530" y="144">not half-joined</text>
+
+  <rect class="pan" x="520" y="162" width="186" height="94"/>
+  <text class="hd" x="530" y="180">AND THE SCRIPT</text>
+  <text class="mn" x="530" y="200">V1_1__seed.sql</text>
+  <text class="in" x="530" y="218">run on this node's own</text>
+  <text class="in" x="530" y="232">connection, in its SQL:</text>
+  <text class="warnt" x="530" y="250">not mapped at all</text>
+
+  <rect class="pan" x="520" y="306" width="186" height="80"/>
+  <text class="hd" x="530" y="324">AND THE RECORD</text>
+  <text class="mn" x="530" y="344">yt_migrations</text>
+  <text class="in" x="530" y="362">each file with its MD5:</text>
+  <text class="in" x="530" y="376">a second run does nothing</text>
+</svg>

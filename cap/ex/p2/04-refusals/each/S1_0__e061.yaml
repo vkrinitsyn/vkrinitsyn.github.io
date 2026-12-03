@@ -1,0 +1,23 @@
+# SG-E061 - a grant changed, with_revoke and without_failfast off.
+#
+# rf_report holds SELECT and INSERT on rf.t. This file names rf_report with
+# SELECT alone, so INSERT is a privilege to revoke from a grantee the file
+# does name. That is the "changed" branch.
+#
+# Change rf_report here and in baseline.sql together if the role has another
+# name on your database.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+          grant:
+            - select: rf_report

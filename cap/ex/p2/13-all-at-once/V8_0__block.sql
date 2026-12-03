@@ -1,0 +1,21 @@
+-- Version 8.0. A failure in the all-at-once mode.
+--
+-- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W8c, which again
+-- creates sw_block by hand on one follower first so that this statement
+-- fails there and nowhere else:
+--
+--   psql -h "$NODE_FAIL" -c 'create table sw_block (x int)'
+--
+-- The same script as ex/p2/13-halt-written/V2_0__block.sql, run under the
+-- other mode, and the difference is the whole of what the mode gives up: in
+-- turn, this halts the roll with the leader untouched; all at once, it stops
+-- nothing. The other nodes finish, the worker notifies, and the result is the
+-- operator's problem. Shipped, sge_worker.md section 5.
+--
+-- Read with the two payoffs the serial roll is chosen for. The first - every
+-- node not currently migrating is up and serving - is gone here by design:
+-- every node takes the DDL locks together. The second - a failure halts with
+-- a KNOWN number of nodes migrated - is gone too, and that is what makes
+-- recovery harder rather than merely slower.
+
+create table sw_block (x int);

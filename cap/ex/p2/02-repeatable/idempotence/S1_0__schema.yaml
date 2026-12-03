@@ -1,0 +1,31 @@
+# 02-repeatable: two tables, so that an unsafe repeatable can be unsafe in
+# both of the ways it can be unsafe.
+#
+#   setting  has a primary key, so a second insert of the same key FAILS.
+#   audit    has none, so a second insert SUCCEEDS and the data is wrong.
+#
+# The second is the dangerous one, and the one no check anywhere catches.
+database:
+  - schema:
+    schemaName: rr_demo
+    tables:
+      - table:
+          tableName: setting
+          description: one row per setting, keyed
+          columns:
+            - column:
+                name: name
+                type: varchar(40)
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: value
+                type: varchar(40)
+      - table:
+          tableName: audit
+          description: no key at all, by design, so a repeat is invisible
+          columns:
+            - column:
+                name: note
+                type: varchar(80)

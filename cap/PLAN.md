@@ -296,8 +296,11 @@ sentence by sentence. The constraints that follow:
 
 ## 3. Shape and size
 
-Five parts. Each part is **~500 K of prose minimum** - that is roughly 80,000
-words, 300+ printed pages, per part - and 500 K is a floor, not a ceiling.
+Five parts. Each part aims at **~500 K of prose** - that is roughly 80,000
+words, 300+ printed pages, per part. This is a **soft target**: it describes the
+intended shape of a part, not a floor and not a gate. A part that comes in under
+it needs no exception, no ruling and no remedial plan. A chapter is the right
+length when its sources carry it.
 Chapters are the unit of work: **~30-35 K each, ~5,000 words**, which puts
 14-18 chapters in most parts. Part 1 runs longer - **30 chapters**, because it
 carries the book's argument and its definitions of C, A and P as well as the
@@ -321,7 +324,7 @@ is the expected ratio for a faithful chapter.
 cap/
   README.md            front page: annotation, how to read it, part index   (step 1)
   PLAN.md              this document                                         (step 1)
-  SIZE.md              what the four unwritten parts come to, measured       (step 1)
+  SIZE.md              what Parts 2 to 5 come to, measured                   (step 1)
   VERIFY.md            the queue of evidence tags that are not settled       (step 2)
   part1.md .. part5.md generated index: a list of links to the part's chapters (step 2)
   book.md              generated: the whole book joined, for conversion       (step 2)
@@ -381,7 +384,7 @@ Writing happens in `pN/NN-slug.md`, and everything else is **generated**:
   than discovered halfway through. **Step 2 consumes it**, as the `## Figures`
   block is consumed by step 4.
 - `pN/00_outline.md` - the **part's** step 1: the projected total against the §3
-  floor, the chapters whose sources cannot fill them, the sections two chapters
+  target, the chapters whose sources cannot fill them, the sections two chapters
   both claim, and what in the author's verbatim outline no chapter carries.
   `SIZE.md` is the four of these read together.
 - `book.md` - the whole book **joined** into one document: generated contents,
@@ -721,7 +724,7 @@ of getting it wrong is the seven-fold spread in chapter 03's table.
 they argue rather than document, and padding an argument shows; the eighteen
 mechanism chapters stay at ~30-35 K, and chapter 30 closes at ~15-20 K because
 it restates rather than establishes. That puts Part 1 at **~840 K characters**,
-well over the 500 K floor. Examples: ~78. Figures: ~37.
+well over the 500 K target. Examples: ~78. Figures: ~37.
 
 Chapters 02 to 11 are the only chapters in the book that may lead with a
 position rather than a measurement. R2 still applies to every number inside
@@ -786,18 +789,18 @@ listed and the repository does not have.
 
 | # | Chapter | Thesis | Main sources |
 |---|---|---|---|
-| 01 | Why schema is the hard part of high availability | **Contract corrected 2026-12-01, against the sources.** It read "a multi-writer cluster whose nodes disagree about what a column means has no consistency to defend", and that overstates the shipped system. The S0 schema gate compares columns and the primary key before any checksum and holds a drifted table out of comparison and repair, on a three-valued verdict in which `Unknown` explicitly does not block - a gate failing closed would stop recon cluster-wide on every leader restart. It does not refuse writes: `32_schema_change.sh` rolls a change under writes and its per-node counters assert that no row ends up blocked, and `86_schema_block.sh` asserts that an undrifted table beside the drifted one is not held. So what a disagreeing cluster loses is the machinery that would notice divergence, not its data path. The chapter settles the narrower claim - **the consistency check stops** - and says in one sentence that the stronger form is the author's position rather than a description of what is built. The window in which nodes disagree cannot be removed, only shortened, and no source states its length. | `sge_worker.md` §§0, 6; `topology-todo.md` §1.4; topology `32_schema_change.sh`, `86_schema_block.sh` |
-| 02 | The industry standard, and what is kept | Flyway and Liquibase: the model that works, the JVM that does not have to come with it | `sge/README.md`, dbinvent.com/rdbm comparison |
-| 03 | Versioned, immutable, repeatable | the script types, their execution order, and history by checksum per environment | `sge/README.md` §§Usage, Schema files |
-| 04 | Non-versioned schema control | the declarative YAML schema: one file, no changeset chain, no version required | `sge/README.md`, `schema_guard_tokio` |
-| 05 | What the generator will not do | no `DROP`; absent means unchanged; the primary-key bug that proved the rule | `sge_worker.md`, *Where Rows Live* Part 09 |
-| 06 | Mixing declarative and imperative | the practices that keep a hybrid schema reviewable | `sge/README.md` §sql-and-yaml, examples |
-| 07 | Table templates and custom SQL in a schema | templates, and the escape hatch that keeps `psql` features reachable | `tpl2.md`, `sge/README.md` |
-| 08 | Dictionaries and built-in ETL | CSV with the schema, and when ETL belongs in migration at all | `sge/examples/{etl,s1etl,s2etl,s3etl}` |
-| 09 | Dump, compare, reverse engineer | YAML snapshots, cross-environment comparison, and the catalog limits that bound it | `sge/README.md` §§snapshot, Checks |
-| 10 | Where scripts come from | git, zip or HTTP archive, signed package; the commit recorded; credentials by `*_secret` reference, never in the row | `sge_worker.md` §3, `sge/README.md` §§Git, zip |
-| 11 | Dry run, plan, approval | the double check, and the CI that runs it | `sge/README.md` §GitHub Actions, `sge_worker.md` §§4, 12 |
-| 12 | Backward compatibility: the rule that matters | expand and contract, what breaks, and writes to a table while it is changing | `sge_worker.md` §6 |
+| 01 | The industry standard, and what is kept | Flyway and Liquibase: the model that works, the JVM that does not have to come with it | `sge/README.md`, dbinvent.com/rdbm comparison |
+| 02 | Versioned, immutable, repeatable | the script types, their execution order, and history by checksum per environment | `sge/README.md` §§Usage, Schema files |
+| 03 | Non-versioned schema control | the declarative YAML schema: one file, no changeset chain, no version required | `sge/README.md`, `schema_guard_tokio` |
+| 04 | What the generator will not do | no `DROP`; absent means unchanged; the primary-key bug that proved the rule | `sge_worker.md`, *Where Rows Live* Part 09 |
+| 05 | Mixing declarative and imperative | the practices that keep a hybrid schema reviewable | `sge/README.md` §sql-and-yaml, examples |
+| 06 | Table templates and custom SQL in a schema | templates, and the escape hatch that keeps `psql` features reachable | `tpl2.md`, `sge/README.md` |
+| 07 | Dictionaries and built-in ETL | CSV with the schema, and when ETL belongs in migration at all | `sge/examples/{etl,s1etl,s2etl,s3etl}` |
+| 08 | Dump, compare, reverse engineer | YAML snapshots, cross-environment comparison, and the catalog limits that bound it | `sge/README.md` §§snapshot, Checks |
+| 09 | Where scripts come from | git, zip or HTTP archive, signed package; the commit recorded; credentials by `*_secret` reference, never in the row | `sge_worker.md` §3, `sge/README.md` §§Git, zip |
+| 10 | Dry run, plan, approval | the double check, and the CI that runs it | `sge/README.md` §GitHub Actions, `sge_worker.md` §§4, 12 |
+| 11 | Backward compatibility: the rule that matters | expand and contract, what breaks, and writes to a table while it is changing | `sge_worker.md` §6 |
+| 12 | Why schema is the hard part of high availability | **Contract corrected 2026-12-01, against the sources.** It read "a multi-writer cluster whose nodes disagree about what a column means has no consistency to defend", and that overstates the shipped system. The S0 schema gate compares columns and the primary key before any checksum and holds a drifted table out of comparison and repair, on a three-valued verdict in which `Unknown` explicitly does not block - a gate failing closed would stop recon cluster-wide on every leader restart. It does not refuse writes: `32_schema_change.sh` rolls a change under writes and its per-node counters assert that no row ends up blocked, and `86_schema_block.sh` asserts that an undrifted table beside the drifted one is not held. So what a disagreeing cluster loses is the machinery that would notice divergence, not its data path. The chapter settles the narrower claim - **the consistency check stops** - and says in one sentence that the stronger form is the author's position rather than a description of what is built. The window in which nodes disagree cannot be removed, only shortened, and no source states its length. | `sge_worker.md` §§0, 6; `topology-todo.md` §1.4; topology `32_schema_change.sh`, `86_schema_block.sh` |
 | 13 | Rolling across the cluster | `sg_history` as the operator interface: a request row, one child row per node, the leader expands, the scheduler executes | `sge_worker.md` §5 |
 | 14 | Checking state, and recovering a halted roll | plan, snapshot and dump compared across every node | `sge_worker.md` §§7, 8 |
 | 15 | Server functions and schema version requirements | how `rppd` functions declare what schema they need, and what refuses a mismatch | `rppd/README.md` §What a function requires, `sge_worker.md` |
@@ -916,7 +919,7 @@ paragraph, chapter by chapter. R4 applies throughout.
 changed substantially once the no-code work finishes**, so the fourteen rows
 below are the current reading and not a contract. Nothing in the book should
 lean on Part 5's chapter list, and the part's size verdict in
-`p5/00_outline.md` - it is the furthest of the four from the §3 floor - is
+`p5/00_outline.md` - it is the furthest of the four from the §3 target - is
 provisional for the same reason: the subject is still being built, and the
 chapters that exist to describe it cannot be settled ahead of it. Step 2 does
 not start here until the no-code work is done.

@@ -154,7 +154,7 @@ chapter this size.
     failure behaviour; and no source says what happens to a function already
     running when a roll changes its table underneath it. Pillar 19 is dropped
     here under `p2/00_outline.md`'s ruling that 2.17 owns it as status and
-    2.12 as the rule's limit.
+    2.11 as the rule's limit.
 
 14. **What follows**
     Chapter 16 takes one declaration to PostgreSQL, MySQL and SQLite and
@@ -261,7 +261,7 @@ I did not take article 03's version-and-ticket comment convention or its
 checksum-wipe re-deploy, which `00_rollout.md` hands to the reserved
 compatibility and incompatibility chapters; and the article supplies no
 mechanism, so the chapter's verdict is unchanged - still thin at ~19.5 K, and
-`00_outline.md`'s recommendation to fold it into 2.12 still stands.
+`00_outline.md`'s recommendation to fold it into 2.11 still stands.
 
 ## The Russian titles
 

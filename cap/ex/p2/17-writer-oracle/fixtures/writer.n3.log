@@ -1,0 +1,12 @@
+1796011201 1 OK 
+1796011202 2 OK 
+1796011203 3 OK 
+1796011204 4 OK 
+1796011205 5 ERR ERROR:  duplicate key value violates unique constraint "mig_seq_pkey"
+1796011206 6 OK 
+1796011207 7 OK 
+1796011208 8 OK 
+1796011209 9 NOC psql: error: connection to server at 127.0.0.1 port 5432 failed
+1796011210 10 OK 
+1796011211 11 OK 
+1796011212 12 OK 

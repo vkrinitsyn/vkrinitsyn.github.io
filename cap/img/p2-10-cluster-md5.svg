@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What a node's plan is compared on, three exclusions, and the two definitions that failed first</title>
+  <desc id="de">Three nested regions hold one node's answer. The outermost is the text kept on that
+    node, which has all of it. Within it is the digest. Innermost are the md5's inputs: the plan's
+    statements, what each script does to the schema on this node's database, and what could not be
+    read. Three items sit outside the innermost region with their reasons: the DML row counts,
+    because under writes no two nodes count the same and a count of zero drops its line from the
+    digest; the plan's title, which names a host; and the folder a script was read from. On the
+    right, what a reviewer gets: one row per distinct md5 in the check groups view, with its nodes,
+    whether it is the reference that most nodes have, and a texts count that can be greater than
+    one, plus a diff minus u of each group against the reference. Along the bottom, the two
+    definitions that failed first: the statements alone, under which a node where a versioned script
+    does something else read as the same, with the include line named as the cause; and the
+    statements plus the whole digest, under which differing row counts raised a false alarm on any
+    table under writes.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .code { font-size: 9px; }
+    .item { font-size: 10px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .r1   { fill: var(--rest); stroke: var(--rule); stroke-width: 1.2; }
+    .r2   { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .r3   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .ex   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.1; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .fail { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .l    { stroke: var(--warn); stroke-width: 1.3; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="20">COMPARING PLANS BETWEEN NODES NEEDS A DEFINITION OF SAME - AND THIS ONE WAS GOT WRONG TWICE</text>
+
+  <rect class="r1" x="16" y="30" width="276" height="188" rx="3"/>
+  <text class="item" x="26" y="46">the text kept on the node</text>
+  <text class="note" x="188" y="46">has all of it</text>
+
+  <rect class="r2" x="30" y="54" width="248" height="150" rx="3"/>
+  <text class="item" x="40" y="70">the digest</text>
+
+  <rect class="r3" x="44" y="78" width="220" height="118" rx="3"/>
+  <text class="hd"   x="54" y="94">WHAT THE md5 IS TAKEN FROM</text>
+  <text class="item" x="54" y="112">the plan's statements</text>
+  <text class="item" x="54" y="132">what each script does to the</text>
+  <text class="item" x="54" y="146">schema on this node's database</text>
+  <text class="item" x="54" y="166">what could not be read</text>
+  <text class="note" x="54" y="186">and nothing else</text>
+
+  <text class="hd" x="304" y="46">LEFT OUT OF THE md5, KEPT IN THE TEXT</text>
+
+  <rect class="ex" x="304" y="54" width="168" height="54" rx="2"/>
+  <text class="item" x="312" y="70">the DML row counts</text>
+  <text class="note" x="312" y="84">under writes no two nodes count</text>
+  <text class="note" x="312" y="96">the same, and a count of 0 drops its line</text>
+
+  <rect class="ex" x="304" y="114" width="168" height="40" rx="2"/>
+  <text class="item" x="312" y="130">the plan's title</text>
+  <text class="note" x="312" y="145">it names a host</text>
+
+  <rect class="ex" x="304" y="160" width="168" height="40" rx="2"/>
+  <text class="item" x="312" y="176">the folder a script</text>
+  <text class="item" x="312" y="190">was read from</text>
+
+  <path class="l" d="M302 80 H286 V120" marker-end="url(#aw)"/>
+  <path class="l" d="M302 134 H290" marker-end="url(#aw)"/>
+  <path class="l" d="M302 180 H286 V160" marker-end="url(#aw)"/>
+
+  <rect class="pan" x="484" y="30" width="220" height="188" rx="3"/>
+  <text class="hd" x="494" y="46">WHAT A REVIEWER GETS</text>
+  <text class="code mono" x="494" y="60">&lt;history&gt;_check_groups</text>
+  <path class="sp" d="M494 68 H694"/>
+  <text class="hd"        x="494" y="82">md5</text>
+  <text class="hd"        x="566" y="82">NODES</text>
+  <text class="hd"        x="632" y="82">REF</text>
+  <text class="hd"        x="664" y="82">TEXTS</text>
+  <text class="code mono" x="494" y="100">3fa9c1e0</text>
+  <text class="code mono" x="566" y="100">n1, n2</text>
+  <text class="code mono" x="632" y="100">yes</text>
+  <text class="code mono" x="672" y="100">2</text>
+  <text class="code mono" x="494" y="116">7b02de41</text>
+  <text class="code mono" x="566" y="116">n3</text>
+  <text class="code mono" x="632" y="116">no</text>
+  <text class="code mono" x="672" y="116">1</text>
+  <path class="sp" d="M494 124 H694"/>
+  <text class="note" x="494" y="140">one group per distinct md5; the reference</text>
+  <text class="note" x="494" y="152">is the one most nodes have, and texts</text>
+  <text class="note" x="494" y="164">above 1 says the texts differ in their</text>
+  <text class="note" x="494" y="176">row counts alone</text>
+  <text class="code mono" x="494" y="196">diff -u  group vs the reference</text>
+  <text class="note" x="494" y="210">and a plan that differs is approved as it is</text>
+
+  <text class="hd" x="16" y="244">THE TWO DEFINITIONS THAT FAILED FIRST - REVIEWED AWAY ON 2026-11-07</text>
+
+  <rect class="fail" x="16" y="252" width="340" height="104" rx="3"/>
+  <text class="item mono" x="26" y="270">1  the statements alone</text>
+  <text class="note"      x="26" y="286">A node on which a versioned script does something</text>
+  <text class="note"      x="26" y="298">else read as the same, because all the statements</text>
+  <text class="note"      x="26" y="310">hold of it is its name:</text>
+  <text class="code mono" x="26" y="328">\i [./sql]V1_1__a.sql</text>
+  <text class="note"      x="26" y="346">the include line, doing exactly the damage it promises</text>
+
+  <rect class="fail" x="364" y="252" width="340" height="104" rx="3"/>
+  <text class="item mono" x="374" y="270">2  the statements plus the whole digest</text>
+  <text class="note"      x="374" y="286">A differing row count read as a schema difference,</text>
+  <text class="note"      x="374" y="298">so any table under writes raised a false alarm:</text>
+  <text class="note"      x="374" y="310">a plan counts rows in the database as it is now,</text>
+  <text class="note"      x="374" y="322">and no two nodes are at the same moment.</text>
+  <text class="note"      x="374" y="346">The suite asserts each half of what survived.</text>
+
+  <text class="note" x="360" y="378" text-anchor="middle">A table with a different row count on every node still makes one plan; a node whose database makes the script do otherwise is named.</text>
+</svg>

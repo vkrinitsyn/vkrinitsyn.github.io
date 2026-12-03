@@ -1,0 +1,17 @@
+# the scan reads: version 1.0, a schema declaration.
+# An S file is parsed by schema_guard. A file without a top-level `database`
+# list parses and is then ignored, so this one has the smallest real list
+# there is.
+database:
+  - schema:
+    schemaName: names_demo
+    tables:
+      - table:
+          tableName: demo
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false

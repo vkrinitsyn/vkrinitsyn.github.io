@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The loader's two column groups, and the four names that are in neither</title>
+  <desc id="de">The select rppd builds, laid out as two groups of columns. The first group is
+    ten columns read always, drawn solid: id, code, checksum, schema_table, topic, queue,
+    cleanup_logs_min, priority, fn_logging and verbose_debug. The second is seventeen columns read
+    where the table has them, drawn tinted, each with the default it is replaced by where it does
+    not - secret_names becomes null::text, runtime becomes 'CPython', test_level becomes
+    null::int, and so on - with the reason above them: an install made by the extension's
+    CREATE-only script, or by hand, may lack a column, and a select naming a missing one would
+    load no function at all. Below both groups, inside a dashed outline that marks them as outside
+    the select and outside the row the loader builds, stand four names with one line each:
+    min_schema_version, schema_git_tag and required_version, which are the declaration, and error,
+    which is where the design says a refusal's reason goes. The four have no slot to sit in, which
+    is why the contract has no code behind it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 8px; fill: var(--ink3); font-weight: 650; letter-spacing: .06em; }
+    .c    { font-size: 8.5px; }
+    .s    { font-size: 7.5px; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .dim  { font-size: 7.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .bxs  { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
+    .ins  { font-size: 8.5px; fill: var(--onaccent); font-weight: 600; }
+    .bxo  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .out  { fill: none; stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+
+  <text class="hd" x="24" y="20">ALWAYS READ - TEN COLUMNS, THE SELECT NAMES THEM OUTRIGHT</text>
+
+  <rect class="bxs" x="24"  y="28" width="128" height="24"/>
+  <rect class="bxs" x="160" y="28" width="128" height="24"/>
+  <rect class="bxs" x="296" y="28" width="128" height="24"/>
+  <rect class="bxs" x="432" y="28" width="128" height="24"/>
+  <rect class="bxs" x="568" y="28" width="128" height="24"/>
+  <text class="ins mono" x="32"  y="44">id</text>
+  <text class="ins mono" x="168" y="44">code</text>
+  <text class="ins mono" x="304" y="44">checksum</text>
+  <text class="ins mono" x="440" y="44">schema_table</text>
+  <text class="ins mono" x="576" y="44">topic</text>
+
+  <rect class="bxs" x="24"  y="56" width="128" height="24"/>
+  <rect class="bxs" x="160" y="56" width="128" height="24"/>
+  <rect class="bxs" x="296" y="56" width="128" height="24"/>
+  <rect class="bxs" x="432" y="56" width="128" height="24"/>
+  <rect class="bxs" x="568" y="56" width="128" height="24"/>
+  <text class="ins mono" x="32"  y="72">queue</text>
+  <text class="ins mono" x="168" y="72">cleanup_logs_min</text>
+  <text class="ins mono" x="304" y="72">priority</text>
+  <text class="ins mono" x="440" y="72">fn_logging</text>
+  <text class="ins mono" x="576" y="72">verbose_debug</text>
+
+  <text class="hd"  x="24" y="98">READ WHERE THE TABLE HAS IT - SEVENTEEN, EACH WITH THE DEFAULT IT BECOMES</text>
+  <text class="sub" x="24" y="111">an install made by the extension's CREATE-only script, or by hand, may lack a column -</text>
+  <text class="sub" x="24" y="122">and a select naming a missing one would load no function at all</text>
+
+  <rect class="bxo" x="24"  y="128" width="128" height="26"/>
+  <rect class="bxo" x="160" y="128" width="128" height="26"/>
+  <rect class="bxo" x="296" y="128" width="128" height="26"/>
+  <rect class="bxo" x="432" y="128" width="128" height="26"/>
+  <rect class="bxo" x="568" y="128" width="128" height="26"/>
+  <text class="s mono" x="30"  y="139">secret_names</text>
+  <text class="dim"    x="30"  y="150">null::text</text>
+  <text class="s mono" x="166" y="139">breaker_fails</text>
+  <text class="dim"    x="166" y="150">0</text>
+  <text class="s mono" x="302" y="139">breaker_slow_ms</text>
+  <text class="dim"    x="302" y="150">0</text>
+  <text class="s mono" x="438" y="139">breaker_open_sec</text>
+  <text class="dim"    x="438" y="150">30</text>
+  <text class="s mono" x="574" y="139">breaker_open_max_sec</text>
+  <text class="dim"    x="574" y="150">900</text>
+
+  <rect class="bxo" x="24"  y="158" width="128" height="26"/>
+  <rect class="bxo" x="160" y="158" width="128" height="26"/>
+  <rect class="bxo" x="296" y="158" width="128" height="26"/>
+  <rect class="bxo" x="432" y="158" width="128" height="26"/>
+  <rect class="bxo" x="568" y="158" width="128" height="26"/>
+  <text class="s mono" x="30"  y="169">max_attempts</text>
+  <text class="dim"    x="30"  y="180">0</text>
+  <text class="s mono" x="166" y="169">notify_q</text>
+  <text class="dim"    x="166" y="180">null::varchar</text>
+  <text class="s mono" x="302" y="169">dlq</text>
+  <text class="dim"    x="302" y="180">null::varchar</text>
+  <text class="s mono" x="438" y="169">max_parallel</text>
+  <text class="dim"    x="438" y="180">0</text>
+  <text class="s mono" x="574" y="169">min_parallel</text>
+  <text class="dim"    x="574" y="180">1</text>
+
+  <rect class="bxo" x="24"  y="188" width="128" height="26"/>
+  <rect class="bxo" x="160" y="188" width="128" height="26"/>
+  <rect class="bxo" x="296" y="188" width="128" height="26"/>
+  <rect class="bxo" x="432" y="188" width="128" height="26"/>
+  <rect class="bxo" x="568" y="188" width="128" height="26"/>
+  <text class="s mono" x="30"  y="199">target_ms</text>
+  <text class="dim"    x="30"  y="210">0</text>
+  <text class="s mono" x="166" y="199">rate_per_sec</text>
+  <text class="dim"    x="166" y="210">0</text>
+  <text class="s mono" x="302" y="199">burst</text>
+  <text class="dim"    x="302" y="210">1</text>
+  <text class="s mono" x="438" y="199">max_backlog</text>
+  <text class="dim"    x="438" y="210">0</text>
+  <text class="s mono" x="574" y="199">runtime</text>
+  <text class="dim"    x="574" y="210">'CPython'</text>
+
+  <rect class="bxo" x="24"  y="218" width="128" height="26"/>
+  <rect class="bxo" x="160" y="218" width="128" height="26"/>
+  <text class="s mono" x="30"  y="229">test_level</text>
+  <text class="dim"    x="30"  y="240">null::int</text>
+  <text class="s mono" x="166" y="229">test_timestamp</text>
+  <text class="dim"    x="166" y="240">null::timestamptz</text>
+  <text class="sub"    x="302" y="235">both test columns, or no test at all</text>
+
+  <text class="hd" x="24" y="268">IN NEITHER GROUP - AND IN NO FIELD OF THE ROW THE LOADER BUILDS</text>
+
+  <rect class="out" x="18" y="274" width="684" height="62" rx="6"/>
+
+  <rect class="bxw" x="24"  y="280" width="164" height="50"/>
+  <text class="s mono" x="30" y="293">min_schema_version</text>
+  <text class="s"      x="30" y="306">the lowest version the</text>
+  <text class="s"      x="30" y="316">body runs against</text>
+  <text class="tag"    x="30" y="327">design</text>
+
+  <rect class="bxw" x="196" y="280" width="164" height="50"/>
+  <text class="s mono" x="202" y="293">schema_git_tag</text>
+  <text class="s"      x="202" y="306">the exact revision it</text>
+  <text class="s"      x="202" y="316">was written against</text>
+  <text class="tag"    x="202" y="327">design</text>
+
+  <rect class="bxw" x="368" y="280" width="164" height="50"/>
+  <text class="s mono" x="374" y="293">required_version</text>
+  <text class="s"      x="374" y="306">which of the two a</text>
+  <text class="s"      x="374" y="316">deploy must meet</text>
+  <text class="tag"    x="374" y="327">design</text>
+
+  <rect class="bxw" x="540" y="280" width="164" height="50"/>
+  <text class="s mono" x="546" y="293">error</text>
+  <text class="s"      x="546" y="306">where the design says a</text>
+  <text class="s"      x="546" y="316">refusal's reason goes</text>
+  <text class="tag"    x="546" y="327">written by rppd, selected by nothing</text>
+
+  <text class="note" x="360" y="354" text-anchor="middle">Shipped: SELECT_FN, OPTIONAL_FN_COLUMNS and select_fn in rd_fn.rs. The absence is structural - the four names have no slot.</text>
+</svg>

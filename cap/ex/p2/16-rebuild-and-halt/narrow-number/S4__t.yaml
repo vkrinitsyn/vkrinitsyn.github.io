@@ -1,0 +1,33 @@
+# Step 3b: the same table with `total` narrowed, numeric(12,2) to numeric(6,2). Run after
+# change/, against the same database.
+#
+# This one is refused on both targets, because the mapping keeps a numeric's precision and
+# scale on each - decimal(12,2) on MySQL, numeric(12,2) on SQLite - so both engines can
+# see the reduction. The pair with narrow-string/ is the finding: which narrowings survive
+# the boundary to be refused depends on whether the target's type kept the number.
+database:
+  - schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(80)
+                constraint:
+                  nullable: false
+            - column:
+                name: total
+                type: numeric(6,2)
+            - column:
+                name: active
+                type: bool
+                defaultValue: "false"
+            - column:
+                name: note
+                type: text

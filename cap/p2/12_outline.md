@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.12 Backward compatibility: the rule that matters - the outline
+# 2.12 Why schema is the hard part of high availability - the outline
 
 *Not book content.* Step 1 for this chapter, kept beside it and linked from
 nowhere: the sections the named sources actually support, what each one
@@ -10,384 +10,279 @@ settles and which file carries it. The stub carries the titles and the size;
 this is the reasoning under them, and the gaps are named here rather than
 discovered halfway through writing. Step 2 consumes it.
 
-Projected 26 K characters across 15 sections; the sources carry the chapter.
+Projected 24 K characters across 14 sections; the sources carry the chapter.
 
 ## The sections
 
-1. **The mixed window is the mechanism, not a transient**
-   Unchanged from step 1: while node 3 of 6 migrates three nodes have the new
-   schema and three the old and both serve traffic, there is no window in
-   which this is untrue, and it is structural because DDL deliberately does
-   not travel the row-replication path (yt-cluster/sge_worker.md §0, §1 'Is
-   not: replication of DDL', §6 opening) - with the all-at-once mode
-   compressed to one sentence here and handed to 2.13 as 00_outline directs,
-   since it shortens the interval and leaves the mixed schema intact
-   (yt-cluster/sge_worker.md §5 'All at once', release note 1.20.10).
+1. **A rolling migration means the cluster serves two schemas at once**
+   Settles the part's premise in its strongest form: while node 3 of 6
+   migrates, three nodes have the new schema, three the old, and application
+   traffic is served by both; there is no window in which this is untrue and
+   shortening it does not make it safe - yt-cluster/sge_worker.md §0 ("The one
+   rule") and the opening of §6.
 
-2. **Two ways to be safe, and there is no third**
-   The two categories as before - (1) backward compatible: nullable column,
-   new table/index/view, widened type, optional function parameter, and this
-   should be the overwhelming majority; (2) schema-adaptive code deployed
-   before the migration, never with it (yt-cluster/sge_worker.md §6 (1) and
-   (2); sge/README.md §YT Cluster) - now opening with the provenance clause
-   the new material supplies: the same rule, in the same words, with 'widening
-   a string or a number is quite OK', is the author's position for a single
-   database with no cluster and no replication in
-   cap/p4old/04-from-pet-project-to-production.md §'Backward compatible', so
-   the rule is older than the replication constraint that now enforces it
-   rather than something the strict no-drop decision of 2026-10-12 invented
-   (design position, undated).
+2. **DDL does not travel on the replication path, and must not**
+   Settles why Part 1's write path cannot be borrowed: replication carries row
+   changes between nodes that already agree on a schema, and a DDL statement
+   pushed down that path arrives as data, not as structure - so a migration is
+   a second distributed protocol rather than a cluster write.
+   yt-cluster/sge_worker.md §1 ("Is not"), restated in the header of
+   yt-cluster-tests/topology/32_schema_change.sh.
 
-3. **Five changes break both halves of the cluster - and a sixth breaks a data
-   file instead**
-   The five asserted breaking shapes unchanged (dropping a column still read,
-   renaming a column or table in place, NOT NULL without a default, narrowing
-   a type or tightening a constraint, changing a function signature in place)
-   with the symmetry that makes it a rule - such a change breaks the
-   un-migrated nodes and equally the migrated ones (yt-cluster/sge_worker.md
-   §6 'What breaks'; sge/README.md; the mechanical mirror of the widening rule
-   is schema_guard/agent.md's 'type narrowed or incompatible - refused unless
-   with_size_cut') - plus one new paragraph the list did not contain: changing
-   a column's nullability silently changes what an already-shipped CSV means,
-   because under NOT NULL→NULL the word NULL begins loading as SQL NULL and
-   under NULL→NOT NULL the same word loads as the three-character string
-   (cap/p4old/07-etl-extract-transform-load.md §1.1), which holds in the
-   current build since escapability is computed per column from the live
-   catalog and the YAML at load time and unesc_null runs only for a nullable
-   text/char column (sge/src/dbm_etl.rs:744-787, :993-994, :120, :136), and
-   since a D row is keyed by file name and gated on its checksum an unchanged
-   file is not re-loaded, so nodes that loaded either side of the flip keep
-   different values (sge/src/dbm_log.rs:155, :484-485 - derived; the column
-   reference and the ETL rules are 2.08's, pointed to, not restated).
+3. **A roll is a row, a worker, and one ordinary sge run per node**
+   Settles the shape of the answer in one page, so the rest of the chapter can
+   argue about consequences: a yt:roll row in sge_history wakes the origin's
+   ytserv, the cluster worker chooses the next node over gRPC, followers go
+   before the leader, serially, and each node applies to its own database with
+   an ordinary sge run keeping only its own history rows; scripts travel as a
+   zip or folder carried from the origin, or as one git commit cloned per node
+   - yt-cluster/sge_worker.md §1 and §5. Mechanism detail is ch13's.
 
-4. **The classification is a human obligation, and the tool says so**
-   Unchanged: sge cannot detect the category because whether a column is still
-   read is a fact about application code, the unattended-operator invariant is
-   to refuse rather than assume and to state the classification in the report
-   before the roll, and marking the non-compatible statements in the plan
-   digest is listed as later work, not built (yt-cluster/sge_worker.md §6, §9
-   invariant 4 and 'Before a roll', §12 gap 7 and 'Later').
+4. **Backward compatible is a statement about reading; replication is
+   stricter**
+   Settles the fact that makes a cluster different from a single database: a
+   member never drops a column it does not have (decided 2026-10-12), so once
+   a node has the new column a write there names a column the unmigrated
+   members lack, they refuse it, and the write fails (party short / no
+   response from any nodes); writes originated on not-yet-migrated nodes
+   commit and replicate fine, a failed write leaves nothing behind on any
+   node, and nothing fails once every node has the change -
+   yt-cluster/sge_worker.md §6 "Writes to the changing table, while it rolls",
+   asserted as S2 in yt-cluster-tests/topology/32_schema_change.sh.
 
-5. **Expand and contract: three rolls, each one safe alone**
-   Unchanged: expand (add the new column alongside the old - compatible),
-   deploy code (write both, read new with fallback to old, backfill), contract
-   (drop the old once nothing reads it - compatible because by then it is
-   genuinely unused), and a rename is expand/contract with a copy in the
-   middle, never a rename (yt-cluster/sge_worker.md §6 'Expand / contract').
+5. **Two categories are safe; the third breaks both halves of the cluster**
+   Settles the classification every rolled migration must fall into: (1)
+   backward compatible - a nullable column, a new table, index or view, a
+   widened type, an optional function parameter; (2) schema-adaptive code,
+   deployed before the migration and never with it; anything else - dropping a
+   column still read, renaming in place, NOT NULL without a default, narrowing
+   a type or tightening a constraint, changing a function signature - breaks
+   the nodes that have not migrated and equally the ones that have -
+   yt-cluster/sge_worker.md §6 and "What breaks".
 
-6. **The contract step is an explicit script, never a declaration**
-   Unchanged: the drop is always a versioned V…sql and never a YAML schema
-   because SchemaGuard's YAML only adds and amends, and the schema gate holds
-   a column one node still has out of comparison until the drop has rolled
-   everywhere (yt-cluster/sge_worker.md §6 item 3; sge/README.md §Schema files
-   and the deploy-by-definition restriction notice, which also fixes what YAML
-   will not express - constraints on existing columns, FKs only as SQL; the
-   no-DROP rule itself is 2.05's and is cited).
+6. **The tool cannot classify your migration, because the question is about
+   code**
+   Settles where the obligation sits: whether a column is still read is a fact
+   about application code, not about the database, so sge cannot detect an
+   unsafe change and the classification has to be stated by a human or an
+   agent before the roll starts - yt-cluster/sge_worker.md §6 ("sge cannot
+   detect this for you"), §9 invariant 4 and its reporting rule, and §12 gap
+   7, which records that the review path has no classification step either.
 
-7. **Backward compatible is about reading; replication is stricter**
-   Unchanged in substance - a row carries every column of the node it was
-   written on and a member never drops a column it does not have (decided
-   2026-10-12, strict), so a write on a migrated node reaches members lacking
-   the column as a statement naming an unknown column and fails (`party short`
-   / `no response from any nodes`), writes on un-migrated nodes commit, a
-   failed write leaves nothing behind anywhere and nothing fails once every
-   node has the change (yt-cluster/sge_worker.md §6 'Writes to the changing
-   table, while it rolls'; release note 1.18.86 §Changed;
-   topology/32_schema_change.sh header S2) - with two additions: the
-   operator's third option from the new material, a read-only maintenance mode
-   entered without closing the application or its connections, beside pausing
-   writes and letting the application retry
-   (cap/p4old/06-migrating-from-flyway-and-liquibase.md §'Правильный CI/CD' -
-   design position), and a one-clause cross-reference to the schema gate,
-   whose mechanics this chapter hands over (Part 1 ch. 23, 2.14, and the YTT
-   compatibility chapters).
+7. **Expand and contract is three rolls, and a rename is never a rename**
+   Settles the standard way out and the one rule it carries: add alongside,
+   deploy code that writes both and reads new-with-fallback then backfill,
+   drop the old column once nothing reads it - and the contract step is always
+   an explicit V…sql script, never a YAML schema, because SchemaGuard YAML
+   only adds and amends and the schema gate holds a column one node still has
+   out of comparison until the drop has rolled everywhere -
+   yt-cluster/sge_worker.md §6 "Expand / contract". The long version is ch12.
 
-8. **The column the extension kept counting**
-   Unchanged: the release that decided the strict no-drop rule also fixed its
-   mirror-image defect in the extension - after ALTER TABLE … DROP COLUMN it
-   still counted the dropped column in the rows it sent, and inserts, updates
-   and deletes now skip it - so the contract step was the dangerous one in the
-   cluster's own code as well as the application's
-   (yt-cluster-tests/release-notes/1.18.86.md §Fixed, published 2026-10-13,
-   beside §Changed's decision of 2026-10-12).
+8. **A table whose nodes disagree is held out of comparison, and that is the
+   consistency you lose**
+   Settles the thesis in the only form the sources support: the shipped S0
+   schema gate compares columns and the primary key before any checksum, so a
+   column skew reports as one schema difference instead of N divergent rows;
+   the verdict is three-valued - Clear, Covered (every differing column
+   already in ignore_col), Differs - with Unknown explicitly not a block,
+   because a gate failing closed would stop recon cluster-wide on every leader
+   restart; yt_info('W') names the table, the differing column and a usable
+   ignore_col suggestion; while the gate holds a table, recon neither compares
+   nor repairs its rows, converging the schema clears the gate on its own, and
+   writes are not refused by it - yt-cluster/rdbm.md §2,
+   yt-cluster/topology-todo.md §1.4 and its S0 row,
+   yt-cluster-tests/topology/86_schema_block.sh assertions 1-5,
+   32_schema_change.sh S3/S5, and cap/p1/23 where the gate was first named.
 
-9. **The deploy order has four slots, not two**
-   The step-1 three-slot section, revised by the new material into the
-   author's own gate with a verification step between each pair - database,
-   verify the database, application, verify the application, argued as 'more
-   safe' alongside less downtime and credentials the application never holds
-   (cap/p4old/06-migrating-from-flyway-and-liquibase.md §'Правильный CI/CD'
-   points 1-3, 5; the two phases with their checks and their typical failures
-   - locks, constraints, uniqueness - in
-   cap/p4old/04-from-pet-project-to-production.md §§'Фаза 1', 'Фаза 2') - over
-   the cluster's own slots, where only a backward-compatible change goes
-   before the application release, schema-adaptive code goes before its
-   migration and never with it, the contract step is its own roll after the
-   application is out, and a failed roll's message stops the release rather
-   than letting it proceed on a half-rolled schema (yt-cluster/sge_worker.md
-   §5 'From an outside CI' steps 1-3 and its closing paragraph, §6 (2)).
-   Design position; the article's checks are single-database.
+9. **The one problem a cluster has that a single database does not: ordering
+   against writes**
+   Settles what the hard part actually is and that it is not solved: a
+   migration landing on the wrong side of a subterm does not corrupt rows, it
+   corrupts their meaning, on some nodes and not others; the cluster has
+   exactly one total order and a schema change belongs in it rather than in a
+   side channel; the current integration does not address this, and the
+   operating instruction is not to roll a schema change under heavy write load
+   on the tables the migration touches - yt-cluster/rdbm.md §3 and
+   yt-cluster/sge_worker.md §10. Status: not built.
 
-10. **Code that ships with the schema: the case where 'before, never with it'
-    is impossible**
-    Wholly new, and the third case of category (2) beside the application
-    release and the rppd function updated by a row (2.15 §9): PL/pgSQL that
-    lives in the database and ships in the same migration run as the schema
-    change, where a trigger function uses the table's context so the schema
-    change and the function change are one unit, and the author's answer is to
-    bind them deliberately in one version - a versioned (R) file rather than
-    one repeatable file edited in place, and 'if you use fields that will
-    appear in 1.1, copy the file under a new name' - with the body marked by
-    version and ticket comment so an operator can read which code version a
-    given database runs, the obligation stated as 'keep backward compatibility
-    in (R)epeatable scripts', which is what the body must satisfy while the
-    roll is mixed and some callers are still on the old release, and the only
-    rollback-like move for a function body being to make the checksum differ
-    so the previous body redeploys, which is impossible if the schema moved
-    without a version number
-    (cap/p4old/03-developing-and-deploying-code-in-the-database.md §§'Код в
-    базе', 'Важно', 'ролбак-лайк' - design position and worked example; the
-    mechanism is cited from 2.03's routing rule, not restated: R runs when its
-    checksum differs, the version is the outer loop and (P)→(S)→(V)→(R) puts
-    the body after the schema inside one version, sge/src/i18n/en_clc.yaml
-    lines 24-34 and §--rr_deploy, sge/examples/sql-and-yaml/R1_0__table.sql).
+10. **Pillar 19 promises more than is wired, and this is where that is said**
+    Settles a contradiction between the product claim and the subsystem's own
+    doc: pillar 19 says each migration is ordered against ordinary writes on
+    every node of the cluster, while sge_worker.md §10 and §11 say that is
+    precisely the part the worker does not do and the part rdbm.md exists to
+    solve - vkrinitsyn.github.io/yt/pillars.md p19 against
+    yt-cluster/sge_worker.md §§10-11. Marketing claim versus stated status,
+    resolved in favour of the doc.
 
-11. **The order is one-way, and the reverse script is the dangerous one**
-    Wholly new, and the forward-only consequence of expand-and-contract stated
-    as a deploy-process rule rather than a schema rule: once the application
-    that needs the column has shipped, reversing the schema does not make the
-    application slow, it breaks it, and the data written into the new column
-    since the roll is destroyed by the reverse script - with the secondary
-    arguments that a reverse script must be tested as thoroughly as the
-    forward one and on production never is, that a manual reverse invites the
-    wrong version number, and that the honest substitute is backup, deploy,
-    restore, practised, plus a regular obfuscated push-back of production into
-    test (cap/p4old/06-migrating-from-flyway-and-liquibase.md §'Сравнение с
-    процессом деплоя';
-    cap/p4old/03-developing-and-deploying-code-in-the-database.md §'Пару слов
-    о Rollback'). Design position, scoped to the rule's one-way order; the
-    Flyway/Liquibase UNDO comparison stays with 2.02, and sge's own limit -
-    transactional rollback inside a script, nothing that reverses an applied
-    version - is cited from sge/README.md.
+11. **Starting a roll takes a database connection, and the history is the only
+    record**
+    Settles the operating surface and its scoping: there is no HTTP way in, a
+    yt:roll row is the whole interface, each node's sge_history holds that
+    node's part only and no node sees another's rows or needs another's
+    credentials, target scopes history per database and environment so
+    promotion is already in the data model, and checksum is what makes a
+    version immutable - yt-cluster/sge_worker.md §§1, 5, 7, 10 and
+    yt-cluster/rdbm.md §1.
 
-12. **What is tested, and the one test that is not in the nightly**
-    Unchanged: 38_sge_worker.sh runs the roll end to end in the nightly with
-    nodes killed, paused and cut off and writes going on beside it, while
-    32_schema_change.sh is the test of this chapter's subject - nine
-    assertions covering writes across the mixed window, the gate reporting and
-    clearing, the new column replicating, an index, a NOT NULL column with a
-    default, and the contract step - and it is held out of the automated run
-    by the owner's call of 2026-10-12 until a TCP spare stops missing rows
-    committed during a roll, run by hand on a running fixture meanwhile
-    (yt-cluster/sge_worker.md §10 'Tested'; topology/32_schema_change.sh
-    header; topology/run_a.sh lines 145-147; topology/README.md line 76).
-    Nothing in the new material is a test, and no article's screenshot is
-    cited as one.
+12. **What the nightly actually proves**
+    Settles the evidence line for the part: 38_sge_worker.sh rolls end to end
+    with the origin killed and the leader taking over, nodes killed, paused,
+    cut off and two down together, writes going on beside it, scripts from a
+    zip, a folder or one git commit; 32_schema_change.sh rolls a change under
+    writes and compares every node's columns, types, nullability, defaults,
+    positions, constraints and named indexes before and after, then an index,
+    a NOT NULL column with a default and the contract step; 86_schema_block.sh
+    covers the gate's five assertions - yt-cluster-tests/topology/README.md
+    rows for 32, 38 and 86, the three scripts themselves, and
+    yt-cluster/sge_worker.md §10 "Tested". Status: tested, in the nightly.
 
-13. **The claim that is ahead of the code**
-    Unchanged: public pillar 19 says each migration is ordered against
-    ordinary writes on every node and the integration's own document says
-    there is no ordering against in-flight DML, a migration landing on the
-    wrong side of a subterm corrupts the meaning of rows on some nodes and not
-    others, and the advice is not to roll under heavy write load on the tables
-    touched (vkrinitsyn.github.io/yt/pillars.md pillar 19 against
-    yt-cluster/sge_worker.md §10 'Not built' and §11; yt-cluster/rdbm.md §3,
-    design only) - stated once here as the rule's limit, with 2.17 owning it
-    as status.
+13. **Where the argument fails**
+    Concedes, from the sources: ytserv shells out to psql and git on every
+    node, which rdbm.md §2 says it must not do, and the local worker needs a
+    thread of its own because that call blocks; the cross-node snapshot
+    compare sees only column names, types and the primary key, so NOT NULL,
+    foreign keys, unique and check constraints, indexes, triggers, functions,
+    views, sequences, grants and policies are where a hand-made change hides;
+    a plan is not tied to the roll that follows it, and a branch that moved in
+    between rolls scripts nobody reviewed; sge_all_at_once deliberately widens
+    the mixed window; two rolls started in the same moment are the operator's
+    to avoid; and nothing undoes an applied version - sge has transactional
+    rollback inside a script, not a down migration - yt-cluster/sge_worker.md
+    §§2, 5 "All at once", 10, 12 gaps 1-3 and 6, yt-cluster/rdbm.md §§2, 6,
+    sge/README.md "Key features".
 
-14. **Where the argument fails**
-    Five concessions now: the ordering gap is the real correctness problem and
-    exists only as analysis; the strict no-drop rule converts a compatible
-    migration into failing writes for the length of the roll with no measured
-    figure for how long; the classification rests on human judgement with no
-    tooling to check it and a contract step reads like any other line in an
-    approved plan; the one test that exercises writes across the window is out
-    of the nightly; and the new concession the articles force - the four-slot
-    gate, the one-way order and the versioned-code answer are the author's
-    design positions, worked on a single database under the product's older
-    name, with nothing in any source showing
-    database-verify-application-verify executed against a rolled cluster
-    (yt-cluster/rdbm.md §3, §6; yt-cluster/sge_worker.md §10, §12 gap 7;
-    topology/run_a.sh; cap/p4old/03, 04, 06).
-
-15. **What follows**
-    The rule hands off to the mechanism, with the two handovers this pass
-    makes stated plainly: chapter 13 for the roll as rows, the order that puts
-    the leader last and the all-at-once mode; 2.14 and Part 1 chapter 23 for
-    the schema gate, whose three-valued verdict and with_size_cut asymmetry go
-    to the two chapters being specified separately on restricting a rollout
-    and on checking node and version compatibility, together with the
-    articles' requirement that application code and database version be
-    checked for compatibility (cap/p4old/06 §'Правильный CI/CD' point 5);
-    chapter 15 for a server function declaring the schema version it requires;
-    2.08 for the data file whose meaning a nullability change moves; 2.02 for
-    the Flyway and Liquibase UNDO comparison; 2.17 for the
-    verified-and-not-built ledger; and Part 1 chapter 22 for the same shape on
-    data (cap/PLAN.md §4 Part 2 and its author's notes of 2026-11-30;
-    yt-cluster/sge_worker.md §§5, 7, 8).
+14. **What follows**
+    Hands the reader forward: ch02-03 the kept standard and the three script
+    types, ch05 what the generator refuses to do, ch12 §6 at full length, ch13
+    sg_history as the operator interface, ch14 checking state and recovering a
+    halted roll, ch15 how rppd functions declare the schema they need, ch17
+    what is verified and what is not wired - cap/PLAN.md §4 Part 2 chapter
+    table.
 
 ## What no source provides
 
-- No measurement of the mixed window's duration. Nothing says how long a
-  node-by-node roll takes on a table of a given size, so the chapter's central
-  operational decision - pause writes, retry, or the articles' new third
-  option of a read-only maintenance mode - still has no number behind it. The
-  only timing facts are incidental: 38_sge_worker.sh takes about 12 minutes in
-  the nightly, a node away for 30 s is skipped, a check fails after 10
-  minutes, a roll has no deadline.
-- No measured cost of the write failures. 32_schema_change.sh asserts failures
-  during the window are clean and that nothing fails afterwards; nothing
-  measures how many writes fail, for how long, or what a retry loop costs. A
-  chapter arguing an availability trade still cannot price it.
-- No SQL state for the application to catch. The window's failure is outcome
-  text (`party short`, `no response from any nodes`), not a SQLSTATE, so the
-  chapter cannot tell a reader which code to branch on - unlike Part 1 ch. 16.
-- Still no example of application-side schema-adaptive code. The new material
-  narrows this gap from the application side only: cap/p4old/03 gives a worked
-  in-database (R) function with a version/ticket comment, but no source shows
-  an application detecting which shape it is talking to.
-- No expand/contract example to lift. sge/examples has 16 single-database
-  directories and none is an expand/contract pair; the articles add none. The
-  part's example plan ('an expand/contract migration rolled node by node')
-  still has to be written and run.
-- The articles carry no dates. The provenance clause in section 2 rests on the
-  old product name (Rumba[rdbm]) and on the articles' single-database frame
-  with no cluster and no replication, not on a timestamp, so the chapter may
-  say the rule is older than the replication constraint but may not say by how
-  long.
-- No source shows the nullability / data-file case on a cluster. The
-  conversion table is the article's statement and the per-column escapability
-  is verified in sge's current build; 'the same file, two meanings, across the
-  same roll' is derived, and no test covers it.
-- The four-slot gate's verification steps have no cluster definition. The
-  article's checks are single-database - logs, the history version, locks,
-  constraints, uniqueness - and no source says what 'verify the database'
-  consists of across six nodes, nor what the CI does with a partial verdict.
-- Nothing on rolling a change to a sharded, tiered or ignore_col table. The
-  no-drop rule is stated for a plain synced table only.
-- Nothing on the state of an rppd function mid-window. required_version exists
-  and is 2.15's subject; no source says what happens when it is met on some
-  nodes and not others.
-- No account of what the operator sees. yt_info('E')'s sge row and
-  yt_info('W') are documented as surfaces; no source prints their output
-  during a mixed window.
-- Handed over rather than kept: the schema gate's mechanics, its three-valued
-  verdict, unknown-never-blocks and the with_size_cut asymmetry (a follower
-  that widened ahead of the leader reads as a size cut) go to the two chapters
-  being specified separately on restricting a rollout and on checking node and
-  version compatibility, with 2.14 keeping the two-signal framing; the
-  all-at-once mode goes to 2.13; the articles' app-code/database-version
-  compatibility requirement goes with them. This chapter keeps one clause
-  each.
-- Not taken, and still owned by nobody in the part: backfill at size during
-  the mixed window (expand/contract's middle step), the no-downtime material
-  the articles supply (maintenance read-only mode, separating privileged
-  deploy accounts from application accounts, blue-green with the active
-  environment on the master), and the undo question as a whole.
-- cap/p4old/README.md, which PLAN.md's note of 2026-11-30 says records which
-  chapters each article feeds, does not exist in the directory.
+- No timing anywhere: no source states how long a roll takes on a real
+  cluster, so the chapter cannot say how long the mixed window actually is for
+  a 6-node cluster, nor how it scales with node count.
+- No rates or counts for the failing writes of the mixed window.
+  32_schema_change.sh asserts the behaviour (a failed write leaves nothing
+  behind, nothing fails after) but publishes no numbers, and there is no run
+  log with pass counts for the topology suite of the kind Part 1 ch25 had (231
+  tests, nine defects).
+- No cluster-supported way to quiesce writes to one table for the length of a
+  roll. sge_worker.md §6 tells the application to pause writes or retry; no
+  feature in any source does it, and the chapter has to say the operator owns
+  that.
+- No undo path. Nothing in sge or the worker reverses an applied version
+  (sge/README.md offers transactional rollback inside a script only), so the
+  chapter cannot tell a reader what to do after a bad but successful roll
+  except issue a new forward version.
+- No industry background in the sources. The opening comparison a working
+  engineer expects - Flyway and Liquibase, gh-ost and pt-online-schema-change,
+  PostgreSQL's ALTER TABLE lock levels and what an online DDL actually costs
+  on a single primary - must come from standards knowledge and be labelled as
+  such; the plan anticipates this for Parts 3-5.
+- Nothing on non-table objects in the mixed window. Views, triggers, sequences
+  and rppd functions are named only as things the snapshot compare does not
+  see; no source says how a function or view deploy is ordered against a roll
+  (ch15's rppd/README.md covers what a function requires, not the ordering).
+- No worked example for this chapter. cap/ex/ holds p1 only, and sge/examples'
+  16 directories are all single-database (baseline, createdb, dryrun, env,
+  etl, logdb, s1etl, s2etl, s3etl, schemas, simple, sp, sql-and-yaml, tag,
+  url, versions) - none rolls anything across a cluster, so step 3 must derive
+  this chapter's examples from the three topology scripts.
+- No statement of how the gate judges a type widening versus a rename at the
+  recon layer beyond one line of assertion S9 in 32_schema_change.sh ("the
+  gate judging a widened column by SchemaGuard's rules, defaults and
+  sg_migration=with_size_cut"); the rule behind it is not written down in
+  prose anywhere I found.
 
 ## In the contract, in no source read
 
-- That a rolled migration is ordered against concurrent writes. Pillar 19
-  claims it publicly; sge_worker.md §10 and rdbm.md §3 say it is not built and
-  name it the real correctness problem. The chapter carries the discrepancy,
-  not the pillar.
-- That the breakage list is observed. The five shapes come from the project's
-  own statement, and cap/p4old/04 restates them as the author's position. No
-  source shows an application breaking on one: asserted, not measured.
-- That expand/contract has been exercised end to end on a cluster.
-  32_schema_change.sh's S8 includes a contract step but the test is out of the
-  automated run, so the strongest status for the three-roll sequence is tested
-  by hand on a running fixture.
-- That all-at-once removes the failure window. It shortens the interval in
-  which writes fail and leaves the mixed schema and the bad-migration exposure
-  intact.
-- That the schema gate protects the data during a roll. It stops comparison,
-  not writes; no source claims it prevents a bad migration or a lost write.
-- That the strict no-drop rule can be relaxed. No setting, flag or mode lets a
-  member drop a column it lacks; the decision of 2026-10-12 is recorded as
-  strict with no opt-out.
-- That the four-slot gate has been run against a cluster. cap/p4old/06's
-  database-verify-application-verify sequence is a single-database CI design
-  position; nothing shows it executed over a rolled cluster, and the book must
-  not print it as practice.
-- That a versioned R script is ordered against the schema change across nodes.
-  Inside one node the (P)→(S)→(V)→(R) order puts the body after the schema;
-  nothing orders the body's arrival across nodes, so the mixed window applies
-  to code in the database exactly as to the schema. Derived, and stated by no
-  source.
-- That the article's 'rollback-like' checksum wipe is a supported procedure.
-  sge's R rule makes it mechanically possible - an R file runs when its
-  recorded checksum differs - and --checksum governs only (P) and (V), but no
-  source documents wiping a checksum as an operation, so it is the author's
-  position, not a feature.
-- That two-phase or blue-green deploy is part of the cluster's roll.
-  cap/p4old/04's phases and its blue-green sequence are written for one
-  database and one application server; the cluster's slots come from
-  sge_worker.md §5, and the two must not be printed as one mechanism.
+- The thesis's phrase "has no consistency to defend" is stronger than the
+  sources. What the shipped system does when nodes disagree about a column is
+  suspend comparison and repair for that table (86_schema_block.sh,
+  32_schema_change.sh S5); it does not refuse writes to it - S5 explicitly
+  asserts no row ends up blocked for writes. The chapter can settle "the
+  consistency check stops", not "consistency is gone", unless the author
+  states the wider claim as his position.
+- "Each migration is ordered against ordinary writes on every node"
+  (yt/pillars.md pillar 19) is not supported by any source and is denied by
+  sge_worker.md §10. It is a Design goal in rdbm.md §3, not a built property.
+- The plan's part-level framing that a schema change "has to be ordered
+  against ordinary writes on every node" (cap/p2/00-part.md) is likewise
+  Design. The sources support the opposite operating instruction: do not roll
+  under heavy write load on the tables touched.
+- Any claim that the cluster's consensus or total order covers schema.
+  sge_worker.md §1 and §11 and rdbm.md §3 all say a roll is a delayed sync
+  over gRPC outside the WAL; the WAL-ordered migration is unimplemented
+  analysis dated 2026-09-19.
+- Content addressing, archives, deltas and dev-to-prod promotion as working
+  features: rdbm.md §§4-5 design them and §6 lists them as gaps; mutate() was
+  declared, was todo!() (a peer calling it crashed the node) and is removed
+  (ytserv 1.1.83); config module 'W' is reserved with no row schema. All of
+  this is "not built" and belongs to ch17 as status rather than to ch01 as
+  mechanism.
 
 ## On the sources
 
-I read all four articles in full rather than trusting the summary, and three
-of the four claimed gains are real and now in the outline: cap/p4old/03
-supplies the genuinely missing third case of schema-adaptive code - PL/pgSQL
-shipping in the same migration run, answered by binding schema and function in
-one version instead of editing one repeatable file, with 'keep backward
-compatibility in (R)epeatable scripts' as the body's obligation while the roll
-is mixed (new section 10); cap/p4old/06 supplies the author's four-slot gate
-with a verification step between each pair, which replaces the three-slot
-section, and the forward-only argument that a reverse script does not slow a
-shipped application but breaks it and destroys the data written since the roll
-(new section 11); cap/p4old/07 §1.1's conversion table holds in the current
-build - I verified escapability is computed per column from the live catalog
-and the YAML at sge/src/dbm_etl.rs:744-787 and that unesc_null (:120) runs
-only behind hidx_null_str (:993-994), and added that a D row keyed by file
-name and gated on checksum (sge/src/dbm_log.rs:155, :484-485) means the flip
-never re-loads, so nodes either side of it keep different values - and it is
-one paragraph in section 3 pointing to 2.08, not a section. cap/p4old/04 gave
-what the summary predicted, almost nothing: its breaking list is sections 2
-and 3 already and better sourced there (schema_guard/agent.md's with_size_cut
-row gives the widening rule mechanically), so it earned one provenance clause
-and a citation. What I refused: I would not date the provenance ('years before
-the cluster') because no article carries a date - the ordering rests on the
-old product name and the single-database frame, and I said so in gaps; I would
-not print the four-slot gate, the blue-green sequence or the checksum-wipe
-rollback as practice, since all three are single-database design positions and
-no article screenshot is a measurement; I left the Flyway/Liquibase UNDO
-comparison to 2.02 and the no-downtime, privileged-account and backfill
-material to the chapters that should own it. To stay inside 8-15 sections I
-dropped the two sections 00_outline says this chapter should not hold:
-all-at-once goes to 2.13 as one sentence, and the schema gate's mechanics -
-its three-valued verdict and the with_size_cut asymmetry, which is exactly
-'checking node and version compatibility' and 'what to do when they are
-incompatible' - are handed to the two chapters being specified in the separate
-session, with one clause kept here. One stale-comment warning from step 1
-stands and should go to the author with this chapter: 32_schema_change.sh's
-header credits the node order to yt_migrate(), which sge_worker.md's status
-table records as dropped, and PLAN.md's row 13 still says 'the leader expands,
-the scheduler executes', which no source supports - chapter 12's leader-last
-reasoning about DDL locks depends on it. PLAN.md's note also names
-cap/p4old/README.md as the article-to-chapter map; that file does not exist.
+The plan names only sge_worker.md §0 and §6 for this chapter. I read the whole
+file (yt-cluster/sge_worker.md, 51,918 bytes: §0 the one rule, §1 what the
+integration is and is not, §2 config and the psql dependency, §5 rolling, §6
+backward compatibility, §7 checking state, §9 the agent invariants, §10 not
+built and tested, §11 relationship to rdbm.md, §12's gap table) because §0 and
+§6 alone are about 4 KB of prose and would support a 10 K chapter at most,
+while the part's opening chapter has to publish the subsystem's real contract
+the way cap/p4/01 does. Added, all inside the corpus the plan assigns to Part
+4 ("everything else -> yt-cluster/"): yt-cluster/rdbm.md (8,856 bytes, headed
+"Analysis only - nothing here is implemented", written 2026-09-19 - the source
+for the DML-ordering argument and for every not-built item);
+yt-cluster/topology-todo.md §1.4 and its S0 row (the schema gate is shipped,
+state/schema.rs); yt-cluster-tests/topology/32_schema_change.sh (its header is
+the clearest written statement of the mixed-window write rule, with assertions
+S1-S6 and S9), 86_schema_block.sh (the gate's three-valued verdict, Unknown
+never blocks, five assertions) and yt-cluster-tests/topology/README.md rows
+for 32, 38 and 86; vkrinitsyn.github.io/yt/pillars.md pillars 18-20 for the
+claim side; sge/README.md head for what sge is and for the rollback limit.
+Read for continuity, not cited as evidence:
+cap/p1/07-the-schema-is-not-a-suggestion.md (which this chapter extends from a
+single node to a cluster, and whose "What follows" does not reach schema
+deployment), cap/p1/23-divergence-and-how-a-copy-is-repaired.md (where the
+gate first appears), cap/p4/01-the-glue-moved-into-the-database.md (the
+pattern for publishing a contract rather than inheriting Part 1's),
+cap/p2/00-part.md, cap/p1/16 for section shape. yt-cluster/migration.md was
+read and is not this chapter's: it is migrating a running PostgreSQL into the
+cluster, a different subject. Version skew to date-stamp when writing:
+sge_worker.md's status header says sge 2.3.0 / ytserv 1.20 as of 2026-11-04,
+while sge/README.md already documents 2.4.0 (sge-sqlite, sge-mysql, library
+without default features) - so the integration doc and the tool doc are not on
+the same release. One more thing the chapter should carry from the status
+header: the yt_migrate() planner and sge-as-a-driver-over-psql were dropped in
+favour of the worker, and the licence key, activation and expiry were removed,
+so older text about either is stale. No named source was missing; everything
+in the plan's source table for Part 2 exists where it says.
 
 ## The Russian titles
 
 Same order, for the mirrored chapter in `cap/ru/`.
 
-1. Окно смешанной схемы - не переходный момент, а само устройство механизма
-2. Два безопасных пути, и третьего нет
-3. Пять изменений ломают обе половины кластера - а шестое ломает файл данных
-4. Классификацию делает человек, и инструмент прямо об этом говорит
-5. Expand и contract: три наката, каждый безопасен сам по себе
-6. Шаг contract - всегда явный скрипт, никогда не декларация
-7. Обратная совместимость - про чтение; репликация строже
-8. Колонка, которую расширение продолжало считать
-9. В порядке развёртывания четыре шага, а не два: база - проверка - приложение
-   - проверка
-10. Код, который едет вместе со схемой: случай, когда «раньше, но не вместе»
-    невозможен
-11. Порядок односторонний: обратный скрипт ломает приложение и стирает данные
-12. Что проверено, и какой тест не входит в nightly
-13. Заявление, которое опережает код
-14. Где этот аргумент не работает
-15. Что дальше
+1. Накатываемая миграция означает, что кластер работает сразу на двух схемах
+2. DDL не идёт по пути репликации - и не должен
+3. Накат - это строка в таблице, воркер и обычный прогон sge на каждом узле
+4. Обратная совместимость - про чтение; репликация строже
+5. Две категории безопасны, третья ломает обе половины кластера
+6. Инструмент не может классифицировать вашу миграцию: вопрос - про код
+   приложения
+7. Expand/contract - это три наката, а переименование - никогда не
+   переименование
+8. Таблицу, о форме которой узлы не договорились, исключают из сверки - вот
+   какая согласованность теряется
+9. Единственная задача, которой нет у одиночной базы: упорядочить миграцию
+   относительно записей
+10. Девятнадцатый пункт обещает больше, чем собрано, и сказать об этом нужно
+    здесь
+11. Накат начинается с подключения к базе, а история - единственная запись о
+    том, что где применено
+12. Что действительно доказывает ночной прогон
+13. В чём аргумент не выдерживает
+14. Что дальше

@@ -1,0 +1,28 @@
+group,subject,proposition,chapter,argues or guards
+W1,module M set through the sync path: the table and its trigger on every node,-,13,setup
+W2,a bad row of module M refused at the statement and not applied,-,13,guards
+W3,a roll from a follower: origin first and leader last; every node's schema the same; the operator's row done,P1,13,guards
+W4,a failure halts it: the node says why; a second roll refused; set back it finishes,P3,14,guards
+W5,the origin dies mid-roll: the leader takes it over; back its own part is done,P3,14,guards
+W6,a node away: the others go on; not finished until it is back and has it too,P1,13,guards
+W7,the leader as the origin: it starts on the leader,P1,13,guards
+W8,all at once: together not in turn; one failure stops none of the others,P1,13,guards
+W9,all at once by table: a roll naming its table goes together; another still in turn,P1,13,guards
+W10,"the nemeses during one roll with writes going on: one killed, one paused, one cut off, two down together",P1,13,argues
+W11,"a zip on the origin alone, carried to every node with its tag, md5 and size",-,10,guards
+W12,a folder on the origin alone: zipped there and carried the same way,-,10,guards
+W13,git on a non-default branch: each node's clone on the one commit resolved before the roll,-,10,guards
+W14,ytserv killed under its psql between two scripts: no double apply and no false failure,P3,14,guards
+W15,abandoned by its operator: no leader finishes it and a later version goes,P3,14,guards
+W16,a node that cannot write its row says so: the roll halts and is not told forever,P3,14,guards
+W17,a node never told a halted roll finished: a leader tells it again,P3,14,guards
+W18,"a plan every node makes, compared: the same on all, nothing applied",-,14,guards
+W19,a snapshot every node makes: the same on all without the cluster's own tables,-,14,guards
+W20,a table on one node alone: that node named as different and its text there to read,-,14,guards
+W21,a node down: no answer never the same,-,14,guards
+W22,a check during a roll: refused,-,14,guards
+W23,"a CI's commit on the rows: a plan and a roll of that commit while the branch moves on",-,10,guards
+W24,a script that writes rows: each node counts its own and they still make one plan,-,14,guards
+W25,"every node's whole schema by pg_dump: the same, with an index and a function changed on one node named",-,14,guards
+W26,"the CI's role: a bad name refused, its grants what it needs and nothing more",-,10,guards
+W27,"refused, not left waiting nor marked done: a version already done everywhere, two commits at once, a row while a roll halts",P3,14,guards

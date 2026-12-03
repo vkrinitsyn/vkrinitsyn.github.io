@@ -1,0 +1,27 @@
+# 04-not-null, the second file: the same column, the constraint asked for.
+#
+# After the first file the database has public.t.name as varchar(10) NULL. This
+# file declares it NOT NULL. The comparison is
+#
+#     if !existing_nullable && desired_nullable && !dc.is_pk()
+#
+# (schema_guard/src/table.rs, the nullability check) and it is one-directional:
+# existing_nullable is now true, so the condition is false and nothing is
+# emitted. There is no other branch - no `SET NOT NULL` appears anywhere in the
+# engine's source, on any path.
+#
+# So this file generates nothing, the migration succeeds with nothing to do, and
+# the column stays nullable. A declaration can take the constraint off by saying
+# less; it cannot put it back by saying more.
+database:
+  - schema:
+    schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: name
+                type: varchar(10)
+                constraint:
+                  nullable: false

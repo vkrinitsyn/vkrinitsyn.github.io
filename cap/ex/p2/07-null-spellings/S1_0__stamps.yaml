@@ -1,0 +1,39 @@
+# 07-null-spellings - the four columns the round trip stops on.
+#
+# NOT RUN for the book. Whether a value is quoted on its way into a statement is
+# decided by a substring test for "text" or "char" on the column's declared
+# type, and by nothing else. None of the four types below contains either
+# string, so each value is appended bare - which is correct for an integer and
+# wrong for every one of these.
+#
+# D1__stamps.csv is not invented: its single row is the four timestamp fields
+# copied out of the assertion in sge/tests/integration-test6.rs, which is what a
+# real snapshot of these types writes.
+
+database:
+  - schema:
+    schemaName: nul
+    owner: postgres
+    tables:
+      - table:
+          tableName: stamps
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: d
+                type: date
+            - column:
+                name: t
+                type: time
+            - column:
+                name: ts
+                type: timestamp
+            - column:
+                name: tz
+                type: timestamptz
+          data_file: D1__stamps.csv

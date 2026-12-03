@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" width="720" height="434"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same pair of snapshots read both ways, with opposite verdicts, and the band that is not judged at all</title>
+  <desc id="de">Two snapshot files, before and after, with an arrow each way between them. Read
+    forward the verdict is compatible false, and the seven changes the rules refuse are listed
+    down the left, each as the line sge prints: a column dropped, a type narrowed, NOT NULL set,
+    a column added NOT NULL without a default, a primary key changed, a foreign key added on a
+    column that was there before, and a unique index added on columns that were there before.
+    Read the other way the verdict is compatible true, and the mirror of each change is listed
+    down the right, row for row: a column added nullable or with a default, a type widened, NOT
+    NULL dropped, a default changed, a foreign key or an index dropped, an index made not
+    unique, and a schema, table or index added. The first three pairs are exact mirrors and are
+    marked as such. A band underneath holds what neither direction judges: CHECK constraints,
+    functions, a view's query, triggers, and an index's expression and WHERE.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fn   { font-size: 11px; font-weight: 650; }
+    .vd   { font-size: 10.5px; font-weight: 650; }
+    .item { font-size: 10px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .file { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .wrow { fill: var(--warnbg); }
+    .prow { fill: var(--panel); }
+    .wedge { fill: var(--warn); }
+    .oedge { fill: var(--ok); }
+    .lw   { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .lo   { stroke: var(--ok); stroke-width: 1.6; fill: none; }
+    .mir  { stroke: var(--ink3); stroke-width: 1; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+    <marker id="ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ok)"/></marker>
+    <marker id="mb" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5"
+            orient="auto"><path d="M8 0 L0 4 L8 8 z" style="fill:var(--ink3)"/></marker>
+    <marker id="me" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink3)"/></marker>
+  </defs>
+
+  <rect class="file" x="24"  y="30" width="190" height="40" rx="3"/>
+  <text class="fn mono" x="34" y="48">before.yaml</text>
+  <text class="hd"      x="34" y="62">MARK version 1.3</text>
+
+  <rect class="file" x="506" y="30" width="190" height="40" rx="3"/>
+  <text class="fn mono" x="516" y="48">after.yaml</text>
+  <text class="hd"      x="516" y="62">MARK version 1.4</text>
+
+  <path class="lw" d="M214 42 H502" marker-end="url(#aw)"/>
+  <text class="vd" x="358" y="36" text-anchor="middle" style="fill:var(--warn)">forward: compatible: false</text>
+  <path class="lo" d="M506 62 H218" marker-end="url(#ao)"/>
+  <text class="vd" x="358" y="82" text-anchor="middle" style="fill:var(--ok)">the same pair, read the other way: compatible: true</text>
+
+  <text class="hd" x="340" y="106" text-anchor="end" style="fill:var(--warn)">THE SEVEN LINES IT REFUSES</text>
+  <text class="hd" x="380" y="106" style="fill:var(--ok)">THE MIRROR OF EACH, ALL COMPATIBLE</text>
+
+  <rect class="wrow" x="16" y="112" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="112" width="3" height="26"/>
+  <rect class="prow" x="380" y="112" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="112" width="3" height="26"/>
+  <text class="item" x="332" y="129" text-anchor="end">a column dropped - a rename is a drop and an add</text>
+  <text class="item" x="388" y="129">a column added nullable, or with a default</text>
+  <path class="mir" d="M346 125 H374" marker-start="url(#mb)" marker-end="url(#me)"/>
+
+  <rect class="wrow" x="16" y="142" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="142" width="3" height="26"/>
+  <rect class="prow" x="380" y="142" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="142" width="3" height="26"/>
+  <text class="item" x="332" y="159" text-anchor="end">a type narrowed</text>
+  <text class="item" x="388" y="159">a type widened</text>
+  <path class="mir" d="M346 155 H374" marker-start="url(#mb)" marker-end="url(#me)"/>
+
+  <rect class="wrow" x="16" y="172" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="172" width="3" height="26"/>
+  <rect class="prow" x="380" y="172" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="172" width="3" height="26"/>
+  <text class="item" x="332" y="189" text-anchor="end"><tspan class="mono">NOT NULL</tspan> set</text>
+  <text class="item" x="388" y="189"><tspan class="mono">NOT NULL</tspan> dropped</text>
+  <path class="mir" d="M346 185 H374" marker-start="url(#mb)" marker-end="url(#me)"/>
+
+  <rect class="wrow" x="16" y="202" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="202" width="3" height="26"/>
+  <rect class="prow" x="380" y="202" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="202" width="3" height="26"/>
+  <text class="item" x="332" y="219" text-anchor="end">a column added <tspan class="mono">NOT NULL</tspan> with no default</text>
+  <text class="item" x="388" y="219">a default changed</text>
+
+  <rect class="wrow" x="16" y="232" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="232" width="3" height="26"/>
+  <rect class="prow" x="380" y="232" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="232" width="3" height="26"/>
+  <text class="item" x="332" y="249" text-anchor="end">a primary key changed</text>
+  <text class="item" x="388" y="249">a foreign key or an index dropped</text>
+
+  <rect class="wrow" x="16" y="262" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="262" width="3" height="26"/>
+  <rect class="prow" x="380" y="262" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="262" width="3" height="26"/>
+  <text class="item" x="332" y="279" text-anchor="end">a foreign key added on a column there before</text>
+  <text class="item" x="388" y="279">an index made not unique</text>
+
+  <rect class="wrow" x="16" y="292" width="324" height="26" rx="2"/>
+  <rect class="wedge" x="16" y="292" width="3" height="26"/>
+  <rect class="prow" x="380" y="292" width="324" height="26" rx="2"/>
+  <rect class="oedge" x="701" y="292" width="3" height="26"/>
+  <text class="item" x="332" y="309" text-anchor="end">a unique index added on columns there before</text>
+  <text class="item" x="388" y="309">a schema, a table or an index added</text>
+
+  <path class="sp" d="M360 112 V318"/>
+
+  <text class="note" x="360" y="330" text-anchor="middle">The first three pairs are exact mirrors; the other four are the two directions set out row for row.</text>
+
+  <rect class="band" x="16" y="340" width="688" height="56" rx="3"/>
+  <text class="hd"   x="26" y="358">NEITHER DIRECTION JUDGES THESE</text>
+  <text class="item" x="26" y="374">CHECK constraints, functions, a view's query, triggers, an index's expression and WHERE</text>
+  <text class="note" x="26" y="389">so <tspan class="mono">compatible: true</tspan> is read as compatible as far as the file goes</text>
+
+  <text class="note" x="360" y="418" text-anchor="middle">Nine of the refusal lines are asserted verbatim, and a count of ten; the return direction and 34 type pairs have tests of their own.</text>
+</svg>

@@ -34,5 +34,5 @@ in [the outline](../part_plan.md); the bullet-to-chapter mapping is in
 [the plan](../PLAN.md) §4 Part 2.
 
 <!-- nav -->
-*[&larr; 1.30 Conclusions, and the parts that follow](../p1/30-conclusions-and-the-parts-that-follow.md) &middot; [up: Solving CAP](../README.md) &middot; [2.01 Why schema is the hard part of high availability &rarr;](01-why-schema-is-the-hard-part-of-high-availability.md)*
+*[&larr; 1.30 Conclusions, and the parts that follow](../p1/30-conclusions-and-the-parts-that-follow.md) &middot; [up: Solving CAP](../README.md) &middot; [2.01 The industry standard, and what is kept &rarr;](01-the-industry-standard-and-what-is-kept.md)*
 <!-- /nav -->

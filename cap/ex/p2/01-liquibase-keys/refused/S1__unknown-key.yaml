@@ -1,0 +1,25 @@
+# S1__schema.yaml's `users` table with one key added that the library's schema
+# definition does not contain. The file is validated against that definition
+# before anything is deployed, and the refusal names the key:
+#
+#   SG-E009 Schema validation error: ... colour ...
+#
+# `colour` is the key the product's own test uses, so this file is the test's
+# case in a form a reader can deploy at. A misspelt key is the same case; a
+# wrong indent fails earlier, as a parse error, and never reaches the validator.
+#
+# This file is here to be refused, which is why it sits in a directory of its
+# own: one unknown key anywhere in a loaded file refuses the whole run before
+# anything is deployed, so it must not share a directory with the translation.
+database:
+  - schemaName: app
+    tables:
+      - table:
+          tableName: users
+          colour: red
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true

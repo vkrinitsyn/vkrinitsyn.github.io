@@ -188,7 +188,7 @@ chapter needs.
 15. **What follows**
     Chapter 4.17 is the surface built on this theory - the MongoDB API and
     `jsonb` documents, two writers on different paths both landing; chapter
-    2.09 is the schema side of the same diff; chapter 1.23's `diff_data` is
+    2.08 is the schema side of the same diff; chapter 1.23's `diff_data` is
     the row-level cousin and a different problem, reconciling two databases
     after the fact where this keeps two writers from needing reconciliation at
     all (`cap/p1/23-divergence-and-how-a-copy-is-repaired.md`,

@@ -44,7 +44,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 4. **Three depths, and what each one cannot see**
    Unchanged, and still this chapter's by `cap/p2/00_outline.md`'s ruling
-   (2.09 owns the snapshot's catalog limit, 2.14 the three depths): a plan
+   (2.08 owns the snapshot's catalog limit, 2.14 the three depths): a plan
    compares what a roll would do to this node's database; a snapshot compares
    tables, columns, defaults, keys and owners only; a dump is `pg_dump
    --schema-only --no-subscriptions`, so an index, constraint, trigger,

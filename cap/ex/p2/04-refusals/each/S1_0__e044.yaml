@@ -1,0 +1,18 @@
+# SG-E044 - a type change reducing size, with_size_cut off.
+#
+# rf.t.name is varchar(20) in the database and varchar(10) here. Every other
+# column of the baseline is left unmentioned, which is the point of the file:
+# absence changes nothing, so the only difference the comparison finds is the
+# one this file is about.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: name
+                type: varchar(10)
+                constraint:
+                  nullable: false

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" width="720" height="466"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Four scripts at one version, each needing what the one before it did</title>
+  <desc id="de">The four files of version 1.0 in sge/examples/sql-and-yaml/, stacked in the order
+    they run. The P file creates a trigger function and an extension. The S file declares a table
+    whose trigger and column default need both. The V file alters that table and inserts a row.
+    The R file updates that row. Every arrow carries the thing the next file needs by name, so
+    the order is a dependency in the schema rather than a preference of the tool. A dashed arrow
+    on the left returns from after_each into the same version, for the second run a P file
+    causes.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fn   { font-size: 11.5px; font-weight: 650; }
+    .bd   { font-size: 10px; fill: var(--ink); }
+    .dep  { font-size: 10px; fill: var(--accent); font-weight: 600; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bx2  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .ar   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .da   { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <text class="hd" x="180" y="22">VERSION 1.0 OF sge/examples/sql-and-yaml/ - THE ONLY ORDER THAT RUNS</text>
+
+  <rect class="bx2" x="180" y="34" width="300" height="58"/>
+  <text class="fn mono" x="192" y="54">P1_0__sp.sql</text>
+  <text class="bd" x="192" y="72">creates the trigger function set_updated_at()</text>
+  <text class="bd" x="192" y="84">and the uuid-ossp extension</text>
+
+  <rect class="bx" x="180" y="120" width="300" height="58"/>
+  <text class="fn mono" x="192" y="140">S1_0__schema.yaml</text>
+  <text class="bd" x="192" y="158">declares test_schema.test_table, whose trigger</text>
+  <text class="bd" x="192" y="170">and column default need both of them</text>
+
+  <rect class="bx" x="180" y="206" width="300" height="58"/>
+  <text class="fn mono" x="192" y="226">V1_0__table.sql</text>
+  <text class="bd" x="192" y="244">alters that table using the extension's</text>
+  <text class="bd" x="192" y="256">function, and inserts the row with id = 1</text>
+
+  <rect class="bx" x="180" y="292" width="300" height="58"/>
+  <text class="fn mono" x="192" y="312">R1_0__table.sql</text>
+  <text class="bd" x="192" y="330">updates that row - and runs again on any</text>
+  <text class="bd" x="192" y="342">later migration whose bytes changed</text>
+
+  <rect class="bx2" x="180" y="378" width="300" height="38"/>
+  <text class="fn mono" x="192" y="402">after_each.sql</text>
+  <text class="bd" x="300" y="402">at the end of the version</text>
+
+  <path class="ar" d="M230 92 V114"/><path class="ar" d="M225 108 l5 6 l5 -6"/>
+  <path class="ar" d="M230 178 V200"/><path class="ar" d="M225 194 l5 6 l5 -6"/>
+  <path class="ar" d="M230 264 V286"/><path class="ar" d="M225 280 l5 6 l5 -6"/>
+  <path class="ar" d="M230 350 V372"/><path class="ar" d="M225 366 l5 6 l5 -6"/>
+
+  <text class="dep" x="496" y="110">needs set_updated_at() and uuid-ossp</text>
+  <text class="dep" x="496" y="196">needs test_schema.test_table to exist</text>
+  <text class="dep" x="496" y="282">needs the row the V file inserted</text>
+  <text class="note" x="496" y="368">nothing needs it, and it is recorded nowhere</text>
+
+  <path class="da" d="M180 397 H120 V63 H174"/>
+  <path class="da" d="M168 58 l6 5 l-6 5"/>
+  <text class="note" x="112" y="222" text-anchor="end">a second run</text>
+  <text class="note" x="112" y="234" text-anchor="end">in the same</text>
+  <text class="note" x="112" y="246" text-anchor="end">version</text>
+
+  <text class="note" x="20" y="440">No other order runs at all: each arrow is a dependency the schema enforces, not a preference of the tool. The four files are tested.</text>
+  <text class="note" x="20" y="454">Dashed: after_each runs a second time inside a version where a P file ran. Derived from the two call sites, and covered by no test.</text>
+</svg>

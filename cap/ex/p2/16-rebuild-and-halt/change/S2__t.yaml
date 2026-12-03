@@ -1,0 +1,32 @@
+# Step 2: four edits in one file - a column widened, a column made NOT NULL, a default
+# changed, a nullable column added. Every one of them is on the compatible side of chapter
+# 11's rule, and each engine reaches them differently.
+database:
+  - schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            # widened, and made NOT NULL
+            - column:
+                name: name
+                type: varchar(80)
+                constraint:
+                  nullable: false
+            - column:
+                name: total
+                type: numeric(12,2)
+            # the default changed
+            - column:
+                name: active
+                type: bool
+                defaultValue: "false"
+            # added: nullable, no default
+            - column:
+                name: note
+                type: text

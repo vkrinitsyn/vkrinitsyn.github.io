@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One database against a cluster: the same incompatible change breaking one half, then both at once</title>
+  <desc id="de">Two panels. On the left, one database on a timeline: the schema goes from old to new,
+    the code from old to new a little later, and the interval between the two is shaded as the one
+    broken window - old code against the new schema. An arrow pulls the code change back against
+    that interval, labelled deploy immediately after, the mitigation that closes it. On the right, a
+    cluster of six nodes mid-roll under application traffic arriving at all six: three nodes hold
+    the new schema, three still hold the old, and two regions are shaded at the same moment. The
+    migrated nodes are wrong because their writes name a column their peers refuse, and the
+    un-migrated nodes are wrong because they are asked about a structure that no longer exists. The
+    arrow that closed the left panel is drawn struck through here, because no deployment order
+    closes either region. Under the right panel a three-row strip from the deploy-order enumeration:
+    the orders are database first, application first and together, and the columns are a rename in
+    place, a function signature changed in place and a column still read. No order works for the
+    first two. For a column still read, application first works, and that is the contract step. The
+    symmetry is absolute for two of the five shapes, not for all five.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 8.5px; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .lab  { font-size: 10px; }
+    .sm   { font-size: 9px; }
+    .nd   { font-size: 9.5px; font-weight: 650; }
+    .note { font-size: 9px; fill: var(--ink3); }
+    .wt   { font-size: 9px; fill: var(--warn); font-weight: 600; }
+    .old  { fill: var(--rest); }
+    .new  { fill: var(--accent); }
+    .brk  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nnew { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .nold { fill: var(--rest); stroke: var(--rule); stroke-width: 1.2; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ar   { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+    .xx   { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .tk   { stroke: var(--ok); stroke-width: 1.8; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="16">ONE DATABASE - THE MITIGATION EXISTS</text>
+  <text class="hd" x="374" y="16">A CLUSTER MID-ROLL - BOTH HALVES AT ONCE</text>
+  <path class="sp" d="M360 8 V330"/>
+
+  <!-- left panel -->
+  <rect class="brk" x="176" y="36" width="60" height="92"/>
+  <text class="lab" x="14" y="68">schema</text>
+  <text class="lab" x="14" y="110">code</text>
+  <rect class="old" x="70"  y="56" width="106" height="20"/>
+  <rect class="new" x="176" y="56" width="166" height="20"/>
+  <rect class="old" x="70"  y="98" width="166" height="20"/>
+  <rect class="new" x="236" y="98" width="106" height="20"/>
+  <text class="sm" x="80"  y="70">old</text>
+  <text class="sm" x="186" y="70" fill="var(--onaccent)">new</text>
+  <text class="sm" x="80"  y="112">old</text>
+  <text class="sm" x="246" y="112" fill="var(--onaccent)">new</text>
+  <text class="wt" x="206" y="30" text-anchor="middle">one broken interval</text>
+  <text class="sm" x="206" y="142" text-anchor="middle" fill="var(--warn)">old code, new schema</text>
+  <path class="ar" d="M236 158 H182"/>
+  <path class="ar" d="M188 154 l-6 4 6 4" stroke-linejoin="round"/>
+  <text class="sm" x="242" y="162">deploy immediately after:</text>
+  <text class="sm" x="242" y="174">the interval closes</text>
+
+  <!-- left legend -->
+  <path class="sp" d="M14 192 H342"/>
+  <rect class="old" x="14" y="202" width="16" height="10"/>
+  <text class="note" x="36" y="211">old schema or old code</text>
+  <rect class="new" x="176" y="202" width="16" height="10"/>
+  <text class="note" x="198" y="211">new schema or new code</text>
+  <rect class="brk" x="14" y="220" width="16" height="10"/>
+  <text class="note" x="36" y="229">a half that is wrong right now</text>
+  <text class="note" x="14" y="250">The left panel is a design position worked on one database.</text>
+  <text class="note" x="14" y="264">The right panel is shipped behaviour of the cluster.</text>
+  <text class="note" x="14" y="286">Nothing here is a length: no source gives how long a</text>
+  <text class="note" x="14" y="300">mixed window lasts, or how many writes fail inside one.</text>
+
+  <!-- right panel -->
+  <rect class="box" x="374" y="32" width="332" height="16"/>
+  <text class="sm" x="540" y="44" text-anchor="middle">application traffic, arriving at all six</text>
+  <g class="ar">
+    <path d="M400 48 V64 M452 48 V64 M504 48 V64 M556 48 V64 M608 48 V64 M660 48 V64"/>
+    <path d="M396 58 l4 6 4 -6" stroke-linejoin="round"/>
+    <path d="M448 58 l4 6 4 -6" stroke-linejoin="round"/>
+    <path d="M500 58 l4 6 4 -6" stroke-linejoin="round"/>
+    <path d="M552 58 l4 6 4 -6" stroke-linejoin="round"/>
+    <path d="M604 58 l4 6 4 -6" stroke-linejoin="round"/>
+    <path d="M656 58 l4 6 4 -6" stroke-linejoin="round"/>
+  </g>
+  <rect class="brk" x="374" y="66" width="160" height="124"/>
+  <rect class="brk" x="546" y="66" width="160" height="124"/>
+  <g>
+    <rect class="nnew" x="378" y="72" width="44" height="30"/>
+    <rect class="nnew" x="430" y="72" width="44" height="30"/>
+    <rect class="nnew" x="482" y="72" width="44" height="30"/>
+    <rect class="nold" x="550" y="72" width="44" height="30"/>
+    <rect class="nold" x="602" y="72" width="44" height="30"/>
+    <rect class="nold" x="654" y="72" width="44" height="30"/>
+  </g>
+  <text class="nd" x="400" y="85" text-anchor="middle">n1</text>
+  <text class="nd" x="452" y="85" text-anchor="middle">n2</text>
+  <text class="nd" x="504" y="85" text-anchor="middle">n3</text>
+  <text class="nd" x="572" y="85" text-anchor="middle">n4</text>
+  <text class="nd" x="624" y="85" text-anchor="middle">n5</text>
+  <text class="nd" x="676" y="85" text-anchor="middle">n6</text>
+  <text class="sm" x="400" y="97" text-anchor="middle">new</text>
+  <text class="sm" x="452" y="97" text-anchor="middle">new</text>
+  <text class="sm" x="504" y="97" text-anchor="middle">new</text>
+  <text class="sm" x="572" y="97" text-anchor="middle">old</text>
+  <text class="sm" x="624" y="97" text-anchor="middle">old</text>
+  <text class="sm" x="676" y="97" text-anchor="middle">old</text>
+  <text class="wt" x="454" y="120" text-anchor="middle">migrated, and wrong</text>
+  <text class="sm" x="454" y="134" text-anchor="middle">their writes name something</text>
+  <text class="sm" x="454" y="146" text-anchor="middle">their peers refuse</text>
+  <text class="mono" x="454" y="160" text-anchor="middle">party short</text>
+  <text class="wt" x="626" y="120" text-anchor="middle">un-migrated, and wrong</text>
+  <text class="sm" x="626" y="134" text-anchor="middle">asked about a structure</text>
+  <text class="sm" x="626" y="146" text-anchor="middle">that no longer exists</text>
+  <text class="note" x="626" y="160" text-anchor="middle">no source names this one's error text</text>
+  <path class="ar" d="M470 178 H610" stroke="var(--ink3)"/>
+  <path class="ar" d="M604 174 l6 4 -6 4" stroke="var(--ink3)" stroke-linejoin="round"/>
+  <path class="xx" d="M532 170 L548 186 M548 170 L532 186"/>
+  <text class="wt" x="540" y="203" text-anchor="middle">no deployment order closes either region</text>
+
+  <!-- order strip -->
+  <path class="sp" d="M374 212 H706"/>
+  <text class="hd" x="374" y="228">THE ORDER ENUMERATION, FOR THREE OF THE FIVE SHAPES</text>
+  <text class="sm" x="520" y="244" text-anchor="middle">rename</text>
+  <text class="sm" x="520" y="255" text-anchor="middle">in place</text>
+  <text class="sm" x="600" y="244" text-anchor="middle">signature</text>
+  <text class="sm" x="600" y="255" text-anchor="middle">in place</text>
+  <text class="sm" x="676" y="244" text-anchor="middle">column</text>
+  <text class="sm" x="676" y="255" text-anchor="middle">still read</text>
+  <path class="sp" d="M374 260 H706"/>
+  <text class="lab" x="374" y="276">database first</text>
+  <text class="lab" x="374" y="296">application first</text>
+  <text class="lab" x="374" y="316">together</text>
+  <g class="xx">
+    <path d="M514 267 l12 8 M526 267 l-12 8"/>
+    <path d="M594 267 l12 8 M606 267 l-12 8"/>
+    <path d="M670 267 l12 8 M682 267 l-12 8"/>
+    <path d="M514 287 l12 8 M526 287 l-12 8"/>
+    <path d="M594 287 l12 8 M606 287 l-12 8"/>
+    <path d="M514 307 l12 8 M526 307 l-12 8"/>
+    <path d="M594 307 l12 8 M606 307 l-12 8"/>
+    <path d="M670 307 l12 8 M682 307 l-12 8"/>
+  </g>
+  <path class="tk" d="M670 291 l4 5 9 -10" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="note" x="374" y="330">The one yes is the contract step: deploy the code that</text>
+  <text class="note" x="374" y="342">stopped reading the column, then drop it.</text>
+  <text class="note" x="374" y="354">Derived - the printed output of the classify example.</text>
+</svg>

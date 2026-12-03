@@ -1,0 +1,40 @@
+# 07-null-spellings - the one column the four spellings exist for, beside the
+# two columns that never reach them.
+#
+# NOT RUN for the book. Three columns, chosen so that one migration covers every
+# branch of EtlComposer::build:
+#
+#   t_null     nullable varchar  -> hidx_null_str: unesc_null decides, four ways
+#   t_notnull  NOT NULL varchar  -> hidx_str_clmn: quoted, never unescaped
+#   n          nullable int      -> hidx_null_clmn: empty is NULL, else bare
+#
+# The type test is a substring match on "text" or "char" in the DECLARED type,
+# so varchar reaches it and int does not. That same test is why a date goes in
+# bare - see S1_0__stamps.yaml.
+
+database:
+  - schema:
+    schemaName: nul
+    owner: postgres
+    tables:
+      - table:
+          tableName: spellings
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: t_null
+                type: varchar(40)
+            - column:
+                name: t_notnull
+                type: varchar(40)
+                constraint:
+                  nullable: false
+            - column:
+                name: n
+                type: int
+          data_file: D1__spellings.csv

@@ -1,0 +1,28 @@
+# sge-mark: {"version":"1.2","tag":"v1.2"}
+# 11-classify/after-breaking.yaml - the same schema with B1, B2, B3 and B4 of
+# classify.py applied, and nothing else:
+#
+#   B1  a column dropped, still read     city
+#   B2  a column renamed in place        region -> region_name
+#   B3  NOT NULL added, no default       channel
+#   B4  a type narrowed                  total numeric(10,2) -> numeric(8,2)
+#
+# Each lands on its own column, so the four are readable apart in one verdict.
+# B5, a function's signature changed in place, is not here and cannot be: a
+# snapshot holds no function. It is the one of the five that no diff of two
+# snapshots can judge, which is why this file carries four shapes and not five.
+source: postgres.18
+database:
+- schemaName: app
+  owner: app_owner
+  tables:
+  - table:
+      tableName: orders
+      description: one row per order
+      columns:
+      - column: {name: id, type: bigserial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: customer_id, type: int8, constraint: {nullable: false}}
+      - column: {name: region_name, type: varchar(50)}
+      - column: {name: channel, type: varchar(20), constraint: {nullable: false}}
+      - column: {name: total, type: numeric(8,2)}
+      - column: {name: note, type: text, constraint: {nullable: false}}

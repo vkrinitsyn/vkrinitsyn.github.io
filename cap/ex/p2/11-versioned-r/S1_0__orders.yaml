@@ -1,0 +1,40 @@
+# 11-versioned-r/S1_0__orders.yaml - the schema at 1.0.
+#
+# The trigger is declared here and the function's BODY is not. That split is
+# why this directory exists: a trigger belongs to the table, so it goes in the
+# declaration, while the body is code and goes in a script that can be
+# redeployed without the table being touched.
+#
+# The function has to exist before this file runs, or CREATE TRIGGER has
+# nothing to point at - so P1_0__orders_email.sql creates it empty. The order
+# inside one version is P, then S, then V, then R, so the empty function
+# arrives before the trigger and the real body after it, in one pass.
+database:
+  - schema:
+    schemaName: app
+    owner: app_owner
+    tables:
+      - table:
+          tableName: orders
+          description: one row per order
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(320)
+                constraint:
+                  nullable: false
+            - column:
+                name: total
+                type: numeric(10,2)
+          triggers:
+            - trigger:
+                name: tr_orders_email
+                event: before insert or update
+                when: for each row
+                proc: app.orders_email()

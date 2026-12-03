@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A dictionary's rows arriving inside the migration rather than after it</title>
+  <desc id="de">Two bands over the same sequence. In the upper band one YAML file declares
+    data_file beside its column list; the DDL pass and the data pass for that file both run
+    inside one transaction, drawn as a breakable boundary that schema_transaction=table or a
+    retry run opens per table. One history table takes both rows from that one run: an S row
+    carrying the version and a D row carrying the file's name, which is a D row's whole
+    identity, and the file's checksum decides whether the next run opens it at all. The lower
+    band is the alternative the chapter's title argues against: the same DDL, a commit, then a
+    separate loader with a transaction and a version of its own and no row in that history.
+    There is no time axis, because the project publishes no measurement of either band.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11.5px; font-weight: 650; }
+    .sub  { font-size: 10px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .rst  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .tx   { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 7 5; }
+    .tx2  { fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .fl2  { fill: none; stroke: var(--ink3); stroke-width: 1.5; }
+    .rl   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .strk { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== upper band: the declaration's own pass ===== -->
+  <text class="hd" x="14" y="26">INSIDE THE MIGRATION</text>
+
+  <rect class="pan" x="14" y="44" width="136" height="68"/>
+  <text class="inb" x="24" y="64">one YAML file</text>
+  <text class="mn"  x="24" y="82">data_file:</text>
+  <text class="mn"  x="24" y="98">D1__test.csv</text>
+
+  <path class="fl" d="M150 78 H172" marker-end="url(#ai)"/>
+
+  <rect class="tx" x="178" y="38" width="306" height="80" rx="4"/>
+  <text class="hd" x="188" y="54">ONE TRANSACTION</text>
+
+  <rect class="acc" x="188" y="60" width="128" height="48"/>
+  <text class="inb" x="252" y="80"  text-anchor="middle">DDL pass</text>
+  <text class="sub" x="252" y="96"  text-anchor="middle">the table</text>
+
+  <path class="fl" d="M316 84 H334" marker-end="url(#ai)"/>
+
+  <rect class="acc" x="334" y="60" width="140" height="48"/>
+  <text class="inb" x="404" y="80"  text-anchor="middle">data pass</text>
+  <text class="sub" x="404" y="96"  text-anchor="middle">that file's rows</text>
+
+  <text class="hd"   x="500" y="54">WHAT BREAKS IT</text>
+  <text class="mn"   x="500" y="72">schema_transaction=table</text>
+  <text class="note" x="500" y="88">or a retry run - then the</text>
+  <text class="note" x="500" y="102">boundary closes per table</text>
+
+  <!-- both rows, from one run, into one history -->
+  <path class="fl" d="M252 108 V150" marker-end="url(#ai)"/>
+  <path class="fl" d="M404 108 V150" marker-end="url(#ai)"/>
+
+  <rect class="pan" x="178" y="152" width="306" height="68"/>
+  <rect class="rst" x="178" y="152" width="306" height="22"/>
+  <text class="hd" x="188" y="167">SOURCE_TYPE</text>
+  <text class="hd" x="290" y="167">SOURCE</text>
+  <path class="rl" d="M178 197 H484 M280 152 V220"/>
+  <text class="mn"   x="200" y="190">S</text>
+  <text class="mn"   x="290" y="190">1.2</text>
+  <text class="note" x="336" y="190">the version</text>
+  <text class="mn"   x="200" y="213">D</text>
+  <text class="mn"   x="290" y="213">D1__test.csv</text>
+  <text class="note" x="386" y="213">its whole name</text>
+
+  <text class="hd"   x="500" y="167">AND THE CHECKSUM</text>
+  <text class="note" x="500" y="185">an unchanged file is</text>
+  <text class="note" x="500" y="199">skipped before it is</text>
+  <text class="note" x="500" y="213">opened at all</text>
+
+  <text class="note" x="178" y="238">A D row is matched on its source alone, so the file's name is its whole identity.</text>
+
+  <!-- ===== lower band: the alternative ===== -->
+  <path class="rl" d="M14 254 H706"/>
+  <text class="hd" x="14" y="276">AFTERWARDS INSTEAD - WHAT THE TITLE'S CLAIM IS AGAINST</text>
+
+  <rect class="rst" x="14" y="288" width="112" height="44"/>
+  <text class="inb" x="70" y="315" text-anchor="middle">DDL pass</text>
+
+  <path class="fl2" d="M126 310 H144" marker-end="url(#ag)"/>
+  <rect class="pan" x="144" y="288" width="64" height="44"/>
+  <text class="sub" x="176" y="315" text-anchor="middle">COMMIT</text>
+  <path class="fl2" d="M208 310 H230" marker-end="url(#ag)"/>
+
+  <rect class="tx2" x="230" y="282" width="212" height="56" rx="4"/>
+  <rect class="rst" x="240" y="288" width="192" height="44"/>
+  <text class="inb" x="336" y="306" text-anchor="middle">a loader of its own</text>
+  <text class="sub" x="336" y="322" text-anchor="middle">its transaction, its version</text>
+
+  <path class="fl2" d="M442 310 H466" marker-end="url(#ag)"/>
+  <rect class="pan" x="466" y="288" width="168" height="44"/>
+  <text class="sub" x="550" y="315" text-anchor="middle">no row in that history</text>
+  <path class="strk" d="M474 328 L626 292"/>
+</svg>

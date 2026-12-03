@@ -45,10 +45,21 @@ see a Python body held in a table row, because that is data. **Derived**, from
 three stated limits: a function's dependency on a column is invisible to every
 comparison the cluster performs.
 
+<figure>
+<img src="/cap/img/p2-15-two-sides.svg" alt="a function's row and a node's history table facing each other with no edge between them">
+<figcaption><b>Figure 2.15.1.</b>
+The declaration and the fact, written by two people: three columns of one
+`rppd_function` row on the left, each node's own `sge_history` on the right, and
+no arrow anywhere between them. The column the body depends on is named inside a
+string inside the `code` cell, so it is a column nowhere - and the three
+instruments underneath do not see it either.</figcaption>
+</figure>
+
 Two further facts shape the rest. In a YT Cluster rppd has no `rppd_event`
 trigger, so a deploy is picked up when rppd starts or at its next whole-table
-reload a minute later - **tested**, in the header of the public check that
-exercises a function's own test. And whether a deployed row reaches another node
+reload a minute later - **shipped**, stated in the header of the public check
+that exercises a function's own test, whose first group **tests** the restart
+half and nothing of the minute. And whether a deployed row reaches another node
 at all is a per-table cluster configuration, Part 1 chapter 16's subject: rppd's
 column descriptions assume the table replicates, which is what makes its GRANTs
 the boundary of who may deploy a function, while both public cluster checks say
@@ -108,7 +119,19 @@ script, or by hand, may lack a column, and a select naming a missing column
 would load no function at all. None of the three names is in either group, and
 the row the loader builds has no field for them. A search of rppd's Rust, of
 `sge` and of `schema_guard` finds the three names only in documents, in the YAML
-and in the extension script.
+and in the extension script. So a reader who sets `min_schema_version` and
+`required_version = 'V'` and deploys has recorded an intention and not a
+guarantee.
+
+<figure>
+<img src="/cap/img/p2-15-loader-columns.svg" alt="the loader's select laid out as two column groups with four names standing outside both">
+<figcaption><b>Figure 2.15.2.</b>
+Why the contract has no code behind it, drawn as a column list: rppd's select
+names ten columns always and seventeen where the table has them, substituting a
+default where it does not - and `min_schema_version`, `schema_git_tag`,
+`required_version` and `error` are in neither group, and in no field of the row
+the loader builds.</figcaption>
+</figure>
 
 The `error` column the contract names does exist, and something does write it:
 a gate of the same shape, on the column immediately below.
@@ -120,7 +143,13 @@ runtime this build does not have is held back - the load drops it from the
 node's map instead of loading it, and the reason goes into `error`, one code
 where the runtime is a real one this build lacks and another where the name is
 not a runtime at all. **Shipped** in rppd 0.2.22, whose release note records it,
-and **tested** by rppd's own unit test, which asserts both codes.
+and **tested** twice under one name: a unit test on both codes, run by every
+entry of `ci.yml`'s feature matrix, and the same test against a real PostgreSQL
+in rppd's e2e workflow, which walks the whole scenario - the row absent from the
+loaded map, the reason written, the reason cleared when the row loads, and a
+reason written by hand left alone. One half of it no run asserts against a real
+database: the e2e builds the sandbox in, so the row that would be held back for
+a missing runtime loads there instead.
 
 Two details of how that reason is written follow from the table being shared,
 and are the ones a version gate would have to copy. Only the master writes it,
@@ -132,6 +161,16 @@ is already safe to write into from outside, which is the one part of the
 contract needing no new code. What is absent is the refusal. rppd never selects
 `error`, so nothing it reads can hold a function back for a reason somebody
 else recorded.
+
+<figure>
+<img src="/cap/img/p2-15-two-gates.svg" alt="the same three behaviours on two adjacent columns, one performed and one only described">
+<figcaption><b>Figure 2.15.3.</b>
+One column down, the same gate is built. `min_schema_version`'s description
+states a cluster-wide read, a refusal to install and a reason in `error`;
+`runtime` performs all three, with two codes and one writer - and the clear
+scoped to rppd's own reasons is the one part of the version contract that already
+works.</figcaption>
+</figure>
 
 The last piece of the built gate is where a cluster differs from a single host.
 A standalone rppd that lacks a runtime its functions ask for leaves the master
@@ -167,6 +206,15 @@ chapter's subject from the other side - that rppd's start added
 `required_version` as one character wide, and that it is NULL unless somebody
 sets it.
 
+<figure>
+<img src="/cap/img/p2-15-deploy-and-stamp.svg" alt="a timeline from one UPDATE to the body running, with the failure recorded and acted on by nobody">
+<figcaption><b>Figure 2.15.4.</b>
+The one check that fires on a deploy, end to end: an UPDATE of one column arms
+it, the master runs the definitions and then `test(level)`, the failure goes into
+a log row - and the stamp is written with no reference to the outcome, so the
+next event runs the body against the same database.</figcaption>
+</figure>
+
 So the check that exists detects a mismatch and reports it. Turning a report
 into a refusal is the deploy's work, and the stamp is the signal to read.
 
@@ -198,12 +246,21 @@ nothing, and where it matters the instrument that would gather the inputs
 declines to run. **Derived**, from the per-node history and the checks' own
 stated refusal.
 
-One artifact that would carry the pair exists and is not published. In sge
-2.6.0, built 2026-12-01 and not released, a YAML snapshot begins with a mark: a
-comment holding the last `V` version applied and the tag the `R` scripts last
-ran with, from sge's history for that run's target. That is exactly the two
-facts a function's two columns declare, on one line, per database. Nothing reads
-it into `rppd_function`.
+One artifact that would carry the pair exists. In sge 2.6.0, published
+2026-12-02, a YAML snapshot begins with a mark: a comment holding the last `V`
+version applied and the tag the `R` scripts last ran with, from sge's history for
+that run's target. That is exactly the two facts a function's two columns
+declare, on one line, per database. Nothing reads it into `rppd_function`.
+
+<figure>
+<img src="/cap/img/p2-15-no-cluster-version.svg" alt="a roll in progress with five per-node versions and an empty box where the cluster's version would be">
+<figcaption><b>Figure 2.15.5.</b>
+The quantity the contract needs, and the window in which it cannot be had: each
+node's history holds that node's part only, the two instruments that ask across
+nodes answer same or different rather than which version, and a check is refused
+outright in exactly that window. Nothing computes the lowest version any node has
+deployed.</figcaption>
+</figure>
 
 The window itself is chapter 12's. Node against node - what one node has
 deployed measured against its peers - belongs to the reserved compatibility
@@ -328,48 +385,21 @@ application, is the same argument at process level.
 
 *Example: `ex/p2/15-version-check/`.*
 
-## Where the argument fails
+## What this chapter cannot settle
 
-Seven places, and the first two are the chapter's own limits rather than the
-system's.
-
-**The declaration is a design with no enforcement.** A reader who sets
-`min_schema_version` and `required_version = 'V'` and deploys has recorded an
-intention, and should not read the record as a guarantee.
-
-**Two documents disagree about whether the gate is live.** The sandbox's design
+Two documents disagree about whether the gate is live. The sandbox's design
 notes say, of a row asking for a runtime the build lacks, that it is held back
 as an unmet `min_schema_version` is today. The README says rppd reads none of
 those columns, the release note says the flag is stored only, and the loader's
-column lists do not name them. This book asserts neither reading; which document
-is current is a question for the author.
+column lists do not name them. This book asserts neither reading; which
+document is current is a question for the author.
 
-**No public check exercises the requirement.** One assertion in the topology
-suite names one of the three columns, and what it asserts is that the column
-exists, is one character wide, and is NULL. There is no comparison to test.
-
-**No error code is reserved for it.** rppd's English message catalogue carries
-95 numbered codes, two for a row held back by its runtime and one for a test
-that returned something other than zero. None is for a schema requirement, so
-the text a refusal would write is as unspecified as the refusal.
-
-**Who would run it is unspecified.** rppd's master is whichever instance
-succeeded in marking itself master and is not the cluster's leader; a roll is
-driven by the worker on the node the operator wrote the row on. No source says
-which of those owns a version check, and they are chosen by different rules.
-
-**Nothing covers a function already loaded when the schema moves.** The contract
-is about install time: unmet means not installed. A function that passed its
-check and is serving events when a roll changes its table underneath it is not
-described anywhere, and nor is what it ought to do when it meets the old shape -
-whether a body is expected to be schema-adaptive in the sense the roll's own
-rule uses, or with what idiom.
-
-**The requirement's source is the weakest kind this book cites.** The article
-closes the "why" of this chapter and nothing else: no mechanism, no grammar for
-comparing two versions, no statement of what a failed check should do, and
-nothing about a cluster, which did not exist when it was written. The procedure
-above is inference over parts that exist separately, and nobody has run it.
+The requirement's source is also the weakest kind this book cites. The article
+closes the "why" of this chapter and nothing else: no mechanism, no grammar
+for comparing two versions, no statement of what a failed check should do, and
+nothing about a cluster, which did not exist when it was written. The four
+steps above stand on parts that exist separately, and this chapter claims no
+more for them than that.
 
 ## What follows
 
@@ -383,10 +413,13 @@ its own database is this one's.
 
 ## Examples
 
-Four directories, none of them built: step 3 has not reached this part.
-`ex/README.md` defines the classes, and each needs a cluster with rppd running
-inside it, so each will be **illustrative** until there is one to run it on. No
-output is shown, and none is invented.
+One is **verified** - a gate of exactly the shape the `min_schema_version`
+contract describes, built on the column below it. One is **simulated** and ran
+here: the chapter's four steps assembled from the parts that exist, with the
+ordering nothing supplies executed against a port of the tool's own version
+parse. The other two are **illustrative**, a function row read against each
+node's history and a `test(level)` deployed against a database one column
+short. `ex/README.md` defines the classes.
 
 - `ex/p2/15-declare/` - one function row with all three columns set, beside the
   two queries that read what the database actually is: the highest version its
@@ -425,7 +458,10 @@ Project material:
   its one writer and the clear scoped to rppd's own two codes; `engine.rs` for
   which reason is which, with the unit test on both; `rd_test.rs` for the stamp
   written whatever the outcome. `rppd/locales/en.yml` holds the codes counted
-  here.
+  here. The two tests of one name run in two places: `engine.rs`'s in every entry
+  of `.github/workflows/ci.yml`'s matrix, and `rd_config_cov_test.rs`'s against a
+  real PostgreSQL in `.github/workflows/e2e.yml`, which runs with the sandbox
+  built in.
 - `rppd/rppd-pg-c/pg_setup.sql` - the same tables in the extension's CREATE-only
   form, its header on which columns went missing because such a script cannot
   express an ALTER, the later ALTERs, and the column comment repeating that rppd
@@ -439,20 +475,21 @@ Project material:
   `test(level)`, the last on `required_version`; `92_rppd.sh` for functions
   fired by a cluster commit; both scripts' statement that `rppd_function` is a
   plain local table there. `yt-cluster-tests/release-notes/1.20.10.md` for the
-  column's arrival on the cluster side.
+  column's arrival on the cluster side. `topology/38_sge_worker.sh` is the roll's
+  end-to-end check named above: its W18 to W25 are the cross-node comparisons and
+  its W22 is the refusal while a roll runs.
 - `yt-cluster/sge_worker.md`, status header 2026-11-04 at sge 2.3.0 and ytserv
   1.20 - the script kinds (§4), the compatibility rule and expand/contract (§6),
   the per-node history and the cross-node checks with what refuses them (§7),
   the Not built list (§10). It carries nothing about server functions: one
   incidental mention of an rppd job.
-- `sge/README.md` - `S` files (§Schema files), the snapshot's limits and its
-  mark (§Schema snapshot restriction notice), the cluster's SchemaGuard options
-  (§YT Cluster). `sge/src/dbm_files.rs` for the semver parsing and ordering of a
+- `sge/README.md` - `S` files (§Schema files), the snapshot's limits and its mark
+  (§Schema snapshot restriction notice), the cluster's SchemaGuard options (§YT
+  Cluster). `sge/src/dbm_files.rs` for the semver parsing and ordering of a
   script version, `dbm_log.rs` for a database's version as the highest its
   history holds per target, `hl_table.yaml` for the history table's columns.
   `sge/version.md` line 1 is sge 2.6.0, and `sge/rollout.md` of 2026-12-01
-  carries the snapshot's mark in its section on what 2.6.0 has built and not
-  published.
+  carries the snapshot's mark in its section on what 2.6.0 has built.
 - `cap/p4old/06-migrating-from-flyway-and-liquibase.md`, its closing section on
   CI/CD, items 1, 2, 3 and 5 - the author's own article, undated, written for a
   single database before the cluster existed and naming the product by its older

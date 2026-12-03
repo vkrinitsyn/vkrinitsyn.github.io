@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One history table, read by the script half of the tool and not by the schema half</title>
+  <desc id="de">The history table stands in the middle, its seventeen columns sampled and its
+    checksum column boxed. On the left, the script half: the files already deployed are read from
+    it in one query, a gate compares the recorded checksum against the file on disk, an equal
+    checksum stops the file from running again, a different one lets it run or refuses it, and a
+    row is written back after the run. On the right, the schema half, with no arrow in at all: the
+    version alone picks the file, the whole file is stepped through - schemas, row access, foreign
+    keys, data - and one question closes it. Nothing changed means a rollback and no row at all;
+    something changed means a commit and one row, upserted so times counts up. The boxed checksum
+    is written by both halves and read by one. A lane across the foot carries the author's second
+    article's claim, that an S file runs if it has not run or if its file changed, struck through
+    where the code differs from it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ttl  { font-size: 10.5px; font-weight: 650; }
+    .col  { font-size: 9.5px; }
+    .in   { font-size: 9.5px; font-weight: 600; }
+    .res  { font-size: 10px; font-weight: 650; }
+    .claim{ font-size: 10.5px; font-weight: 600; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .frk  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.2; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .key  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .lane { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .gap  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 3; }
+    .ln   { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .lnw  { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">THE SCRIPT HALF</text>
+  <text class="hd" x="286" y="22">THE HISTORY</text>
+  <text class="hd" x="454" y="22">THE SCHEMA HALF</text>
+  <path class="sp" d="M14 28 H266 M286 28 H434 M454 28 H706"/>
+
+  <rect class="box" x="286" y="40" width="148" height="158"/>
+  <text class="mono ttl" x="296" y="58">sge_history</text>
+  <text class="note" x="296" y="72">seventeen columns</text>
+  <text class="mono col" x="296" y="92">source</text>
+  <text class="mono col" x="296" y="110">source_type</text>
+  <text class="mono col" x="296" y="128">version</text>
+  <text class="mono col" x="296" y="146">times</text>
+  <text class="mono col" x="296" y="164">ok</text>
+  <rect class="key" x="292" y="170" width="136" height="19"/>
+  <text class="mono col" x="298" y="184">checksum</text>
+
+  <rect class="box" x="14" y="58" width="236" height="30"/>
+  <text class="in" x="24" y="77">the files already deployed</text>
+  <path class="ln" d="M286 73 H256"/><path class="ln" d="M262 68 l-6 5 l6 5"/>
+  <text class="note" x="14" y="104">read in one query, at the start</text>
+
+  <rect class="frk" x="14" y="114" width="236" height="30"/>
+  <text class="in" x="24" y="133">recorded checksum = the file now?</text>
+
+  <rect class="box" x="14" y="160" width="236" height="26"/>
+  <text class="res" x="24" y="178">equal - not run again</text>
+  <rect class="box" x="14" y="194" width="236" height="26"/>
+  <text class="res" x="24" y="212">differs - it runs, or it is refused</text>
+
+  <rect class="box" x="14" y="238" width="236" height="30"/>
+  <text class="in" x="24" y="257">a row written after the run</text>
+  <path class="ln" d="M250 253 H268 V196 H280"/><path class="ln" d="M274 191 l6 5 l-6 5"/>
+
+  <path class="gap" d="M434 58 H454"/>
+  <path class="lnw" d="M438 52 L450 64 M450 52 L438 64"/>
+  <rect class="gap" x="454" y="44" width="252" height="28"/>
+  <text class="in" x="464" y="62">nothing is read: the version picks it</text>
+
+  <rect class="box" x="454" y="86" width="252" height="44"/>
+  <text class="in" x="464" y="104">the whole file stepped through</text>
+  <text class="mono note" x="464" y="120">schemas, row access, foreign keys, data</text>
+
+  <rect class="frk" x="454" y="144" width="252" height="28"/>
+  <text class="in" x="464" y="162">did anything change?</text>
+
+  <path class="ln" d="M580 172 V179 H515 V184 M580 179 H645 V184"/>
+  <path class="ln" d="M510 178 l5 6 l5 -6 M640 178 l5 6 l5 -6"/>
+
+  <rect class="bad" x="454" y="186" width="122" height="46"/>
+  <text class="res" x="464" y="205">no - rolled back</text>
+  <text class="note" x="464" y="222">no row at all</text>
+  <rect class="frk" x="584" y="186" width="122" height="46"/>
+  <text class="res" x="594" y="205">yes - committed</text>
+  <text class="note" x="594" y="222">one row, times + 1</text>
+
+  <path class="ln" d="M645 232 V250 H444 V196 H440"/>
+  <path class="ln" d="M446 191 l-6 5 l6 5"/>
+  <text class="note" x="454" y="268">the row records the outcome, not the run</text>
+
+  <path class="sp" d="M360 190 V216"/>
+  <text class="note" x="360" y="230" text-anchor="middle">the checksum column:</text>
+  <text class="note" x="360" y="244" text-anchor="middle">written by both halves,</text>
+  <text class="note" x="360" y="258" text-anchor="middle">read by one</text>
+
+  <rect class="lane" x="14" y="288" width="692" height="56"/>
+  <text class="hd" x="24" y="306">THE AUTHOR'S SECOND ARTICLE, AGAINST THE CODE</text>
+  <text class="claim" x="24" y="330">"S runs if it has not run, or if its file changed"</text>
+  <path class="lnw" d="M22 326 H292"/>
+  <text class="claim" x="300" y="330">the code: applied on every pass, whatever the history holds</text>
+
+  <text class="note" x="14" y="368">Shipped: both halves, the early return on a matching checksum, the rollback when nothing changed, the upsert that increments times.</text>
+  <text class="note" x="14" y="382">Derived: an S row's checksum is never read back - the only reader of a recorded checksum is the script half's deploy.</text>
+  <text class="note" x="14" y="396">The article's claim is design, corrected here against the code.</text>
+  <text class="note" x="14" y="410">The row is written only when something changed, so its absence is no evidence either way.</text>
+</svg>

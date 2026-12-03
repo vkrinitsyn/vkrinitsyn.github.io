@@ -1,0 +1,95 @@
+# 06-template-merge - one template, two children, every mergeable declaration
+# filled on the template so that the field-by-field result is readable in the
+# catalog afterwards.
+#
+# `audit_t` is never created: `template: true` is checked on every deploy path
+# before a statement is built (schema_guard/src/schema.rs, the table and the
+# foreign-key plans). So three tables are declared and two exist.
+#
+# `plain` takes everything. `loud` overrides one column, one trigger, and sets
+# its own owner, description, sql and constraint - the four that come down only
+# when the child set none.
+#
+# The last four keys on the template - data, data_file, transaction, labelAdmin
+# - are there to be looked for and not found on either child: merge_from does
+# not touch them (schema_guard/src/table.rs, merge_from).
+
+database:
+  - schema:
+    schemaName: tmpl
+    owner: postgres
+    tables:
+
+      - table:
+          tableName: audit_t
+          template: true
+          owner: postgres
+          description: every child of this template gets this comment
+          sql: tablespace pg_default
+          constraint: CHECK (changed_by <> '')
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: changed_by
+                type: varchar(80)
+                index: true
+            - column:
+                name: changed_at
+                type: timestamp
+                defaultValue: now()
+          triggers:
+            - trigger:
+                name: tr_stamp
+                event: before update
+                when: for each row
+                proc: set_changed_at()
+          grant:
+            - select: reader
+          # the four that are not merged: on the template they stay on the
+          # template, and neither child shows a trace of them
+          transaction: table
+          labelAdmin: audit_admin
+          data:
+            - row: { changed_by: "the template's own row" }
+
+      - table:
+          tableName: plain
+          template: [audit_t]
+          columns:
+            - column:
+                name: note
+                type: text
+
+      - table:
+          tableName: loud
+          template: [audit_t]
+          owner: postgres
+          description: the child's own comment, so the template's is not used
+          sql: with (fillfactor = 70)
+          constraint: CHECK (changed_by <> 'nobody')
+          columns:
+            # same name as the template's: it replaces the template's entry in
+            # place, so the column order of `loud` is still the template's
+            - column:
+                name: changed_by
+                type: varchar(200)
+            - column:
+                name: note
+                type: text
+          triggers:
+            # same name as the template's: the child's definition wins
+            - trigger:
+                name: tr_stamp
+                event: after update
+                when: for each row
+                proc: set_changed_at()
+          grant:
+            # the template's `select: reader` is NOT replaced - grants are
+            # appended, and nothing is deduplicated
+            - select: reader
+            - insert: writer

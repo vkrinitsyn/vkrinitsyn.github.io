@@ -1,0 +1,19 @@
+# scripts/S1_0__schema.yaml - the declaration pass.py models as V1.
+#
+# Two columns. Nothing in the file is a version of the database: the 1_0 in
+# the name orders this file against the P, V and R files of this directory and
+# is compared against --target, and that is all it does. It is not an identity
+# and it gates nothing.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+            - column:
+                name: total
+                type: numeric(12,2)

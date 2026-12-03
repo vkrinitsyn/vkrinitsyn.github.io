@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three rolls on one column with a code deploy in the middle, the contract step the
+    only one that can drop</title>
+  <desc id="de">A timeline of three bands on one table. The first band is the expand step: the new
+    column added beside the old one, both present, the new one declared and nullable, which a
+    declarative YAML schema can express. The second band carries no SQL file at all - it is the
+    application deployed, writing both columns, reading the new one with a fallback to the old,
+    and backfilling on its own account - and a strip below it says the deploy lands before the
+    contract step, never with it. The third band is the contract step: an explicit versioned
+    script dropping the old column, with the schema gate holding the table out of comparison,
+    node by node, until the drop has rolled to the last one. Two callouts: a declarative YAML
+    schema cannot express a drop, so deleting the column from the declaration drops nothing; and
+    the descriptor entry a drop leaves behind, which once made every member's INSERT name a
+    dropped column and fail, fixed in yt_cluster.c, deb 1.18.84. A crossed-out fourth band shows
+    rename in place breaking both halves of the cluster at once.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .ttl  { font-size: 11.5px; font-weight: 650; }
+    .lbl  { font-size: 10px; font-weight: 600; }
+    .sml  { font-size: 8.6px; font-weight: 600; fill: var(--ink2); }
+    .code { font-size: 8.8px; }
+    .tny  { font-size: 7.6px; font-weight: 650; fill: var(--ink2); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .gut  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .gut2 { fill: var(--rest); stroke: var(--rule); stroke-width: 1.2; }
+    .old  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .new  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .chip { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.2; }
+    .band { fill: var(--rest); }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.3; }
+    .held { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .free { fill: var(--panel); stroke: var(--ok); stroke-width: 1; }
+    .l    { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .la   { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+    .x    { stroke: var(--warn); stroke-width: 2.2; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink2)"/></marker>
+    <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="18">THREE ROLLS ON ONE COLUMN - AND ONLY TWO OF THEM ARE MIGRATIONS</text>
+
+  <rect class="gut" x="16" y="26" width="112" height="76" rx="3"/>
+  <text class="ttl" x="72" y="50" text-anchor="middle">ROLL 1</text>
+  <text class="hd"  x="72" y="65" text-anchor="middle">EXPAND</text>
+  <text class="sml" x="72" y="82" text-anchor="middle">a migration</text>
+  <text class="tny" x="72" y="94" text-anchor="middle">YAML OR V...sql</text>
+  <rect class="pan" x="136" y="26" width="568" height="76" rx="3"/>
+  <text class="hd" x="146" y="43">THE TABLE AFTER ROLL 1 - BOTH COLUMNS PRESENT</text>
+  <rect class="old" x="146" y="50" width="176" height="40" rx="2"/>
+  <text class="lbl mono" x="234" y="68" text-anchor="middle">old_name text</text>
+  <text class="sml"      x="234" y="82" text-anchor="middle">still read, still written</text>
+  <rect class="new" x="330" y="50" width="176" height="40" rx="2"/>
+  <text class="lbl mono" x="418" y="68" text-anchor="middle">new_name text NULL</text>
+  <text class="sml"      x="418" y="82" text-anchor="middle">declared, nullable, unused</text>
+  <text class="note" x="518" y="64">Backward compatible on its own:</text>
+  <text class="note" x="518" y="77">old code never names the new</text>
+  <text class="note" x="518" y="90">column, and nothing is dropped.</text>
+
+  <rect class="gut2" x="16" y="108" width="112" height="84" rx="3"/>
+  <text class="ttl" x="72" y="132" text-anchor="middle">ROLL 2</text>
+  <text class="hd"  x="72" y="147" text-anchor="middle">CODE DEPLOY</text>
+  <text class="sml" x="72" y="164" text-anchor="middle">not a migration</text>
+  <text class="tny" x="72" y="176" text-anchor="middle">NO SQL FILE AT ALL</text>
+  <rect class="pan" x="136" y="108" width="568" height="84" rx="3"/>
+  <text class="hd" x="146" y="125">THE APPLICATION, DEPLOYED - THREE THINGS IT DOES AND ONE IT OWNS</text>
+  <rect class="chip" x="146" y="132" width="266" height="20" rx="2"/>
+  <text class="code mono" x="154" y="146">write(old_name = v); write(new_name = v);</text>
+  <rect class="chip" x="146" y="156" width="266" height="20" rx="2"/>
+  <text class="code mono" x="154" y="170">read(new_name) else read(old_name)</text>
+  <rect class="chip" x="420" y="132" width="274" height="44" rx="2"/>
+  <text class="code mono" x="428" y="146">backfill: new_name := old_name,</text>
+  <text class="code mono" x="428" y="158">          where new_name is null</text>
+  <text class="sml"       x="428" y="171" style="fill:var(--accent)">the application's own, outside any migration</text>
+  <text class="note" x="146" y="187">Reads new with a fallback to old, so it is correct against a node of either shape.</text>
+
+  <rect class="band" x="16" y="196" width="688" height="18" rx="2"/>
+  <path class="la" d="M30 199 V211" marker-end="url(#a2)"/>
+  <text class="hd" x="44" y="209" style="fill:var(--accent)">ORDER: THE DEPLOY LANDS BEFORE THE STEP IT ADAPTS TO - NEVER WITH IT, AND NEVER AFTER IT</text>
+
+  <rect class="gut" x="16" y="218" width="112" height="92" rx="3"/>
+  <text class="ttl" x="72" y="242" text-anchor="middle">ROLL 3</text>
+  <text class="hd"  x="72" y="257" text-anchor="middle">CONTRACT</text>
+  <text class="sml" x="72" y="274" text-anchor="middle">a migration</text>
+  <text class="tny" x="72" y="286" text-anchor="middle">V...sql ONLY</text>
+  <text class="tny" x="72" y="300" text-anchor="middle">THE ONLY DROP</text>
+  <rect class="pan" x="136" y="218" width="568" height="92" rx="3"/>
+  <text class="hd" x="146" y="235">THE CONTRACT STEP - AN EXPLICIT VERSIONED SCRIPT</text>
+  <rect class="chip" x="146" y="242" width="300" height="34" rx="2"/>
+  <text class="code mono" x="154" y="256">V2_0__contract.sql</text>
+  <text class="code mono" x="154" y="269">alter table t drop column old_name;</text>
+  <text class="note" x="456" y="256">Backward compatible by now, because</text>
+  <text class="note" x="456" y="269">nothing reads the column any more.</text>
+  <text class="hd" x="146" y="291">AND THE GATE HOLDS THE TABLE, NODE BY NODE, UNTIL THE DROP HAS ROLLED TO THE LAST ONE</text>
+  <rect class="free" x="146" y="296" width="60" height="10" rx="1"/>
+  <rect class="free" x="212" y="296" width="60" height="10" rx="1"/>
+  <rect class="free" x="278" y="296" width="60" height="10" rx="1"/>
+  <rect class="held" x="344" y="296" width="60" height="10" rx="1"/>
+  <rect class="held" x="410" y="296" width="60" height="10" rx="1"/>
+  <rect class="held" x="476" y="296" width="60" height="10" rx="1"/>
+  <text class="tny" x="546" y="305">still held out of comparison</text>
+
+  <rect class="band" x="16" y="318" width="688" height="70" rx="3"/>
+  <text class="hd" x="26" y="333">TWO THINGS THE CONTRACT STEP COSTS, AND NEITHER IS OPTIONAL TO KNOW</text>
+  <rect class="chip" x="26" y="338" width="326" height="42" rx="2"/>
+  <text class="lbl" x="36" y="352">A declaration cannot express a drop</text>
+  <text class="sml" x="36" y="364">SchemaGuard YAML only adds and amends, so deleting</text>
+  <text class="sml" x="36" y="375">the column from the YAML drops nothing at all.</text>
+  <rect class="chip" x="362" y="338" width="326" height="42" rx="2"/>
+  <text class="lbl" x="372" y="352">The descriptor entry a drop leaves behind</text>
+  <text class="sml" x="372" y="364">it once made every member's INSERT name a dropped</text>
+  <text class="sml" x="372" y="375">column and fail. Fixed: yt_cluster.c, deb 1.18.84.</text>
+
+  <rect class="bad" x="16" y="396" width="688" height="44" rx="3"/>
+  <rect class="bad" x="26" y="404" width="28" height="28" rx="2"/>
+  <path class="x" d="M31 409 L49 427 M49 409 L31 427"/>
+  <text class="ttl" x="66" y="416" style="fill:var(--warn)">RENAME IN PLACE - NEVER A ROLL</text>
+  <text class="code mono" x="66" y="431">alter table t rename column old_name to new_name;</text>
+  <text class="sml" x="330" y="416" style="fill:var(--warn)">Both halves of the cluster are wrong at once: the unmigrated are asked</text>
+  <text class="sml" x="330" y="429" style="fill:var(--warn)">about a column that is gone, the migrated write one their peers refuse.</text>
+</svg>

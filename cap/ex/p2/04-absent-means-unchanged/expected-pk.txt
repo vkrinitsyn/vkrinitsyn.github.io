@@ -1,0 +1,15 @@
+-- The primary-key lines of test_schema, as the product's own golden dumps carry
+-- them. Lifted verbatim from sge/examples/schemas/test1_result.sql lines 133-139
+-- and sge/examples/schemas/test2_result.sql lines 134-140. The two are identical
+-- and that is the whole point: the second schema file restates only `extra` on
+-- test_ref_table and says nothing about its key.
+--
+-- These are the committed expectation, not a transcript. The e2e workflow runs
+-- pg_dump after each migration and diffs its real output against those files, so
+-- a run in which a key had been dropped would fail the diff rather than produce
+-- different text here.
+
+ALTER TABLE ONLY test_schema.test_ref_table
+    ADD CONSTRAINT test_ref_table_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY test_schema.test_table
+    ADD CONSTRAINT test_table_pkey PRIMARY KEY (id);

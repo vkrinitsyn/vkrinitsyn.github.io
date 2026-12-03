@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A branch moving mid-roll changes nothing, because the ref is resolved once</title>
+  <desc id="de">A time axis running left to right. Before the first node bar there is one marker
+    only: the origin resolving source_git_ref to a whole forty-hex-digit commit. Above the bars a
+    branch line carries the first commit at the left and a second commit landing partway along,
+    after the first node has finished and before the last has started, with the script
+    V40_1__g.sql attached to it. Below, six node bars in turn, each labelled with the same first
+    commit: no node resolves anything of its own, and there is no second resolve arrow anywhere.
+    At the right edge two verdicts: the column the first commit's script adds is present on every
+    node, and the column the second commit's script would add is present on none.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 10.5px; font-weight: 650; }
+    .com  { font-size: 10px; font-weight: 600; fill: var(--onaccent); }
+    .lbl  { font-size: 10.5px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .okt  { font-size: 10.5px; fill: var(--ok); font-weight: 650; }
+    .warnt{ font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .bar  { fill: var(--accent); }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .one  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.6; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .axis { stroke: var(--rule); stroke-width: 1.2; fill: none; }
+    .br   { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .res  { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .drop { stroke: var(--warn); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .okd  { fill: var(--ok); }
+    .wd   { fill: none; stroke: var(--warn); stroke-width: 1.4; }
+  </style>
+  <defs>
+    <marker id="c1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="18">THE BRANCH, WHILE THE ROLL RUNS</text>
+
+  <path class="br" d="M64 52 H540"/>
+  <circle class="okd" cx="92" cy="52" r="6"/>
+  <text class="lbl" x="92" y="40" text-anchor="middle">commit 1</text>
+  <text class="note" x="92" y="72" text-anchor="middle">V40_0__g.sql</text>
+
+  <circle class="wd" cx="330" cy="52" r="6"/>
+  <text class="warnt" x="330" y="40" text-anchor="middle">commit 2, pushed mid-roll</text>
+  <text class="note" x="330" y="72" text-anchor="middle">V40_1__g.sql - a script the next node would be due to take</text>
+
+  <path class="drop" d="M330 80 V162"/>
+  <text class="warnt" x="336" y="158">pushed here, and on no node's row</text>
+
+  <path class="res" d="M92 80 V108 H58" marker-end="url(#c1)"/>
+  <rect class="one" x="14" y="112" width="268" height="36" rx="4"/>
+  <text class="nd" x="26" y="127">the origin resolves, once, before any node starts</text>
+  <text class="note mono" x="26" y="141">source_git_ref -&gt; 4f8a2c91...e17d (40 hex digits)</text>
+
+  <text class="hd" x="14" y="172">SIX NODES IN TURN, EACH DEPLOYING THAT ONE COMMIT</text>
+
+  <path class="axis" d="M64 302 H540 M64 180 V302"/>
+  <text class="note" x="540" y="316" text-anchor="end">time</text>
+
+  <rect class="bar" x="64"  y="186" width="62" height="15" rx="2"/>
+  <rect class="bar" x="134" y="206" width="62" height="15" rx="2"/>
+  <rect class="bar" x="204" y="226" width="62" height="15" rx="2"/>
+  <rect class="bar" x="290" y="246" width="62" height="15" rx="2"/>
+  <rect class="bar" x="382" y="266" width="62" height="15" rx="2"/>
+  <rect class="bar" x="452" y="284" width="62" height="15" rx="2"/>
+
+  <text class="nd" x="58" y="198" text-anchor="end">n1</text>
+  <text class="nd" x="128" y="218" text-anchor="end">n2</text>
+  <text class="nd" x="198" y="238" text-anchor="end">n3</text>
+  <text class="nd" x="284" y="258" text-anchor="end">n4</text>
+  <text class="nd" x="376" y="278" text-anchor="end">n5</text>
+  <text class="nd" x="446" y="296" text-anchor="end">n6</text>
+
+  <text class="com mono" x="95"  y="198" text-anchor="middle">4f8a2c91</text>
+  <text class="com mono" x="165" y="218" text-anchor="middle">4f8a2c91</text>
+  <text class="com mono" x="235" y="238" text-anchor="middle">4f8a2c91</text>
+  <text class="com mono" x="321" y="258" text-anchor="middle">4f8a2c91</text>
+  <text class="com mono" x="413" y="278" text-anchor="middle">4f8a2c91</text>
+  <text class="com mono" x="483" y="296" text-anchor="middle">4f8a2c91</text>
+
+  <text class="note" x="64" y="332">No node resolves anything of its own. The only resolve is the one</text>
+  <text class="note" x="64" y="344">above, before the first bar; every row holds the whole commit.</text>
+
+  <text class="hd" x="560" y="172">THE VERDICTS</text>
+  <rect class="pan" x="560" y="180" width="146" height="54" rx="4"/>
+  <text class="okt" x="572" y="198">commit 1's column</text>
+  <text class="lbl" x="572" y="214">present on</text>
+  <text class="okt" x="572" y="229">every node</text>
+
+  <rect class="wbx" x="560" y="246" width="146" height="54" rx="4"/>
+  <text class="warnt" x="572" y="264">commit 2's column</text>
+  <text class="lbl" x="572" y="280">present on</text>
+  <text class="warnt" x="572" y="295">no node</text>
+</svg>

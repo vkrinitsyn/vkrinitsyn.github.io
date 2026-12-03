@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" width="720" height="406"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One history row with the key boxed, and the two statements that touch it</title>
+  <desc id="de">The seventeen columns of the history table, laid out as one row over two lines in
+    the order they are declared. Three of them - target, source_type and version - are boxed as
+    the key a run looks up. The column before them, source, is boxed in a second colour as the
+    key a data row uses instead, with no target in it at all. Below, on the left, the lookup: the
+    row is updated in place with times plus one if the triple is there and inserted if it is not,
+    which is why times counts runs and the table does not grow with re-deploys. On the right, the
+    projection a run reads back, source type concatenated with version, with the target match,
+    the ok flag and the message not beginning yt as three gates on the way out. At the bottom,
+    the eleven columns an update sets are marked off from the four it never sets again, among
+    them target and version, so a row never moves to another label.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .col  { font-size: 10px; }
+    .ttl  { font-size: 11px; font-weight: 650; }
+    .bd   { font-size: 10px; }
+    .key  { font-size: 10px; fill: var(--accent); font-weight: 700; }
+    .wrn  { font-size: 10px; fill: var(--warn); font-weight: 700; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .cell { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .kcel { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .dcel { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .kbox { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+    .pan  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .gate { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .ln   { stroke: var(--ink2); stroke-width: 1.3; fill: none; }
+  </style>
+
+  <text class="hd" x="14" y="22">ONE ROW - SEVENTEEN COLUMNS, IN THE ORDER THE DECLARATION GIVES THEM</text>
+
+  <rect class="cell" x="14"  y="30" width="30"  height="24"/><text class="col mono" x="20"  y="46">id</text>
+  <rect class="dcel" x="46"  y="30" width="50"  height="24"/><text class="col mono" x="52"  y="46">source</text>
+  <rect class="kcel" x="98"  y="30" width="50"  height="24"/><text class="col mono" x="104" y="46">target</text>
+  <rect class="kcel" x="150" y="30" width="78"  height="24"/><text class="col mono" x="156" y="46">source_type</text>
+  <rect class="kcel" x="230" y="30" width="56"  height="24"/><text class="col mono" x="236" y="46">version</text>
+  <rect class="cell" x="288" y="30" width="74"  height="24"/><text class="col mono" x="294" y="46">created_on</text>
+  <rect class="cell" x="364" y="30" width="62"  height="24"/><text class="col mono" x="370" y="46">checksum</text>
+  <rect class="cell" x="428" y="30" width="86"  height="24"/><text class="col mono" x="434" y="46">scheduled_on</text>
+  <rect class="cell" x="516" y="30" width="74"  height="24"/><text class="col mono" x="522" y="46">script_tag</text>
+  <rect class="cell" x="592" y="30" width="56"  height="24"/><text class="col mono" x="598" y="46">catalog</text>
+
+  <rect class="cell" x="14"  y="58" width="80"  height="24"/><text class="col mono" x="20"  y="74">executed_on</text>
+  <rect class="cell" x="96"  y="58" width="80"  height="24"/><text class="col mono" x="102" y="74">executed_by</text>
+  <rect class="cell" x="178" y="58" width="28"  height="24"/><text class="col mono" x="184" y="74">ok</text>
+  <rect class="cell" x="208" y="58" width="34"  height="24"/><text class="col mono" x="214" y="74">msg</text>
+  <rect class="cell" x="244" y="58" width="62"  height="24"/><text class="col mono" x="250" y="74">took_sec</text>
+  <rect class="cell" x="308" y="58" width="44"  height="24"/><text class="col mono" x="314" y="74">times</text>
+  <rect class="cell" x="354" y="58" width="38"  height="24"/><text class="col mono" x="360" y="74">size</text>
+
+  <rect class="kbox" x="96"  y="27" width="194" height="30"/>
+  <text class="key" x="193" y="100" text-anchor="middle">the key a run looks up</text>
+  <rect class="dcel" x="14" y="108" width="13" height="10"/>
+  <text class="wrn" x="33"  y="117">source alone is the key a D row uses - no target in it at all</text>
+
+  <text class="hd" x="14"  y="146">THE LOOKUP</text>
+  <text class="hd" x="398" y="146">WHAT A RUN READS BACK</text>
+
+  <rect class="pan" x="14" y="154" width="330" height="112"/>
+  <text class="bd mono" x="24" y="172">where target = $1</text>
+  <text class="bd mono" x="24" y="186">  and source_type = $2</text>
+  <text class="bd mono" x="24" y="200">  and version = $3</text>
+  <path class="ln" d="M70 206 V228 M70 214 H240 M240 214 V228"/>
+  <path class="ln" d="M65 222 l5 6 l5 -6"/><path class="ln" d="M235 222 l5 6 l5 -6"/>
+  <text class="ttl" x="24"  y="246">found</text>
+  <text class="bd"  x="24"  y="260">update in place, times + 1</text>
+  <text class="ttl" x="196" y="246">not found</text>
+  <text class="bd"  x="196" y="260">insert, times = 1</text>
+
+  <rect class="pan" x="398" y="154" width="308" height="112"/>
+  <text class="bd mono" x="408" y="172">select source_type || version</text>
+  <text class="note"    x="408" y="186">one entry per deployed script</text>
+  <rect class="gate" x="408" y="196" width="88" height="22"/><text class="bd mono" x="414" y="211">target = $1</text>
+  <rect class="gate" x="502" y="196" width="36" height="22"/><text class="bd mono" x="508" y="211">ok</text>
+  <rect class="gate" x="544" y="196" width="152" height="22"/><text class="bd mono" x="550" y="211">msg not like 'yt:%'</text>
+  <text class="note" x="408" y="234">three gates on the way out: another label's rows,</text>
+  <text class="note" x="408" y="248">a failed script and a cluster roll's own bookkeeping</text>
+  <text class="note" x="408" y="262">are all absent, so a failed script is retried</text>
+
+  <text class="hd" x="14" y="296">WHAT AN UPDATE SETS</text>
+  <rect class="cell" x="14" y="304" width="470" height="26"/>
+  <text class="col mono" x="24" y="321">source  checksum  script_tag  catalog  executed_on  executed_by  ok  msg</text>
+  <rect class="cell" x="14" y="334" width="470" height="26"/>
+  <text class="col mono" x="24" y="351">took_sec  times (+ 1)  size</text>
+
+  <text class="hd" x="496" y="296">AND THE FOUR IT NEVER SETS AGAIN</text>
+  <rect class="kbox" x="496" y="304" width="210" height="56"/>
+  <text class="col mono" x="506" y="321">target   source_type   version</text>
+  <text class="col mono" x="506" y="337">created_on</text>
+  <text class="note"     x="506" y="353">so a row never moves label</text>
+
+  <text class="note" x="14" y="378">times counts runs because the row is updated, not appended - which is why the table does not grow with re-deploys. Shipped, and the</text>
+  <text class="note" x="14" y="392">seventeen columns are read back out of a live database by the test scenarios' golden files. The D branch carrying no target is derived.</text>
+</svg>

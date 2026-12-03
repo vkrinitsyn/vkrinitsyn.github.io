@@ -1,0 +1,24 @@
+-- Version 80.0. The harder case: a node that cannot even write its row.
+--
+-- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W16, which rolls
+-- it and then takes the history table away from one follower while the roll
+-- is in flight:
+--
+--   alter table public.sge_history rename to sw_hist_away;
+--
+-- The script itself is irrelevant - it is one nullable column on sw_t, as
+-- compatible as any in this tree. What is being tested is the node's answer
+-- when it has nowhere to record that it failed.
+--
+-- A node in that state answers with a failure for 60 s (UNRUN_SHOWN in
+-- ytserv/src/state/sge_worker.rs), which halts the roll. The reason that
+-- reaches the operator's row is the database's own words, and W16a asserts
+-- the row contains `does not exist`. That is the one output shape in this
+-- example that nobody chose: it is PostgreSQL's.
+--
+-- The rename is the test's staging of "no such database on it, say", which is
+-- how sge_worker.md section 7 puts the case. A real one is a node whose
+-- database was never created, or dropped, or renamed by someone fixing
+-- something else.
+
+alter table sw_t add column cw int;

@@ -1,0 +1,29 @@
+# 04-not-null, the first file: a column restated, and nothing said about its
+# nullability.
+#
+# public.t.name is varchar(10) NOT NULL in the database. Here it is varchar(10)
+# and nothing else - the same type, so there is no type change at all, and no
+# `constraint:` block, so `nullable` takes its parse default, which is true
+# (schema_guard/src/column.rs: as_bool(constraint, "nullable", true)).
+#
+# That is the whole trap. The file does not say "leave the constraint as it is".
+# It says "nullable". Against a NOT NULL column that is a difference, and the
+# difference generates:
+#
+#     ALTER TABLE public.t ALTER COLUMN name DROP NOT NULL
+#
+# with no option in front of it and no code to refuse it. The defaults are in
+# force throughout this example and change nothing about that.
+#
+# `same` and `id` are left unmentioned on purpose: absence is unchanged, so the
+# only difference in the run is the one the file is about.
+database:
+  - schema:
+    schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: name
+                type: varchar(10)

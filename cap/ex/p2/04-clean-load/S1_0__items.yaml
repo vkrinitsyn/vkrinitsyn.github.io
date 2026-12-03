@@ -1,0 +1,49 @@
+# 04-clean-load: two tables, each with a data file, so that --snapshot_data has
+# something to narrow to and something to leave alone.
+#
+# `data_file:` is the table's ETL file. Which rule is applied to it comes from
+# --etl, not from the declaration: the same two declarations below are loaded
+# with apply, force or clean without any change here, and the default rule is
+# apply (sge/src/dbm_etl.rs, EtlRule::from of anything unrecognised).
+#
+# Both tables have a primary key, which is what the clean rule keys on. The
+# no-key case is a different statement - every column of the row, not its key -
+# and is noted in the README rather than exercised here.
+database:
+  - schema:
+    schemaName: app
+    owner: postgres
+    tables:
+      - table:
+          tableName: items
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: code
+                type: varchar(10)
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(50)
+          data_file: D1__items.csv
+
+      - table:
+          tableName: other
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: label
+                type: varchar(50)
+          data_file: D1__other.csv

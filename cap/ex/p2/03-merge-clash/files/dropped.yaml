@@ -1,0 +1,23 @@
+# files/dropped.yaml - collision 2, which passes: the merge resolved a
+# conflict by taking Alice's side of it, and John's column is simply not here.
+# Absence means unchanged, so no statement is generated for it and no
+# diagnostic mentions it. The file is a correct declaration of a table that
+# nobody intended.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)
+            - column:
+                name: name
+                type: varchar(60)

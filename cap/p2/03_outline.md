@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.03 Versioned, immutable, repeatable - the outline
+# 2.03 Non-versioned schema control - the outline
 
 *Not book content.* Step 1 for this chapter, kept beside it and linked from
 nowhere: the sections the named sources actually support, what each one
@@ -10,380 +10,388 @@ settles and which file carries it. The stub carries the titles and the size;
 this is the reasoning under them, and the gaps are named here rather than
 discovered halfway through writing. Step 2 consumes it.
 
-Projected 29 K characters across 15 sections; the sources carry more than the
-chapter needs.
+Projected 24 K characters across 15 sections; the sources carry the chapter.
 
 ## The sections
 
-1. **The file name is the whole declaration, and the scan claims the
-   directory**
-   The grammar `<type><version>__<name>.<ext>` - first byte of the base name
-   decides the type, the extension decides too (`.yaml` for S, `.sql` for
-   P/V/R), `__` ends the version, `_` becomes `.`, and the version is filled
-   out to a semver - from sge/src/dbm_files.rs (`load_dir`,
-   `FileFilter::parse_type`, `semver_parse`, test `flyway_file_names_parse`
-   [flyway]) and sge/man/en.h2m §1; the chapter's opening illustration is now
-   the author's own four-file set in
-   cap/p4old/02-pre-and-post-scripts-and-versioning.md (`P1__prepare.sql`,
-   `S1_0__schema.yaml`, `V1_0__indexes.sql`, `R1_0_1__random.sql`), the only
-   worked example anywhere that shows a patch-level version - no shipped
-   directory under sge/examples/ has one. The adoption hazard is the author's,
-   from cap/p4old/06-migrating-from-flyway-and-liquibase.md: an existing
-   directory whose files already start with P, S, V or R is claimed by the
-   scan on the first run (recursive by default, `--source_recur`), so new work
-   goes in a separate folder - with the code's sharper corrections, that an
-   `S…​.sql` or `S…​.yml` is silently invisible because S requires exactly
-   `.yaml`, and that a `.sql` name starting P/S/V/R with no `__` aborts the
-   scan outright (`files.no_version`).
+1. **Non-versioned means the file and the catalog are the only inputs**
+   Settles the chapter's object: no changeset chain and no prior state to
+   replay - read the live catalog, diff it against one YAML, emit only the
+   difference, so the same file applies to an empty database, an old one, or
+   twice in a row; `schema_guard/agent.md` §What it is ("declarative and
+   append-only", "each time it produces only what is missing"), the loop's two
+   halves in `schema_guard/src/loader.rs` and `schema_guard/src/table.rs`,
+   pillar 20 in `vkrinitsyn.github.io/yt/pillars.md` as the product claim it
+   answers - and NEW, the author's own closing statement of the rule in
+   `cap/p4old/01-parallel-backend-development.md` §«Важно помнить!» ("adds
+   columns if the table already exists, creates the table with the whole set
+   of columns if it is absent"), tagged design position, not measurement.
 
-2. **Five types, five different promises**
-   The per-type contract table - P once before the schema, S compared with the
-   live catalog and the difference applied, V once, R again whenever its file
-   changes, `after_each.sql`/`after.sql` every time and recorded nowhere -
-   from sge/src/i18n/en_clc.yaml (the `migrate` help, one line per type),
-   sge/man/en.h2m §1, sge/src/hl_table.yaml (`source_type`), and the type
-   codes the code actually writes in sge/src/lib.rs and sge/src/dbm_etl.rs.
-   New: cap/p4old/02 prints the author's own five-row table with its own
-   mutability column - «не изменяемые» files run once, «изменяемые» run again
-   when they change - which is the pre-code statement of the contract the
-   baseline said the chapter could not have (design position, not measured);
-   the article's set is corrected against the code, which also writes D and
-   loads it inside the S step (sge/src/i18n/ru_clc.yaml: «Здесь же загружаются
-   данные (D)»), and sge/examples/etl/V1__sample_ddl.sql states the V promise
-   in its own first line.
+2. **Absence means unchanged, so a declaration names only what it needs**
+   Settles what a partial file means - a column, key, index, trigger or grant
+   in the database but not in the YAML is left alone, so "make sure these
+   columns exist" is the normal shape of a file; `schema_guard/agent.md` §What
+   it is, the worked case `sge/examples/schemas/S2_0__schema.yaml` with
+   `sge/examples/schemas/README.md` saying it in as many words, consequences
+   (no DROP, the primary-key case) deliberately left to 2.04.
 
-3. **The order is version by version, and `--target` cuts the scan, not the
-   run**
-   Merges the baseline's sections 3 and 4. The outer loop is the sorted union
-   of every version found and inside each version P, then S, then V, then R,
-   then `after_each`, with `after.sql` after the history has committed
-   (sge/src/lib.rs `migrate_all_versions`, `deploy_pre_files`,
-   `deploy_all_schemas`, `deploy_all_files`, the `after` call placed after
-   `t.commit()`; `all_versions()` returns a `BTreeSet`, so the order is semver
-   order); the target is applied while the directory is read, per phase
-   (`--pre_deploy`, `--schema_deploy`, `--version_deploy`, `--rr_deploy`,
-   defaulting to `--target`, itself `*`), so files past it are never loaded
-   and an R at version 0 is below every target (sge/src/dbm_files.rs,
-   sge/examples/versions/test.sh at `--target=1` then `--target=2`). The order
-   can now be called intended rather than merely observed: cap/p4old/02 states
-   it as a numbered design, in a table, before the code this section reads.
+3. **The eleven changes a run can make, and the one the type cannot express**
+   Settles the complete vocabulary of a declarative apply by enumerating
+   `Changes` in `schema_guard/src/changes.rs` (create, columns, altered,
+   indexes, grants, triggers, foreign_keys, primary_key, owner, comment, rows
+   - and no field for a drop), so the model is a property of the type a dry
+   run hands back; checked by `schema_guard/tests/plan.rs`
+   (`each_table_comes_with_its_changes`) and consumed by
+   `sge/src/dbm_digest.rs`.
 
-4. **Immutable means the checksum is checked - and clearing it is the only
-   lever**
-   The identity of a script that ran is its base64-encoded MD5 in
-   `sge_history.checksum`; a P or V whose bytes differ fails the migration
-   with `--checksum` on (`default_value: "true"` in sge/src/i18n/en_clc.yaml)
-   and is passed over with `--checksum=no`, so turning the check off hides the
-   change rather than re-applying it (sge/src/dbm_log.rs `deploy`, `hash_md5`,
-   tests `a_changed_version_script_is_refused_only_with_checksum_on`
-   [checksum], `a_script_checksum_is_the_base64_md5_of_its_bytes` [md5]). New,
-   from cap/p4old/03-developing-and-deploying-code-in-the-database.md: the
-   column is also the only lever an operator has to force a re-deploy - the
-   author's own «ролбак-лайк», wiping the checksum to re-deploy a function -
-   and the lever is asymmetric, re-running an R, refusing a V or P, and under
-   `--checksum=no` skipping rather than re-running.
+4. **One file, one call, one transaction, and no history row**
+   Settles the pure non-versioned path -
+   `migrate1(load_schema_from_file("file.yaml"), url)` connects, opens one
+   transaction, applies, commits, returns the number of tables changed, with
+   no version and no history table (`schema_guard/README.md` §Merging YAML
+   defined schema and data, `schema_guard/agent.md` §API) - and closes with
+   ONE paragraph only on the practical payoff the author's article makes its
+   subject, that a declaration is text and so two authors' column additions
+   resolve as a text merge (`cap/p4old/01-parallel-backend-development.md`,
+   `schema_guard/yaml.md` §Key features), handing the worked comparison to
+   2.05 and recording that `sge/docs/`'s paired example cannot carry it as it
+   stands.
 
-5. **Why code lives in the database, and what that does to versioning**
-   New section, the account the published R contract had no source for.
-   cap/p4old/03 asserts three properties of triggers and stored procedures -
-   greater throughput from running inside the database, continuously enforced
-   data consistency, and independence from backend releases - and names the
-   problem they create: procedure code now has to be versioned against each
-   particular database. That is what the R type is for, and the article's
-   answer is `CREATE OR REPLACE FUNCTION`; sge's own shipped example says the
-   same thing (sge/examples/sp/README.md, sge/examples/sp/sp_first.sql).
-   Tagged design position and worked practice, never measurement: the
-   article's two figures (cap/p4old/img/3-1.png, 3-2.png) are diagrams, and no
-   source in sge measures what in-database code costs or saves.
+5. **The file is validated before anything reaches the database**
+   Settles the one guarantee the non-versioned path does give: the YAML is
+   checked against a schema of its own (`schema_guard/src/schema.yaml`, the
+   vendored `src/yaml_validator`) before a statement runs, so a misspelled key
+   is a load error rather than a half-applied database - and NEW, the merge
+   hazard the author's article says a single declaration makes controllable is
+   caught exactly here, because `OrderedHashMap::append` in
+   `schema_guard/src/utils.rs:168-178` refuses a repeated name and
+   `schema_guard/src/table.rs:287` turns it into a `table.column` error naming
+   the file, the table and the column's position, so two authors who both add
+   a differently-typed column of the same name get a parse error, not a
+   database (shipped, read off the code;
+   `cap/p4old/01-parallel-backend-development.md` §«Важно помнить!» for the
+   claim).
 
-6. **Repeatable means 'when it changed', not 'every time'**
-   An R runs when the history has no successful row for its type and version
-   or when its checksum differs, and its row is updated in place with `times =
-   times+1` rather than appended - the same decision that refuses a changed V
-   falls through for R (sge/src/dbm_log.rs `deploy`, `persist_into`;
-   sge/src/i18n/en_clc.yaml `--rr_deploy` and the R line of the migrate help).
-   The evidence improves: sge/examples/sp/ is a tested round trip -
-   `R1__sp.sql` written from sp_first.sql, migrated, overwritten from
-   sp_second.sql, migrated again, with the function's output diffed against
-   test1_result.txt and test2_result.txt - which the baseline missed, citing
-   only sge/examples/sql-and-yaml/R1_0__table.sql. Only the unrecorded `after`
-   scripts run every time.
+6. **The format is wider than the engine**
+   Settles which declarations pass validation and do nothing - `data_file`, a
+   table's `transaction` key, `pg_partman`, and the schema-level `roles`,
+   `functions`, `procedures`, `views`, `sequences`, plus a schema-level
+   `owner` read from `schemaName` instead; `schema_guard/agent.md` trap 8 and
+   `schema_guard/src/schema.yaml`'s "reserved for future usage" comment, with
+   `partition_by` working while the `pg_partman` block beside it does not.
+   Status: parsed, validated, not built. Security declarations have left this
+   list since 2026-11-22 - `sge/src/lib.rs:683` calls
+   `schema_guard_tokio::security::deploy_all` - which agent.md at 2.4.0 does
+   not yet record.
 
-7. **A versioned repeatable or a mutable one - and what the author must
-   guarantee**
-   New section: the choice the baseline never made. cap/p4old/03 states both
-   kinds («Дaже в R есть два варианта: версионный и обновляемый») and the rule
-   - if the function uses fields that appear in 1.1, copy the file under a new
-   name - which the order of section 3 makes mechanically true: an R carrying
-   a version runs after that version's S and V, exactly as
-   sge/examples/etl/R1__view_ddl.sql does when its view selects the column
-   sge/examples/etl/S1_0__schema.yaml declares, while a mutable R must stay
-   compatible with every database it may land on. The same article puts two
-   obligations on the author - SQL that is safe to run again, and
-   version-and-ticket comments in the function body so the code version in a
-   given database can be read back - and sge enforces neither: grep finds no
-   mention of idempotence in sge/src, sge/README.md, sge/man or sge/docs, and
-   sge/examples/sp/sp_first.sql carries the comment hint as a convention only.
+7. **Declared on create, never revisited: the keys an existing object does not
+   see**
+   Settles the sharpest edge of desired-state control - `defaultValue` changed
+   on an existing column does nothing, `NOT NULL` is never added to one, a
+   column comment is written only at table creation, a changed `sql` suffix
+   changes nothing, a composite primary key only on create - so a file that
+   reads like current truth is not; `schema_guard/agent.md` §What it generates
+   and traps 2, 3, 4, 10, and `sge/README.md` §Schema/Table deploy by
+   definition restriction.
 
-8. **A schema file is not gated by its checksum**
-   The S path never consults the checksum: every run parses the YAML, compares
-   it with the loaded information schema and applies the difference, and a row
-   is written only when something changed or the deploy failed, so an S row
-   records the last time the file changed the database rather than the last
-   time it was read (sge/src/lib.rs `deploy_all_schemas`, `do_persist`, and
-   the `instance('S', …).persist(…)` that bypasses `deploy`'s gate;
-   sge/README.md §Schema files, sge/man/en.h2m §13). New: cap/p4old/03's own
-   marginal note draws the consequence the code leaves implicit - because the
-   S path has no checksum gate, an S file edited without a new version number
-   cannot be re-deployed by the lever of section 4 at all («если схема
-   меняется без номера, то ролбак уже не сделать»).
+8. **A schema file is code: identifiers are sanitised, SQL fragments are not**
+   Settles the review discipline a non-versioned file needs, because nothing
+   else gates it: names go through `safe_sql_name` while `type`,
+   `defaultValue`, `sql`, `constraint` and `proc` are inserted verbatim, every
+   SQL field passes `as_esc` so a bare `--` cuts the value, and `data` values
+   are written as one literal with quotes doubled; `schema_guard/agent.md`
+   traps 1, 7, 9 with `src/utils.rs`, tested against a real server in
+   `schema_guard/tests/data_rows.rs` - its own conclusion is the section's,
+   never build a schema file from user input (the escaping and truncation
+   mechanics go to 2.06).
 
-9. **What the history table records, column by column**
-   Unchanged from the baseline and still this chapter's alone under
-   p2/00_outline.md: the seventeen columns published as a declaration -
-   `source`, `target`, `source_type`, `version`, `checksum`, `script_tag`,
-   `catalog`, `executed_on`/`executed_by`, `created_on`, `ok`, `msg`,
-   `took_sec`, `times`, `size`, `id`, and `scheduled_on`, which appears in the
-   declaration and nowhere else - from sge/src/hl_table.yaml, read back out of
-   a live database in sge/examples/versions/test1_result.yaml, and
-   sge/man/en.h2m §8.
+9. **In sge the version is a filter, not an identity**
+   Settles what the `S<version>__name.yaml` name buys once the declaration is
+   wrapped in a tool - the version orders the file against V, R and P files in
+   one namespace and is compared against `--target`, and an empty version part
+   parses as 0.0.0; `sge/src/dbm_files.rs` (`FileFilter::parse_type`,
+   `semver_parse`, the test `flyway_file_names_parse`) and
+   `yt-cluster/rdbm.md` §1 for `source_type||version` as the single ordered
+   key (analysis, dated 2026-09-19, re-check before citing).
 
-10. **One row per target, type and version - and a script may still arrive
-    late**
-    Merges the baseline's sections 9 and 10. The key is (`target`,
-    `source_type`, `version`) - by `source` for D files - updated in place if
-    found and inserted if not, so `times` counts runs; the already-deployed
-    set a run reads is keyed `source_type||version` where `target = $1 and
-    ok`, excluding rows whose `msg` starts `yt:`, so a failed script is
-    retried and a successful one is not (sge/src/dbm_log.rs `persist_into`,
-    `load_all`, `load_ok` behind `info`). `--db_target` is a free-text label -
-    the project's own wording, 'environment(dev|prod)+host(node)+database for
-    orchestration' - and `--db_catalog` names a set of schemas, i.e. a module
-    or microservice (sge/src/dbm_log.rs:51, sge/src/i18n/en_clc.yaml,
-    sge/man/en.h2m §8, sge/examples/tag/README.md), and nothing verifies the
-    label against the database connected to. New: because that lookup holds no
-    version watermark, cap/p4old/06's user-facing promise holds - a script
-    inserted into the middle of an already-deployed list is not an error -
-    which is what an adopting team asks and what no section said; the
-    article's framing of it as a default that is 'ON' is corrected, since sge
-    has no such switch.
+10. **An S file runs on every pass, and is recorded only when it changed
+    something**
+    Settles the mechanical difference between sge's two halves -
+    `deploy_all_schemas` in `sge/src/lib.rs:645` picks the file by version
+    alone (`files.schemas.get(ver)`) and never consults `logs`, rolls its
+    transaction back when nothing changed, and `sge/src/dbm_log.rs`
+    (`StatementLog::deploy`, `persist_into`) writes the row only when
+    something did, upserted with `times = times + 1`; the checksum written
+    there is never compared, that refusal being for V and P files with
+    `checksum=true` - and the chapter must print this mechanism, not the
+    author's article table, which classes S as "changeable, runs if it
+    changed" (`cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Порядок
+    выполнения: design intent, one step off the code).
 
-11. **The history can live in another database - and by default should not**
-    `--schema` and `--table` move the history inside the database,
-    `--logdb_name` moves it out as a copy (`--logdb=copy`, the default) or as
-    the only copy (`--logdb=primary`, which then creates no log table in the
-    target), with any unset `--logdb_*` inheriting its `--db_*` value and the
-    copy's transaction committing only if the main one did (sge/man/en.h2m §9,
-    sge/src/i18n/en_clc.yaml, sge/src/lib.rs `migrate_db`,
-    sge/examples/logdb/); the `rdbm`-to-`sge` rename changed the default table
-    name, so an old database looks unmigrated until `--table=rdbm_history`.
-    New: cap/p4old/05-microservices-devops-and-monitoring.md turns the option
-    list into the house style's recommendation-with-exception - the history
-    belongs beside the schema in the target database, the external store is
-    the exception, justified by an estate where one migration tool owns many
-    service databases instead of each service carrying deploy settings and
-    deploy logic, or by a read-only copy kept for reporting across
-    environments, and sound only when the files are declarative YAML plus
-    repeatable SQL so the target need not be touched at all. The condition is
-    the author's; the code does not enforce it.
+11. **Change the file without changing the number, and there is nothing to go
+    back to**
+    NEW, and the chapter's answer to the part's unowned undo question, in the
+    author's own words: an S edited in place leaves no earlier declaration
+    anywhere - the history row carries no prior YAML and its checksum is never
+    read (§10), and a snapshot is not a backup (`cap/p2/09_outline.md` §3) -
+    so the declarative path forfeits even the rollback-like move an R file
+    has, which is to make a function body's checksum differ and let it
+    re-deploy (`cap/p4old/03-developing-and-deploying-code-in-the-database.md`
+    §§«Пару слов о Rollback», «Но все-же: ролбак-лайк» and its closing margin
+    note, with the mechanism confirmed at `sge/src/dbm_log.rs:337-348`, where
+    a non-V, non-P file whose checksum differs runs again); the convention
+    that answers it, which no repository source states, is to bump the S
+    version and ship either the whole declaration again or only the delta,
+    which "absence means unchanged" makes legal - and the honest limit, stated
+    here as derived: that keeps the earlier declaration addressable as a file,
+    it reverses nothing, because the generator emits no DROP (2.04). The
+    article's position that schema rollback is dangerous and unnecessary, and
+    that backup-deploy-restore plus a regular production pushback to test and
+    dev is the real answer, is tagged asserted: the author's design position,
+    with no incident, procedure or measurement behind it in any source.
 
-12. **The baseline row is the lock**
-    Unchanged: the history table is deployed by the same YAML mechanism it
-    records, and its `source_type='S', source='baseline'` row is what every
-    later run selects `for update` before reading the history, so concurrent
-    migrations against one target serialise on that row and a dry run
-    tolerates its absence (sge/src/lib.rs `baseline_deploy`, `prepare_only`;
-    sge/src/dbm_log.rs `load_all`'s lock and `load_ok`'s `version <>
-    'baseline'`; sge/examples/baseline/README.md, sge/man/en.h2m §3).
+12. **sge's own history table is declared in this format**
+    Settles that the imperative half's bookkeeping is itself non-versioned -
+    `sge_history` is a YAML table definition compiled into the binary and
+    deployed by the same per-table code path as any user table, recorded as an
+    `S` row whose version is `baseline`; `sge/src/hl_table.yaml` (the 17
+    columns, including `times`, `checksum`, `target`, `script_tag`),
+    `sge/src/lib.rs` (`STATEMENT_LOG_TBL`, `baseline_deploy`, `BASELINE`), the
+    operator surface `sge -c sge.cfg prepare` in `sge/README.md` §Usage and
+    the worked case in `sge/examples/baseline/`. 2.03 owns this per
+    `p2/00_outline.md`; 2.01 and 2.02 keep a clause.
 
-13. **The history and the change it records are not one transaction**
-    A V or P runs in a separate `psql` process and its own transaction while
-    the history rows live in one transaction committed at the end of the run,
-    so a crash in between can leave a change applied and unrecorded; with
-    `yt_cluster` the history commits row by row and retakes the lock
-    (sge/src/dbm_log.rs `deploy`'s `Command::new("psql")`,
-    `find_single_transaction`, `persist_into`'s `commit_each` [yt];
-    sge/src/lib.rs `migrate_db`). cap/p4old/02 supplies the author's statement
-    of the psql single-transaction rule and the restart warning - a failed
-    script re-runs from the top of the file and may stop even earlier than
-    last time, which is his reason for the `IF NOT EXISTS` habit - and the
-    code corrects two details that must not be printed from the article: only
-    a V consults `--version_transaction` or the file's first
-    `--single-transaction=false` line (P and R are always passed `-1`), and
-    the documented values are `single` and `statement`, not the article's
-    `no`.
+13. **The cluster declares its own schemas rather than migrating them**
+    Settles where the non-versioned path is used inside the product with each
+    use's status stated - `schema_guard_tokio` is a linked dependency of
+    ytserv (`ytserv/Cargo.toml`, `^2.6`) and the node-schema gate built on
+    `load_info_schema`/`PgTable` compares nodes before any data compare
+    (`yt-cluster/rdbm.md` §2, recorded working, with a stale `^1.10` figure
+    beside it), while rppd's own tables are declared in `rppd.yaml` and
+    applied in process by `schema_guard_tokio::migrate_opt` over
+    `rppd::get_schema_def(schema)` - which `yt-cluster/resilience.md`
+    §Configuration (D4) records as existing and called by nothing, and
+    `yt-cluster/combined-config.md` confirms as the intended shape; the reason
+    given there is the append-only rule, a database predating the columns gets
+    them and nothing is dropped.
 
 14. **Where the argument fails**
-    The baseline's concessions, each from the source: two files sharing a type
-    and version collide in a map keyed by semver, so one is silently dropped
-    and which one depends on directory order; a file whose first byte is not
-    S/P/V/R/a is skipped without a word (`load_dir`'s `_ => {}`), while
-    `after.SQL` is skipped on a case-sensitive `ends_with(".sql")` that
-    `V1__x.SQL` passes; `scheduled_on` is declared and touched by nothing, and
-    `source_type`'s own description advertises an `A: After-Migrate` row the
-    code never writes; the checksum is MD5, an identity check and not a
-    tamper-proof one; `--checksum=no` skips rather than re-runs; nothing
-    refuses a version added below one already applied; and `target` is a label
-    an operator can get wrong in silence. Three added by this pass: an R is
-    required to be safe to run again and nothing checks it (cap/p4old/03
-    against the absence of any idempotence check in sge); the version string
-    recorded is the first spelling of that semver the scan met, so a V named
-    `V1__x.sql` beside an `S1_0__y.yaml` is recorded at version `1.0` and a
-    rename makes it run again (derived from sge/src/dbm_files.rs
-    `all_versions` and sge/src/lib.rs `deploy_all_files`, covered by no test
-    and no example); and the four-file illustration's `V1_0__indexes.sql` is
-    printed as SQL that cannot run.
+    Concedes, from the sources themselves: a non-versioned apply leaves no
+    proof of what ran, because an S row's checksum is written and never
+    compared (`sge/src/dbm_log.rs`), so the answer has to be the snapshot and
+    plan of 2.08 and 2.10; idempotence is asserted in `schema_guard/agent.md`
+    and tested only on SQLite and MySQL, never on PostgreSQL; the keys of §7
+    mean a reviewed file can be a true statement of intent and a false
+    statement of the database; "one file" is a practice, not a property - sge
+    reads a directory of S files and the crate's own one-file checks are
+    disabled for sge (`schema_guard/agent.md`, `sge/agent.md`); `concurrently:
+    true` is refused by the one transaction the model applies in (trap 5); and
+    NEW, the repository cannot presently demonstrate the merge argument this
+    chapter points at, because `sge/docs/S1_0__schema_alise.yaml` and
+    `sge/docs/S1_0__schema_john.yaml` are byte-identical (md5
+    9d40acb637efb7bc1af6411603fd783b), both already carrying `name` and `code`
+    - the post-merge state of the article's figure `p4old/img/1-6.png` - while
+    `sge/docs/README.md` still describes them as "two developers' changes to
+    it, a column each".
 
 15. **What follows**
-    Hands off each thread: the S file's declarative half to 2.04 and what the
-    generator will not do to 2.05 - including cap/p4old/02's 'Final mix',
-    where a YAML schema re-creates on the next run what a later SQL script
-    dropped, which belongs to the absent-means-unchanged rule and not here;
-    the UNDO argument of cap/p4old/03 and cap/p4old/06 to 2.02, which owns the
-    Flyway and Liquibase comparison; `script_tag` and the git/zip provenance
-    of these rows to 2.10; the dry run that prints this order without running
-    it to 2.11; the stricter contract the sge-sqlite and sge-mysql binaries
-    publish over the same table to 2.16, which p2/00_outline.md assigns the
-    binaries, reducing the baseline's own section 14 to a pointer; and the
-    fact that this same table is the operator interface a cluster-wide roll is
-    driven through - a request row, one child row per node, `yt:` in `msg` -
-    to 2.13 and 2.14 in one sentence, quoting nothing
-    (yt-cluster/sge_worker.md §5, internal-licensed under R4).
+    Hands off what this chapter deliberately did not settle - the refusals and
+    the no-DROP rule to 2.04, the two-developer merge worked out in full to
+    2.05 (once the example files are repaired or the article's figures are
+    used instead), templates and the custom-SQL escape hatch with the `--` and
+    truncation mechanics to 2.06, the snapshot and cross-environment compare
+    that substitute for a chain to 2.08, the plan and its double check to
+    2.10, and the imperative half of the undo question - nothing reverses an
+    applied V version - left open where `p2/12_outline.md`'s gap list leaves
+    it; backed by `cap/PLAN.md` §4's chapter theses and by `sge/README.md`'s
+    own section order, which separates deploy-by-definition from snapshot
+    restrictions the same way.
 
 ## What no source provides
 
-- No cost or timing figure exists for any of it, and the four articles add
-  none: their illustrations are diagrams and screenshots
-  (cap/p4old/img/2-1.png, 2-2.png, 3-1.png, 3-2.png, 5-1.png, 5-2.png,
-  6-1.png), so the chapter still cannot carry an R3-style number and must not
-  read one out of a figure.
-- The canonical vendor prose on script types is still unread and outside the
-  repository set: sge/examples/sp/README.md and the other example READMEs link
-  dbinvent.com/sge/guide/script-versions-and-types. The author's own article
-  now covers the intent, but a policy stated on that page - out-of-order,
-  duplicate versions, baseline semantics - could still differ from what the
-  chapter publishes.
-- Still no named check asserts the full P -> S -> V -> R order, or the
-  resulting history rows, against a live PostgreSQL. The example test.sh
-  scripts diff schema dumps and function output, never history contents: no
-  example records a single history row as expected output, and the
-  test*_result.yaml files are snapshots of the table's structure, not its
-  rows. The order is now intended (cap/p4old/02) and derived (sge/src/lib.rs)
-  - it is not tested, and the chapter must say both.
-- Nothing demonstrates two environments in one history table. cap/p4old/05 now
-  supplies the intent - a web application reading schema versions across
-  environments off a dedicated log database - but no example runs the same
-  directory twice under different `--db_target` and shows the rows, so the
-  per-environment story is design plus mechanism and never a worked row.
-- The semantics of `times`, `took_sec` and `size` are documented only by their
-  column names, and `scheduled_on` nowhere at all; no article touches any of
-  the four.
-- No source states a duplicate-version policy. Two files sharing a type and
-  version collide in a map keyed by semver (sge/src/dbm_files.rs) and neither
-  the articles, sge/README.md, sge/man/en.h2m nor the help says what should
-  happen. The out-of-order case is now covered by an intent statement; this
-  one is not.
-- Nothing checks that an R file is safe to run again. cap/p4old/03 makes it
-  the author's obligation; grep finds no mention of idempotence in sge/src,
-  sge/README.md, sge/man or sge/docs, there is no lint, no test, and no
-  example of an unsafe R failing - so the chapter states the rule and must
-  state that it is unenforced.
-- The author's four-file illustration carries SQL that cannot run:
-  `V1_0__indexes.sql` is printed as `CREATE INDEX iemails ON emails;`, with no
-  column list. If the set opens the chapter it must be corrected in print with
-  the correction marked, or shown as Illustrative with no output at all.
-- The chapter's natural figure - the decision table from (file, history row)
-  to run / skip / refuse - exists in no source and has to be drawn, now with
-  the extra column the articles make necessary: what clearing the recorded
-  checksum does to each type (re-runs an R, refuses a V or P, skips under
-  `--checksum=no`).
-- PLAN.md's note of 2026-11-30 says `p4old/README.md` states which chapters
-  each article feeds. That file does not exist in cap/p4old/, so the
-  article-to-chapter assignment used in this pass came from the task text and
-  from reading the seven articles' own subjects.
+- No measurement of any kind, unchanged by the articles. Nothing times a
+  declarative apply: no cost for the catalog read on a large schema (loader.rs
+  reads information_schema and pg_catalog per table), no figure for a
+  no-change pass, no schema-size ceiling. The 'measured' tier stays empty, and
+  the articles cannot fill it - a Google Docs screenshot is not a benchmark.
+- No PostgreSQL idempotence evidence. Asserted in schema_guard/agent.md and
+  tested only against SQLite (tests/sqlite_samples.rs) and MySQL
+  (tests/mysql_samples.rs); the PostgreSQL harness
+  (sge/examples/schemas/test.sh, sge/tests/integration-test.rs) compares a
+  YAML snapshot and a pg_dump after each target but never asserts that a
+  second run emits nothing.
+  CLOSED 2026-12-02: schema_guard/tests/e2e_evolve.rs asserts it on PostgreSQL
+  under both of that repository's workflows, and the chapter prints it tested.
+- NEW - the repository's own merge example is broken.
+  sge/docs/S1_0__schema_alise.yaml and S1_0__schema_john.yaml are identical
+  (both carry name and code, i.e. the post-merge state), while
+  sge/docs/README.md describes them as a column each. Either the files are
+  repaired to the pre-merge state the article's figures img/1-3.png and
+  img/1-4.png show, or the README is corrected. 2.05 cannot write its merge
+  section from them, and this chapter's §14 has to say so until it is fixed.
+  CLOSED 2026-12-02: the files were repaired and the repair committed in
+  3e24aa9, each now adding one column, and case E2 of sge/e2e/run.sh asserts
+  the one-column difference on each - run 46928947673.
+- NEW - nothing states what re-applying an earlier S version does. The
+  convention the article gives (bump the number, ship the whole declaration or
+  only the delta) is sourced; what happens when you then run with --target at
+  the earlier version is described nowhere, and the no-DROP rule means the
+  later columns stay. §11 marks the consequence derived; the author should
+  confirm or correct it.
+- NEW - the article's alternative to rollback has no procedure in the product.
+  'Backup, deploy, restore' and a regular production pushback to test and dev
+  with cleansing and obfuscation are recommended in p4old/03; sge has no
+  backup or restore command, 2.08 establishes the snapshot is not one, and no
+  source describes the obfuscation step. It is advice, not a shipped path.
+- NEW - the rollback position rests on no case. The article's two reasons
+  rollback is dangerous (a mistyped version deleting everything; a production
+  drop being worse than keeping a compatible column) are reasoning, not an
+  incident. No post-mortem, defect row or test in any source.
+- No concurrency story for the non-versioned path. Nothing says what two
+  simultaneous declarative applies to one database do; the pid-file claim and
+  the `for update` lock on the baseline row under commit_each are about
+  scripts and about a rolling migration. Must not be extrapolated.
+- No statement about catalog staleness. sge carries one InfoSchemaType (dbc)
+  from version to version inside a run and computes the plan against it; no
+  source says whether or when it is refreshed, or what a mid-run change does.
+  The GitHub Actions double check addresses the window between plan and
+  migrate, not within a run.
+- No figure the chapter can use. The articles' images are Google Docs
+  screenshots (an editor pane, a merge-conflict view, img/1-6.png the merged
+  result) and yaml.md's only illustration is a commit-history screenshot. The
+  chapter still needs a drawn figure of the loop (file + catalog -> Changes ->
+  DDL) and a second showing which keys act only on create; neither exists in
+  any source.
+- Nothing on review cost. The chapter's own conclusion is that a schema file
+  is code and must be reviewed like code; no source offers guidance, a
+  checklist, or an account of what reviewing a 3,000-line declaration is like.
+- yt-cluster/rdbm.md needs re-checking before it is cited: labelled analysis,
+  dated 2026-09-19, and its ^1.10 figure for the linked crate is three minor
+  versions behind ytserv/Cargo.toml's ^2.6. Whether the S0 schema gate still
+  works as described is an open question for the author.
+- Version caveats the prose must carry: schema_guard/agent.md documents 2.4.0
+  while that repo is 2.6.0 (release-notes/2.6.0.md adds declared encrypted and
+  label columns, and security declarations are now deployed from
+  sge/src/lib.rs, so agent.md's parsed-not-acted-on list behind §6 is a step
+  behind the code); sge's Cargo.toml is 2.5.1 against an agent.md state entry
+  of 2.5.0.
+  CORRECTED 2026-12-02: sge's released version is 2.6.0, and the two crates
+  these numbers belong to are separate - schema_guard_tokio, built in the
+  schema_guard repository, and schema_guard, published from sge and on
+  crates.io at 2.6.0 since that day. ytserv/Cargo.toml line 145 pins
+  schema_guard 2.6.0 as sge. 2.6.1 is documentation only and moves no claim
+  about what sge does, so no caveat in the prose rests on it.
+- PLAN.md says p4old/README.md records which chapters each article feeds. That
+  file does not exist. The directory also holds seven unprocessed 'use2-ru
+  (N).md' duplicates beside the extracted NN-slug.md files, which a later pass
+  should remove so nothing cites the raw export.
 
 ## In the contract, in no source read
 
-- 'Per environment' in the plan's thesis is still only partly supported.
-  `target` is a free-text label set by `--db_target`, the already-deployed
-  lookup filters on it, and the help calls it
-  'environment(dev|prod)+host(node)+database' - but nothing verifies the label
-  against the database connected to, and no source shows one table serving two
-  environments. cap/p4old/05 raises this from mechanism-plus-convention to
-  mechanism-plus-stated-intent; it is still not a demonstrated or enforced
-  property.
-- The plan's Main sources row for this chapter - `sge/README.md` §§Usage,
-  Schema files - still does not contain the chapter's subject matter. The row
-  should now read sge/man/en.h2m §1, sge/src/i18n/en_clc.yaml,
-  sge/src/hl_table.yaml, sge/src/{dbm_files,dbm_log,lib}.rs,
-  sge/examples/{versions,sql-and-yaml,sp,etl,logdb,baseline,tag}/ and
-  cap/p4old/{02,03,05,06}. Correct the plan rather than narrowing the chapter.
-- No out-of-order or duplicate-version *policy* exists in any source.
-  cap/p4old/06's 'Out of order execution - by default is ON' names a
-  configuration switch sge does not have: grep over sge/ and schema_guard/
-  finds no `out_of_order` in source, man, docs or help, so the behaviour is
-  unconditional rather than a default. The promise may be printed as the
-  author's intent; the switch may not be printed at all.
-- One behaviour no source states in any form, article or code comment: because
-  `all_versions()` keeps the first spelling of a semver it meets, a V named
-  `V1__x.sql` deployed beside `S1_0__y.yaml` is recorded at version `1.0`, so
-  renaming the file changes its history key and the file runs again. Report as
-  derived from sge/src/dbm_files.rs and sge/src/lib.rs, with no test and no
-  example behind it.
-- A worked cross-environment history comparison (dev against prod rows side by
-  side) is supported by no example or test and must not be fabricated; the
-  compare that does exist is `plan_text`/`snapshot_text` and belongs to 2.09
-  and 2.14.
+- 'One file' as a property. The sources support one file as a practice and an
+  argument (schema_guard/yaml.md, sge/docs/README.md, and p4old/01's fourth
+  point about SQL file proliferation), not as a constraint: sge reads a whole
+  directory of S files and schema_guard's single-file checks are explicitly
+  disabled for sge. The chapter may argue for one file; it cannot claim the
+  system requires or guarantees one.
+- 'No version required', literally. No example, test or doc in either
+  repository ships a version-less S__name.yaml. The claim rests on
+  semver_parse("") returning 0.0.0 in sge/src/dbm_files.rs - exercised by
+  flyway_file_names_parse through R__view.sql, not an S file - and on the
+  library path, which has no file name at all. State it exactly that way, not
+  as a feature.
+- 'No changeset chain' inside sge. True of the declaration itself; not true of
+  sge, where S files sit in the same ordered source_type||version namespace as
+  V, R and P files and are filtered by --target. The chain-free case is
+  schema_guard called as a library, which is the honest subject of the thesis.
+- Convergence across nodes. Nothing in any named source states that
+  re-applying one declaration on every node of a multi-master cluster lands
+  the same schema on each, or what happens when it does not. sge connects to
+  no peer (sge/README.md §YT Cluster), and the mixed-schema argument belongs
+  to 2.11 and to the two reserved rollout chapters, not here.
+  PARTLY CLOSED 2026-12-02: case Y2 of sge/e2e/run.sh answers it for one
+  narrowing across three nodes - run 46928947673 - and the chapter prints that
+  and no wider. What happens when it does not converge is still unsourced. The
+  cluster side of it is now specified in sge/rollout.md with the daemon code
+  written against 2.6.0, in no release and under no public check, so the
+  chapter carries one line of it as design and leaves the mechanism to 2.12
+  and 2.13.
+- Any verdict that non-versioned control is safer, or less safe, than a
+  versioned chain. The sources give the two models' mechanics and sge's own
+  framing ('declarative for rapid development', 'imperative for full review
+  and control'); a verdict is the author's position and needs a status row
+  marked asserted - which the articles now supply for the rollback half of it,
+  and for nothing else.
+- NEW - that bumping an S version restores or reverses anything. The author's
+  note says only that a schema changed without a number cannot be rolled back.
+  That the renumbered earlier declaration can be re-applied to undo the later
+  one is contradicted by the no-DROP rule (2.04) and stated in no source; §11
+  prints it as a derived limit, not a feature.
+- NEW - that the declarative path is safe against a bad merge in general. What
+  is shipped is narrow: a repeated column name inside one table is a parse
+  error (schema_guard/src/utils.rs:172, src/table.rs:287). Two columns of
+  different names and incompatible intent, a dropped line, or a merge that
+  silently loses one author's column all pass validation unremarked, and no
+  test in either repository covers a merged file.
+- NEW - the article's three limits of the SQL alternative (ADD COLUMN IF NOT
+  EXISTS exists but ALTER COLUMN IF EXISTS does not; DROP COLUMN IF EXISTS can
+  lose data or fail on a foreign key; a create-table script cannot carry a
+  later column) are PostgreSQL background the article states without citation.
+  True of PostgreSQL, but asserted in no source in either repository, so they
+  must be labelled background and sit with 2.01's standards material rather
+  than as a property of sge.
+- NEW - the article's claim that stored procedures and triggers give better
+  performance, permanent data consistency and independence from backend code.
+  Three bare assertions in p4old/03's opening, with no measurement, no
+  comparison and no source behind them. If the book wants them, they are the
+  author's design position in a status row - and the performance one belongs
+  to Part 4, not here.
 
 ## On the sources
 
-I read all four articles against the code and the claimed gains are real:
-cap/p4old/02 gives this chapter the pre-code statement of intent for the
-P->S->V->R->after order and the five-type mutability contract that the
-baseline twice conceded it could not have, plus the only worked patch-level
-file name anywhere (no directory under sge/examples/ has a three-part version)
-and the author's own Russian «не изменяемые»/«изменяемые» vocabulary;
-cap/p4old/03 adds two whole sections - why an R type exists at all, and the
-versioned-against-mutable choice rule with the two obligations it puts on the
-author - and the choice rule turned out to be demonstrated as well as
-asserted, by sge/examples/etl/R1__view_ddl.sql, whose view selects a column
-its own version's S file declares, and by sge/examples/sp/, a tested R round
-trip the baseline had missed; cap/p4old/05 turns the log-database option list
-into a recommendation with a stated exception; cap/p4old/06 supplies the two
-adoption-side consequences of the file-name rules. I refused the articles'
-stale mechanics and cited the code instead - `--checksum=y` as though the
-check were off by default (its `default_value` is `true`),
-`--version_transaction=no` (the documented values are `single` and
-`statement`, and only a V consults them, P and R always getting `-1`), the
-five-type set that omits D, and 'out of order execution - by default is ON',
-which names a switch that does not exist - and I handed material away rather
-than keeping it: cap/p4old/02's 'Final mix' to 2.05, the UNDO argument of 03
-and 06 to 2.02, and the sqlite/mysql contract to 2.16, which with two merges
-(sections 3+4 and 9+10) brought the baseline's sixteen sections to fifteen
-while adding two. Nothing in these four articles belongs to the two reserved
-rollout chapters - all four are single-database and say nothing about
-restricting a roll or checking node and version compatibility - so this
-chapter hands them nothing beyond its existing one-sentence pointer to 2.13
-and 2.14.
+The two articles are the author's own Russian series, signed 'rdbm help
+migrate' and naming the product by its old name, which I mapped forward to YT
+Cluster and sge throughout; they are design position and worked practice,
+never measurement. Their real gain is one new section, §11, which draws the
+consequence §§9-10 set up and no repository source states - an S edited in
+place leaves no earlier declaration anywhere, so the declarative path forfeits
+even the rollback-like move an R has (checksum made to differ, body
+re-deployed, which I confirmed at sge/src/dbm_log.rs:337-348) - plus the
+convention that answers it; and a second gain the brief undersold, because
+article 01's claim that one declaration makes a same-name type clash
+controllable turns out to be shipped code (OrderedHashMap::append refusing a
+repeated column name, table.rs:287 reporting it with file, table and
+position), which I added to §5 where it belongs rather than to the merge
+argument. I refused three things: the two-developer merge drops to a single
+paragraph in §4 with the worked comparison handed to 2.05, both because
+00_outline assigns it there and because sge/docs/S1_0__schema_alise.yaml and
+S1_0__schema_john.yaml are byte-identical post-merge files that cannot carry
+it - recorded as a repo defect in §14 and in the gaps rather than written
+around; the article's 'rollback is dangerous and unnecessary' and its
+backup-deploy-restore alternative are tagged asserted with their missing
+evidence and missing command named; and I did not let the article's
+script-type table (p4old/02) stand as the mechanism for §10, since
+sge/src/lib.rs:645 applies an S file on every pass without reading the history
+at all.
 
 ## The Russian titles
 
 Same order, for the mirrored chapter in `cap/ru/`.
 
-1. Имя файла - это и есть объявление, а сканирование забирает весь каталог
-2. Пять типов - пять разных обещаний
-3. Порядок - по версиям, а не по типам, а `--target` отсекает при
-   сканировании, а не на ходу
-4. Неизменяемость - это проверка контрольной суммы, и её обнуление -
-   единственный рычаг
-5. Почему код живёт в базе, и что это делает с версионностью
-6. «Повторяемый» значит «когда изменился», а не «каждый раз»
-7. Повторяемый с версией или изменяемый - и что обязан гарантировать автор
-8. Файл схемы контрольная сумма не сдерживает
-9. Что хранит таблица истории, колонка за колонкой
-10. Одна строка на среду, тип и версию - и скрипт всё ещё может прийти позже
-11. История может жить в другой базе - и по умолчанию не должна
-12. Строка baseline - это блокировка
-13. История и изменение, которое она фиксирует, - разные транзакции
+1. «Без версий» значит, что входных данных только два: файл и каталог базы
+2. Чего нет в файле - то не меняется: объявление перечисляет только нужное
+3. Одиннадцать видов изменений за прогон - и то, для чего в типе нет поля
+4. Один файл, один вызов, одна транзакция - и ни одной строки истории
+5. Файл проверяется до того, как что-то дойдёт до базы
+6. Формат шире движка
+7. Применяется при создании и больше никогда: ключи, которых существующий
+   объект не увидит
+8. Файл схемы - это код: имена обезвреживаются, фрагменты SQL - нет
+9. В sge версия - это фильтр, а не удостоверение
+10. S-файл применяется на каждом прогоне, а в историю попадает только когда
+    что-то изменил
+11. Если схема изменилась без нового номера, откатить её уже нельзя
+12. Собственная таблица истории sge объявлена в этом же формате
+13. Свои схемы кластер объявляет, а не прогоняет через миграции
 14. Где довод не работает
 15. Что дальше

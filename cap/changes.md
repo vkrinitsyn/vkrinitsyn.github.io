@@ -22,6 +22,13 @@ contents as coming.
 |---|---|---|
 | en | 1, 2 | 3, 4, 5 |
 
+## 2026-12-03
+
+- en: Part 2, 17 chapters and the part page
+- en 4.16 Commuting patches: the row change that blocks nobody
+- ru: Part 2, 17 chapters and the part page
+- ru 4.16 Коммутирующие патчи: изменение строки, которое никого не блокирует
+
 ## 2026-12-01
 
 - en: the front page

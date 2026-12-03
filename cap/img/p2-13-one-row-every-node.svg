@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440"
+     role="img" aria-labelledby="t1 d1">
+  <title id="t1">One insert on one node reaching every node, each running its own deploy</title>
+  <desc id="d1">An operator's four-column insert arrives at one node only, over an
+    ordinary database connection. A trigger named yt_sge_roll wakes that node's service as
+    soon as the commit lands, and a dashed second arrow shows the node's own look at its rows
+    every five seconds, which finds the row without the trigger. That node, the origin, is
+    the only one carrying the cluster-worker badge; every node carries a local-worker badge
+    and holds its own database with its own node-local history table. Two gRPC arrows leave
+    the cluster worker, numbered one and two, and they are the only arrows between nodes in
+    the drawing: no arrow joins two databases, and no arrow reaches from one node into
+    another node's history table. The origin's table holds the request row, with an empty
+    target, and its own row; each other node's table holds one row naming itself. Below, a
+    crossed-out double arrow between two databases marks what this is not - replication of
+    DDL.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9px; }
+    .grp  { font-size: 12.5px; font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11px; font-weight: 600; fill: var(--ink); }
+    .inw  { font-size: 9px; font-weight: 650; fill: var(--onaccent); }
+    .out  { font-size: 11px; font-weight: 600; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .sml  { font-size: 9px; fill: var(--ink2); font-weight: 600; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .box  { fill: none; stroke: var(--rule); stroke-width: 1.4; }
+    .cell { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .db   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .dbb  { fill: var(--panel); }
+    .bdg  { fill: var(--accent); }
+    .bdg2 { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .arw  { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .arwd { stroke: var(--ink3); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+    .arwo { stroke: var(--ink3); stroke-width: 1.2; fill: none; }
+    .xw   { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .mk   { fill: var(--ink2); }
+    .mk3  { fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse"><path class="mk" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse"><path class="mk3" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="hd" x="24" y="20">THE OPERATOR'S WRITE SIDE: ONE INSERT, ON ANY NODE</text>
+
+  <rect class="pan" x="24" y="30" width="424" height="64"/>
+  <text class="note" x="34" y="48">psql to one node - the node it commits on becomes the origin</text>
+  <rect class="cell" x="32"  y="56" width="100" height="28"/>
+  <rect class="cell" x="136" y="56" width="100" height="28"/>
+  <rect class="cell" x="240" y="56" width="100" height="28"/>
+  <rect class="cell" x="344" y="56" width="100" height="28"/>
+  <text class="mono" x="38"  y="74">source 'roll'</text>
+  <text class="mono" x="142" y="74">source_type 'Y'</text>
+  <text class="mono" x="246" y="74">version '1.4'</text>
+  <text class="mono" x="350" y="74">msg 'yt:roll'</text>
+
+  <rect class="pan" x="468" y="30" width="228" height="64"/>
+  <text class="note" x="478" y="46">No HTTP way in.</text>
+  <text class="note" x="478" y="60">No coordinator to call.</text>
+  <text class="note" x="478" y="74">No scheduler to configure.</text>
+  <text class="note" x="478" y="88">Any node will do; no leader needed.</text>
+
+  <path class="arw"  marker-end="url(#ah)"  d="M70 96 V124"/>
+  <text class="out"  x="78" y="112">trigger yt_sge_roll</text>
+  <path class="arwd" marker-end="url(#ah3)" d="M250 96 V124"/>
+  <text class="note" x="258" y="112">or within 5 s, by the node's own look at its rows</text>
+
+  <rect class="box" x="24" y="126" width="236" height="204"/>
+  <text class="grp" x="34" y="147">node A - the origin</text>
+  <rect class="bdg"  x="34"  y="155" width="100" height="17"/>
+  <text class="inw"  x="40"  y="167">cluster worker</text>
+  <rect class="bdg2" x="140" y="155" width="92"  height="17"/>
+  <text class="sml"  x="146" y="167">local worker</text>
+  <rect class="cell" x="34" y="179" width="216" height="24"/>
+  <text class="mono" x="40" y="195">ytserv</text>
+  <text class="note" x="86" y="195">calls sge::migrate against its own db</text>
+  <ellipse class="db" cx="142" cy="219" rx="108" ry="8"/>
+  <rect class="dbb" x="34" y="219" width="216" height="94"/>
+  <path class="sp" d="M34 219 V313 M250 219 V313"/>
+  <ellipse class="db" cx="142" cy="313" rx="108" ry="8"/>
+  <text class="hd"   x="40" y="237">SGE_HISTORY - NOT SYNCED</text>
+  <rect class="cell" x="40" y="244" width="204" height="22"/>
+  <text class="mono" x="46" y="259">target (empty)  yt:roll</text>
+  <text class="note" x="176" y="259">request row</text>
+  <rect class="cell" x="40" y="272" width="204" height="22"/>
+  <text class="mono" x="46" y="287">target node A   yt:done</text>
+  <text class="note" x="176" y="287">its own row</text>
+  <text class="note" x="40" y="305">no row here names another node</text>
+
+  <rect class="box" x="332" y="126" width="364" height="92"/>
+  <text class="grp" x="342" y="147">node B - a follower</text>
+  <rect class="bdg2" x="342" y="155" width="92" height="17"/>
+  <text class="sml"  x="348" y="167">local worker</text>
+  <text class="note" x="444" y="167">runs an ordinary sge deploy on its own database</text>
+  <rect class="cell" x="342" y="182" width="344" height="24"/>
+  <text class="mono" x="350" y="198">sge_history   target node B   yt:done</text>
+  <text class="note" x="560" y="198">one row, written by node B</text>
+
+  <rect class="box" x="332" y="236" width="364" height="94"/>
+  <text class="grp" x="342" y="257">node C - the leader, told last</text>
+  <rect class="bdg2" x="342" y="265" width="92" height="17"/>
+  <text class="sml"  x="348" y="277">local worker</text>
+  <text class="note" x="444" y="277">its own connection, its own credentials</text>
+  <rect class="cell" x="342" y="292" width="344" height="24"/>
+  <text class="mono" x="350" y="308">sge_history   target node C   yt:done</text>
+  <text class="note" x="560" y="308">one row, written by node C</text>
+
+  <path class="arw" marker-end="url(#ah)" d="M260 172 H330"/>
+  <circle class="bdg" cx="296" cy="155" r="9"/>
+  <text class="inw" x="296" y="158" text-anchor="middle">1</text>
+  <text class="note" x="296" y="188" text-anchor="middle">gRPC</text>
+  <path class="arw" marker-end="url(#ah)" d="M260 283 H330"/>
+  <circle class="bdg" cx="296" cy="266" r="9"/>
+  <text class="inw" x="296" y="269" text-anchor="middle">2</text>
+  <text class="note" x="296" y="299" text-anchor="middle">gRPC</text>
+
+  <path class="sp" d="M24 344 H696 M696 344 V410 M696 410 H24 M24 410 V344"/>
+  <ellipse class="db" cx="60"  cy="364" rx="20" ry="5"/>
+  <rect    class="dbb" x="40" y="364" width="40" height="24"/>
+  <path class="sp" d="M40 364 V388 M80 364 V388"/>
+  <ellipse class="db" cx="60"  cy="388" rx="20" ry="5"/>
+  <ellipse class="db" cx="160" cy="364" rx="20" ry="5"/>
+  <rect    class="dbb" x="140" y="364" width="40" height="24"/>
+  <path class="sp" d="M140 364 V388 M180 364 V388"/>
+  <ellipse class="db" cx="160" cy="388" rx="20" ry="5"/>
+  <path class="arwo" marker-start="url(#ah3)" marker-end="url(#ah3)" d="M84 376 H136"/>
+  <path class="xw" d="M101 367 L119 385 M119 367 L101 385"/>
+  <text class="note" x="110" y="404" text-anchor="middle">not replication of DDL</text>
+  <text class="inb"  x="210" y="366">The only arrows between nodes are gRPC, out of the one cluster worker.</text>
+  <text class="note" x="210" y="384">No arrow joins two databases. No node reads another node's history rows.</text>
+  <text class="note" x="210" y="400">No node holds another's credentials: each uses the connection ytserv already has.</text>
+
+  <text class="note" x="360" y="430" text-anchor="middle">Each node writes its own row. The request row, with an empty target, sits in the origin's table alone.</text>
+</svg>

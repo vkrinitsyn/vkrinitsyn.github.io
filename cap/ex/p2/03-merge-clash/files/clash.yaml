@@ -1,0 +1,25 @@
+# files/clash.yaml - the one clash the loader catches: both authors added a
+# column called name, with different types, and the merge kept both lines.
+# The table parser refuses this before any statement runs, naming the file,
+# the table and the column's position.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)
+            - column:
+                name: name
+                type: varchar(60)
+            - column:
+                name: name
+                type: text

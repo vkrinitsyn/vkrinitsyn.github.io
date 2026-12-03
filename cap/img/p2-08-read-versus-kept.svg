@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One catalog read behind four outputs, and the fields the snapshot writes out empty</title>
+  <desc id="de">Three bands, left to right. On the left, seven catalog passes with the query
+    each one makes: the columns with their comments, the primary key, the indexes, the foreign
+    keys, the triggers, the privileges, and the row-access registry. All seven fill one model,
+    PgTable, drawn as a single box in the middle. Out of that one model come four outputs: the
+    diff a deploy applies, the document plan reasons over, the input sge diff takes, and the
+    file snapshot writes. Only the snapshot branch passes through a filter, which strikes out
+    five table fields - triggers, grant, sql, constraint, label_admin - and leaves two column
+    fields unset. The triggers and privileges passes are drawn in the warning colour on both
+    sides, so the run and the discard are the same colour. A band underneath lists what no pass
+    fetches at all.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nm   { font-size: 10.5px; font-weight: 650; }
+    .src  { font-size: 7.8px; fill: var(--ink2); }
+    .big  { font-size: 13px; font-weight: 650; }
+    .out  { font-size: 9.8px; font-weight: 600; }
+    .fld  { font-size: 10.5px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .pass { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .warnbox { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .hold { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .obox { fill: none; stroke: var(--accent2); stroke-width: 1.2; }
+    .bar  { fill: var(--rest); }
+    .ln   { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+    .lw   { stroke: var(--warn); stroke-width: 1.2; fill: none; }
+    .strike { stroke: var(--warn); stroke-width: 1.1; }
+    .strike2 { stroke: var(--ink2); stroke-width: 1.1; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="28">SEVEN CATALOG PASSES, ONE READ</text>
+  <text class="hd" x="286" y="28" text-anchor="middle">HELD AT ONCE</text>
+  <text class="hd" x="704" y="28" text-anchor="end">FOUR OUTPUTS</text>
+
+  <rect class="pass" x="16" y="44"  width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="57">columns, with comments</text>
+  <text class="src mono" x="24" y="66">information_schema.columns, relkind r v m p</text>
+  <rect class="pass" x="16" y="76"  width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="89">the primary key</text>
+  <text class="src mono" x="24" y="98">pg_constraint contype = 'p'</text>
+  <rect class="pass" x="16" y="108" width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="121">the indexes</text>
+  <text class="src mono" x="24" y="130">pg_index, primary-key indexes skipped</text>
+  <rect class="pass" x="16" y="140" width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="153">the foreign keys</text>
+  <text class="src mono" x="24" y="162">information_schema.table_constraints</text>
+  <rect class="warnbox" x="16" y="172" width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="185" style="fill:var(--warn)">the triggers</text>
+  <text class="src mono" x="24" y="194" style="fill:var(--warn)">pg_trigger, NOT tgisinternal</text>
+  <rect class="warnbox" x="16" y="204" width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="217" style="fill:var(--warn)">the privileges</text>
+  <text class="src mono" x="24" y="226" style="fill:var(--warn)">information_schema.table_privileges</text>
+  <rect class="pass" x="16" y="236" width="196" height="26" rx="2"/>
+  <text class="nm"  x="24" y="249">the row-access registry</text>
+  <text class="src mono" x="24" y="258">labac.tables, where it exists</text>
+
+  <path class="ln" d="M212 57  H232" marker-end="url(#ar)"/>
+  <path class="ln" d="M212 89  H232" marker-end="url(#ar)"/>
+  <path class="ln" d="M212 121 H232" marker-end="url(#ar)"/>
+  <path class="ln" d="M212 153 H232" marker-end="url(#ar)"/>
+  <path class="lw" d="M212 185 H232" marker-end="url(#aw)"/>
+  <path class="lw" d="M212 217 H232" marker-end="url(#aw)"/>
+  <path class="ln" d="M212 249 H232" marker-end="url(#ar)"/>
+
+  <rect class="hold" x="236" y="44" width="100" height="222" rx="3"/>
+  <text class="big"  x="286" y="146" text-anchor="middle">PgTable</text>
+  <text class="note" x="286" y="162" text-anchor="middle">all of it,</text>
+  <text class="note" x="286" y="174" text-anchor="middle">in memory</text>
+
+  <path class="ln" d="M336 155 H348"/>
+  <path class="ln" d="M348 63 V209"/>
+  <path class="ln" d="M348 63  H536" marker-end="url(#ar)"/>
+  <path class="ln" d="M348 99  H536" marker-end="url(#ar)"/>
+  <path class="ln" d="M348 135 H536" marker-end="url(#ar)"/>
+  <path class="lw" d="M348 209 H350" marker-end="url(#aw)"/>
+
+  <rect class="obox" x="540" y="48"  width="164" height="30" rx="2"/>
+  <text class="out" x="550" y="67">the diff a deploy applies</text>
+  <rect class="obox" x="540" y="84"  width="164" height="30" rx="2"/>
+  <text class="out" x="550" y="103">the document <tspan class="mono">plan</tspan> reasons over</text>
+  <rect class="obox" x="540" y="120" width="164" height="30" rx="2"/>
+  <text class="out" x="550" y="139">the input <tspan class="mono">sge diff</tspan> takes</text>
+
+  <rect class="warnbox" x="352" y="152" width="180" height="114" rx="3"/>
+  <text class="hd"  x="362" y="168" style="fill:var(--warn)">THE SNAPSHOT WRITER ONLY</text>
+  <text class="fld mono" x="362" y="183" style="fill:var(--warn)">triggers</text>
+  <line class="strike" x1="362" y1="180" x2="413" y2="180"/>
+  <text class="fld mono" x="362" y="196" style="fill:var(--warn)">grant</text>
+  <line class="strike" x1="362" y1="193" x2="394" y2="193"/>
+  <text class="fld mono" x="362" y="209">sql</text>
+  <line class="strike2" x1="362" y1="206" x2="381" y2="206"/>
+  <text class="note" x="388" y="209">table level</text>
+  <text class="fld mono" x="362" y="222">constraint</text>
+  <line class="strike2" x1="362" y1="219" x2="425" y2="219"/>
+  <text class="note" x="432" y="222">table level</text>
+  <text class="fld mono" x="362" y="235">label_admin</text>
+  <line class="strike2" x1="362" y1="232" x2="432" y2="232"/>
+  <text class="hd"  x="362" y="250">AND UNSET ON A COLUMN</text>
+  <text class="fld mono" x="362" y="262">partition_by, encrypted</text>
+
+  <path class="lw" d="M532 209 H536" marker-end="url(#aw)"/>
+  <rect class="obox" x="540" y="194" width="164" height="30" rx="2"
+        style="stroke:var(--warn)"/>
+  <text class="out" x="550" y="213">the file <tspan class="mono">snapshot</tspan> writes</text>
+
+  <rect class="bar" x="16" y="278" width="688" height="52" rx="2"/>
+  <text class="hd"   x="26" y="294">NO PASS FETCHES THESE AT ALL</text>
+  <text class="fld"  x="26" y="309">sequences, functions, CHECK constraints, table-level unique constraints,</text>
+  <text class="fld"  x="26" y="322">policies as objects, an index's expression and WHERE, a column's second index</text>
+
+  <text class="note" x="360" y="348" text-anchor="middle">The triggers and the privileges are fetched, held, and then written out empty. No document in either repository says so.</text>
+</svg>

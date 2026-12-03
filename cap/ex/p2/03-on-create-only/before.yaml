@@ -1,0 +1,35 @@
+# before.yaml - the declaration that creates the objects, so that every key
+# the second file changes is a key on an object that already exists.
+#
+# Four of the five keys the chapter lists are here with a value worth changing:
+# a defaultValue, a nullable column, a column description, and a column sql
+# suffix. The fifth - a composite primary key - is pk.yaml's, because with
+# default options it does not go quietly and would take the rest of the run
+# down with it.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: customers
+          description: the customer register
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: email
+                type: varchar(100)
+                # nullable, and left so on purpose: nothing in a later file
+                # will make it NOT NULL
+            - column:
+                name: tier
+                type: varchar(20)
+                defaultValue: "'standard'"
+                description: what the first file said this column was for
+            - column:
+                name: code
+                type: varchar(3)
+                sql: check (char_length(code) = 3)

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 416" width="720" height="416"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Why a contract step is two edits: three runs with one edit, three with both, and the late fix</title>
+  <desc id="de">Two parallel timelines of three runs each, with the phase order P then S then V marked
+    inside every run. In the upper lane only the versioned script was added: run one has the
+    declaration create the column and the script drop it, run two has the declaration create it again
+    while the script is skipped as already recorded, and run three repeats that - so the column is
+    back and nothing in the history looks wrong, because each half did exactly what it is specified
+    to do. In the lower lane both edits were made at once: the column is dropped on run one and there
+    is nothing to do thereafter. A third short lane shows the late fix, the case the article's one
+    line does not cover: the column is already back, the file is edited now, and on the next run the
+    declaration says nothing while the script stays recorded - so the column simply stays where it
+    is, and only a second versioned script will remove it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .lab  { font-size: 11px; font-weight: 650; }
+    .sub  { font-size: 9px; fill: var(--ink2); }
+    .run  { font-size: 9px; fill: var(--ink2); font-weight: 650; letter-spacing: .06em; }
+    .ph   { font-size: 8.5px; font-weight: 700; }
+    .phw  { font-size: 8.5px; font-weight: 700; fill: var(--onaccent); }
+    .ev   { font-size: 8.5px; }
+    .bad  { font-size: 9px; font-weight: 650; fill: var(--warn); }
+    .good { font-size: 9px; font-weight: 650; fill: var(--ok); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .cell { fill: var(--rest); }
+    .act  { fill: var(--accent); }
+    .ar   { stroke: var(--ink3); stroke-width: 1.2; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ins  { fill: none; stroke: var(--accent2); stroke-width: 1.2; stroke-dasharray: 5 3; }
+  </style>
+
+  <text class="hd" x="14"  y="26">THE EDIT MADE</text>
+  <text class="hd" x="158" y="26">RUN 1</text>
+  <text class="hd" x="344" y="26">RUN 2</text>
+  <text class="hd" x="530" y="26">RUN 3</text>
+  <text class="hd" x="624" y="26" text-anchor="end">ORDER: P, S, V</text>
+
+  <text class="lab" x="14" y="76">ONE EDIT</text>
+  <text class="sub" x="14" y="90">the versioned script</text>
+  <text class="sub" x="14" y="102">added, the declaration</text>
+  <text class="sub" x="14" y="114">left in the file</text>
+
+  <rect class="box" x="158" y="60" width="178" height="76"/>
+  <text class="run" x="166" y="74">RUN 1</text>
+  <rect class="cell" x="166" y="80" width="17" height="13"/><text class="ph" x="171" y="90">P</text>
+  <rect class="act"  x="187" y="80" width="17" height="13"/><text class="phw" x="192" y="90">S</text>
+  <rect class="act"  x="208" y="80" width="17" height="13"/><text class="phw" x="213" y="90">V</text>
+  <text class="ev mono" x="166" y="108">S: creates note</text>
+  <text class="ev mono" x="166" y="120">V: V1_1 drops note</text>
+  <text class="bad" x="166" y="132">note absent, V1_1 recorded</text>
+
+  <rect class="box" x="344" y="60" width="178" height="76"/>
+  <text class="run" x="352" y="74">RUN 2</text>
+  <rect class="cell" x="352" y="80" width="17" height="13"/><text class="ph" x="357" y="90">P</text>
+  <rect class="act"  x="373" y="80" width="17" height="13"/><text class="phw" x="378" y="90">S</text>
+  <rect class="cell" x="394" y="80" width="17" height="13"/><text class="ph" x="399" y="90">V</text>
+  <text class="ev mono" x="352" y="108">S: creates note again</text>
+  <text class="ev mono" x="352" y="120">V: recorded, not run</text>
+  <text class="bad" x="352" y="132">note is back</text>
+
+  <rect class="box" x="530" y="60" width="178" height="76"/>
+  <text class="run" x="538" y="74">RUN 3</text>
+  <rect class="cell" x="538" y="80" width="17" height="13"/><text class="ph" x="543" y="90">P</text>
+  <rect class="cell" x="559" y="80" width="17" height="13"/><text class="ph" x="564" y="90">S</text>
+  <rect class="cell" x="580" y="80" width="17" height="13"/><text class="ph" x="585" y="90">V</text>
+  <text class="ev mono" x="538" y="108">S: note is there - none</text>
+  <text class="ev mono" x="538" y="120">V: recorded, not run</text>
+  <text class="bad" x="538" y="132">note stays, history all ok</text>
+
+  <path class="ar" d="M336 98 h8"/><path class="ar" d="M340 94 l5 4 l-5 4"/>
+  <path class="ar" d="M522 98 h8"/><path class="ar" d="M526 94 l5 4 l-5 4"/>
+
+  <text class="lab" x="14" y="172">BOTH EDITS</text>
+  <text class="sub" x="14" y="186">the script added and</text>
+  <text class="sub" x="14" y="198">the column's line taken</text>
+  <text class="sub" x="14" y="210">out of the file</text>
+
+  <rect class="box" x="158" y="156" width="178" height="76"/>
+  <text class="run" x="166" y="170">RUN 1</text>
+  <rect class="cell" x="166" y="176" width="17" height="13"/><text class="ph" x="171" y="186">P</text>
+  <rect class="cell" x="187" y="176" width="17" height="13"/><text class="ph" x="192" y="186">S</text>
+  <rect class="act"  x="208" y="176" width="17" height="13"/><text class="phw" x="213" y="186">V</text>
+  <text class="ev mono" x="166" y="204">S: says nothing - none</text>
+  <text class="ev mono" x="166" y="216">V: V1_1 drops note</text>
+  <text class="good" x="166" y="228">note absent</text>
+
+  <rect class="box" x="344" y="156" width="178" height="76"/>
+  <text class="run" x="352" y="170">RUN 2</text>
+  <rect class="cell" x="352" y="176" width="17" height="13"/><text class="ph" x="357" y="186">P</text>
+  <rect class="cell" x="373" y="176" width="17" height="13"/><text class="ph" x="378" y="186">S</text>
+  <rect class="cell" x="394" y="176" width="17" height="13"/><text class="ph" x="399" y="186">V</text>
+  <text class="ev mono" x="352" y="204">S: says nothing - none</text>
+  <text class="ev mono" x="352" y="216">V: recorded, not run</text>
+  <text class="good" x="352" y="228">nothing to do</text>
+
+  <rect class="box" x="530" y="156" width="178" height="76"/>
+  <text class="run" x="538" y="170">RUN 3</text>
+  <rect class="cell" x="538" y="176" width="17" height="13"/><text class="ph" x="543" y="186">P</text>
+  <rect class="cell" x="559" y="176" width="17" height="13"/><text class="ph" x="564" y="186">S</text>
+  <rect class="cell" x="580" y="176" width="17" height="13"/><text class="ph" x="585" y="186">V</text>
+  <text class="ev mono" x="538" y="204">S: says nothing - none</text>
+  <text class="ev mono" x="538" y="216">V: recorded, not run</text>
+  <text class="good" x="538" y="228">nothing to do</text>
+
+  <path class="ar" d="M336 194 h8"/><path class="ar" d="M340 190 l5 4 l-5 4"/>
+  <path class="ar" d="M522 194 h8"/><path class="ar" d="M526 190 l5 4 l-5 4"/>
+
+  <path class="sp" d="M14 248 H706"/>
+
+  <text class="lab" x="14" y="272">THE LATE FIX</text>
+  <text class="sub" x="14" y="286">the column already</text>
+  <text class="sub" x="14" y="298">back, the file edited</text>
+  <text class="sub" x="14" y="310">only now</text>
+
+  <rect class="ins" x="158" y="258" width="178" height="76"/>
+  <text class="run" x="166" y="272">THE NEXT RUN</text>
+  <rect class="cell" x="166" y="278" width="17" height="13"/><text class="ph" x="171" y="288">P</text>
+  <rect class="cell" x="187" y="278" width="17" height="13"/><text class="ph" x="192" y="288">S</text>
+  <rect class="cell" x="208" y="278" width="17" height="13"/><text class="ph" x="213" y="288">V</text>
+  <text class="ev mono" x="166" y="306">S: says nothing - none</text>
+  <text class="ev mono" x="166" y="318">V: recorded, not run</text>
+  <text class="bad" x="166" y="330">note stays where it is</text>
+
+  <text class="ev" x="352" y="272">The second edit stops the column being recreated. It does not</text>
+  <text class="ev" x="352" y="286">remove the one that already came back: the script that would</text>
+  <text class="ev" x="352" y="300">have dropped it is recorded, and a declaration cannot drop.</text>
+  <text class="ev" x="352" y="314">Only a new versioned script removes it now - the step again.</text>
+  <text class="ev" x="352" y="330">Derived, and modelled in ex/p2/04-contract-two-edits/.</text>
+
+  <text class="note" x="14" y="356">The order inside every run - P, then S, then V - and a V script run once and recorded are shipped: sge/src/lib.rs.</text>
+  <text class="note" x="14" y="372">Compared with the catalogue every run, and absent means unchanged: the file recreates what the script dropped. Shipped.</text>
+  <text class="note" x="14" y="388">Neither half is faulty in the upper lane. Each did exactly what it is specified to do - which is why the history reads clean.</text>
+  <text class="note" x="14" y="404">The scenario and its one-line fix are the author's design position, undated and unmeasured; the late case above is not in it.</text>
+</svg>

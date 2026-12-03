@@ -1,0 +1,19 @@
+# files/alice.yaml - Alice's branch: one column added, nothing else touched.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)
+            - column:
+                name: name
+                type: varchar(60)

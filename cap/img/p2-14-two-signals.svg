@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The continuous schema gate against the on-demand check row, on one timeline</title>
+  <desc id="de">One timeline. The gate is drawn as a tick repeated along its whole length,
+    because it runs before every reconciliation round, and a single arrow carries its effect
+    down into a box reading row comparison, this table - the one table it judges is held out
+    while its verdict is Differs. The check row is drawn as three discrete asks instead. The
+    first returns yt:same and the third yt:differs naming a node; the second falls inside a roll
+    and is refused outright, its stem stopped short, and the refusal is still on record as a row
+    whose state reads refused. No arrow leaves a check at all, because a difference stops
+    nothing. Below, three readings an operator meets: a column only one node has, which both
+    instruments name; a column the leader has wider, which SchemaGuard would amend, so the gate
+    stays silent while the check still names the node - marked derived, since no test joins the
+    two signals on one difference; and after convergence, both silent, the gate having cleared
+    within seconds unaided.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 8px; fill: var(--ink3); font-weight: 650; letter-spacing: .06em; }
+    .c    { font-size: 8.5px; }
+    .cw   { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .ck   { font-size: 8.5px; fill: var(--ok); font-weight: 650; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .pan  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .roll { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .axis { stroke: var(--ink3); stroke-width: 1.4; fill: none; marker-end: url(#ag); }
+    .tick { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+    .stem { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .stw  { stroke: var(--warn); stroke-width: 1.4; fill: none; }
+    .eff  { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+  </style>
+
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="24" y="28">A CHECK ROW: THREE DISCRETE ASKS, EACH ONE SOMEBODY'S</text>
+
+  <rect class="bx"  x="126" y="40" width="120" height="30"/>
+  <rect class="bxw" x="326" y="40" width="120" height="30"/>
+  <rect class="bx"  x="546" y="40" width="120" height="30"/>
+  <text class="c mono"  x="134" y="53">yt:dump</text>
+  <text class="ck mono" x="134" y="65">yt:same</text>
+  <text class="c mono"  x="334" y="53">yt:dump</text>
+  <text class="cw mono" x="334" y="65">refused</text>
+  <text class="c mono"  x="554" y="53">yt:dump</text>
+  <text class="cw mono" x="554" y="65">yt:differs n3</text>
+
+  <path class="stem" d="M186 70 V106"/>
+  <path class="stw"  d="M386 70 V98 M376 100 H396"/>
+  <path class="stem" d="M606 70 V106"/>
+
+  <text class="hd" x="90" y="90">THE GATE: BEFORE EVERY RECONCILIATION ROUND</text>
+  <path class="tick" d="M96 100 V112 M116 100 V112 M136 100 V112 M156 100 V112 M176 100 V112
+    M196 100 V112 M216 100 V112 M236 100 V112 M256 100 V112 M276 100 V112 M296 100 V112
+    M316 100 V112 M336 100 V112 M356 100 V112 M376 100 V112 M396 100 V112 M416 100 V112
+    M436 100 V112 M456 100 V112 M476 100 V112 M496 100 V112 M516 100 V112 M536 100 V112
+    M556 100 V112 M576 100 V112 M596 100 V112 M616 100 V112 M636 100 V112 M656 100 V112
+    M676 100 V112 M696 100 V112"/>
+
+  <path class="axis" d="M90 124 H706"/>
+  <rect class="roll" x="300" y="116" width="170" height="16"/>
+  <text class="sub" x="385" y="128" text-anchor="middle">a roll runs</text>
+  <text class="sub" x="90" y="128">time</text>
+
+  <path class="eff" d="M150 132 V152"/>
+  <rect class="bxa" x="90" y="154" width="190" height="30"/>
+  <text class="c"   x="98" y="167">row comparison, this table</text>
+  <text class="sub" x="98" y="179">held out while the verdict is Differs</text>
+
+  <text class="tag"  x="300" y="166">the refusal is on record: a row whose state reads refused</text>
+  <text class="note" x="300" y="180">and no arrow leaves a check - a difference stops nothing</text>
+
+  <text class="hd" x="24" y="196">THREE READINGS AN OPERATOR MEETS</text>
+
+  <rect class="pan" x="24"  y="204" width="216" height="138" rx="6"/>
+  <rect class="pan" x="252" y="204" width="216" height="138" rx="6"/>
+  <rect class="pan" x="480" y="204" width="216" height="138" rx="6"/>
+
+  <text class="hd"  x="32" y="220">1 BOTH NAME IT</text>
+  <text class="sub" x="32" y="233">a column only n3 has</text>
+  <rect class="bxa" x="32" y="240" width="200" height="26"/>
+  <text class="nd"  x="40" y="251">THE GATE</text>
+  <text class="c mono" x="40" y="262">Differs: t.extra</text>
+  <rect class="bx"  x="32" y="270" width="200" height="26"/>
+  <text class="nd"  x="40" y="281">A CHECK ROW</text>
+  <text class="cw mono" x="40" y="292">yt:differs n3</text>
+  <text class="sub" x="32" y="310">both name it, and the gate also holds</text>
+  <text class="sub" x="32" y="321">that table out of row comparison</text>
+
+  <text class="hd"  x="260" y="220">2 THE GATE SILENT</text>
+  <text class="sub" x="260" y="233">a column the leader has wider</text>
+  <rect class="bx"  x="260" y="240" width="200" height="26"/>
+  <text class="nd"  x="268" y="251">THE GATE</text>
+  <text class="ck mono" x="268" y="262">Amendable: nothing listed</text>
+  <rect class="bx"  x="260" y="270" width="200" height="26"/>
+  <text class="nd"  x="268" y="281">A CHECK ROW</text>
+  <text class="cw mono" x="268" y="292">yt:differs n3</text>
+  <text class="sub" x="260" y="310">SchemaGuard would amend it under</text>
+  <text class="sub" x="260" y="321">the same row, so nothing is held</text>
+  <text class="tag" x="260" y="332">derived: no test joins the two</text>
+
+  <text class="hd"  x="488" y="220">3 BOTH SILENT</text>
+  <text class="sub" x="488" y="233">after the schemas converge</text>
+  <rect class="bx"  x="488" y="240" width="200" height="26"/>
+  <text class="nd"  x="496" y="251">THE GATE</text>
+  <text class="ck mono" x="496" y="262">nothing listed</text>
+  <rect class="bx"  x="488" y="270" width="200" height="26"/>
+  <text class="nd"  x="496" y="281">A CHECK ROW</text>
+  <text class="ck mono" x="496" y="292">yt:same</text>
+  <text class="sub" x="488" y="310">the gate clears within seconds,</text>
+  <text class="sub" x="488" y="321">unaided, which the test asserts</text>
+</svg>

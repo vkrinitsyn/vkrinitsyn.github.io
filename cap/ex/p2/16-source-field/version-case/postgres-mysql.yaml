@@ -1,0 +1,12 @@
+from: postgres
+to: mysql
+default:
+  types:
+    - { match: 'jsonb', to: 'json' }
+versions:
+  - for: mysql.5
+    types:
+      - { match: 'jsonb', to: 'longtext' }
+  - for: mysql.8
+    types:
+      - { match: 'jsonb', to: 'json /* 8 */' }

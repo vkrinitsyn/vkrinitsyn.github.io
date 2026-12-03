@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" width="720" height="434"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One directory, two routes to the database, and more than one commit boundary</title>
+  <desc id="de">The shipped mixed directory as one column of files in the order a migration
+    applies them: the P script, the first schema file, the first version script, the repeatable
+    script, then version two's schema and version script, and after.sql at the end. Each file is
+    drawn in one of two lanes. The two schema files go through the schema_guard_tokio library on a
+    driver connection; the P, V and R scripts go through psql, a separate process per file. Every
+    file closes a transaction of its own, so the closures are drawn as separate commit bars rather
+    than one: a mixed run has at least two commit boundaries. The first version script carries a
+    failure marker - a V script that fails after a successful schema deploy in the same run leaves
+    that schema change committed and only its own work rolled back. Under both lanes sits one
+    history table, because the two routes are one record; after.sql hangs off the end outside both,
+    with no history row at all.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .lab  { font-size: 10.5px; font-weight: 650; }
+    .sub  { font-size: 9px; fill: var(--ink2); }
+    .inb  { font-size: 9.5px; fill: var(--ink); }
+    .cm   { font-size: 8px; font-weight: 700; fill: var(--ok); letter-spacing: .06em; }
+    .bad  { font-size: 9px; font-weight: 650; fill: var(--warn); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .ty   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .tq   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ta   { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .cmb  { fill: var(--ok); }
+    .hist { fill: var(--rest); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ar   { stroke: var(--ink3); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">ONE DIRECTORY, RUN ORDER</text>
+  <text class="hd" x="196" y="22">THE DECLARATION'S ROUTE</text>
+  <text class="hd" x="438" y="22">THE SCRIPTS' ROUTE</text>
+  <text class="sub mono" x="196" y="38">schema_guard_tokio, driver connection</text>
+  <text class="sub mono" x="438" y="38">psql, a separate process per file</text>
+  <path class="sp" d="M188 44 V286 M430 44 V286"/>
+
+  <text class="lab mono" x="14" y="86">P1_0__sp.sql</text>
+  <text class="sub"      x="14" y="97">the function and the extension</text>
+  <path class="ar" d="M172 83 H436"/>
+  <rect class="tq" x="438" y="75" width="262" height="26"/>
+  <text class="inb" x="446" y="92">psql, one transaction (-1)</text>
+  <rect class="cmb" x="693" y="75" width="5" height="26"/>
+  <text class="cm" x="688" y="92" text-anchor="end">COMMIT</text>
+
+  <text class="lab mono" x="14" y="122">S1_0__schema.yaml</text>
+  <text class="sub"      x="14" y="133">table, uuid default, trigger</text>
+  <path class="ar" d="M172 119 H194"/>
+  <rect class="ty" x="196" y="111" width="222" height="26"/>
+  <text class="inb" x="204" y="128">one transaction, by comparison</text>
+  <rect class="cmb" x="411" y="111" width="5" height="26"/>
+
+  <text class="lab mono" x="14" y="158">V1_0__table.sql</text>
+  <text class="sub"      x="14" y="169">ADD COLUMN extra, and a row</text>
+  <path class="ar" d="M172 155 H436"/>
+  <rect class="tq" x="438" y="147" width="262" height="26"/>
+  <text class="inb" x="446" y="164">psql, one transaction (-1)</text>
+  <text class="bad" x="686" y="164" text-anchor="end">failure stops here</text>
+
+  <text class="lab mono" x="14" y="194">R1_0__table.sql</text>
+  <text class="sub"      x="14" y="205">an UPDATE; re-runs when edited</text>
+  <path class="ar" d="M172 191 H436"/>
+  <rect class="tq" x="438" y="183" width="262" height="26"/>
+  <text class="inb" x="446" y="200">psql, one transaction (-1)</text>
+  <rect class="cmb" x="693" y="183" width="5" height="26"/>
+  <text class="cm" x="688" y="200" text-anchor="end">COMMIT</text>
+
+  <text class="lab mono" x="14" y="230">S2_0__schema.yaml</text>
+  <text class="sub"      x="14" y="241">nothing to change</text>
+  <path class="ar" d="M172 227 H194"/>
+  <rect class="ty" x="196" y="219" width="222" height="26"/>
+  <text class="inb" x="204" y="236">one transaction, by comparison</text>
+  <rect class="cmb" x="411" y="219" width="5" height="26"/>
+
+  <text class="lab mono" x="14" y="266">V2_0__table.sql</text>
+  <text class="sub"      x="14" y="277">another row</text>
+  <path class="ar" d="M172 263 H436"/>
+  <rect class="tq" x="438" y="255" width="262" height="26"/>
+  <text class="inb" x="446" y="272">psql, one transaction (-1)</text>
+  <rect class="cmb" x="693" y="255" width="5" height="26"/>
+  <text class="cm" x="688" y="272" text-anchor="end">COMMIT</text>
+
+  <text class="hd" x="14" y="314">ONE RECORD</text>
+  <rect class="hist" x="188" y="298" width="512" height="28"/>
+  <text class="inb" x="198" y="316">public.sge_history - one row per P, S, V and R file, whichever route it took</text>
+
+  <text class="hd" x="14" y="354">OUTSIDE BOTH</text>
+  <rect class="ta" x="188" y="338" width="512" height="28"/>
+  <text class="inb" x="198" y="356">after.sql - last, through psql: no history row, and a failure in it does not fail the run</text>
+
+  <text class="note" x="14" y="388">Two routes, shipped: the YAML through the library on a driver connection, the SQL scripts through psql as a separate process.</text>
+  <text class="note" x="14" y="404">So a mixed run has at least two commit boundaries, not one - derived, and no test runs a V failing after a successful S deploy.</text>
+  <text class="note" x="14" y="420">Per-file defaults: --schema_transaction=file and --version_transaction=single. A file's own first line is read only for V.</text>
+</svg>

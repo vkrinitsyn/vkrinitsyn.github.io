@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A roll in flight, five per-node versions, and an empty box where the cluster's version would be</title>
+  <desc id="de">Five nodes across the top, a roll in flight: three say yt:done, one says
+    yt:pending and one has not been told yet, and each carries its own highest V version and its
+    own R tag - 1.10, 1.9, 1.4, 2.0.0-rc.1 and 1.4.2, the five spellings the chapter's example
+    uses rather than a measurement. Below them the sge row of yt_info('E') reads rolling, three of
+    five nodes: a count of nodes, never a version per node. Then the two instruments that ask
+    across nodes, each with what it returns and what it does not: yt_info answers off, idle,
+    rolling n of m or halted, and a check row - plan, snapshot or dump - ends yt:same or yt:differs
+    naming the nodes that differ, never which version each node is on, and is refused outright
+    while a roll is running, is halted or has left a node pending, on the ground that the nodes
+    differ by design in exactly that window. At the bottom, an empty dashed box labelled with what
+    nothing computes, the lowest version any node has deployed, and beside it as a counterweight
+    the one artefact that would carry both facts on one line: the mark at the head of an sge 2.6.0
+    snapshot, built and not published, read into rppd_function by nothing.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 8px; fill: var(--ink3); font-weight: 650; letter-spacing: .06em; }
+    .c    { font-size: 8.5px; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .ok   { font-size: 8.5px; fill: var(--ok); font-weight: 650; }
+    .gap  { font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxr  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .emp  { fill: none; stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+
+  <text class="hd" x="24" y="20">A ROLL IN FLIGHT: FIVE NODES, FIVE PER-NODE FACTS</text>
+
+  <rect class="bxa" x="24"  y="28" width="128" height="66"/>
+  <text class="nd"     x="32" y="42">NODE n1</text>
+  <text class="ok mono" x="32" y="55">yt:done</text>
+  <text class="c mono" x="32" y="70">V  1.10</text>
+  <text class="c mono" x="32" y="84">R  v1.10-r3</text>
+
+  <rect class="bxa" x="160" y="28" width="128" height="66"/>
+  <text class="nd"     x="168" y="42">NODE n2</text>
+  <text class="ok mono" x="168" y="55">yt:done</text>
+  <text class="c mono" x="168" y="70">V  1.9</text>
+  <text class="c mono" x="168" y="84">R  v1.9-r2</text>
+
+  <rect class="bxa" x="296" y="28" width="128" height="66"/>
+  <text class="nd"     x="304" y="42">NODE n3</text>
+  <text class="ok mono" x="304" y="55">yt:done</text>
+  <text class="c mono" x="304" y="70">V  1.4</text>
+  <text class="c mono" x="304" y="84">R  v1.4-r7</text>
+
+  <rect class="bxw" x="432" y="28" width="128" height="66"/>
+  <text class="nd"     x="440" y="42">NODE n4</text>
+  <text class="tag mono" x="440" y="55">yt:pending</text>
+  <text class="c mono" x="440" y="70">V  2.0.0-rc.1</text>
+  <text class="c mono" x="440" y="84">R  v2.0-r1</text>
+
+  <rect class="bxr" x="568" y="28" width="128" height="66"/>
+  <text class="nd"     x="576" y="42">NODE n5</text>
+  <text class="sub"    x="576" y="55">not yet told</text>
+  <text class="c mono" x="576" y="70">V  1.4.2</text>
+  <text class="c mono" x="576" y="84">R  v1.4-r5</text>
+
+  <rect class="bx" x="24" y="102" width="332" height="30"/>
+  <text class="nd"     x="32" y="114">yt_info('E'), THE sge ROW</text>
+  <text class="c mono" x="32" y="127">rolling yx version 2.0: 3 of 5 nodes</text>
+  <text class="tag" x="368" y="116">a count of nodes, and the name of the window -</text>
+  <text class="tag" x="368" y="128">never a version per node</text>
+
+  <text class="hd" x="24" y="152">THE TWO INSTRUMENTS THAT ASK ACROSS NODES, AND WHAT NEITHER RETURNS</text>
+
+  <rect class="bx" x="24"  y="160" width="332" height="72"/>
+  <text class="nd"     x="32" y="174">yt_info('E') - ONE ROW, ASKED OF ONE NODE</text>
+  <text class="c mono" x="32" y="189">off | idle | rolling n of m | halted</text>
+  <text class="tag"    x="32" y="205">it says how many nodes are done, not which</text>
+  <text class="tag"    x="32" y="216">version any of them is on</text>
+  <text class="ok"     x="32" y="228">shipped</text>
+
+  <rect class="bx" x="364" y="160" width="332" height="72"/>
+  <text class="nd"     x="372" y="174">A CHECK ROW - yt:plan | yt:snapshot | yt:dump</text>
+  <text class="c mono" x="372" y="189">yt:same  |  yt:differs n4 n5</text>
+  <text class="tag"    x="372" y="205">same or different, never a version per node - and</text>
+  <text class="tag"    x="372" y="216">REFUSED in this window: they differ by design then</text>
+  <text class="ok"     x="372" y="228">shipped and tested</text>
+
+  <text class="hd" x="24" y="252">THE QUANTITY A GATE WOULD NEED, AND THE ONE ARTEFACT THAT CARRIES IT</text>
+
+  <rect class="emp" x="24" y="260" width="332" height="62" rx="6"/>
+  <text class="gap" x="36" y="282">the lowest version any node has deployed</text>
+  <text class="gap" x="36" y="298">computed by nothing, at any time</text>
+  <text class="tag" x="36" y="314">derived, from the per-node history and the checks' own refusal</text>
+
+  <rect class="bx" x="364" y="260" width="332" height="62"/>
+  <text class="nd"      x="372" y="274">sge 2.6.0 - THE FIRST LINE OF A SNAPSHOT</text>
+  <text class="c mono"  x="372" y="289">#  V 1.4.2, R v1.4-r7, target n1</text>
+  <text class="sub"     x="372" y="302">the two facts a function's two columns declare, on one line</text>
+  <text class="tag"     x="372" y="315">built and not published; read into rppd_function by nothing</text>
+
+  <text class="note" x="360" y="344" text-anchor="middle">The five node versions are the example's own spellings (ex/p2/15-version-check), chosen to differ - not a measurement.</text>
+</svg>

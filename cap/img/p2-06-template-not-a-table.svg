@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three tables declared in one file, one stepped over by every deploy path, and a catalog holding two rows</title>
+  <desc id="de">On the left one YAML file declares three tables: audit_t, marked template true and drawn
+    dashed, then plain and loud. All three reach a single one-line predicate, is_template with
+    unwrap_or false. To the right of it the six deploy paths run as six lanes - the PostgreSQL table
+    plan and the foreign-key plan, both in schema.rs, the MySQL plan, the SQLite plan, the
+    row-security deploy and the Apache Superset bundle. In every one of the six the dashed audit_t
+    token stops at the same vertical bar and plain and loud pass. On the far right the catalog after
+    the deploy lists two tables, plain and loud, and has no column that could say either of them was
+    built from a template. A template is not CREATE TABLE LIKE, not table inheritance and not a
+    partition parent, so there is nothing to look for.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fld  { font-size: 9px; }
+    .lane { font-size: 8.5px; fill: var(--ink2); }
+    .pth  { font-size: 8px; fill: var(--ink2); }
+    .tokw { font-size: 8.5px; font-weight: 650; fill: var(--warn); }
+    .toka { font-size: 8.5px; font-weight: 650; fill: var(--onaccent); }
+    .gate { font-size: 9.5px; font-weight: 650; fill: var(--accent); }
+    .cat  { font-size: 10px; font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .warnt{ font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .tmpl { fill: none; stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .real { fill: var(--rest); stroke: none; }
+    .band { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .ln   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .flow { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+    .stop { stroke: var(--warn); stroke-width: 3; }
+    .mk   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="14"  y="26">ONE YAML FILE</text>
+  <text class="hd" x="252" y="26">EVERY DEPLOY PATH, AND THE ONE PREDICATE</text>
+  <text class="hd" x="568" y="26">THE CATALOG AFTER</text>
+
+  <rect class="box" x="14" y="36" width="146" height="174"/>
+  <rect class="tmpl" x="24" y="46" width="126" height="44"/>
+  <text class="fld mono" x="32" y="62">table: audit_t</text>
+  <text class="tokw mono" x="32" y="78">template: true</text>
+  <rect class="real" x="24" y="102" width="126" height="40"/>
+  <text class="fld mono" x="32" y="126">table: plain</text>
+  <rect class="real" x="24" y="154" width="126" height="40"/>
+  <text class="fld mono" x="32" y="178">table: loud</text>
+
+  <path class="flow" d="M160 68 H176 M160 122 H176 M160 174 H176"/>
+  <rect class="band" x="176" y="36" width="60" height="174"/>
+  <text class="gate mono" transform="rotate(-90 206 123)" x="206" y="123"
+        text-anchor="middle">is_template()</text>
+  <text class="lane mono" transform="rotate(-90 222 123)" x="222" y="123"
+        text-anchor="middle">unwrap_or(false)</text>
+  <path class="flow" d="M236 123 H246"/>
+  <path class="ln" d="M246 50 V196 M246 50 H252 M246 76 H252 M246 102 H252
+                      M246 128 H252 M246 154 H252 M246 180 H252"/>
+
+  <text class="pth mono" x="256" y="53">table plan - schema.rs</text>
+  <text class="pth mono" x="256" y="79">foreign-key plan - schema.rs</text>
+  <text class="pth mono" x="256" y="105">MySQL plan - mysql.rs</text>
+  <text class="pth mono" x="256" y="131">SQLite plan - sqlite.rs</text>
+  <text class="pth mono" x="256" y="157">row security - security.rs</text>
+  <text class="pth mono" x="256" y="183">Superset bundle - superset.rs</text>
+
+  <rect class="tmpl" x="404" y="42"  width="42" height="15"/>
+  <rect class="tmpl" x="404" y="68"  width="42" height="15"/>
+  <rect class="tmpl" x="404" y="94"  width="42" height="15"/>
+  <rect class="tmpl" x="404" y="120" width="42" height="15"/>
+  <rect class="tmpl" x="404" y="146" width="42" height="15"/>
+  <rect class="tmpl" x="404" y="172" width="42" height="15"/>
+  <text class="tokw mono" x="425" y="53"  text-anchor="middle">audit_t</text>
+  <text class="tokw mono" x="425" y="79"  text-anchor="middle">audit_t</text>
+  <text class="tokw mono" x="425" y="105" text-anchor="middle">audit_t</text>
+  <text class="tokw mono" x="425" y="131" text-anchor="middle">audit_t</text>
+  <text class="tokw mono" x="425" y="157" text-anchor="middle">audit_t</text>
+  <text class="tokw mono" x="425" y="183" text-anchor="middle">audit_t</text>
+
+  <path class="stop" d="M452 40 V190"/>
+  <text class="warnt" x="452" y="204" text-anchor="middle">stepped over, on all six</text>
+
+  <rect class="mk" x="460" y="42"  width="36" height="15"/><rect class="mk" x="500" y="42"  width="36" height="15"/>
+  <rect class="mk" x="460" y="68"  width="36" height="15"/><rect class="mk" x="500" y="68"  width="36" height="15"/>
+  <rect class="mk" x="460" y="94"  width="36" height="15"/><rect class="mk" x="500" y="94"  width="36" height="15"/>
+  <rect class="mk" x="460" y="120" width="36" height="15"/><rect class="mk" x="500" y="120" width="36" height="15"/>
+  <rect class="mk" x="460" y="146" width="36" height="15"/><rect class="mk" x="500" y="146" width="36" height="15"/>
+  <rect class="mk" x="460" y="172" width="36" height="15"/><rect class="mk" x="500" y="172" width="36" height="15"/>
+  <text class="toka mono" x="478" y="53"  text-anchor="middle">plain</text><text class="toka mono" x="518" y="53"  text-anchor="middle">loud</text>
+  <text class="toka mono" x="478" y="79"  text-anchor="middle">plain</text><text class="toka mono" x="518" y="79"  text-anchor="middle">loud</text>
+  <text class="toka mono" x="478" y="105" text-anchor="middle">plain</text><text class="toka mono" x="518" y="105" text-anchor="middle">loud</text>
+  <text class="toka mono" x="478" y="131" text-anchor="middle">plain</text><text class="toka mono" x="518" y="131" text-anchor="middle">loud</text>
+  <text class="toka mono" x="478" y="157" text-anchor="middle">plain</text><text class="toka mono" x="518" y="157" text-anchor="middle">loud</text>
+  <text class="toka mono" x="478" y="183" text-anchor="middle">plain</text><text class="toka mono" x="518" y="183" text-anchor="middle">loud</text>
+
+  <path class="flow" d="M540 50 H550 V115 M540 76 H550 M540 102 H550 M540 128 H550
+                        M540 154 H550 M540 180 H550 V115 M550 115 H558"/>
+
+  <rect class="box" x="558" y="36" width="148" height="174"/>
+  <text class="lane" x="568" y="54">two rows, of three declared</text>
+  <path class="ln" d="M568 62 H696"/>
+  <text class="cat mono" x="568" y="84">plain</text>
+  <text class="cat mono" x="568" y="108">loud</text>
+  <path class="ln" d="M568 122 H696"/>
+  <text class="lane" x="568" y="140">no column here can say</text>
+  <text class="lane" x="568" y="154">that either one came</text>
+  <text class="lane" x="568" y="168">from a template: there</text>
+  <text class="lane" x="568" y="182">is nothing to look for</text>
+  <text class="lane" x="568" y="200">and nothing to query</text>
+
+  <text class="note" x="14" y="232">Not CREATE TABLE ... LIKE, not table inheritance, not a partition parent: a template exists only while the file is parsed.</text>
+  <text class="note" x="14" y="250">Shipped: the predicate is one line, the flag defaulting to false, and the six skip sites are the six lanes above.</text>
+  <text class="note" x="14" y="268">Derived: that nothing in the database can say a table was built from a template. No source states the negative.</text>
+  <text class="note" x="14" y="286">The three-declared, two-created count is the model run in ex/p2/06-template-merge, part 1. On MySQL the skip comes first, so a</text>
+  <text class="note" x="14" y="300">template declaring triggers that the plan does not take passes without complaint, and the child inheriting them is refused.</text>
+</svg>

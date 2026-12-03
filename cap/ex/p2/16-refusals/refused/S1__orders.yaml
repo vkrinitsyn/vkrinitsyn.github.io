@@ -1,0 +1,49 @@
+# One schema carrying one of each refusal the chapter names, in the shape a PostgreSQL
+# snapshot writes: a key as int8 with its sequence's default rather than as bigserial, and
+# a char(n) written bpchar with the length gone. Applied to PostgreSQL this file is
+# applied as it is. Applied to MySQL it collects six refusals; to SQLite, four.
+source: postgres.16
+database:
+  - schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            # 1. a sequence as a default: neither target counts this way
+            - column:
+                name: id
+                type: int8
+                defaultValue: "nextval('app.orders_id_seq'::regclass)"
+                constraint:
+                  primaryKey: true
+            # 2. a declared partition: refused on both
+            - column:
+                name: placed
+                type: timestamptz
+                defaultValue: now()
+                partition_by: RANGE
+            # 3. a char whose length the snapshot dropped: refused for MySQL, text on SQLite
+            - column:
+                name: code
+                type: bpchar
+            # 4. a numeric with no precision: refused for MySQL, numeric on SQLite
+            - column:
+                name: total
+                type: numeric
+            # 5. an array: refused on both
+            - column:
+                name: tags
+                type: "int4[]"
+            # 6. a GIN index: refused on both, for different reasons
+            - column:
+                name: doc
+                type: jsonb
+                index:
+                  name: orders_doc
+                  using: gin
+            # and one column with nothing wrong with it, which is reported nowhere
+            - column:
+                name: customer
+                type: varchar(80)
+                constraint:
+                  nullable: false

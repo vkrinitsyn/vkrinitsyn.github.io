@@ -1,0 +1,10 @@
+proposition,chapter,the claim as a check could falsify it,where its named check lives
+P1,13,"a schema change applied to a running cluster leaves every node on one schema, every acknowledged write on all of them, and no row on some nodes only",topology/38_sge_worker.sh W10 (argues) with W3 and W6 to W9 (guard); topology/32_schema_change.sh S1 to S8 (held out of the nightly group run)
+P2,05,"a declaration adds and amends and never drops, so a contract step has to be an explicit versioned script",not in 38_sge_worker.sh; sge's own tests and example directories
+P3,14,a roll that halts halfway can be read and finished from rows in a table,topology/38_sge_worker.sh W4 W5 W14 W15 W16 W17 W27
+P4,15,an rppd function states the schema version it needs and a mismatch is refused,not in 38_sge_worker.sh; rppd's own repository - and the chapter records the column as stored and read by nothing
+P5,16,"one declaration deploys against PostgreSQL, MySQL and SQLite",not in 38_sge_worker.sh; sge's own repository - and MySQL rests on one live trial with no suite
+P6,17,"a PostgreSQL server with an application writing to it becomes a cluster node by node, without downtime and without losing or inventing a row","not in 38_sge_worker.sh; the nightly's migrate suite, 145 checks"
+R1,reserved,restricting a roll to the cluster,nowhere - design
+R2,reserved,"judging whether nodes and versions are compatible, and acting on a verdict that says they are not",nowhere in the cluster - design; the schema half is shipped in sge 2.6.0
+R3,reserved,ordering a migration against in-flight DML,"nowhere - not built, and nothing orders it, so there is nothing to assert"

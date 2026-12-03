@@ -1,0 +1,58 @@
+# 06-template-merge - a list of two templates, which is the half that does not
+# read the way the key does.
+#
+# Lifted from schema_guard/tests/example_template.yaml, the only worked
+# template sample in either repository, with the schema renamed so that it can
+# be applied beside S1_0__fields.yaml without colliding with it. The table
+# names, the template names and - this is the point - the ORDER of
+# `template: [tmpl2.base_table, audit_template]` are the sample's.
+#
+# Resolution applies the list in order, each merge putting the incoming
+# template's columns in FRONT of what is already there and letting what is
+# already there win a name collision (schema_guard/src/schema.rs
+# resolve_templates, schema_guard/src/table.rs merge_from). So:
+#
+#   - the child wins over every template
+#   - the template named FIRST wins over those after it
+#   - the columns come out in the REVERSE of the list order
+#
+# which is why `orders` below starts with audit_template's `changed_by` and not
+# with base_table's `id`.
+
+database:
+  - schema:
+    schemaName: tmpl2
+    owner: postgres
+    tables:
+
+      - table:
+          tableName: base_table
+          template: true
+          columns:
+            - column: { name: id, type: serial, constraint: { primaryKey: true } }
+            - column: { name: created_at, type: timestamp, defaultValue: now() }
+            - column: { name: updated_at, type: timestamp }
+          grant:
+            - all: app_user
+
+      - table:
+          tableName: audit_template
+          template: true
+          columns:
+            - column: { name: changed_by, type: varchar(80) }
+
+      - table:
+          tableName: users
+          template: [base_table]
+          columns:
+            - column: { name: email, type: varchar(255) }
+            - column: { name: name, type: varchar(100) }
+
+      # the cross-schema spelling is the sample's: `tmpl2.base_table` is the
+      # same document's schema named in full, which is as far as a template
+      # reference reaches - resolution runs over one parsed document
+      - table:
+          tableName: orders
+          template: [tmpl2.base_table, audit_template]
+          columns:
+            - column: { name: total, type: "numeric(10,2)" }

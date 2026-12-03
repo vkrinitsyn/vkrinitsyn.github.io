@@ -1,0 +1,49 @@
+# PROJ-1
+# The declarative half of the dry run. In a dry run schema_guard generates the
+# statements it would have executed and hands them to sge's callback, which
+# appends them to --dry_run_to: real CREATE TABLE and ALTER TABLE ... ADD COLUMN
+# text (shipped, sge/src/lib.rs, the two DryRun boxes passed only when
+# cfg.is_dry_run()).
+#
+# Two tables on purpose. On an empty database both are created, so the file
+# holds two CREATE TABLEs; run the migration for real, add a column here and
+# plan again, and the file holds one ALTER TABLE instead. That is the contrast
+# worth seeing: the declarative half's lines change with the database, because
+# they are generated against it.
+database:
+  - schema:
+    schemaName: plan
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: customer
+                type: varchar(60)
+            - column:
+                name: total
+                type: numeric(12,2)
+            # Add this column after the first real migration and plan again:
+            # the dry run's SQL file then holds an ALTER TABLE for it alone.
+            # - column:
+            #     name: note
+            #     type: text
+      - table:
+          tableName: customers
+          data_file: D1__customers.csv
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(60)

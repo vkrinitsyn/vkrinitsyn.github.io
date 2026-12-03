@@ -45,6 +45,17 @@ not, are the subject of two reserved chapters, and every line behind them is
 **design**. The part runs to seventeen numbered chapters with two more reserved:
 nineteen planned.
 
+<figure>
+<img src="/cap/img/p2-17-proposition-estates.svg" alt="six propositions as rows, with where each one's named check lives and how strong it is">
+<figcaption><b>Figure 2.17.1.</b>
+Part 2's claims written as propositions a check could falsify, against the
+evidence that exists for each. Two are covered by the roll's own file, one by
+the migration suite, two by the generator's own CI - one of those resting on a
+single live trial with no suite behind it - and one has nothing to falsify,
+because the column it is about is read by nothing.
+</figcaption>
+</figure>
+
 ## Four estates of evidence, and the nightly reaches three
 
 The evidence comes from four places, gated four different ways, and that
@@ -74,14 +85,32 @@ one repository's source measured on each push by that one workflow, badge drawn
 from `lcov.info`. The workflow sets no `--fail-under-lines` and says so in its
 own comment. It measures; nothing is gated on what it measures.
 
-**The sixteen example directories.** Gated by nothing. All sixteen carry a
+A second workflow in that repository gates it. `e2e.yml` builds the binaries,
+runs every example and every other step of `e2e/run.sh` against real databases in
+Docker, and fails under 85% of the lines. It is part of `sge` 2.6.0 and passed on
+the release push, run `46928947673`.
+
+**The sixteen example directories.** Gated by `e2e.yml`. All sixteen carry a
 `test.sh`, all assert by `diff` against a committed fixture, `test-all.sh` runs
 them in turn and `test.sh` starts a Docker `postgres:14` for each. None of the
-six workflows in that repository - apt, audit, coverage, sbom, scout, trivy -
-invokes either script. **Tested** there means a person ran it and committed the
-expected output beside it: honest work, and not a gate.
+other six workflows in that repository - apt, audit, coverage, sbom, scout, trivy
+- invokes either script; the seventh, `e2e.yml`, runs all sixteen as step E1 of
+`e2e/run.sh`, so **tested** there means a build ran them against the committed
+expected output, as it did on the 2.6.0 release push.
 
 *Example: `ex/p2/17-estates/`.*
+
+<figure>
+<img src="/cap/img/p2-17-four-estates.svg" alt="four estates of evidence as four columns, each with its gate and what the gate can stop">
+<figcaption><b>Figure 2.17.2.</b>
+The four estates and the gates over them: the nightly's topology suites, its two
+package suites, the generator's tests behind three gates, and the sixteen example
+directories. The column widths are the suites' reported check counts; the badges
+beneath each say whether the coverage measurement counts it and whether a failure
+stops a publish. The one estate the nightly does not reach is the one whose gate
+lives in another repository - and since 2.6.0 that gate runs.
+</figcaption>
+</figure>
 
 ## W1 to W27: the roll taken apart assertion by assertion
 
@@ -109,14 +138,26 @@ as twenty-seven numbered groups. By subject rather than in order:
 - the CI's own rights - a bad role name refused at the statement, the grants what
   it needs and nothing more (W23, W24, W26).
 
-The script's text carries 155 labelled assertions inside those groups, a count
-of call sites and so a lower bound on a run: one inside a loop fires once per
-node. The nightly reports the suite, not the script. This one sits in
+The script's text carries 155 distinct assertion labels inside those groups, at
+157 call sites - `W27c` and `W27e` each appear twice - and a count of call sites
+is a lower bound on a run rather than a figure for it: one inside a loop fires
+once per node. The nightly reports the suite, not the script. This one sits in
 `topology-2` with one other script, and `topology-2` reported 368 checks, none
 failed, on the run of 2026-11-30, whose totals were 8903 passed and 0 failed and
 which published 1.21.9. The roll's own share of those 368 is published nowhere.
 
 *Example: `ex/p2/17-roll-assertions/`.*
+
+<figure>
+<img src="/cap/img/p2-17-one-argues.svg" alt="twenty-seven assertion groups, twenty-six drawn as regression guards and one as an argument">
+<figcaption><b>Figure 2.17.3.</b>
+The roll taken apart: twenty-seven groups, 155 distinct assertion labels, and
+exactly one group that argues a proposition rather than guarding against a
+regression. Bar length is the group's label count; it measures how finely a
+subject was cut up and not how much it establishes - W26 has thirteen labels,
+and W10, with four, is the one that argues.
+</figcaption>
+</figure>
 
 ## One check argues correctness; the rest catch regressions
 
@@ -155,6 +196,17 @@ the gate's coverage look like something it is not.
 
 *Example: `ex/p2/17-nemeses/`.*
 
+<figure>
+<img src="/cap/img/p2-17-five-and-ten.svg" alt="three test scripts, each with its header count beside its run count and its standing in the nightly">
+<figcaption><b>Figure 2.17.4.</b>
+Three scripts over the same mechanism, three different things a number can
+mean. A header count is what a script sets out to establish; a run count is
+what a run of it reports; and a suite count is neither, because a suite holds
+more than one script. Publishing any of the three as another makes a gate's
+coverage look like something it is not.
+</figcaption>
+</figure>
+
 ## The migration in: 145 checks, 31 minutes, on the real package
 
 The strongest evidence in this part is not about a roll. It is the suite that
@@ -175,7 +227,10 @@ The nightly records that suite at 145 checks passed, 0 failed, 31 to 36 minutes,
 in 23 runs from 2026-11-14 onward, green in every one. The count is not a
 coverage figure: `migrate` is exempt from the coverage measurement by name, so
 those checks establish that the procedure worked, not what share of the code they
-exercised.
+exercised. The workspace figure that does exist is a different measurement again:
+93.6% of 73,941 lines for the daemon, taken on 2026-11-28 against version 1.21.7
+and published by crate and by suite, with the migration and Jepsen suites
+excluded from it.
 
 ## The writers' own logs are the oracle, and a copy has to catch up
 
@@ -209,6 +264,17 @@ test.
 
 *Example: `ex/p2/17-writer-oracle/`.*
 
+<figure>
+<img src="/cap/img/p2-17-oracle-three-failures.svg" alt="a writer's log beside the nodes' rows, with lost, phantom and foreign each marked">
+<figcaption><b>Figure 2.17.5.</b>
+Why the expected answer has to come from the client. Every node holds exactly
+the same rows, so the cross-node comparison is green across the whole figure -
+and the writers' own logs still find three distinct failures inside that
+agreement: a row told committed and missing, a row told refused and present,
+and a row no writer ever sent.
+</figcaption>
+</figure>
+
 ## What the migration test does not run
 
 The operator's procedure names its own holes in the sentence rather than in a
@@ -236,22 +302,22 @@ change across a running cluster, and not enough to order a migration against
 concurrent writes. What would order it exists as analysis, in a file whose own
 third line says nothing in it is implemented.
 
-The change request that would close the cluster's half is dated 2026-12-01 and
-says nothing is built yet. One section is the exception, and it needs keeping
-separate: *Built in sge (2.6.0, 2026-12-01, not published)* is built and tested
-inside the tool and unreleased, which is a third status and not a softer kind of
-design. In it are the snapshot's indexes and its mark, a `diff` subcommand over
-two snapshot files, the compatibility verdict over that diff with its rules
-written out, and a library entry point for the cluster to call; eight tests in
-that module exercise the verdict and a ninth covers the command line. The tool's
-version file opens at 2.6.0, and nothing in the cluster's own repository or its
-test suite names either diff option or that library entry point. So the tool's
-half is built and unpublished, and the cluster's half is design.
+The change request that would close the cluster's half is dated 2026-12-01. Its
+tool half is in `sge` 2.6.0: the snapshot's indexes and its mark, a `diff`
+subcommand over two snapshot files, the compatibility verdict over that diff with
+its rules written out, and a library entry point for the cluster to call; eight
+tests in that module exercise the verdict and a ninth covers the command line.
 
-Everything else in that request is design: the compatibility rules themselves,
-the trial of a migration on a follower paused to spare, the refusal below quorum,
-and the forced all-at-once roll with writes to the changed tables paused. Those
-belong to the two reserved chapters.
+The cluster's half is **design**: the diff found from the roll's own
+`rollout-<version>.yaml`, from a kept verdict or from a trial on a follower
+paused as a spare; the refusal below `min_cluster_size`; the verdict that refuses
+an incompatible roll unless the operator forces it; the forced all-at-once roll
+with writes to the changed tables paused; and the rollout gate, `sge_rollout`,
+that lets a write which leaves a new column at its default commit on every node.
+Chapter 13 describes it. What it does not judge: a version some node has run
+already gets no gate, and a default that is an expression, `now()` or a sequence,
+is never taken for the value a row holds. Its eight messages are YT-E1950 to
+YT-E1957.
 
 ## Not built: no way in, and no view out
 
@@ -339,9 +405,10 @@ it was when that choice was made. The worker's gap list still puts indexes among
 what the snapshot compare cannot see, and at 2.6 it sees them. The gap is real
 and smaller, and chapter 09's limit list needs the same correction.
 
-## Where the argument fails
+## What this chapter cannot settle
 
-Six places, and a reader about to quote a green figure should read them first.
+Four boundaries, and a reader about to quote a green figure should read them
+first.
 
 **One lab, one network, one major version.** Every green figure here comes from
 four to six nodes in LXC or Docker on the project's own hardware, one network,
@@ -350,23 +417,11 @@ on a production estate by anyone else, nor a failure report from one. A green
 badge is strong evidence that the code does what its tests say, and no evidence
 at all about an estate.
 
-**A pass is not a coverage number.** The migration suite's 145 checks are a pass,
-and the suite is exempt from the coverage measurement by name. The workspace
-figure that does exist - 93.6% of 73,941 lines for the daemon, measured
-2026-11-28 against version 1.21.7, published by crate and by suite - is for the
-whole Rust workspace with the migration and Jepsen suites excluded, and there is
-no separate figure for the schema worker's own file.
-
-**The tutorial estate is unrun by machine.** Sixteen example directories, each
-diffing against a committed fixture, and no CI runs any of them. Where this part
-says such an example is tested, it means a person ran the suite against a Docker
-`postgres:14`.
-
 **A green roll says nothing about compatibility as code reads it.** The schema
-side of that question now has an answer in the tool, unpublished, and nothing in
-the cluster reads its output. The other half is not a database question: whether
-a column is still read is a fact about application code, and the tool's own
-documentation says so in those words.
+side of that question now has an answer in the tool, `sge diff` in 2.6.0, and the
+cluster's use of it is **design**. The other half is not a database question:
+whether a column is still read is a fact about application code, and the tool's
+own documentation says so in those words.
 
 **Some rows in this part are older than the code.** The worker's status table is
 dated 2026-11-04 at `sge` 2.3.0 and `ytserv` 1.20, while the tool's version file
@@ -391,7 +446,7 @@ this part is waiting on an interface in order to be correct.
 The two reserved chapters take the questions this one declined - restricting a
 roll to the cluster, judging whether nodes and versions are compatible, and what
 to do when they are not. Their source is a change request dated 2026-12-01 in
-which every line is design, with one section built in the tool and unpublished.
+which the cluster's half is design and the tool's half shipped in `sge` 2.6.0.
 
 Part 5 is then asked to put a face on all of it: a roll watched while it is
 halted, a schema version read across environments, the operator's view this part
@@ -401,9 +456,14 @@ an interface over a mechanism that does not order its writes.
 
 ## Examples
 
-Five directories belong to this chapter and none is built yet. Each needs the
-container fixture or the tool's own Docker harness to produce any output at all,
-so none carries output; `ex/README.md` defines the classes.
+Three are **simulated** and ran here: the twenty-seven groups of the roll
+script counted and joined to this chapter's six propositions, the migration
+suite's own judge copied byte for byte and set on a fixture, and twenty-eight
+probes over the inventory's ten rows and seven further claims. The other two
+are **illustrative** - the four estates as a gate map cited to the line of
+configuration each cell came from, and the nemesis run reduced to its smallest
+arguing form. Nothing here was run against a cluster, which is this chapter's
+own subject. `ex/README.md` defines the classes.
 
 - `ex/p2/17-estates/` - which gate runs which suite, read from each gate's own
   configuration, and the night a changed generator failed a nightly suite and
@@ -449,13 +509,14 @@ Project material:
   promotion that do not exist. `yt-cluster/migration.md` - the operator's
   procedure and the three paths it says it does not cover.
 - `sge/version.md`, line 1 at 2.6.0; `sge/rollout.md` of 2026-12-01, whose
-  closing section *Built in sge (2.6.0, 2026-12-01, not published)* is the one
-  part of it that exists; `sge/src/dbm_rollout_test.rs` and `sge/src/main.rs` for
-  the tests over the verdict; `sge/TODO.md` for the other engines;
-  `sge/README.md` for the restriction notices and the engine binaries;
-  `sge/tests/README.md` for the 93% figure and the split between unit and
-  integration tests; `sge/.github/workflows/` for the six workflows;
-  `sge/test-all.sh`, `sge/test.sh` and the sixteen `sge/examples/` directories.
+  closing section *Built in sge (2.6.0, 2026-12-01, published 2026-12-02)* is the
+  tool's half of it; `sge/src/dbm_rollout_test.rs` and `sge/src/main.rs` for the
+  tests over the verdict; `sge/TODO.md` for the other engines; `sge/README.md`
+  for the restriction notices and the engine binaries; `sge/tests/README.md` for
+  the 93% figure and the split between unit and integration tests;
+  `sge/.github/workflows/` for its seven workflows, `e2e.yml` with `e2e/run.sh`
+  among them; `sge/test-all.sh`, `sge/test.sh` and the sixteen `sge/examples/`
+  directories.
 - `schema_guard/src/schema.yaml` and `schema_guard/agent.md` - the schema-level
   blocks that parse and are acted on by nothing. `rppd/README.md` with
   `rppd/release-notes/0.2.19.md`, 2026-11-04 - the version requirement column,
@@ -472,16 +533,17 @@ External:
   git link into the schema and for the obfuscated pushback from production.
   Neither carries an internal date.
 
-To verify before publication: whether `32_schema_change.sh` is back in the
-nightly group run, and whether the TCP-attached spare's missing rows have been
-resolved or reclassified. Whether `sge` 2.6.0 has published, and whether the
-cluster has begun to read the diff file. The absence of a per-script check count
-for the topology suite, which leaves every claim this chapter calls covered
-resting on a reading of a test's header and its assertion labels. The absence of
-a coverage figure for the schema worker's own file, and of any defect history for
-the schema path in the form Part 1 chapter 25 could use. And the absence of any
-measurement of a roll: no source times one, or gives the length of the mixed
-window, at any node count or table size.
+To verify before publication: the gates here were re-read on 2026-12-02, which
+answered two of the questions this line used to carry. `32_schema_change.sh` is
+not back: the hold of 2026-10-12 stands in `run_a.sh` word for word, so what is
+left open is only whether the TCP-attached spare's missing rows have been
+resolved or reclassified. The absence of a per-script check count for the
+topology suite, which leaves every claim this chapter calls covered resting on a
+reading of a test's header and its assertion labels. The absence of a coverage
+figure for the schema worker's own file, and of any defect history for the schema
+path in the form Part 1 chapter 25 could use. And the absence of any measurement
+of a roll: no source times one, or gives the length of the mixed window, at any
+node count or table size.
 
 <!-- nav -->
 *[&larr; 2.16 One schema, several engines](16-one-schema-several-engines.md) &middot; [up: Part 2](00-part.md) &middot; [Part 3 &rarr;](../p3/00-part.md)*

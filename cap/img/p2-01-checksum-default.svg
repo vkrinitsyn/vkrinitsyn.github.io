@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One changed script down four paths: hard stop, silent pass, refusal, re-deploy</title>
+  <desc id="de">At the top, one versioned script that has already run and has since been
+    edited: the digest the history recorded, and the digest the file now has. Four lanes
+    below it. Lane A is the product page's claim, that a version already applied under a
+    different checksum is a hard stop and not a warning. Lane B, drawn loudest because it is
+    the default, is the PostgreSQL path with the checksum setting off: nothing is run and
+    nothing is said, and the history keeps the digest it recorded. Lane C is the same path
+    with the setting on, which stops the run with SGE-E305. Lane D is a repeatable script,
+    for which the moved digest is the trigger to re-deploy rather than an offence. Each lane
+    carries the script types it applies to and its own status mark.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9.5px; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .lane { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .loud { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.75; }
+    .lbar { fill: var(--warn); }
+    .lt   { fill: var(--accent); }
+    .ltw  { fill: var(--warn); }
+    .ln   { fill: var(--onaccent); font-size: 10px; font-weight: 700; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .nmw  { font-size: 11.5px; font-weight: 650; fill: var(--warn); }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .chip { fill: none; stroke: var(--ink3); stroke-width: 1.1; }
+    .cn   { font-size: 9.5px; font-weight: 700; fill: var(--ink2); }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--ink3); stroke-width: 1.5; fill: none; }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="20">ONE SCRIPT WHOSE BYTES CHANGED AFTER IT RAN</text>
+
+  <rect class="pan" x="16" y="28" width="330" height="66" rx="6"/>
+  <text class="nm"   x="30" y="48">V1__a.sql - applied, then edited</text>
+  <text class="mono" x="30" y="66">recorded  BkL3/eWtxebpRk2UNMGIew==</text>
+  <text class="mono" x="30" y="82">the file  snNreIBQmvCRO29PG8iNXg==</text>
+  <text class="dt" x="362" y="52">Same name, same version, a different digest.</text>
+  <text class="dt" x="362" y="66">The history keeps the one it recorded; what</text>
+  <text class="dt" x="362" y="80">happens next is not one answer but four.</text>
+
+  <path class="arr" d="M181 94 V112" marker-end="url(#ag)"/>
+
+  <rect class="lane" x="16" y="116" width="688" height="52" rx="6"/>
+  <circle class="lt" cx="40" cy="142" r="12"/><text class="ln" x="40" y="146" text-anchor="middle">A</text>
+  <text class="nm" x="62" y="138">the product page: immutability is enforced</text>
+  <text class="dt" x="62" y="156">a version already applied under a different checksum is a hard stop, not a warning</text>
+  <rect class="chip" x="574" y="128" width="20" height="16" rx="3"/><text class="cn" x="584" y="140" text-anchor="middle">V</text>
+  <rect class="chip" x="598" y="128" width="20" height="16" rx="3"/><text class="cn" x="608" y="140" text-anchor="middle">P</text>
+  <text class="stw" x="696" y="158" text-anchor="end">ASSERTED</text>
+
+  <rect class="loud" x="16" y="174" width="688" height="52" rx="6"/>
+  <rect class="lbar" x="16" y="174" width="5" height="52"/>
+  <circle class="ltw" cx="40" cy="200" r="12"/><text class="ln" x="40" y="204" text-anchor="middle">B</text>
+  <text class="nmw" x="62" y="196">the PostgreSQL path with checksum off - THE DEFAULT</text>
+  <text class="dt" x="62" y="214">nothing is run and nothing is said; the row stands, holding the digest it recorded</text>
+  <rect class="chip" x="574" y="186" width="20" height="16" rx="3"/><text class="cn" x="584" y="198" text-anchor="middle">V</text>
+  <rect class="chip" x="598" y="186" width="20" height="16" rx="3"/><text class="cn" x="608" y="198" text-anchor="middle">P</text>
+  <text class="st" x="696" y="216" text-anchor="end">TESTED</text>
+
+  <rect class="lane" x="16" y="232" width="688" height="52" rx="6"/>
+  <circle class="lt" cx="40" cy="258" r="12"/><text class="ln" x="40" y="262" text-anchor="middle">C</text>
+  <text class="nm" x="62" y="254">the same path with checksum=true</text>
+  <text class="dt" x="62" y="272">SGE-E305 and the run stops - the page's hard stop, once the setting is turned on</text>
+  <rect class="chip" x="574" y="244" width="20" height="16" rx="3"/><text class="cn" x="584" y="256" text-anchor="middle">V</text>
+  <rect class="chip" x="598" y="244" width="20" height="16" rx="3"/><text class="cn" x="608" y="256" text-anchor="middle">P</text>
+  <text class="st" x="696" y="274" text-anchor="end">TESTED</text>
+
+  <rect class="lane" x="16" y="290" width="688" height="52" rx="6"/>
+  <circle class="lt" cx="40" cy="316" r="12"/><text class="ln" x="40" y="320" text-anchor="middle">D</text>
+  <text class="nm" x="62" y="312">a repeatable script</text>
+  <text class="dt" x="62" y="330">the moved digest is the trigger rather than the offence: the next migrate re-deploys it</text>
+  <rect class="chip" x="574" y="302" width="20" height="16" rx="3"/><text class="cn" x="584" y="314" text-anchor="middle">R</text>
+  <text class="st" x="696" y="332" text-anchor="end">SHIPPED</text>
+
+  <text class="note" x="16" y="360">Lanes A to C are the same script and the same bytes; only the setting differs. The newer</text>
+  <text class="note" x="16" y="372">per-engine path has no such setting and refuses outright - SHIPPED.</text>
+</svg>

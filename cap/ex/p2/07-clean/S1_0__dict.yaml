@@ -1,0 +1,50 @@
+# 07-clean - two dictionaries in one file, differing in one thing: whether a
+# primary key is declared.
+#
+# NOT RUN for the book. The difference is the whole example. rate_card has a
+# single-column key, so the clean rule can build its NOT IN list and the rows
+# the file does not name are deleted. note has no key at all, so the list cannot
+# be built: no DELETE is emitted, etl.clean_no_pk is logged once per row of the
+# file, and the rule quietly becomes apply.
+#
+# The two data files are ordered by their D prefixes - rate_card first - and not
+# by anything about the tables: neither declares a foreign key, so both weigh
+# the same and the version decides. ex/p2/07-five-rules/ has the ordering.
+
+database:
+  - schema:
+    schemaName: dict
+    owner: postgres
+    tables:
+      - table:
+          tableName: rate_card
+          description: a dictionary the application reads and does not write
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: band
+                type: varchar(20)
+            - column:
+                name: rate
+                type: int
+            - column:
+                name: note
+                type: text
+          data_file: D1__rate_card.csv
+
+      - table:
+          tableName: note
+          description: the same kind of reference data, declared with no key
+          columns:
+            - column:
+                name: tag
+                type: varchar(20)
+            - column:
+                name: body
+                type: text
+          data_file: D2__note.csv

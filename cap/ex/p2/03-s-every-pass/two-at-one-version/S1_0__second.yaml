@@ -1,0 +1,16 @@
+# two-at-one-version/S1_0__second.yaml - version part "1_0", which becomes
+# "1.0" and parses as 1.0.0: the same key as S1__first.yaml beside it.
+#
+# After a migrate against this directory, exactly one of first_only and
+# second_only exists. Read which, and then read the version the history row
+# carries.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: second_only
+          columns:
+            - column:
+                name: id
+                type: serial

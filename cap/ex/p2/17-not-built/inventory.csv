@@ -1,0 +1,29 @@
+id,absence,status,mechanism,path,probe,expect,means
+A1,An HTTP way in; a roll takes a database connection,not built,chapter 13,yt-cluster/sge_worker.md,An HTTP way in,present,"the worker's own Not built list still carries it; if it goes, the absence has been filled or the list has been edited"
+A1b,An HTTP way in,not built,chapter 13,yt-cluster/sge_worker.md,starting a roll takes a database connection,present,the sentence that says what the operator does instead
+A2,A cross-environment read-out of schema versions,design,here; the log database is chapter 03's,yt-cluster/sge_worker.md,logdb,present,"the logdb keys are in the refused-key list, so the external copy the design rests on is unavailable to a roll by construction"
+A2b,A cross-environment read-out of schema versions,design,here,yt-cluster/sge_worker.md,Not part of a roll,present,the heading those keys sit under
+A3,A roll's git credentials in the secret store,not built,chapter 10,yt-cluster/sge_worker.md,stay file paths,present,"credentials are file paths because the row replicates - a deliberate choice with a stated reason, not an oversight"
+A3b,A roll's git credentials in the secret store,not built,chapter 10,yt-cluster/sge_worker.md,db_password,present,the password is never in a row at all
+A4,Schema-level functions: procedures: roles: views: sequences:,parsed and validated and acted on by nothing,chapter 04,schema_guard/src/schema.yaml,reserved for future usage,present,the format's own comment is the whole of the status
+A4b,Schema-level blocks,parsed and acted on by nothing,chapter 04,schema_guard/src/schema.yaml,^ +sequences:,present,the keys are really in the schema definition and really parse
+A5,Masking from production into test and dev,not built,chapter 08,sge/TODO.md,Add masking of sensitive data,present,it is on the task list and not in the tool
+A5b,Masking: the workaround,not built,chapter 08,sge/TODO.md,users_masked,present,the masked view the dump reads instead
+A6,rppd_function.required_version,stored and read by nothing,chapter 15,rppd/release-notes/0.2.19.md,stored only,present,the release note's own two words
+A7,A per-vendor matrix test over the mappings,not built and named as wanted,chapter 16,sge/TODO.md,matrix test for each,present,named as wanted on the task list
+A8,Schema archives deltas and promotion between environments,design,the reserved chapters,yt-cluster/rdbm.md,Analysis only - nothing here is implemented,present,the file's own third line
+A8b,Schema archives deltas and promotion,design,the reserved chapters,yt-cluster/sge_worker.md,No schema archives,present,the worker's list says none exists
+A9,mutate() RPC declared and removed,removed,-,yt-cluster/ytcluster-types/protos/rg.proto,rpc +mutate,absent,"the RPC is gone from the service definition - this is the one probe whose finding is an absence in code rather than a sentence in prose"
+A9b,mutate() RPC: the record of its removal,removed,-,yt-cluster/ytcluster-types/protos/rg.proto,mutate`.*was never built and nothing called,present,a comment stands where the RPC was
+A9c,mutate() RPC: the version it went in,removed,-,yt-cluster/sge_worker.md,removed \(ytserv 1\.1\.83\),present,the worker's list gives the version
+A10,Ordering a migration against in-flight DML,not built,the reserved chapters,yt-cluster/sge_worker.md,No ordering against in-flight DML,present,the second item of the worker's Not built list
+A10b,Ordering a migration against in-flight DML: no assertion anywhere,not built,the reserved chapters,yt-cluster-tests/topology/*.sh,in.flight DML,absent,"no topology script names it, because nothing orders it and so there is nothing to assert"
+C1,"The cluster does not read sge's diff file",design,the reserved chapters,yt-cluster-tests/topology/*.sh,diff_before|dbm_rollout|Rollout::parse,absent,the test suite names neither diff option nor the library entry point
+C1b,The cluster does not call sge's library entry point,design,the reserved chapters,yt-cluster/ytserv/src/state/*.rs,dbm_rollout|diff_before,absent,the worker's own source names neither
+C1c,The cluster's documents do not mention the diff,design,the reserved chapters,yt-cluster/*.md,diff_before|dbm_rollout,absent,"not in sge_worker.md, rdbm.md or any other document of the cluster"
+C2,sge's version file opens at 2.6.0,shipped and unpublished,here,sge/version.md,^2\.6\.0 ,present,the tool's half of the compatibility verdict is built at this version
+C3,The worker's status table is older than the code,shipped,here,yt-cluster/sge_worker.md,"Status 2026-11-04 - sge 2\.3\.0, ytserv 1\.20",present,"every status this chapter carries from that table is carried with that skew attached"
+C4,The sixteen example directories each carry a test.sh,tested by a person,here,sge/examples/*/test.sh,.,count=16,sixteen directories and sixteen scripts
+C5,The workflows in sge's repository,shipped,here,sge/.github/workflows/*.yml,.,count=6,"THE CHAPTER'S FIGURE. A mismatch here is the chapter drifting, not the probe failing - read the README"
+C6,No workflow gates on a coverage ratio,shipped,here,sge/.github/workflows/*.yml,--fail-under-lines [0-9],absent,"THE CHAPTER'S CLAIM, true of coverage.yml and asserted of all of them - read the README"
+C7,A workflow runs the end-to-end script,shipped,here,sge/.github/workflows/e2e.yml,e2e/run.sh,present,"and e2e/run.sh runs every examples/*/test.sh, so the example directories now have a gate"

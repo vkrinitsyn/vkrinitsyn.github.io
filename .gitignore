@@ -6,3 +6,4 @@ __pycache__/
 
 # Part 4's old Russian drafts, moved into Part 2: not kept here
 cap/p4old/
+.c*

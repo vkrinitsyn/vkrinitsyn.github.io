@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One question's own read-only transaction, and the three things that cannot escape it</title>
+  <desc id="de">A single horizontal band is one question's transaction: it opens with BEGIN READ ONLY
+    and two LOCAL settings, lock_timeout ten seconds and statement_timeout sixty seconds, holds one
+    question, and closes with ROLLBACK. Three arrows try to leave the band and are stopped at its
+    edge: a WHERE clause calling set_config to turn read only off, a WHERE clause calling nextval,
+    and the row lock the count itself takes. Each is labelled with what stops it. Below, the three
+    outcomes as the plan page prints them: a question answered gives dml update 1, a question
+    refused or locked out is dropped and gives dml update 1 statement, and a table the plan itself
+    creates has nothing to count at all, giving ddl create then dml update 1 statement and truncate
+    1 statement. The two timeouts are tagged limits, not timings.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .code { font-size: 9px; }
+    .cbig { font-size: 10px; font-weight: 650; }
+    .lbl  { font-size: 10px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .tx   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .q    { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.2; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .wpan { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .band { fill: var(--rest); }
+    .esc  { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .stop { stroke: var(--accent); stroke-width: 3; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="20">EVERY STEP A PLAN TAKES IS ONE QUESTION, AND EVERY QUESTION GETS A TRANSACTION OF ITS OWN</text>
+
+  <rect class="tx" x="16" y="30" width="688" height="76" rx="4"/>
+  <text class="code mono" x="28" y="48">BEGIN READ ONLY;</text>
+  <text class="code mono" x="28" y="62">SET LOCAL lock_timeout = '10s';</text>
+  <text class="code mono" x="28" y="76">SET LOCAL statement_timeout = '60s'</text>
+  <text class="hd"        x="28" y="96">one() IN dbm_digest.rs</text>
+
+  <rect class="q" x="264" y="44" width="296" height="48" rx="3"/>
+  <text class="hd"        x="276" y="59">THE QUESTION, AND ONLY IT</text>
+  <text class="code mono" x="276" y="76">SELECT count(*) FROM app.t WHERE id &gt;= 2</text>
+
+  <text class="cbig mono" x="690" y="62" text-anchor="end">ROLLBACK</text>
+  <text class="note"      x="690" y="76" text-anchor="end">unconditional</text>
+
+  <path class="esc" d="M150 106 V144" marker-end="url(#aw)"/>
+  <path class="esc" d="M360 106 V144" marker-end="url(#aw)"/>
+  <path class="esc" d="M570 106 V144" marker-end="url(#aw)"/>
+  <path class="stop" d="M110 150 H190 M320 150 H400 M530 150 H610"/>
+
+  <text class="hd"        x="150" y="168" text-anchor="middle">A WRITE IT ATTEMPTS</text>
+  <text class="code mono" x="150" y="182" text-anchor="middle">set_config('default_</text>
+  <text class="code mono" x="150" y="194" text-anchor="middle">transaction_read_only',</text>
+  <text class="code mono" x="150" y="206" text-anchor="middle">'off', false)</text>
+  <text class="note"      x="150" y="222" text-anchor="middle">LOCAL: the next question is</text>
+  <text class="note"      x="150" y="234" text-anchor="middle">read only again, the session unchanged</text>
+
+  <text class="hd"        x="360" y="168" text-anchor="middle">A SEQUENCE IT ADVANCES</text>
+  <text class="code mono" x="360" y="182" text-anchor="middle">nextval('app.s')</text>
+  <text class="note"      x="360" y="204" text-anchor="middle">read only refuses it, .ok() drops</text>
+  <text class="note"      x="360" y="216" text-anchor="middle">the question, and is_called stays</text>
+  <text class="note"      x="360" y="228" text-anchor="middle">false: no value taken</text>
+
+  <text class="hd"        x="570" y="168" text-anchor="middle">A LOCK IT TAKES</text>
+  <text class="code mono" x="570" y="182" text-anchor="middle">the count's own row lock</text>
+  <text class="note"      x="570" y="204" text-anchor="middle">goes with the ROLLBACK:</text>
+  <text class="note"      x="570" y="216" text-anchor="middle">pg_locks on the table, 0</text>
+  <text class="note"      x="570" y="228" text-anchor="middle">rows afterwards</text>
+
+  <path class="sp" d="M255 160 V240 M465 160 V240"/>
+
+  <text class="hd" x="16" y="264">AND WHAT THE READER SEES OF IT, IN THREE CASES</text>
+
+  <rect class="pan" x="16" y="272" width="222" height="68" rx="3"/>
+  <text class="hd"        x="26" y="288">ANSWERED</text>
+  <text class="code mono" x="26" y="306">- **app.a**</text>
+  <text class="code mono" x="26" y="320">  - `V1_1__a.sql`: dml update 1</text>
+  <text class="note"      x="26" y="334">the rows counted, as they are now</text>
+
+  <rect class="wpan" x="248" y="272" width="222" height="68" rx="3"/>
+  <text class="hd"        x="258" y="288">REFUSED OR LOCKED OUT</text>
+  <text class="code mono" x="258" y="306">- **app.e**</text>
+  <text class="code mono" x="258" y="320">  - `V1_1__a.sql`: dml update</text>
+  <text class="code mono" x="258" y="332">    1 statement</text>
+
+  <rect class="pan" x="480" y="272" width="224" height="68" rx="3"/>
+  <text class="hd"        x="490" y="288">NOTHING THERE TO COUNT</text>
+  <text class="code mono" x="490" y="306">- **app.n**</text>
+  <text class="code mono" x="490" y="320">  - ddl create (id) | dml update</text>
+  <text class="code mono" x="490" y="332">    1 statement, truncate 1 statement</text>
+
+  <rect class="band" x="16" y="350" width="688" height="30" rx="3"/>
+  <text class="hd"   x="26" y="369">LIMITS, NOT TIMINGS - NO SOURCE RECORDS HOW LONG A PLAN TAKES, NOR HOW OFTEN A QUESTION IS LOCKED OUT</text>
+</svg>

@@ -1,0 +1,130 @@
+# 06-sql-slots - every slot a declaration may put SQL in, filled once.
+#
+# Derived from sge/examples/sql-and-yaml/S1_0__schema.yaml, which is the worked
+# version of the declaration the crate's README prints. The shipped example
+# fills three of the slots - a column's `sql: UNIQUE`, a column's
+# `defaultValue: uuid_generate_v4()` and the table's `sql: tablespace
+# pg_default` - and names a trigger procedure the P file beside it creates.
+# This file keeps those three verbatim and fills the rest: the table's
+# `constraint`, a foreign key's `references` and `sql`, and an index's method,
+# order, nulls and collation.
+#
+# NOTHING VALIDATES ANY OF IT. A fragment is inserted verbatim and the only
+# gate it meets is PostgreSQL's refusal at apply time. Column, trigger and
+# grant names are sanitised (truncated, not refused - ex/p2/06-comment-cut/);
+# `type`, `defaultValue`, `sql`, `constraint` and `proc` are not sanitised at
+# all. A schema file is code, to be reviewed as code and never built from user
+# input.
+#
+# Each value below is marked with the statement it ends up in. The README has
+# the same list as a table, with the pg_dump lines the shipped example's own CI
+# run produces.
+
+database:
+  - schema:
+    schemaName: slots
+    owner: postgres
+    tables:
+
+      # the table a foreign key can point at: its primary key is what the
+      # REFERENCES clause is built from
+      - table:
+          tableName: dept
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+
+      - table:
+          tableName: slotted
+          # into the COMMENT ON, as one literal: a description is not SQL, and
+          # it is the one SQL-bearing field the comment cut does not touch
+          description: a table with every custom-SQL slot filled
+
+          # into the CREATE TABLE, after a comma, INSIDE the column list's
+          # closing parenthesis
+          constraint: CHECK (amount >= 0)
+
+          # appended AFTER that closing parenthesis
+          sql: tablespace pg_default
+
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+                description: Primary Key
+
+            - column:
+                name: uuid
+                # verbatim, and unsanitised: the type is whatever the file says
+                type: UUID
+                # verbatim: uuid_generate_v4() does not exist until
+                # P1_0__sp.sql has created the uuid-ossp extension
+                defaultValue: uuid_generate_v4()
+                constraint:
+                  nullable: false
+                # the one fragment that survives a vendor change: a column's
+                # `sql` of keywords every vendor reads alike is converted into
+                # the schema's own fields on another vendor - UNIQUE into a
+                # unique index, NOT NULL and NULL into nullable, PRIMARY KEY
+                # into primaryKey (chapter 16)
+                sql: UNIQUE
+
+            - column:
+                name: amount
+                type: "numeric(12,2)"
+                # into the CREATE TABLE when the table is new, and into the
+                # ALTER TABLE ... ADD COLUMN when only the column is
+                sql: CHECK (amount < 1000000)
+
+            - column:
+                name: dept_id
+                type: integer
+                constraint:
+                  foreignKey:
+                    # a table, or schema.table: the referenced columns are
+                    # that table's primary key, read from the document
+                    references: slots.dept
+                    # appended to the ADD CONSTRAINT ... FOREIGN KEY statement
+                    sql: on delete restrict on update cascade
+
+            - column:
+                name: label
+                type: varchar(80)
+                # the four index fields, each written into the CREATE INDEX:
+                # USING <using>, <column> COLLATE <collate> <order>
+                # NULLS <nulls>. A `sql` beside them is deprecated in favour
+                # of them and is read for one thing only - whether it contains
+                # the word UNIQUE
+                index:
+                  name: slotted_label_idx
+                  using: btree
+                  order: desc
+                  nulls: last
+                  collate: '"C"'
+
+            - column:
+                name: updated_at
+                type: timestamp
+
+          triggers:
+            # a trigger is nearly all custom SQL already: event, when and proc
+            # are written as given into
+            # CREATE TRIGGER <name> <event> ON <schema>.<table> <when>
+            #   EXECUTE PROCEDURE <proc>;
+            - trigger:
+                name: tr_slotted_updated_at
+                event: before update
+                when: for each row
+                proc: set_updated_at()
+
+          grant:
+            # a grantee's name IS sanitised, by truncation at the first space,
+            # dot, semicolon, newline or tab
+            - select: reader

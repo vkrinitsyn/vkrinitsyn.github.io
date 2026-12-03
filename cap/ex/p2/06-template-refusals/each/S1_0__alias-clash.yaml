@@ -1,0 +1,42 @@
+# The other half of the alias rule, and the one this directory shows by
+# contrast: two tables that each declare the same alias on a column of their
+# own are TWO entities under one name, and that is refused.
+#
+# Lifted from schema_guard/src/labac_test.rs, the test
+# `a_templates_children_are_one_definition`, which builds the template version
+# of this document, asserts that it links, and then replaces each child's
+# `template: [orders_t]` line with the declaration below - a copy of the
+# template's security block and columns - and asserts:
+#
+#   assert!(link(&mut s, true).unwrap_err()
+#       .contains("alias dept names public.orders_2025.dept and
+#                  public.orders_2026.dept"));
+#
+# (one line in the test; wrapped here.) `cargo test` runs it in CI under both
+# feature sets, so this is **tested** too.
+#
+# So this file is the same shape as S1_0__outside-path.yaml with the templates
+# taken out, and it fails where that one succeeds. The template is not a
+# saving in typing here: copying the declaration into the children by hand is
+# the refusal, and declaring it once on a template is not, because the
+# children of one template count as ONE definition - each child has its own
+# copy of the template's column.
+#
+# The same limit applies: through sge these checks are off, so sge accepts it.
+
+database:
+  - schema:
+    schemaName: public
+    tables:
+      - table:
+          tableName: orders_2025
+          security: {schemaPath: [dept], alias: dept}
+          columns:
+            - column: {name: id, type: int, constraint: {primaryKey: true}}
+            - column: {name: dept, type: text}
+      - table:
+          tableName: orders_2026
+          security: {schemaPath: [dept], alias: dept}
+          columns:
+            - column: {name: id, type: int, constraint: {primaryKey: true}}
+            - column: {name: dept, type: text}

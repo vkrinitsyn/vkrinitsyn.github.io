@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Four estates of evidence, each with its gate and what the gate can stop</title>
+  <desc id="de">Four vertical bands. The first holds the five topology suites of the
+    nightly run, drawn as bars whose widths are the check counts reported on 2026-11-30:
+    topology-1 at 308, topology-2 at 368, topology-3 at 473, topology-4 at 408 and
+    topology-py at 347. All five are counted by the coverage measurement and a failure in
+    any of them stops a publish. The second band holds the two package suites, lxc at 99
+    checks and counted, and migrate at 145 checks and exempt from the coverage measurement,
+    drawn hatched; a failure in either stops a publish. The third band is the generator's
+    own repository: the deps suite inside the nightly, which runs the unit tests only and
+    only when the project changed, exempt from the measurement and able to stop a publish;
+    and below a dividing line that repository's own CI, which gates a push rather than a
+    publish - coverage.yml, which measures 93 per cent of the lines of src and sets no
+    gate, and e2e.yml, which runs every example and gate at 85 per cent of the lines,
+    shipped in 2.6.0, drawn with a dashed outline. The fourth band is the sixteen example
+    directories, gated by e2e.yml, with a dashed arrow from them down into it. The one
+    estate the nightly does not reach is the one whose gate lives in another repository.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nm   { font-size: 11px; font-weight: 600; }
+    .cnt  { font-size: 11px; font-weight: 650; fill: var(--ink2); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .noti { font-size: 10px; fill: var(--ink2); }
+    .pil  { font-size: 9px; font-weight: 650; fill: var(--onaccent); letter-spacing: .02em; }
+    .pild { font-size: 9px; font-weight: 650; fill: var(--ink2); letter-spacing: .02em; }
+    .bar  { fill: var(--accent); }
+    .barh { fill: var(--rest); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .boxd { fill: none; stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 3; }
+    .cell { fill: var(--rest); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .pin  { fill: var(--accent); }
+    .pout { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .arr  { stroke: var(--warn); stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+  </style>
+  <defs>
+    <pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--rest)"/>
+      <path d="M0 0 V6" stroke="var(--ink3)" stroke-width="1.6"/>
+    </pattern>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="var(--warn)"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="20"  y="30">THE TOPOLOGY SCRIPTS</text>
+  <text class="hd" x="204" y="30">THE PACKAGE SUITES</text>
+  <text class="hd" x="356" y="30">THE GENERATOR</text>
+  <text class="hd" x="568" y="30">THE EXAMPLES</text>
+  <text class="note" x="20"  y="44">nightly, a seven-node fixture</text>
+  <text class="note" x="204" y="44">nightly, the real .deb</text>
+  <text class="note" x="356" y="44">two gates, and a third unshipped</text>
+  <text class="note" x="568" y="44">sixteen directories</text>
+  <path class="sp" d="M196 56 V320 M348 56 V320 M560 56 V320"/>
+
+  <text class="nm mono" x="20" y="76">topology-1</text>
+  <rect class="bar" x="20" y="80" width="91"  height="11"/>
+  <text class="cnt" x="186" y="89" text-anchor="end">308</text>
+  <text class="nm mono" x="20" y="110">topology-2</text>
+  <rect class="bar" x="20" y="114" width="109" height="11"/>
+  <text class="cnt" x="186" y="123" text-anchor="end">368</text>
+  <text class="nm mono" x="20" y="144">topology-3</text>
+  <rect class="bar" x="20" y="148" width="140" height="11"/>
+  <text class="cnt" x="186" y="157" text-anchor="end">473</text>
+  <text class="nm mono" x="20" y="178">topology-4</text>
+  <rect class="bar" x="20" y="182" width="121" height="11"/>
+  <text class="cnt" x="186" y="191" text-anchor="end">408</text>
+  <text class="nm mono" x="20" y="212">topology-py</text>
+  <rect class="bar" x="20" y="216" width="103" height="11"/>
+  <text class="cnt" x="186" y="225" text-anchor="end">347</text>
+  <rect class="pin" x="20" y="240" width="58" height="15" rx="7.5"/>
+  <text class="pil" x="49" y="251" text-anchor="middle">counted</text>
+  <rect class="pin" x="84" y="240" width="92" height="15" rx="7.5"/>
+  <text class="pil" x="130" y="251" text-anchor="middle">stops a publish</text>
+  <text class="note" x="20" y="272">all five, every night</text>
+
+  <text class="nm mono" x="204" y="76">lxc</text>
+  <rect class="bar" x="204" y="80" width="29" height="11"/>
+  <text class="cnt" x="338" y="89" text-anchor="end">99</text>
+  <rect class="pin" x="204" y="96" width="58" height="15" rx="7.5"/>
+  <text class="pil" x="233" y="107" text-anchor="middle">counted</text>
+  <rect class="pin" x="204" y="115" width="92" height="15" rx="7.5"/>
+  <text class="pil" x="250" y="126" text-anchor="middle">stops a publish</text>
+
+  <text class="nm mono" x="204" y="162">migrate</text>
+  <rect fill="url(#hx)" x="204" y="166" width="43" height="11"/>
+  <text class="cnt" x="338" y="175" text-anchor="end">145</text>
+  <rect class="pout" x="204.5" y="182.5" width="75" height="14" rx="7"/>
+  <text class="pild" x="242" y="193" text-anchor="middle">not counted</text>
+  <rect class="pin" x="204" y="201" width="92" height="15" rx="7.5"/>
+  <text class="pil" x="250" y="212" text-anchor="middle">stops a publish</text>
+  <text class="note" x="204" y="232">hatched: no measurement can</text>
+  <text class="note" x="204" y="244">list what its containers run</text>
+
+  <rect class="box" x="356.5" y="62.5" width="195" height="65"/>
+  <text class="nm mono" x="366" y="78">deps</text>
+  <text class="note" x="366" y="92">the unit tests only, and only</text>
+  <text class="note" x="366" y="103">when that project has changed</text>
+  <rect class="pout" x="366.5" y="109.5" width="75" height="14" rx="7"/>
+  <text class="pild" x="404" y="120" text-anchor="middle">not counted</text>
+  <rect class="pin" x="448" y="109" width="92" height="15" rx="7.5"/>
+  <text class="pil" x="494" y="120" text-anchor="middle">stops a publish</text>
+
+  <path class="sp" d="M356 138 H552"/>
+  <text class="hd" x="356" y="152">THE REPOSITORY'S OWN CI</text>
+  <text class="note" x="356" y="164">gates a push, not a publish</text>
+
+  <rect class="box" x="356.5" y="172.5" width="195" height="55"/>
+  <text class="nm mono" x="366" y="188">coverage.yml</text>
+  <text class="note" x="366" y="202">the whole cargo test - 93% of src/</text>
+  <rect class="pout" x="366.5" y="208.5" width="112" height="14" rx="7"/>
+  <text class="pild" x="422" y="219" text-anchor="middle">it measures, no gate</text>
+
+  <rect class="boxd" x="356.5" y="238.5" width="195" height="71"/>
+  <text class="nm mono" x="366" y="254">e2e.yml</text>
+  <text class="note" x="366" y="268">the built binaries, and every one</text>
+  <text class="note" x="366" y="279">of the sixteen examples</text>
+  <text class="noti" x="366" y="292">the gate: 85% of the lines</text>
+  <rect class="pout" x="366.5" y="297.5" width="124" height="14" rx="7"/>
+  <text class="pild" x="428" y="308" text-anchor="middle">in 2.6.0, runs in CI</text>
+
+  <rect class="cell" x="568" y="70" width="28" height="20"/>
+  <rect class="cell" x="600" y="70" width="28" height="20"/>
+  <rect class="cell" x="632" y="70" width="28" height="20"/>
+  <rect class="cell" x="664" y="70" width="28" height="20"/>
+  <rect class="cell" x="568" y="94" width="28" height="20"/>
+  <rect class="cell" x="600" y="94" width="28" height="20"/>
+  <rect class="cell" x="632" y="94" width="28" height="20"/>
+  <rect class="cell" x="664" y="94" width="28" height="20"/>
+  <rect class="cell" x="568" y="118" width="28" height="20"/>
+  <rect class="cell" x="600" y="118" width="28" height="20"/>
+  <rect class="cell" x="632" y="118" width="28" height="20"/>
+  <rect class="cell" x="664" y="118" width="28" height="20"/>
+  <rect class="cell" x="568" y="142" width="28" height="20"/>
+  <rect class="cell" x="600" y="142" width="28" height="20"/>
+  <rect class="cell" x="632" y="142" width="28" height="20"/>
+  <rect class="cell" x="664" y="142" width="28" height="20"/>
+  <text class="note" x="568" y="178">each carries a test.sh and a</text>
+  <text class="note" x="568" y="189">committed expected output</text>
+  <rect class="pout" x="568.5" y="196.5" width="104" height="14" rx="7"/>
+  <text class="pild" x="620" y="207" text-anchor="middle">gated by nothing</text>
+
+  <path class="arr" marker-end="url(#ah)" d="M576 216 C 566 244 580 266 556 274"/>
+  <text class="note" x="594" y="238">a person runs them;</text>
+  <text class="note" x="594" y="249">the gate that would</text>
+  <text class="note" x="594" y="260">is in the band left,</text>
+  <text class="note" x="594" y="271">and has not shipped</text>
+
+  <path class="sp" d="M20 330 H704"/>
+  <text class="noti" x="20" y="346">topology-2 holds the roll's own script and one other; the roll's share of 368 is published nowhere.</text>
+  <text class="note" x="20" y="362">Bar widths are the check counts the nightly reported on the run of 2026-11-30. Three suites of that run are left out: unit, hier and the rest.</text>
+</svg>

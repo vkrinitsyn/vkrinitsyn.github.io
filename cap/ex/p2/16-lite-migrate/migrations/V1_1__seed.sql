@@ -1,0 +1,12 @@
+-- Verbatim from the same test. A versioned script, run once, in the node's own SQL - the
+-- mapping reaches the YAML schemas of a directory and not the scripts beside them, so this
+-- line is SQLite's and a MySQL node needs its own.
+--
+-- The table's name is the mapping's naming rule at work: a table of schema `s_app` is the
+-- local table `s_app.accounts`, quoted, because SQLite has no schemas. A table of `public`
+-- would be named by its table alone.
+--
+-- It runs before the capture triggers are made, so its row is NOT captured and does not go
+-- up to the cluster. The test asserts exactly that, and it is the one ordering detail in
+-- this directory worth knowing before writing a seed.
+INSERT INTO "s_app.accounts" (id, name, at) VALUES (1, 'seed', '2026-11-19 10:00:00+00');

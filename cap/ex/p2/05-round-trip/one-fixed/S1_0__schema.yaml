@@ -1,0 +1,22 @@
+# The remedy, and the whole of it: ONE key added to the declaration, so that
+# the comparison stops asking for the column to be nullable. It generates no
+# statement at all - a NOT NULL is never added to an existing column.
+database:
+  - schema:
+    schemaName: rt
+    tables:
+      - table:
+          tableName: account
+          description: one row per account
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(120)
+                constraint:
+                  nullable: false

@@ -1,0 +1,18 @@
+# the scan passes this over in silence: no type at all.
+# The same declaration as ../read/S1_0__schema.yaml, and invisible.
+# An S file's extension is tested against exactly ".yaml"
+# (dbm_files.rs FileFilters::new), so one written .yml - or .sql - is not a
+# wrong schema file, it is not a schema file.
+database:
+  - schema:
+    schemaName: names_demo
+    tables:
+      - table:
+          tableName: demo
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false

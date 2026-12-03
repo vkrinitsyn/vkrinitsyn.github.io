@@ -1,0 +1,40 @@
+-- 11-three-rolls/contract/V1_3__orders_drop_city.sql - roll 3 of 3: CONTRACT.
+--
+-- Classification, stated before the roll starts, because the agent's
+-- invariants ask for exactly this sentence and the plan path carries no
+-- verdict of its own:
+--
+--   Drops app.orders.city - category (1), backward compatible, ON THE
+--   CONDITION that release 4.7 of the order service is out on every instance
+--   and no other reader of app.orders names the column. That condition is a
+--   fact about deployed code, not about this database, and nothing in sge or
+--   in the cluster can check it. If it cannot be shown, this file does not
+--   roll.
+--
+-- Why this is a V script and not a line removed from the YAML. Three reasons,
+-- each a property of the shipped tool rather than a style preference:
+--
+--   1. Nothing in a declarative schema drops a column. A column the YAML does
+--      not mention is left as it is - absence means unchanged - so deleting
+--      the `city` block from S1_1__orders.yaml produces no statement at all
+--      and the column stays. That is ex/p2/04-absent-means-unchanged/.
+--   2. A V script is applied once, by version, and its checksum is recorded,
+--      so there is one history row per node saying this exact text ran there.
+--      A drop is the statement you most want that row for.
+--   3. The schema gate holds a table whose columns differ between nodes out of
+--      the data comparison until the drop has rolled everywhere, so the window
+--      this file opens is visible while it is open.
+--
+-- A rename would be this file plus a copy in the middle: expand to the new
+-- column, deploy the code that writes both and reads the new one, copy the
+-- data, then drop. It is never a rename.
+
+ALTER TABLE app.orders DROP COLUMN city;
+
+-- The dropped column does not leave the table's tuple descriptor: PostgreSQL
+-- keeps it marked as dropped, renamed to a placeholder of dots, NULL in every
+-- row. The cluster's extension used to send it along with the live columns, so
+-- after one statement like this no write to app.orders committed anywhere, on
+-- any node, until the extension was fixed (published 2026-10-13). Nothing in
+-- this file guards against that; the version of the extension on the nodes
+-- does. compare.sh phase 4 is the write that checks it.

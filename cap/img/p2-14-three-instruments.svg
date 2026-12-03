@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What each of the three instruments reaches, and why the plan is not a third ring</title>
+  <desc id="de">Two nested regions, not three. The inner region is a snapshot and holds five
+    named object kinds: tables, columns, defaults, keys and owners. The outer region is a dump,
+    and the eleven kinds lying between the two boundaries are labelled one by one so they can be
+    counted - NOT NULL, foreign keys, unique constraints, check constraints, indexes, triggers,
+    functions, views, sequences, grants and policies. A note marks that sge 2.6.0 would move
+    indexes into the snapshot, and that it is built and not published. Three exclusions are
+    marked on the dump's own boundary, so the outer region is visibly not the whole schema
+    either: every option whose name says it holds a secret, kept as three asterisks; pg_dump's
+    comments and the session settings at the top of the file; and the restrict key a newer
+    pg_dump draws at random. A plan is drawn as a separate panel below rather than as a deeper
+    ring, because it asks a different question - not whether these databases match but whether
+    this migration would do the same thing to each of them - over the statements a roll would
+    run plus what each does to this node's schema, minus the row counts, the title that names a
+    host, and the folder a script was read from. One hairline marks the single overlap between
+    the plan and the snapshot.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .hda  { font-size: 10px; fill: var(--accent); font-weight: 650; letter-spacing: .08em; }
+    .chip { font-size: 9px; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); }
+    .q    { font-size: 11px; font-weight: 600; }
+    .note { font-size: 9px; fill: var(--ink3); }
+    .dump { fill: var(--panel); stroke: var(--ink3); stroke-width: 1.4; }
+    .snap { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .cel  { fill: var(--rest); stroke: none; }
+    .celp { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .plan { fill: none; stroke: var(--rule); stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .cut  { stroke: var(--warn); stroke-width: 1.4; fill: none; }
+    .hair { stroke: var(--ink3); stroke-width: 1; fill: none; stroke-dasharray: 3 2; }
+    .into { stroke: var(--accent); stroke-width: 1.2; fill: none;
+            stroke-dasharray: 3 2; marker-end: url(#ao); }
+  </style>
+
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect class="dump" x="24" y="52" width="500" height="216" rx="10"/>
+  <text class="hd" x="32" y="68">A DUMP</text>
+
+  <rect class="snap" x="40" y="78" width="216" height="132" rx="8"/>
+  <text class="hda" x="48" y="94">A SNAPSHOT</text>
+
+  <rect class="cel" x="48"  y="100" width="96" height="20"/>
+  <rect class="cel" x="152" y="100" width="96" height="20"/>
+  <rect class="cel" x="48"  y="126" width="96" height="20"/>
+  <rect class="cel" x="152" y="126" width="96" height="20"/>
+  <rect class="cel" x="48"  y="152" width="96" height="20"/>
+  <text class="chip" x="56"  y="114">tables</text>
+  <text class="chip" x="160" y="114">columns</text>
+  <text class="chip" x="56"  y="140">defaults</text>
+  <text class="chip" x="160" y="140">keys</text>
+  <text class="chip" x="56"  y="166">owners</text>
+  <text class="sub" x="48" y="184">what sge snapshot shows, so a table on</text>
+  <text class="sub" x="48" y="196">one node alone is already a difference</text>
+
+  <rect class="celp" x="268" y="78"  width="118" height="20"/>
+  <rect class="celp" x="394" y="78"  width="118" height="20"/>
+  <rect class="celp" x="268" y="104" width="118" height="20"/>
+  <rect class="celp" x="394" y="104" width="118" height="20"/>
+  <rect class="celp" x="268" y="130" width="118" height="20"/>
+  <rect class="celp" x="394" y="130" width="118" height="20"/>
+  <rect class="celp" x="268" y="156" width="118" height="20"/>
+  <rect class="celp" x="394" y="156" width="118" height="20"/>
+  <rect class="celp" x="268" y="182" width="118" height="20"/>
+  <rect class="celp" x="394" y="182" width="118" height="20"/>
+  <rect class="celp" x="268" y="208" width="118" height="20"/>
+  <text class="chip mono" x="276" y="92">NOT NULL</text>
+  <text class="chip" x="402" y="92">foreign keys</text>
+  <text class="chip" x="276" y="118">unique constraints</text>
+  <text class="chip" x="402" y="118">check constraints</text>
+  <text class="chip" x="276" y="144">indexes</text>
+  <text class="chip" x="402" y="144">triggers</text>
+  <text class="chip" x="276" y="170">functions</text>
+  <text class="chip" x="402" y="170">views</text>
+  <text class="chip" x="276" y="196">sequences</text>
+  <text class="chip" x="402" y="196">grants</text>
+  <text class="chip" x="276" y="222">policies</text>
+
+  <path class="into" d="M268 140 H262"/>
+  <text class="note" x="40" y="238">eleven kinds a clean snapshot never looked at</text>
+  <text class="tag"  x="268" y="240">2.6.0 moves indexes in - built, not published</text>
+
+  <text class="hd" x="544" y="68">CUT OUT AT THE EDGE</text>
+  <path class="cut" d="M524 100 H540 M524 150 H540 M524 200 H540"/>
+  <text class="tag" x="544" y="96">every option whose name says</text>
+  <text class="tag" x="544" y="108">it holds a secret: kept '***'</text>
+  <text class="tag" x="544" y="146">pg_dump's comments, and the</text>
+  <text class="tag" x="544" y="158">session settings at the top</text>
+  <text class="tag" x="544" y="196">the \restrict key a newer</text>
+  <text class="tag" x="544" y="208">pg_dump draws at random</text>
+
+  <path class="hair" d="M240 210 V300"/>
+  <text class="sub" x="248" y="288">the one overlap: a plan reads the columns and keys a snapshot reads</text>
+
+  <rect class="plan" x="24" y="300" width="684" height="104" rx="8"/>
+  <text class="hd" x="32" y="318">A PLAN - NOT A DEEPER REGION, A DIFFERENT QUESTION</text>
+  <text class="q"  x="32" y="337">not "do these databases match" but "would this migration do the same thing to each of them"</text>
+  <rect class="cel" x="32"  y="346" width="250" height="22"/>
+  <rect class="cel" x="290" y="346" width="250" height="22"/>
+  <text class="chip" x="40"  y="361">the statements a roll would run</text>
+  <text class="chip" x="298" y="361">what each does to this node's schema</text>
+  <text class="tag" x="32" y="390">minus the DML row counts (a count is a property of the moment), minus the title, which names a host, minus the folder</text>
+</svg>

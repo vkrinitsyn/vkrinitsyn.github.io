@@ -1,0 +1,2 @@
+Not a script. sge reads a directory by each file name's first letter, and a
+name that begins with none of P, S, V, R, a or A is passed over in silence.

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" width="720" height="504"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Six propositions as rows, with where each one's named check lives and how strong it is</title>
+  <desc id="de">Six rows, P1 to P6, each naming the chapter whose claim it is, written as a
+    proposition a check could falsify. Beside each row is a cell saying where its named check
+    lives, and a three-segment strength mark. P1, chapter 13, is argued - W10 plus six guarding
+    groups in the nightly, with 32_schema_change.sh beside it, held out of the group run since
+    2026-10-12 and run by hand. P3, chapter 14, is guarded only - seven groups, thirty-nine
+    labels, none arguing. P6, this chapter's own, is argued - 145 checks in the nightly, exempt
+    from the coverage measurement, with the writers' own logs as the oracle. P2 and P5, chapters
+    05 and 16, rest on the generator's own CI, with P5 annotated: PostgreSQL carries the
+    evidence, MySQL one live trial with no suite, SQLite the embedded use, Oracle nothing. P4,
+    chapter 15, has nothing to falsify, because the column it is about is stored and read by
+    nothing. Beneath the six are three greyed rows for the reserved chapters' questions:
+    restricting a roll to the cluster, which is design; judging whether nodes and versions are
+    compatible, where the tool's half is built at 2.6.0 and unpublished and the cluster's half is
+    design; and ordering a migration against in-flight DML, which is not built, so nothing
+    orders it and there is nothing to assert.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .pl   { font-size: 11px; font-weight: 700; }
+    .pr   { font-size: 10px; fill: var(--ink); }
+    .wl   { font-size: 10.5px; font-weight: 650; fill: var(--ink); }
+    .wr   { font-size: 9.5px; fill: var(--ink2); }
+    .st   { font-size: 9.5px; font-weight: 650; fill: var(--ink2); letter-spacing: .04em; }
+    .gl   { font-size: 10.5px; font-weight: 650; fill: var(--ink2); }
+    .gr   { font-size: 9.5px; fill: var(--ink3); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .segA { fill: var(--accent); }
+    .segB { fill: var(--accent2); }
+    .segO { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .pan  { fill: var(--panel); }
+  </style>
+
+  <text class="hd" x="16"  y="34">PROPOSITION A CHECK COULD FALSIFY</text>
+  <text class="hd" x="308" y="34">WHERE THE NAMED CHECK LIVES</text>
+  <text class="hd" x="568" y="34">STRENGTH</text>
+  <path class="sp" d="M16 40 H704"/>
+
+  <text class="pl" x="16" y="58">P1 <tspan class="gl">chapter 13</tspan></text>
+  <text class="pr" x="16" y="72">a schema change applied to a running cluster leaves</text>
+  <text class="pr" x="16" y="84">every node on one schema, every acknowledged write</text>
+  <text class="pr" x="16" y="96">on all of them, and no row on some nodes only</text>
+  <text class="wl" x="308" y="58">nightly, argued</text>
+  <text class="wr" x="308" y="72">W10, plus six groups that only guard</text>
+  <text class="wr" x="308" y="84">32_schema_change.sh beside it, held out of</text>
+  <text class="wr" x="308" y="96">the group run since 2026-10-12, run by hand</text>
+  <rect class="segA" x="568" y="49" width="16" height="9"/>
+  <rect class="segA" x="588" y="49" width="16" height="9"/>
+  <rect class="segA" x="608" y="49" width="16" height="9"/>
+  <text class="st" x="568" y="73">ARGUED</text>
+  <path class="sp" d="M16 104 H704"/>
+
+  <text class="pl" x="16" y="122">P2 <tspan class="gl">chapter 05</tspan></text>
+  <text class="pr" x="16" y="136">a declaration adds and amends and never drops, so a</text>
+  <text class="pr" x="16" y="148">contract step has to be an explicit versioned script</text>
+  <text class="wl" x="308" y="122">the generator's own CI</text>
+  <text class="wr" x="308" y="136">cargo test on each push, 93% of the lines</text>
+  <text class="wr" x="308" y="148">measured and no gate on the measurement</text>
+  <rect class="segB" x="568" y="113" width="16" height="9"/>
+  <rect class="segB" x="588" y="113" width="16" height="9"/>
+  <rect class="segO" x="608.5" y="113.5" width="15" height="8"/>
+  <text class="st" x="568" y="137">GUARDED</text>
+  <path class="sp" d="M16 156 H704"/>
+
+  <text class="pl" x="16" y="174">P3 <tspan class="gl">chapter 14</tspan></text>
+  <text class="pr" x="16" y="188">a roll that halts halfway can be read and finished</text>
+  <text class="pr" x="16" y="200">from rows in a table</text>
+  <text class="wl" x="308" y="174">nightly, guarded only</text>
+  <text class="wr" x="308" y="188">seven groups, thirty-nine labels,</text>
+  <text class="wr" x="308" y="200">and not one of them arguing</text>
+  <rect class="segB" x="568" y="165" width="16" height="9"/>
+  <rect class="segB" x="588" y="165" width="16" height="9"/>
+  <rect class="segO" x="608.5" y="165.5" width="15" height="8"/>
+  <text class="st" x="568" y="189">GUARDED</text>
+  <path class="sp" d="M16 208 H704"/>
+
+  <text class="pl" x="16" y="226">P4 <tspan class="gl">chapter 15</tspan></text>
+  <text class="pr" x="16" y="240">an rppd function states the schema version it needs,</text>
+  <text class="pr" x="16" y="252">and a mismatch is refused</text>
+  <text class="wl" x="308" y="226">nothing to falsify</text>
+  <text class="wr" x="308" y="240">the column is stored, and read by nothing -</text>
+  <text class="wr" x="308" y="252">forcing it is the deploy's job</text>
+  <rect class="segO" x="568.5" y="217.5" width="15" height="8"/>
+  <rect class="segO" x="588.5" y="217.5" width="15" height="8"/>
+  <rect class="segO" x="608.5" y="217.5" width="15" height="8"/>
+  <text class="st" x="568" y="241">NOTHING</text>
+  <path class="sp" d="M16 260 H704"/>
+
+  <text class="pl" x="16" y="278">P5 <tspan class="gl">chapter 16</tspan></text>
+  <text class="pr" x="16" y="292">one declaration deploys against PostgreSQL, MySQL</text>
+  <text class="pr" x="16" y="304">and SQLite</text>
+  <text class="wl" x="308" y="278">the generator's own CI</text>
+  <text class="wr" x="308" y="292">PostgreSQL carries the evidence; MySQL one</text>
+  <text class="wr" x="308" y="304">live trial, no suite; SQLite the embedded</text>
+  <text class="wr" x="308" y="316">use; Oracle nothing at all</text>
+  <rect class="segB" x="568" y="269" width="16" height="9"/>
+  <rect class="segB" x="588" y="269" width="16" height="9"/>
+  <rect class="segO" x="608.5" y="269.5" width="15" height="8"/>
+  <text class="st" x="568" y="293">GUARDED</text>
+  <path class="sp" d="M16 324 H704"/>
+
+  <text class="pl" x="16" y="342">P6 <tspan class="gl">chapter 17, this one</tspan></text>
+  <text class="pr" x="16" y="356">a PostgreSQL server with an application writing to it</text>
+  <text class="pr" x="16" y="368">becomes a cluster node by node, without downtime and</text>
+  <text class="pr" x="16" y="380">without losing or inventing a row</text>
+  <text class="wl" x="308" y="342">nightly, 145 checks, coverage-exempt</text>
+  <text class="wr" x="308" y="356">the writers' own logs are the oracle;</text>
+  <text class="wr" x="308" y="368">23 runs from 2026-11-14, green in each</text>
+  <rect class="segA" x="568" y="333" width="16" height="9"/>
+  <rect class="segA" x="588" y="333" width="16" height="9"/>
+  <rect class="segA" x="608" y="333" width="16" height="9"/>
+  <text class="st" x="568" y="357">ARGUED</text>
+
+  <rect class="pan" x="12" y="394" width="692" height="92"/>
+  <text class="hd" x="20" y="410">THE TWO RESERVED CHAPTERS' QUESTIONS - NOT THIS CHAPTER'S TO CHECK</text>
+  <text class="gl mono" x="20" y="430">R1</text>
+  <text class="gr" x="44" y="430">restricting a roll to the cluster</text>
+  <text class="gr" x="308" y="430">design - every line behind it</text>
+  <text class="gl mono" x="20" y="450">R2</text>
+  <text class="gr" x="44" y="450">judging whether nodes and versions are compatible</text>
+  <text class="gr" x="308" y="450">the tool's half built at 2.6.0, unpublished;</text>
+  <text class="gr" x="308" y="462">the cluster's half design</text>
+  <text class="gl mono" x="20" y="478">R3</text>
+  <text class="gr" x="44" y="478">ordering a migration against in-flight DML</text>
+  <text class="gr" x="308" y="478">not built - nothing orders it, so there is nothing to assert</text>
+
+  <text class="note" x="16" y="500">The three segments are a mark, not a measurement: argued means an independent statement of the right answer exists; guarded means regression guards only.</text>
+</svg>

@@ -1,0 +1,38 @@
+# The SAME FILE, edited after it ran, and with its version number unchanged -
+# which is the normal way to use an S file and also the author's own warning:
+# a schema edited without changing its number leaves nothing to go back to.
+#
+# Two edits in here, and only one of them does anything:
+#   - `note` is a new column, so it is added
+#   - `name` grows from varchar(60) to varchar(120), so the type is widened
+# Both are changes to a thing that does not exist yet or that can be altered.
+# What a comparison cannot do to an existing column is chapter 2.04's list.
+database:
+  - schema:
+    schemaName: tc
+    tables:
+      - table:
+          tableName: job
+          description: one row per job
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(120)
+            - column:
+                name: note
+                type: varchar(250)
+            - column:
+                name: changed_at
+                type: timestamp
+          triggers:
+            - trigger:
+                name: tc_job_touch
+                event: before update
+                when: for each row
+                proc: tc.touch()

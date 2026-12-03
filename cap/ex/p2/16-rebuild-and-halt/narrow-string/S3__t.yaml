@@ -1,0 +1,33 @@
+# Step 3a: the same table with `name` narrowed, varchar(80) to varchar(10). Run after
+# change/, against the same database.
+#
+# On MySQL this is a size reduction and is refused with nothing run. On SQLite, after the
+# postgres-sqlite mapping, both varchar(80) and varchar(10) are the same `text`, so there
+# is no type change to refuse: the narrowing the engine would have caught never reaches it.
+# Whether that is a mercy or a trap is the reader's call; it is the point of the file.
+database:
+  - schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(10)
+                constraint:
+                  nullable: false
+            - column:
+                name: total
+                type: numeric(12,2)
+            - column:
+                name: active
+                type: bool
+                defaultValue: "false"
+            - column:
+                name: note
+                type: text

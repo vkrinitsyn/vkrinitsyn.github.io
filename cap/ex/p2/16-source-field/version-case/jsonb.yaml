@@ -1,0 +1,9 @@
+database:
+  - schemaName: a
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: j
+                type: jsonb

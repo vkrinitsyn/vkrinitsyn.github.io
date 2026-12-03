@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A snapshot's CSV name as the contract states it, as the code ships it, and the directory that ends up in the path twice</title>
+  <desc id="de">Three lanes, each a three-step pipeline: the snapshot writes a CSV, the schema
+    file records a data_file key, and the next migration opens that name. In the upper lane, as
+    the contract is stated three times, the key holds the bare name and the load opens the file
+    in the data directory. In the lower lane, as the code ships, the key holds the directory
+    already in front of the name and the load prepends the directory again, so the path carries
+    the same segment twice and the pass ends in SGE-E412; the duplicated segment is marked.
+    Beside the two lanes are the two strings committed in one fixture directory, one
+    directory-qualified and written by the tool, the other bare and written by hand. A third,
+    narrow lane shows why nobody has hit this: with the default data directory the doubled
+    segment normalises back to one file.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .lane { font-size: 10px; font-weight: 650; letter-spacing: .04em; }
+    .path { font-size: 10.5px; }
+    .sub  { font-size: 8.6px; fill: var(--ink2); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .ok   { font-size: 10px; font-weight: 650; fill: var(--ok); }
+    .er   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .good { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .flat { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .mark { fill: var(--warn); }
+    .ln   { stroke: var(--accent); stroke-width: 1.3; fill: none; }
+    .lw   { stroke: var(--warn); stroke-width: 1.3; fill: none; }
+    .lg   { stroke: var(--ink3); stroke-width: 1.1; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+    <marker id="ag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink3)"/></marker>
+  </defs>
+
+  <text class="hd" x="112" y="26">THE SNAPSHOT WRITES</text>
+  <text class="hd" x="294" y="26">THE SCHEMA RECORDS</text>
+  <text class="hd" x="506" y="26">THE NEXT MIGRATION OPENS</text>
+
+  <text class="lane" x="16" y="56" style="fill:var(--accent)">AS STATED</text>
+  <text class="sub"  x="16" y="68">three times</text>
+  <rect class="good" x="104" y="40" width="174" height="40" rx="2"/>
+  <text class="path mono" x="112" y="56">out/D1__app_t.csv</text>
+  <text class="sub" x="112" y="70">from <tspan class="mono">--snapshot_to=out/</tspan></text>
+  <path class="ln" d="M278 60 H290" marker-end="url(#ar)"/>
+  <rect class="good" x="294" y="40" width="196" height="40" rx="2"/>
+  <text class="path mono" x="302" y="56">data_file:</text>
+  <text class="path mono" x="302" y="70">D1__app_t.csv</text>
+  <path class="ln" d="M490 60 H502" marker-end="url(#ar)"/>
+  <rect class="good" x="506" y="40" width="198" height="40" rx="2"/>
+  <text class="path mono" x="514" y="56">out/ + D1__app_t.csv</text>
+  <text class="ok"  x="514" y="70">one file, opened</text>
+
+  <text class="sub" x="104" y="96">committed by hand in the same fixture directory: <tspan class="mono">data_file: D1__test.csv</tspan></text>
+
+  <text class="lane" x="16" y="134" style="fill:var(--warn)">AS SHIPPED</text>
+  <text class="sub"  x="16" y="146">2.6.0</text>
+  <rect class="bad" x="104" y="118" width="174" height="40" rx="2"/>
+  <text class="path mono" x="112" y="134">out/D1__app_t.csv</text>
+  <text class="sub" x="112" y="148">the same file, the same run</text>
+  <path class="lw" d="M278 138 H290" marker-end="url(#aw)"/>
+  <rect class="bad" x="294" y="118" width="196" height="40" rx="2"/>
+  <text class="path mono" x="302" y="134">data_file:</text>
+  <rect class="mark" x="300" y="140" width="25" height="13" rx="1"/>
+  <text class="path mono" x="302" y="150" style="fill:var(--onaccent)">out/</text>
+  <text class="path mono" x="328" y="150">D1__app_t.csv</text>
+  <path class="lw" d="M490 138 H502" marker-end="url(#aw)"/>
+  <rect class="bad" x="506" y="118" width="198" height="40" rx="2"/>
+  <text class="path mono" x="514" y="134">out/ +</text>
+  <rect class="mark" x="553" y="124" width="25" height="13" rx="1"/>
+  <text class="path mono" x="555" y="134" style="fill:var(--onaccent)">out/</text>
+  <text class="path mono" x="581" y="134">D1__app_t.csv</text>
+  <text class="er"  x="514" y="150">SGE-E412, the pass fails</text>
+
+  <text class="sub" x="104" y="174">committed by the tool in that same directory, the directory already inside the name:</text>
+  <text class="sub mono" x="104" y="188">data_file: ./tests/test_scen/case2/D2__test_schema_test_ref_table.csv</text>
+
+  <text class="lane" x="16" y="226" style="fill:var(--ink3)">THE DEFAULT</text>
+  <text class="sub"  x="16" y="238">why nobody has hit it</text>
+  <rect class="flat" x="104" y="210" width="174" height="36" rx="2"/>
+  <text class="path mono" x="112" y="226">./D1__app_t.csv</text>
+  <text class="sub" x="112" y="239">no <tspan class="mono">--snapshot_to</tspan></text>
+  <path class="lg" d="M278 228 H290" marker-end="url(#ag)"/>
+  <rect class="flat" x="294" y="210" width="196" height="36" rx="2"/>
+  <text class="path mono" x="302" y="226">data_file:</text>
+  <text class="path mono" x="302" y="239">./D1__app_t.csv</text>
+  <path class="lg" d="M490 228 H502" marker-end="url(#ag)"/>
+  <rect class="flat" x="506" y="210" width="198" height="36" rx="2"/>
+  <text class="path mono" x="514" y="226">./ + ./D1__app_t.csv</text>
+  <text class="sub" x="514" y="239">normalises to one file</text>
+
+  <text class="note" x="16" y="278">The contract is stated in the tool's own <tspan class="mono">--etl</tspan> help, in the man page and in the author's article; the code keeps none of the three.</text>
+  <text class="note" x="16" y="294">The two committed strings above come out of one fixture directory, which is the whole of the evidence: no test loads what a snapshot wrote.</text>
+  <text class="note" x="16" y="310">Marked segment: the directory written into the name, and prepended again on the way back in.</text>
+</svg>

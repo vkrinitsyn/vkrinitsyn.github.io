@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One mixed run, three readings of it, and the two questions none of them answers</title>
+  <desc id="de">A grid. The rows are the objects one mixed run leaves in the database: the four
+    declared columns, the column a version script added, the primary key, the uniqueness of the
+    uuid column, the trigger, the trigger function and its body, the uuid-ossp extension, the two
+    sequences, the table description, the sql suffixes, and which file ran with its checksum. The
+    columns are the YAML snapshot, the filtered pg_dump and the history row. Cells are present,
+    absent, or present in a different vocabulary - the uuid column's uniqueness is a column-level
+    unique index in the snapshot and a table constraint in the dump; the description in the snapshot
+    is the first schema file's wording, and the dump has no comment at all because the filter drops
+    it. No column of the grid is a superset of another. The snapshot's own first line is its mark,
+    the last version script the database applied, which answers neither question below. Two rows at the foot are the questions a
+    reviewer asks first, and they are blank across all three: which half of the directory made this
+    column, and which version of this body is installed.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ob   { font-size: 9.5px; }
+    .cl   { font-size: 8.5px; }
+    .clw  { font-size: 8.5px; fill: var(--warn); }
+    .dash { font-size: 9px; fill: var(--ink3); }
+    .qs   { font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .yes  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .no   { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .dif  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">ONE MIXED RUN LEAVES</text>
+  <text class="hd" x="308" y="22">THE YAML SNAPSHOT</text>
+  <text class="hd" x="448" y="22">THE FILTERED pg_dump</text>
+  <text class="hd" x="588" y="22">THE HISTORY ROW</text>
+
+  <text class="ob" x="14" y="46">the four declared columns</text>
+  <rect class="yes" x="308" y="32" width="132" height="20"/><text class="cl" x="316" y="46">name, type, default</text>
+  <rect class="yes" x="448" y="32" width="132" height="20"/><text class="cl" x="456" y="46">in the CREATE TABLE</text>
+  <rect class="no"  x="588" y="32" width="118" height="20"/><text class="dash" x="647" y="46" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="68">the column a V script added</text>
+  <rect class="yes" x="308" y="54" width="132" height="20"/><text class="cl" x="316" y="68">as if declared</text>
+  <rect class="yes" x="448" y="54" width="132" height="20"/><text class="cl" x="456" y="68">as any other column</text>
+  <rect class="no"  x="588" y="54" width="118" height="20"/><text class="dash" x="647" y="68" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="90">the primary key</text>
+  <rect class="dif" x="308" y="76" width="132" height="20"/><text class="clw" x="316" y="90">primaryKey: true</text>
+  <rect class="dif" x="448" y="76" width="132" height="20"/><text class="clw" x="456" y="90">ADD CONSTRAINT ... PK</text>
+  <rect class="no"  x="588" y="76" width="118" height="20"/><text class="dash" x="647" y="90" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="112">the uniqueness of uuid</text>
+  <rect class="dif" x="308" y="98" width="132" height="20"/><text class="clw" x="316" y="112">a unique index</text>
+  <rect class="dif" x="448" y="98" width="132" height="20"/><text class="clw" x="456" y="112">a table constraint</text>
+  <rect class="no"  x="588" y="98" width="118" height="20"/><text class="dash" x="647" y="112" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="134">the trigger</text>
+  <rect class="no"  x="308" y="120" width="132" height="20"/><text class="dash" x="374" y="134" text-anchor="middle">-</text>
+  <rect class="yes" x="448" y="120" width="132" height="20"/><text class="cl" x="456" y="134">CREATE TRIGGER</text>
+  <rect class="no"  x="588" y="120" width="118" height="20"/><text class="dash" x="647" y="134" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="156">the trigger function, and its body</text>
+  <rect class="no"  x="308" y="142" width="132" height="20"/><text class="dash" x="374" y="156" text-anchor="middle">-</text>
+  <rect class="yes" x="448" y="142" width="132" height="20"/><text class="cl" x="456" y="156">the whole body</text>
+  <rect class="no"  x="588" y="142" width="118" height="20"/><text class="dash" x="647" y="156" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="178">the uuid-ossp extension</text>
+  <rect class="no"  x="308" y="164" width="132" height="20"/><text class="dash" x="374" y="178" text-anchor="middle">-</text>
+  <rect class="yes" x="448" y="164" width="132" height="20"/><text class="cl" x="456" y="178">CREATE EXTENSION</text>
+  <rect class="no"  x="588" y="164" width="118" height="20"/><text class="dash" x="647" y="178" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="200">the two sequences</text>
+  <rect class="no"  x="308" y="186" width="132" height="20"/><text class="dash" x="374" y="200" text-anchor="middle">-</text>
+  <rect class="yes" x="448" y="186" width="132" height="20"/><text class="cl" x="456" y="200">CREATE SEQUENCE, x2</text>
+  <rect class="no"  x="588" y="186" width="118" height="20"/><text class="dash" x="647" y="200" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="222">the table description</text>
+  <rect class="dif" x="308" y="208" width="132" height="20"/><text class="clw" x="316" y="222">the first S file</text>
+  <rect class="no"  x="448" y="208" width="132" height="20"/><text class="dash" x="514" y="222" text-anchor="middle">-</text>
+  <rect class="no"  x="588" y="208" width="118" height="20"/><text class="dash" x="647" y="222" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="244">the sql: suffixes (UNIQUE, tablespace)</text>
+  <rect class="dif" x="308" y="230" width="132" height="20"/><text class="clw" x="316" y="244">their effect only</text>
+  <rect class="dif" x="448" y="230" width="132" height="20"/><text class="clw" x="456" y="244">their effect only</text>
+  <rect class="no"  x="588" y="230" width="118" height="20"/><text class="dash" x="647" y="244" text-anchor="middle">-</text>
+
+  <text class="ob" x="14" y="266">which file ran, and its checksum</text>
+  <rect class="no"  x="308" y="252" width="132" height="20"/><text class="dash" x="374" y="266" text-anchor="middle">-</text>
+  <rect class="no"  x="448" y="252" width="132" height="20"/><text class="dash" x="514" y="266" text-anchor="middle">-</text>
+  <rect class="yes" x="588" y="252" width="118" height="20"/><text class="cl" x="596" y="266">one row per file</text>
+
+  <path class="sp" d="M14 280 H706"/>
+
+  <text class="qs" x="14" y="300">Which half of the directory made this column?</text>
+  <rect class="no" x="308" y="286" width="132" height="20"/><text class="dash" x="374" y="300" text-anchor="middle">-</text>
+  <rect class="no" x="448" y="286" width="132" height="20"/><text class="dash" x="514" y="300" text-anchor="middle">-</text>
+  <rect class="no" x="588" y="286" width="118" height="20"/><text class="dash" x="647" y="300" text-anchor="middle">-</text>
+
+  <text class="qs" x="14" y="322">Which version of this body is installed?</text>
+  <rect class="no" x="308" y="308" width="132" height="20"/><text class="dash" x="374" y="322" text-anchor="middle">-</text>
+  <rect class="no" x="448" y="308" width="132" height="20"/><text class="dash" x="514" y="322" text-anchor="middle">-</text>
+  <rect class="no" x="588" y="308" width="118" height="20"/><text class="dash" x="647" y="322" text-anchor="middle">-</text>
+
+  <text class="note" x="14" y="346">Read off the two committed expectations of the shipped mixed directory, which its own test.sh diffs a real run against: tested.</text>
+  <text class="note" x="14" y="362">No column here is a superset of another. The dump keeps no description, the test filters COMMENT ON out; the snapshot opens with its mark.</text>
+  <text class="note" x="14" y="378">The history's seventeen columns hold no body, so both questions are answered only by a comment written inside the body itself.</text>
+</svg>

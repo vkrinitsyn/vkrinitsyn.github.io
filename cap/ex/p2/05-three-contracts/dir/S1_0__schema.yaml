@@ -1,0 +1,28 @@
+# S: compared with the database on every run. Editing it is how it is used.
+# It names tc.touch(), which the P file of this same version created.
+database:
+  - schema:
+    schemaName: tc
+    tables:
+      - table:
+          tableName: job
+          description: one row per job
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(60)
+            - column:
+                name: changed_at
+                type: timestamp
+          triggers:
+            - trigger:
+                name: tc_job_touch
+                event: before update
+                when: for each row
+                proc: tc.touch()

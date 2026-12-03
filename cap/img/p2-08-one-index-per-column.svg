@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Seven indexes on one table, the sort that picks one per column, and the five the snapshot keeps</title>
+  <desc id="de">Three panels. On the left, the seven indexes a single table carries, each with
+    the columns it covers and whether it is unique: a primary key on id, a plain index on
+    region, a composite unique index over code and region, a single-column unique index on
+    region, a unique constraint's backing index on tag, a partial index on state, and a hash
+    index on touched_at. Two of the seven are greyed out, because the snapshot keeps neither: a
+    primary key's index is written as the column's primaryKey instead, and region's plain index
+    loses to a unique one on the same column. The middle panel is the sort, three keys in order:
+    unique first, then the fewest columns, then by name. On the right, the one index each column
+    ends up carrying in the file. The composite's name appears beside code and not beside
+    region, which is the half-missing name the drawing exists to show.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ix   { font-size: 9.6px; font-weight: 600; }
+    .col  { font-size: 10.5px; font-weight: 650; }
+    .sub  { font-size: 8.4px; fill: var(--ink2); }
+    .gone { font-size: 8.4px; fill: var(--ink3); }
+    .key  { font-size: 10px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .row  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .dead { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3; }
+    .keep { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .sortbox { fill: none; stroke: var(--accent2); stroke-width: 1.2; }
+    .uq   { fill: var(--accent); }
+    .pl   { fill: var(--rest); }
+    .ln   { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="26">SEVEN INDEXES ON ONE TABLE</text>
+  <text class="hd" x="316" y="26">THE SORT</text>
+  <text class="hd" x="704" y="26" text-anchor="end">WHAT THE FILE KEEPS, ONE PER COLUMN</text>
+
+  <rect class="dead" x="16" y="38"  width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="51" style="fill:var(--ink3)">everything_pkey</text>
+  <text class="gone" x="24" y="60">on id, unique - not written as an index at all</text>
+  <rect class="uq" x="272" y="44" width="18" height="6"/>
+
+  <rect class="dead" x="16" y="68"  width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="81" style="fill:var(--ink3)">everything_region_ix</text>
+  <text class="gone" x="24" y="90">on region, plain btree - loses to a unique one</text>
+  <rect class="pl" x="272" y="74" width="18" height="6"/>
+
+  <rect class="row" x="16" y="98"  width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="111">everything_code_region_uq</text>
+  <text class="sub" x="24" y="120">on code and region, unique, two columns</text>
+  <rect class="uq" x="272" y="104" width="18" height="6"/>
+
+  <rect class="row" x="16" y="128" width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="141">everything_region_uq</text>
+  <text class="sub" x="24" y="150">on region, unique, one column</text>
+  <rect class="uq" x="272" y="134" width="18" height="6"/>
+
+  <rect class="row" x="16" y="158" width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="171">everything_tag_key</text>
+  <text class="sub" x="24" y="180">on tag, a unique constraint's backing index</text>
+  <rect class="uq" x="272" y="164" width="18" height="6"/>
+
+  <rect class="row" x="16" y="188" width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="201">everything_state_ix</text>
+  <text class="sub" x="24" y="210">on state, WHERE state &lt;&gt; 'done'</text>
+  <rect class="pl" x="272" y="194" width="18" height="6"/>
+
+  <rect class="row" x="16" y="218" width="282" height="26" rx="2"/>
+  <text class="ix mono" x="24" y="231">everything_touched_at_ix</text>
+  <text class="sub" x="24" y="240">on touched_at, USING hash</text>
+  <rect class="pl" x="272" y="224" width="18" height="6"/>
+
+  <text class="note" x="16" y="262">Filled mark: unique. Dashed row: the snapshot keeps neither.</text>
+
+  <rect class="sortbox" x="316" y="38" width="126" height="78" rx="3"/>
+  <text class="key" x="326" y="56">1. unique first</text>
+  <text class="key" x="326" y="74">2. fewest columns</text>
+  <text class="key" x="326" y="92">3. then by name</text>
+  <text class="sub" x="326" y="108">the first one wins the column</text>
+
+  <path class="ln" d="M298 141 H314" marker-end="url(#ar)"/>
+  <path class="ln" d="M442 77 H460" marker-end="url(#ar)"/>
+
+  <path class="sp" d="M474 34 V72 M474 120 V252"/>
+
+  <rect class="row" x="480" y="38"  width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="51">id</text>
+  <text class="sub" x="488" y="60">no index key - <tspan class="mono">primaryKey: true</tspan> carries it</text>
+
+  <rect class="keep" x="480" y="68"  width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="81">code</text>
+  <text class="sub" x="488" y="90"><tspan class="mono">everything_code_region_uq</tspan>, unique</text>
+
+  <rect class="keep" x="480" y="98"  width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="111">region</text>
+  <text class="sub" x="488" y="120"><tspan class="mono">everything_region_uq</tspan>, unique</text>
+
+  <rect class="keep" x="480" y="128" width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="141">tag</text>
+  <text class="sub" x="488" y="150"><tspan class="mono">everything_tag_key</tspan>, the name PostgreSQL chose</text>
+
+  <rect class="keep" x="480" y="158" width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="171">state</text>
+  <text class="sub" x="488" y="180"><tspan class="mono">everything_state_ix</tspan>, its WHERE gone</text>
+
+  <rect class="keep" x="480" y="188" width="224" height="26" rx="2"/>
+  <text class="col" x="488" y="201">touched_at</text>
+  <text class="sub" x="488" y="210"><tspan class="mono">everything_touched_at_ix</tspan>, <tspan class="mono">using: hash</tspan></text>
+
+  <path class="sp" d="M480 81 H466 V111 H480" style="stroke:var(--warn)"/>
+  <text class="sub" x="480" y="234" style="fill:var(--warn)">The composite is named beside code and not beside region.</text>
+  <text class="sub" x="480" y="246" style="fill:var(--warn)">Its other half is the one the sort gave away.</text>
+
+  <text class="note" x="360" y="288" text-anchor="middle">Two of the seven are not in the file, so <tspan class="mono">sge diff</tspan> never judges them. Only the five boxed on the right are compared.</text>
+  <text class="note" x="360" y="304" text-anchor="middle">A live test asserts the composite, the unique one and the absent primary-key index. The partial and the hash cases are derived from the code.</text>
+</svg>

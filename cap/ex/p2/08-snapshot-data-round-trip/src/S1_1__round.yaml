@@ -1,0 +1,24 @@
+# 08-snapshot-data-round-trip, stage 1: the declaration the first database is
+# built from. Two tables, the child carrying the foreign key, because --etl
+# orders a load by the count of a declaration's own foreign-key columns and the
+# parent has to load first.
+#
+# NO data_file key here. This file is the input; the point of the directory is
+# what sge writes in the data_file key of the schema file it dumps in stage 2.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: customer
+          description: the parent, loaded first
+          columns:
+            - column: {name: id, type: int4, constraint: {primaryKey: true, nullable: false}}
+            - column: {name: name, type: varchar(80), constraint: {nullable: false}}
+      - table:
+          tableName: order_line
+          description: the child, one foreign-key column
+          columns:
+            - column: {name: id, type: int4, constraint: {primaryKey: true, nullable: false}}
+            - column: {name: customer_id, type: int4, constraint: {nullable: false, foreignKey: {references: app.customer(id)}}}
+            - column: {name: qty, type: int4, defaultValue: "1"}

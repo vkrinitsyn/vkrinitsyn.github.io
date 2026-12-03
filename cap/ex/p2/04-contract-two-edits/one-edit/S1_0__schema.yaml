@@ -1,0 +1,26 @@
+# 04-contract-two-edits, the one-edit source set: the declaration still names
+# the column the versioned script drops.
+#
+# This is the half that looks sufficient, and it is the half the article warns
+# about. old_col is declared here. V2_0__contract.sql, beside it, drops it. Run
+# the directory twice and the column is back, because an S file is compared
+# against the catalogue on every run while a recorded V is not run again.
+database:
+  - schema:
+    schemaName: ct
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: old_col
+                type: varchar(20)
+            - column:
+                name: new_col
+                type: varchar(20)

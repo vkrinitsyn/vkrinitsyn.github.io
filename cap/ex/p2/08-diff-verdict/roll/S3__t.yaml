@@ -1,0 +1,22 @@
+# Lifted verbatim from sge/e2e/roll/S3__t.yaml - the schema files step D1 of
+# sge/e2e/run.sh rolls across a three-node YT Cluster and a standalone
+# PostgreSQL, snapshotting after each, and then compares with `sge diff`.
+# That workflow runs on every push, every pull request and daily
+# (sge/.github/workflows/e2e.yml). Nothing below this line is changed.
+database:
+  - schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(10)
+            - column:
+                name: note
+                type: text

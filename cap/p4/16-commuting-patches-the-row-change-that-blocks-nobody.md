@@ -38,7 +38,7 @@ permalink: /cap/4/16-commuting-patches-the-row-change-that-blocks-nobody/
 > any data is compared, and two writers changing the same `jsonb` document.
 >
 > The chapter is **theory with a reference implementation**, not a tour of an
-> API. Chapter 4.17 is the document surface built on it; chapter 2.09 is the
+> API. Chapter 4.17 is the document surface built on it; chapter 2.08 is the
 > schema side; chapter 1.23's `diff_data` is the row-level cousin and is a
 > different problem - it reconciles two databases after the fact, where this
 > one keeps two writers from needing to be reconciled at all.

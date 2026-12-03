@@ -1,0 +1,21 @@
+# The second edit: the declaration has stopped naming `audit`, so nothing asks
+# for it any more. Absence means unchanged, so this edit does not drop the
+# table either - it only stops the recreation. The drop is the script's job,
+# and at a version that has not run.
+database:
+  - schema:
+    schemaName: rt
+    tables:
+      - table:
+          tableName: account
+          description: one row per account
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(120)

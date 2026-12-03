@@ -1,0 +1,45 @@
+source: postgres.16
+database:
+  - schema:
+    schemaName: app
+    owner: app_owner
+    tables:
+      - table:
+          tableName: orders
+          sql: WITH (fillfactor = 70)
+          constraint: CHECK (total >= 0)
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: placed
+                type: timestamptz
+                defaultValue: now()
+            - column:
+                name: total
+                type: numeric(12,2)
+                defaultValue: "0"
+            - column:
+                name: tags
+                type: jsonb
+                index:
+                  name: orders_tags
+            - column:
+                name: customer
+                type: varchar(80)
+                sql: COLLATE "C"
+                constraint:
+                  foreignKey:
+                    references: app.customers
+                    sql: ON DELETE CASCADE
+          triggers:
+            - trigger:
+                name: orders_audit
+                event: after insert
+                when: for each row
+                proc: app.audit()
+          grant:
+            - all: app_rw

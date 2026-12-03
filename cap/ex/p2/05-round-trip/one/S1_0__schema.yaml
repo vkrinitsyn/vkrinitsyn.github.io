@@ -1,0 +1,20 @@
+# The declaration as the team wrote it: email is a column, and nothing is said
+# about its nullability. `nullable` defaults to true, so this file declares a
+# nullable column whether its author meant to or not.
+database:
+  - schema:
+    schemaName: rt
+    tables:
+      - table:
+          tableName: account
+          description: one row per account
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(120)

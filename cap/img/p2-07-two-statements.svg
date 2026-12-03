@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One CSV header with a key column and one without, each becoming a different statement</title>
+  <desc id="de">One question decides between two code paths: is any name in the CSV header a
+    primary-key column of the table? On the left, a header carrying id and code becomes an
+    upsert - INSERT with ON CONFLICT, where DO UPDATE SET is the force and clean form and
+    apply emits DO NOTHING with no assignment list, and the assignments cover the non-key
+    columns of the header only. On the right, a header with no key column becomes an insert
+    guarded by a comparison on every column the header carries, which is why a row somebody
+    edited is inserted beside the old one rather than over it, and the key is left to
+    PostgreSQL. A band across both paths carries the setval to coalesce of max of the key and
+    zero: it hangs below the file rather than below a row, running once after the rows and
+    only if one loaded, and it belongs to both paths because the key columns are read from the
+    table and not from the header. A last band names the sources of the column list - the
+    header alone - and of the keys and nullability, the catalogue and the declaration, with
+    the sharp edge: a NOT NULL column with no default that the header leaves out is absent
+    from the INSERT and PostgreSQL refuses the statement.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .q    { font-size: 12.5px; font-weight: 650; }
+    .yn   { font-size: 10.5px; font-weight: 700; fill: var(--accent); letter-spacing: .06em; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .key  { font-size: 10px; font-weight: 700; fill: var(--accent);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .box  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.75; }
+    .dsh  { fill: var(--panel); stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .warnt{ font-size: 10.5px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect class="pan" x="134" y="12" width="452" height="34"/>
+  <text class="q" x="360" y="34" text-anchor="middle">Is any name in the header a primary-key column of the table?</text>
+  <path class="fl" d="M230 46 L182 74" marker-end="url(#ai)"/>
+  <path class="fl" d="M490 46 L538 74" marker-end="url(#ai)"/>
+  <text class="yn" x="196" y="64">YES</text>
+  <text class="yn" x="508" y="64">NO</text>
+
+  <!-- ===== left: a key in the header ===== -->
+  <text class="hd" x="14" y="92">A KEY IN THE HEADER: AN UPSERT, ROW BY ROW</text>
+  <rect class="acc" x="14" y="100" width="336" height="26"/>
+  <text class="key"  x="24" y="117">id,code</text>
+  <text class="mn"   x="70" y="117">,name,note</text>
+  <text class="note" x="236" y="117">the key, in the header</text>
+
+  <rect class="box" x="14" y="134" width="336" height="74"/>
+  <text class="mn" x="24" y="152">INSERT INTO app.items (id, code, name, note)</text>
+  <text class="mn" x="24" y="167">  VALUES (1, 'A', 'O''Brien', '')</text>
+  <text class="mn" x="24" y="182">  ON CONFLICT (id, code)</text>
+  <text class="mn" x="24" y="197">  DO UPDATE SET name='O''Brien', note=''</text>
+
+  <text class="note" x="14" y="276">DO UPDATE SET is the force and clean form; apply emits</text>
+  <text class="note" x="14" y="290">DO NOTHING and no assignment list - the one place the</text>
+  <text class="note" x="14" y="304">rule enters. The assignments cover non-key columns only.</text>
+
+  <!-- ===== right: no key in the header ===== -->
+  <text class="hd" x="370" y="92">NO KEY IN THE HEADER: A GUARDED INSERT</text>
+  <rect class="acc" x="370" y="100" width="336" height="26"/>
+  <text class="mn"   x="380" y="117">test</text>
+  <text class="note" x="430" y="117">no name here is a key column</text>
+
+  <rect class="box" x="370" y="134" width="336" height="74"/>
+  <text class="mn" x="380" y="152">INSERT INTO t (test) SELECT '4444'</text>
+  <text class="mn" x="380" y="167">  WHERE (SELECT COUNT(*) FROM t</text>
+  <text class="mn" x="380" y="182">         WHERE test='4444') = 0</text>
+  <text class="mn" x="380" y="197">-- the key is PostgreSQL's to generate</text>
+
+  <text class="note" x="370" y="276">The guard is a full-row comparison: every column the</text>
+  <text class="note" x="370" y="290">header carries has to match, so a row somebody edited</text>
+  <text class="note" x="370" y="304">is inserted beside the old one rather than over it.</text>
+
+  <!-- ===== the sequence, below the file and on both paths ===== -->
+  <rect class="dsh" x="14" y="218" width="692" height="42"/>
+  <text class="mn"   x="24" y="236">setval(seq, coalesce(max(pk), 0))</text>
+  <text class="note" x="236" y="236">below the file, not below a row: once after the rows, and only if one loaded</text>
+  <text class="note" x="24"  y="251">On both paths - the key columns are read from the table and its declaration, never from the header.</text>
+
+  <!-- ===== the column list, spanning ===== -->
+  <rect class="pan" x="14" y="312" width="692" height="44"/>
+  <text class="hd" x="24" y="329">THE COLUMN LIST, AND WHAT DECIDES WHAT</text>
+  <text class="mn" x="24"  y="348">header -&gt; the column list, and nothing else</text>
+  <text class="mn" x="330" y="348">catalogue + declaration -&gt; the keys, and nullability</text>
+
+  <rect class="wbx" x="14" y="360" width="692" height="24"/>
+  <text class="warnt" x="24" y="376">A NOT NULL column with no default that the header leaves out is absent from the INSERT, and PostgreSQL refuses it.</text>
+</svg>

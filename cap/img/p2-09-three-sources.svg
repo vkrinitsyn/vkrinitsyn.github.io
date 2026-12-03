@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three source keys, one precedence, and the line below which provenance stops</title>
+  <desc id="de">Three inlets on the left, numbered in the fixed order the first found wins:
+    source_zip, the file on the origin, the same everywhere by its md5 checked by the receiver;
+    source_git, each node's own clone, the same everywhere by the commit the origin resolved;
+    source_dir, the origin's folder, the same everywhere by its md5. All three converge on one
+    box, source_dir as the run sees it. Below that box a heavy rule, and under the rule the
+    seven things that read a directory on disk and cannot tell where it came from: the loader's
+    file list, the filters, the version parsing, the checksums, the history rows, the directory
+    psql is handed, and the plan. No arrow crosses back up through the rule. Off to the side the
+    single asymmetry: a zip set beside git is refused on one node with SGE-E601, while in a
+    cluster the worker takes the zip and leaves git out.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .key  { font-size: 12px; font-weight: 650; }
+    .ord  { font-size: 11px; font-weight: 700; fill: var(--accent); }
+    .inb  { font-size: 10.5px; fill: var(--ink2); }
+    .box  { font-size: 12px; font-weight: 650; }
+    .cons { font-size: 11px; fill: var(--ink); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .warnt{ font-size: 10.5px; fill: var(--warn); font-weight: 600; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .one  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .arr  { stroke: var(--accent2); stroke-width: 1.4; fill: none; }
+    .heavy{ stroke: var(--ink); stroke-width: 3; fill: none; }
+    .down { stroke: var(--accent2); stroke-width: 1.4; fill: none; }
+    .dash { stroke: var(--ink3); stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent2)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="20">THREE INLETS, FIRST FOUND WINS</text>
+  <text class="hd" x="446" y="20">WHAT THE RUN HAS</text>
+
+  <rect class="pan" x="14" y="30"  width="300" height="44" rx="4"/>
+  <rect class="pan" x="14" y="86"  width="300" height="44" rx="4"/>
+  <rect class="pan" x="14" y="142" width="300" height="44" rx="4"/>
+
+  <text class="ord" x="26" y="49">1</text>
+  <text class="key mono" x="40" y="49">source_zip</text>
+  <text class="inb" x="40" y="65">the file on the origin - its md5, checked by the receiver</text>
+
+  <text class="ord" x="26" y="105">2</text>
+  <text class="key mono" x="40" y="105">source_git</text>
+  <text class="inb" x="40" y="121">each node clones it - the commit the origin resolved</text>
+
+  <text class="ord" x="26" y="161">3</text>
+  <text class="key mono" x="40" y="161">source_dir</text>
+  <text class="inb" x="40" y="177">the origin's folder, zipped there - its md5</text>
+
+  <path class="arr" d="M314 52 H360 Q374 52 374 66 V98" marker-end="url(#a1)"/>
+  <path class="arr" d="M314 108 H374" marker-end="url(#a1)"/>
+  <path class="arr" d="M314 164 H360 Q374 164 374 150 V118" marker-end="url(#a1)"/>
+
+  <rect class="one" x="446" y="86" width="258" height="46" rx="4"/>
+  <text class="box mono" x="575" y="105" text-anchor="middle">source_dir</text>
+  <text class="inb" x="575" y="122" text-anchor="middle">a directory on disk, as the run sees it</text>
+  <path class="arr" d="M374 108 H440" marker-end="url(#a1)"/>
+
+  <rect class="wbx" x="14" y="198" width="300" height="40" rx="4"/>
+  <text class="warnt" x="26" y="214">a zip set beside git</text>
+  <text class="inb" x="26" y="229">one node: refused, SGE-E601 &#183; a cluster: the zip, git left out</text>
+
+  <path class="down" d="M575 132 V186" marker-end="url(#a1)"/>
+  <path class="heavy" d="M330 198 H704"/>
+  <text class="note" x="704" y="192" text-anchor="end">below here nothing can tell which inlet it was</text>
+
+  <text class="hd" x="330" y="222">EVERYTHING DOWNSTREAM READS THE DIRECTORY</text>
+
+  <rect class="pan" x="330" y="232" width="178" height="26" rx="3"/>
+  <rect class="pan" x="516" y="232" width="188" height="26" rx="3"/>
+  <rect class="pan" x="330" y="264" width="178" height="26" rx="3"/>
+  <rect class="pan" x="516" y="264" width="188" height="26" rx="3"/>
+  <rect class="pan" x="330" y="296" width="178" height="26" rx="3"/>
+  <rect class="pan" x="516" y="296" width="188" height="26" rx="3"/>
+  <rect class="pan" x="330" y="328" width="178" height="24" rx="3"/>
+
+  <text class="cons" x="340" y="249">the loader's file list</text>
+  <text class="cons" x="526" y="249">the filters</text>
+  <text class="cons" x="340" y="281">the version parsing</text>
+  <text class="cons" x="526" y="281">the checksums</text>
+  <text class="cons" x="340" y="313">the history rows</text>
+  <text class="cons mono" x="526" y="313">the directory psql is handed</text>
+  <text class="cons" x="340" y="344">the plan</text>
+
+  <path class="dash" d="M300 250 H322 M300 282 H322 M300 314 H322"/>
+  <text class="note" x="14" y="256">A source cannot alter</text>
+  <text class="note" x="14" y="270">which scripts run,</text>
+  <text class="note" x="14" y="284">nor how they are</text>
+  <text class="note" x="14" y="298">recorded. No arrow</text>
+  <text class="note" x="14" y="312">crosses back up.</text>
+</svg>

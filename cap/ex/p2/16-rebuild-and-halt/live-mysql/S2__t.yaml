@@ -1,0 +1,29 @@
+# The second schema of a_change_is_made_in_place_and_a_refusal_runs_nothing, as the test's
+# two `replace` calls produce it, with `source: mysql.8.0` added as in S1.
+#
+# Four edits: `name` widened to varchar(80) and made NOT NULL, `active`'s default changed
+# from 1 to 0, and `note` added. The test asserts these go in as ONE statement.
+source: mysql.8.0
+database:
+  - schemaName: sg_change
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int auto_increment
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(80)
+                constraint:
+                  nullable: false
+            - column:
+                name: active
+                type: tinyint(1)
+                defaultValue: "0"
+            - column:
+                name: note
+                type: text

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A driver layer against three engine clients, with the schema above both</title>
+  <desc id="de">Two columns. On the left, a script passes through one JDBC driver layer before
+    it reaches any of many engines, drawn as a row of unnamed circles because how many and
+    which is the vendor's claim: the script is reinterpreted on the way. On the right, one
+    YAML schema declaration sits above three engines only, PostgreSQL, MySQL and SQLite,
+    with a conversion arrow down to each, and each engine is reached by its own client -
+    psql, mysql, sqlite3 - handed the script unaltered, so the client's own syntax works.
+    Under the right column, the two things the trade costs: the client must be installed
+    beside the binary, and the two newer binaries leave out the config file, the data files,
+    compare, digest and the git and zip script sources.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 10px; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .box  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .drv  { fill: var(--accent2); }
+    .yml  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .card { fill: var(--panel); stroke: var(--accent); stroke-width: 1.25; }
+    .eng  { fill: none; stroke: var(--ink3); stroke-width: 1.5; }
+    .cost { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.1; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .inw  { font-size: 11.5px; font-weight: 650; fill: var(--onaccent2); }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .arg  { stroke: var(--ink3); stroke-width: 1.6; fill: none; }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">MANY ENGINES, ONE DRIVER LAYER</text>
+  <text class="hd" x="372" y="24">THREE ENGINES, EACH WITH ITS OWN CLIENT</text>
+
+  <rect class="pan" x="16" y="34" width="332" height="216" rx="6"/>
+  <rect class="box" x="98" y="44" width="168" height="30" rx="4"/>
+  <text class="nm" x="182" y="64" text-anchor="middle">a .sql script</text>
+  <path class="arg" d="M182 74 V88" marker-end="url(#ak)"/>
+  <rect class="drv" x="32" y="92" width="300" height="34" rx="4"/>
+  <text class="inw" x="182" y="114" text-anchor="middle">one JDBC driver layer</text>
+  <text class="dt" x="182" y="146" text-anchor="middle">the script is reinterpreted on the way</text>
+  <path class="arg" d="M182 154 V170" marker-end="url(#ak)"/>
+  <circle class="eng" cx="48"  cy="190" r="10"/>
+  <circle class="eng" cx="82"  cy="190" r="10"/>
+  <circle class="eng" cx="116" cy="190" r="10"/>
+  <circle class="eng" cx="150" cy="190" r="10"/>
+  <circle class="eng" cx="184" cy="190" r="10"/>
+  <circle class="eng" cx="218" cy="190" r="10"/>
+  <circle class="eng" cx="252" cy="190" r="10"/>
+  <circle class="eng" cx="286" cy="190" r="10"/>
+  <circle class="eng" cx="320" cy="190" r="10"/>
+  <text class="dt"  x="182" y="220" text-anchor="middle">many - and this is the longer list</text>
+  <text class="stw" x="182" y="238" text-anchor="middle">EXTERNAL - THE VENDOR'S CLAIM, UNDATED</text>
+
+  <rect class="pan" x="372" y="34" width="332" height="216" rx="6"/>
+  <rect class="yml" x="388" y="44" width="300" height="30" rx="4"/>
+  <text class="nm" x="538" y="64" text-anchor="middle">one YAML schema declaration</text>
+  <path class="arr" d="M440 74 V88" marker-end="url(#ab)"/>
+  <path class="arr" d="M538 74 V88" marker-end="url(#ab)"/>
+  <path class="arr" d="M636 74 V88" marker-end="url(#ab)"/>
+  <rect class="card" x="392" y="92" width="96" height="74" rx="4"/>
+  <rect class="card" x="490" y="92" width="96" height="74" rx="4"/>
+  <rect class="card" x="588" y="92" width="96" height="74" rx="4"/>
+  <text class="nm"   x="440" y="114" text-anchor="middle">PostgreSQL</text>
+  <text class="nm"   x="538" y="114" text-anchor="middle">MySQL</text>
+  <text class="nm"   x="636" y="114" text-anchor="middle">SQLite</text>
+  <text class="dt"   x="440" y="132" text-anchor="middle">converted on apply</text>
+  <text class="dt"   x="538" y="132" text-anchor="middle">converted on apply</text>
+  <text class="dt"   x="636" y="132" text-anchor="middle">converted on apply</text>
+  <text class="mono" x="440" y="156" text-anchor="middle">psql</text>
+  <text class="mono" x="538" y="156" text-anchor="middle">mysql</text>
+  <text class="mono" x="636" y="156" text-anchor="middle">sqlite3</text>
+  <path class="arr" d="M440 182 V170" marker-end="url(#ab)"/>
+  <path class="arr" d="M538 182 V170" marker-end="url(#ab)"/>
+  <path class="arr" d="M636 182 V170" marker-end="url(#ab)"/>
+  <rect class="box" x="388" y="186" width="300" height="34" rx="4"/>
+  <text class="nm" x="538" y="207" text-anchor="middle">a .sql script, handed over unaltered</text>
+  <text class="st" x="538" y="238" text-anchor="middle">TESTED - ALL THREE, IN ONE END-TO-END RUN</text>
+
+  <text class="note" x="16" y="272">How many engines, and which, is the vendor's own</text>
+  <text class="note" x="16" y="286">claim: nothing here names them and nothing dates</text>
+  <text class="note" x="16" y="300">the table. What the pass-through buys is the</text>
+  <text class="note" x="16" y="314">client's own syntax, not reinterpreted - and that</text>
+  <text class="note" x="16" y="328">it is worth the narrower list is ASSERTED.</text>
+
+  <text class="hd" x="372" y="268">WHAT THE TRADE COSTS</text>
+  <rect class="cost" x="372" y="276" width="332" height="42" rx="4"/>
+  <text class="dt" x="384" y="294">psql must be installed beside the binary; the image</text>
+  <text class="dt" x="384" y="310">carries it, and deliberately not sqlite3 or mariadb-client</text>
+  <rect class="cost" x="372" y="324" width="332" height="56" rx="4"/>
+  <text class="dt" x="384" y="342">the two newer binaries leave out sge's config file, its</text>
+  <text class="dt" x="384" y="358">data files, compare, digest, and the git and zip script</text>
+  <text class="dt" x="384" y="374">sources</text>
+</svg>

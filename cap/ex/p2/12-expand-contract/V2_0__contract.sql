@@ -1,0 +1,30 @@
+-- Roll 3 of 3: CONTRACT. Drop the old column, once nothing reads it.
+--
+-- Backward compatible by now, and only by now: the column is genuinely unused,
+-- because roll 2 was the code deploy and the application has been reading
+-- courier_ref with a fallback, then without one, for as long as it took to be
+-- sure. That sureness is not a database fact. sge cannot make the
+-- classification, and says so in those words: whether a column is still read
+-- is a fact about application code.
+--
+-- Three things about this one statement:
+--
+-- 1. It must be an explicit versioned script. A declarative YAML schema cannot
+--    express a drop at all - see S1_1__orders.yaml.
+--
+-- 2. Until it has rolled everywhere, the schema gate holds ec_orders out of
+--    reconciliation's comparison on the nodes that are out of step, which is
+--    the gate working as intended rather than a problem to route around. It
+--    clears itself once the last node has run this.
+--
+-- 3. A table that has had a column dropped keeps it in its descriptor -
+--    pg_attribute's attisdropped, the name rewritten as
+--    "........pg.dropped.N........". The replication trigger used to send that
+--    name, every member's INSERT named it, and the statement failed with a
+--    syntax error on every node, for good. Fixed in yt_cluster.c, deb
+--    1.18.84. UPDATE and DELETE send only the changed and key columns, so the
+--    three statement shapes failed differently and have to be checked
+--    separately after the drop: that is what three-rolls.sh does at the end,
+--    and what 32_schema_change.sh asserts in its S8.
+
+alter table ec_orders drop column courier;

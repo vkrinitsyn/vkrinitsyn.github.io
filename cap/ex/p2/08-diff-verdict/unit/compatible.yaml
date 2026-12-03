@@ -1,0 +1,57 @@
+# sge-mark: {"version":"1.2"}
+# The snapshot AFTER a migration whose every change the rules call compatible.
+#
+# Everything below the first line is lifted verbatim from sge/src/
+# dbm_rollout_test.rs, the const COMPATIBLE, with the `database:` key the
+# test's own snap() helper puts in front of it. Its doc comment reads "every
+# change the rules call compatible, at once", and against before.yaml that is:
+#
+#   t.name       varchar(50) -> varchar(80)   a type widened
+#   t.name                                    a non-unique index added
+#   t.code                                    a default added
+#   t.num        int4 -> int8                 a type widened
+#   t.note                                    a column added, nullable
+#   t.state                                   a column added NOT NULL WITH a
+#                                             default - which is why it is the
+#                                             compatible side of that rule
+#   t.tag                                     a column added, and a UNIQUE
+#                                             index on it - unique on a column
+#                                             that was not there before
+#   t                                         its description changed
+#   app.nn                                    a table added, with a NOT NULL
+#                                             column - a new table's columns
+#                                             are not "added" columns
+#   fresh                                     a schema added, with no tables
+database:
+- schemaName: app
+  owner: o
+  tables:
+  - table:
+      tableName: t
+      description: the orders, and more
+      columns:
+      - column: {name: id, type: serial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: name, type: varchar(80), index: {name: t_name_ix}}
+      - column: {name: code, type: varchar(20), defaultValue: "'c'::character varying", index: {name: t_code_ix}}
+      - column: {name: num, type: int8}
+      - column: {name: ref, type: int4}
+      - column: {name: note, type: text}
+      - column: {name: state, type: text, defaultValue: "'new'::text", constraint: {nullable: false}}
+      - column: {name: tag, type: text, index: {name: t_tag_uq, unique: true}}
+  - table:
+      tableName: k
+      columns:
+      - column: {name: a, type: int4, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: b, type: text}
+  - table:
+      tableName: nn
+      columns:
+      - column: {name: z, type: int4, constraint: {nullable: false}}
+- schemaName: old
+  tables:
+  - table:
+      tableName: x
+      columns:
+      - column: {name: "y", type: text}
+- schemaName: fresh
+  tables: []

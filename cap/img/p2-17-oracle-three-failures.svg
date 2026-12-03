@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" width="720" height="406"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A writer's log beside the nodes' rows, with lost, phantom and foreign each marked</title>
+  <desc id="de">Five origins, one per row group. Each group has two strips over the same twelve
+    sequence positions: the upper strip is what the writer's client was told - OK, ERR, NOC or
+    UNK - and the lower strip is the rows the nodes hold, present or absent. The first origin is
+    the clean case, with an UNK at sequence 11 that landed and is not judged. The second was told
+    OK for every write and is missing sequence 7: lost. The third was told ERR at sequence 5 and
+    the row is there anyway: phantom; its NOC at sequence 9 is correctly absent. The fourth holds
+    a sequence 99 that no writer ever sent, in a thirteenth column with no cell above it:
+    foreign. The fifth has no writer at all and holds two rows: foreign again. Underneath all
+    three faults runs one wide band saying that every node holds the same rows, so the cross-node
+    digest passes - and passes first, before the judge is called. Every fault survives that
+    agreement untouched, because none of them is a disagreement between nodes.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .sq   { font-size: 9px; fill: var(--ink3); }
+    .og   { font-size: 10.5px; font-weight: 650; }
+    .lb   { font-size: 9px; fill: var(--ink2); }
+    .cl   { font-size: 7.5px; font-weight: 700; fill: var(--ink2); }
+    .cw   { font-size: 7.5px; font-weight: 700; fill: var(--onaccent); }
+    .ft   { font-size: 10px; font-weight: 700; fill: var(--warn); letter-spacing: .04em; }
+    .fn   { font-size: 9px; fill: var(--ink2); }
+    .gn   { font-size: 9px; fill: var(--ink3); }
+    .bnd  { font-size: 10px; font-weight: 650; fill: var(--onaccent); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .noti { font-size: 10px; fill: var(--ink2); }
+    .ok_  { fill: var(--accent); }
+    .er   { fill: var(--warn); }
+    .nc   { fill: var(--warnbg); stroke: var(--rule); stroke-width: 1; }
+    .un   { fill: var(--rest); }
+    .hv   { fill: var(--ok); }
+    .ha   { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 2; }
+    .fx   { fill: none; stroke: var(--warn); stroke-width: 1.6; }
+    .band { fill: var(--ok); }
+  </style>
+
+  <text class="hd" x="16" y="30">THE WRITERS' OWN LOGS, AND THE ROWS THE NODES HOLD</text>
+  <rect class="ok_" x="16"  y="48" width="14" height="10"/><text class="lb" x="34"  y="57">OK</text>
+  <rect class="er"  x="54"  y="48" width="14" height="10"/><text class="lb" x="72"  y="57">ERR</text>
+  <rect class="nc"  x="96.5" y="48.5" width="13" height="9"/><text class="lb" x="114" y="57">NOC</text>
+  <rect class="un"  x="140" y="48" width="14" height="10"/><text class="lb" x="158" y="57">UNK</text>
+  <rect class="hv"  x="196" y="48" width="14" height="10"/><text class="lb" x="214" y="57">a row the nodes hold</text>
+  <rect class="ha"  x="306.5" y="48.5" width="13" height="9"/><text class="lb" x="324" y="57">no such row</text>
+
+  <text class="sq" x="16"  y="80">seq</text>
+  <text class="sq" x="163" y="80" text-anchor="middle">1</text>
+  <text class="sq" x="193" y="80" text-anchor="middle">2</text>
+  <text class="sq" x="223" y="80" text-anchor="middle">3</text>
+  <text class="sq" x="253" y="80" text-anchor="middle">4</text>
+  <text class="sq" x="283" y="80" text-anchor="middle">5</text>
+  <text class="sq" x="313" y="80" text-anchor="middle">6</text>
+  <text class="sq" x="343" y="80" text-anchor="middle">7</text>
+  <text class="sq" x="373" y="80" text-anchor="middle">8</text>
+  <text class="sq" x="403" y="80" text-anchor="middle">9</text>
+  <text class="sq" x="433" y="80" text-anchor="middle">10</text>
+  <text class="sq" x="463" y="80" text-anchor="middle">11</text>
+  <text class="sq" x="493" y="80" text-anchor="middle">12</text>
+  <text class="sq" x="533" y="80" text-anchor="middle">99</text>
+
+  <path class="ok_" d="M150 86h26v16h-26z M180 86h26v16h-26z M210 86h26v16h-26z M240 86h26v16h-26z M270 86h26v16h-26z M300 86h26v16h-26z M330 86h26v16h-26z M360 86h26v16h-26z M390 86h26v16h-26z M420 86h26v16h-26z M480 86h26v16h-26z M150 134h26v16h-26z M180 134h26v16h-26z M210 134h26v16h-26z M240 134h26v16h-26z M270 134h26v16h-26z M300 134h26v16h-26z M330 134h26v16h-26z M360 134h26v16h-26z M390 134h26v16h-26z M420 134h26v16h-26z M450 134h26v16h-26z M480 134h26v16h-26z M150 182h26v16h-26z M180 182h26v16h-26z M210 182h26v16h-26z M240 182h26v16h-26z M300 182h26v16h-26z M330 182h26v16h-26z M360 182h26v16h-26z M420 182h26v16h-26z M450 182h26v16h-26z M480 182h26v16h-26z M150 230h26v16h-26z M180 230h26v16h-26z M210 230h26v16h-26z M240 230h26v16h-26z M270 230h26v16h-26z M300 230h26v16h-26z M330 230h26v16h-26z M360 230h26v16h-26z M390 230h26v16h-26z M420 230h26v16h-26z M450 230h26v16h-26z M480 230h26v16h-26z"/>
+  <path class="hv" d="M150 106h26v16h-26z M180 106h26v16h-26z M210 106h26v16h-26z M240 106h26v16h-26z M270 106h26v16h-26z M300 106h26v16h-26z M330 106h26v16h-26z M360 106h26v16h-26z M390 106h26v16h-26z M420 106h26v16h-26z M450 106h26v16h-26z M480 106h26v16h-26z M150 154h26v16h-26z M180 154h26v16h-26z M210 154h26v16h-26z M240 154h26v16h-26z M270 154h26v16h-26z M300 154h26v16h-26z M360 154h26v16h-26z M390 154h26v16h-26z M420 154h26v16h-26z M450 154h26v16h-26z M480 154h26v16h-26z M150 202h26v16h-26z M180 202h26v16h-26z M210 202h26v16h-26z M240 202h26v16h-26z M270 202h26v16h-26z M300 202h26v16h-26z M330 202h26v16h-26z M360 202h26v16h-26z M420 202h26v16h-26z M450 202h26v16h-26z M480 202h26v16h-26z M150 250h26v16h-26z M180 250h26v16h-26z M210 250h26v16h-26z M240 250h26v16h-26z M270 250h26v16h-26z M300 250h26v16h-26z M330 250h26v16h-26z M360 250h26v16h-26z M390 250h26v16h-26z M420 250h26v16h-26z M450 250h26v16h-26z M480 250h26v16h-26z M520 250h26v16h-26z M150 298h26v16h-26z M180 298h26v16h-26z"/>
+  <path class="ha" d="M330.5 154.5h25v15h-25z M390.5 202.5h25v15h-25z M520.5 230.5h25v15h-25z M150.5 278.5h355v15h-355z"/>
+  <rect class="un" x="450" y="86" width="26" height="16"/>
+  <text class="cl" x="463" y="97" text-anchor="middle">UNK</text>
+  <rect class="er" x="270" y="182" width="26" height="16"/>
+  <text class="cw" x="283" y="193" text-anchor="middle">ERR</text>
+  <rect class="nc" x="390.5" y="182.5" width="25" height="15"/>
+  <text class="cl" x="403" y="193" text-anchor="middle">NOC</text>
+  <path class="fx" d="M327.5 131.5h31v41h-31z M267.5 179.5h31v41h-31z M517.5 227.5h31v41h-31z M147.5 295.5h61v21h-61z"/>
+
+  <text class="og mono" x="16" y="98">1111...</text>
+  <text class="lb" x="144" y="98" text-anchor="end">told</text>
+  <text class="lb" x="144" y="118" text-anchor="end">held</text>
+  <text class="gn" x="560" y="98">UNK at 11: not judged -</text>
+  <text class="gn" x="560" y="110">either outcome is correct,</text>
+  <text class="gn" x="560" y="122">if every node agrees. It landed.</text>
+
+  <text class="og mono" x="16" y="146">2222...</text>
+  <text class="lb" x="144" y="146" text-anchor="end">told</text>
+  <text class="lb" x="144" y="166" text-anchor="end">held</text>
+  <text class="ft" x="560" y="148">LOST</text>
+  <text class="fn" x="560" y="160">told OK at 7, and missing</text>
+
+  <text class="og mono" x="16" y="194">3333...</text>
+  <text class="lb" x="144" y="194" text-anchor="end">told</text>
+  <text class="lb" x="144" y="214" text-anchor="end">held</text>
+  <text class="ft" x="560" y="196">PHANTOM</text>
+  <text class="fn" x="560" y="208">told ERR at 5, there anyway</text>
+  <text class="gn" x="560" y="220">NOC at 9: correctly absent</text>
+
+  <text class="og mono" x="16" y="242">4444...</text>
+  <text class="lb" x="144" y="242" text-anchor="end">told</text>
+  <text class="lb" x="144" y="262" text-anchor="end">held</text>
+  <text class="ft" x="560" y="244">FOREIGN</text>
+  <text class="fn" x="560" y="256">a seq no writer sent</text>
+
+  <text class="og mono" x="16" y="290">5555...</text>
+  <text class="lb" x="144" y="290" text-anchor="end">told</text>
+  <text class="lb" x="144" y="310" text-anchor="end">held</text>
+  <text class="lb" x="328" y="290" text-anchor="middle">no writer at all</text>
+  <text class="ft" x="560" y="292">FOREIGN</text>
+  <text class="fn" x="560" y="304">an origin no writer has</text>
+
+  <rect class="band" x="150" y="326" width="396" height="22"/>
+  <text class="bnd" x="348" y="341" text-anchor="middle">every node holds the same rows - the digest passes</text>
+  <text class="note" x="16" y="364">50_compare.sh adds both tables' digests across every node before the judge is called, so here the cross-node comparison is green by construction.</text>
+  <text class="noti" x="16" y="378">Every one of the four faults survives that agreement untouched: none of them is a disagreement between nodes. verify.py exited 4.</text>
+  <text class="note" x="16" y="392">Four writers, twelve writes each, one fault per writer - the fixture of ex/p2/17-writer-oracle, run, with the product's own verify.py as the judge.</text>
+</svg>

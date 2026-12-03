@@ -1,0 +1,35 @@
+# The snapshot AFTER a migration whose every change the rules refuse, at once.
+#
+# NO MARK on purpose, and it is lifted that way: each_incompatible_change_is_a
+# _line calls snap("", INCOMPATIBLE), and asserts r.from == None. So the diff
+# file this one produces has no `from:` and no `to:` key at all - a snapshot
+# of a database with no sge history, or one sge's history could not be read
+# for, still compares.
+#
+# Everything below is lifted verbatim from sge/src/dbm_rollout_test.rs, the
+# const INCOMPATIBLE, with the `database:` key the test's snap() helper puts
+# in front of it. Against before.yaml it is ten refusals, nine of them named
+# in the test and the tenth counted:
+#
+#   schema old dropped
+#   app.k dropped
+#   t.code dropped - a rename is a drop and an add, and t.kode is the add
+#   t.name varchar(50) -> varchar(20), not a widening
+#   t.name made NOT NULL
+#   t.must added NOT NULL without a default
+#   t.num the primary key changed - and made NOT NULL, the tenth line
+#   t.ref given a foreign key, on a column there before
+#   t_name_uq, a unique index on columns there before
+database:
+- schemaName: app
+  owner: o
+  tables:
+  - table:
+      tableName: t
+      columns:
+      - column: {name: id, type: serial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: name, type: varchar(20), constraint: {nullable: false}, index: {name: t_name_uq, unique: true}}
+      - column: {name: kode, type: varchar(20), index: {name: t_code_ix}}
+      - column: {name: num, type: int4, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: ref, type: int4, constraint: {nullable: true, foreignKey: {references: app.k(a)}}}
+      - column: {name: must, type: int4, constraint: {nullable: false}}

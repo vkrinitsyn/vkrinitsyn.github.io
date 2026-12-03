@@ -1,0 +1,12 @@
+# An S file means the declarative YAML schema here, and has done since about
+# 2018 - years before Flyway gave the same letter to an SQL snapshot. The filter
+# claiming S accepts only a .yaml name, which is what makes the collision
+# harmless: see S2__snapshot.sql beside this file.
+database:
+  - schemaName: app
+    tables:
+      - table:
+          tableName: users
+          columns:
+            - column: { name: id, type: serial, constraint: { primaryKey: true } }
+            - column: { name: email, type: varchar(255) }

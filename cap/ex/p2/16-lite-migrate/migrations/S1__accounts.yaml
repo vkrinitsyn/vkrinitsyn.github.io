@@ -1,0 +1,32 @@
+# Verbatim from the schema written by yt-core's test
+# a_migration_deploys_the_clusters_schema_and_syncs_its_tables
+# (yt-cluster-lite/yt-core/src/turso.rs).
+#
+# It is the cluster's schema, which is to say PostgreSQL's: no `source`, so the mapping
+# reads it as postgres and converts it for this node's engine. Two tables on purpose -
+# `accounts` has a primary key and is synced, `notes` has none and is reported and not
+# synced.
+database:
+  - schemaName: s_app
+    tables:
+      - table:
+          tableName: accounts
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(80)
+            - column:
+                name: at
+                type: timestamptz
+                defaultValue: now()
+      - table:
+          tableName: notes
+          columns:
+            - column:
+                name: line
+                type: text

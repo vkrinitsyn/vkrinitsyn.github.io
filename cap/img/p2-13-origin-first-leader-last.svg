@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412"
+     role="img" aria-labelledby="t2 d2">
+  <title id="t2">Two unscaled timelines of executed_on, with the order drawn as two separate assertions</title>
+  <desc id="d2">Two horizontal timelines, neither carrying a scale. On the upper one the
+    origin's marker is leftmost, two followers sit between, and the leader's marker is
+    rightmost; each marker is labelled with its node and with its row reaching yt:done. Two
+    brackets are drawn rather than one arrow: a bracket above runs from the origin rightwards
+    over every other marker and reads that the origin's timestamp is at or before every other
+    node's, and a bracket below runs from the leader leftwards over every other marker and
+    reads that every node's timestamp is at or before the leader's. They are separate because
+    the test makes two independent comparisons. On the lower timeline the origin is the
+    leader, so the leader's marker is leftmost and the roll starts there; a note says the
+    change has been proven on no follower at the moment that leader takes its DDL locks. A
+    closing band says the next node is chosen at each move, so a leader change mid-roll puts
+    the new leader last if it has not applied yet, and that neither timeline has a scale
+    because no per-node duration is published anywhere.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9px; fill: var(--ink2); }
+    .grp  { font-size: 12.5px; font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11px; font-weight: 600; fill: var(--ink); }
+    .out  { font-size: 11px; font-weight: 600; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .nod  { font-size: 10.5px; font-weight: 650; fill: var(--ink); }
+    .ax   { stroke: var(--rest); stroke-width: 2.5; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .brk  { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .brk2 { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .lbl  { font-size: 10.5px; font-weight: 650; fill: var(--accent); }
+    .lbl2 { font-size: 10.5px; font-weight: 650; fill: var(--warn); }
+    .dotO { fill: var(--accent); }
+    .dotF { fill: var(--ink2); }
+    .dotL { fill: var(--warn); }
+    .mk   { fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse"><path class="mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="hd" x="24" y="20">CASE 1 - THE ORIGIN IS A FOLLOWER: TWO ASSERTIONS, NOT ONE</text>
+
+  <text class="lbl" x="360" y="42" text-anchor="middle">assertion 1: the origin is at or before every other node</text>
+  <path class="brk" d="M84 60 V50 H636 V60"/>
+
+  <path class="ax" marker-end="url(#ah)" d="M44 112 H676"/>
+  <text class="note" x="676" y="100" text-anchor="end">executed_on, later to the right - no scale</text>
+
+  <circle class="dotO" cx="84"  cy="112" r="6"/>
+  <circle class="dotF" cx="244" cy="112" r="5"/>
+  <circle class="dotF" cx="404" cy="112" r="5"/>
+  <circle class="dotL" cx="636" cy="112" r="6"/>
+  <text class="nod" x="84"  y="132" text-anchor="middle">node A - origin</text>
+  <text class="nod" x="244" y="132" text-anchor="middle">node B</text>
+  <text class="nod" x="404" y="132" text-anchor="middle">node C</text>
+  <text class="nod" x="636" y="132" text-anchor="middle">node D - leader</text>
+  <text class="mono" x="84"  y="146" text-anchor="middle">yt:done</text>
+  <text class="mono" x="244" y="146" text-anchor="middle">yt:done</text>
+  <text class="mono" x="404" y="146" text-anchor="middle">yt:done</text>
+  <text class="mono" x="636" y="146" text-anchor="middle">yt:done</text>
+
+  <path class="brk2" d="M636 160 V170 H64 V160"/>
+  <text class="lbl2" x="360" y="186" text-anchor="middle">assertion 2: every node is at or before the leader</text>
+  <text class="note" x="360" y="202" text-anchor="middle">Two brackets, because the nightly reads each node's executed_on out of its own row and compares twice.</text>
+
+  <path class="sp" d="M24 216 H696"/>
+
+  <text class="hd" x="24" y="240">CASE 2 - THE ORIGIN IS THE LEADER: THE ROLL STARTS THERE</text>
+
+  <path class="ax" marker-end="url(#ah)" d="M44 290 H676"/>
+  <circle class="dotL" cx="84"  cy="290" r="6"/>
+  <circle class="dotF" cx="264" cy="290" r="5"/>
+  <circle class="dotF" cx="444" cy="290" r="5"/>
+  <circle class="dotF" cx="624" cy="290" r="5"/>
+  <text class="nod" x="84"  y="272" text-anchor="middle">leader - and origin</text>
+  <text class="nod" x="264" y="310" text-anchor="middle">node B</text>
+  <text class="nod" x="444" y="310" text-anchor="middle">node C</text>
+  <text class="nod" x="624" y="310" text-anchor="middle">node D</text>
+  <text class="note" x="84" y="258" text-anchor="middle">first, not last</text>
+  <text class="note" x="264" y="324" text-anchor="middle">the reason for the usual order does not apply here:</text>
+  <text class="note" x="264" y="338" text-anchor="middle">the change has been proven on no follower yet.</text>
+
+  <path class="sp" d="M24 348 H696 M696 348 V404 M696 404 H24 M24 404 V348"/>
+  <text class="inb"  x="36" y="366">The next node is chosen at each move, not queued in advance.</text>
+  <text class="note" x="36" y="382">A leader change mid-roll puts the new leader last if it has not applied yet.</text>
+  <text class="note" x="36" y="396">Neither timeline has a scale: no source publishes a per-node duration.</text>
+</svg>

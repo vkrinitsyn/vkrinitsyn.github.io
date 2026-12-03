@@ -1,0 +1,52 @@
+# SG-E033 - a table names a template nothing in the document defines.
+#
+# This is the repository's own sample as it stood until 2026-11-19, and the
+# defect is not invented: schema_guard/tests/example_template.yaml's `orders`
+# named `audit_template` while the file defined only `base_table`, so the one
+# worked template sample in either repository did not parse. The crate's
+# README prints the same declaration and links the file, at a path the
+# repository does not have (`test/example_template.yaml`; the directory is
+# `tests/`).
+#
+#   SG-E033 Table public.orders references template 'audit_template' which
+#   does not exist
+#
+# (the message template is schema_guard/locales/schema.yml, key
+# schema.no_template.)
+#
+# Two things to notice. The refusal names the SECOND template of the list -
+# `public.base_table` resolves, `audit_template` does not, and the loop
+# collects them all before merging any, so the first good reference buys
+# nothing. And `users`, which is correct, never gets created either: the
+# refusal fails the parse of the whole document.
+#
+# S1_0__e033-fixed.yaml beside this file is the same declaration with the
+# second template defined, which is the shape the repository carries now.
+
+database:
+  - schema:
+    schemaName: tmplx
+    tables:
+      - table:
+          tableName: base_table
+          template: true
+          columns:
+            - column: { name: id, type: serial, constraint: { primaryKey: true } }
+            - column: { name: created_at, type: timestamp, defaultValue: now() }
+            - column: { name: updated_at, type: timestamp }
+          grant:
+            - all: app_user
+
+      - table:
+          tableName: users
+          template: [base_table]
+          columns:
+            - column: { name: email, type: varchar(255) }
+            - column: { name: name, type: varchar(100) }
+
+      # audit_template is named and never defined: this is the refusal
+      - table:
+          tableName: orders
+          template: [tmplx.base_table, audit_template]
+          columns:
+            - column: { name: total, type: "numeric(10,2)" }

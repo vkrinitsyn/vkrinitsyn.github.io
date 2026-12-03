@@ -27,10 +27,12 @@ permalink: /cap/2/14-checking-state-and-recovering-a-halted-roll/
 ## A node answers for itself, and for nothing else
 
 Every node will answer about a roll. Over gRPC it reports its own part and
-whether its worker holds one; from SQL, `yt_info('E')`'s `sge` row says `off`,
-`idle`, `rolling <db> version <v>: <n> of <m> nodes` on the node whose worker
-holds it, or `halted`; and `sge info` returns one node's deployment status as
-JSON. That is **shipped**, and the idle state **tested**.
+whether its worker holds one; from SQL, `yt_info('E')`'s `sge` row takes one of
+five values - `off`, `idle`, `rolling <db> version <v>: <n> of <m> nodes` on the
+node whose worker holds it, `halted <db> version <v>: <n> node(s) failed` after a
+halt, and `checking <kind> of <db>: <n> of <m> nodes answered` while a check row
+runs; and `sge info` returns one node's deployment status as JSON. That is
+**shipped**, and `off` and `idle` **tested**.
 
 What no node has is another node's rows. Each node's `sge_history` holds that
 node's part only: the local worker writes a row whose `target` names the node,
@@ -63,6 +65,15 @@ Six values of `msg` are the whole vocabulary, and they are **shipped**:
 | `yt:failed <reason>` | applied and failed - the roll is halted. On an operator's row: refused |
 | `yt:failed halted <node>: <reason>` | no target: the roll is halted, whoever failed |
 | `yt:abandoned` | given up by an operator: no node finishes this version |
+
+<figure>
+<img src="/cap/img/p2-14-five-states-six-words.svg" alt="the six words a roll's row can say, with the five values of the sge row beside them">
+<figcaption><b>Figure 2.14.1.</b>
+The six values of `msg` as the states of one row, with arrows for who writes each
+transition - the local worker, the cluster worker, or the operator by hand - and
+the five values of `yt_info('E')`'s `sge` row ranged beside them as the
+continuous reading of the same roll.</figcaption>
+</figure>
 
 The hard reading is a `yt:pending` row that does not change, because two cases
 look identical from SQL. If a run is going there is nothing to do and no deadline
@@ -134,9 +145,9 @@ tables. It covers what `sge snapshot` shows - tables and columns, their defaults
 keys and owners - so a table existing on one node alone is a difference. What it
 does not cover is the catalog's whole middle: `NOT NULL`, foreign keys, unique
 and check constraints, indexes, triggers, functions, views, sequences, grants and
-policies. That limit is chapter 09's at length. The unpublished `sge` 2.6.0
-narrows it, its snapshot writing each column's index, and that is **built, not
-published**.
+policies. That limit is chapter 09's at length. `sge` 2.6.0 narrows it, its
+snapshot writing each column's index, and that is **shipped**, published
+2026-12-02.
 
 **A dump** is `pg_dump --schema-only --no-subscriptions` of each node's own
 database, minus the same cluster tables and the checks' own view and sequences.
@@ -151,6 +162,15 @@ waiting for a lock.
 So none of the three answers "the nodes agree". A matching plan speaks about what
 a migration would do, a matching snapshot about columns, defaults, keys and
 owners. Only the dump speaks about the schema, and even it has exclusions.
+
+<figure>
+<img src="/cap/img/p2-14-three-instruments.svg" alt="a plan, a snapshot and a dump as three regions over the objects a hand-made change can hide in">
+<figcaption><b>Figure 2.14.2.</b>
+What each instrument reaches. A snapshot holds tables, columns, defaults, keys
+and owners; a dump adds indexes, constraints, `NOT NULL`, triggers, functions,
+views, sequences, grants and policies; and a plan is not a deeper region at all
+but a different question, asked of the statements a roll would run.</figcaption>
+</figure>
 
 *Example: `ex/p2/14-three-depths/`.*
 
@@ -184,6 +204,16 @@ distinct plans is two texts to read rather than seven, and the difference betwee
 groups is the reader's `diff -u`. The view is deliberately inert: replaced in
 place, and never a reason a roll or a check stops.
 
+<figure>
+<img src="/cap/img/p2-14-groups-fan-in.svg" alt="seven nodes' texts grouped into two, with the reference chosen and two nodes in no group at all">
+<figcaption><b>Figure 2.14.3.</b>
+What the groups view saves a reviewer, and what it quietly leaves out: seven
+nodes become two texts to read, the reference is the md5 most of them hold, the
+difference between groups is the reader's own `diff -u` - and the nodes that gave
+no answer have no md5, so they appear in the per-node table and in no
+group.</figcaption>
+</figure>
+
 *Example: `ex/p2/14-groups/`.*
 
 ## No answer is never the same, and a difference stops nothing
@@ -192,7 +222,10 @@ Silence is a result with its own name. A node that does not answer within 30
 seconds is recorded as `no answer`, never as `same`, and the row names it in its
 own clause; a check that hangs ends as failed after 10 minutes. The first is
 **tested**, by stopping a node and asserting both the row text and the `no
-answer` state in the check table.
+answer` state in the check table. A dump's prerequisites end the same way rather
+than in a verdict: the `pg_dump` on every node, the login that can read every
+table and the 10 seconds of patience for a lock are conditions of an answer, so
+a busy node is a `failed` entry.
 
 A check is refused outright while a roll is running, halted or left pending,
 because the nodes differ by design then - and the refusal is on record, as
@@ -222,9 +255,12 @@ constraint, and a uniqueness violation against rows already there. It is worth
 having because the cluster material offers no taxonomy at all - and it is
 **asserted**, pre-cluster, with two of the three appearing in no test, no error
 code and no sample row in any source here. Its lock remedies do not survive the
-move either, which the concessions below take up; the uniqueness case does -
-repair the rows by hand once, then write the data-fix script against a restored
-copy so the next environment does not meet it.
+move. Killing the blocking backend or restarting the application fast are sound
+where one process dies rather than the service; here the application is
+`ytserv`, a node's `ytserv` is its membership, and the only kill the sources
+document ends the roll. The uniqueness case does carry over - repair the rows by
+hand once, then write the data-fix script against a restored copy so the next
+environment does not meet it.
 
 What the code bounds is narrower. SchemaGuard's `with_ddl_retry` wraps each
 `ALTER TABLE` it generates for a declared table in a `DO` block: `lock_timeout`
@@ -247,6 +283,15 @@ a second roll started meanwhile is refused and that the operator's row reads
 halted - then stops the failed node altogether and asserts the leader still has
 not been reached and still knows the roll is halted (**tested**). The halt
 outlives the node that caused it, which makes it a lock rather than a message.
+
+<figure>
+<img src="/cap/img/p2-14-halt-outlives-its-node.svg" alt="a serial roll halting, with the halted row on every node and the leader never reached">
+<figcaption><b>Figure 2.14.4.</b>
+Why a halt is a lock rather than a message: the failing node's row says why, the
+operator's row and a row on every other node say
+`yt:failed halted <node>: <reason>` with no target of their own, and the leader
+has no row at all - so taking the failed node away changes nothing.</figcaption>
+</figure>
 
 ## The two ways out, and the case that only looks like a halt
 
@@ -307,7 +352,8 @@ deleting its row would make it run again - which is forbidden. That much is
 exercises a repeatable re-deployed across a cluster to put a body back. The edit
 also restores a *file*, not an installed body - nothing records which function
 body a node is running, which is why the author marks a body with its version and
-ticket in a comment (**asserted**).
+ticket in a comment (**asserted**). A node whose function was hand-patched reads
+as matching at every depth except the dump.
 
 The three never made are the invariants for anyone working unattended. Never
 mark a row `yt:done` that did not apply, because the history is the only record
@@ -346,6 +392,16 @@ same columns and the same primary key, each side reading its live schema with
 SchemaGuard's own loader and diffing with `diff-doc-rs` against the leader's
 document as the reference. Chapter 01 has the argument for it, and the
 three-valued verdict with it. This is how to read it.
+
+<figure>
+<img src="/cap/img/p2-14-two-signals.svg" alt="the continuous schema gate against the on-demand check row, on one timeline">
+<figcaption><b>Figure 2.14.5.</b>
+One timeline, two instruments. The gate runs before every reconciliation round,
+judges one table against the leader's document and holds that table out of row
+comparison; a check row runs once when asked, compares every node and holds back
+nothing - and during a roll it is refused outright, which leaves the gate the
+only one of the two still speaking.</figcaption>
+</figure>
 
 `yt_info('W')` lists the tables with a discrepancy and names the differing
 column; `yt_schema_diff('<schema.table>')` returns a SchemaGuard fragment - the
@@ -392,57 +448,23 @@ rather than JSON to parse.
 
 *Example: `ex/p2/14-gate-vs-check/`.*
 
-## Where the argument fails
+## What these instruments cannot settle
 
-Nine places, listed here because an operator who recognises their own situation
-in one of them should know it before trusting a green check or starting a
-recovery.
-
-**Equal text is not an equal schema, in either direction.** Secrets are masked to
+Equal text is not an equal schema, in either direction. Secrets are masked to
 `'***'`, a snapshot sees no index, constraint or `NOT NULL`, and a plan digest
 drops its zero-count lines. In the other direction two nodes can hold one schema
 and produce different text, which is why the normalisation exists - and the
 normalisation is itself a list that could be incomplete.
 
-**The reference is whatever most nodes hold,** the origin breaking a tie. No
-source discusses a drift that reached a majority, where the instrument would name
-the correct nodes as the different ones. That reading is **derived** here.
+None of this orders a migration against in-flight DML. That absence is chapter
+01's, and it bounds everything here: a check compares shapes, never the position
+of a change in the cluster's own order.
 
-**The evidence is twenty checks deep, on one node,** and a CI checking on every
-merge closes that window quickly. No source says how quickly, or what to export
-first.
-
-**A check holds nothing back,** and a dump's prerequisites fail quietly: that
-`pg_dump` on every node, a login that can read every table, 10 seconds of
-patience for a lock. A busy node is a `failed` entry, not a verdict.
-
-**None of this orders a migration against in-flight DML.** That absence is
-chapter 01's, and it bounds everything here: a check compares shapes, never the
-position of a change in the cluster's own order.
-
-**The halt taxonomy is one article, and mostly unexercised.** Two of its three
-causes appear in no test, no error string and no sample row in any source read
-here, and the one worked halt is a refusal rather than contention.
-
-**The lock remedy does not carry over.** Killing the blocking backend or
-restarting the application fast are sound where one process dies rather than the
-service. Here the application is `ytserv`, a node's `ytserv` is its membership,
-and the only kill the sources document ends the roll; nothing says what a restart
-does to a roll in flight, or how to find the blocking backend on another node.
-
-**`with_ddl_retry` is off by default and covers one script type** - the `ALTER`
-statements SchemaGuard generates for a declared table. Nothing retries a lock for
-a `V` or `P` script.
-
-**The endorsed edit restores a file, not a body.** A node whose function was
-hand-patched reads as matching at every depth except `pg_dump`.
-
-And no source gives the cost of any of this: not how long a `yt:plan`,
-`yt:snapshot` or `yt:dump` takes, not how large the kept texts are, not what an
-N-node check costs. The only figures here are the limits themselves - 30 seconds
-to no answer, 10 minutes to a failed check, 15 seconds for a leader to pick a row
-up, 60 seconds for a node that cannot write its row, 10 seconds of lock patience,
-100 DDL attempts at one second - and a limit is not a measurement.
+Nor is any of it measured. The figures in this chapter are limits rather than
+observations - 30 seconds to no answer, 10 minutes to a failed check, 15 seconds
+for a leader to pick a row up, 60 seconds for a node that cannot write its row,
+10 seconds of lock patience, 100 DDL attempts at one second - and a limit is not
+a measurement.
 
 ## What follows
 
@@ -454,18 +476,20 @@ a large part of that account: every claim here about a halt and its repair rests
 on one nightly script and the procedure it exercises - **tested**, and neither
 measured nor reported from the field. Three questions leave rather than stay.
 Restricting a rollout to part of a cluster, checking that nodes and versions are
-compatible against the verdict `sge diff` now returns, and what to do when they
-are not - a roll refused as incompatible, or forced all at once with writes
-paused - belong to the two chapters reserved for the rollout change request,
-where almost every line is still **design**.
+compatible against the verdict `sge diff` returns at 2.6.0 - **shipped** - and
+what to do when they are not, a roll refused as incompatible or forced all at
+once with writes paused, belong to the two chapters reserved for the rollout
+change request, where almost every line is still **design**.
 
 ## Examples
 
-Six directories belong to this chapter and none is written yet: step 3 builds
-them, and each needs a multi-node cluster to produce any output. `ex/README.md`
-defines the classes. The tool's own sixteen example directories are
-single-database and none compares anything across a cluster, so these derive from
-the two topology scripts.
+Five are **verified**, each citing the assertion behind it: what one node will
+say about a roll and what six say side by side, a check row end to end with its
+verdict grammar, five differences staged one node at a time past all three
+instruments so the negative results show too, the groups view as a reviewer's
+instrument, and a halt read from every node with each exit taken in turn. The
+sixth, the continuous gate against the on-demand check row over one drift, is
+**illustrative**. `ex/README.md` defines the classes.
 
 - `ex/p2/14-node-answers/` - the per-node read on six nodes side by side, and the
   one answer none of them gives.
@@ -504,16 +528,16 @@ Project material:
   the nightly - the halt and its exits (W4, W15 to W17), the checks and their
   refusals (W18 to W22), the row-count groups and the named outlier (W24), the
   dump finding an index and a changed function on one node (W25), the refusals
-  around a halted roll (W27). `86_schema_block.sh`, five assertions on the gate,
-  the fifth being that an undrifted table beside the drifted one is not held.
+  around a halted roll (W27). `86_schema_block.sh`, six assertions on the gate,
+  the third being that an undrifted table beside the drifted one is not held.
 - `schema_guard/src/table.rs`, `src/lib.rs` and `agent.md` - `MigrationOptions`,
   every field defaulting to false; `with_size_cut`; `with_ddl_retry`'s `DO`
   block, 100 attempts at `lock_timeout = '1000ms'`.
 - `sge/src/dbm_log.rs`, `deploy` and the unit test pinning all three checksum
-  outcomes; `src/dbm_digest.rs` for the plan's read-only questions at 10 s and
-  60 s; `src/main.rs` for the six subcommands, `src/i18n/en_clc.yaml` for what
-  `diff` compares. `sge/version.md` line 1 is 2.6.0, unpublished, where the
-  snapshot's indexes and `diff` are built; `sge/README.md` for the snapshot
+  outcomes; `src/dbm_digest.rs` for the plan's read-only questions at 10 s and 60
+  s; `src/main.rs` for the six subcommands, `src/i18n/en_clc.yaml` for what
+  `diff` compares. `sge/version.md` line 1 is 2.6.0, published 2026-12-02, where
+  the snapshot's indexes and `diff` are built; `sge/README.md` for the snapshot
   restriction notice.
 - `cap/p4old/`, the author's own article series - design position and worked
   single-database practice, not measurement: article 04 for the halt taxonomy, 03

@@ -1,0 +1,5 @@
+id,t_null,t_notnull,n
+1,,x,
+2,NULL,NULL,NULL
+3,\NULL,\NULL,
+4,\\NULL,\\NULL,7

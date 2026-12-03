@@ -1,0 +1,22 @@
+-- Roll 1 of 3: EXPAND. Add the new column alongside the old one.
+--
+-- Category (1) of sge_worker.md section 6, backward compatible: old code runs
+-- unchanged against the new schema. Nullable, no default, no constraint, no
+-- backfill. State that classification before the roll starts - it is the
+-- invariant for an agent working unattended (section 9, item 4), and nothing
+-- on the plan-review-apply path records it for you.
+--
+-- What this roll is NOT: a rename. `alter table ec_orders rename column
+-- courier to courier_ref` would break the nodes that have not migrated (the
+-- column they are asked about no longer exists) and equally the ones that have
+-- (their writes name something their peers refuse). Both halves wrong at once,
+-- so no deployment order rescues it. A rename is expand and contract with a
+-- copy in the middle. It is never a rename.
+--
+-- Note what the new column costs during the window even so: once a node has
+-- it, an INSERT there names it - NULL and all - and a member without it
+-- refuses the statement, so the write fails. That is ex/p2/12-mixed-window/.
+-- A nullable column is backward compatible for READING and still fails writes
+-- from the nodes that are ahead.
+
+alter table ec_orders add column courier_ref bigint;

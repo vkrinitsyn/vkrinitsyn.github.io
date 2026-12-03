@@ -1,0 +1,45 @@
+# The declared schema after the expand roll, and the reason the contract step
+# cannot be one of these files.
+#
+# SchemaGuard's YAML only ADDS and AMENDS. Under the cluster's `sg_migration`
+# options a missing column is added, an existing one is left alone except for a
+# size extension or a compatible promotion, and a NOT NULL the YAML does not
+# have is dropped. There is no key in this format that says "drop a column",
+# and DELETING `courier` from the file below drops nothing: the column simply
+# stops being declared, and the node keeps it.
+#
+# So the contract step is always an explicit versioned script - V3_0 here - and
+# that is not a style preference. It is the only way to express a drop.
+#
+# The format is SchemaGuard's own, as sge/examples/sql-and-yaml/S1_0__schema.yaml
+# writes it.
+
+database:
+  - schema:
+    schemaName: public
+    owner: postgres
+    tables:
+      - table:
+          tableName: ec_orders
+          description: Orders, mid expand/contract on the courier column
+          columns:
+            - column:
+                name: id
+                type: bigint
+                constraint:
+                  primaryKey: true
+                  nullable: false
+                description: Primary Key
+            - column:
+                name: v
+                type: text
+            # the old column: still declared, still read by code that has not
+            # been deployed yet. Removing this block is NOT the contract step.
+            - column:
+                name: courier
+                type: varchar(20)
+            # the new column, added by V1_0__expand.sql. Declared here so a
+            # node built from this file alone gets the post-expand shape.
+            - column:
+                name: courier_ref
+                type: bigint

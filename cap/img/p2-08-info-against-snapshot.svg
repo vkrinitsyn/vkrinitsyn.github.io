@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">info reads the history, snapshot reads the catalog, and after a hand-made change the two disagree</title>
+  <desc id="de">One database read by two instruments that go to two different places. sge info
+    reads sge's own history table over the log connection; it opens the target connection as
+    well and reads nothing from its catalog, drawn as a dashed arrow that stops short. sge
+    snapshot reads the target's catalog inside one transaction. Underneath, the same pair after
+    somebody changed the database by hand: the version info prints has not moved, while the
+    shape the snapshot prints has, and only setting the two side by side shows it. On the right,
+    greyed out and labelled design, the author's alternative: every environment's run pointed at
+    one log database, one ledger keyed by target, and a web application over it, which exists in
+    no repository.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .cmd  { font-size: 12px; font-weight: 650; }
+    .st   { font-size: 11px; font-weight: 650; }
+    .sub  { font-size: 9px; fill: var(--ink2); }
+    .lab  { font-size: 9px; fill: var(--accent); font-weight: 600; }
+    .labw { font-size: 9px; fill: var(--warn); font-weight: 600; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .box  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .store{ fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .frame{ fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 3; }
+    .ghost{ fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 3; }
+    .ln   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .dead { stroke: var(--warn); stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+    <marker id="ag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink3)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="26">TWO INSTRUMENTS, TWO PLACES</text>
+  <text class="hd" x="704" y="26" text-anchor="end">THE AUTHOR'S ALTERNATIVE</text>
+
+  <rect class="box" x="24"  y="38" width="170" height="34" rx="3"/>
+  <text class="cmd mono" x="34" y="59">sge info</text>
+  <rect class="box" x="284" y="38" width="170" height="34" rx="3"/>
+  <text class="cmd mono" x="294" y="59">sge snapshot</text>
+
+  <path class="ln"   d="M109 72 V136" marker-end="url(#ar)"/>
+  <text class="lab"  x="116" y="94">the LOG</text>
+  <text class="lab"  x="116" y="105">connection</text>
+  <path class="dead" d="M194 55 H250 V124"/>
+  <path class="dead" d="M240 128 H260" style="stroke-dasharray:none;stroke-width:2"/>
+  <text class="labw" x="204" y="94">the target, opened</text>
+  <text class="labw" x="204" y="105">and never read</text>
+  <path class="ln"   d="M400 72 V136" marker-end="url(#ar)"/>
+  <text class="lab"  x="408" y="94">one</text>
+  <text class="lab"  x="408" y="105">transaction</text>
+
+  <rect class="frame" x="16" y="136" width="454" height="66" rx="3"/>
+  <text class="hd" x="26" y="150">ONE DATABASE, AND THE LOG THAT RECORDS IT</text>
+
+  <rect class="store" x="26"  y="156" width="166" height="38" rx="2"/>
+  <text class="st"  x="36" y="172">sge's history</text>
+  <text class="sub mono" x="36" y="187">version, outcome, tag, who</text>
+
+  <rect class="store" x="284" y="156" width="178" height="38" rx="2"/>
+  <text class="st"  x="294" y="172">the catalog</text>
+  <text class="sub mono" x="294" y="187">pg_catalog, information_schema</text>
+
+  <rect class="band" x="16" y="222" width="454" height="100" rx="3"/>
+  <text class="hd" x="26" y="240">AFTER AN ALTER SOMEBODY RAN BY HAND</text>
+
+  <rect class="store" x="26"  y="248" width="166" height="56" rx="2"/>
+  <text class="sub"  x="36" y="264">what <tspan class="mono">info</tspan> prints</text>
+  <text class="st mono" x="36" y="281">version: 1.4</text>
+  <text class="sub"  x="36" y="296" style="fill:var(--ink3)">unmoved</text>
+
+  <rect class="store" x="284" y="248" width="178" height="56" rx="2"
+        style="stroke:var(--warn)"/>
+  <text class="sub"  x="294" y="264">what <tspan class="mono">snapshot</tspan> prints</text>
+  <text class="st mono" x="294" y="281" style="fill:var(--warn)">+ note_txt text</text>
+  <text class="sub"  x="294" y="296" style="fill:var(--warn)">moved</text>
+
+  <path class="dead" d="M196 276 H280"/>
+  <text class="labw" x="238" y="272" text-anchor="middle">disagree</text>
+
+  <text class="note" x="16" y="342">Only setting the two answers side by side shows the hand-made change. No command does that.</text>
+  <text class="note" x="16" y="358">The target's own catalog is opened by <tspan class="mono">info</tspan> and never read, so <tspan class="mono">info</tspan> alone cannot see it.</text>
+  <text class="note" x="16" y="374">Its own help names an <tspan class="mono">--info_format</tspan> option the tool does not define.</text>
+
+  <rect class="ghost" x="486" y="38" width="218" height="284" rx="3"/>
+  <text class="hd"  x="496" y="56" style="fill:var(--ink3)">DESIGN, NOT BUILT</text>
+
+  <rect class="ghost" x="496" y="66" width="198" height="34" rx="2"/>
+  <text class="st"  x="506" y="88" style="fill:var(--ink3)">every environment's run</text>
+  <path class="ghost" d="M595 100 V124" marker-end="url(#ag)"/>
+
+  <rect class="ghost" x="496" y="124" width="198" height="46" rx="2"/>
+  <text class="st"  x="506" y="142" style="fill:var(--ink3)">one log database</text>
+  <text class="sub" x="506" y="158" style="fill:var(--ink3)">one ledger, keyed by target</text>
+  <path class="ghost" d="M595 170 V194" marker-end="url(#ag)"/>
+
+  <rect class="ghost" x="496" y="194" width="198" height="46" rx="2"/>
+  <text class="st"  x="506" y="212" style="fill:var(--ink3)">a web application over it</text>
+  <text class="sub" x="506" y="228" style="fill:var(--ink3)">the version, across environments</text>
+
+  <text class="sub" x="496" y="262" style="fill:var(--ink3)">The ledger mechanism is shipped and is</text>
+  <text class="sub" x="496" y="276" style="fill:var(--ink3)">chapter 03's. The application exists in</text>
+  <text class="sub" x="496" y="290" style="fill:var(--ink3)">no repository: a position, not a</text>
+  <text class="sub" x="496" y="304" style="fill:var(--ink3)">measurement.</text>
+</svg>

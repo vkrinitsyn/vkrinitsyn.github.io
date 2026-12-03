@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.02 The industry standard, and what is kept - the outline
+# 2.02 Versioned, immutable, repeatable - the outline
 
 *Not book content.* Step 1 for this chapter, kept beside it and linked from
 nowhere: the sections the named sources actually support, what each one
@@ -10,381 +10,382 @@ settles and which file carries it. The stub carries the titles and the size;
 this is the reasoning under them, and the gaps are named here rather than
 discovered halfway through writing. Step 2 consumes it.
 
-Projected 25 K characters across 15 sections; the sources carry the chapter.
+Projected 29 K characters across 15 sections; the sources carry more than the
+chapter needs.
 
 ## The sections
 
-1. **The standard is four properties, not a tool**
-   Keeps the baseline's frame - an ordered set of immutable files, the history
-   kept in the target database itself, a checksum per file, promotion as
-   replay of an artifact that already ran - from
-   vkrinitsyn.github.io/yt/pillars.md pillar 18, the NOTE block and Key
-   features of sge/README.md and the hero copy of
-   dbinvent/scripts/content/sge.mjs, and now adds the author's own one-line
-   statement of what both competitors are for (tracking script execution so a
-   script is not run twice) from
-   cap/p4old/06-migrating-from-flyway-and-liquibase.md §"Разница между ФВ и
-   ЛБ"; status asserted throughout.
+1. **The file name is the whole declaration, and the scan claims the
+   directory**
+   The grammar `<type><version>__<name>.<ext>` - first byte of the base name
+   decides the type, the extension decides too (`.yaml` for S, `.sql` for
+   P/V/R), `__` ends the version, `_` becomes `.`, and the version is filled
+   out to a semver - from sge/src/dbm_files.rs (`load_dir`,
+   `FileFilter::parse_type`, `semver_parse`, test `flyway_file_names_parse`
+   [flyway]) and sge/man/en.h2m §1; the chapter's opening illustration is now
+   the author's own four-file set in
+   cap/p4old/02-pre-and-post-scripts-and-versioning.md (`P1__prepare.sql`,
+   `S1_0__schema.yaml`, `V1_0__indexes.sql`, `R1_0_1__random.sql`), the only
+   worked example anywhere that shows a patch-level version - no shipped
+   directory under sge/examples/ has one. The adoption hazard is the author's,
+   from cap/p4old/06-migrating-from-flyway-and-liquibase.md: an existing
+   directory whose files already start with P, S, V or R is claimed by the
+   scan on the first run (recursive by default, `--source_recur`), so new work
+   goes in a separate folder - with the code's sharper corrections, that an
+   `S…​.sql` or `S…​.yml` is silently invisible because S requires exactly
+   `.yaml`, and that a `.sql` name starting P/S/V/R with no `__` aborts the
+   scan outright (`files.no_version`).
 
-2. **Flyway's file names run unchanged - and where that stops**
-   Merges baseline sections 2 and 3 into the one tested compatibility claim
-   and its sharp edge: the [flyway]-tagged test flyway_file_names_parse,
-   FileFilter::parse_type and semver_parse in sge/src/dbm_files.rs
-   (V1_2__init.sql is 1.2, V3__more.sql is 3.0.0, R__view.sql is version 0
-   that no --target filters out, a sub-directory parses the same; x.y is
-   refused, a four-part version is derived to be an error), plus the
-   deliberate refusal of an SQL snapshot file - an S prefix is a YAML schema
-   and nothing else, which cap/p4old/06 states as a position ("концепция очень
-   спорная", use YAML) and the .yaml file_type on schema_deploy in
-   sge/src/dbm_files.rs enforces.
+2. **Five types, five different promises**
+   The per-type contract table - P once before the schema, S compared with the
+   live catalog and the difference applied, V once, R again whenever its file
+   changes, `after_each.sql`/`after.sql` every time and recorded nowhere -
+   from sge/src/i18n/en_clc.yaml (the `migrate` help, one line per type),
+   sge/man/en.h2m §1, sge/src/hl_table.yaml (`source_type`), and the type
+   codes the code actually writes in sge/src/lib.rs and sge/src/dbm_etl.rs.
+   New: cap/p4old/02 prints the author's own five-row table with its own
+   mutability column - «не изменяемые» files run once, «изменяемые» run again
+   when they change - which is the pre-code statement of the contract the
+   baseline said the chapter could not have (design position, not measured);
+   the article's set is corrected against the code, which also writes D and
+   loads it inside the S step (sge/src/i18n/ru_clc.yaml: «Здесь же загружаются
+   данные (D)»), and sge/examples/etl/V1__sample_ddl.sql states the V promise
+   in its own first line.
 
-3. **Liquibase's changeset chain is the part that is refused**
-   Unchanged from the baseline as the statement of the refusal - no predefined
-   linked list of changesets, no unique version or order required on a schema
-   file, one mutable YAML file per database rather than a changelog that grows
-   forever, and the declarative side diffed and merged as text - from the
-   Declarative feature list of dbinvent/scripts/content/sge.mjs, with the
-   mechanism now carried by the next section and the file itself
-   forward-referenced to ch. 04.
+3. **The order is version by version, and `--target` cuts the scan, not the
+   run**
+   Merges the baseline's sections 3 and 4. The outer loop is the sorted union
+   of every version found and inside each version P, then S, then V, then R,
+   then `after_each`, with `after.sql` after the history has committed
+   (sge/src/lib.rs `migrate_all_versions`, `deploy_pre_files`,
+   `deploy_all_schemas`, `deploy_all_files`, the `after` call placed after
+   `t.commit()`; `all_versions()` returns a `BTreeSet`, so the order is semver
+   order); the target is applied while the directory is read, per phase
+   (`--pre_deploy`, `--schema_deploy`, `--version_deploy`, `--rr_deploy`,
+   defaulting to `--target`, itself `*`), so files past it are never loaded
+   and an R at version 0 is below every target (sge/src/dbm_files.rs,
+   sge/examples/versions/test.sh at `--target=1` then `--target=2`). The order
+   can now be called intended rather than merely observed: cap/p4old/02 states
+   it as a numbered design, in a table, before the code this section reads.
 
-4. **The guard that does not exist, and the files that multiply**
-   The new why behind that refusal, entirely from
-   cap/p4old/01-parallel-backend-development.md: ADD COLUMN IF NOT EXISTS
-   exists and ALTER COLUMN ... IF EXISTS does not, so a re-runnable alteration
-   cannot be written cleanly and the attempted-create guard has to be copied
-   into every file; DROP COLUMN IF EXISTS can delete data or fail on a foreign
-   key; a task therefore gets its own file and the file count grows per ticket
-   against one declaration; and one clause only on the article's sharpest
-   observation, that two concurrent column additions in the script model
-   produce no merge conflict at all - the article's defect, with the merge
-   case itself left to ch. 06. Status: the author's own assertion and worked
-   example, nothing measured, and the article names neither Flyway nor
-   Liquibase, so none of it may be printed as a statement about either tool's
-   behaviour.
+4. **Immutable means the checksum is checked - and clearing it is the only
+   lever**
+   The identity of a script that ran is its base64-encoded MD5 in
+   `sge_history.checksum`; a P or V whose bytes differ fails the migration
+   with `--checksum` on (`default_value: "true"` in sge/src/i18n/en_clc.yaml)
+   and is passed over with `--checksum=no`, so turning the check off hides the
+   change rather than re-applying it (sge/src/dbm_log.rs `deploy`, `hash_md5`,
+   tests `a_changed_version_script_is_refused_only_with_checksum_on`
+   [checksum], `a_script_checksum_is_the_base64_md5_of_its_bytes` [md5]). New,
+   from cap/p4old/03-developing-and-deploying-code-in-the-database.md: the
+   column is also the only lever an operator has to force a re-deploy - the
+   author's own «ролбак-лайк», wiping the checksum to re-deploy a function -
+   and the lever is asymmetric, re-running an R, refusing a V or P, and under
+   `--checksum=no` skipping rather than re-running.
 
-5. **The second refusal: no UNDO, and what is rehearsed instead**
-   The undo path as the chapter's second named divergence, now on the record
-   rather than by silence:
-   cap/p4old/03-developing-and-deploying-code-in-the-database.md §"Пару слов о
-   Rollback" (a manual rollback invites a version typo that deletes
-   everything; dropping added tables and columns on production can be worse
-   than honouring backward compatibility; a rollback script needs the same
-   testing as a deploy script, including the "are we still using this"
-   judgement only production can answer; backup-deploy-restore is the thing
-   worth rehearsing, with regular pushback of production schema and data,
-   cleansed and obfuscated, off production) and cap/p4old/06 §"Сравнение с
-   процессом деплоя" (never on PROD; the scripts are written and never run; an
-   UNDO is a forward script to a believed-prior state, not a restoration; the
-   app shipped after the schema needs the column, and data written since the
-   roll would go with it). Verified still true of the code: source_type is
-   documented P/S/V/R/A with no U in sge/src/hl_table.yaml, Kind is S/V/R only
-   in sge/src/xdb.rs, and the single "rollback" in sge/README.md line 75 is a
-   transaction's.
+5. **Why code lives in the database, and what that does to versioning**
+   New section, the account the published R contract had no source for.
+   cap/p4old/03 asserts three properties of triggers and stored procedures -
+   greater throughput from running inside the database, continuously enforced
+   data consistency, and independence from backend releases - and names the
+   problem they create: procedure code now has to be versioned against each
+   particular database. That is what the R type is for, and the article's
+   answer is `CREATE OR REPLACE FUNCTION`; sge's own shipped example says the
+   same thing (sge/examples/sp/README.md, sge/examples/sp/sp_first.sql).
+   Tagged design position and worked practice, never measurement: the
+   article's two figures (cap/p4old/img/3-1.png, 3-2.png) are diagrams, and no
+   source in sge measures what in-database code costs or saves.
 
-6. **The comparison table, read honestly**
-   The ten rows of dbinvent/scripts/content/sge.mjs block #why-us2 sorted into
-   real capability differences, category differences where "No" means "not
-   that tool's job" and the one packaging fact, with two additions: the
-   schema-comparison row's competitor half from cap/p4old/06 §"Разница между
-   ФВ и ЛБ" (Flyway tracks migrated versions only; Liquibase diffs two live
-   databases and generates the migration between them; this tool writes the
-   schema to text files that can be compared in any order, edited and deployed
-   - two live databases against two texts, which ch. 09 states one-sidedly),
-   and the licensing row folded in from the baseline's own section, MIT with
-   no key, activation or expiry against "community edition only", beside the
-   honest note that the product's older examples repository still describes a
-   license check (rdbm-dbi/README.md). The table remains the vendor's own,
-   undated and naming no competitor version.
+6. **Repeatable means 'when it changed', not 'every time'**
+   An R runs when the history has no successful row for its type and version
+   or when its checksum differs, and its row is updated in place with `times =
+   times+1` rather than appended - the same decision that refuses a changed V
+   falls through for R (sge/src/dbm_log.rs `deploy`, `persist_into`;
+   sge/src/i18n/en_clc.yaml `--rr_deploy` and the R line of the migrate help).
+   The evidence improves: sge/examples/sp/ is a tested round trip -
+   `R1__sp.sql` written from sp_first.sql, migrated, overwritten from
+   sp_second.sql, migrated again, with the function's output diffed against
+   test1_result.txt and test2_result.txt - which the baseline missed, citing
+   only sge/examples/sql-and-yaml/R1_0__table.sql. Only the unrecorded `after`
+   scripts run every time.
 
-7. **Liquibase's YAML, key by key**
-   Fills the baseline's own gap that Liquibase exists in the sources as five
-   table rows: the six-row mapping of cap/p4old/06 §"Использование на
-   существующем проекте Liquibase" - databaseChangeLog to database, changeSet
-   to schema (with schemaName and owner), changes to tables, id and author
-   unused, createTable/addColumn to table, column:constraints to
-   column:constraint with foreignKey.references and foreignKey.sql - plus
-   defaultValue, description and sql as additional fields, and the article's
-   note that the YAML is validated against an internal schema so a wrong
-   indent or key fails the deploy. Every row checked against
-   schema_guard/src/schema.yaml (uri: database, uri: schema with
-   schemaName/owner/tables) and schema_guard/src/column.rs (defaultValue,
-   description, sql, constraint with foreignKey.references and .sql) and still
-   exact.
+7. **A versioned repeatable or a mutable one - and what the author must
+   guarantee**
+   New section: the choice the baseline never made. cap/p4old/03 states both
+   kinds («Дaже в R есть два варианта: версионный и обновляемый») and the rule
+   - if the function uses fields that appear in 1.1, copy the file under a new
+   name - which the order of section 3 makes mechanically true: an R carrying
+   a version runs after that version's S and V, exactly as
+   sge/examples/etl/R1__view_ddl.sql does when its view selects the column
+   sge/examples/etl/S1_0__schema.yaml declares, while a mutable R must stay
+   compatible with every database it may land on. The same article puts two
+   obligations on the author - SQL that is safe to run again, and
+   version-and-ticket comments in the function body so the code version in a
+   given database can be read back - and sge enforces neither: grep finds no
+   mention of idempotence in sge/src, sge/README.md, sge/man or sge/docs, and
+   sge/examples/sp/sp_first.sql carries the comment hint as a convention only.
 
-8. **No JVM, no JDBC: one 10 MB binary and the programs it calls instead**
-   Merges the baseline's packaging, psql and credential sections into one: a
-   musl-static sge of about 10 MB, an Alpine image of about 12 MB, the same
-   version in five forms, no JVM, no Python, no NodeJS, Linux x86-64 only
-   (sge/README.md §§Packages, Key features, the FAQ system-requirements
-   answer, pillar 30); the price of replacing JDBC, that psql must be
-   installed beside the binary, that the limitation line says Postgres only,
-   and that the image carries psql but deliberately no sqlite3 or
-   mariadb-client because their Alpine packages have unfixed HIGH CVEs
-   (sge/README.md §§Features, Limitations, Packages); and the design reason
-   that is not binary size - git is shelled out for the same reason psql is,
-   so ssh-agent, credential helpers, ~/.gitconfig, insteadOf rewrites, proxies
-   and CA bundles already work and there is no second authentication model
-   (sge/README.md §"Git as a script source", module comments of
-   sge/src/dbm_git.rs), with ch. 10 taking the sources themselves.
+8. **A schema file is not gated by its checksum**
+   The S path never consults the checksum: every run parses the YAML, compares
+   it with the loaded information schema and applies the difference, and a row
+   is written only when something changed or the deploy failed, so an S row
+   records the last time the file changed the database rather than the last
+   time it was read (sge/src/lib.rs `deploy_all_schemas`, `do_persist`, and
+   the `instance('S', …).persist(…)` that bypasses `deploy`'s gate;
+   sge/README.md §Schema files, sge/man/en.h2m §13). New: cap/p4old/03's own
+   marginal note draws the consequence the code leaves implicit - because the
+   S path has no checksum gate, an S file edited without a new version number
+   cannot be re-deployed by the lever of section 4 at all («если схема
+   меняется без номера, то ролбак уже не сделать»).
 
-9. **The migrator is a separate binary, or a failed script is the outage**
-   The "what is kept" argument the chapter previously made only as "no JVM",
-   from cap/p4old/04-from-pet-project-to-production.md §Omnitool point 2: if
-   the schema-change code lives inside the application and the application has
-   to restart, a failing script delays the restart and the delay is the
-   outage, so either the migrator has its own lifecycle or the application
-   must support two copies running - with the article's two companion points,
-   that production wants every script controlled rather than generated at
-   start-up, and that the schema-changing account is separated from the
-   account the application runs as; reinforced by cap/p4old/06 §"Правильный
-   CI/CD" items 1-3 (less downtime, credentials with schema access never in
-   the application, database then check then application then check). Status:
-   the author's assertion, no restart timing and no incident anywhere; the
-   framing that Flyway, Liquibase, Rails, Django and EF all share the
-   embedded-migrator model is the book's background - the article names none
-   of them.
+9. **What the history table records, column by column**
+   Unchanged from the baseline and still this chapter's alone under
+   p2/00_outline.md: the seventeen columns published as a declaration -
+   `source`, `target`, `source_type`, `version`, `checksum`, `script_tag`,
+   `catalog`, `executed_on`/`executed_by`, `created_on`, `ok`, `msg`,
+   `took_sec`, `times`, `size`, `id`, and `scheduled_on`, which appears in the
+   declaration and nowhere else - from sge/src/hl_table.yaml, read back out of
+   a live database in sge/examples/versions/test1_result.yaml, and
+   sge/man/en.h2m §8.
 
-10. **One tool for many databases, and a history database of its own**
-    The adoption model the chapter never argued, from
-    cap/p4old/05-microservices-devops-and-monitoring.md: migration as an
-    out-of-band tool run against many service databases rather than a library
-    compiled into each service, because the reason given is not loading every
-    microservice with deploy settings and deploy algorithms (and cap/p4old/06
-    §"Правильный CI/CD" item 4, microservice ready); the article's own
-    mechanism for it is the dedicated history database, which is shipped -
-    logdb=primary or a copy, logdb_url and the logdb_* keys, the target column
-    that identifies which database a row is about and db_target defaulting to
-    host/db_name (sge/README.md line 70, sge/src/dbm_cfg.rs, sge/src/lib.rs,
-    sge/src/hl_table.yaml) - while the article's web page for reading schema
-    versions across environments is an idea with no code behind it. Status:
-    design position asserted, the logdb keys shipped with config-parse tests,
-    the comparison of the two adoption models unmeasured.
+10. **One row per target, type and version - and a script may still arrive
+    late**
+    Merges the baseline's sections 9 and 10. The key is (`target`,
+    `source_type`, `version`) - by `source` for D files - updated in place if
+    found and inserted if not, so `times` counts runs; the already-deployed
+    set a run reads is keyed `source_type||version` where `target = $1 and
+    ok`, excluding rows whose `msg` starts `yt:`, so a failed script is
+    retried and a successful one is not (sge/src/dbm_log.rs `persist_into`,
+    `load_all`, `load_ok` behind `info`). `--db_target` is a free-text label -
+    the project's own wording, 'environment(dev|prod)+host(node)+database for
+    orchestration' - and `--db_catalog` names a set of schemas, i.e. a module
+    or microservice (sge/src/dbm_log.rs:51, sge/src/i18n/en_clc.yaml,
+    sge/man/en.h2m §8, sge/examples/tag/README.md), and nothing verifies the
+    label against the database connected to. New: because that lookup holds no
+    version watermark, cap/p4old/06's user-facing promise holds - a script
+    inserted into the middle of an already-deployed list is not an error -
+    which is what an adopting team asks and what no section said; the
+    article's framing of it as a default that is 'ON' is corrected, since sge
+    has no such switch.
 
-11. **The checksum is kept, the refusal is optional; clearing it is all there
-    is of a rollback**
-    The baseline's sharpest divergence, with its operator-facing half added: a
-    script's checksum is the base64 of its MD5 recorded per history row, a V
-    or P script that changed after it ran is refused only when checksum=true
-    and otherwise silently passed over, while the newer per-engine path
-    refuses it outright (sge/src/dbm_log.rs StatementLog::deploy with
-    cfg.get_bool("checksum", false), hash_md5 and the [md5] and [checksum]
-    tests; Decision::Changed in sge/src/xdb.rs) - and cap/p4old/03 §"Но
-    все-же: ролбак-лайк" states the practice that answers Flyway repair and
-    Liquibase clearCheckSums, clearing the checksum on the history row so the
-    next migrate re-deploys that function, which the code bears out because a
-    matching checksum is the only skip and a non-V/P type with a different one
-    is re-run. The competitor commands are background; the practice is the
-    article's, and there is no repair subcommand - the commands are migrate,
-    prepare, plan, snapshot, info (sge/src/main.rs). The article's own
-    marginal caveat belongs here too: a schema file changed without a new
-    number leaves nothing to go back to.
+11. **The history can live in another database - and by default should not**
+    `--schema` and `--table` move the history inside the database,
+    `--logdb_name` moves it out as a copy (`--logdb=copy`, the default) or as
+    the only copy (`--logdb=primary`, which then creates no log table in the
+    target), with any unset `--logdb_*` inheriting its `--db_*` value and the
+    copy's transaction committing only if the main one did (sge/man/en.h2m §9,
+    sge/src/i18n/en_clc.yaml, sge/src/lib.rs `migrate_db`,
+    sge/examples/logdb/); the `rdbm`-to-`sge` rename changed the default table
+    name, so an old database looks unmigrated until `--table=rdbm_history`.
+    New: cap/p4old/05-microservices-devops-and-monitoring.md turns the option
+    list into the house style's recommendation-with-exception - the history
+    belongs beside the schema in the target database, the external store is
+    the exception, justified by an estate where one migration tool owns many
+    service databases instead of each service carrying deploy settings and
+    deploy logic, or by a read-only copy kept for reporting across
+    environments, and sound only when the files are declarative YAML plus
+    repeatable SQL so the target need not be touched at all. The condition is
+    the author's; the code does not enforce it.
 
-12. **Taking over a database that already runs: prepare, baseline, and a
-    second folder**
-    Merges the baseline's prepare/baseline section with the adoption path the
-    gap list said no source described: prepare creates the history table and
-    nothing else, the baseline row carries source baseline with no checksum
-    and is the row the migration locks and the version check reads, and the
-    table may be named whatever the config says (sge/README.md §Usage,
-    sge/examples/baseline/README.md with its test.cfg and test.sh, the
-    BASELINE handling in sge/src/dbm_log.rs, and the §"Upgrading from rdbm"
-    warning about --table=rdbm_history); then cap/p4old/06 §§"Использование на
-    существующем проекте" and "... Flyway": existing R/V/P files go into a
-    different folder so nothing is re-run, Flyway keeps running in parallel
-    until all its scripts are in production, and new scripts go to the new
-    tool - an adoption path that deliberately never reads
-    flyway_schema_history, with out-of-order insertion accepted (decide in
-    sge/src/xdb.rs runs any file the history has not seen).
+12. **The baseline row is the lock**
+    Unchanged: the history table is deployed by the same YAML mechanism it
+    records, and its `source_type='S', source='baseline'` row is what every
+    later run selects `for update` before reading the history, so concurrent
+    migrations against one target serialise on that row and a dry run
+    tolerates its absence (sge/src/lib.rs `baseline_deploy`, `prepare_only`;
+    sge/src/dbm_log.rs `load_all`'s lock and `load_ok`'s `version <>
+    'baseline'`; sge/examples/baseline/README.md, sge/man/en.h2m §3).
 
-13. **Where the single-database model stops: the cluster**
-    Kept but trimmed to the limit of the standard rather than the mechanism of
-    the roll: the Flyway model assumes one database, a rolling migration means
-    the cluster serves a mixed schema for the whole roll, sge connects to no
-    peer, and the node-by-node rolling is YT Cluster's own worker and planned
-    rather than built (sge/README.md §YT Cluster - the yt_cluster and
-    yt_config_table keys, the C sg_migration list, the boxed warning that
-    migrations rolled this way must be backward compatible, and the note that
-    src/dbm_yt.rs is not a public API - plus sge/TODO.md item 00 and pillar
-    19). The roll itself, restricting a rollout to a cluster and checking node
-    and version compatibility are ch. 13's and the two reserved chapters',
-    named and handed over here, not previewed.
+13. **The history and the change it records are not one transaction**
+    A V or P runs in a separate `psql` process and its own transaction while
+    the history rows live in one transaction committed at the end of the run,
+    so a crash in between can leave a change applied and unrecorded; with
+    `yt_cluster` the history commits row by row and retakes the lock
+    (sge/src/dbm_log.rs `deploy`'s `Command::new("psql")`,
+    `find_single_transaction`, `persist_into`'s `commit_each` [yt];
+    sge/src/lib.rs `migrate_db`). cap/p4old/02 supplies the author's statement
+    of the psql single-transaction rule and the restart warning - a failed
+    script re-runs from the top of the file and may stop even earlier than
+    last time, which is his reason for the `IF NOT EXISTS` habit - and the
+    code corrects two details that must not be printed from the article: only
+    a V consults `--version_transaction` or the file's first
+    `--single-transaction=false` line (P and R are always passed `-1`), and
+    the documented values are `single` and `statement`, not the article's
+    `no`.
 
 14. **Where the argument fails**
-    Concedes, with the new material's own weaknesses added to the baseline's:
-    the comparison table is the vendor's own, undated and naming no competitor
-    version, and the five articles name no version either - the extracted
-    files carry no date line, only article 01's link to the earlier
-    instalment; "full replacement of flyway" is tested only at the file-name
-    parse, with no Flyway corpus applied end to end and no import of
-    flyway_schema_history by design; the model's main safety property is off
-    by default on the PostgreSQL path; a four-part version is refused;
-    PostgreSQL plus psql plus Linux x86-64 is the whole supported surface; the
-    refusal of UNDO, the case against the embedded migrator and the
-    out-of-band adoption model are all the author's design position with no
-    measurement, no incident and no restart timing behind them, and an article
-    screenshot (cap/p4old/img/) is an illustration, not a benchmark; nothing
-    anywhere prices the dropped JVM; and the articles speak of the product
-    under its older name, which the book maps forward and never prints as
-    current. Sources: sge/src/dbm_files.rs, sge/src/dbm_log.rs, sge/TODO.md,
-    dbinvent/scripts/content/sge.mjs, cap/p4old/01, 03, 04, 05, 06.
+    The baseline's concessions, each from the source: two files sharing a type
+    and version collide in a map keyed by semver, so one is silently dropped
+    and which one depends on directory order; a file whose first byte is not
+    S/P/V/R/a is skipped without a word (`load_dir`'s `_ => {}`), while
+    `after.SQL` is skipped on a case-sensitive `ends_with(".sql")` that
+    `V1__x.SQL` passes; `scheduled_on` is declared and touched by nothing, and
+    `source_type`'s own description advertises an `A: After-Migrate` row the
+    code never writes; the checksum is MD5, an identity check and not a
+    tamper-proof one; `--checksum=no` skips rather than re-runs; nothing
+    refuses a version added below one already applied; and `target` is a label
+    an operator can get wrong in silence. Three added by this pass: an R is
+    required to be safe to run again and nothing checks it (cap/p4old/03
+    against the absence of any idempotence check in sge); the version string
+    recorded is the first spelling of that semver the scan met, so a V named
+    `V1__x.sql` beside an `S1_0__y.yaml` is recorded at version `1.0` and a
+    rename makes it run again (derived from sge/src/dbm_files.rs
+    `all_versions` and sge/src/lib.rs `deploy_all_files`, covered by no test
+    and no example); and the four-file illustration's `V1_0__indexes.sql` is
+    printed as SQL that cannot run.
 
 15. **What follows**
-    Hands off what the chapter deliberately does not spend: ch. 03 the script
-    types, their order and the history row (and the per-row detail of the
-    separate history database introduced here); ch. 04 the declarative file
-    that has no version at all, and the history table declared in the format
-    the tool deploys, which is ch. 04's argument and only a clause here; ch.
-    06 the two-developers merge case; ch. 10 where the scripts come from; ch.
-    11 the plan and the double check; ch. 12 backward compatibility, which
-    takes the two-phase deploy, the blue-green and canary sequencing and the
-    no-renames/no-type-change definition from cap/p4old/04; ch. 13 and the two
-    reserved chapters the roll, the restriction to a cluster and the
-    node-and-version compatibility check that cap/p4old/06 raises as item 5 of
-    its CI/CD list. Backed by cap/PLAN.md §4 and cap/p2/00-part.md.
+    Hands off each thread: the S file's declarative half to 2.03 and what the
+    generator will not do to 2.04 - including cap/p4old/02's 'Final mix',
+    where a YAML schema re-creates on the next run what a later SQL script
+    dropped, which belongs to the absent-means-unchanged rule and not here;
+    the UNDO argument of cap/p4old/03 and cap/p4old/06 to 2.01, which owns the
+    Flyway and Liquibase comparison; `script_tag` and the git/zip provenance
+    of these rows to 2.09; the dry run that prints this order without running
+    it to 2.10; the stricter contract the sge-sqlite and sge-mysql binaries
+    publish over the same table to 2.16, which p2/00_outline.md assigns the
+    binaries, reducing the baseline's own section 14 to a pointer; and the
+    fact that this same table is the operator interface a cluster-wide roll is
+    driven through - a request row, one child row per node, `yt:` in `msg` -
+    to 2.13 and 2.14, quoting nothing (yt-cluster/sge_worker.md §5,
+    internal-licensed under R4). The chapter now also names one `yt:` row
+    itself, the operator's `yt:roll force`, as design, and still hands what a
+    forced roll does to 2.13 and 2.14.
 
 ## What no source provides
 
-- No dated or independent benchmark of the comparison:
-  dbinvent/scripts/content/sge.mjs #why-us2 names no Flyway or Liquibase
-  version and carries no date, and the five articles name no version either -
-  the extracted cap/p4old/NN-*.md files carry no date line at all, only
-  article 01's link to the earlier use1-ru instalment - so nothing establishes
-  that any row or any contrast is still true of current competitor releases.
-- No measurement of the JVM's cost anywhere: the articles argue the model and
-  never price it, and no startup, memory or install-footprint number exists
-  for Flyway or Liquibase beside sge's "about 10 MB".
-- No end-to-end compatibility test against a real Flyway project: only the
-  file-name parse is unit-tested (sge/src/dbm_files.rs). cap/p4old/06's
-  adoption path deliberately does not read flyway_schema_history, and no code
-  does, so an import path still does not exist and adoption leaves Flyway's
-  own history where it stands.
-- Liquibase beyond the key mapping: cap/p4old/06 fills
-  databaseChangeLog/changeSet/changes/id,author/createTable/constraints plus
-  defaultValue, description and sql (all still exact against
-  schema_guard/src/schema.yaml and schema_guard/src/column.rs), and the
-  rollback-block question is now answered by refusal - but changelog XML and
-  JSON formats, preconditions, contexts and labels, placeholders, callbacks
-  and repair/clearCheckSums are in no source, so the chapter still cannot say
-  what the answer to each is.
-- No user or case evidence: no account anywhere of a team that moved off
-  Flyway or Liquibase onto this tool and no record of what broke. The articles
-  are the author's own argument and worked examples on his own schema.
-- The out-of-band model's claims are unmeasured: cap/p4old/04's
-  two-copies-or-outage mechanism and cap/p4old/05's "do not load every
-  microservice with deploy settings" are asserted, with no restart timing, no
-  incident and no comparison against an embedded migrator; the chapter's own
-  earlier finding that no source compares the two adoption models is narrowed,
-  not closed - the article only states which side the product is on.
-- The "paid editions" claim is still unquantified: no source names a single
-  feature either competitor edition holds back.
-- Platform coverage beyond Linux x86-64 is unstated: nothing says whether the
-  crate builds or is supported on macOS, Windows or arm64.
-- The separate history database has no owner in Part 2: logdb=primary or copy,
-  logdb_url and the logdb_* keys, the target column and db_target's
-  host/db_name default are shipped (sge/README.md line 70, sge/src/dbm_cfg.rs,
-  sge/src/lib.rs, sge/src/hl_table.yaml) and cap/p4old/05 is the only prose
-  about them; this chapter introduces them as the model's mechanism, but the
-  row-level detail belongs to ch. 03 or ch. 10 and no outline currently claims
-  it.
-- cap/p4old/05's web application for reading schema versions across
-  environments is an idea in the article with nothing behind it - no code, no
-  screenshot of the product, status design and not built.
-- PLAN.md §4 says p4old/README.md records which chapters each article feeds;
-  that file does not exist - cap/p4old/ holds the seven extracted articles,
-  img/ and the seven raw use2-ru exports only - so the article-to-chapter
-  assignment is written down nowhere and this pass inferred it.
-- Handed over rather than kept: app-code-to-schema-version compatibility
-  checking (cap/p4old/06 §"Правильный CI/CD" item 5) goes to the reserved
-  compatibility chapter and ch. 15; the two-phase deploy, blue-green and
-  canary sequencing and the backward-compatible definition - no renames, no
-  string-to-number/date/bool type changes, widening is fine (cap/p4old/04) -
-  go to ch. 12; the two-developers merge case (cap/p4old/01) goes to ch. 06,
-  which keeps only a clause here.
-- Dropped from the baseline, not lost: section 11, "the tool's own history
-  table is declared in the format it deploys", is ch. 04's argument per
-  cap/p2/00_outline.md and is a clause here only.
+- No cost or timing figure exists for any of it, and the four articles add
+  none: their illustrations are diagrams and screenshots
+  (cap/p4old/img/2-1.png, 2-2.png, 3-1.png, 3-2.png, 5-1.png, 5-2.png,
+  6-1.png), so the chapter still cannot carry an R3-style number and must not
+  read one out of a figure.
+- The canonical vendor prose on script types is still unread and outside the
+  repository set: sge/examples/sp/README.md and the other example READMEs link
+  dbinvent.com/sge/guide/script-versions-and-types. The author's own article
+  now covers the intent, but a policy stated on that page - out-of-order,
+  duplicate versions, baseline semantics - could still differ from what the
+  chapter publishes.
+- Still no named check asserts the full P -> S -> V -> R order, or the
+  resulting history rows, against a live PostgreSQL. The example test.sh
+  scripts diff schema dumps and function output, never history contents: no
+  example records a single history row as expected output, and the
+  test*_result.yaml files are snapshots of the table's structure, not its
+  rows. The order is now intended (cap/p4old/02) and derived (sge/src/lib.rs)
+  - it is not tested, and the chapter must say both.
+- Nothing demonstrates two environments in one history table. cap/p4old/05 now
+  supplies the intent - a web application reading schema versions across
+  environments off a dedicated log database - but no example runs the same
+  directory twice under different `--db_target` and shows the rows, so the
+  per-environment story is design plus mechanism and never a worked row.
+- The semantics of `times`, `took_sec` and `size` are documented only by their
+  column names, and `scheduled_on` nowhere at all; no article touches any of
+  the four.
+- No source states a duplicate-version policy. Two files sharing a type and
+  version collide in a map keyed by semver (sge/src/dbm_files.rs) and neither
+  the articles, sge/README.md, sge/man/en.h2m nor the help says what should
+  happen. The out-of-order case is now covered by an intent statement; this
+  one is not.
+- Nothing checks that an R file is safe to run again. cap/p4old/03 makes it
+  the author's obligation; grep finds no mention of idempotence in sge/src,
+  sge/README.md, sge/man or sge/docs, there is no lint, no test, and no
+  example of an unsafe R failing - so the chapter states the rule and must
+  state that it is unenforced.
+- The author's four-file illustration carries SQL that cannot run:
+  `V1_0__indexes.sql` is printed as `CREATE INDEX iemails ON emails;`, with no
+  column list. If the set opens the chapter it must be corrected in print with
+  the correction marked, or shown as Illustrative with no output at all.
+- The chapter's natural figure - the decision table from (file, history row)
+  to run / skip / refuse - exists in no source and has to be drawn, now with
+  the extra column the articles make necessary: what clearing the recorded
+  checksum does to each type (re-runs an R, refuses a V or P, skips under
+  `--checksum=no`).
+- PLAN.md's note of 2026-11-30 says `p4old/README.md` states which chapters
+  each article feeds. That file does not exist in cap/p4old/, so the
+  article-to-chapter assignment used in this pass came from the task text and
+  from reading the seven articles' own subjects.
 
 ## In the contract, in no source read
 
-- "The model that works": no source in the estate analyses Flyway's or
-  Liquibase's design, cites their documentation, or offers evidence for the
-  model beyond industry familiarity. cap/p4old/01 and cap/p4old/04 now argue
-  the cost side from mechanism, but that is the author's assertion about plain
-  SQL and about in-process migrators, not an evaluation of either tool - the
-  chapter still carries the model's merits as background and must say so.
-- "The JVM that does not have to come with it" as a cost argument: the sources
-  state that no JVM is required, never what requiring one costs. Pillar 30's
-  "no JVM to install, tune or pause for garbage collection" is an assertion
-  about this product's own daemons.
-- Flyway's and Liquibase's own documented behaviour - validate-on-migrate,
-  undo migrations as an edition feature, CRC32 checksums, repair and
-  clearCheckSums, baseline semantics, the out-of-order default - remains
-  external background. cap/p4old/06's statements that both tools recommend
-  DO-UNDO-DO rather than IF NOT EXISTS, and its citation of a habr post, are
-  the author's reading, not vendor documentation; and its "out of order
-  execution is on by default" is verified only of this tool (decide in
-  sge/src/xdb.rs runs any file the history has not seen), not of Flyway.
-- The framing that Flyway, Liquibase, Rails, Django and Entity Framework share
-  one embedded-migrator model is the book's own: cap/p4old/04 names none of
-  them and argues only "if the schema-change code is inside the program". Any
-  version-specific claim about those frameworks would be invented.
-- Any claim that the comparison table's rows were verified by the book: they
-  are reproduced as the vendor's and must be tagged asserted.
-- Anything presenting cap/p4old/01's SQL critique as a statement about
-  Flyway's or Liquibase's behaviour: the article names neither tool, and the
-  missing ALTER COLUMN ... IF EXISTS is a property of SQL, not of a migrator.
-- The articles' product name and links - Rumba[rdbm], dev.dbinvent.com/rdbm,
-  github.com/DBinvent/rdbm - are the older product's; nothing supports
-  printing them as current, and the book maps them forward to YT Cluster and
-  sge.
+- 'Per environment' in the plan's thesis is still only partly supported.
+  `target` is a free-text label set by `--db_target`, the already-deployed
+  lookup filters on it, and the help calls it
+  'environment(dev|prod)+host(node)+database' - but nothing verifies the label
+  against the database connected to, and no source shows one table serving two
+  environments. cap/p4old/05 raises this from mechanism-plus-convention to
+  mechanism-plus-stated-intent; it is still not a demonstrated or enforced
+  property.
+- The plan's Main sources row for this chapter - `sge/README.md` §§Usage,
+  Schema files - still does not contain the chapter's subject matter. The row
+  should now read sge/man/en.h2m §1, sge/src/i18n/en_clc.yaml,
+  sge/src/hl_table.yaml, sge/src/{dbm_files,dbm_log,lib}.rs,
+  sge/examples/{versions,sql-and-yaml,sp,etl,logdb,baseline,tag}/ and
+  cap/p4old/{02,03,05,06}. Correct the plan rather than narrowing the chapter.
+- No out-of-order or duplicate-version *policy* exists in any source.
+  cap/p4old/06's 'Out of order execution - by default is ON' names a
+  configuration switch sge does not have: grep over sge/ and schema_guard/
+  finds no `out_of_order` in source, man, docs or help, so the behaviour is
+  unconditional rather than a default. The promise may be printed as the
+  author's intent; the switch may not be printed at all.
+- One behaviour no source states in any form, article or code comment: because
+  `all_versions()` keeps the first spelling of a semver it meets, a V named
+  `V1__x.sql` deployed beside `S1_0__y.yaml` is recorded at version `1.0`, so
+  renaming the file changes its history key and the file runs again. Report as
+  derived from sge/src/dbm_files.rs and sge/src/lib.rs, with no test and no
+  example behind it.
+- A worked cross-environment history comparison (dev against prod rows side by
+  side) is supported by no example or test and must not be fabricated; the
+  compare that does exist is `plan_text`/`snapshot_text` and belongs to 2.08
+  and 2.14.
 
 ## On the sources
 
-The five articles are genuinely there and they turn this chapter from
-background into argument: cap/p4old/01 supplies the mechanism behind refusing
-the changeset chain (ADD COLUMN IF NOT EXISTS exists, ALTER COLUMN ... IF
-EXISTS does not, so the guard is copied into every file and a ticket gets its
-own file, while two concurrent changes produce no merge conflict at all);
-cap/p4old/03 and cap/p4old/06 put the undo path on the record as the second
-refusal with seven stated reasons and the backup-deploy-restore policy that
-replaces it, plus the clear-the-checksum practice that is this tool's answer
-to repair and clearCheckSums; cap/p4old/04 and cap/p4old/05 give the "what is
-kept" half the chapter argued only as "no JVM" (a migrator inside the
-application makes a failing script the outage; one out-of-band tool against
-many service databases, with the shipped logdb history database behind it);
-and cap/p4old/06 fills the Liquibase key mapping - re-checked row by row
-against schema_guard/src/schema.yaml and schema_guard/src/column.rs, still
-exact - and the real Flyway adoption path, two folders and no import of
-flyway_schema_history. I verified the code claims rather than trusting them:
-source_type is P/S/V/R/A with no U (sge/src/hl_table.yaml), Kind is S/V/R
-(sge/src/xdb.rs), the only "rollback" in sge/README.md is a transaction's
-(line 75), there is no repair subcommand (migrate, prepare, plan, snapshot,
-info in sge/src/main.rs), an S file must end .yaml, and an unseen file runs
-whatever its version (decide); what I refused to keep is the two-developers
-merge section (ch. 06's), the two-phase/blue-green deploy and the
-backward-compatible definition (ch. 12's), app-to-schema version compatibility
-and the restriction of a rollout to a cluster (the reserved chapters'),
-baseline section 11 (ch. 04's), and any phrasing that would turn the articles'
-SQL critique or their framework framing into a sourced statement about
-Flyway's or Liquibase's documented behaviour.
+I read all four articles against the code and the claimed gains are real:
+cap/p4old/02 gives this chapter the pre-code statement of intent for the
+P->S->V->R->after order and the five-type mutability contract that the
+baseline twice conceded it could not have, plus the only worked patch-level
+file name anywhere (no directory under sge/examples/ has a three-part version)
+and the author's own Russian «не изменяемые»/«изменяемые» vocabulary;
+cap/p4old/03 adds two whole sections - why an R type exists at all, and the
+versioned-against-mutable choice rule with the two obligations it puts on the
+author - and the choice rule turned out to be demonstrated as well as
+asserted, by sge/examples/etl/R1__view_ddl.sql, whose view selects a column
+its own version's S file declares, and by sge/examples/sp/, a tested R round
+trip the baseline had missed; cap/p4old/05 turns the log-database option list
+into a recommendation with a stated exception; cap/p4old/06 supplies the two
+adoption-side consequences of the file-name rules. I refused the articles'
+stale mechanics and cited the code instead - `--checksum=y` as though the
+check were off by default (its `default_value` is `true`),
+`--version_transaction=no` (the documented values are `single` and
+`statement`, and only a V consults them, P and R always getting `-1`), the
+five-type set that omits D, and 'out of order execution - by default is ON',
+which names a switch that does not exist - and I handed material away rather
+than keeping it: cap/p4old/02's 'Final mix' to 2.04, the UNDO argument of 03
+and 06 to 2.01, and the sqlite/mysql contract to 2.16, which with two merges
+(sections 3+4 and 9+10) brought the baseline's sixteen sections to fifteen
+while adding two. Nothing in these four articles belongs to the two reserved
+rollout chapters - all four are single-database and say nothing about
+restricting a roll or checking node and version compatibility - so this
+chapter hands them nothing beyond its existing pointer to 2.13
+and 2.14.
 
 ## The Russian titles
 
 Same order, for the mirrored chapter in `cap/ru/`.
 
-1. Стандарт - это четыре свойства, а не инструмент
-2. Имена файлов Flyway работают как есть - и где это заканчивается
-3. Цепочка changeset'ов Liquibase - то, от чего отказались
-4. Защиты, которой нет в SQL, и файлы, которые множатся
-5. Второй отказ: UNDO нет - и что отрабатывают вместо него
-6. Таблица сравнения, прочитанная честно
-7. YAML Liquibase, ключ за ключом
-8. Без JVM и без JDBC: один бинарник на 10 МБ и программы, которые он вызывает
-9. Миграция - отдельный бинарник, иначе упавший скрипт и есть простой
-10. Один инструмент на много баз - и своя база истории
-11. Контрольная сумма сохранена, отказ - опция; её затирание - всё, что похоже
-    на ролбак
-12. Приём базы, которая уже работает: prepare, baseline и вторая папка
-13. Где модель одной базы заканчивается: кластер
+1. Имя файла - это и есть объявление, а сканирование забирает весь каталог
+2. Пять типов - пять разных обещаний
+3. Порядок - по версиям, а не по типам, а `--target` отсекает при
+   сканировании, а не на ходу
+4. Неизменяемость - это проверка контрольной суммы, и её обнуление -
+   единственный рычаг
+5. Почему код живёт в базе, и что это делает с версионностью
+6. «Повторяемый» значит «когда изменился», а не «каждый раз»
+7. Повторяемый с версией или изменяемый - и что обязан гарантировать автор
+8. Файл схемы контрольная сумма не сдерживает
+9. Что хранит таблица истории, колонка за колонкой
+10. Одна строка на среду, тип и версию - и скрипт всё ещё может прийти позже
+11. История может жить в другой базе - и по умолчанию не должна
+12. Строка baseline - это блокировка
+13. История и изменение, которое она фиксирует, - разные транзакции
 14. Где довод не работает
 15. Что дальше

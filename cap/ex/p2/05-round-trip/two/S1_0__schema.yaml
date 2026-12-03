@@ -1,0 +1,33 @@
+# Two tables declared. A YAML deploy creates what is missing and drops nothing
+# the file leaves out - so as long as `audit` is named here, it is asked for on
+# every single run.
+database:
+  - schema:
+    schemaName: rt
+    tables:
+      - table:
+          tableName: account
+          description: one row per account
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(120)
+      - table:
+          tableName: audit
+          description: one row per change, and the table a later script drops
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: note
+                type: varchar(250)

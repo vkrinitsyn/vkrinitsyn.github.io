@@ -1,0 +1,60 @@
+# 07-data-file-or-etl, the spelling three documents still use.
+#
+# The same two tables as ../shipped/, byte for byte, with one difference: the
+# data file is named under `etl:` with a `file:` inside it, which is what the
+# tool's own help text, the author's ETL article and - until recently - the
+# product's four worked ETL example directories all describe.
+#
+# The format definition does carry this shape. schema_guard/src/schema.yaml
+# defines it:
+#
+#     uri: etl
+#     schema:
+#       type: object
+#       items:
+#         file:
+#           type: string
+#
+# but as an orphan: nothing in the file holds a `$ref: etl`, and the table's
+# own item list does not mention `etl`. The vendored validator refuses a table
+# key the definition does not declare, so what this file is expected to
+# produce is a refusal, not a load.
+#
+# Expected, not recorded. Nobody has run it. See the README.
+database:
+  - schema:
+    schemaName: ref
+    owner: postgres
+    tables:
+      - table:
+          tableName: tax_band
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(20)
+            - column:
+                name: rate
+                type: int
+          etl:
+            file: D1__tax_band.csv
+
+      - table:
+          tableName: holiday
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(40)
+          etl:
+            file: D1__holiday.csv

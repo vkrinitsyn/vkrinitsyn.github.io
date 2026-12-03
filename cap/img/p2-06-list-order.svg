@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" width="720" height="374"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two arrows running opposite ways over a list of three templates, one for precedence and one for column order</title>
+  <desc id="de">A table declares template as the list a_t, b_t, c_t, each template declaring a column
+    k of its own, and the child declaring a column own. Four snapshots of one growing column list
+    show each merge in turn: as declared the list is own; after merging a_t it is k then a then own,
+    with k supplied by a_t; after merging b_t it is k, b, a, own, b_t's own k refused because what is
+    already there wins; after merging c_t it is k, c, b, a, own. One arrow spans the figure left to
+    right for collisions - the template named first wins, so k stays a_t's - and one spans it right
+    to left for column order - the template named last supplies the leading columns, so the list
+    comes out in the reverse of the written order. Reading the list left to right gets the precedence
+    right and the order backwards. The repository's own template list, public.base_table then
+    audit_template on orders, is the case this makes read changed_by first.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .decl { font-size: 11px; font-weight: 650; }
+    .step { font-size: 9px; fill: var(--ink2); }
+    .col  { font-size: 10px; font-weight: 650; }
+    .colw { font-size: 10px; font-weight: 650; fill: var(--onaccent); }
+    .ref  { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .arr  { font-size: 10px; font-weight: 650; fill: var(--accent); }
+    .arw  { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .bx   { fill: var(--rest); stroke: none; }
+    .bk   { fill: var(--accent); stroke: none; }
+    .bo   { fill: none; stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .band { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ln   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .pa   { stroke: var(--accent); stroke-width: 1.6; fill: none;
+            marker-end: url(#ar); }
+    .pw   { stroke: var(--warn); stroke-width: 1.6; fill: none;
+            marker-end: url(#aw); }
+    .str  { stroke: var(--warn); stroke-width: 1.3; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="26">A LIST IS MERGED ONE TEMPLATE AT A TIME</text>
+  <text class="decl mono" x="14" y="50">template: [a_t, b_t, c_t]</text>
+  <text class="step" x="226" y="50">each template declares a column k of its own; the child declares own</text>
+
+  <path class="pa" d="M176 72 H560"/>
+  <text class="arr" x="182" y="66">collisions: the name written FIRST wins - k stays a_t's, and the child beats every template</text>
+
+  <text class="step" x="14" y="106">as declared</text>
+  <rect class="bx" x="176" y="94"  width="56" height="20"/>
+  <text class="col mono" x="204" y="108" text-anchor="middle">own</text>
+
+  <text class="step" x="14" y="142">+ merge_from(a_t)</text>
+  <rect class="bk" x="176" y="130" width="56" height="20"/>
+  <rect class="bx" x="238" y="130" width="56" height="20"/>
+  <rect class="bx" x="300" y="130" width="56" height="20"/>
+  <text class="colw mono" x="204" y="144" text-anchor="middle">k</text>
+  <text class="col mono"  x="266" y="144" text-anchor="middle">a</text>
+  <text class="col mono"  x="328" y="144" text-anchor="middle">own</text>
+  <text class="ref" x="366" y="144">k arrives from a_t</text>
+
+  <text class="step" x="14" y="178">+ merge_from(b_t)</text>
+  <rect class="bk" x="176" y="166" width="56" height="20"/>
+  <rect class="bx" x="238" y="166" width="56" height="20"/>
+  <rect class="bx" x="300" y="166" width="56" height="20"/>
+  <rect class="bx" x="362" y="166" width="56" height="20"/>
+  <text class="colw mono" x="204" y="180" text-anchor="middle">k</text>
+  <text class="col mono"  x="266" y="180" text-anchor="middle">b</text>
+  <text class="col mono"  x="328" y="180" text-anchor="middle">a</text>
+  <text class="col mono"  x="390" y="180" text-anchor="middle">own</text>
+  <rect class="bo" x="430" y="166" width="56" height="20"/>
+  <path class="str" d="M434 186 L482 166"/>
+  <text class="ref" x="458" y="180" text-anchor="middle">k</text>
+  <text class="ref" x="494" y="180">b_t's k refused: what is there wins</text>
+
+  <text class="step" x="14" y="214">+ merge_from(c_t)</text>
+  <rect class="bk" x="176" y="202" width="56" height="20"/>
+  <rect class="bx" x="238" y="202" width="56" height="20"/>
+  <rect class="bx" x="300" y="202" width="56" height="20"/>
+  <rect class="bx" x="362" y="202" width="56" height="20"/>
+  <rect class="bx" x="424" y="202" width="56" height="20"/>
+  <text class="colw mono" x="204" y="216" text-anchor="middle">k</text>
+  <text class="col mono"  x="266" y="216" text-anchor="middle">c</text>
+  <text class="col mono"  x="328" y="216" text-anchor="middle">b</text>
+  <text class="col mono"  x="390" y="216" text-anchor="middle">a</text>
+  <text class="col mono"  x="452" y="216" text-anchor="middle">own</text>
+  <rect class="bo" x="494" y="202" width="56" height="20"/>
+  <path class="str" d="M498 222 L546 202"/>
+  <text class="ref" x="522" y="216" text-anchor="middle">k</text>
+  <text class="ref" x="558" y="216">and c_t's k likewise</text>
+
+  <path class="pw" d="M486 240 H182"/>
+  <text class="arw" x="182" y="256">column order: the name written LAST leads - c, then b, then a, the reverse of the list</text>
+
+  <rect class="band" x="14" y="268" width="692" height="34"/>
+  <text class="col mono" x="24" y="283">result: k, c, b, a, own</text>
+  <text class="step" x="200" y="283">k came from a_t, the first name written; the leading columns came from c_t, the last.</text>
+  <text class="step" x="200" y="296">Reading the list left to right gets the precedence right and the order backwards.</text>
+
+  <text class="note" x="14" y="320">Derived: resolve_templates applies the list in order over merge_from, which puts the incoming template's columns in front and lets</text>
+  <text class="note" x="14" y="334">what is already there win a name collision. No test covers a list, and no document mentions one.</text>
+  <text class="note" x="14" y="348">The repository's own template: [public.base_table, audit_template] on orders is what makes changed_by lead.</text>
+  <text class="note" x="14" y="362">The step-by-step lists and the three-template case are the real output of ex/p2/06-template-merge, parts 3 and 4.</text>
+</svg>

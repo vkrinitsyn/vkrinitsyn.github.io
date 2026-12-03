@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.06 Mixing declarative and imperative - the outline
+# 2.06 Table templates and custom SQL in a schema - the outline
 
 *Not book content.* Step 1 for this chapter, kept beside it and linked from
 nowhere: the sections the named sources actually support, what each one
@@ -10,407 +10,344 @@ settles and which file carries it. The stub carries the titles and the size;
 this is the reasoning under them, and the gaps are named here rather than
 discovered halfway through writing. Step 2 consumes it.
 
-Projected 29 K characters across 15 sections; the sources carry the chapter.
+Projected 25 K characters across 15 sections; the sources carry the chapter.
 
 ## The sections
 
-1. **A hybrid schema is one directory, not two tools**
-   Kept from the baseline, unchanged in claim: sge/README.md line 49 "Combines
-   two ways" (declarative for rapid development with definition, comparison
-   and versioning; imperative for full review and control with tracked,
-   version- and tag-filtered script execution), realised as the runnable
-   directory sge/examples/sql-and-yaml/ (P1_0__sp.sql, S1_0__schema.yaml,
-   S2_0__schema.yaml, V1_0__table.sql, V2_0__table.sql, R1_0__table.sql,
-   after.sql, test.sh with committed test_result.yaml and test_result.sql),
-   with sge/docs/README.md's file-kind legend (S schema, V version, R
-   re-runnable, P pre-deploy, D data) and the cross-links in
-   sge/examples/versions/README.md and sge/examples/schemas/README.md. Status:
-   shipped and tested. p4old/02-pre-and-post-scripts-and-versioning.md figure
-   2-2 (cap/p4old/img/2-2.png) is the author's own picture of the same
-   directory as one pipeline - design illustration, not evidence.
+1. **A template is a table that is never created**
+   Unchanged. `template: true` makes a parse-time construct, not a database
+   object: skipped by table deploy and by FK deploy
+   (`schema_guard/src/schema.rs:120,167`, `is_template()` at
+   `src/table.rs:1147`), left out of the Apache Superset bundle
+   (`schema_guard/README.md` §Apache Superset datasets, `src/lib.rs:332`),
+   skipped equally on MySQL (`src/mysql.rs:325`) and SQLite
+   (`tests/sqlite_samples.rs:65-84`); named in prose only by `sge/README.md`
+   §Schema files and `schema_guard/agent.md` §YAML in short. Shipped and
+   unit-tested.
 
-2. **Which half you reach for is a question about the project's stage, not
-   about the object**
-   NEW, and the section the baseline most needed:
-   cap/p4old/04-from-pet-project-to-production.md §Omnitool is the argument
-   under sge/README.md's one line, with three named reasons on each side -
-   declarative while the schema changes daily and generation speeds parallel
-   work, while other people's changes are read far more easily in a structured
-   file than in SQL or in program code, and while the whole structure fits one
-   file; controlled scripts once the database carries load, because every
-   statement that will run must be known in advance (reviewed once on pre-prod
-   rather than dry-run every time), because any generation must be additive
-   only and never destructive or incompatible, and because schema-changing and
-   application accounts must be separate. This is a routing criterion keyed to
-   the project's stage, a different axis from every other section; the
-   privilege-separation reason is handed to the part's unowned security
-   chapter. Status: design position, the author's own, predating the current
-   code and repeating nowhere in sge, schema_guard or yt-cluster.
+2. **What a template hands down, in what order, and what it keeps back**
+   Unchanged. Field-by-field from `Table::merge_from`
+   (`schema_guard/src/table.rs:1153-1219`): columns and triggers
+   template-first with the child overriding by name, grants appended without
+   dedupe, owner/description/`sql`/`constraint` inherited only when the child
+   set none, indexes riding the inherited columns; a list of templates applies
+   in list order and the child wins over all (`src/schema.rs:226-230`, worked
+   in `schema_guard/tests/example_template.yaml`); `data`, `data_file`,
+   `partition_by` and `transaction` are not merged - derived from the
+   omission, documented nowhere.
 
-3. **P before S: the YAML may reference what it has no syntax to create**
-   Kept and strengthened from one worked pair to two: sge/man/en.h2m §1 states
-   the within-version order (P, S, V, R, after) and
-   sge/examples/sql-and-yaml/P1_0__sp.sql creates set_updated_at() and the
-   uuid-ossp extension that S1_0__schema.yaml then names in proc: and
-   defaultValue: uuid_generate_v4();
-   p4old/02-pre-and-post-scripts-and-versioning.md adds a second, independent
-   pair - P1__prepare.sql creating make_lower_email() and uuid-ossp against an
-   S file whose trigger carries proc: make_lower_email() and whose id column
-   carries defaultValue: uuid_generate_v4(). Honest correction to the brief:
-   P1_0__sp.sql's own comment already states the intent ("useful to create
-   objects used by the schema defined in YAML files, such as: stored
-   procedures, function, extensions"), so the article turns one example into
-   two rather than supplying the design intent. The order itself is chapter
-   03's; this section keeps only the hybrid consequence.
+3. **Templates do not nest, and do not cross a file**
+   Unchanged. The `template` key is a boolean *or* a list and never both
+   (`schema_guard/src/table.rs:353-363`, validator `oneOf` at
+   `src/schema.yaml:312-320`), so chaining is impossible by the format;
+   resolution runs over one parsed document (`src/lib.rs:366-374`) and sge
+   parses each `S` file alone (`sge/src/dbm_files.rs:183-193`), so
+   `schema.table` crosses schemas but never files; two coded refusals, SG-E032
+   and SG-E033 (`schema_guard/locales/schema.yml`, raised at
+   `src/schema.rs:213-222`).
 
-4. **Views, functions and sequences are not declarable - and that was meant to
-   change**
-   Kept and extended at the end: schema_guard/agent.md Trap 8 draws the
-   boundary (data_file, the table transaction key, pg_partman and the
-   schema-level roles, functions, procedures, views, sequences are parsed and
-   not acted on; a schema-level owner is not used either), and the keys are
-   genuinely in the validator at schema_guard/src/schema.yaml lines 34-46 - so
-   everything on that list reaches the database only through a P, V or R
-   script. Extension from
-   p4old/03-developing-and-deploying-code-in-the-database.md, the author's
-   marginal note: the format was meant to carry a function's body, structured,
-   or a git link to it, which moves functions:/procedures: from "parsed and
-   does nothing" to design, not built - and must be printed as design. The two
-   nuances stay: sge does act on data_file (sge/man/en.h2m §12) and on
-   transaction: table (sge/README.md §Schema files).
+4. **One declaration for many children: templates and row security**
+   Unchanged, and still the one place a template buys what copy-pasted columns
+   would not: `Security::of_child` rewrites the path step naming the
+   template's table to the child's (`schema_guard/src/table.rs:1213-1218`),
+   the children count as one definition for alias uniqueness, and a path from
+   an outside table *to* a template is refused
+   (`schema_guard/src/labac_test.rs:393-495`; stated in
+   `schema_guard/README.md` §Row access).
 
-5. **A change the diff cannot see belongs in a versioned script**
-   Kept unchanged - the DDL routing rule for the four changes the declarative
-   layer silently will not make, from schema_guard/agent.md §What it generates
-   (database nullable and YAML nullable: false produces nothing; a changed
-   defaultValue produces nothing) plus Traps 2, 3 and 10 (a column first
-   deployed nullable stays nullable; a NOT NULL column added to a table with
-   rows needs a defaultValue; a changed sql suffix does nothing) and
-   sge/README.md §Schema/Table deploy by definition restriction notice (a
-   composite primary key exists only at create). Each is a V script or it is
-   nothing. Status: shipped mechanism, the traps marked verified in the code.
+5. **Status: the only worked template example did not parse until November**
+   Unchanged and reinforced: none of sge's sixteen example directories uses
+   `template:`, the only worked example is
+   `schema_guard/tests/example_template.yaml` whose own comment records that
+   it did not parse until 2026-11-19, coverage is parse- and link-level
+   (`src/labac_test.rs`, `src/schema.rs`) - and the seven new articles add
+   nothing here, since none of `cap/p4old/0*.md` contains the word template or
+   шаблон at all. Shipped and unit-tested, not measured.
 
-6. **Where in-database code goes: R while the schema holds still, a versioned
-   R when it moves**
-   NEW, and the hybrid-routing half the baseline's §4 lacked, from
-   p4old/03-developing-and-deploying-code-in-the-database.md: the R script's
-   job is CREATE OR REPLACE FUNCTION, and R itself splits two ways - a
-   re-runnable R for a fix or an addition that needs no schema change (the
-   file is edited, no new file appears), a versioned R when the body depends
-   on the schema change, with the trigger function that reads the table's own
-   context as the named hard case; keep backward compatibility inside an R.
-   The repository demonstrates only the first contract, at sge/examples/sp/
-   (R1__sp.sql overwritten between two runs, the new return value asserted in
-   test1_result.txt / test2_result.txt). Status: the mechanism is shipped and
-   tested; the routing rule is the author's design position, stated nowhere in
-   the repositories.
+6. **Where custom SQL may be written in a declaration**
+   Unchanged. The field list and what each lands in - a table's `sql` suffix
+   and `constraint`, a column's `sql`, an FK's `sql`, the index fields, a
+   trigger's `event`/`when`/`proc` (`schema_guard/README.md` §Merging YAML
+   defined schema, `schema_guard/yaml.md` §Support plain SQL,
+   `schema_guard/agent.md` §What it generates) - worked in
+   `sge/examples/sql-and-yaml/S1_0__schema.yaml`; the new article's own
+   `S1_0__schema.yaml` listing
+   (`cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Примеры скриптов)
+   shows the same trigger slot in the author's hand.
 
-7. **Three mutability contracts, and the SQL that has to survive a second
-   run**
-   Kept, and now with the practice the baseline's §13 conceded did not exist.
-   The contracts, from sge/man/en.h2m §1: a P or V script fails the migration
-   when its file changed after it ran (--checksum=no turns the check off), R
-   re-runs whenever its file changes, an S file is compared with the database
-   on every run and is meant to be edited. The practice, from
-   p4old/02-pre-and-post-scripts-and-versioning.md and repeated in p4old/03:
-   write SQL that is safe to run twice, because a script that opted out of the
-   single transaction and failed partway is re-executed from the first line of
-   the file and can stop earlier than it did before - hence ADD COLUMN IF NOT
-   EXISTS and the guarded forms, with the asymmetry named in the next section
-   but one. Status: contracts shipped and tested; the practice asserted, the
-   author's own, measured by nothing and exercised by no test in sge.
+7. **Custom SQL is applied once and never compared again**
+   Unchanged. Three sources from three directions - a changed `sql` suffix
+   changes nothing because it is used only at object creation
+   (`schema_guard/agent.md` trap 10, `schema_guard/yaml.md` NOTE); adding
+   `sql` or `constraint` to an existing column or table produces no ALTER, FK
+   excepted (`sge/README.md` §Schema/Table deploy by definition restriction
+   notice); a snapshot writes back no constraint and no special SQL, and since
+   2.6.0 it does write each column's index and opens with its mark
+   (`sge/README.md` §Schema snapshot restriction notice) - so custom SQL is
+   write-once and undiffable, and drift in it can never be detected.
 
-8. **Two developers, one column each: what the two models do to a merge**
-   Kept and finally completable, but only from the articles.
-   sge/docs/README.md plus S1_0__schema.yaml, S1_0__schema_alise.yaml,
-   S1_0__schema_john.yaml and V1_0__schema_alise.sql / V1_0__schema_john.sql
-   hold the comparison in principle, and schema_guard/yaml.md line 9 carries
-   the claim the script pair does not make ("Aggregate changes from multiple
-   commiters and tolerate to execution order"). But the two YAML files in the
-   repository are byte-identical today, 924 bytes each, both already carrying
-   name and code: the repository holds the merged result and not a column
-   each. The intermediate states exist only as
-   p4old/01-parallel-backend-development.md figures 1-3 (base to Alice), 1-4
-   (base to John), 1-5 (Alice against John, the merge conflict) and 1-6 (the
-   merged file), at cap/p4old/img/. Status: shipped mechanism; the worked
-   sequence is the author's screenshots, which are illustration and not
-   measurement.
+8. **`--` cuts a value, and an identifier is truncated rather than refused**
+   Unchanged, and `p2/00_outline.md` confirms these mechanics are 2.06's
+   against 2.03 and 2.05: `utils::as_esc` drops everything from the first `--`
+   outside a quoted text, honouring `'...'`, `"..."` and `$tag$...$tag$`
+   (`schema_guard/src/utils.rs:16-59`; agent.md trap 1, `description` exempt
+   since 2.3.1), while `safe_sql_name` truncates an identifier at the first
+   space, dot, semicolon, newline or tab rather than refusing
+   (`src/utils.rs:138-146`) - agent.md trap 9 is the sentence to end on.
 
-9. **What one script per ticket costs, and the collision it hides**
-   NEW, both halves from p4old/01-parallel-backend-development.md, and
-   together the chapter's sharpest review argument. The cost case, four
-   numbered points: the CREATE script cannot be reused because the table may
-   already exist and re-running it, even guarded, adds no column; ADD COLUMN
-   IF NOT EXISTS exists while ALTER COLUMN ... IF EXISTS does not, so a
-   guarded alteration has to be re-stated in every file that touches the
-   column; DROP COLUMN IF EXISTS either loses data or fails on a foreign-key
-   reference; so every such change lives in its own file per ticket, against
-   one YAML file describing the table. The collision: two authors declaring
-   the same column name with different types is inadmissible, and the merged
-   declaration makes it a text conflict a reviewer must resolve, while two
-   separate scripts produce no text conflict at all and the clash is first
-   seen when the second script runs. Honest limit: the repository's
-   V1_0__schema_alise.sql and V1_0__schema_john.sql carry no IF NOT EXISTS, so
-   the guarded-alteration argument has no artefact behind it. Status: design
-   position, dated, no measurement.
+9. **On another vendor, custom SQL is dropped, and each omission is named**
+   Unchanged. `schema_guard/yaml.md` §Its source: conversion happens only on
+   apply to a different vendor, a table's/column's/index's/FK's `sql` and a
+   table's `constraint` are left out with each omission said, while a column's
+   `sql` of universal keywords is converted into the schema's own fields
+   (`UNIQUE` → a unique index `<table>_<column>_key`, `NOT NULL`/`NULL` →
+   `nullable`, `PRIMARY KEY` → `primaryKey`); six built-in mappings
+   (`schema_guard/src/mappings/`), everything unmapped refused before any
+   statement runs.
 
-10. **Two hazards, one in each direction**
-    The baseline's §5 kept, and the second hazard the baseline's gap list said
-    flatly it did not have. Direction one, derived: schema_guard/agent.md
-    records "database NOT NULL, YAML nullable -> ALTER COLUMN ... DROP NOT
-    NULL" and yt-cluster/sge_worker.md line 148 says the same of a cluster
-    deploy under default options ("a NOT NULL the YAML does not have is
-    dropped"), so a constraint a V script added is removed by the next S
-    deploy of a file that declares the column without nullable: false.
-    Direction two, from p4old/02-pre-and-post-scripts-and-versioning.md §Final
-    mix, attributable and with the author's own remedy: an S file declares a
-    table or column, a later SQL script drops it, and the next run recreates
-    it, because the S file is compared with the database on every run while a
-    V will not re-run and an unchanged R will not either - the remedy is to
-    remove the entity from the S file, not merely to drop it in SQL, and the
-    article restates the rule underneath (a YAML deploy never drops what the
-    file omits). Status: both derived or asserted; no example and no test in
-    sge exercises either round trip. The expand-and-contract rule itself stays
-    with chapter 12 and the no-DROP rule with chapter 05.
+10. **Two letters are this chapter's: P before, A after**
+    NARROWED - `p2/00_outline.md` gives 2.02 the five-letter table and the
+    version-is-the-outer-loop order, and 2.06 'only the A/P escape hatch', so
+    the baseline's section 11 is handed over with the author's own table
+    (`cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Порядок
+    выполнения, with figure `p4old/img/2-2.png`) cited there, not here; what
+    stays is what P and A buy - `sge/examples/sql-and-yaml/P1_0__sp.sql`
+    creating `set_updated_at()` and `CREATE EXTENSION "uuid-ossp"` that the
+    YAML beside it then depends on (the author's own `P1__prepare.sql` is the
+    same shape), and `sge/examples/sp/after.sql` using `\echo` and `\sf` as
+    ordinary content - plus the dispatch on the first byte and the silent `_
+    =>` that ignores an unknown letter with no message
+    (`sge/src/dbm_files.rs:236-262`).
 
-11. **One run is not one transaction, and the controls come in a symmetric
-    pair**
-    The baseline's §9, reshaped by
-    p4old/02-pre-and-post-scripts-and-versioning.md from two unrelated
-    commit-boundary facts into one deliberate design: YAML goes through
-    schema_guard_tokio on a driver connection inside a transaction while SQL
-    scripts go through psql, a separate process (sge/agent.md §What it is), so
-    a mixed run has at least two commit boundaries - and each side is
-    controlled either per file or per run. SQL side: psql runs with
-    --single-transaction by default, a first-line comment
-    --single-transaction=false opts a file out, and
-    --version_transaction=single|statement overrides per run
-    (sge/src/i18n/en_clc.yaml lines 233-242, implemented at
-    sge/src/dbm_log.rs:379-388, the first-line reader unit-tested at
-    dbm_log.rs:1006). YAML side: a table's own transaction: table or
-    --schema_transaction=file|table|retry per run (sge/README.md §Schema
-    files, sge/src/i18n/en_clc.yaml). Correction to the article: the code
-    reads the opt-out only for V files (source_type == 'V'), so the pair is
-    not as symmetric as the article presents it. schema_guard/agent.md adds
-    that failfast is the default and that concurrently: true cannot run inside
-    the transaction at all (Trap 5).
+11. **The trade: a client binary for the whole of psql**
+    NEW, and the article's main gain - the author states the trade himself:
+    every SQL script is executed by calling the PostgreSQL client, so psql is
+    mandatory, and in exchange the whole of psql's syntax is supported
+    (`cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Full psql support)
+    - a **design position**, not a measurement; the repository states both
+    halves separately, `sge/README.md` §Key features 'use psql client for
+    script execution, include native psql script support' and §Limitations
+    'Postgres DB only, psql client required', and gives the second reason at
+    §Git ('for the same reason it shells out to `psql`: the operator's
+    existing credentials just work … no second authentication model'); the
+    invocation is `psql -X -v ON_ERROR_STOP=1 -f <file>` with cwd `source_dir`
+    and credentials and TLS as libpq environment, `PGAPPNAME` on a cluster
+    (`sge/src/dbm_log.rs:352-405`), and the script therefore runs on psql's
+    own connection, not the one the YAML deploy and the history row use.
 
-12. **The two silent skips a hybrid invites**
-    Kept unchanged, from schema_guard/agent.md Traps 6 and 7: a foreign key is
-    added only when the referenced table is in the same YAML run, its primary
-    key read from the YAML and not from the database, so an FK pointing at a
-    table a V script created is skipped without an error; and data rows are
-    inserted only in a run where that table had a DDL change, so dictionary
-    rows added to an unchanged table do not arrive. Both produce no error,
-    which is why they are review items and not operational ones. Status:
-    shipped behaviour, marked verified in the code; demonstrated by no
-    example.
+12. **One transaction per file, and what it costs to give it up**
+    REVISED by the article's second gain. Every file gets `-1`, so a failed
+    script leaves nothing behind and the failure is written to the history row
+    (`sge/src/dbm_log.rs:387-390`, `:422-440`; `ok` and `msg` in
+    `sge/src/hl_table.yaml`); only a **V** file may opt out, by the config key
+    `version_transaction` (values `single`/`statement`,
+    `sge/src/i18n/en_clc.yaml:233-241`) or by a `--single-transaction=false`
+    marker in a comment line, and the key when set wins over the marker
+    (`dbm_log.rs:379-386`, `find_single_transaction` at `:577-628`).
+    Correction the chapter makes while citing it: the article says the marker
+    goes 'in the first line of the SQL file', and
+    `sge/examples/simple/V1_1__sample_ddl.sql` puts it on line **2** - the
+    scanner reads comment lines whose first two non-blank characters are `--`,
+    and in fact never stops at the first SQL line, so a marker in a later
+    comment is still honoured (verified against a faithful port of
+    `find_single_transaction`), which the code's own doc comment at
+    `dbm_log.rs:1003-1005` overstates. The cost no repository source states is
+    the article's: without the transaction, a re-run starts again at the
+    file's first line and 'may break even earlier than last time', because
+    what ran before the failure stayed committed - hence the author's rule to
+    write re-runnable SQL (`IF NOT EXISTS`) beside the marker. The retry that
+    makes this bite is shipped and unit-tested (`sge/src/xdb.rs:144-150`,
+    `src/xdb_test.rs:57` 'a failed one runs again'; the PostgreSQL side reads
+    only `and ok` rows, `dbm_log.rs:144`). One clause for the YAML side's own
+    switch - `transaction:` on a table plus `--schema_transaction table`,
+    which the article states in the same breath and which
+    `schema_guard/agent.md` trap 8 says schema_guard parses and does not act
+    on - then forward. Derived, and the single documented route to `CREATE
+    INDEX CONCURRENTLY`, since `concurrently: true` always fails inside
+    `migrate`'s transaction (`schema_guard/agent.md` trap 5).
 
-13. **What the record does not say: no provenance in the snapshot, no body in
-    the history row**
-    The baseline's §11 merged with a NEW second half, and the baseline's
-    --jira_prefix material handed to chapter 11. The snapshot: in
-    sge/examples/sql-and-yaml/test_result.yaml the column extra (added by
-    V1_0__table.sql) stands at lines 108-111 indistinguishable from the
-    columns S1_0__schema.yaml declared, S2_0__schema.yaml does not mention it
-    and does not lose it, test.sh diffs both the YAML snapshot and a filtered
-    pg_dump against committed expectations, and sge/README.md §Schema snapshot
-    restriction notice bounds what a snapshot reads back at all. The history
-    row: sge/src/hl_table.yaml declares sge_history with source, source_type,
-    version, checksum, script_tag, size and the rest, and no column for the
-    body, so the row says which file ran and not what code is installed -
-    which is the actual stated purpose of the comment habit
-    p4old/03-developing-and-deploying-code-in-the-database.md asks for and
-    sge/examples/sp/sp_first.sql demonstrates ("put comments, ticket number,
-    version or any information about the code"): the version-and-ticket
-    comment inside the function is the only way to learn which code version a
-    given database runs. Status: snapshot shipped and tested; the comment
-    habit asserted, the author's practice, enforced by nothing.
+13. **What the plan does not read**
+    Unchanged. `sge plan` reads a script with sqlparser and never reads SQL
+    back from the database; its own header says COPY data, `INSERT ... SELECT`
+    and psql's commands are not read (`sge/src/dbm_digest.rs:1-10`), the
+    reader is `\i`/`\ir`-aware to depth 8 and leaves out every other backslash
+    command, taking a trailing `\g`, `\gset`, `\gexec` or `\watch` as a
+    statement end (`dbm_digest.rs:1075-1100`, `ends_statement` at `:2124`) -
+    so the escape hatch is the part of a migration that review and chapter
+    11's approval gate see least.
 
 14. **Where the argument fails**
-    Rewritten: the baseline's central concession - that no document anywhere
-    states best practices for a hybrid schema, so every practice is derived
-    from two reference tables - no longer holds, because p4old/01 to p4old/04
-    are the author's own stated practices and routing criteria, publishable as
-    a dated design position. What is conceded instead: those practices are
-    asserted and not measured, their figures are document screenshots and not
-    benchmarks, they name the product by its older name and predate the
-    current code, and no source enumerates them as a practice set; nothing
-    measures whether a hybrid schema is reviewed better than either pure
-    model; no linter, validator or report cross-checks that a V script agrees
-    with an S file, and neither hazard in §10 has an example or a test; the
-    repository's own merge comparison has lost its intermediate state
-    (sge/docs, two identical files); and yt-cluster/sge_worker.md §2 lists
-    dry_run* and snapshot* as "not part of a roll", so every review artefact
-    in this chapter is the single-node one.
+    REVISED. Concedes as before that templates have no end-to-end deploy test
+    and no example directory, that grants merge without dedupe, that
+    `data`/`partition_by`/`data_file` are silently not inherited, that
+    `pg_partman` passes validation and nothing acts on it, and that undiffable
+    custom SQL lets a schema be right in YAML and wrong in the database; adds
+    what the article sharpens - the hatch is a subprocess by deliberate trade,
+    not by oversight, which is exactly why `yt-cluster/rdbm.md:62-66` says
+    ytserv must not inherit the dependency on a client binary and `rdbm.md` §6
+    lists 'no in-process executor for the imperative `V*.sql` half' as an open
+    gap; and adds the opt-out's own soft edges: the marker is read for V files
+    only though a `P` fixture carries it
+    (`sge/tests/test_scen/case1/P1_1__data.sql`), `--
+    single-transaction=false` with a space is silently not matched, any value
+    but exactly `false` means true, and nothing anywhere tests what a
+    half-applied file actually leaves behind.
 
 15. **What follows**
-    Hands off, and hands back: chapter 03 owns the script-type letters, the
-    within-version order and the history columns; chapter 04 the review
-    argument for a declaration as code; chapter 05 the no-DROP rule and the
-    type-change refusals; chapter 07 the templates and the sql: escape hatch
-    plus the comment and escaping mechanics this chapter no longer carries;
-    chapter 08 the dictionary rows Trap 7 disqualified from the S file;
-    chapter 09 the snapshot and the cross-environment compare; chapter 11 the
-    plan, --jira_prefix grouping and the double check; chapter 12 expand and
-    contract. Handed over outside this chapter: p4old/03's rollback argument
-    (dangerous and unnecessary on production; the rollback-like checksum wipe)
-    belongs to the part's unowned undo question; p4old/04's two-phase and
-    blue-green deploy belongs to chapters 12 and 13 and possibly to the two
-    reserved rollout chapters, which are specified elsewhere and are not
-    invented here; p4old/04's privileged-against-application account split
-    belongs to the security chapter nobody yet owns.
+    REVISED pointer list on the sources' own terms: the five letters and the
+    version-by-version order are chapter 03 (`sge/src/lib.rs:489-510`,
+    `sge/src/hl_table.yaml`, and the author's own table and figure in
+    `cap/p4old/02-pre-and-post-scripts-and-versioning.md`); `data`/`data_file`
+    rows, left out of templates here, are chapter 08; the snapshot limits that
+    make custom SQL one-way are chapter 09; the digest's plan and its double
+    check are chapter 11; the YAML-side transaction switch and `CREATE INDEX
+    CONCURRENTLY` belong to the no-downtime chapter `p2/00_outline.md` says
+    nobody owns; and the per-node roll that runs this same `psql` on every
+    node is chapter 13 (`yt-cluster/sge_worker.md` §§1, 5, 11).
 
 ## What no source provides
 
-- No measurement of reviewability, still. The four articles are design
-  position and worked practice; their figures are Google Docs screenshots of a
-  diff, not benchmarks. Nothing anywhere reports review time, reviewer error
-  rate or an incident caused by a hybrid schema, so no comparative claim about
-  hybrid against either pure model can be made.
-- No tooling cross-checks the two halves. No linter, validator or report in
-  sge, schema_guard or yt-cluster tells an operator that a V script
-  contradicts an S file, or that the next S deploy will drop a NOT NULL a V
-  script added.
-- Neither hazard in §10 has an example or a test. sge/examples/sql-and-yaml/
-  covers happy paths only: nothing runs a V and then an S in one directory and
-  shows the constraint dropped, and nothing shows an entity dropped in SQL and
-  recreated by the next comparison. Both are now attributable to the author
-  rather than derived, which is an improvement in provenance and not in
-  evidence.
-- The repository has lost the merge case's intermediate state.
-  sge/docs/S1_0__schema_alise.yaml and S1_0__schema_john.yaml are
-  byte-identical (924 bytes each, both already carrying name and code), so §8
-  cannot show 'a column each' from the repository at all and must lean on
-  p4old/img/1-3.png to 1-5.png. Either the two files are restored to one
-  column each or the chapter prints screenshots.
-- The articles' SQL is not runnable as printed and must not be reproduced
-  verbatim: ADD COLUMN IF NOT EXIST (missing S) in p4old/01, and CREATE INDEX
-  iemails ON emails; with no column list in p4old/02. The repository's
-  V1_0__schema_alise.sql and V1_0__schema_john.sql carry no IF NOT EXISTS at
-  all, so the guarded-alteration cost argument has no repository artefact
-  behind it.
-- No statement of when a hybrid is collapsed back to one model. p4old/04 gives
-  a direction of travel (declarative early, controlled scripts under load) but
-  names no trigger, no threshold and no procedure, and does not say the
-  declarative half is dropped - so the criterion is a tendency, not a rule.
-- The stage criterion is undated against the current code and repeated nowhere
-  in the repositories. p4old/04 predates the present naming and no file in
-  sge, schema_guard or yt-cluster restates it, so it cannot be presented as
-  the product's documented guidance.
-- The transaction controls are less symmetric than the article's framing.
-  sge/src/dbm_log.rs:379 reads the opt-out only when source_type == 'V', so a
-  P, S or R file always runs in one transaction, while the YAML side's
-  --schema_transaction takes three values (file, table, retry) against the SQL
-  side's two. §11 has to say so.
-- No measured or tested claim about a mixed run's commit boundaries. The
-  two-boundary fact comes from sge/agent.md's architecture description, and no
-  test exercises a V script failing after a successful S deploy in the same
-  run.
-- No directory-layout guidance for a large hybrid schema - one S file or many,
-  how to name and order them, where V scripts live relative to them. sge reads
-  several schema files and the ordering consequence is stated only for
-  security declarations.
-- p4old/README.md, which PLAN.md says records which chapters each article
-  feeds, does not exist in cap/p4old/. Seven extracted articles and sixteen
-  figures are there; the mapping file is not.
+- CORRECTED FROM THE BASELINE: the baseline gap 'no shipped example uses
+  --single-transaction=false' is false.
+  `sge/examples/simple/V1_1__sample_ddl.sql:2` carries it, as do four fixtures
+  under `sge/tests/test_scen/case1` and `case2`. What is genuinely missing is
+  an assertion of its effect: `examples/simple/test.sh` diffs the resulting
+  schema and pg_dump output, never the transaction boundary, and
+  `.github/workflows/` (apt, audit, coverage, sbom, scout, trivy) does not run
+  the example suite at all. No test anywhere shows a half-applied file after a
+  failure.
+- No source states that `version_transaction`, when set, overrides a file's
+  marker entirely; the precedence is read from `sge/src/dbm_log.rs:379-386`
+  and documented nowhere. The CLI help names the values `single` and
+  `statement` (`sge/src/i18n/en_clc.yaml:233-241`) while the article writes
+  `--version_transaction=no`, which works only because the code compares for
+  equality with 'single'.
+- No source states that the marker is read for `V` files only.
+  `sge/tests/test_scen/case1/P1_1__data.sql` carries it and the unit test at
+  `dbm_log.rs:831-834` asserts the scanner's answer for it, but at deploy a P
+  file always gets `-1` (`dbm_log.rs:379-390`). A reader who copies the marker
+  into a P or R file will get no warning and no effect.
+- Nothing documents the spellings that silently fail: `--
+  single-transaction=false` with a space is not matched, and any value other
+  than the exact five characters `false` means true. Derived from
+  `find_single_transaction` (`sge/src/dbm_log.rs:577-628`), verified against a
+  faithful port.
+- The code's own doc comment (`sge/src/dbm_log.rs:1003-1005`) says the marker
+  is 'read up to the first SQL line'; the loop does not stop there, so a
+  marker in a comment line after SQL is still honoured. No test covers that
+  case, so the correct statement is derived from the code and contradicted by
+  the nearest thing to documentation.
+- No source measures or tests what the opt-out leaves behind. That statements
+  before the failure stay committed is the article's account plus PostgreSQL's
+  ordinary semantics, not anything sge states, logs or asserts.
+- The article's own re-runnability advice carries an error the chapter must
+  not repeat: it says to add `IF NOT EXISTS` when dropping a table or column,
+  where PostgreSQL's clause is `IF EXISTS`
+  (`cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Full psql support).
+- The YAML-side transaction switch (`transaction:` on a table,
+  `--schema_transaction table|retry`) has no owner. It is one clause here;
+  `p2/00_outline.md` assigns it to the no-downtime chapter that does not
+  exist.
+- Unchanged from the baseline: no end-to-end test or example deploys a
+  template against a live database; no source documents what a template does
+  NOT hand down; no source explains why template grants are appended without
+  dedupe; no source says whether `plan` attributes an inherited column to the
+  child or the template; no source relates the five letters to the `D`
+  data-file source kind (chapter 08's); nothing gives a sense of proportion
+  for how much of a real schema ends up in `sql:` fields; no source covers the
+  minimum psql version the reachable meta-commands assume, or what sge does
+  when psql is a different major version than the server.
+- The chapter takes no figure from the new material: `p4old/img/2-2.png` is
+  the version-by-version P/S/V/R/A diagram, which belongs to 2.02, and
+  `p4old/img/2-1.png` is the article's header image.
+- Balance: nine of fifteen sections are the template and declaration-SQL half,
+  resting on parse-level evidence, while the psql half the new material
+  strengthened is six. If the part's merge of 2.05 into 2.06 goes ahead, that
+  ratio is what should be rebalanced.
 
 ## In the contract, in no source read
 
-- 'The practices that keep a hybrid schema reviewable' as an enumerated,
-  product-documented practice set. The articles state practices and the
-  concession changes shape, but no source lists them as such, and nothing
-  measures reviewability. The chapter must label every practice asserted, the
-  author's own, and dated.
-- Any claim that the hybrid model is easier, safer or better reviewed than
-  either model used alone. No source compares them on any measure, and the
-  articles argue a position rather than report one.
-- Any claim about how Flyway or Liquibase handle mixed declarative and
-  imperative schemas. PLAN.md row 02 names a dbinvent.com/rdbm comparison and
-  cap/p4old/06-migrating-from-flyway-and-liquibase.md exists, but both belong
-  to chapter 02; a comparison written from here would be invention.
-- Any claim that the schema format carries a function's body or a git link to
-  it. p4old/03's marginal note is the author's intent only;
-  schema_guard/agent.md Trap 8 says functions:, procedures:, views: and
-  sequences: are parsed and not acted on, and schema_guard/src/schema.yaml
-  merely admits the keys. Print it as design, not built.
-- Any claim that a mixed run rolls back as one unit. YAML and psql commit
-  separately (sge/agent.md), and nothing in the sources gives a mixed run a
-  single boundary.
-- Any claim that the rolling deploy treats S and V differently.
-  yt-cluster/sge_worker.md §1 says each node runs an ordinary sge run; chapter
-  13 and the two reserved rollout chapters own the roll.
-- Any hybrid-specific drop hazard beyond the two in §10. with_index_drop and
-  with_trigger_drop apply to an index or trigger whose definition changed and
-  with_revoke to a privilege no longer granted; 'absent means unchanged' holds
-  and chapter 05 owns it.
-- PLAN.md row 2.06's source cell, '`sge/README.md` §sql-and-yaml, examples',
-  names a section that does not exist. The material is sge/README.md line 49
-  plus the directory sge/examples/sql-and-yaml/, and the row should add
-  schema_guard/agent.md, sge/man/en.h2m, sge/src/hl_table.yaml, sge/docs/ and
-  p4old/01 to p4old/04. The row cannot be fixed from inside the chapter.
+- `tpl2.md`, the plan's first named source for row 07, supports nothing in
+  this chapter: `yt-cluster/tpl2.md` is an audit of `PeerAzLevel` and
+  hierarchical topology and contains no occurrence of a table template or of
+  schema SQL. The plan row's source cell is wrong and should be corrected to
+  the schema_guard repository plus
+  `cap/p4old/02-pre-and-post-scripts-and-versioning.md`.
+- `sge/README.md`, the plan's second named source, carries three sentences on
+  templates (§Schema files) that understate the feature: they name columns,
+  triggers and grants and omit owner, description, `sql`, `constraint` and
+  `security`, which the code also merges.
+- Nothing supports table templates in a cluster context: `sge_worker.md` and
+  `migration.md` contain no occurrence of 'template', and neither do any of
+  the seven new articles, so there is no node-by-node, roll-order or
+  mixed-schema story to tell and the chapter stays single-node on this point.
+  Nothing here belongs to the two reserved rollout chapters.
+- Nothing supports a link to PostgreSQL's own `CREATE TABLE ... LIKE`, table
+  inheritance, or partition templates. schema_guard's templates are a
+  YAML-level merge PostgreSQL never sees, and the `pg_partman` block passes
+  validation with nothing acting on it.
+- Nothing supports a claim that custom SQL is validated, parsed or checked
+  before being sent; it is inserted verbatim after `as_esc` strips a trailing
+  comment, and the only gate is PostgreSQL's refusal at apply time.
+- The plan's thesis word 'escape hatch' is still not one mechanism. The
+  sources describe two unrelated ones - `sql:`/`constraint` fields inside a
+  declaration, and P/V/R/A scripts run by a real psql - and the new article
+  covers only the second, so the chapter must keep them apart rather than
+  present one. What the article does now support is the thesis's other half,
+  'keeps psql features reachable': that is no longer an unsourced framing but
+  the author's stated design trade.
 
 ## On the sources
 
-I read all four articles in full rather than trusting the brief, and checked
-every repository claim against sge and schema_guard. Three of the four claimed
-gains are there and are substantial:
-p4old/04-from-pet-project-to-production.md supplies the stage-based routing
-criterion that the baseline's §1 had only as a single README line and becomes
-a new §2; p4old/01-parallel-backend-development.md supplies the four-point
-cost case against one script per ticket and the same-name-different-type
-collision, which together become a new §9 and are the review argument the
-chapter's contract was short of; and
-p4old/02-pre-and-post-scripts-and-versioning.md supplies the second,
-opposite-direction hazard with the author's own remedy (remove the entity from
-the S file) plus the re-runnable-safe-SQL practice and the symmetric framing
-of the transaction controls.
-p4old/03-developing-and-deploying-code-in-the-database.md supplies the
-hybrid-routing rule for in-database code (new §6) and the stated purpose of
-the version-and-ticket comment, which pairs with sge/src/hl_table.yaml having
-no column for a function body. Taken together these let §14 drop the
-baseline's flat concession that no source states practices for a hybrid schema
-- the author's own articles do - while keeping every honest limit: asserted,
-not measured, dated, and named by the product's older name. What I refused:
-the brief's claim that article 02 turns §3 from an artefact into a stated
-design intent is overstated, because sge/examples/sql-and-yaml/P1_0__sp.sql's
-own comment already states that intent, so the article adds a second worked
-pair and no more; the brief's claim that the type collision 'reaches the
-database' silently, which it does not - the second script fails when it runs,
-and what the declarative model buys is that the clash is a text conflict at
-review time instead; and the article's framing of the transaction controls as
-a matched pair, since sge/src/dbm_log.rs:379 reads the first-line opt-out only
-for V files. I also refused to reproduce the articles' two unrunnable SQL
-fragments (ADD COLUMN IF NOT EXIST, CREATE INDEX iemails ON emails;), dropped
-the baseline's §7 (a schema file is code) and the --jira_prefix half of its
-§12 because p2/00_outline.md assigns both to chapters 04, 07 and 11, and
-handed p4old/03's rollback argument, p4old/04's two-phase and blue-green
-deploy and its privileged-account split to the part's undo question, to
-chapters 12 and 13 or the two reserved rollout chapters, and to the unowned
-security chapter rather than keeping them. Two factual corrections to the
-baseline's own source note: it cites sge/examples/docs/README.md, which does
-not exist (the files are in sge/docs/), and the two developer YAML files there
-are byte-identical today, so the chapter's merge case has no repository
-artefact for its middle step.
+I read `cap/p4old/02-pre-and-post-scripts-and-versioning.md` in full and
+checked every claim of its §Full psql support against `sge/src/dbm_log.rs`,
+`src/xdb.rs`, `src/hl_table.yaml`, `src/i18n/en_clc.yaml`, `sge/README.md` and
+`yt-cluster/rdbm.md`; both claimed gains are genuinely there. The article
+changed two things: it turned the psql dependency from a README feature bullet
+into the author's own stated trade - the client binary accepted in exchange
+for complete psql syntax support - which earns a new section 11 and gives
+sections 11 and 14 the design position `rdbm.md`'s 'no in-process executor'
+gap was bought against; and it supplied the one written account of the
+`--single-transaction=false` opt-out's cost (a failed script restarts at the
+file's first line and may break earlier than before, so the marker needs
+re-runnable SQL beside it), which no repository source states and which now
+anchors section 12. Three corrections go with the citation: the marker is not
+confined to the first line (`sge/examples/simple/V1_1__sample_ddl.sql` puts it
+on line 2, and `find_single_transaction` at `dbm_log.rs:577-628` in fact never
+stops scanning at the first SQL line); the article's
+`--version_transaction=no` is not one of the shipped values, which are
+`single` and `statement`; and its advice to add `IF NOT EXISTS` when dropping
+is `IF EXISTS` in PostgreSQL. I also had to retire the baseline's own gap that
+no shipped example uses the marker - one does. I refused the rest of the
+article: its five-letter table, its version-by-version order and its figure
+`2-2.png` go to 2.02, which `p2/00_outline.md` says owns them, so the
+baseline's section 11 ('The version is the outer loop') is handed over and
+section 10 narrowed to the P/A hatch this chapter is left; its 'Final mix'
+hazard (a YAML schema recreating what a later script dropped) belongs to 2.04
+and 2.05; and its `transaction:`/`--schema_transaction` pair stays one clause
+pointed at the unowned no-downtime chapter. No article in the series mentions
+templates at all, so the chapter's whole first half gains nothing and its
+parse-level status stands. The article names the product Rumba[rdbm] and signs
+off 'rdbm help migrate'; where it is quoted the book writes `sge` and YT
+Cluster, and the old name is never printed as current.
 
 ## The Russian titles
 
 Same order, for the mirrored chapter in `cap/ru/`.
 
-1. Гибридная схема - это один каталог, а не два инструмента
-2. С какой половины начинать - вопрос стадии проекта, а не типа объекта
-3. P перед S: YAML вправе ссылаться на то, что не умеет создавать
-4. Представления, функции и последовательности не объявляются - а задумывалось
-   иначе
-5. Изменение, невидимое для diff, должно уйти в версионный скрипт
-6. Куда попадает код в базе: R, пока схема стоит, версионный R, когда она
-   меняется
-7. Три контракта изменяемости и SQL, который обязан выдержать второй запуск
-8. Двое разработчиков, по колонке каждый: что две модели делают со слиянием
-9. Чего стоит «один скрипт на тикет» и какое столкновение он прячет
-10. Две опасности, по одной в каждую сторону
-11. Один запуск - не одна транзакция, и у рычагов симметричная пара
-12. Два молчаливых пропуска, которые провоцирует гибрид
-13. Чего не говорит запись: ни происхождения в снимке, ни тела в истории
-14. Где довод не работает
+1. Шаблон - это таблица, которую никогда не создают
+2. Что шаблон передаёт, в каком порядке и что оставляет себе
+3. Шаблоны не вкладываются друг в друга и не выходят за пределы файла
+4. Одно объявление на всех потомков: шаблоны и построчный доступ
+5. Статус: единственный рабочий пример шаблона не разбирался до ноября
+6. Где в объявлении можно написать свой SQL
+7. Свой SQL применяется один раз и больше ни с чем не сравнивается
+8. `--` обрезает значение, а идентификатор не отвергают, а укорачивают
+9. При переносе на другую СУБД свой SQL отбрасывают, и о каждом пропуске
+   сообщают
+10. Этой главе принадлежат две буквы: P - до, A - после
+11. Сделка: зависимость от клиента в обмен на весь psql
+12. Одна транзакция на файл - и чего стоит от неё отказаться
+13. Что план не читает
+14. Где рассуждение не работает
 15. Что дальше

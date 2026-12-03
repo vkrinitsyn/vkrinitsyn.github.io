@@ -1,0 +1,50 @@
+# The fix, which is the shape schema_guard/tests/example_template.yaml has
+# carried since 2026-11-19: the second template is defined, so the sample
+# parses and both children resolve.
+#
+# One line of the repository's file is the reason it is worth reading at all,
+# and it is a comment:
+#
+#   # A second template, for a table to take two (2026-11-19: orders named it,
+#   # none defined it - the sample did not parse)
+#
+# This file is that sample with its schema renamed to `tmplx` so that the four
+# cases of this directory can be run one after another against one database.
+# Nothing else is changed: the table names, the column types, the grant and -
+# this matters for the column order - the ORDER of
+# `template: [tmplx.base_table, audit_template]` are the sample's.
+#
+# What the merge makes of that order is ex/p2/06-template-merge/, part 3.
+
+database:
+  - schema:
+    schemaName: tmplx
+    tables:
+      - table:
+          tableName: base_table
+          template: true
+          columns:
+            - column: { name: id, type: serial, constraint: { primaryKey: true } }
+            - column: { name: created_at, type: timestamp, defaultValue: now() }
+            - column: { name: updated_at, type: timestamp }
+          grant:
+            - all: app_user
+
+      - table:
+          tableName: audit_template
+          template: true
+          columns:
+            - column: { name: changed_by, type: varchar(80) }
+
+      - table:
+          tableName: users
+          template: [base_table]
+          columns:
+            - column: { name: email, type: varchar(255) }
+            - column: { name: name, type: varchar(100) }
+
+      - table:
+          tableName: orders
+          template: [tmplx.base_table, audit_template]
+          columns:
+            - column: { name: total, type: "numeric(10,2)" }

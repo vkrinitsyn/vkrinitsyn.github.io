@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The archive's tag exists first, every node is told at once, and each copy becomes a sender</title>
+  <desc id="de">On the left, six nodes. The origin holds the archive, drawn as a block carrying
+    its tag, zip:name at twelve hex digits of its md5, computed before the roll starts. Arrows go
+    outward from the origin to three nodes, and a second generation of arrows goes from two early
+    receivers on to two later ones, so the shape is a fan-out rather than a star. One arrow is
+    marked with the 1 MiB chunk the bytes travel in. Thirty seconds appears twice: a sender gone
+    silent that long is dropped and the next asked, and nothing sent for that long fails the
+    node's row and halts the roll. On the right, what happens on every receiving node: the bytes
+    land under the daemon's own directory at fs_dir slash sge-zip slash md5 slash name, mode 0700,
+    while the path the operator named in source_zip stays empty and is struck through. Nothing is
+    ever written there.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 11px; font-weight: 650; }
+    .tag  { font-size: 10.5px; font-weight: 650; }
+    .lbl  { font-size: 10.5px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .okt  { font-size: 10.5px; fill: var(--ok); font-weight: 600; }
+    .warnt{ font-size: 10.5px; fill: var(--warn); font-weight: 600; }
+    .circ { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .orig { fill: var(--accentbg); stroke: var(--accent); stroke-width: 2; }
+    .has  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.4; }
+    .blk  { fill: var(--accent); }
+    .blk2 { fill: var(--accent2); }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .g1   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .g2   { stroke: var(--accent2); stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .strk { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+  </style>
+  <defs>
+    <marker id="b1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent)"/></marker>
+    <marker id="b2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--accent2)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="20">THE TAG EXISTS BEFORE ANY NODE HAS THE BYTES</text>
+  <rect class="pan" x="14" y="28" width="268" height="34" rx="4"/>
+  <text class="tag mono" x="26" y="43">zip:&lt;name&gt;@&lt;md5, 12 hex digits&gt;</text>
+  <text class="note" x="26" y="56">computed on the origin, before the roll starts</text>
+
+  <circle class="orig" cx="78" cy="132" r="28"/>
+  <text class="nd" x="78" y="130" text-anchor="middle">origin</text>
+  <text class="note" x="78" y="143" text-anchor="middle">has it</text>
+  <rect class="blk" x="62" y="96" width="32" height="12" rx="2"/>
+
+  <circle class="has" cx="216" cy="86"  r="25"/>
+  <circle class="has" cx="216" cy="168" r="25"/>
+  <circle class="has" cx="216" cy="250" r="25"/>
+  <circle class="has" cx="330" cy="124" r="25"/>
+  <circle class="has" cx="330" cy="212" r="25"/>
+  <text class="nd" x="216" y="90"  text-anchor="middle">n2</text>
+  <text class="nd" x="216" y="172" text-anchor="middle">n3</text>
+  <text class="nd" x="216" y="254" text-anchor="middle">n4</text>
+  <text class="nd" x="330" y="128" text-anchor="middle">n5</text>
+  <text class="nd" x="330" y="216" text-anchor="middle">n6</text>
+  <rect class="blk2" x="204" y="60"  width="24" height="9" rx="2"/>
+  <rect class="blk2" x="204" y="142" width="24" height="9" rx="2"/>
+  <rect class="blk2" x="204" y="224" width="24" height="9" rx="2"/>
+  <rect class="blk2" x="318" y="98"  width="24" height="9" rx="2"/>
+  <rect class="blk2" x="318" y="186" width="24" height="9" rx="2"/>
+
+  <path class="g1" d="M103 117 L188 93"  marker-end="url(#b1)"/>
+  <path class="g1" d="M106 132 L190 165" marker-end="url(#b1)"/>
+  <path class="g1" d="M99 155 L194 240"  marker-end="url(#b1)"/>
+  <path class="g2" d="M240 97 L306 118"  marker-end="url(#b2)"/>
+  <path class="g2" d="M239 180 L308 204" marker-end="url(#b2)"/>
+
+  <text class="lbl" x="16" y="232">1 MiB chunks</text>
+  <path class="sp" d="M86 228 L132 182"/>
+  <text class="note" x="250" y="272">each copy is one more sender</text>
+
+  <text class="warnt" x="14" y="296">30 s</text>
+  <text class="lbl" x="48" y="296">a sender silent that long is dropped, the next asked</text>
+  <text class="warnt" x="14" y="314">30 s</text>
+  <text class="lbl" x="48" y="314">nothing sent that long: the node's row fails, the roll halts</text>
+  <text class="note" x="14" y="336">A node sends only a file it holds under that tag, md5 checked</text>
+  <text class="note" x="14" y="349">before anything leaves; a caller names a tag and never a path.</text>
+  <text class="note" x="14" y="366">No number here is a measurement: no document times the transfer.</text>
+
+  <path class="sp" d="M388 28 V366"/>
+  <text class="hd" x="404" y="20">ON EVERY RECEIVING NODE</text>
+
+  <rect class="pan" x="404" y="28" width="300" height="60" rx="4"/>
+  <text class="okt" x="416" y="46">where the bytes land</text>
+  <text class="tag mono" x="416" y="63">&lt;fs_dir&gt;/sge-zip/&lt;md5&gt;/&lt;name&gt;</text>
+  <text class="note" x="416" y="79">mode 0700, owned by the daemon, only the latest kept</text>
+
+  <rect class="wbx" x="404" y="100" width="300" height="56" rx="4"/>
+  <text class="warnt" x="416" y="118">the path the operator named</text>
+  <text class="tag mono" x="416" y="136">source_zip=/opt/db/rel.zip</text>
+  <path class="strk" d="M414 132 H584"/>
+  <text class="note" x="416" y="150">empty on every node but the origin - nothing is written here</text>
+
+  <text class="hd" x="404" y="182">WHAT THIS BUYS, AND WHAT IT DOES NOT</text>
+  <rect class="pan" x="404" y="190" width="300" height="58" rx="4"/>
+  <text class="lbl" x="416" y="208">A decoy archive planted at that path on a peer</text>
+  <text class="lbl" x="416" y="224">is not used: the peer runs the origin's scripts.</text>
+  <text class="lbl" x="416" y="240">The origin killed mid-roll, the rest finish from a copy.</text>
+
+  <rect class="pan" x="404" y="260" width="300" height="58" rx="4"/>
+  <text class="note" x="416" y="278">No transfer time for an archive of any size, no</text>
+  <text class="note" x="416" y="292">throughput, no observed size, no bound on concurrent</text>
+  <text class="note" x="416" y="306">pulls per node. Checked on six nodes, not measured.</text>
+</svg>

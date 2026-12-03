@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The pipeline's timeline, the gap between approval and migration, and what crosses it unseen</title>
+  <desc id="de">A left to right timeline: plan, the plan file and page kept as an artifact, approval
+    in an environment that holds required reviewers and no secrets, then a gap drawn as a real
+    interval, then a second plan into a new file, the cmp minus s gate, and migrate. Five things
+    enter the gap and each ends at the gate. A second versioned script added to the directory, a
+    column added to the YAML declaration, and the declared table created in the database by hand all
+    make the files differ and stop the run. A versioned script's body edited under the same name and
+    version, and a table no declaration mentions appearing in the database, both leave the files
+    byte identical and the migration runs. The reason is given once: the compared file is a plan,
+    not a database, and for a versioned script it holds only the include line with the script's
+    name. A second band shows what checksum guards, drawn on a version axis as the versions already
+    in the history, with no overlap at all with the versions a plan contains. A margin note flags
+    the gate's own error text, the database changed since the plan, as claiming more than a
+    comparison of two dry runs can detect.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .code { font-size: 9px; }
+    .item { font-size: 10px; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .st   { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .gate { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.4; }
+    .gap  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .orow { fill: var(--panel); }
+    .wrow { fill: var(--warnbg); }
+    .oedg { fill: var(--ok); }
+    .wedg { fill: var(--warn); }
+    .band { fill: var(--rest); }
+    .l    { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink2)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="20">THE WHOLE SAFETY MECHANISM IS A cmp OF TWO DRY RUNS - A SAMPLE IN DOCUMENTATION, NOT A WORKFLOW THAT RUNS</text>
+
+  <rect class="st" x="16" y="30" width="72" height="40" rx="3"/>
+  <text class="code mono" x="52" y="47" text-anchor="middle">sge plan</text>
+  <text class="note"      x="52" y="60" text-anchor="middle">job 1</text>
+  <rect class="st" x="94" y="30" width="118" height="40" rx="3"/>
+  <text class="code mono" x="153" y="47" text-anchor="middle">plan.sql, plan.md</text>
+  <text class="note"      x="153" y="60" text-anchor="middle">kept as an artifact</text>
+  <rect class="st" x="218" y="30" width="126" height="40" rx="3"/>
+  <text class="item" x="281" y="46" text-anchor="middle">approval</text>
+  <text class="note" x="281" y="60" text-anchor="middle">reviewers, no secrets</text>
+
+  <rect class="gap" x="350" y="30" width="110" height="40" rx="3"/>
+  <text class="item" x="405" y="46" text-anchor="middle" style="fill:var(--warn)">THE GAP</text>
+  <text class="note" x="405" y="60" text-anchor="middle">no lock, no reservation</text>
+
+  <rect class="st" x="466" y="30" width="110" height="40" rx="3"/>
+  <text class="code mono" x="521" y="47" text-anchor="middle">plan &gt; now.sql</text>
+  <text class="note"      x="521" y="60" text-anchor="middle">before the migration</text>
+  <rect class="gate" x="582" y="30" width="62" height="40" rx="3"/>
+  <text class="code mono" x="613" y="54" text-anchor="middle">cmp -s</text>
+  <rect class="st" x="650" y="30" width="54" height="40" rx="3"/>
+  <text class="code mono" x="677" y="54" text-anchor="middle">migrate</text>
+
+  <path class="l" d="M88 50 H92 M212 50 H216 M344 50 H348 M460 50 H464 M576 50 H580 M644 50 H648"
+        marker-end="url(#a1)"/>
+
+  <text class="hd" x="16"  y="96">WHAT ENTERS THE GAP</text>
+  <text class="hd" x="470" y="96">cmp</text>
+  <text class="hd" x="540" y="96">THE PIPELINE THEN</text>
+
+  <rect class="orow" x="16" y="102" width="688" height="24" rx="2"/>
+  <rect class="oedg" x="16" y="102" width="3" height="24"/>
+  <text class="item"      x="28"  y="118">a second V script added to the directory</text>
+  <text class="code mono" x="470" y="118">differs</text>
+  <text class="item"      x="540" y="118" style="fill:var(--ok)">caught - the run stops</text>
+
+  <rect class="orow" x="16" y="130" width="688" height="24" rx="2"/>
+  <rect class="oedg" x="16" y="130" width="3" height="24"/>
+  <text class="item"      x="28"  y="146">a column added to the YAML declaration</text>
+  <text class="code mono" x="470" y="146">differs</text>
+  <text class="item"      x="540" y="146" style="fill:var(--ok)">caught - the run stops</text>
+
+  <rect class="orow" x="16" y="158" width="688" height="24" rx="2"/>
+  <rect class="oedg" x="16" y="158" width="3" height="24"/>
+  <text class="item"      x="28"  y="174">the database gained the declared table by hand</text>
+  <text class="code mono" x="470" y="174">differs</text>
+  <text class="item"      x="540" y="174" style="fill:var(--ok)">caught - the run stops</text>
+
+  <rect class="wrow" x="16" y="186" width="688" height="24" rx="2"/>
+  <rect class="wedg" x="16" y="186" width="3" height="24"/>
+  <text class="item"      x="28"  y="202">a V script's body swapped, same name and version</text>
+  <text class="code mono" x="470" y="202">the same</text>
+  <text class="item"      x="540" y="202" style="fill:var(--warn)">passed - migrate runs</text>
+
+  <rect class="wrow" x="16" y="214" width="688" height="24" rx="2"/>
+  <rect class="wedg" x="16" y="214" width="3" height="24"/>
+  <text class="item"      x="28"  y="230">the database gained a table no declaration mentions</text>
+  <text class="code mono" x="470" y="230">the same</text>
+  <text class="item"      x="540" y="230" style="fill:var(--warn)">passed - migrate runs</text>
+
+  <path class="sp" d="M460 102 V238 M530 102 V238"/>
+
+  <text class="note" x="28" y="256">The reason, once: what is compared is a plan, not a database. For a versioned script the file holds the include line</text>
+  <text class="code mono" x="28" y="270">\i [./db/sql]V1_1__orders.sql</text>
+  <text class="note" x="212" y="270">and nothing of the body, and the declaration's statements say nothing of a table it never declared.</text>
+
+  <text class="hd" x="16" y="300">AND checksum COVERS THE OTHER SCRIPTS - THE TWO BANDS DO NOT MEET</text>
+
+  <rect class="band" x="120" y="312" width="252" height="34" rx="2"/>
+  <rect class="gap"  x="372" y="312" width="248" height="34" rx="2"/>
+  <path class="ax" d="M120 356 H620"/>
+  <text class="code mono" x="140" y="333">V1_1  V1_2  V1_3</text>
+  <text class="code mono" x="392" y="333">V1_4  V1_5</text>
+  <text class="note" x="140" y="370">already in the history: what checksum guards</text>
+  <text class="note" x="392" y="370">not run yet: all a plan can ever contain</text>
+  <path class="sp" d="M372 306 V362"/>
+
+  <text class="code mono" x="16" y="396">checksum=false</text>
+  <text class="note"      x="100" y="396">a changed script already run is passed over in silence;</text>
+  <text class="code mono" x="16" y="410">checksum=true</text>
+  <text class="note"      x="100" y="410">SGE-E305, refused. Neither state reaches a script in a pending release.</text>
+
+  <rect class="gap" x="16" y="420" width="688" height="26" rx="2"/>
+  <text class="code mono" x="26" y="437">::error::the database changed since the plan</text>
+  <text class="note"      x="296" y="437">- the gate's own words, claiming more than a cmp of two dry runs can detect</text>
+</svg>

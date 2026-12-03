@@ -1,0 +1,248 @@
+# 11-deploy-gate/db.yml - the four slots as a CI job, with the cluster's own
+# slots mapped onto them.
+#
+# Illustrative: needs a cluster and a CI runner that reaches it. NOT RUN. No
+# output of this workflow is shown anywhere in this directory.
+#
+# WHERE EACH JOB COMES FROM, because the two halves do not have the same
+# standing and the file should not hide it:
+#
+#   plan, approval, roll, contract   SHIPPED. These four are the sample
+#     workflow of yt-cluster/sge_worker.md section 5, A CI's plan, review and
+#     roll, with its own environments, its one-node rule and psql as its only
+#     tool. The contract job is section 5's sentence that the contract step is
+#     its own roll, after the app is out, made into a job.
+#
+#   verify_db, verify_app            A DESIGN POSITION, worked on ONE DATABASE.
+#     These two are the author's four-slot gate - database, verify the
+#     database, application, verify the application - from an article written
+#     under the product's older name, with no cluster and no replication in it.
+#     Nothing shows that sequence executed against a rolled cluster, and this
+#     book does not print it as practice. They are here because the chapter's
+#     argument is that the order has four slots and not two; they are marked
+#     because nothing says what verify means across six nodes.
+#
+# THE TWO SETS OF FOUR ARE NOT THE SAME FOUR, which is the finding. The
+# article's are database, verify, application, verify. The cluster's shipped
+# slots are: only a backward-compatible change goes before the app;
+# schema-adaptive code goes before its migration and never with it; the
+# contract step is its own roll after the app is out; and a failed roll's
+# message stops the release. There is no verify slot among them.
+#
+# Requires: a self-hosted runner that reaches one node, the node's password in
+# the environment db, the required reviewers in the environment production,
+# psql on the runner, and a C sge_role row naming the role the CI connects as.
+# PGHOST names ONE node's host and never the DNS alias, because a check's rows
+# stay on the node that compared.
+
+name: db
+
+on:
+  push:
+    branches: [main]
+    paths: ["db/**"]
+  # the contract step is its own roll and is started by a person, by hand,
+  # after the application is out. It is not reachable from a push.
+  workflow_dispatch:
+    inputs:
+      contract_version:
+        description: "the version of the contract step, e.g. 1.3"
+        required: true
+
+permissions:
+  contents: read
+
+# a plan is refused while a roll runs, so runs of this workflow do not overlap
+concurrency: {group: db, cancel-in-progress: false}
+
+env:
+  PGHOST: node1.db.example.com   # one node for the run: its checks stay there
+  PGUSER: ci                     # the role C sge_role names
+  PGDATABASE: app
+  HIST: public.sge_history        # C sge_history; the functions are in its schema
+
+jobs:
+
+  # ---------------------------------------------------------------- SHIPPED
+  # Slot 0 of the cluster's own: plan the same commit on every node, so a
+  # reviewer sees what each node would do. No verdict is on this page: nothing
+  # here says a statement is backward compatible or is not, which is a recorded
+  # gap in the integration's own analysis and is not built.
+  plan:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, db]
+    environment: db
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - id: plan
+        env:
+          PGPASSWORD: ${{ secrets.DB_PASSWORD }}
+          SHA: ${{ github.sha }}
+        run: |
+          q() { psql -XtAq -v ON_ERROR_STOP=1 -c "$1"; }
+          S=${HIST%%.*}
+          version=$(find db -name '[VS][0-9]*__*' -printf '%f\n' \
+            | sed -n 's/^[VS]\([0-9][0-9_.]*\)__.*/\1/p' | tr _ . | sort -V | tail -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          id=$(q "select $S.yt_sge_request('yt:plan', '$version', '$SHA')")
+          for i in $(seq 130); do
+            m=$(q "select msg from $S.yt_sge_rows() where id = $id") || m=yt:plan
+            [ "$m" = yt:plan ] || break
+            sleep 5
+          done
+          echo "## plan $id of $SHA to $version: $m" >> "$GITHUB_STEP_SUMMARY"
+          # one row per distinct plan, with the nodes that make it
+          for md in $(q "select md5 from ${HIST}_check_groups where history_id = $id order by reference desc"); do
+            nodes=$(q "select array_to_string(nodes, ', ') from ${HIST}_check_groups where history_id = $id and md5 = '$md'")
+            { echo "### $nodes"; echo '```'
+              q "select body from ${HIST}_check_groups where history_id = $id and md5 = '$md'" | head -c 100000
+              echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          case "$m" in yt:same|yt:differs*) ;; *) echo "::error::$m"; exit 1;; esac
+          n=$(q "select count(*) from ${HIST}_check where history_id = $id and body like '%-- the statements%'")
+          [ "$n" = 0 ] || echo changes=yes >> "$GITHUB_OUTPUT"
+
+  # ---------------------------------------------------------------- SHIPPED
+  # The reviewer's slot. This is also the only place in the whole workflow
+  # where the backward-compatibility classification can be made, because
+  # nothing on the plan path carries it: a contract step reads like any other
+  # statement. The job name is the honest one.
+  approval_and_classification:
+    needs: plan
+    if: needs.plan.outputs.changes == 'yes'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "A reviewer approving this run is asserting one of two things:"
+          echo "  (1) the change is backward compatible - old code runs"
+          echo "      unchanged against the new schema; or"
+          echo "  (2) schema-adaptive code is ALREADY DEPLOYED, before this"
+          echo "      migration and not with it."
+          echo "There is no third. Nothing in the plan above states which, and"
+          echo "sge cannot work it out: whether a column is still read is a"
+          echo "fact about application code and not about the database."
+
+  # ------------------------------------------------- SHIPPED: slot 1 of four
+  # Only a backward-compatible change comes before the app. A failed roll's
+  # message stops the release rather than letting it proceed onto a
+  # half-rolled schema, which is the whole reason this job gates the next one.
+  roll:
+    needs: [plan, approval_and_classification]
+    runs-on: [self-hosted, db]
+    environment: db
+    timeout-minutes: 240           # a roll has no deadline of its own
+    steps:
+      - env:
+          PGPASSWORD: ${{ secrets.DB_PASSWORD }}
+          SHA: ${{ github.sha }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          q() { psql -XtAq -v ON_ERROR_STOP=1 -c "$1"; }
+          S=${HIST%%.*}
+          id=$(q "select $S.yt_sge_request('yt:roll', '$VERSION', '$SHA')")
+          while :; do
+            m=$(q "select msg from $S.yt_sge_rows() where id = $id") || m=yt:roll
+            [ "$m" = yt:roll ] || break
+            sleep 10
+          done
+          echo "## roll $id of $SHA to $VERSION: $m" >> "$GITHUB_STEP_SUMMARY"
+          [ "$m" = yt:done ] || { echo "::error::$m"; exit 1; }
+
+  # --------------------- A DESIGN POSITION, ONE DATABASE: slot 2 of four
+  # The article's phase one ends by reading the logs and the recorded version
+  # and exercising the application's main paths with the OLD code against the
+  # NEW schema, looking for locks, constraints and uniqueness. verify-db.sql is
+  # those checks. Three things about this job are honest rather than tidy:
+  #
+  #   - it runs the file once per node, because every answer but one in it is
+  #     about the node connected to;
+  #   - it does not decide what to do when the nodes disagree, because no
+  #     source says, and it prints the rows instead;
+  #   - exercising the old code's main paths is not scripted here at all. No
+  #     source describes it for a cluster, and inventing a smoke test would be
+  #     the one unforgivable thing in this directory.
+  verify_db:
+    needs: roll
+    runs-on: [self-hosted, db]
+    environment: db
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - env:
+          PGPASSWORD: ${{ secrets.DB_PASSWORD }}
+          NODES: node1.db.example.com node2.db.example.com node3.db.example.com
+        run: |
+          for n in $NODES; do
+            echo "### $n" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            psql -X -h "$n" -v ON_ERROR_STOP=1 -f db/verify-db.sql \
+              >> "$GITHUB_STEP_SUMMARY" 2>&1 || echo "::warning::$n did not answer"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "::notice::read the rows above. This job does not fail the run:"
+          echo "::notice::what a CI should do with four nodes answering well"
+          echo "::notice::and two not is not written down anywhere."
+
+  # ------------------------------------------------- SHIPPED: slot 3 of four
+  # Then deploy the app. It is the article's slot 3 and the cluster's own third
+  # step at once, and it is the one slot both sets of four agree on.
+  app:
+    needs: verify_db
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "The application's own release goes here. This directory is"
+          echo "about the gate and not about the release, so there is nothing"
+          echo "to put in this step that would not be invented."
+
+  # --------------------- A DESIGN POSITION, ONE DATABASE: slot 4 of four
+  # The article's phase two ends by checking the new application against the
+  # new schema. It is the slot with the least behind it: nothing in this
+  # material says what it consists of on a cluster, and the article's two-phase
+  # and blue-green sequences beside it are written for one database and one
+  # application server.
+  verify_app:
+    needs: app
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "The application's own checks go here, against the new schema."
+          echo "Empty on purpose: no source read for this chapter describes"
+          echo "verifying an application against a rolled cluster, and the"
+          echo "chapter lists the missing cluster definition of verify as the"
+          echo "gap this slot is."
+
+  # ------------------------------------------------- SHIPPED: its own roll
+  # The contract step is its own roll, after the app is out. It is NOT part of
+  # the release above and must not be triggered by it: what makes it safe is
+  # that the application that stopped reading the column is deployed
+  # everywhere, which is a fact nothing here can check. workflow_dispatch, on
+  # purpose: a person types the version.
+  contract:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, db]
+    environment: production
+    timeout-minutes: 240
+    steps:
+      - env:
+          PGPASSWORD: ${{ secrets.DB_PASSWORD }}
+          VERSION: ${{ inputs.contract_version }}
+        run: |
+          q() { psql -XtAq -v ON_ERROR_STOP=1 -c "$1"; }
+          S=${HIST%%.*}
+          echo "Rolling the contract step to $VERSION. Whoever started this"
+          echo "run is asserting that nothing reads the dropped column."
+          id=$(q "select $S.yt_sge_request('yt:roll', '$VERSION', '')")
+          while :; do
+            m=$(q "select msg from $S.yt_sge_rows() where id = $id") || m=yt:roll
+            [ "$m" = yt:roll ] || break
+            sleep 10
+          done
+          [ "$m" = yt:done ] || { echo "::error::$m"; exit 1; }

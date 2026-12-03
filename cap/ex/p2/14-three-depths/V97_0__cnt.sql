@@ -1,0 +1,11 @@
+-- The script that makes every node's plan TEXT different and every node's plan
+-- KEY the same.
+--
+-- sge's plan counts the rows a DML statement would touch "in the database as it
+-- is now". `sw_cnt` is seeded with a different number of rows on every node, so
+-- every node's digest counts differently - and the nodes still make one plan,
+-- because the counts are not in the md5. A count is a property of the moment,
+-- not of the schema.
+--
+-- This is yt-cluster-tests/topology/38_sge_worker.sh W24's own script verbatim.
+update sw_cnt set v = v + 1;

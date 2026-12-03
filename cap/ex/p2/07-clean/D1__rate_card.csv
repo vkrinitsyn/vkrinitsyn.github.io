@@ -1,0 +1,4 @@
+id,band,rate,note
+1,low,5,
+2,mid,12,NULL
+3,high,20,the top band

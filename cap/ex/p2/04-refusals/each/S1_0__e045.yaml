@@ -1,0 +1,16 @@
+# SG-E045 - an incompatible type change, with_size_cut off.
+#
+# rf.t.note is varchar(50) in the database and int here. Not a narrowing -
+# there is no cast from one to the other that the mapping calls compatible -
+# so the comparison reaches TypeChange::Incompatible rather than SizeCut, and
+# the code differs although the option is the same.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: note
+                type: int

@@ -1,0 +1,37 @@
+# PROJ-1
+# A schema file's ticket is taken from its YAML comments, and its data files
+# inherit it (shipped, sge/src/dbm_digest.rs: yaml_comments, and the
+# collector's schema_tickets). So both lines this file contributes to the page
+# land under ### PROJ-1.
+database:
+  - schema:
+    schemaName: page
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: customer_id
+                type: int
+            - column:
+                name: total
+                type: numeric(12,2)
+      - table:
+          tableName: customers
+          data_file: D1__customers.csv
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(60)

@@ -1,0 +1,26 @@
+# files/merged-clean.yaml - the merge that works, and the case the argument
+# rests on: two authors, two different column names, no overlapping lines.
+# A text merge produces this without a conflict, and it is the next apply's
+# input. Nothing about it is YAML-aware; it is the merge the team's version
+# control already does.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)
+            - column:
+                name: name
+                type: varchar(60)
+            - column:
+                name: code
+                type: varchar(3)

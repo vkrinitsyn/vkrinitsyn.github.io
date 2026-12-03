@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One schema on disk and three apply paths, only two of which enter the mapping</title>
+  <desc id="de">One YAML file declaring source postgres.16, applied three ways. The PostgreSQL path
+    leaves the conversion before a single rule is read, because the schema's vendor and the target
+    are the same, and it produces no note. The MySQL and SQLite paths each pass through one mapping
+    data file - postgres-mysql, postgres-sqlite - and come out as a second schema whose own source
+    line now reads mysql.8.0 or sqlite.3, each carrying a short stack of notes, one for every loss.
+    All of that happens in memory, before the first statement runs; the file on disk is unchanged
+    by all three.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ttl  { font-size: 11.5px; font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .lbl  { font-size: 10.5px; fill: var(--ink2); }
+    .mn   { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mns  { font-size: 8.5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .key  { font-size: 10px; font-weight: 700; fill: var(--accent);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .map  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.75; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: .9; }
+    .cyl  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+    .fl2  { fill: none; stroke: var(--ink3); stroke-width: 1.5; }
+    .dot  { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 3 3; }
+    .stage{ fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .okt  { font-size: 10.5px; font-weight: 700; fill: var(--ok); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <!-- the one file on disk -->
+  <rect class="pan" x="285" y="26" width="150" height="46"/>
+  <text class="mn"  x="294" y="44">S1__app.yaml</text>
+  <text class="key" x="294" y="61">source: postgres.16</text>
+  <path class="dot" d="M435 49 H 470" marker-end="url(#ag)"/>
+  <text class="note" x="476" y="53">unchanged on disk, all three</text>
+
+  <!-- the fork -->
+  <path class="fl2" d="M305 72 C 305 98 96 94 96 118" marker-end="url(#ag)"/>
+  <path class="fl"  d="M360 72 V 118" marker-end="url(#ai)"/>
+  <path class="fl"  d="M415 72 C 415 98 580 94 580 118" marker-end="url(#ai)"/>
+
+  <!-- the mapped stage -->
+  <rect class="stage" x="272" y="112" width="396" height="208"/>
+  <path d="M280 296 H 660" stroke="var(--rule)" stroke-width="1" fill="none"/>
+  <text class="hd" x="470" y="313" text-anchor="middle">IN MEMORY, BEFORE THE FIRST STATEMENT</text>
+
+  <!-- left lane: the same vendor, no mapping at all -->
+  <rect class="pan" x="22" y="124" width="148" height="62"/>
+  <text class="lbl" x="32" y="142">the schema's vendor is</text>
+  <text class="lbl" x="32" y="157">the target's, so it</text>
+  <text class="lbl" x="32" y="172">returns before a rule</text>
+  <rect class="pan" x="46" y="214" width="100" height="24"/>
+  <text class="okt" x="96" y="230" text-anchor="middle">0 notes</text>
+  <path class="fl2" d="M96 186 V 214" marker-end="url(#ag)"/>
+  <path class="fl2" d="M96 238 V 356" marker-end="url(#ag)"/>
+
+  <!-- middle lane: postgres to mysql -->
+  <rect class="map" x="290" y="124" width="140" height="28"/>
+  <text class="mn" x="360" y="143" text-anchor="middle">postgres-mysql</text>
+  <path class="fl" d="M360 152 V 172" marker-end="url(#ai)"/>
+  <rect class="acc" x="285" y="172" width="150" height="44"/>
+  <text class="lbl" x="294" y="189">the same schema, mapped</text>
+  <text class="key" x="294" y="206">source: mysql.8.0</text>
+  <rect class="wbx" x="290" y="234" width="140" height="15"/>
+  <rect class="wbx" x="290" y="251" width="140" height="15"/>
+  <rect class="wbx" x="290" y="268" width="140" height="15"/>
+  <text class="mns" x="296" y="245">timestamptz -&gt; datetime(6)</text>
+  <text class="mns" x="296" y="262">text indexed: varchar(255)</text>
+  <text class="mns" x="296" y="279">trigger dropped</text>
+  <path class="fl" d="M360 320 V 356" marker-end="url(#ai)"/>
+
+  <!-- right lane: postgres to sqlite -->
+  <rect class="map" x="510" y="124" width="140" height="28"/>
+  <text class="mn" x="580" y="143" text-anchor="middle">postgres-sqlite</text>
+  <path class="fl" d="M580 152 V 172" marker-end="url(#ai)"/>
+  <rect class="acc" x="505" y="172" width="150" height="44"/>
+  <text class="lbl" x="514" y="189">the same schema, mapped</text>
+  <text class="key" x="514" y="206">source: sqlite.3</text>
+  <rect class="wbx" x="510" y="234" width="140" height="15"/>
+  <rect class="wbx" x="510" y="251" width="140" height="15"/>
+  <rect class="wbx" x="510" y="268" width="140" height="15"/>
+  <text class="mns" x="516" y="245">varchar(80) -&gt; text</text>
+  <text class="mns" x="516" y="262">numeric: precision, scale</text>
+  <text class="mns" x="516" y="279">owner dropped</text>
+  <path class="fl" d="M580 320 V 356" marker-end="url(#ai)"/>
+
+  <!-- the three databases -->
+  <g>
+    <ellipse class="cyl" cx="96" cy="364" rx="52" ry="8"/>
+    <path class="cyl" d="M44 364 V 392 A 52 8 0 0 0 148 392 V 364"/>
+    <text class="ttl" x="96" y="384" text-anchor="middle">PostgreSQL 16</text>
+  </g>
+  <g>
+    <ellipse class="cyl" cx="360" cy="364" rx="52" ry="8"/>
+    <path class="cyl" d="M308 364 V 392 A 52 8 0 0 0 412 392 V 364"/>
+    <text class="ttl" x="360" y="384" text-anchor="middle">MySQL 8.0</text>
+  </g>
+  <g>
+    <ellipse class="cyl" cx="580" cy="364" rx="52" ry="8"/>
+    <path class="cyl" d="M528 364 V 392 A 52 8 0 0 0 632 392 V 364"/>
+    <text class="ttl" x="580" y="384" text-anchor="middle">SQLite 3</text>
+  </g>
+
+  <text class="note" x="360" y="424" text-anchor="middle">Six mapping files are built in, one for each ordered pair of the three vendors. Each lane reads one of them.</text>
+</svg>

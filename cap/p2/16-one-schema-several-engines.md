@@ -21,7 +21,7 @@ permalink: /cap/2/16-one-schema-several-engines/
 > directory is portable, when the `.sql` scripts in it are each database's own;
 > that one declaration buys one set of guarantees, when MySQL commits every DDL
 > statement by itself; and that any of this is measured. No published document
-> gives a timing or a size, so this chapter carries no figures.
+> gives a timing or a size, so this chapter measures nothing.
 
 ## The claim, and what would falsify it
 
@@ -49,8 +49,8 @@ What would falsify the claim: a type written as the target's when the target
 cannot hold what it held, with nothing said; or a conversion a reader cannot
 predict from a file they can read. Neither happens, and the middle of this
 chapter is why. What does hold against the sentence rather than the mechanism is
-that the scripts beside the schema need a hand port, and that opens the
-concessions.
+that the scripts beside the schema need a hand port, taken up with the two
+binaries below.
 
 *Example: `ex/p2/16-source-field/`.*
 
@@ -66,11 +66,22 @@ What the conversion rewrites is the schema in memory on its way to the deploy,
 not the file on disk; the mapped schema's own `source` is set to the target, so
 the schema MySQL is handed says `mysql.8.0`.
 
+<figure>
+<img src="/cap/img/p2-16-apply-time-fork.svg" alt="one YAML file on disk and three apply paths, only two of which enter the mapping">
+<figcaption><b>Figure 2.16.1.</b>
+Portability is not in the file: one schema on disk, applied three ways. The
+PostgreSQL path never enters the mapping and nothing is noted; the other two
+pass through one data file each, come out with `source` set to the target, and
+carry a note for every loss. The file on disk is unchanged by all three.
+</figcaption>
+</figure>
+
 A test over the crate's own sample schemas asserts all three halves of the rule:
 each sample is PostgreSQL's by omission, each is unchanged when the target is
-PostgreSQL, and no note is produced. It needs the SQLite feature to compile and
-the project's CI matrix does not enable it - the shape of most of this chapter's
-evidence, and the second concession.
+PostgreSQL, and no note is produced. It needs the SQLite feature to compile, and
+the two cells of the `ci.yml` matrix do not enable it; a second workflow,
+`e2e.yml`, builds `--features slog,sqlite,mysql` on every push and nightly, so
+it is reached unattended after all.
 
 ## A mapping is six data files, and what they do not name is refused
 
@@ -93,6 +104,16 @@ What no rule matches is refused too. The one exception is a literal default - a
 number, a quoted string, `true`, `false`, `null` - which needs no rule and stays
 as written; anything else in a `defaultValue` is an expression, and an
 expression with no rule does not cross.
+
+<figure>
+<img src="/cap/img/p2-16-four-actions.svg" alt="three rule kinds against four actions, with the fail-closed default marked">
+<figcaption><b>Figure 2.16.2.</b>
+What a mapping file can say, and what it does. Three rule kinds, four actions,
+and two asymmetries that are the whole design: a type or a default is never
+dropped, a feature is never rewritten - and what no rule matches is refused for
+a type or a default and kept for a feature.
+</figcaption>
+</figure>
 
 Refusals arrive together: every one collected, each naming its place
 (`app.orders.tags: type ...`), the list handed back before a single statement
@@ -143,6 +164,16 @@ The version cases are specific. On MySQL 5 `jsonb` is refused with the advice to
 map it by hand, and an expression as a default is refused because MySQL took
 those at 8.0.13 - `CURRENT_DATE`, `gen_random_uuid()`, and a date column
 defaulting to the current date, which reads like a constant and is not one.
+
+<figure>
+<img src="/cap/img/p2-16-version-ladder.svg" alt="a version ladder showing which case applies at five target versions">
+<figcaption><b>Figure 2.16.3.</b>
+Why six files cover every pair of every version. Of a side's cases the newest
+at or below the server's version applies, so a newer server takes what an older
+one takes; a version below every case gets the vendor-wide rules, and a bare
+vendor name opts out of cases altogether.
+</figcaption>
+</figure>
 
 *Example: `ex/p2/16-types/`.*
 
@@ -246,6 +277,16 @@ what ran, and nothing published compares the three outcomes or tells an operator
 what to do about that one. The declaration is portable; the recovery procedure
 is not.
 
+<figure>
+<img src="/cap/img/p2-16-rebuild-vs-halt.svg" alt="the same four edits as a rebuild in one transaction on SQLite and one in-place statement on MySQL">
+<figcaption><b>Figure 2.16.4.</b>
+One declaration, two sets of guarantees. The same four edits reach SQLite as a
+documented table rebuild inside one transaction and MySQL as a single in-place
+statement that cannot be rolled back - and the engine that lost more of the
+declaration is the one that does more work with it.
+</figcaption>
+</figure>
+
 *Example: `ex/p2/16-rebuild-and-halt/`.*
 
 ## One binary an engine, one history table, the same file order
@@ -258,6 +299,21 @@ through the driver - another vendor's mapped for the target first - and
 the database's own client, `sqlite3` or `mysql`, as sge runs `psql`. A versioned
 script changed after it ran is refused. `--plan` says what would run, and
 `--snapshot FILE` writes the schema back as YAML with its `source`.
+
+The two script kinds are where the portability stops. `V<version>__name.sql`
+and `R__name.sql` run in each database's own dialect, by that database's own
+client, and nothing maps them: the conversion reaches the YAML schemas in a
+directory and not the scripts beside them. One declaration is true of the
+schema, and a migration directory that contains scripts is ported by hand.
+
+The snapshot is narrower than the mapping. `--snapshot FILE` writes each table's
+columns in order with their types, defaults, nullability, a foreign key's
+reference and each column's single-column index, and nothing else: no triggers,
+grants, owners, check constraints, table-level custom SQL or multi-column index.
+A test asserts that such a snapshot deploys back with nothing to do, which holds
+for schemas of that shape, and a round trip through it still loses more than any
+boundary crossing does. Its index half arrived in sge 2.6.0, published
+2026-12-02.
 
 One detail matters more than the rest: sge's own history table is declared as a
 YAML schema and mapped to the target like any other, so the tool reaches a new
@@ -295,6 +351,16 @@ with the type the cluster has rather than the one the local engine inferred - an
 name that has a primary key is set up to capture, while a table with none is
 reported and not synced rather than silently half-joining the cluster.
 
+<figure>
+<img src="/cap/img/p2-16-lite-two-types.svg" alt="a lite node's local column types below and the cluster's PostgreSQL types kept beside them">
+<figcaption><b>Figure 2.16.5.</b>
+Why the mapping had to exist. A leaf node stores the cluster's schema in its
+own engine's types and keeps the PostgreSQL type of every column beside it, so
+a row written locally goes up with the type the cluster has rather than the one
+the local engine inferred.
+</figcaption>
+</figure>
+
 A test deploys a two-table directory onto an embedded database and asserts the
 file order, the keyless table unsynced, a locally written row going up with the
 cluster's type ids rather than SQLite's, a second run doing nothing and a
@@ -330,59 +396,42 @@ is **design**, dated 2026-11-12 and headed as analysis with no code written, and
 what was built does the opposite. Schema does not ride the replication path
 here either, for the reason chapter 01 gives.
 
-## Where the argument fails
+## What the evidence covers
 
-Eight places, listed here rather than in a later chapter because a reader
-deciding whether to put one declaration in front of three engines should know
-them before, not after.
+Of the checks behind this chapter, the mapping module's two matrix tests run
+under each cell of the schema library's `ci.yml` matrix - the default and `slog`
+feature sets, each installing PostgreSQL - and under its coverage job as well.
+`schema_guard_tokio` 2.6.1 adds a second workflow beside it. `e2e.yml` builds
+`--features slog,sqlite,mysql` against a MySQL 8.4 service, with `SG_MYSQL_URL`
+set and the `--ignored` live MySQL tests asked for by name, so the SQLite sample
+suite, the table-rebuild tests and the in-place MySQL change are all reached
+unattended, on every push and nightly. `tests/e2e_evolve.rs` arrives with it:
+one schema's life on each of the three engines - made, changed in place, then
+nothing to do - **shipped**, committed with the workflow.
 
-**The scripts are not portable.** `V<version>__name.sql` and `R__name.sql` run
-in each database's own dialect, by that database's own client, and nothing maps
-them. "One declaration" is true of the YAML schema and false of a migration
-directory that contains scripts, so a reader whose migrations are mostly scripts
-gets little from this chapter.
+In sge the picture is thinner. Its cross-engine module is not behind a database
+feature, so two of its tests - the file order, and which kinds run again when
+they changed - run in that project's coverage run; the SQLite directory run, the
+plan after it, the snapshot round trip and the MySQL form of the history table
+are behind `sqlite` or `mysql` and run nowhere unattended. The harness that runs
+the built `sge-sqlite` and `sge-mysql` against a real SQLite file and a MySQL
+container - `.github/workflows/e2e.yml` with `e2e/run.sh` - is part of `sge`
+2.6.0 and ran on its release push, run `46928947673`; its steps S1 and M1 assert
+that a second run applies nothing again and that a plan after the run names no
+file. On the lite node the migration test needs no server but compiles only with
+the `turso` feature, which none of that project's workflows builds for a test
+run.
 
-**Most of this is not in any unattended run.** The schema library's CI matrix
-runs the default and `slog` feature sets, while the SQLite end-to-end samples
-need the `sqlite` feature and every MySQL test needs `mysql`, so neither
-compiles there - including the SQLite suite, which needs no server at all. The
-live MySQL tests are additionally ignored unless a server URL is given, and the
-tool's own notes record MySQL as tried on a live 8.0 rather than as covered. In
-sge the cross-engine module compiles only with one of those two features, so
-none of its tests runs in that project's coverage run either.
+Both sample suites carry PostgreSQL-source schemas only, so of the six mapping
+files the four that start from MySQL or SQLite are exercised against the
+matrix's cells and no further: nothing published shows a MySQL or SQLite schema
+deployed to PostgreSQL. The versions in play are the four the files name -
+`postgres.16`, `mysql.8.0`, `mysql.5.7` and `sqlite.3`, with version cases for
+`mysql.5` and `mysql.8` alone - and the servers behind them are now named in
+one place: `e2e.yml`'s MySQL 8.4 service, PostgreSQL from the runner's own
+package, and SQLite embedded through turso.
 
-**The reverse directions are mapped, not exercised.** Four of the six files
-start from MySQL or SQLite and the matrix covers their cells, but both sample
-suites carry PostgreSQL-source schemas only. Nothing published shows a MySQL or
-SQLite schema deployed to PostgreSQL.
-
-**The versions exercised are the ones the files name.** `postgres.16`,
-`mysql.8.0`, `mysql.5.7` and `sqlite.3`, with version cases for `mysql.5` and
-`mysql.8` alone. Nothing says which servers were run against, and `mysql.4`
-matches no case at all - documented behaviour rather than a mapping anyone has
-tried.
-
-**No operator's view is published.** The notes and the refusal list exist in the
-code, and no document or recorded run shows their text, which is why this
-chapter describes what a refusal contains and prints none.
-
-**The snapshot is narrower than the mapping.** It writes each table's columns in
-order with their types, defaults, nullability, a foreign key's reference and
-each column's single-column index, and nothing else: no triggers, grants,
-owners, check constraints, table-level custom SQL or multi-column index. A test
-asserts that such a snapshot deploys back with nothing to do, which holds for
-schemas of that shape, and a round trip through it still loses more than any
-boundary crossing does. Its index half arrived in sge 2.6, which the tool's own
-version notes mark as not published.
-
-**Nothing describes the discipline.** There is no account of how a team keeps
-one declaration honest across three engines over time: which vendor the
-canonical file is written for, how a review catches a target-only refusal, or
-what to do when one is found after the schema is in production on another
-engine. The mechanism refuses at apply time, so the discovery happens on the
-engine that refuses, at the worst moment to be surprised.
-
-**And there is no measurement.** No timing, no schema size, no comparison of one
+There is no measurement: no timing, no schema size, no comparison of one
 migration's cost on the three engines. Nothing here should be read as a claim
 that the conversion is cheap; the claim is that it is total, and either the
 schema crosses or it is refused with a list.
@@ -402,12 +451,14 @@ what a single declaration can promise once that decision is made.
 
 ## Examples
 
-Five directories belong to this chapter and none is built yet. Each needs either
-the two cross-engine binaries built with their features or a lite node linked to
-a cluster, so none can carry output from the machine this was written on;
-`ex/README.md` defines the classes. All sixteen of the tool's own example
-directories are single-database and PostgreSQL's, so these are derived from the
-mapping files and the crate tests in the sources.
+One is **verified**: one schema and the three answers the `source` field
+produces, unchanged for its own vendor and mapped for the other two. One is
+**simulated** and ran here - the chapter's type table read out of `matrix.yaml`
+rather than retyped, all 34 PostgreSQL rows against the three target columns.
+The other three are **illustrative**: the refusal list, the table rebuild
+against the single in-place statement, and the cluster's schemas in a lite
+node's own engine, each needing a server this machine has not got.
+`ex/README.md` defines the classes.
 
 - `ex/p2/16-source-field/` - one schema, three targets: PostgreSQL unchanged,
   then `mysql.8.0` and `sqlite.3` beside the original, then the version rule
@@ -441,17 +492,20 @@ Project material:
   rebuild, the non-transactional DDL, `with_size_cut`, what each target leaves
   out.
 - `schema_guard/tests/sqlite_samples.rs`, `tests/mysql_samples.rs`,
-  `Cargo.toml`'s `[features]` and `[[test]]` blocks and
-  `.github/workflows/ci.yml` - which checks exist, which the CI matrix compiles
-  and which need a server; the same-vendor assertion and the live in-place
-  change are in those two files. `release-notes/2.4.0.md` and `2.4.2.md`, both
-  2026-11-19, carry the mapping and `sqlite-core` as shipped; `2.6.0.md` says in
-  its first line that it is not published.
+  `tests/e2e_evolve.rs`, `Cargo.toml`'s `[features]` and `[[test]]` blocks and
+  both workflows, `.github/workflows/ci.yml` and `e2e.yml` - which checks exist,
+  which each run compiles and which need a server; the same-vendor assertion and
+  the live in-place change are in the first two files. `release-notes/2.4.0.md`
+  and `2.4.2.md`, both 2026-11-19, carry the mapping and `sqlite-core` as
+  shipped; `2.6.1.md` carries `e2e_evolve` and `e2e.yml`, while `2.6.0.md` still
+  says in its first line that it is not published.
 - `sge/README.md`, 22.8 K, with `src/xdb.rs` and `src/xdb_test.rs` - the two
   binaries, the schema files, both restriction notices, the file order, the
   history table as a mapped schema, and the snapshot's contents and round trip.
-  `sge/TODO.md` for what is left on the binaries and for `sge-oracle`;
-  `sge/version.md` line 1 is 2.6.0.
+  `sge/.github/workflows/coverage.yml` for what its unattended run builds, and
+  `.github/workflows/e2e.yml` with `e2e/run.sh`, part of 2.6.0, run
+  `46928947673`. `sge/TODO.md` for what is left on the binaries and for
+  `sge-oracle`; `sge/version.md` line 1 is 2.6.0, published 2026-12-02.
 - `yt-cluster-lite/yt-core/README.md`, 16.3 K, *Migrate, then sync* with the
   MySQL and Turso forms and the limits; `src/migrate.rs`, header dated
   2026-11-19; `src/turso.rs` and `src/mysql_test.rs` for the two migration
@@ -474,15 +528,11 @@ External:
   `varchar(255)`.
 
 To verify before publication: whether any of this has been measured, since no
-timing or size exists for a cross-engine deploy; whether a MySQL or SQLite
-schema has in fact been deployed to PostgreSQL, which would turn four mapped
-files from exercised-by-matrix into exercised end to end; which servers were run
-against, beyond the four versions the files name; whether the two sample suites
-are meant to stay outside the CI matrix, since the SQLite one needs no server;
-the text an operator sees for a refusal list and for a `--plan` on a mapped
-schema; whether sge 2.6 and its snapshot indexes have released; and the plan's
-source row for this chapter, which names two documents that do not carry the
-subject.
+timing or size exists for a cross-engine deploy; whether a MySQL or SQLite schema
+has in fact been deployed to PostgreSQL, which would turn four mapped files from
+exercised-by-matrix into exercised end to end; the text an operator sees for a
+refusal list and for a `--plan` on a mapped schema; and the plan's source row for
+this chapter, which names two documents that do not carry the subject.
 
 <!-- nav -->
 *[&larr; 2.15 Server functions and schema version requirements](15-server-functions-and-schema-version-requirements.md) &middot; [up: Part 2](00-part.md) &middot; [2.17 Verified, and not built &rarr;](17-verified-and-not-built.md)*

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A custom SQL fragment passing one way into a CREATE statement, with three return paths blocked</title>
+  <desc id="de">On the left a declaration carries three custom SQL values: a table constraint, a
+    CHECK on amount, a table sql suffix of tablespace pg_default, and a column sql of UNIQUE. One
+    arrow runs right, labelled once, at creation, into the CREATE TABLE statement in the middle,
+    where each fragment is visible in its own place: the CHECK inside the parenthesis, the
+    tablespace after the closing one, and the UNIQUE in the column definition. Below the statement
+    three return paths run back toward the declaration and each is stopped by a bar: no ALTER TABLE
+    is generated for an object the database already has, a foreign key being the one exception and
+    even there not its own sql; a snapshot writes back column names, types, the primary key and
+    each column's index and nothing else; and the cross-vendor mapping leaves the fragment out,
+    reporting each omission
+    rather than dropping it quietly. One fragment is drawn passing the vendor gate instead of being
+    stopped: a column's sql of UNIQUE, converted into the schema's own fields, which is why the
+    worked example writes exactly that. With no state to compare there is no drift to detect.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .cd   { font-size: 9px; }
+    .frag { font-size: 9px; font-weight: 650; fill: var(--accent); }
+    .lab  { font-size: 9.5px; font-weight: 650; fill: var(--accent); }
+    .back { font-size: 9px; fill: var(--ink2); }
+    .bkh  { font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .okh  { font-size: 9.5px; font-weight: 650; fill: var(--ok); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stmt { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .hl   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .stop { stroke: var(--warn); stroke-width: 3; }
+    .pa   { stroke: var(--accent); stroke-width: 1.8; fill: none; marker-end: url(#ar); }
+    .pb   { stroke: var(--warn); stroke-width: 1.2; fill: none; stroke-dasharray: 5 3; }
+    .po   { stroke: var(--ok); stroke-width: 1.4; fill: none; marker-end: url(#ao); }
+    .ln   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  </defs>
+
+  <text class="hd" x="14"  y="26">THE DECLARATION</text>
+  <text class="hd" x="262" y="26">THE ONE STATEMENT IT REACHES</text>
+
+  <rect class="box" x="14" y="36" width="196" height="110"/>
+  <text class="cd mono" x="24" y="54">table: test_table</text>
+  <text class="frag mono" x="24" y="70">  constraint: CHECK (amount &gt;= 0)</text>
+  <text class="frag mono" x="24" y="86">  sql: tablespace pg_default</text>
+  <text class="cd mono" x="24" y="104">  column: uuid</text>
+  <text class="frag mono" x="24" y="120">    sql: UNIQUE</text>
+  <text class="back" x="24" y="138">three fragments, nothing validated</text>
+
+  <path class="pa" d="M212 90 H256"/>
+  <text class="lab" x="216" y="82">once,</text>
+  <text class="lab" x="216" y="104">at creation</text>
+
+  <rect class="stmt" x="262" y="36" width="444" height="110"/>
+  <text class="cd mono" x="272" y="54">CREATE TABLE test_schema.test_table (</text>
+  <text class="cd mono" x="272" y="70">  amount numeric,</text>
+  <text class="frag mono" x="272" y="86">  uuid uuid UNIQUE,</text>
+  <text class="frag mono" x="272" y="102">  CHECK (amount &gt;= 0)</text>
+  <text class="frag mono" x="272" y="118">) tablespace pg_default;</text>
+  <text class="back" x="272" y="138">each fragment inserted verbatim; the only gate is PostgreSQL's refusal at apply time</text>
+
+  <text class="hd" x="14" y="172">AND EVERY WAY BACK</text>
+
+  <path class="stop" d="M232 182 V272"/>
+
+  <path class="pb" d="M470 196 H238"/>
+  <text class="bkh" x="246" y="192">blocked</text>
+  <text class="back" x="306" y="192">no ALTER TABLE for an object the database has - an FK excepted, and not its sql</text>
+
+  <path class="pb" d="M470 226 H238"/>
+  <text class="bkh" x="246" y="222">blocked</text>
+  <text class="back" x="306" y="222">a snapshot writes names, types, pk and indexes - no NOT NULL, FK, CHECK or SQL</text>
+
+  <path class="pb" d="M470 256 H238"/>
+  <text class="bkh" x="246" y="252">blocked</text>
+  <text class="back" x="306" y="252">the cross-vendor mapping leaves the sql out, reporting each omission</text>
+
+  <path class="ln" d="M14 272 H706"/>
+
+  <path class="po" d="M470 292 H238"/>
+  <text class="okh" x="246" y="288">passes</text>
+  <text class="back" x="306" y="288">a column's sql: UNIQUE becomes a unique index; NOT NULL and NULL become nullable;</text>
+  <text class="back" x="306" y="301">PRIMARY KEY becomes primaryKey. The one fragment that survives a vendor change.</text>
+
+  <text class="note" x="14" y="326">No state to compare, so no drift to detect. Shipped: the two restriction notices in sge/README.md and the reported omissions.</text>
+  <text class="note" x="14" y="340">Verified: the slots and the statement each lands in, from sge/examples/sql-and-yaml and its expected dump - ex/p2/06-sql-slots.</text>
+</svg>

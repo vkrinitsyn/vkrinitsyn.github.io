@@ -1,0 +1,16 @@
+# Lifted verbatim from sge/src/dbm_rollout_test.rs,
+# two_migrations_snapshotted_and_compared - the file that test writes into its
+# own source directory before the first migration. Five columns, four indexes
+# declared on them, one of which is composite and one unique.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column: {name: id, type: serial, constraint: {primaryKey: true, nullable: false}}
+            - column: {name: code, type: varchar(20), index: {name: t_code_ix}}
+            - column: {name: a, type: int4, index: {name: t_ab_ix}}
+            - column: {name: b, type: text, index: {name: t_ab_ix}}
+            - column: {name: email, type: text, index: {name: t_email_uq, unique: true}}

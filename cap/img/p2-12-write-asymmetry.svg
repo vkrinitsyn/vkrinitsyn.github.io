@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" width="720" height="378"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A roll's four steps against which origins commit and which are refused, the
+    failures all on the migrated side</title>
+  <desc id="de">A grid. Down the side are the four steps of one roll: none migrated, n1 migrated,
+    n1 and n2 migrated, all three migrated. Across the top are the three origins a write can
+    start from: n1, which migrates first, n2, and the leader, which migrates last. Beside each
+    row a strip of three squares shows which nodes hold the new column at that step. Each cell
+    says commits or refused, and a refused cell names the members that refuse. Every refusal
+    falls inside one dashed wedge, on the migrated side: a write from a node that already has
+    the new column names it, and the members without it refuse, so the write fails. The leader's
+    column, migrated last, is clean all the way down. Two annotations and no third: a failed
+    write leaves no row on any node, and nothing fails once every node has the change. No count
+    or rate of failing writes appears, because no source publishes one.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .lbl  { font-size: 11px; font-weight: 650; }
+    .sml  { font-size: 8.6px; font-weight: 600; fill: var(--ink2); }
+    .tny  { font-size: 7.6px; font-weight: 650; fill: var(--ink2); }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .okc  { fill: var(--panel); }
+    .bad  { fill: var(--warnbg); }
+    .eok  { fill: var(--ok); }
+    .ebad { fill: var(--warn); }
+    .rowl { fill: var(--rest); }
+    .has  { fill: var(--accent); }
+    .not  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .wedge{ fill: none; stroke: var(--warn); stroke-width: 1.6; stroke-dasharray: 5 3; }
+    .band { fill: var(--rest); }
+    .chip { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.2; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="16" y="18">ONE NULLABLE COLUMN, ONE ROLL - WHICH ORIGIN COMMITS AND WHICH IS REFUSED</text>
+
+  <text class="hd" x="170" y="38">HOLDS IT</text>
+  <text class="hd" x="244" y="38">WRITE ORIGINATES ON n1</text>
+  <text class="sml" x="244" y="50">migrates first</text>
+  <text class="hd" x="398" y="38">WRITE ORIGINATES ON n2</text>
+  <text class="sml" x="398" y="50">migrates second</text>
+  <text class="hd" x="552" y="38" style="fill:var(--accent)">ORIGINATES ON THE LEADER</text>
+  <text class="sml" x="552" y="50" style="fill:var(--accent)">migrates last</text>
+
+  <rect class="rowl" x="16" y="56" width="148" height="50" rx="2"/>
+  <text class="lbl" x="26" y="78">step 0</text>
+  <text class="sml" x="26" y="92">none migrated</text>
+  <rect class="not" x="170" y="64" width="18" height="18" rx="2"/>
+  <rect class="not" x="194" y="64" width="18" height="18" rx="2"/>
+  <rect class="not" x="218" y="64" width="18" height="18" rx="2"/>
+  <text class="tny" x="179" y="94" text-anchor="middle">n1</text>
+  <text class="tny" x="203" y="94" text-anchor="middle">n2</text>
+  <text class="tny" x="227" y="94" text-anchor="middle">L</text>
+  <rect class="okc" x="244" y="56" width="148" height="50" rx="2"/>
+  <rect class="eok" x="244" y="56" width="3" height="50"/>
+  <text class="lbl" x="256" y="78" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="256" y="92">names only shared columns</text>
+  <rect class="okc" x="398" y="56" width="148" height="50" rx="2"/>
+  <rect class="eok" x="398" y="56" width="3" height="50"/>
+  <text class="lbl" x="410" y="78" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="410" y="92">names only shared columns</text>
+  <rect class="okc" x="552" y="56" width="148" height="50" rx="2"/>
+  <rect class="eok" x="552" y="56" width="3" height="50"/>
+  <text class="lbl" x="564" y="78" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="564" y="92">names only shared columns</text>
+
+  <rect class="rowl" x="16" y="111" width="148" height="50" rx="2"/>
+  <text class="lbl" x="26" y="133">step 1</text>
+  <text class="sml" x="26" y="147">n1 migrated</text>
+  <rect class="has" x="170" y="119" width="18" height="18" rx="2"/>
+  <rect class="not" x="194" y="119" width="18" height="18" rx="2"/>
+  <rect class="not" x="218" y="119" width="18" height="18" rx="2"/>
+  <rect class="bad" x="244" y="111" width="148" height="50" rx="2"/>
+  <rect class="ebad" x="244" y="111" width="3" height="50"/>
+  <text class="lbl" x="256" y="133" style="fill:var(--warn)">refused</text>
+  <text class="sml" x="256" y="147">n2 and the leader lack it</text>
+  <text class="sml mono" x="256" y="157" style="fill:var(--warn)">party short</text>
+  <rect class="okc" x="398" y="111" width="148" height="50" rx="2"/>
+  <rect class="eok" x="398" y="111" width="3" height="50"/>
+  <text class="lbl" x="410" y="133" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="410" y="147">and replicates to n1 too</text>
+  <rect class="okc" x="552" y="111" width="148" height="50" rx="2"/>
+  <rect class="eok" x="552" y="111" width="3" height="50"/>
+  <text class="lbl" x="564" y="133" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="564" y="147">and replicates to n1 too</text>
+
+  <rect class="rowl" x="16" y="166" width="148" height="50" rx="2"/>
+  <text class="lbl" x="26" y="188">step 2</text>
+  <text class="sml" x="26" y="202">n1 and n2 migrated</text>
+  <rect class="has" x="170" y="174" width="18" height="18" rx="2"/>
+  <rect class="has" x="194" y="174" width="18" height="18" rx="2"/>
+  <rect class="not" x="218" y="174" width="18" height="18" rx="2"/>
+  <rect class="bad" x="244" y="166" width="148" height="50" rx="2"/>
+  <rect class="ebad" x="244" y="166" width="3" height="50"/>
+  <text class="lbl" x="256" y="188" style="fill:var(--warn)">refused</text>
+  <text class="sml" x="256" y="202">the leader lacks it</text>
+  <rect class="bad" x="398" y="166" width="148" height="50" rx="2"/>
+  <rect class="ebad" x="398" y="166" width="3" height="50"/>
+  <text class="lbl" x="410" y="188" style="fill:var(--warn)">refused</text>
+  <text class="sml" x="410" y="202">the leader lacks it</text>
+  <rect class="okc" x="552" y="166" width="148" height="50" rx="2"/>
+  <rect class="eok" x="552" y="166" width="3" height="50"/>
+  <text class="lbl" x="564" y="188" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="564" y="202">and replicates to n1, n2 too</text>
+
+  <rect class="rowl" x="16" y="221" width="148" height="50" rx="2"/>
+  <text class="lbl" x="26" y="243">step 3</text>
+  <text class="sml" x="26" y="257">all migrated, the roll over</text>
+  <rect class="has" x="170" y="229" width="18" height="18" rx="2"/>
+  <rect class="has" x="194" y="229" width="18" height="18" rx="2"/>
+  <rect class="has" x="218" y="229" width="18" height="18" rx="2"/>
+  <rect class="okc" x="244" y="221" width="148" height="50" rx="2"/>
+  <rect class="eok" x="244" y="221" width="3" height="50"/>
+  <text class="lbl" x="256" y="243" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="256" y="257">every member has the column</text>
+  <rect class="okc" x="398" y="221" width="148" height="50" rx="2"/>
+  <rect class="eok" x="398" y="221" width="3" height="50"/>
+  <text class="lbl" x="410" y="243" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="410" y="257">every member has the column</text>
+  <rect class="okc" x="552" y="221" width="148" height="50" rx="2"/>
+  <rect class="eok" x="552" y="221" width="3" height="50"/>
+  <text class="lbl" x="564" y="243" style="fill:var(--ok)">commits</text>
+  <text class="sml" x="564" y="257">every member has the column</text>
+
+  <path class="wedge" d="M242 109 H394 V164 H548 V218 H242 Z"/>
+
+  <rect class="bad" x="16" y="280" width="16" height="11"/>
+  <rect class="ebad" x="16" y="280" width="2" height="11"/>
+  <text class="hd" x="38" y="290" style="fill:var(--warn)">THE MIGRATED SIDE - EVERY REFUSAL IS INSIDE THE WEDGE, AND NOWHERE ELSE</text>
+  <text class="sml" x="700" y="290" text-anchor="end" style="fill:var(--accent)">the leader's column is clean all the way down</text>
+
+  <rect class="band" x="16" y="298" width="688" height="56" rx="3"/>
+  <rect class="chip" x="26" y="306" width="326" height="40" rx="2"/>
+  <text class="lbl" x="36" y="322">A failed write leaves no row on any node</text>
+  <text class="sml" x="36" y="338">the ids of the failed writes are collected, then no node holds one</text>
+  <rect class="chip" x="362" y="306" width="326" height="40" rx="2"/>
+  <text class="lbl" x="372" y="322">Nothing fails once every node has the change</text>
+  <text class="sml" x="372" y="338">and nothing failed later than one write's timeout past the roll</text>
+
+  <text class="note" x="360" y="370" text-anchor="middle">Backward compatible is a statement about reading. Replication is stricter: a member never drops a column it does not have.</text>
+</svg>

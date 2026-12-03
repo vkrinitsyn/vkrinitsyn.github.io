@@ -1,0 +1,23 @@
+# 02-checksum: one table, so the other scripts have something to say.
+#
+# The S path does not consult the checksum at all - every run parses this
+# file, loads the information schema, compares them and applies the
+# difference - so this file is here as the subject of the others and is not
+# part of the decision table. See the README's last section.
+database:
+  - schema:
+    schemaName: cs_demo
+    tables:
+      - table:
+          tableName: marker
+          description: one row per script body that actually ran
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: who
+                type: varchar(40)

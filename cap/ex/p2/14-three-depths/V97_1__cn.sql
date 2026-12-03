@@ -1,0 +1,11 @@
+-- The script whose PLAN differs between nodes, and the whole reason it does.
+--
+-- `if not exists` is the point. On a node that does not have the column the
+-- script adds it; on a node that already has it the statement is a no-op, so
+-- sge's digest says this script does nothing to that node's schema - and the
+-- plans no longer match. The statements are identical on every node; what
+-- differs is what they would DO.
+--
+-- This is yt-cluster-tests/topology/38_sge_worker.sh W24d's own script, and the
+-- only difference from the test is the table's name, which is a variable there.
+alter table sw_t add column if not exists cn int;

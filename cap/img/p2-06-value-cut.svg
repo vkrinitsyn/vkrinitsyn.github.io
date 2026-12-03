@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" width="720" height="438"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One declaration's values fanning into three lanes: cut at a double dash, truncated at a separator, or untouched</title>
+  <desc id="de">One column declaration, with a name of order id, a sql suffix beginning with a
+    double dash and a description containing one, fans into three lanes. Lane one is as_esc, which
+    drops everything from the first unquoted double dash: a quoted 'a--b' and a dollar-quoted
+    $$a--b$$ both leave whole, now() -- on insert leaves as now(), and a value that begins with the
+    double dash leaves as an empty string. Lane two is safe_sql_name, which truncates a name at the
+    first of five separators - space, dot, semicolon, newline, tab - rather than refusing it, so
+    order id becomes the column order and the statement that comes out is valid SQL for a different
+    column. Lane three is description, read with as_str and written into a COMMENT as one literal,
+    arriving and leaving unchanged. A marked box shows the documentation's own four placeholder
+    slots, all of the form -- some SQL suffix on table create, emptying into lane one. Knowing one
+    function is worse than knowing neither, because the two behave differently.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fn   { font-size: 10.5px; font-weight: 650; fill: var(--accent); }
+    .rule2{ font-size: 8.5px; fill: var(--ink2); }
+    .io   { font-size: 9px; }
+    .gone { font-size: 9px; fill: var(--warn); font-weight: 650; }
+    .kept { font-size: 9px; fill: var(--ok); font-weight: 650; }
+    .tag  { font-size: 8.5px; fill: var(--ink3); }
+    .warnt{ font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .lane { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .wbox { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .ln   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .pa   { stroke: var(--accent); stroke-width: 1.3; fill: none; marker-end: url(#ar); }
+    .pw   { stroke: var(--warn); stroke-width: 1.3; fill: none; marker-end: url(#aw); }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5"
+            orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  </defs>
+
+  <text class="hd" x="14" y="26">ONE COLUMN DECLARATION</text>
+  <rect class="box" x="14" y="34" width="692" height="34"/>
+  <text class="io mono" x="24" y="50">- column: { name: order id, type: integer, sql: -- not null for now, description: now() -- on insert }</text>
+  <text class="tag" x="24" y="63">name goes to lane two; sql, type, defaultValue, constraint and a trigger's proc to lane one; description to lane three</text>
+
+  <text class="hd" x="14"  y="88">THE FUNCTION, AND ITS RULE</text>
+  <text class="hd" x="300" y="88">IN</text>
+  <text class="hd" x="500" y="88">OUT</text>
+
+  <rect class="lane" x="14" y="94" width="692" height="104"/>
+  <text class="fn mono" x="24" y="112">as_esc</text>
+  <text class="rule2" x="24" y="127">everything from the first</text>
+  <text class="rule2" x="24" y="139">unquoted -- is dropped;</text>
+  <text class="rule2" x="24" y="151">the quoting honoured is</text>
+  <text class="rule2" x="24" y="163">'...'  "..."  $tag$...$tag$</text>
+  <text class="rule2" x="24" y="175">with the empty tag $$ too,</text>
+  <text class="rule2" x="24" y="187">since 2.3.1</text>
+
+  <text class="io mono"  x="300" y="112">'a--b'</text>
+  <path class="pa" d="M440 108 H492"/>
+  <text class="kept mono" x="500" y="112">'a--b'</text>
+  <text class="tag" x="596" y="112">kept: the -- is quoted</text>
+
+  <text class="io mono"  x="300" y="134">$$a--b$$</text>
+  <path class="pa" d="M440 130 H492"/>
+  <text class="kept mono" x="500" y="134">$$a--b$$</text>
+  <text class="tag" x="596" y="134">kept: the empty tag</text>
+
+  <text class="io mono"  x="300" y="156">now() -- on insert</text>
+  <path class="pw" d="M440 152 H492"/>
+  <text class="io mono" x="500" y="156">now()</text>
+  <text class="tag" x="596" y="156">cut at the dash</text>
+
+  <text class="io mono"  x="300" y="178">-- not null for now</text>
+  <path class="pw" d="M440 174 H492"/>
+  <text class="gone mono" x="500" y="178">(the empty string)</text>
+  <text class="tag" x="596" y="178">no suffix at all</text>
+
+  <rect class="lane" x="14" y="206" width="692" height="82"/>
+  <text class="fn mono" x="24" y="224">safe_sql_name</text>
+  <text class="rule2" x="24" y="239">truncated at the first of</text>
+  <text class="rule2" x="24" y="251">five separators, never</text>
+  <text class="rule2" x="24" y="263">refused: space . ; newline</text>
+  <text class="rule2" x="24" y="275">tab. Nothing warns.</text>
+
+  <text class="io mono"  x="300" y="224">order id</text>
+  <path class="pw" d="M440 220 H492"/>
+  <text class="io mono" x="500" y="224">order</text>
+  <text class="tag" x="596" y="224">id is gone</text>
+
+  <text class="io mono"  x="300" y="246">a;b</text>
+  <path class="pw" d="M440 242 H492"/>
+  <text class="io mono" x="500" y="246">a</text>
+  <text class="tag" x="596" y="246">a different column</text>
+
+  <text class="io mono"  x="300" y="268">' leading'</text>
+  <path class="pw" d="M440 264 H492"/>
+  <text class="gone mono" x="500" y="268">(the empty string)</text>
+  <text class="tag" x="596" y="268">and ';' likewise</text>
+
+  <text class="warnt mono" x="300" y="284">ALTER TABLE t ADD COLUMN "order" integer;</text>
+  <text class="tag" x="560" y="284">valid SQL, for the wrong object</text>
+
+  <rect class="lane" x="14" y="296" width="692" height="46"/>
+  <text class="fn mono" x="24" y="314">description</text>
+  <text class="rule2" x="24" y="329">read with as_str, exempt</text>
+  <text class="io mono"  x="300" y="314">now() -- on insert</text>
+  <path class="pa" d="M440 310 H492"/>
+  <text class="kept mono" x="500" y="314">now() -- on insert</text>
+  <text class="tag" x="300" y="332">into a COMMENT as one literal, so a -- in it is text and not the start of a comment</text>
+
+  <rect class="wbox" x="14" y="350" width="692" height="30"/>
+  <text class="warnt" x="24" y="362">The documentation's own illustrative schema fills four slots with a line of the form -- some SQL suffix on table create.</text>
+  <text class="rule2" x="24" y="375">Read through lane one each of those four is nothing at all. They are placeholders, and the shape they teach is the shape that vanishes.</text>
+
+  <text class="note" x="14" y="398">Tested, and this chapter's strongest evidence: a_double_dash_inside_a_quoted_text_is_kept pins 15 pairs, safe_test 7.</text>
+  <text class="note" x="14" y="412">Both run by cargo test under the default features and under --features slog. Shipped: which field reaches which function.</text>
+  <text class="note" x="14" y="426">The four emptied documentation slots are the real output of ex/p2/06-comment-cut, part 2.</text>
+</svg>

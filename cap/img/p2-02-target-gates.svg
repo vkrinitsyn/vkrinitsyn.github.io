@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One directory, four phase filters, and what reaches the run</title>
+  <desc id="de">The files of one directory on the left with their versions. Each phase has its own
+    filter, defaulting to the target, and each filter cuts at its own version: the pre and
+    repeatable phases at the target's star, the schema phase at 2.0, the versioned phase at 1.4.
+    What passes its filter is inside the frame on the right, which is the whole of what the run
+    will walk. The one file past its cut is drawn outside the frame, not greyed inside it,
+    because it is absent from the plan rather than skipped in it. The unversioned repeatable is
+    0.0.0 and passes every filter there is.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fl   { font-size: 10px; }
+    .ver  { font-size: 10px; fill: var(--ink2); }
+    .gt   { font-size: 10px; font-weight: 650; }
+    .cut  { font-size: 10px; fill: var(--accent); font-weight: 700; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .frm  { fill: none; stroke: var(--accent2); stroke-width: 1.4; }
+    .gate { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .in   { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .outb { fill: none; stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 3; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.3; fill: none; }
+    .blk  { stroke: var(--warn); stroke-width: 1.3; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="24">THE DIRECTORY</text>
+  <text class="hd" x="206" y="24">ITS PHASE'S FILTER</text>
+  <text class="hd" x="364" y="24">LOADED - WHAT THE RUN WILL WALK</text>
+  <text class="hd" x="624" y="24">ABSENT</text>
+
+  <rect class="frm" x="356" y="34" width="248" height="238"/>
+  <path class="sp" d="M196 34 V272 M348 34 V272"/>
+
+  <text class="fl mono" x="14" y="56">P1__prepare.sql</text><text class="ver mono" x="188" y="56" text-anchor="end">1.0</text>
+  <rect class="gate" x="206" y="40" width="134" height="32"/>
+  <text class="gt mono" x="214" y="54">--pre_deploy</text><text class="cut mono" x="214" y="66">= * (the target)</text>
+  <path class="ar" d="M340 56 h12"/><path class="ar" d="M348 51 l5 5 l-5 5"/>
+  <rect class="in" x="364" y="42" width="232" height="28"/>
+  <text class="fl mono" x="374" y="60">P1__prepare.sql</text><text class="ver mono" x="586" y="60" text-anchor="end">1.0</text>
+
+  <text class="fl mono" x="14" y="100">S1_0__schema.yaml</text><text class="ver mono" x="188" y="100" text-anchor="end">1.0</text>
+  <text class="fl mono" x="14" y="124">S2_0__schema.yaml</text><text class="ver mono" x="188" y="124" text-anchor="end">2.0</text>
+  <rect class="gate" x="206" y="96" width="134" height="32"/>
+  <text class="gt mono" x="214" y="110">--schema_deploy</text><text class="cut mono" x="214" y="122">= 2.0</text>
+  <path class="ar" d="M340 112 h12"/><path class="ar" d="M348 107 l5 5 l-5 5"/>
+  <rect class="in" x="364" y="86" width="232" height="52"/>
+  <text class="fl mono" x="374" y="104">S1_0__schema.yaml</text><text class="ver mono" x="586" y="104" text-anchor="end">1.0</text>
+  <text class="fl mono" x="374" y="128">S2_0__schema.yaml</text><text class="ver mono" x="586" y="128" text-anchor="end">2.0</text>
+
+  <text class="fl mono" x="14" y="168">V1_0__table.sql</text><text class="ver mono" x="188" y="168" text-anchor="end">1.0</text>
+  <text class="fl mono" x="14" y="192">V1_4__index.sql</text><text class="ver mono" x="188" y="192" text-anchor="end">1.4</text>
+  <text class="fl mono" x="14" y="216">V2_0__drop.sql</text><text class="ver mono" x="188" y="216" text-anchor="end">2.0</text>
+  <rect class="gate" x="206" y="176" width="134" height="32"/>
+  <text class="gt mono" x="214" y="190">--version_deploy</text><text class="cut mono" x="214" y="202">= 1.4</text>
+  <path class="ar" d="M340 180 h12"/><path class="ar" d="M348 175 l5 5 l-5 5"/>
+  <rect class="in" x="364" y="154" width="232" height="52"/>
+  <text class="fl mono" x="374" y="172">V1_0__table.sql</text><text class="ver mono" x="586" y="172" text-anchor="end">1.0</text>
+  <text class="fl mono" x="374" y="196">V1_4__index.sql</text><text class="ver mono" x="586" y="196" text-anchor="end">1.4</text>
+  <path class="blk" d="M340 202 V284 H664 V268"/><path class="blk" d="M659 274 l5 -6 l5 6"/>
+  <rect class="outb" x="616" y="238" width="96" height="30"/>
+  <text class="fl mono" x="622" y="257">V2_0__drop</text>
+
+  <text class="fl mono" x="14" y="252">R__view.sql</text><text class="ver mono" x="188" y="252" text-anchor="end">0.0.0</text>
+  <rect class="gate" x="206" y="236" width="134" height="32"/>
+  <text class="gt mono" x="214" y="250">--rr_deploy</text><text class="cut mono" x="214" y="262">= * (the target)</text>
+  <path class="ar" d="M340 252 h12"/><path class="ar" d="M348 247 l5 5 l-5 5"/>
+  <rect class="in" x="364" y="238" width="232" height="28"/>
+  <text class="fl mono" x="374" y="256">R__view.sql</text><text class="ver mono" x="586" y="256" text-anchor="end">0.0.0</text>
+
+  <text class="note" x="14" y="296">The cut falls while the directory is read. V2_0 is not skipped at execution time: it is absent from the plan.</text>
+  <text class="note" x="14" y="312">R__view.sql has no version in its name, so it is 0.0.0 - below every cut there is, and past all four filters.</text>
+  <text class="note" x="14" y="328">Two unequal cuts in one command: the schema at 2.0 while the versioned scripts stay at 1.4. Derived; no test covers the pair.</text>
+  <text class="note" x="14" y="344">The four filters and their defaults are shipped; the filter is tested by a_target_and_no_recursion_narrow_what_is_loaded.</text>
+</svg>

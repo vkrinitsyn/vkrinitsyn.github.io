@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Six script codes in the order one version applies them, with Flyway's two marked off</title>
+  <desc id="de">A left-to-right band of script codes. P, then S with D loaded inside the S step,
+    then V, then R, then the after script. Each code carries its extension and two rows: how
+    often it runs, and whether it is recorded in the history table. P, S and D share one fill as
+    the three slots this tool adds; V and R share a second fill as the two it keeps from Flyway.
+    A frame encloses everything that gets a history row; the after script is drawn dashed and
+    outside that frame, with no row and no checksum. The order the help prints is named
+    underneath.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .code { font-size: 15px; font-weight: 700; }
+    .ext  { font-size: 10.5px; fill: var(--ink2); }
+    .lab  { font-size: 9px; fill: var(--ink2); font-weight: 650; letter-spacing: .06em; }
+    .val  { font-size: 10px; fill: var(--ink); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .add  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .fly  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .out  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .frm  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .br   { stroke: var(--ink3); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="168" y="22" text-anchor="middle">THE THREE SLOTS THIS TOOL ADDS</text>
+  <text class="hd" x="466" y="22" text-anchor="middle">FLYWAY'S TWO</text>
+  <text class="hd" x="661" y="22" text-anchor="middle">RECORDED NOWHERE</text>
+  <path class="br" d="M20 28 H316 M334 28 H598 M616 28 H706"/>
+
+  <rect class="frm" x="12" y="40" width="594" height="256"/>
+  <text class="hd" x="20" y="288">RECORDED IN sge_history</text>
+
+  <rect class="add" x="20"  y="56" width="118" height="150"/>
+  <rect class="add" x="156" y="56" width="160" height="150"/>
+  <rect class="fly" x="334" y="56" width="118" height="150"/>
+  <rect class="fly" x="470" y="56" width="128" height="150"/>
+  <rect class="out" x="616" y="56" width="90"  height="150"/>
+
+  <path class="sp" d="M20 84 H138 M156 84 H316 M334 84 H452 M470 84 H598 M616 84 H706"/>
+  <path class="sp" d="M20 140 H138 M156 140 H316 M334 140 H452 M470 140 H598 M616 140 H706"/>
+
+  <text class="code mono" x="30"  y="78">P</text><text class="ext mono" x="48"  y="78">.sql</text>
+  <text class="code mono" x="166" y="78">S</text><text class="ext mono" x="184" y="78">.yaml</text>
+  <text class="code mono" x="344" y="78">V</text><text class="ext mono" x="362" y="78">.sql</text>
+  <text class="code mono" x="480" y="78">R</text><text class="ext mono" x="498" y="78">.sql</text>
+  <text class="code" x="626" y="78">after</text><text class="ext mono" x="668" y="78">.sql</text>
+
+  <text class="lab" x="30"  y="100">RUNS</text>
+  <text class="lab" x="166" y="100">RUNS</text>
+  <text class="lab" x="344" y="100">RUNS</text>
+  <text class="lab" x="480" y="100">RUNS</text>
+  <text class="lab" x="626" y="100">RUNS</text>
+
+  <text class="val" x="30"  y="114">once, before the</text>
+  <text class="val" x="30"  y="126">schema file of its</text>
+  <text class="val" x="30"  y="137">version</text>
+  <text class="val" x="166" y="114">every run: the catalog</text>
+  <text class="val" x="166" y="126">compared, the difference</text>
+  <text class="val" x="166" y="137">applied</text>
+  <text class="val" x="344" y="114">once</text>
+  <text class="val" x="480" y="114">again whenever the</text>
+  <text class="val" x="480" y="126">file's bytes change</text>
+  <text class="val" x="626" y="114">every run, and</text>
+  <text class="val" x="626" y="126">it cannot fail</text>
+  <text class="val" x="626" y="137">the migration</text>
+
+  <text class="lab" x="30"  y="157">RECORDED</text>
+  <text class="lab" x="166" y="157">RECORDED</text>
+  <text class="lab" x="344" y="157">RECORDED</text>
+  <text class="lab" x="480" y="157">RECORDED</text>
+  <text class="lab" x="626" y="157">RECORDED</text>
+
+  <text class="val" x="30"  y="171">yes</text>
+  <text class="val" x="166" y="171">on change, or on</text>
+  <text class="val" x="166" y="183">failure - never on a</text>
+  <text class="val" x="166" y="195">run that changed nothing</text>
+  <text class="val" x="344" y="171">yes</text>
+  <text class="val" x="480" y="171">one row, updated in</text>
+  <text class="val" x="480" y="183">place, times + 1</text>
+  <text class="val" x="626" y="171">no row,</text>
+  <text class="val" x="626" y="183">no checksum</text>
+
+  <path class="ar" d="M140 131 h10"/><path class="ar" d="M146 126 l5 5 l-5 5"/>
+  <path class="ar" d="M318 131 h10"/><path class="ar" d="M324 126 l5 5 l-5 5"/>
+  <path class="ar" d="M454 131 h10"/><path class="ar" d="M460 126 l5 5 l-5 5"/>
+  <path class="ar" d="M600 131 h10"/><path class="ar" d="M606 126 l5 5 l-5 5"/>
+
+  <path class="br" d="M236 206 V222"/>
+  <rect class="add" x="156" y="222" width="160" height="52"/>
+  <text class="code mono" x="166" y="242">D</text><text class="ext mono" x="184" y="242">.csv</text>
+  <text class="val" x="166" y="258">with the S file of its</text>
+  <text class="val" x="166" y="269">version; a row per file name</text>
+  <text class="note" x="246" y="218">inside the S step</text>
+
+  <text class="note" x="616" y="228">nothing to</text>
+  <text class="note" x="616" y="240">compare it</text>
+  <text class="note" x="616" y="252">against later</text>
+
+  <text class="note" x="20" y="312">The order the help prints, and the one the migrate path runs: (P)-&gt;(S)-&gt;(V)-&gt;(R)-&gt;(after), with D inside the S step. Tested in CI.</text>
+  <text class="note" x="20" y="326">That P, S and D are the additions is derived, by comparing the two sets. The after row the history table advertises is written by nothing.</text>
+</svg>

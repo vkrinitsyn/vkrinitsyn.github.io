@@ -1,0 +1,50 @@
+# 11-versioned-r/S1_1__orders.yaml - the schema at 1.1: one nullable column.
+#
+# This is the schema change the new function body needs. It is the whole
+# declaration again, not a delta, so against the 1.0 database the only
+# statement it produces is
+#
+#   ALTER TABLE app.orders ADD COLUMN email_domain varchar(255)
+#
+# Nullable, no default, nothing reads it yet: category (1), backward
+# compatible, so it rolls node by node under traffic. The trigger is restated
+# exactly as 1.0 declares it.
+#
+# And this file is the reason R1_1__orders_email.sql exists as a separate file
+# rather than as an edit to R1_0. The body at 1.1 reads email_domain. Inside
+# version 1.1's pass this file runs first and the body after it, so on any one
+# node the column is there before the body that fills it. An unversioned
+# R__orders_email.sql would have run at version 0, before this file - see
+# R__orders_audit.sql for what that form is for.
+database:
+  - schema:
+    schemaName: app
+    owner: app_owner
+    tables:
+      - table:
+          tableName: orders
+          description: one row per order
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(320)
+                constraint:
+                  nullable: false
+            - column:
+                name: total
+                type: numeric(10,2)
+            - column:
+                name: email_domain
+                type: varchar(255)
+          triggers:
+            - trigger:
+                name: tr_orders_email
+                event: before insert or update
+                when: for each row
+                proc: app.orders_email()

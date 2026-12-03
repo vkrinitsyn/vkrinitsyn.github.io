@@ -1,0 +1,38 @@
+# sge-mark: {"version":"1.1"}
+# The snapshot BEFORE the migration.
+#
+# Everything below the first line is lifted verbatim from sge/src/
+# dbm_rollout_test.rs, the const BEFORE, with the `database:` key the test's
+# own snap() helper puts in front of it. The mark is the one
+# the_diff_file_is_written_and_read_back_and_its_patch_makes_the_one_after
+# uses, so the diff file this produces has an asserted first five lines; the
+# other tests use the same schemas with other marks or with none.
+#
+# Note `name: "y"` in schema old: it is QUOTED on purpose. YAML 1.1 reads a
+# bare y as a boolean, so an unquoted one is not a column name at all, and
+# a_snapshot_starts_with_its_mark asserts that diff() on a snapshot with the
+# quotes removed is an error. sge's own snapshot writes the quotes.
+database:
+- schemaName: app
+  owner: o
+  tables:
+  - table:
+      tableName: t
+      description: the orders
+      columns:
+      - column: {name: id, type: serial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: name, type: varchar(50)}
+      - column: {name: code, type: varchar(20), index: {name: t_code_ix}}
+      - column: {name: num, type: int4}
+      - column: {name: ref, type: int4}
+  - table:
+      tableName: k
+      columns:
+      - column: {name: a, type: int4, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: b, type: text}
+- schemaName: old
+  tables:
+  - table:
+      tableName: x
+      columns:
+      - column: {name: "y", type: text}

@@ -1,0 +1,35 @@
+# SG-E032 - a table names as its template a table that exists and is NOT
+# marked template: true.
+#
+# `base_table` here is an ordinary table. It parses, it would be created, and
+# `users` naming it as a template is the declaration refused:
+#
+#   SG-E032 Table public.users references 'base_table' as template, but it is
+#   not marked as template: true
+#
+# (the message template is schema_guard/locales/schema.yml, key
+# schema.not_a_template; the table is written "{schema}.{table}" and the
+# template exactly as the reference was written.)
+#
+# The refusal is raised while resolving templates, which happens before any
+# statement is generated, so nothing of this file reaches the database -
+# including `base_table`, which is perfectly valid on its own.
+
+database:
+  - schema:
+    schemaName: tmplx
+    owner: postgres
+    tables:
+
+      # no `template: true` line, and that is the whole of the case
+      - table:
+          tableName: base_table
+          columns:
+            - column: { name: id, type: serial, constraint: { primaryKey: true } }
+            - column: { name: created_at, type: timestamp, defaultValue: now() }
+
+      - table:
+          tableName: users
+          template: [base_table]
+          columns:
+            - column: { name: email, type: varchar(255) }

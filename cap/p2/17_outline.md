@@ -139,7 +139,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     written on, and logdb* sits under "Not part of a roll" in the worker's
     refused-key list (sge_worker.md section 2), so the external copy the
     design rests on is refused for a roll at the statement. Status: design,
-    asserted by the author, not built; the --logdb mechanism itself is 2.03's
+    asserted by the author, not built; the --logdb mechanism itself is 2.02's
     and is cited, not restated. Beside it: rdbm.md sections 4 and 5 design
     schema archives, deltas and promotion between environments and none exists
     (a roll carrying a script zip is not that), and mutate() was declared but
@@ -149,21 +149,21 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 11. **The inventory in one table: design, assertion, or parsed and doing
     nothing**
     NEW, and it absorbs the baseline's standalone secret-store section, which
-    cap/p2/00_outline.md assigns to 2.10. One table, a row per absence, each
+    cap/p2/00_outline.md assigns to 2.09. One table, a row per absence, each
     with its R2 status and the chapter that owns the mechanism, nothing
     restated: the secret store exists and the script source deliberately does
-    not use it, for a stated reason (2.10's rule, one row here, cited from
+    not use it, for a stated reason (2.09's rule, one row here, cited from
     yt-cluster/sge_worker.md sections 2 and 3); the schema format's
     schema-level functions: and procedures: blocks parse, validate and do
     nothing (schema_guard/src/schema.yaml, "reserved for future usage - not
     yet implemented"; schema_guard/agent.md trap 8, "Parsed but not acted on";
-    2.04 owns the list) - and their provenance is now the author's own
+    2.03 owns the list) - and their provenance is now the author's own
     marginal note in
     cap/p4old/03-developing-and-deploying-code-in-the-database.md, which
     proposes putting a function body, or a git link to one, into the schema
     structurally; masking and the obfuscated pushback from production into
     test and dev (sge/TODO.md's masking entry with its masked-view workaround,
-    and the # todo line in sge/src/i18n/*_clc.yaml; 2.08 owns the gap) -
+    and the # todo line in sge/src/i18n/*_clc.yaml; 2.07 owns the gap) -
     provenance likewise article 03, which recommends a regular pushback with
     cleaning and obfuscation; 2.15's required_version, stored and read by
     nothing; and 2.16's unbuilt engine work.
@@ -193,7 +193,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     SQL are still out. So the limit that chose yt:dump over pg_dump
     --schema-only for the cross-node whole-schema compare
     (yt-cluster/sge_worker.md section 7, section 12 gap 3) is narrower than it
-    was when that choice was made; 2.09 owns the catalog limit and its list
+    was when that choice was made; 2.08 owns the catalog limit and its list
     needs this correction, and this section cites it and records the status.
 
 14. **Where the argument fails**
@@ -336,21 +336,21 @@ and logdb* is refused at the statement under \"Not part of a roll\" (section
 design, asserted by the author. Article 03 is marginal as promised and changed
 only provenance, so instead of a section it gave two rows in a new
 consolidated status table (section 11) that also absorbs the baseline's
-standalone secret-store section, which cap/p2/00_outline.md assigns to 2.10.
+standalone secret-store section, which cap/p2/00_outline.md assigns to 2.09.
 Article 05's logdb status note also forced a correction larger than itself:
 nightly.sh's own build() comment says sge is a repository \"the nightly does
 not use\", and no workflow under sge/.github/workflows/ runs sge/test-all.sh,
 so the baseline's \"all gated by the nightly\" was wrong for two of the four
 estates - section 2 is rewritten and section 14 gains the concession.
 Re-reading the code at 2.6.0 forced two more: the snapshot now reads indexes
-and carries a mark (section 13 rewritten; 2.09's limit list needs the same
+and carries a mark (section 13 rewritten; 2.08's limit list needs the same
 fix), and sge's half of TODO item 00 is built and unpublished while the
 cluster's is not (section 9). What I refused: the compatibility rules, the
 trial node, the refusal and the forced all-at-once roll in sge/rollout.md - I
 record only that the change is not built and hand the design to the two
-reserved chapters by name; the --logdb mechanism, which is 2.03's; the
-parsed-but-not-acted-on list, which is 2.04's; the masking gap's mechanism,
-which is 2.08's; the rollback material in article 03, which is substantial and
+reserved chapters by name; the --logdb mechanism, which is 2.02's; the
+parsed-but-not-acted-on list, which is 2.03's; the masking gap's mechanism,
+which is 2.07's; the rollback material in article 03, which is substantial and
 sourced but belongs to the reserved incompatibility chapter and the part's
 unowned no-undo question, not here; and the older product name - Rumba[rdbm] /
 РБ in both articles is mapped forward to YT Cluster and sge and never printed

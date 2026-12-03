@@ -1,0 +1,93 @@
+# 08-what-a-snapshot-keeps - one table carrying everything the restriction
+# notice denies and everything it does not mention, declared in YAML.
+#
+# The shapes here are the ones the committed fixtures use, so that nothing in
+# this file is a guess about the schema language:
+#   a declared trigger      sge/examples/sql-and-yaml/S1_0__schema.yaml
+#   a column's sql: UNIQUE  the same file, the uuid column
+#   a table's sql:          the same file, `sql: tablespace pg_default`
+#   nullable and foreignKey sge/tests/test_scen/case2/S1_2__schema.yaml
+#   an index on a column    sge/src/dbm_rollout_test.rs, the live test's S file
+#   a grant                 schema_guard/src/schema.yaml, `uri: grant` - a flat
+#                           map per grantee, not wrapped in a `grant:` key
+#
+# Read it beside the snapshot run.sh writes. Every key marked LOST below is
+# read out of the catalog into PgTable and then dropped by the writer.
+database:
+  - schema:
+    schemaName: keeps
+    owner: postgres
+    tables:
+      # the parent, so that the child below can carry a real foreign key
+      - table:
+          tableName: owner_ref
+          description: the parent of the foreign key
+          columns:
+            - column: {name: id, type: int4, constraint: {primaryKey: true, nullable: false}}
+            - column: {name: label, type: varchar(40)}
+
+      - table:
+          tableName: everything
+          description: one table with every kind of thing on it
+          # LOST: a table-level sql is set to empty by the writer
+          sql: tablespace pg_default
+          columns:
+            # KEPT: primaryKey, and no index key - a primary key's index is
+            # the column's primaryKey and is not written as an index
+            - column:
+                name: id
+                type: serial
+                constraint: {primaryKey: true, nullable: false}
+                description: the key
+            # KEPT: nullable false, which the notice says is not written
+            - column:
+                name: code
+                type: varchar(20)
+                constraint: {nullable: false}
+                description: not null, and the notice says this is lost
+            # KEPT: foreignKey, which the notice says is not written
+            - column:
+                name: owner_id
+                type: int4
+                constraint:
+                  nullable: true
+                  foreignKey: {references: keeps.owner_ref(id)}
+            # KEPT as an index: a column-level UNIQUE becomes a unique
+            # constraint in the database, whose backing index the snapshot
+            # reads - under the name PostgreSQL chose, not this key
+            - column:
+                name: tag
+                type: text
+                sql: UNIQUE
+            # KEPT: the declared index, and this column gets a SECOND one in
+            # V1_1__beyond.sql. Only one of the two can come back
+            - column:
+                name: region
+                type: varchar(10)
+                index: {name: everything_region_ix}
+            # KEPT: a default, as the database spells it back
+            - column:
+                name: state
+                type: text
+                defaultValue: "'new'"
+                constraint: {nullable: false}
+            - column:
+                name: touched_at
+                type: timestamp
+            # the CHECK below is on this column, and a CHECK is never read
+            - column:
+                name: qty
+                type: int4
+                constraint: {nullable: false}
+          # LOST: the writer sets triggers to empty. The trigger is created,
+          # pg_trigger is read, PgTable holds it, nothing writes it out
+          triggers:
+            - trigger:
+                name: tr_keeps_touched
+                event: before update
+                when: for each row
+                proc: set_touched_at()
+          # LOST: the writer sets grant to empty. information_schema
+          # .table_privileges is read, PgTable holds it, nothing writes it out
+          grant:
+            - select: keeps_reader

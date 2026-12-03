@@ -2,7 +2,7 @@
 published: false
 ---
 
-# 2.04 Non-versioned schema control - status
+# 2.04 What the generator will not do - status
 
 *Not book content.* The R2 evidence tag for every claim the chapter makes,
 kept beside it and linked from nowhere. `cap/VERIFY.md` is the queue of the
@@ -10,157 +10,61 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-## The model, and the two inputs
-
 | Claim | Status |
 |---|---|
-| The non-versioned path has exactly two inputs: one YAML file saying what must exist, and the live catalog read at the start of the run | **shipped** - `schema_guard/agent.md` §What it is ("declarative and append-only", "each time it produces only what is missing"); the loop's halves in `schema_guard/src/loader.rs` and `src/table.rs` |
-| The catalog read is seven stages - columns with their types, defaults and nullability, then primary keys, indexes, foreign keys, triggers, grants and the row-access registry - and none of them is a per-table query | **shipped** - `schema_guard/src/loader.rs`, `load_info_schema` calling `load_info_cc`, `_pk`, `_idx`, `_fk`, `_tg`, `_grant`, `_security` in that order, every query schema-wide |
-| The model is declarative and append-only: what the database has and the file does not name is left alone, and no `DROP` is generated for it | **shipped** - `schema_guard/agent.md` §What it is, the first of its two rules. `yt/pillars.md` pillar 20 makes the same claim for the open-source half |
-| A declaration adds columns when the table exists, and creates the table with the whole set of columns when it does not | **design** - the author's own closing rule, `cap/p4old/01-parallel-backend-development.md` §Vazhno pomnit!. Design position, not a reading of the code and not a measurement |
-| A partial table definition is the normal shape of a declarative file | **shipped** - the same rule, worked in `sge/examples/schemas/`, whose `README.md` says the second file adds a column "without providing full columns list from the previous schema version" |
-| After the second target of that example `test_ref_table` carries three columns - `id` and `test` untouched from the first file, `extra` added - while `test_table`, declared again, produces nothing | **tested** - `sge/examples/schemas/test2_result.yaml`, the committed snapshot the harness compares after each target, with `test2_result.sql` from `pg_dump` beside it |
-
-## What a run can change
-
-| Claim | Status |
-|---|---|
-| The vocabulary of an apply is a type with eleven fields - `create`, `columns`, `altered`, `indexes`, `grants`, `triggers`, `foreign_keys`, `primary_key`, `owner`, `comment`, `rows` - and there is no twelfth and no field for a drop | **shipped** - `schema_guard/src/changes.rs`, the `Changes` struct in full |
-| A table that changes nothing hands back no changes rather than an empty set | **tested** - `schema_guard/tests/plan.rs`, `each_table_comes_with_its_changes`, against the throwaway cluster `tests/common/mod.rs` builds with `initdb`; in the CI matrix, which installs PostgreSQL (`.github/workflows/ci.yml`). Where no server binary exists the test says so and passes |
-| The tool's plan digest is built from those fields and not from the SQL | **shipped** - `sge/src/dbm_digest.rs`: a schema file's step comes from "the changes schema_guard's dry run hands over ... no SQL read back" |
-| `migrate1` takes a validated file and a database URL, connects, opens one transaction, applies with default options, commits, and returns the number of tables changed | **shipped** - `schema_guard/agent.md` §API; `schema_guard/README.md` §Merging YAML defined schema and data, where it is one line of code |
-| Failfast is the default, so a change the generator refuses returns an error and the single transaction takes everything back | **shipped** - `MigrationOptions` is all `false` by default, `schema_guard/agent.md` §MigrationOptions |
-| That path carries no version, no history table and no record | **shipped** - nothing in the crate's API writes one; the history enters with the tool |
-| A declaration is text, so two authors each adding a column to one table resolve it as a text merge in the version control they already have | **design** - `cap/p4old/01-parallel-backend-development.md`, with `schema_guard/yaml.md` §Key features ("Aggregate changes from multiple commiters and tolerate to execution order"). The worked comparison is chapter 06's |
-
-## What validation catches, and what it does not
-
-| Claim | Status |
-|---|---|
-| Both loaders validate the document against the format's own schema before any statement runs, so a misspelled key is a load error rather than a half-applied database | **shipped** - `schema_guard/agent.md` §API for `load_schema_from_file` and `load_schema_from_src`; `schema_guard/src/schema.yaml` with the vendored `src/yaml_validator` |
-| A repeated column name inside one table is a parse error naming the file, the table and the column's position | **shipped** - `schema_guard/src/utils.rs`, `OrderedHashMap::append` refusing a key it already holds; `schema_guard/src/table.rs`, the `table.column` error carrying `index`, `count`, `table` and `in_file` |
-| That is the whole of it: two columns of different names and incompatible intent pass, as do a merge that drops one author's line and a merge that keeps the wrong side | **derived** - nothing else in either repository reads a merged file, and no test in either exercises one |
-
-## The format against the engine
-
-| Claim | Status |
-|---|---|
-| `data_file` and a table's `transaction` key are parsed by the crate and acted on by the tool | **shipped** - `schema_guard/agent.md` trap 8 for the crate's side; `sge/README.md` §Schema files for the commit after each changed table under `schema_transaction=table`, `retry` or a table's own `transaction: table`, and `sge/src/dbm_etl.rs` for the data load |
-| `pg_partman` on a column is parsed, validated and acted on by nothing, while `partition_by` beside it works - one column, one method, `PARTITION BY` in the `CREATE TABLE` | **not built** for `pg_partman` - `schema_guard/agent.md` §YAML in short, "passes validation but nothing acts on it yet"; **shipped** for `partition_by`, same section and §What it generates |
-| Schema-level `roles`, `functions`, `views`, `sequences` and `procedures` are parsed, validated and acted on by nothing | **not built** - `schema_guard/src/schema.yaml`, the comment "reserved for future usage - not yet implemented" standing above the five keys; `schema_guard/agent.md` trap 8 |
-| A schema-level `owner` is parsed and ignored; the owner comes from `schemaName` | **shipped** - `schema_guard/agent.md` trap 8 (`Schema::new` reads the owner from `schemaName`) |
-| Row-access declarations are on no parsed-not-acted-on list: the crate deploys them, and the tool runs the same step itself | **tested** - `schema_guard/agent.md` §What it generates, the `security` (2.5.0) row; `sge/agent.md` §State on 2026-11-23 records `security::link` at parse and `security::deploy_all` after the tables, reviewed 2026-11-22, with the test `a_schema_files_security_is_deployed` against a real server. The subject itself belongs to the security material this part has not placed |
-
-## Declared on create, never revisited
-
-| Claim | Status |
-|---|---|
-| A changed `defaultValue` on an existing column produces nothing; defaults are set only at column creation | **shipped** - `schema_guard/agent.md` §What it generates, the row "`defaultValue` changed on an existing column -> nothing" |
-| `nullable: false` on a nullable column produces nothing; `NOT NULL` is never added to an existing column | **shipped** - the same table, and trap 2: a column first deployed nullable stays nullable |
-| A column `description` reaches the database only at table creation, while the table comment is written whenever the table changed | **shipped** - `schema_guard/agent.md` trap 4 |
-| A changed `sql` suffix changes nothing; it is used only when its object is created | **shipped** - `schema_guard/agent.md` trap 10 |
-| A composite primary key is expressed only in `CREATE TABLE`, and `sql` or `constraint` on an existing column produces no `ALTER TABLE`, foreign keys excepted | **shipped** - `schema_guard/agent.md` §What it generates; `sge/README.md` §Schema/Table deploy by definition restriction notice states both |
-
-## A schema file is code
-
-| Claim | Status |
-|---|---|
-| Column, trigger and grant names pass through a function that truncates rather than escapes, cutting the name at the first space, dot, semicolon, newline or tab | **shipped** - `schema_guard/src/utils.rs`, `safe_sql_name` |
-| `type`, `defaultValue`, `sql`, `constraint` and `proc` go into the generated statement verbatim | **shipped** - `schema_guard/agent.md` trap 9, whose own conclusion is the section's: review a schema file like code, and never build one from user input |
-| Every SQL field passes one filter that drops whatever follows the first `--` outside a quoted text | **shipped** - `schema_guard/agent.md` trap 1 (`utils::as_esc`), with the 2.3.1 exceptions for quoted text and for a `description` |
-| A `data` row's values are written as literals with their quotes doubled, and a value that reads as SQL is a value and not a statement | **tested** - `schema_guard/tests/data_rows.rs`, `a_value_with_a_quote_is_inserted_as_written`, against the throwaway cluster; the asserted rows include `O'Brien` and `x'); drop table people; --` |
-
-## The version, in the tool
-
-| Claim | Status |
-|---|---|
-| The version orders a schema file against the `P`, `V` and `R` files of the same directory in one namespace, and is compared against `--target`, which drops every file above it | **shipped** - `sge/src/dbm_files.rs`, `FileFilter::parse_type` and the directory load; the ordering by type code is the author's own table in `cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Poryadok vypolneniya |
-| An empty version part parses as `0.0.0` | **tested** - `sge/src/dbm_files.rs`, `flyway_file_names_parse` asserts `semver_parse("")` directly and through `R__view.sql` |
-| No example or test in either repository ships a version-less `S` file, and the library path has no file name at all | **derived** - the absence across `sge/examples/`, `sge/src`'s own tests and `sge/docs/`; the library's entry points take a path or a string, never a versioned name |
-| Two schema files whose versions parse equal are one key in the loader's map, so the second read replaces the first | **derived** - `sge/src/dbm_files.rs`, the `schemas` map and its `insert`. No test covers two `S` files at one version |
-
-## The two halves of the tool
-
-| Claim | Status |
-|---|---|
-| The script half consults the history: a `P`, `V` or `R` file whose recorded checksum matches the file on disk is not run again | **shipped** - `sge/src/dbm_log.rs`, `StatementLog::deploy` returning early on an equal checksum |
-| The schema half consults nothing: it picks the file by version alone and never reads the history | **shipped** - `sge/src/lib.rs`, `deploy_all_schemas`, `files.schemas.get(ver)` with no reference to `logs` |
-| It steps through the file's schemas, the row-access declarations, the foreign keys and the data load, then rolls the transaction back when nothing changed and commits when something did | **shipped** - the same function, the `do_persist` branch |
-| A committed run writes one history row, upserted so a later run increments a `times` counter rather than adding a second | **shipped** - `sge/src/dbm_log.rs`, `persist_into`: `times = times+1` on the update path, an insert otherwise |
-| The row carries a checksum of the file, and for a schema file that checksum is never read back | **derived** - the `S` path calls `instance('S', ..).persist(..)` in `sge/src/lib.rs`, bypassing the `deploy` that is the only reader of a recorded checksum |
-| The author's second article classes `S` as a changeable type that runs if it has not run or if its file changed; the code applies a schema file on every pass whatever the history holds | **design**, corrected against the code - `cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Poryadok vypolneniya for the table, `sge/src/lib.rs` for the mechanism the chapter prints instead |
-
-## Nothing to go back to
-
-| Claim | Status |
-|---|---|
-| A schema changed without a new number cannot be rolled back | **asserted** - the author's closing margin note in `cap/p4old/03-developing-and-deploying-code-in-the-database.md` |
-| A schema file edited in place leaves no earlier declaration anywhere: the row keeps a path, a version, a digest and an outcome, and not the YAML | **derived** - `sge/src/hl_table.yaml`'s columns read with the unread checksum above |
-| A repeatable script has a rollback-like move - make the recorded checksum differ and the body deploys again - and a schema file has none | **shipped** for the lever - `sge/src/dbm_log.rs`, the branch where a file that is neither `V` nor `P` and whose checksum differs falls through and runs. The article describes it as practice |
-| The convention that answers a renumbered schema: bump the version and ship either the whole declaration again or only the delta | **asserted** - the same margin note, and no repository source states it |
-| Bumping the number keeps the earlier declaration addressable as a file and reverses nothing, because the generator emits no `DROP` | **derived** - the append-only rule applied to the renumbered file. What re-applying that earlier version with `--target` does is documented nowhere |
-| Schema rollback is dangerous and unnecessary; the real answer is backup, deploy and restore, with a regular pushback of production schema and data into test and development, cleansed and obfuscated | **asserted** - `cap/p4old/03-developing-and-deploying-code-in-the-database.md` §§Paru slov o Rollback, two reasons on each side, with no incident, procedure or measurement behind any of them |
-| The tool has no backup or restore command, and the obfuscation step has no procedure in the product | **derived** - the subcommand list in `sge/README.md` §Usage, and the absence of the step anywhere in `sge` or `yt-cluster` |
-
-## The history table, declared in this format
-
-| Claim | Status |
-|---|---|
-| `sge_history` is a YAML table definition compiled into the binary - seventeen columns, among them `times`, `checksum`, `target` and `script_tag` - declared exactly as a user table is | **shipped** - `sge/src/hl_table.yaml`, seventeen `column` entries; `STATEMENT_LOG_TBL` in `sge/src/lib.rs` parses it at startup |
-| At startup the tool clones that definition, renames it to whatever the configuration says, and deploys it through the same per-table code path any declared table takes | **shipped** - `sge/src/lib.rs`, `baseline_deploy`: the clone, `cfg.history_table_name()`, then `Table::deploy_plan_pg` |
-| The deploy is recorded as an `S` row whose version is the word `baseline` and whose checksum is empty | **shipped** - `baseline_deploy` calling `instance('S', BASELINE, "", &BASELINE.into())`, with `dbm_log.rs` leaving the checksum empty for that file name |
-| `prepare` creates the history table and nothing else | **shipped** - `sge/README.md` §Usage: "create the history table only" |
-| The baseline example's committed snapshot is that renamed table with its seventeen columns, in a schema of its own | **tested** - `sge/examples/baseline/test.cfg` sets `table=sql_history` and `schema=sge`; `test_result.yaml` holds `sge.sql_history` with seventeen columns. The same example also checks the version and runs an `A` script |
-
-## Inside the product
-
-| Claim | Status |
-|---|---|
-| The crate is a linked dependency of the cluster daemon, which is why the node schema gate can read a node's columns and primary key at all | **shipped** - `ytserv/Cargo.toml` depends on `schema_guard_tokio` and on `schema_guard` as a library. The gate itself is chapter 14's |
-| The cluster's migration options are a configuration row the tool reads with its cluster flag on | **shipped** - `sge/README.md` §YT Cluster: `yt_cluster = true` reads the `C sg_migration` row of the config table |
-| The server-function subsystem declares its own tables in a YAML file compiled into its binary and applies them in process, with triggers excluded and failfast off, so a destructive difference is skipped rather than fatal and a missing column leaves its feature off instead of failing a startup | **shipped** - `rppd/rppd/src/schema.rs`: `migrate` with `exclude_triggers: true, without_failfast: true`, and `upgrade` logging a failure rather than failing the startup |
-| The reason recorded for choosing this over hand-written DDL is the append-only rule itself | **shipped** - `yt-cluster/resilience.md` §Configuration (D4): "a database that predates the columns gets them and nothing is dropped" |
-| Built 2026-10-13, in that subsystem's 0.2.14 | **shipped** - `yt-cluster/resilience.md` §Phases, item 1: "Built 2026-10-13 (rppd 0.2.14)". The D4 decision text beside it still reads that the call "exists today and nothing calls", which the code has overtaken |
-| The nightly asserts on every node that the five tables exist and that a column only the YAML declares is present | **tested** - `yt-cluster-tests/topology/92_rppd.sh`, check R0: five table names in `information_schema.tables`, and the column `secret_names` on `rppd_function` |
-| Re-applying one declaration on every node of a multi-writer cluster is not claimed to land the same schema on each; the tool connects to no peer | **shipped** for the no-peer half - `sge/README.md` §YT Cluster, which also records node-by-node rolling as planned in the cluster rather than in the tool. The convergence question is unanswered in every source read and belongs to chapter 12 |
-
-## Where the argument fails
-
-| Claim | Status |
-|---|---|
-| A non-versioned apply leaves no proof of what ran: the checksum is unread, and the row is written only when something changed, so its absence is no evidence either way | **derived** - from the two rows on the schema half above |
-| Idempotence on PostgreSQL is asserted and unproven, while the apply-again-expect-nothing assertion exists on two other engines and sits outside the CI matrix | **tested** on SQLite and MySQL - `schema_guard/tests/sqlite_samples.rs`, `every_sample_is_deployed_to_sqlite_read_back_and_applied_again_with_nothing_to_do`, and `tests/mysql_samples.rs`, which needs `SG_MYSQL_URL` and `--ignored`; neither feature appears in `.github/workflows/ci.yml`'s matrix. **asserted** on PostgreSQL - `schema_guard/agent.md` §What it is, with no test and no example asserting an empty second run |
-| A reviewed file can be a true statement of intent and a false statement of the database at once | **derived** - every row of the declared-on-create table above, with no run reporting the discrepancy |
-| One file is a practice, not a property: the tool reads a whole directory of schema files and the crate's single-file checks on row-access paths are disabled for it | **shipped** - `sge/agent.md` §State on 2026-11-23: "sge reads several schema files, so a `security` path may leave the file and its lsr is `Lsr(false)`, without sg's one-file checks". Two of the sixteen example directories, `schemas` and `sql-and-yaml`, hold two schema files each |
-| At most one schema file per version is read, so a directory with two at one version silently loses one, as `sge/docs`'s three files at version 1.0 would | **derived** - the map insert above, applied to the three `S1_0__*.yaml` files in `sge/docs/` |
-| `concurrently: true` is legal input, passes validation and fails at the server, because a concurrent index build cannot run inside a transaction block and every entry point opens one | **shipped** - `schema_guard/agent.md` trap 5 |
-| The repository's paired merge files are byte-identical and both already carry both columns, while the note beside them describes a column each | **shipped** observation - `sge/docs/S1_0__schema_alise.yaml` and `S1_0__schema_john.yaml`, md5 `9d40acb637efb7bc1af6411603fd783b` each, both holding `name` and `code`, against `sge/docs/README.md`'s "a column each". `S1_0__schema.yaml` beside them has neither column, and the two `V1_0__*` scripts add one each |
-| There is no measurement of any kind behind this chapter | the **measured** tier is empty. Nothing in any source times a catalog read, a no-change pass or a declarative apply, and the articles cannot fill it: their images are editor screenshots, not benchmark output |
-
-## Version caveats these rows rest on
-
-`schema_guard/agent.md` says in its own header that it was checked against the
-source for version 2.4.0, while `schema_guard/Cargo.toml` reads 2.6.0 and
-`schema_guard/release-notes/2.6.0.md` opens with "Not published yet". Every trap
-cited above was re-read against `src/` rather than taken from the guide.
-`sge/agent.md` carries the same header figure with a later state section dated
-2026-11-23, and `sge/version.md` line 1 and `sge/Cargo.toml` both read 2.6.0.
-`ytserv/Cargo.toml` pins `schema_guard_tokio` at `^2` and `schema_guard` at
-2.5.1, so the `^1.10` figure in `yt-cluster/rdbm.md` - itself labelled analysis
-and dated 2026-09-19 - is stale, and no version is printed from it.
-
-## Open, and queued for the author
-
-- Whether a second apply of a schema file to PostgreSQL emits nothing. Asserted
-  in the crate's guide and checked only on SQLite and MySQL, both outside the
-  matrix.
-- What re-applying an earlier schema version with `--target` does once a later
-  one has been applied, and whether the derived limit in the prose - that it
-  reverses nothing - is right.
-- Whether the author stands by the rollback position, and whether
-  backup-deploy-restore is practice or a command the tool should grow.
-- Whether `sge/docs`'s paired merge files are to be repaired to the pre-merge
-  state the articles' figures show, or their README corrected. Chapter 06 has no
-  artefact for its merge section until one of the two happens.
-- Whether the D4 decision text in `yt-cluster/resilience.md` should be corrected
-  to match its own phase note and the shipped `rppd/rppd/src/schema.rs`.
+| A YAML table definition is incremental: it names what should exist, not the complete desired state | **shipped** - the ABSENT MEANS UNCHANGED comment block in `schema_guard/src/table.rs`, and the absence of any column-dropping statement in the engine |
+| The tool appends structure with generated SQL and will not perform destructive SQL | **shipped** as a documented claim - `schema_guard/yaml.md` key-feature list. The chapter narrows it rather than repeating it |
+| The worked pair: a second schema file adds `extra varchar(250)` to `test_ref_table` and restates nothing else about it | **shipped** - `sge/examples/schemas/S1_0__schema.yaml` and `S2_0__schema.yaml` with the directory's README |
+| Executing a YAML schema file never removes entities absent from the file | **asserted** - the author's prose in `cap/p4old/02-pre-and-post-scripts-and-versioning.md` §Final mix, undated export. Stated in the chapter as the author's position, and contradicted in three places by the code |
+| Autogenerated SQL is admissible in production only if it guarantees creation and addition only, never deletion or incompatible changes | **asserted** / design position - `cap/p4old/04-from-pet-project-to-production.md` §Omnitool, undated export |
+| No `DROP COLUMN`, `DROP TABLE` or `DROP SCHEMA` exists in the PostgreSQL path | **shipped**, established by reading `schema_guard/src/` entire; the only occurrence of the first phrase is the comment at `table.rs` |
+| The six destructive statements and the option in front of each: `DROP NOT NULL` (none), `DROP CONSTRAINT <pkey>` and `DROP INDEX` (`with_index_drop`), `DROP TRIGGER` (`with_trigger_drop`), `REVOKE` (`with_revoke`), `DROP POLICY` and row-level security off (the `security` mode) | **shipped** - `table.rs`, `index.rs`, `grant.rs`, `security.rs` |
+| SQLite rebuilds a table (dropping its views and the table); MySQL drops a primary key and an index under `with_index_drop` | **shipped** - `src/sqlite.rs`, `src/mysql.rs`. Named only as a boundary; chapter 16 owns it. Both paths are now exercised end to end - `tests/e2e_evolve.rs` under `.github/workflows/e2e.yml`, `--features slog,sqlite,mysql` with a MySQL service - but only for a schema made and then changed in place; no case there provokes a drop |
+| `MigrationOptions` has eight fields: seven booleans and `security: SecurityMode` | **shipped** - `schema_guard/src/lib.rs`. This corrects *Where Rows Live* Part 09's "seven migration options" |
+| All eight default off, `security` to `Off` | **tested** - `test_schema_opt` and `the_builder_sets_each_option` in `schema_guard/src/lib.rs`, which also asserts the last builder call wins |
+| Four of the seven booleans guard a destructive class; `without_failfast`, `exclude_triggers` and `with_ddl_retry` do not | **derived** from the eight fields' own doc comments and their use sites. Corrects Part 09's "every one of them guarding a destructive class" |
+| `with_ddl_retry`: up to 100 retries of a failed DDL statement at one-second intervals, and `sge` sets it from `schema_transaction=retry` | **shipped** - `lib.rs` doc comment; `sge/src/lib.rs` `migration_options` |
+| Seven refusal codes - `SG-E044`, `SG-E045`, `SG-E046`, `SG-E047`, `SG-E061`, `SG-E062`, `SG-E063` - each naming the table, the from and to values and the statement not run, in six languages | **shipped** - `schema_guard/locales/table.yml`. Six languages: en, ru, fr, de, zh, ja |
+| `without_failfast` turns each refusal into a `-- SKIPPED (with_x=false)` comment block on standard error, and the migration proceeds | **shipped** - the skipped-statement writers in `table.rs`, `index.rs`, `grant.rs` |
+| No test in the engine's own tree asserts a refusal code, and of the seven only `SG-E044` is asserted anywhere | **derived** from the test tree, re-read 2026-12-02: `schema_guard/tests/` - `data_rows`, `e2e_evolve`, `labac_rls`, `mysql_samples`, `pg_errors`, `plan`, `sqlite_samples` - has no case for any of the seven, and `tests/pg_errors.rs` covers statements PostgreSQL refuses, not statements the generator declines. The one check for a code anywhere is `SG-E044` in `sge/e2e/run.sh` step Y1, committed in `3e24aa9`, so that code firing with `with_size_cut` off is **tested** - sge's `e2e` workflow, run `46928947673` of 2026-12-02, 51 assertions and none failed - and the other six are asserted by nothing |
+| The pre-fix comparison was `if desired_pk != existing_pk`, so an incremental file not restating a key computed `desired_pk = []` and read as a removal | **shipped** - the diff of commit `63721f9`, 2026-10-09, "agent and pk fixes", `src/table.rs` +15/-1, which added fourteen comment lines and the clause. No test in the commit |
+| The primary-key path sits behind `with_index_drop`, so with the defaults the pre-fix code raised `SG-E047` rather than dropping anything | **shipped** - `table.rs`, the `if opt.with_index_drop` branch and its `else` that errors |
+| `ADD CONSTRAINT test_ref_table_pkey PRIMARY KEY (id);` present in both golden dumps after an incremental migration | **tested** - `sge/examples/schemas/test.sh` migrates to target 1, snapshots, `pg_dump`s and diffs its output against `test1_result.sql`, then does the same at target 2 against `test2_result.sql`, and the primary-key line stands in both. Step E1 of `sge/e2e/run.sh` runs that directory as one of sixteen `examples/*/test.sh` on a fresh `postgres:14`, under `.github/workflows/e2e.yml`, committed in `3e24aa9`: sge's `e2e` workflow, run `46928947673` of 2026-12-02, 51 assertions and none failed. Tested as a whole-dump diff and not as a named check on the key, so a failure says the dump differs rather than that the key moved |
+| One declaration applied twice has nothing to do the second time, on PostgreSQL, on SQLite and on MySQL, with the rows kept through the change | **tested** - `schema_guard/tests/e2e_evolve.rs`, commit `875956e`: `postgres_made_changed_in_place_then_nothing_to_do`, `sqlite_on_a_file_made_changed_in_place_then_nothing_to_do` and `mysql_made_changed_in_place_then_nothing_to_do`, run by `.github/workflows/e2e.yml` under `--features slog,sqlite,mysql` against a MySQL service, daily and on every push |
+| That test does not reach the `!desired_pk.is_empty()` clause | **derived** - `V1`, `V2` and `ENC` in `e2e_evolve.rs` each declare `id` with `primaryKey: true`, so `desired_pk` is never the empty list. The case the clause guards is covered only by the golden-dump diff above, which step E1 runs, and by no named check anywhere |
+| Without the clause every incremental file not restating a key would have dropped it, on every table on every node | **asserted** - *Where Rows Live* Part 09's own counterfactual. Tagged as the article's claim in the prose; no measurement of blast radius exists |
+| Part 09's worked case - a schema file adding a single `tr int` column, and `test_table_pkey` as the decisive line | **asserted and stale against the tree**: `tr int` is declared in `S1_0__schema.yaml`, the incremental step adds `extra varchar(250)`, and the table whose key goes unrestated is `test_ref_table`. The chapter states the repository's version and records the difference |
+| A restated column omitting `nullable: false` reads as nullable and produces `ALTER ... DROP NOT NULL` unconditionally, excluded only for a primary-key column | **shipped** - `src/column.rs` `as_bool(constraint, "nullable", true)` with `src/table.rs`'s `!existing_nullable && desired_nullable && !dc.is_pk()` branch, which consults no option |
+| A declaration cannot tighten an existing column: no `SET NOT NULL` is generated anywhere | **derived** - no occurrence of the statement in `schema_guard/src/` |
+| The cluster-side statement of the same behaviour: a `NOT NULL` the YAML does not have is dropped | **shipped** - `yt-cluster/sge_worker.md` §2, *SchemaGuard options on a cluster* |
+| A table already in the database gets a column added, one widened, and its `NOT NULL` dropped | **tested** - `schema_guard/tests/plan.rs`, `each_table_comes_with_its_changes`, against a real server, and executed rather than skipped: `.github/workflows/ci.yml` installs PostgreSQL in both matrix cells and in the coverage job, so `common::Pg::start` finds the binaries instead of returning `None` with a note |
+| Clean load is the only command that generates SQL able to delete data | **asserted** by `cap/p4old/07-etl-extract-transform-load.md` §3, and **shipped** on the current build: `sge/src/dbm_etl.rs` emits `DELETE FROM {} WHERE (pk) NOT IN (...)`, the only generated `DELETE` against a user table in either repository |
+| That `DELETE` sits outside all four guards and outside fail-fast | **derived** - the clean branch consults no `MigrationOptions` field |
+| `--snapshot_data` narrows the rule to the tables it names | **tested** - `the_tables_and_where_their_data_goes_read_from_the_configuration` in `sge/src/dbm_etl.rs` |
+| A dry run prints the clean statement with its key list before anything runs | **shipped** - the `self.plan(&keys, &clean_sql)` call ahead of the delete |
+| `sge/README.md` documents no `--etl` option, and no test asserts the `DELETE` text | **derived** from both files; the unit test asserts the key set a clean keeps |
+| `sql` or `constraint` added to an existing column produces no `ALTER`, foreign keys excepted; a composite primary key is honoured only on create | **shipped** - `sge/README.md` §Schema/Table deploy by definition restriction notice, confirmed in `table.rs` (type and nullability only) and `deploy_fk_pg` (the foreign-key pass) |
+| A snapshot keeps column name, type and the primary key, with per-column indexes from 2.6 | **shipped** - `sge/README.md` §Schema snapshot restriction notice. Named only as a boundary; chapter 09 owns it |
+| Both restriction notices are still open work | **shipped** doc - `sge/TODO.md`, "Partial Done: Lift column restrictions for Schema snapshot and deploy for composite-primary keys" |
+| A contract step is always an explicit versioned script, never a declarative schema | **shipped** - `yt-cluster/sge_worker.md` §6, *Expand / contract* |
+| A versioned script runs once and is recorded, so a dropped entity left in the declaration is recreated on the next run; the fix is to remove it from the file too | **asserted** - `cap/p4old/02-...md` §Final mix, with the run-once rule itself **shipped** per `sge/README.md` |
+| `IF NOT EXISTS` and `UNDO` are perpendicular | **asserted** - `cap/p4old/06-migrating-from-flyway-and-liquibase.md`. Carried as one clause; the undo path belongs to the reserved compatibility chapter |
+| `C sg_migration` holds `MigrationOptions` field names comma-separated, parsed case-insensitively, read once per migrate into the config every node's run clones; empty or absent means the defaults | **tested** - `migration_options_follow_the_clusters_sg_migration` in `sge/src/lib.rs`, with the read at `dbm_yt::sg_migration` and its doc comment; and end to end, with the row set to `with_size_cut` the narrowing applies on each of three YT Cluster nodes while a standalone PostgreSQL with no such row keeps the defaults and refuses it with `SG-E044` - step Y1 of `sge/e2e/run.sh`, run `46928947673` of 2026-12-02, 51 assertions and none failed |
+| `security=lsr` or `security=rls` rides in the same row, the cluster's `lsr` being `Lsr(false)` because several schema files are read at once | **tested** - `migration_options_security` and the live-PostgreSQL security case in `sge/src/lib.rs` |
+| One row relaxes the guards on every node at once; no per-node and no per-archive override exists | **derived** - the row is cluster config and `node_cfg` clones the map; no override appears in either repository. Run `46928947673` sets each node's own copy of the row with the config table's user trigger off, so it exercises the clone into every node's run and not the replication of the row itself |
+| The gate judges a column difference by the same row: what the engine would amend is no block, what it would refuse holds the table out of comparison and repair | **shipped** - `yt-cluster/ytserv/src/state/schema.rs` module contract and verdict table, with `yt-cluster/sge_worker.md` §2's "the cluster applies and checks by one setting" |
+| The gate reports and never converges a difference | **derived** from the gate's own verdicts plus the design instruction below; the gate emits no DDL |
+| A background path must never be able to set a destructive option | **asserted** - `yt-cluster/rdbm.md` §6, 2026-09-19, headed "Analysis only - nothing here is implemented" |
+| The gate consults exactly one option, `with_size_cut`, and hard-codes the primary-key and `NOT NULL` rules | **shipped** - `schema.rs`, the single `sg_flag(..., "with_size_cut")` call |
+| The gate's type analysis is a copy marked as taken from engine version 1.10.2, while the crate is at 2.6.0 | **shipped** (the staleness is in the file) - `schema.rs` doc comment against `schema_guard/Cargo.toml`. Whether it has ever changed a verdict is **unobserved** |
+| A committed workflow runs the example suite: `e2e.yml` is the seventh of `sge`'s workflows, beside apt, audit, coverage, sbom, scout and trivy | **tested** - `.github/workflows/e2e.yml` and the `e2e/run.sh` behind it were committed in `3e24aa9` of 2026-12-02 and tagged `v2.6.0`. Between them they take all sixteen `examples/*/test.sh` on a fresh PostgreSQL 14, roll a narrowing across three YT Cluster nodes under the cluster's own `sg_migration`, exercise `sge diff`, SQLite and MySQL, and refuse the same narrowing with `SG-E044` on a standalone PostgreSQL: sge's `e2e` workflow, run `46928947673` of 2026-12-02, 51 assertions and none failed, 94.30% of lines against that workflow's gate of 85%. `sge/test-all.sh` runs the sixteen by hand as well |
+| `sge` 2.6.0, with `sge diff`, is released and published | **shipped**, and external in R2's sense - commit `3e24aa9` of 2026-12-02 on `origin/main`, tagged `v2.6.0`, with `sge/version.md` line 1 and `sge/TODO.md` entry 00; the crate `schema_guard` 2.6.0 went to crates.io at 2026-12-02T16:53:17Z, is not yanked and is the crate's newest version, and the `Publish sge` run `46928949685` of that push succeeded. R3 note for anyone tempted to call it one event: the crate was there at 16:53 and the Docker image only at 20:09, so the release was not atomic. Nothing in this chapter leans on it being atomic and nothing here should start |
+| `sge diff` compares two snapshots and writes a verdict - what is compatible, what is not, and the columns added - so the first of the change request's three asks is in the product | **shipped** in 2.6.0 - the release note `cap/sge261.md` §1 for the surface, against the released crate. The verdict table's remaining cells and the widening rules are shipped and asserted by nothing; the reserved compatibility chapter owns the table in full and this chapter names only the ask it answers |
+| Four things in that verdict have a run behind them: a narrowed type pronounced incompatible with the column named, a column added nullable pronounced compatible and listed, the two snapshots' marks carried into the diff, and a diff asked for with half its input refused | **tested** - step D1 of `sge/e2e/run.sh`, six assertions, in sge's `e2e` workflow, run `46928947673` of 2026-12-02, 51 assertions and none failed. D1 asserts no more than those four: `patch`, `Rollout::parse`'s refusal of a diff whose verdict is not its lines', `to_yaml` and `Mark::of` are shipped and covered by nothing |
+| What a snapshot does not hold, a diff cannot judge: CHECK constraints, functions, triggers, a view's query, an index's expression and its `WHERE`, and a second index of a column that already has a stricter one | **shipped** - the release note's own boundary under *Not judged by `diff`*, and a limit of the feature rather than of any run. Carried here because this chapter's subject is the refusal set; the snapshot itself belongs to the dump-and-compare chapter |
+| `yt_cluster` and `yt_config_table` are sge options - a key in a config file, or `--yt_cluster=true` - where before 2.6.0 the tool took them for unknown keys, never looked for the cluster's `sg_migration` row, and refused a column narrowed under `with_size_cut` with `SG-E044` | **shipped** in 2.6.0 - the release note's Fixed list. Step Y1 is that fix's regression test, which is why the three nodes applying the narrowing and the standalone refusing it sit in one assertion group: run `46928947673` of 2026-12-02, 51 assertions and none failed |
+| The change request's other two asks - a new column ignored by the nodes that have not migrated yet, and a node made spare while the schema rolls across the rest - are specified in that document's YT Cluster part: a roll judged before any node but a trial runs it, a cluster setting held by every node naming the columns the roll adds and the tables a forced roll pauses, and eight numbered refusals `YT-E1950` to `YT-E1957` in the same six languages as the generator's seven | **design** - the code is written and builds against the released 2.6.0 (`ytserv/Cargo.toml` takes `sge = { version = "2.6.0", package = "schema_guard" }`), it is in no release of its own, and no public check has run a line of it. No run id is cited because none exists, and the chapter's own sentence carries that the code exists. Handed to the reserved rollout chapters, which own it |
+| With that setting in force, a write on a migrated node that leaves the new column alone commits on every node, where before the first node to have the column failed every write that named it until the roll was done | **design**, with the code written and in no release - `sge/rollout.md`'s YT Cluster part, *The gate*. The topology test written for it, `38b_rollout.sh`, has not run, so nothing covers the gate under real writes, a halt with the gate open, or a trial node rejoining; the 64 MiB diff-file limit and the unreadable-diff path have no named check at all |
+| Nothing states what the `security` mode is guarded by | **derived** - `schema_guard/src/lib.rs` adds it to `MigrationOptions` and `src/security.rs` emits `DROP POLICY` and `DISABLE ROW LEVEL SECURITY` under `lsr`, behind none of the seven booleans and outside fail-fast; no document in either repository names a guard for it, and the part as planned has no chapter for the declaration |
+| The priority claim is ordinal, not dated: the prose statement of the never-drop rule came before the comment that states the same rule in code | **derived**, and not datable either way - the `cap/p4old/` exports carry no date and the series' earlier instalment is not in the repository, so the rule places before the rename and not before a commit. In the code the comment and the `!desired_pk.is_empty()` clause arrive together in `63721f9`, 2026-10-09 |
+| No measurement of anything in this chapter exists | **derived**: no count of refusals stopping a build or a roll, no survey of which options deployments enable, no figure for composite keys the generator will not alter after create. The chapter is shipped-and-tested throughout and measured nowhere; the article series is design position and worked practice, and cannot supply a number |

@@ -1,0 +1,50 @@
+# after.yaml - the same four columns, every one of the four declarations
+# changed, plus one genuinely new column.
+#
+# The new column is here on purpose. Without it the table would change nothing
+# at all, and "nothing happened" would have two possible explanations. With it
+# the run certainly does something - it adds `phone`, and it writes the table
+# comment, which is written whenever the table changed - so what the other four
+# lines do, or rather do not do, is visible against a run that worked.
+#
+# Line by line, against the database before.yaml left:
+#
+#   tier    defaultValue rewritten        -> no ALTER; defaults are set only at
+#                                            column creation
+#   email   constraint.nullable: false    -> no ALTER; NOT NULL is never added
+#   tier    description rewritten         -> no COMMENT; column comments go in
+#                                            at table creation
+#   code    sql suffix rewritten          -> no ALTER; used only when its object
+#                                            is created
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: customers
+          description: the customer register, second edition
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: email
+                type: varchar(100)
+                constraint:
+                  nullable: false
+            - column:
+                name: tier
+                type: varchar(20)
+                defaultValue: "'premium'"
+                description: what the second file says this column is for
+            - column:
+                name: code
+                type: varchar(3)
+                sql: check (char_length(code) >= 1)
+            - column:
+                name: phone
+                type: varchar(30)
+                defaultValue: "'unknown'"
+                description: a column created by this file, so its own keys hold

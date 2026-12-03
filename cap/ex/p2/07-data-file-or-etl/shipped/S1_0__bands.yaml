@@ -1,0 +1,45 @@
+# 07-data-file-or-etl, the spelling the parser reads.
+#
+# `data_file` is a key of the table's own list, read from input["data_file"]
+# and from nothing else (schema_guard/src/table.rs). The format definition
+# declares it among the table's items (schema_guard/src/schema.yaml,
+# `uri: table`), with the comment "etl to and from the file specified".
+#
+# Two tables, because the key is per table and a file is named once per table.
+# tax_band carries its key in the CSV header; holiday does not, which is the
+# other statement path - and both load in one pass.
+database:
+  - schema:
+    schemaName: ref
+    owner: postgres
+    tables:
+      - table:
+          tableName: tax_band
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(20)
+            - column:
+                name: rate
+                type: int
+          data_file: D1__tax_band.csv
+
+      - table:
+          tableName: holiday
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(40)
+          data_file: D1__holiday.csv

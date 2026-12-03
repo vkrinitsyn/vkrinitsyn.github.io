@@ -1,0 +1,23 @@
+# Step 1 of one two-step change, written once for both targets. No `source`, so this is
+# PostgreSQL's, as every schema written by hand in this system is.
+database:
+  - schemaName: public
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(20)
+            - column:
+                name: total
+                type: numeric(12,2)
+            - column:
+                name: active
+                type: bool
+                defaultValue: "true"

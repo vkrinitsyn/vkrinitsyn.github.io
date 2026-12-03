@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The two inputs of a declarative apply, and the empty slot where a chain would be</title>
+  <desc id="de">On the left, two inputs and no others. Above, one YAML file holding a partial
+    table definition: a table name and a single column. Below, the catalog read at the start of
+    the run in seven stages - columns with their types, defaults and nullability, then primary
+    keys, indexes, foreign keys, triggers, grants and the row-access registry - each marked
+    schema-wide, because none of them is a per-table query. Both feed one diff, taken per declared
+    table, and one arrow leaves it carrying the difference alone as statements. Beneath that
+    arrow is a dashed box drawn empty, where a versioned tool would keep its chain: there is no
+    chain, no version and no recorded checksum, and on the library path no file name either. No
+    source times an apply, so the drawing carries no number.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .lab  { font-size: 11px; font-weight: 650; }
+    .res  { font-size: 12.5px; font-weight: 650; }
+    .row  { font-size: 10px; }
+    .code { font-size: 9px; }
+    .tag  { font-size: 8.5px; fill: var(--ink3); font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .frk  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.2; }
+    .gap  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 3; }
+    .ln   { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">THE TWO INPUTS, AND NOTHING ELSE</text>
+  <text class="hd" x="356" y="22">THE DIFF</text>
+  <text class="hd" x="470" y="22">WHAT COMES OUT</text>
+  <path class="sp" d="M14 28 H314 M356 28 H448 M470 28 H706"/>
+
+  <rect class="box" x="14" y="36" width="300" height="142"/>
+  <text class="lab"  x="24" y="54">one YAML file - what must exist</text>
+  <text class="mono code" x="24" y="74">database:</text>
+  <text class="mono code" x="24" y="87">  - schemaName: public</text>
+  <text class="mono code" x="24" y="100">    tables:</text>
+  <text class="mono code" x="24" y="113">      - table:</text>
+  <text class="mono code" x="24" y="126">          tableName: test_ref_table</text>
+  <text class="mono code" x="24" y="139">          columns:</text>
+  <text class="mono code" x="24" y="152">            - column: {name: extra}</text>
+  <text class="note" x="24" y="170">a partial definition - the normal shape</text>
+
+  <rect class="box" x="14" y="194" width="300" height="206"/>
+  <text class="lab" x="24" y="212">the catalog, read at the start of the run</text>
+  <text class="mono tag" x="24" y="232">1</text><text class="row" x="40" y="232">columns: type, default, nullability</text>
+  <text class="tag" x="304" y="232" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="254">2</text><text class="row" x="40" y="254">primary keys</text>
+  <text class="tag" x="304" y="254" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="276">3</text><text class="row" x="40" y="276">indexes</text>
+  <text class="tag" x="304" y="276" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="298">4</text><text class="row" x="40" y="298">foreign keys</text>
+  <text class="tag" x="304" y="298" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="320">5</text><text class="row" x="40" y="320">triggers</text>
+  <text class="tag" x="304" y="320" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="342">6</text><text class="row" x="40" y="342">grants</text>
+  <text class="tag" x="304" y="342" text-anchor="end">schema-wide</text>
+  <text class="mono tag" x="24" y="364">7</text><text class="row" x="40" y="364">the row-access registry</text>
+  <text class="tag" x="304" y="364" text-anchor="end">schema-wide</text>
+  <text class="note" x="24" y="386">filtered after, never per table</text>
+
+  <path class="ln" d="M314 107 H336 V196 M314 297 H336 V196 M336 196 H350"/>
+  <path class="ln" d="M344 191 l6 5 l-6 5"/>
+
+  <rect class="frk" x="356" y="168" width="92" height="56"/>
+  <text class="res"  x="402" y="192" text-anchor="middle">diff</text>
+  <text class="note" x="402" y="208" text-anchor="middle">per declared table</text>
+
+  <path class="ln" d="M448 196 H464"/>
+  <path class="ln" d="M458 191 l6 5 l-6 5"/>
+
+  <rect class="box" x="470" y="172" width="236" height="48"/>
+  <text class="lab"  x="480" y="192">the difference alone</text>
+  <text class="mono code" x="480" y="209">ALTER TABLE ... ADD COLUMN extra</text>
+
+  <text class="note" x="470" y="250">where a versioned tool would keep its state</text>
+  <rect class="gap" x="470" y="258" width="236" height="52"/>
+  <text class="note" x="588" y="288" text-anchor="middle">nothing is kept here</text>
+  <text class="note" x="470" y="328">no chain, no version, no recorded checksum</text>
+  <text class="note" x="470" y="342">the library path has no file name at all</text>
+
+  <text class="note" x="14" y="420">Shipped: the seven stages, the two rules, the one-call path. No source times an apply, so the figure carries no number.</text>
+</svg>

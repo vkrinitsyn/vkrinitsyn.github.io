@@ -1,0 +1,49 @@
+# 07-five-rules: the article's two tables, table_a and table_b, each with a
+# data file, so that --snapshot_data has one table to narrow to and one to
+# leave alone.
+#
+# Both carry a primary key, because clean and force key on it: with no key in
+# the CSV header the loader takes the other path entirely - a guarded insert on
+# every column - and the clean warns instead of deleting. ex/p2/07-clean/ has
+# that case.
+#
+# `data_file:` is a relative name and the directory it is relative to comes
+# from the command line, never from here. That is the whole point of the three
+# layouts run.sh builds: this file is byte-identical in all three.
+#
+# table_a is declared first. deploy_all reads the list in declaration order,
+# and the order decides which table a failed pass fails on - which, because
+# every file is collected before any of them is loaded, decides whether the
+# other table loads at all.
+database:
+  - schema:
+    schemaName: dict
+    owner: postgres
+    tables:
+      - table:
+          tableName: table_a
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: label
+                type: varchar(40)
+          data_file: table_a.csv
+
+      - table:
+          tableName: table_b
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: label
+                type: varchar(40)
+          data_file: table_b.csv

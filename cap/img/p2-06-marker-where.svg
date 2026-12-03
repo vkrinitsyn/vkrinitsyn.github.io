@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 436" width="720" height="436"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A script's lines as a strip, with the documented marker position against the positions that actually work</title>
+  <desc id="de">A V script drawn as a numbered strip of lines, with the version_transaction key
+    drawn as a band over the whole strip: when the key is set it decides and the marker is not read.
+    Line 1 is where the article and the command-line help put the marker, and in the shipped example
+    it holds a six-character comment that is too short to be scanned at all, because the match is
+    tried at a position only while twenty-five characters are still to come. Line 2 is where the
+    shipped example actually puts the marker, and it is honoured. Line 3 is a statement. Line 4
+    carries the marker after that first statement and is still honoured, because a line of SQL
+    abandons the line and not the file. Line 5 carries the marker on the same line as a statement
+    and is struck out, because the line is abandoned at its first letter. Beside the strip the
+    three-row spellings table from the chapter: only --single-transaction=false gives the
+    transaction up, while the spaced spelling and =FALSE, =no and =off silently keep it, and those
+    two rows are shaded.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .num  { font-size: 9px; fill: var(--ink3); }
+    .src  { font-size: 9px; }
+    .okh  { font-size: 8.5px; font-weight: 650; fill: var(--ok); }
+    .bad  { font-size: 8.5px; font-weight: 650; fill: var(--warn); }
+    .key  { font-size: 10px; font-weight: 650; fill: var(--accent); }
+    .cell { font-size: 9px; }
+    .tag  { font-size: 8.5px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .band { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .strip{ fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .row  { fill: var(--rest); stroke: none; }
+    .shad { fill: var(--warnbg); stroke: none; }
+    .ln   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .str  { stroke: var(--warn); stroke-width: 1.4; }
+    .brk  { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+  </style>
+
+  <rect class="band" x="14" y="34" width="692" height="34"/>
+  <text class="key mono" x="24" y="50">version_transaction: single | statement</text>
+  <text class="tag" x="290" y="50">when the key is set it decides, and the marker below is not read at all</text>
+  <text class="tag" x="24" y="63">Derived, and in no document. The article recommends --version_transaction=no, which works only because the key is compared for equality with single.</text>
+  <path class="brk" d="M24 68 V80 M360 68 V80 M696 68 V80 M24 80 H696"/>
+
+  <text class="hd" x="14"  y="100">WHERE THE MARKER MAY BE - ONE V SCRIPT</text>
+  <text class="hd" x="476" y="100">AND WHAT THE SCAN SAYS</text>
+
+  <rect class="strip" x="14" y="108" width="692" height="138"/>
+
+  <text class="num mono" x="24" y="128">1</text>
+  <rect class="row" x="40" y="116" width="420" height="16"/>
+  <text class="src mono" x="46" y="128">--test</text>
+  <text class="tag" x="120" y="128">6 characters</text>
+  <text class="bad" x="476" y="128">too short to scan: the match needs 25 still to come</text>
+
+  <text class="num mono" x="24" y="152">2</text>
+  <rect class="row" x="40" y="140" width="420" height="16"/>
+  <text class="src mono" x="46" y="152">--single-transaction=false</text>
+  <text class="okh" x="476" y="152">honoured - where the shipped example puts it</text>
+
+  <text class="num mono" x="24" y="176">3</text>
+  <rect class="row" x="40" y="164" width="420" height="16"/>
+  <text class="src mono" x="46" y="176">create table t (id int);</text>
+  <text class="tag" x="476" y="176">a line of SQL abandons the LINE, not the file</text>
+
+  <text class="num mono" x="24" y="200">4</text>
+  <rect class="row" x="40" y="188" width="420" height="16"/>
+  <text class="src mono" x="46" y="200">--single-transaction=false</text>
+  <text class="okh" x="476" y="200">still honoured, after a statement. Derived, untested</text>
+
+  <text class="num mono" x="24" y="224">5</text>
+  <rect class="row" x="40" y="212" width="420" height="16"/>
+  <text class="src mono" x="46" y="224">insert into t values (1); --single-transaction=false</text>
+  <path class="str" d="M44 226 L352 212"/>
+  <text class="bad" x="476" y="224">NOT read: the line is abandoned at its first letter</text>
+
+  <path class="ln" d="M24 234 H696"/>
+  <text class="tag" x="24" y="243">Line 1 is where the article and the command-line help put it. Only a V file may opt out at all: the executor reads this answer for a V file and no other.</text>
+
+  <text class="hd" x="14" y="272">AND HOW IT MUST BE SPELT - THE SHADED ROWS KEEP THE TRANSACTION, SILENTLY</text>
+
+  <rect class="strip" x="14" y="280" width="692" height="98"/>
+  <rect class="shad" x="15" y="329" width="690" height="24"/>
+  <rect class="shad" x="15" y="353" width="690" height="24"/>
+  <path class="ln" d="M14 305 H706 M14 329 H706 M14 353 H706 M400 281 V377"/>
+
+  <text class="tag" x="24" y="296">written</text>
+  <text class="tag" x="410" y="296">effect</text>
+
+  <text class="cell mono" x="24" y="321">--single-transaction=false</text>
+  <text class="cell" x="410" y="321">the transaction is given up</text>
+
+  <text class="cell mono" x="24" y="345">-- single-transaction=false</text>
+  <text class="cell" x="410" y="345">no match; the transaction is kept</text>
+
+  <text class="cell mono" x="24" y="369">--single-transaction=FALSE, =no, =off</text>
+  <text class="cell" x="410" y="369">the transaction is kept</text>
+
+  <text class="note" x="14" y="396">Shipped: the single-transaction default, the psql -X -v ON_ERROR_STOP=1 -f invocation, and the executor's V-only condition.</text>
+  <text class="note" x="14" y="410">Tested: =no pinned to true, and the scanner's answer for the P, V and R fixtures.</text>
+  <text class="note" x="14" y="424">The positions, the spellings and the line-length rule are ex/p2/06-single-transaction, parts 2 to 4.</text>
+</svg>

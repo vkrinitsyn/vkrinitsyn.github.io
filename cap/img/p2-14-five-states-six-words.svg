@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The six words a roll's row can say, with the five readings of the sge row beside them</title>
+  <desc id="de">Two columns read as one picture. On the left, the six values of msg as a small
+    state graph: yt:roll, yt:pending, yt:failed with a reason, yt:failed halted naming a node and
+    a reason, yt:done and yt:abandoned. Every arrow is labelled by whoever writes it. Five are a
+    worker's - the cluster worker's or the node's own local worker's. Two are an operator's, by
+    hand, and are drawn in the accent: a failed row set back to pending, and abandoned written
+    onto any row of the version. The halted row is tagged as having no target, so it is no node's
+    row to clear. On the right, the five values the sge row of yt_info('E') takes: off, idle,
+    rolling with a database, a version and a node count, halted with a database, a version and a
+    count of failed nodes, and checking with a kind, a database and a count of answers - the
+    fifth, which the chapter's four leave out. Hairlines join idle to yt:done, rolling to
+    yt:pending and halted to the halted row, so the continuous reading and the row state are
+    visibly the same roll.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .val  { font-size: 10.5px; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .lbl  { font-size: 9px; fill: var(--ink2); }
+    .op   { font-size: 9px; fill: var(--accent); font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1; }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .aw   { stroke: var(--ink2); stroke-width: 1.2; fill: none; marker-end: url(#ah); }
+    .ao   { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#ao); }
+    .tick { stroke: var(--accent); stroke-width: 1.2; fill: none; stroke-dasharray: 2 2; }
+    .hair { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="96"  y="30">A ROW'S SIX WORDS</text>
+  <text class="hd" x="384" y="30">THE sge ROW'S FIVE READINGS</text>
+  <path class="sp" d="M364 40 V366"/>
+
+  <rect class="bxa" x="96" y="44"  width="244" height="34"/>
+  <rect class="bx"  x="96" y="100" width="244" height="34"/>
+  <rect class="bx"  x="96" y="156" width="244" height="34"/>
+  <rect class="bxw" x="96" y="212" width="244" height="34"/>
+  <rect class="bx"  x="96" y="268" width="244" height="34"/>
+  <rect class="bxa" x="96" y="324" width="244" height="34"/>
+
+  <text class="val mono" x="104" y="61">yt:roll</text>
+  <text class="sub"      x="104" y="73">the operator's row: start a roll, or one still going</text>
+  <text class="val mono" x="104" y="117">yt:pending</text>
+  <text class="sub"      x="104" y="129">this node was told, and has not finished</text>
+  <text class="val mono" x="104" y="173">yt:failed &lt;reason&gt;</text>
+  <text class="sub"      x="104" y="185">applied and failed - the roll is halted</text>
+  <text class="val mono" x="104" y="229">yt:failed halted &lt;node&gt;: &lt;reason&gt;</text>
+  <text class="tag"      x="104" y="241">no target: no node's own row, so no node's to clear</text>
+  <text class="val mono" x="104" y="285">yt:done</text>
+  <text class="sub"      x="104" y="297">applied; on the operator's row, when all nodes are</text>
+  <text class="val mono" x="104" y="341">yt:abandoned</text>
+  <text class="sub"      x="104" y="353">given up: no node finishes this version</text>
+
+  <path class="aw" d="M216 80 V97"/>
+  <text class="lbl" x="226" y="92">cluster worker</text>
+  <path class="aw" d="M150 136 V153"/>
+  <text class="lbl" x="158" y="148">local worker</text>
+  <path class="aw" d="M216 192 V209"/>
+  <text class="lbl" x="226" y="204">cluster worker, on every node</text>
+  <path class="aw" d="M216 248 V265"/>
+  <text class="lbl" x="226" y="260">cluster worker, at the end</text>
+  <path class="aw" d="M96 117 H82 V285 H91"/>
+  <text class="lbl" x="74" y="236" text-anchor="middle" transform="rotate(-90 74 236)">local worker</text>
+
+  <path class="ao" d="M300 192 V175"/>
+  <text class="op" x="292" y="148" text-anchor="end">by hand</text>
+  <path class="tick" d="M40 117 H64 M40 173 H64 M40 229 H64 M40 285 H64"/>
+  <path class="ao" d="M40 117 V341 H91"/>
+  <text class="op" x="30" y="222" text-anchor="middle" transform="rotate(-90 30 222)">an operator, from any of these</text>
+
+  <rect class="bx"  x="384" y="48"  width="324" height="38"/>
+  <rect class="bx"  x="384" y="96"  width="324" height="38"/>
+  <rect class="bx"  x="384" y="150" width="324" height="38"/>
+  <rect class="bxw" x="384" y="204" width="324" height="38"/>
+  <rect class="bx"  x="384" y="258" width="324" height="38"/>
+
+  <text class="val mono" x="392" y="66">off</text>
+  <text class="sub"      x="392" y="79">module M holds no row: the worker is not on</text>
+  <text class="val mono" x="392" y="114">idle</text>
+  <text class="sub"      x="392" y="127">a roll, a check or a halt has let go</text>
+  <text class="val mono" x="392" y="168">rolling &lt;db&gt; version &lt;v&gt;: &lt;n&gt; of &lt;m&gt; nodes</text>
+  <text class="sub"      x="392" y="181">the one node whose worker holds the roll</text>
+  <text class="val mono" x="392" y="222">halted &lt;db&gt; version &lt;v&gt;: &lt;n&gt; node(s) failed</text>
+  <text class="sub"      x="392" y="235">that same worker, after the halt</text>
+  <text class="val mono" x="392" y="276">checking &lt;kind&gt; of &lt;db&gt;: &lt;n&gt; of &lt;m&gt; nodes answered</text>
+  <text class="sub"      x="392" y="289">while a check row runs - the fifth, not among the chapter's four</text>
+
+  <path class="hair" d="M384 115 L340 285 M384 169 L340 117 M384 223 L340 229"/>
+
+  <text class="note" x="24" y="386">Only two of the seven arrows are written by hand. The halted row has no target, so it outlives the node that failed.</text>
+  <path class="aw" d="M24 404 H48"/>
+  <text class="lbl" x="54" y="407">a worker writes it</text>
+  <path class="ao" d="M160 404 H184"/>
+  <text class="op" x="190" y="407">an operator, by hand</text>
+  <text class="lbl" x="320" y="407">a hairline joins a reading to the row state it stands beside</text>
+</svg>

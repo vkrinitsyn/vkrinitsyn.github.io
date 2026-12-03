@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Where a change goes in a mixed directory, and the two paths that go quiet</title>
+  <desc id="de">Six paths out of one directory. A new table or column goes to the schema file, and the
+    comparison makes it. A function, procedure, view, sequence or extension goes to a P or R script,
+    because the format parses those keys and acts on none of them. A NOT NULL on an existing column,
+    a changed default, a changed sql suffix or a composite primary key goes to a version script,
+    because the comparison cannot see them - and that edge carries its second half, that the schema
+    file is edited in the same change or the next comparison undoes the script. Code in the database
+    goes to a repeatable script, whose job is CREATE OR REPLACE FUNCTION. The last two paths end in
+    a closed bar instead of a destination: a foreign key to a table only a script created, and data
+    rows in a table whose shape did not move. Both are skipped, and the migration reports success.
+    They are the only silent paths in the drawing.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .pth  { font-size: 11px; font-weight: 650; }
+    .src  { font-size: 9px; fill: var(--ink2); }
+    .dst  { font-size: 9.5px; font-weight: 650; }
+    .bad  { font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .boxq { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .shut { fill: var(--warn); }
+    .lane { stroke: var(--ink3); stroke-width: 1.2; fill: none; }
+    .dead { stroke: var(--warn); stroke-width: 1.2; fill: none; stroke-dasharray: 5 3; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">THE CHANGE</text>
+  <text class="hd" x="470" y="22">WHERE IT HAS TO GO</text>
+  <path class="sp" d="M462 30 V288"/>
+
+  <text class="pth" x="14" y="52">A new table, or a new column</text>
+  <text class="src" x="14" y="64">the comparison makes it, with its default and its sql</text>
+  <path class="lane" d="M300 56 H456 M450 51 l6 5 l-6 5"/>
+  <rect class="box" x="470" y="43" width="236" height="26"/>
+  <text class="dst mono" x="480" y="60">S file - the declaration</text>
+
+  <text class="pth" x="14" y="92">A function, procedure, view, sequence</text>
+  <text class="src" x="14" y="104">the format parses these keys and acts on none of them</text>
+  <path class="lane" d="M300 96 H456 M450 91 l6 5 l-6 5"/>
+  <rect class="boxq" x="470" y="83" width="236" height="26"/>
+  <text class="dst mono" x="480" y="100">P or R script - or nowhere</text>
+
+  <text class="pth" x="14" y="132">A NOT NULL on an existing column, a changed</text>
+  <text class="src" x="14" y="144">default, a changed sql suffix, a composite primary key</text>
+  <path class="lane" d="M300 138 H456 M450 133 l6 5 l-6 5"/>
+  <rect class="boxq" x="470" y="125" width="236" height="26"/>
+  <text class="dst mono" x="480" y="136">V script - and the S file edited</text>
+  <text class="dst mono" x="480" y="147">in the same change</text>
+
+  <text class="pth" x="14" y="172">Code that lives in the database</text>
+  <text class="src" x="14" y="184">a trigger function, a stored procedure, a view's body</text>
+  <path class="lane" d="M300 176 H456 M450 171 l6 5 l-6 5"/>
+  <rect class="boxq" x="470" y="163" width="236" height="26"/>
+  <text class="dst mono" x="480" y="180">R script - CREATE OR REPLACE</text>
+
+  <path class="sp" d="M14 202 H712"/>
+
+  <text class="pth" x="14" y="226">A foreign key to a table only a script made</text>
+  <text class="src" x="14" y="238">its primary key is read from the YAML, not the database</text>
+  <path class="dead" d="M300 230 H536"/>
+  <rect class="shut" x="538" y="217" width="11" height="26"/>
+  <text class="bad" x="558" y="227">skipped - and the</text>
+  <text class="bad" x="558" y="239">run reports success</text>
+
+  <text class="pth" x="14" y="266">Data rows in a table whose shape did not move</text>
+  <text class="src" x="14" y="278">rows arrive only on a run where that table had a DDL change</text>
+  <path class="dead" d="M300 270 H536"/>
+  <rect class="shut" x="538" y="257" width="11" height="26"/>
+  <text class="bad" x="558" y="267">skipped - and the</text>
+  <text class="bad" x="558" y="279">run reports success</text>
+
+  <text class="note" x="14" y="304">Parsed and acted on by nothing - functions, procedures, views, sequences, roles, pg_partman - is shipped, marked verified in the code.</text>
+  <text class="note" x="14" y="320">The V path's second half is derived: both behaviours are documented, their composition is not. The R path is the author's design position.</text>
+  <text class="note" x="14" y="336">Both dead ends are shipped and marked verified, and no example directory demonstrates either. They are the only silent paths drawn here.</text>
+</svg>

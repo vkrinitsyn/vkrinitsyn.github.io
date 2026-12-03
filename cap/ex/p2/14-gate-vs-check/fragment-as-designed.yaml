@@ -1,0 +1,25 @@
+# NOT A CAPTURE. This is the example fragment printed in the design document,
+# yt-cluster/ytserv/frames.md section S0, copied here so a reader can see the
+# SHAPE without a cluster. Nothing produced it, no node answered it, and the
+# table and columns in it are the document's, not any lab's.
+#
+# What the shape is for: SchemaGuard only adds and amends, so a partial table
+# definition reads as "ensure these exist" and leaves the rest of the table
+# alone. The whole table would be noise and would invite reading absences as
+# removals. The primary key is included even when it matches, as the anchor
+# SchemaGuard identifies the table against.
+#
+# On a running cluster the same text arrives as a row of yt_info('W') named
+# `<table>.fragment`, beside a `<table>.diff` row carrying the diff hunks -
+# NOT from a yt_schema_diff() call. See the README: that function is the design
+# document's name for it and does not exist in the shipped source.
+
+# yt_schema_diff('public.orders') - leader has these, this node does not
+schema: public
+tables:
+  - table: orders
+    primaryKey: [id]
+    columns:
+      - {column: id,           type: bigint,      nullable: false}   # anchor
+      - {column: fulfilled_at, type: timestamptz, nullable: true}
+      - {column: courier_ref,  type: text,        nullable: true}

@@ -1,0 +1,22 @@
+# SG-E063 - a changed index, with_index_drop and without_failfast off.
+#
+# t_ref_idx exists on rf.t (ref) as a plain btree. This file declares an index
+# of the same name on the same column, unique - present and different.
+#
+# Two near misses the comparison passes over, both of which would look like
+# this one to a reader: an index declared under a different name that covers
+# the same columns is skipped as a duplicate, and an index in the database
+# that this file does not name is not looked at.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: ref
+                type: int
+                index:
+                  name: t_ref_idx
+                  unique: true

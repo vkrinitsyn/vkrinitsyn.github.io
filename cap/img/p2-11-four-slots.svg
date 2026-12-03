@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The author's four deploy slots against the cluster's four, with the missing verify slot drawn as a hole</title>
+  <desc id="de">Two parallel tracks of four boxes each, laid on one left-to-right axis, and they are not
+    the same four. The upper track is the author's, marked a design position worked on one database:
+    change the database; verify the database, with its three named failures printed small - locks,
+    constraints, uniqueness - beside the recorded version and the main paths exercised on old code;
+    deploy the application; verify the application. The lower track is the cluster's, marked
+    shipped: roll a backward-compatible change before the application release; hear the end, where a
+    failed roll's message stops the release; deploy the application; and the contract step as its
+    own roll afterwards. Only the third box, deploy the application, lines up between the two
+    tracks, and a connector says so. The two verify boxes are drawn with dashed outlines and dashed
+    lines falling from them into empty dashed outlines in the lower track, because no source says
+    what verifying the database means across six nodes, nor what a CI should do with four nodes
+    agreeing and two not. A callout points at the cluster's second box: the compatibility
+    classification lives there and nowhere else, because nothing on the plan path carries it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 8px; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .ttl  { font-size: 9.5px; font-weight: 700; }
+    .bx   { font-size: 8.5px; }
+    .sm   { font-size: 9px; }
+    .note { font-size: 9px; fill: var(--ink3); }
+    .wt   { font-size: 9px; fill: var(--warn); font-weight: 600; }
+    .des  { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.2; }
+    .shp  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .vfy  { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .gap  { fill: none; stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .drop { stroke: var(--warn); stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .lnk  { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+    .cal  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+  </style>
+
+  <text class="hd" x="8" y="16">THE AUTHOR'S FOUR - A DESIGN POSITION, WORKED ON ONE DATABASE</text>
+
+  <!-- top track -->
+  <rect class="des" x="8"   y="24" width="104" height="108"/>
+  <rect class="vfy" x="128" y="24" width="104" height="108"/>
+  <rect class="des" x="368" y="24" width="104" height="108"/>
+  <rect class="vfy" x="488" y="24" width="104" height="108"/>
+  <text class="ttl" x="16"  y="40">1 change the</text>
+  <text class="ttl" x="16"  y="52">   database</text>
+  <text class="bx"  x="16"  y="70">the schema moves on</text>
+  <text class="bx"  x="16"  y="82">its own, without</text>
+  <text class="bx"  x="16"  y="94">stopping the app, and</text>
+  <text class="bx"  x="16"  y="106">with its own credentials</text>
+  <text class="ttl" x="136" y="40">2 verify the</text>
+  <text class="ttl" x="136" y="52">   database</text>
+  <text class="bx"  x="136" y="68">read the logs and the</text>
+  <text class="bx"  x="136" y="79">recorded version; run</text>
+  <text class="bx"  x="136" y="90">the main paths on old</text>
+  <text class="bx"  x="136" y="101">code. Looking for:</text>
+  <text class="bx"  x="136" y="114" fill="var(--warn)" font-weight="650">locks, constraints,</text>
+  <text class="bx"  x="136" y="126" fill="var(--warn)" font-weight="650">uniqueness</text>
+  <text class="ttl" x="376" y="40">3 deploy the</text>
+  <text class="ttl" x="376" y="52">   application</text>
+  <text class="bx"  x="376" y="70">the new release, now</text>
+  <text class="bx"  x="376" y="82">that the schema it</text>
+  <text class="bx"  x="376" y="94">needs is in place</text>
+  <text class="ttl" x="496" y="40">4 verify the</text>
+  <text class="ttl" x="496" y="52">   application</text>
+  <text class="bx"  x="496" y="70">the second phase's</text>
+  <text class="bx"  x="496" y="82">checks, written for one</text>
+  <text class="bx"  x="496" y="94">database and one</text>
+  <text class="bx"  x="496" y="106">application server</text>
+
+  <!-- the one alignment, and the two drops -->
+  <path class="lnk" d="M420 132 V168"/>
+  <text class="sm" x="430" y="146">the one box that is</text>
+  <text class="sm" x="430" y="158">the same thing in both</text>
+  <path class="drop" d="M180 132 V168"/>
+  <path class="drop" d="M540 132 V168"/>
+
+  <text class="hd" x="8" y="158">THE CLUSTER'S FOUR, SHIPPED</text>
+
+  <!-- bottom track -->
+  <rect class="shp" x="8"   y="168" width="104" height="86"/>
+  <rect class="gap" x="128" y="168" width="104" height="86"/>
+  <rect class="shp" x="248" y="168" width="104" height="86"/>
+  <rect class="shp" x="368" y="168" width="104" height="86"/>
+  <rect class="gap" x="488" y="168" width="104" height="86"/>
+  <rect class="shp" x="608" y="168" width="104" height="86"/>
+  <text class="ttl" x="16"  y="184">1 roll a compatible</text>
+  <text class="ttl" x="16"  y="196">   change</text>
+  <text class="bx"  x="16"  y="214">only a backward</text>
+  <text class="bx"  x="16"  y="226">compatible change goes</text>
+  <text class="bx"  x="16"  y="238">before the release.</text>
+  <text class="bx"  x="16"  y="250">Adaptive code: before.</text>
+  <text class="wt"  x="180" y="206" text-anchor="middle">no cluster</text>
+  <text class="wt"  x="180" y="218" text-anchor="middle">definition of verify</text>
+  <text class="ttl" x="256" y="184">2 hear the end</text>
+  <text class="bx"  x="256" y="202">a failed roll's message</text>
+  <text class="bx"  x="256" y="214">stops the release,</text>
+  <text class="bx"  x="256" y="226">rather than letting it</text>
+  <text class="bx"  x="256" y="238">onto a half-rolled</text>
+  <text class="bx"  x="256" y="250">schema</text>
+  <text class="ttl" x="376" y="184">3 deploy the</text>
+  <text class="ttl" x="376" y="196">   application</text>
+  <text class="bx"  x="376" y="214">the same box, and the</text>
+  <text class="bx"  x="376" y="226">only one the two</text>
+  <text class="bx"  x="376" y="238">orders share</text>
+  <text class="wt"  x="540" y="206" text-anchor="middle">no cluster</text>
+  <text class="wt"  x="540" y="218" text-anchor="middle">definition of verify</text>
+  <text class="ttl" x="616" y="184">4 the contract</text>
+  <text class="ttl" x="616" y="196">   step</text>
+  <text class="bx"  x="616" y="214">its own roll, after the</text>
+  <text class="bx"  x="616" y="226">application is out -</text>
+  <text class="bx"  x="616" y="238">always a versioned</text>
+  <text class="bx"  x="616" y="250">script</text>
+
+  <!-- callout -->
+  <path class="drop" d="M300 254 V272" stroke="var(--warn)" stroke-dasharray="0"/>
+  <rect class="cal" x="128" y="272" width="344" height="40"/>
+  <text class="sm" x="136" y="287" fill="var(--warn)">The compatibility classification lives here and nowhere else.</text>
+  <text class="sm" x="136" y="301" fill="var(--warn)">Nothing on the plan, review and apply path carries the verdict.</text>
+
+  <path class="sp" d="M8 324 H712"/>
+  <text class="note" x="8" y="340">The two tracks are not two readings of one order. The upper one is a design position worked on a single database, and nothing</text>
+  <text class="note" x="8" y="352">shows it executed against a rolled cluster; the lower one is the integration's shipped sequence, and it has no verify at all.</text>
+</svg>

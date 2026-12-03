@@ -1,0 +1,49 @@
+# The same table with each of the six refusals answered in the schema's own fields. Every
+# repair is a decision the file's author makes, which is the point of a refusal: the tool
+# has not guessed any of them. Applied to PostgreSQL this is the same table as before.
+source: postgres.16
+database:
+  - schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            # 1. bigserial, which each target counts in its own way:
+            #    bigint auto_increment on MySQL, integer (the rowid) on SQLite
+            - column:
+                name: id
+                type: bigserial
+                constraint:
+                  primaryKey: true
+            # 2. no declared partition: a target that partitions does it its own way,
+            #    outside this schema
+            - column:
+                name: placed
+                type: timestamptz
+                defaultValue: now()
+            # 3. the length written out: char(10) on MySQL, text on SQLite
+            - column:
+                name: code
+                type: char(10)
+            # 4. the precision and scale written out: decimal(12,2) on MySQL
+            - column:
+                name: total
+                type: numeric(12,2)
+            # 5. no array: the list modelled as a document, which both targets hold.
+            #    On MySQL 5.7 this is refused in turn - json arrived at 5.7.8 - so the
+            #    repair depends on the server, not only on the vendor.
+            - column:
+                name: tags
+                type: jsonb
+            # 6. btree, which is kept everywhere
+            - column:
+                name: doc
+                type: jsonb
+                index:
+                  name: orders_doc
+                  using: btree
+            - column:
+                name: customer
+                type: varchar(80)
+                constraint:
+                  nullable: false

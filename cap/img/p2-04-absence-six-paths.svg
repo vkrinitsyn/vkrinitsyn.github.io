@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Six comparison paths, and what each does with an entity the file never mentions</title>
+  <desc id="de">Six lanes, one per comparison path, each named with the entity kind and the source
+    file that governs it. The first four - a column, a primary key, an index, a trigger - run into
+    a shut gate and nothing is generated, because each of those loops iterates what the file
+    declares. The fifth lane, a NOT NULL not restated, has no gate drawn at all: it passes through
+    the gap and ends in an unconditional ALTER TABLE ... ALTER COLUMN ... DROP NOT NULL, guarded by
+    no option and covered by no error code. The sixth, a grantee not named, ends at a gate labelled
+    with_revoke that is shut, with the refused REVOKE and the code SG-E062 behind it. Four paths and
+    two exceptions, all from one rule.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .pth  { font-size: 11px; font-weight: 650; }
+    .src  { font-size: 9px; fill: var(--ink2); }
+    .out  { font-size: 10.5px; fill: var(--ink2); }
+    .hit  { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .gl   { font-size: 9px; font-weight: 650; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .lane { stroke: var(--ink3); stroke-width: 1.2; fill: none; }
+    .live { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .shut { fill: var(--rest); stroke: var(--ink2); stroke-width: 1; }
+    .post { stroke: var(--rule); stroke-width: 1.4; fill: none; }
+    .held { fill: none; stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 3; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="26">THE PATH, AND WHAT GOVERNS IT</text>
+  <text class="hd" x="214" y="26">AN ENTITY THE FILE NEVER NAMES</text>
+  <text class="hd" x="420" y="26">GENERATED</text>
+
+  <path class="sp" d="M206 34 V300"/>
+
+  <text class="pth" x="14" y="54">A column not named</text>
+  <text class="src mono" x="14" y="66">src/table.rs - ABSENT MEANS UNCHANGED</text>
+  <path class="lane" d="M214 58 H394"/>
+  <rect class="shut" x="394" y="45" width="11" height="26"/>
+  <text class="out" x="420" y="62">nothing generated</text>
+
+  <text class="pth" x="14" y="88">A primary key not restated</text>
+  <text class="src mono" x="14" y="100">src/table.rs - !desired_pk.is_empty() &amp;&amp;</text>
+  <path class="lane" d="M214 92 H394"/>
+  <rect class="shut" x="394" y="79" width="11" height="26"/>
+  <text class="out" x="420" y="96">nothing generated</text>
+
+  <text class="pth" x="14" y="122">An index not declared</text>
+  <text class="src mono" x="14" y="134">src/index.rs - loop over index_groups</text>
+  <path class="lane" d="M214 126 H394"/>
+  <rect class="shut" x="394" y="113" width="11" height="26"/>
+  <text class="out" x="420" y="130">nothing generated</text>
+
+  <text class="pth" x="14" y="156">A trigger not declared</text>
+  <text class="src mono" x="14" y="168">src/table.rs - loop over triggers.list</text>
+  <path class="lane" d="M214 160 H394"/>
+  <rect class="shut" x="394" y="147" width="11" height="26"/>
+  <text class="out" x="420" y="164">nothing generated</text>
+
+  <path class="sp" d="M14 184 H706"/>
+
+  <text class="pth" x="14" y="208">A NOT NULL not restated</text>
+  <text class="src mono" x="14" y="220">src/column.rs - parse default nullable: true</text>
+  <path class="live" d="M214 212 H424"/><path class="live" d="M418 207 l6 5 l-6 5"/>
+  <path class="post" d="M394 199 v5 M394 220 v5"/>
+  <text class="gl" x="399" y="236">no gate is drawn here: there is none</text>
+  <text class="hit mono" x="432" y="208">ALTER TABLE ... ALTER COLUMN</text>
+  <text class="hit mono" x="432" y="220">    ... DROP NOT NULL</text>
+
+  <text class="pth" x="14" y="262">A grantee not named</text>
+  <text class="src mono" x="14" y="274">src/grant.rs, loader's AND grantor != grantee</text>
+  <path class="lane" d="M214 266 H394"/>
+  <rect class="shut" x="394" y="253" width="11" height="26"/>
+  <text class="gl mono" x="399" y="290">with_revoke = false, the default</text>
+  <rect class="held" x="420" y="251" width="240" height="30"/>
+  <text class="hit mono" x="428" y="263">REVOKE ... FROM  - held back,</text>
+  <text class="hit mono" x="428" y="275">raised as SG-E062 instead</text>
+
+  <text class="note" x="14" y="320">Those four gates are one mechanism: each loop walks what the declaration holds, so an absent entity is never reached. Shipped.</text>
+  <text class="note" x="14" y="336">The NOT NULL lane has no gate to shut: no option guards it, no code covers it, fail-fast never sees it. Shipped, and tested.</text>
+  <text class="note" x="14" y="352">The grantee lane is the other exception: a REVOKE standing behind a default rather than behind an absence. Shipped, untested.</text>
+  <text class="note" x="14" y="368">One rule, four paths and two exceptions. Only the two exceptions make something happen to what the file stopped mentioning.</text>
+</svg>

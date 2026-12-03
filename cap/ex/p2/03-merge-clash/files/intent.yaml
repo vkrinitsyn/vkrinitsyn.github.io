@@ -1,0 +1,25 @@
+# files/intent.yaml - collision 1, which passes: two columns of different
+# names for one quantity. Alice's `total` is the gross amount; John's `amount`
+# is the net. Nothing in the format, the validator or the generator relates
+# them, so both are created and the table carries two answers to one question.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+            - column:
+                name: test
+                type: varchar(20)
+            - column:
+                name: total
+                type: numeric(12,2)
+            - column:
+                name: amount
+                type: numeric(12,2)

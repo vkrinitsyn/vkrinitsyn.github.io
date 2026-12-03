@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 394" width="720" height="394"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two script folders, two histories, one database</title>
+  <desc id="de">A time axis across the top marks the parallel period: new scripts go to the
+    new folder from day one, the old tool keeps running until the last script it created is
+    in production, and only then does the left half stop. Below the axis, two folders. The
+    inherited folder holds the scripts already applied and points at the other tool's
+    history table, which is drawn whole and untouched; no arrow of any kind runs from the
+    new tool to it. The new folder points at a history table in the schema and under the
+    name the configuration gives, whose first row is the baseline and carries no checksum.
+    Both tables sit inside the one target database. A callout on the new folder notes that a
+    file whose version is below one already applied still runs, because the history is keyed
+    by type and version rather than kept as a high-water mark.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9.5px; }
+    .old  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .new  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .db   { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 7 5; }
+    .tbl  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .span { fill: var(--rest); }
+    .ax   { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .arn  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .aro  { stroke: var(--ink3); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .tm   { font-size: 9.5px; fill: var(--ink2); }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="20">THE PARALLEL PERIOD</text>
+  <rect class="span" x="70" y="30" width="550" height="18" rx="3"/>
+  <text class="tm" x="80" y="43">both tools run: the old one finishes its own scripts, every new script goes to the new folder</text>
+  <path class="ax" d="M40 60 H700" marker-end="url(#at)"/>
+  <path class="ax" d="M70 52 V68"/>
+  <path class="ax" d="M620 52 V68"/>
+  <text class="tm" x="70"  y="82">day one</text>
+  <text class="tm" x="620" y="82" text-anchor="end">the old tool's last script is in production, and the left half stops</text>
+
+  <rect class="old" x="16" y="96" width="332" height="96" rx="6"/>
+  <text class="nm" x="30" y="118">the inherited folder</text>
+  <text class="mono" x="30" y="138">V1__init.sql  V2__orders.sql  R__view.sql</text>
+  <text class="dt" x="30" y="158">already applied, and not run again by either tool</text>
+  <text class="stw" x="30" y="180">ASSERTED - THE AUTHOR'S OWN MIGRATION NOTE</text>
+
+  <rect class="new" x="372" y="96" width="332" height="96" rx="6"/>
+  <text class="nm" x="386" y="118">the new folder</text>
+  <text class="mono" x="386" y="138">V3__total.sql  S1__shop.yaml  R__view.sql</text>
+  <text class="dt" x="386" y="158">new scripts from day one; YAML or SQL from here on</text>
+  <text class="stw" x="386" y="180">ASSERTED - THE SAME MIGRATION NOTE</text>
+
+  <path class="aro" d="M182 192 V220" marker-end="url(#at)"/>
+  <path class="arn" d="M538 192 V220" marker-end="url(#an)"/>
+  <text class="tm" x="192" y="210">the old tool's own runs</text>
+  <text class="tm" x="548" y="210">migrate</text>
+
+  <rect class="db" x="16" y="224" width="688" height="118" rx="8"/>
+  <text class="hd" x="30" y="244">ONE TARGET DATABASE</text>
+  <rect class="tbl" x="32" y="252" width="300" height="64" rx="4"/>
+  <text class="mono" x="44" y="272">flyway_schema_history</text>
+  <text class="dt" x="44" y="290">left exactly where it stands, whole</text>
+  <text class="dt" x="44" y="306">and read by nothing in the new tool</text>
+  <rect class="tbl" x="388" y="252" width="300" height="64" rx="4"/>
+  <text class="mono" x="400" y="272">sge.sql_history</text>
+  <text class="dt" x="400" y="290">the schema and the name the config gives;</text>
+  <text class="dt" x="400" y="306">first row BASELINE, carrying no checksum</text>
+  <text class="st" x="400" y="334">TESTED - PREPARE CREATES IT, AND NOTHING MORE</text>
+
+  <text class="note" x="16" y="360">There is no arrow from the right half to the left one, and no code anywhere to draw it with - DERIVED from</text>
+  <text class="note" x="16" y="374">absence. A file whose version is below one already applied still runs: the history is keyed by type and</text>
+  <text class="note" x="16" y="388">version rather than kept as a high-water mark - DERIVED.</text>
+</svg>

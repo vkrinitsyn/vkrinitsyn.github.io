@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Eight option fields against seven refusal codes, with the empty rows and the one outcome outside the grid</title>
+  <desc id="de">A grid of eight MigrationOptions fields down the side and the seven numbered refusal
+    codes across the top, with a mark in each cell where that field is what the code reports off.
+    Four fields carry all seven codes between them: with_size_cut takes SG-E044 and SG-E045,
+    with_trigger_drop takes SG-E046, with_index_drop takes SG-E047 and SG-E063, with_revoke takes
+    SG-E061 and SG-E062. Three rows are visibly empty - without_failfast, exclude_triggers and
+    with_ddl_retry guard no code at all - and the security row is empty too although it is marked
+    destructive, because the statements it permits under Lsr have no code of their own. Below the
+    grid, detached from it, sits the unguarded DROP NOT NULL with both axes blank: destructive,
+    behind no field, reported by no code. The counts a reader should be able to take off the
+    drawing are eight, seven, four and one.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .cod  { font-size: 9px; font-weight: 650; }
+    .fld  { font-size: 10px; }
+    .dst  { font-size: 9.5px; fill: var(--ink2); }
+    .emp  { font-size: 9.5px; fill: var(--ink3); font-style: italic; }
+    .cnt  { font-size: 9.5px; font-weight: 650; fill: var(--accent); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .gr   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .band { fill: var(--panel); }
+    .mk   { fill: var(--accent); }
+    .out  { fill: none; stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .warnt{ font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="14"  y="26">MIGRATIONOPTIONS - EIGHT FIELDS</text>
+  <text class="hd" x="180" y="26">THE SEVEN CODES</text>
+  <text class="hd" x="586" y="26">DESTRUCTIVE?</text>
+
+  <text class="cod mono" x="208" y="48" text-anchor="middle">SG-E044</text>
+  <text class="cod mono" x="264" y="48" text-anchor="middle">SG-E045</text>
+  <text class="cod mono" x="320" y="48" text-anchor="middle">SG-E046</text>
+  <text class="cod mono" x="376" y="48" text-anchor="middle">SG-E047</text>
+  <text class="cod mono" x="432" y="48" text-anchor="middle">SG-E061</text>
+  <text class="cod mono" x="488" y="48" text-anchor="middle">SG-E062</text>
+  <text class="cod mono" x="544" y="48" text-anchor="middle">SG-E063</text>
+
+  <rect class="band" x="180" y="166" width="392" height="104"/>
+
+  <path class="gr" d="M180 62 H572 M180 88 H572 M180 114 H572 M180 140 H572 M180 166 H572
+                      M180 192 H572 M180 218 H572 M180 244 H572 M180 270 H572"/>
+  <path class="gr" d="M180 62 V270 M236 62 V270 M292 62 V270 M348 62 V270 M404 62 V270
+                      M460 62 V270 M516 62 V270 M572 62 V270"/>
+
+  <text class="fld mono" x="14" y="79">with_size_cut</text>
+  <circle class="mk" cx="208" cy="75" r="5.5"/><circle class="mk" cx="264" cy="75" r="5.5"/>
+  <text class="dst" x="586" y="79">yes</text>
+
+  <text class="fld mono" x="14" y="105">with_trigger_drop</text>
+  <circle class="mk" cx="320" cy="101" r="5.5"/>
+  <text class="dst" x="586" y="105">yes</text>
+
+  <text class="fld mono" x="14" y="131">with_index_drop</text>
+  <circle class="mk" cx="376" cy="127" r="5.5"/><circle class="mk" cx="544" cy="127" r="5.5"/>
+  <text class="dst" x="586" y="131">yes</text>
+
+  <text class="fld mono" x="14" y="157">with_revoke</text>
+  <circle class="mk" cx="432" cy="153" r="5.5"/><circle class="mk" cx="488" cy="153" r="5.5"/>
+  <text class="dst" x="586" y="157">yes</text>
+
+  <text class="fld mono" x="14" y="183">without_failfast</text>
+  <text class="emp" x="376" y="183" text-anchor="middle">no code - it changes what a refusal does</text>
+  <text class="dst" x="586" y="183">no</text>
+
+  <text class="fld mono" x="14" y="209">exclude_triggers</text>
+  <text class="emp" x="376" y="209" text-anchor="middle">no code - it suppresses work</text>
+  <text class="dst" x="586" y="209">no</text>
+
+  <text class="fld mono" x="14" y="235">with_ddl_retry</text>
+  <text class="emp" x="376" y="235" text-anchor="middle">no code - it is about lock contention</text>
+  <text class="dst" x="586" y="235">no</text>
+
+  <text class="fld mono" x="14" y="261">security: Lsr | Rls</text>
+  <text class="emp" x="376" y="261" text-anchor="middle">no code of its own, yet DROP POLICY under Lsr</text>
+  <text class="dst" x="586" y="261">yes, under Lsr</text>
+
+  <text class="cnt" x="14" y="290">4 fields carry all 7 codes. 3 carry none. The 8th is destructive and numbered nowhere.</text>
+
+  <rect class="out" x="14" y="302" width="692" height="34"/>
+  <text class="warnt mono" x="24" y="316">ALTER ... ALTER COLUMN ... DROP NOT NULL</text>
+  <text class="emp" x="24" y="330">outside the grid on both axes: no field permits it, no code reports it, fail-fast never sees it</text>
+  <text class="dst" x="586" y="323">yes</text>
+
+  <text class="note" x="14" y="356">The eight fields and their defaults are shipped; the defaults are tested by test_schema_opt and the_builder_sets_each_option.</text>
+  <text class="note" x="14" y="372">The seven codes and their conditions are shipped: locales/table.yml, with each guard site in table.rs, index.rs and grant.rs.</text>
+  <text class="note" x="14" y="388">The unguarded DROP NOT NULL is shipped and tested; of the seven codes only SG-E044 is asserted by a run, e2e 46928947673.</text>
+  <text class="note" x="14" y="404">Wrong twice over in the published summary: the count is eight, not seven, and three of the eight guard nothing. Derived.</text>
+</svg>

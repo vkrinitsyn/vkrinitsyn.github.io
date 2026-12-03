@@ -1,0 +1,57 @@
+# The right column: the same two changesets as one declaration. There is no
+# version inside the file and no id or author anywhere, because there is no
+# chain for them to identify a link in. Both tickets land in this one file, and
+# the file is what the reviewer reads.
+#
+# Every key below is in the library's own schema definition,
+# schema_guard/src/schema.yaml - a key that definition does not contain is
+# refused by name before anything is deployed. See unknown-key.yaml.
+database:
+  - schemaName: app
+    owner: app_owner
+    tables:
+      - table:
+          tableName: orgs
+          description: the tenants, referenced by users.org_id
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: name
+                type: varchar(120)
+
+      - table:
+          tableName: users
+          description: one row per person who can sign in
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:            # singular here, plural in Liquibase
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: email
+                type: varchar(255)
+                constraint:
+                  nullable: false
+            - column:
+                name: org_id
+                type: int
+                constraint:
+                  foreignKey:
+                    references: orgs   # the table it points at
+            # The three fields the mapping pairs with nothing, all on one
+            # column: a default, a description - which reaches the database as
+            # a COMMENT ON COLUMN - and an SQL escape hatch, appended to the
+            # column's own definition, for what the keys do not cover.
+            - column:
+                name: created_at
+                type: timestamp
+                defaultValue: current_timestamp
+                description: set by the database, never by the application
+                sql: check (created_at <= current_timestamp)

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The same three behaviours on two adjacent columns, one described and one performed</title>
+  <desc id="de">A three-row grid. The rows are the three behaviours the enforcement contract
+    names: check before install, refuse to install, and the reason in error. The left column is
+    min_schema_version, where all three are marked design, quoted from the sentence in rppd's own
+    table definition and performed by no code. The right column is runtime, one column down, where
+    all three are marked shipped and tested: the check is against the runtimes this build has, the
+    refusal drops the row from the node's map rather than loading it and disabling it, and the
+    reason is one of two codes, RPPD-E175 for a runtime this build lacks and RPPD-E176 for a name
+    that is no runtime, written only by the master and only when the value changes. A band
+    underneath shows the error column alone and the asymmetry in it: rppd writes and clears only
+    strings beginning with its own two codes, so a reason a deploy wrote itself survives both -
+    and rppd never selects error, so that reason holds nothing back.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .nd   { font-size: 8px; fill: var(--ink3); font-weight: 650; letter-spacing: .06em; }
+    .col  { font-size: 11px; font-weight: 650; }
+    .c    { font-size: 8.5px; }
+    .sub  { font-size: 8.5px; fill: var(--ink2); }
+    .tag  { font-size: 8.5px; fill: var(--warn); font-weight: 650; }
+    .ok   { font-size: 8.5px; fill: var(--ok); font-weight: 650; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .bxw  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .bxa  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .pan  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="24" y="18">ONE TABLE, TWO ADJACENT COLUMNS - THE SAME GATE ASKED OF EACH</text>
+
+  <rect class="bxw" x="182" y="26" width="246" height="34"/>
+  <text class="col mono" x="190" y="41">min_schema_version</text>
+  <text class="tag"      x="190" y="54">DESIGN - stated, performed by no code</text>
+  <rect class="bxa" x="442" y="26" width="254" height="34"/>
+  <text class="col mono" x="450" y="41">runtime</text>
+  <text class="ok"       x="450" y="54">SHIPPED AND TESTED - rppd 0.2.22</text>
+
+  <path class="sp" d="M24 66 H696"/>
+
+  <text class="nd" x="24" y="84">CHECK BEFORE INSTALL</text>
+  <rect class="bxw" x="182" y="72" width="246" height="38"/>
+  <text class="c"   x="190" y="86">against what the WHOLE cluster</text>
+  <text class="c"   x="190" y="98">has deployed</text>
+  <rect class="bxa" x="442" y="72" width="254" height="38"/>
+  <text class="c"   x="450" y="86">against the runtimes this build</text>
+  <text class="c"   x="450" y="98">actually has</text>
+
+  <text class="nd" x="24" y="132">REFUSE TO INSTALL</text>
+  <rect class="bxw" x="182" y="118" width="246" height="38"/>
+  <text class="c"   x="190" y="132">unmet means not installed</text>
+  <text class="sub" x="190" y="144">no code reserves a place for it</text>
+  <rect class="bxa" x="442" y="118" width="254" height="38"/>
+  <text class="c"   x="450" y="132">the row is dropped from the node's</text>
+  <text class="c"   x="450" y="144">map - not loaded and disabled</text>
+
+  <text class="nd" x="24" y="180">THE REASON IN error</text>
+  <rect class="bxw" x="182" y="164" width="246" height="38"/>
+  <text class="c"   x="190" y="178">with the reason in error</text>
+  <text class="sub" x="190" y="190">no message is reserved for one</text>
+  <rect class="bxa" x="442" y="164" width="254" height="38"/>
+  <text class="c mono" x="450" y="178">RPPD-E175</text>
+  <text class="c"      x="512" y="178">a runtime this build lacks</text>
+  <text class="c mono" x="450" y="190">RPPD-E176</text>
+  <text class="c"      x="512" y="190">no runtime of that name</text>
+
+  <text class="tag" x="182" y="218">the sentence, read whole: checked against what the whole</text>
+  <text class="tag" x="182" y="229">cluster has deployed before install; unmet means not</text>
+  <text class="tag" x="182" y="240">installed, with the reason in error</text>
+  <text class="ok"  x="442" y="218">one writer, the master, and only when the value</text>
+  <text class="ok"  x="442" y="229">changes: nodes of different builds reading one table</text>
+  <text class="ok"  x="442" y="240">would each write their own view</text>
+
+  <text class="hd" x="24" y="266">THE error COLUMN ALONE: WHAT rppd CLEARS, AND WHAT SURVIVES IT</text>
+
+  <rect class="pan" x="24" y="274" width="672" height="62" rx="6"/>
+
+  <rect class="bxa" x="34" y="284" width="206" height="42"/>
+  <text class="c mono" x="42" y="298">error like 'RPPD-E175 %'</text>
+  <text class="sub"    x="42" y="311">rppd's own: written on hold-back,</text>
+  <text class="sub"    x="42" y="321">cleared when the row loads</text>
+
+  <rect class="bxa" x="248" y="284" width="206" height="42"/>
+  <text class="c mono" x="256" y="298">error like 'RPPD-E176 %'</text>
+  <text class="sub"    x="256" y="311">rppd's own: the same two</text>
+  <text class="sub"    x="256" y="321">UPDATEs, the same WHERE</text>
+
+  <rect class="bxw" x="462" y="284" width="224" height="42"/>
+  <text class="c mono" x="470" y="298">'the deploy: schema 3.1 missing'</text>
+  <text class="tag"    x="470" y="311">never overwritten, never cleared -</text>
+  <text class="tag"    x="470" y="321">the one part needing no new code</text>
+
+  <text class="note" x="360" y="354" text-anchor="middle">And rppd never selects error, so a reason written there holds nothing back.</text>
+</svg>

@@ -1,0 +1,31 @@
+# The third schema of a_change_is_made_in_place_and_a_refusal_runs_nothing: S2 with `name`
+# narrowed to varchar(10). The test asserts the migration fails with a message containing
+# `set with_size_cut`, and then reads the catalog back to assert the column is still
+# varchar(80) - nothing ran.
+#
+# In a run of this whole directory it is the file that halts the run, so the history gets
+# a row for it with ok false and no later file is attempted.
+source: mysql.8.0
+database:
+  - schemaName: sg_change
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int auto_increment
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(10)
+                constraint:
+                  nullable: false
+            - column:
+                name: active
+                type: tinyint(1)
+                defaultValue: "0"
+            - column:
+                name: note
+                type: text

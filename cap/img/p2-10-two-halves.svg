@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One dry run, two artifacts: generated SQL and file names in one, the script read in the other</title>
+  <desc id="de">One plan box at the top, feeding a band that holds the two consecutive statements of
+    one function, dry_write in sge's dbm_log.rs. The first statement calls dbm_digest::script and its
+    arrow crosses to the right, into the Markdown page on standard output, where the versioned script
+    appears read: ddl alter add note, dml insert 3 plus 2 statements. The second statement calls
+    dry_store and its arrow crosses to the left, into the file named by dry_run_to, where the same
+    script appears as one include line and nothing else. That file holds three kinds of line: the
+    declaration's generated CREATE TABLE and ALTER TABLE, a data file's INSERT and setval, and one
+    include line per versioned, repeatable or pre-script, with a trailing space marked before the
+    newline. A band underneath shows the file opened with append and create, so a second run doubles
+    what is in it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .ttl  { font-size: 12px; font-weight: 650; }
+    .code { font-size: 8.6px; }
+    .lbl  { font-size: 10px; font-weight: 600; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .box  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.3; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+    .band { fill: var(--rest); }
+    .chip { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.2; }
+    .grpA { fill: var(--accentbg); }
+    .grpB { fill: var(--panel); }
+    .grpC { fill: var(--warnbg); }
+    .eA   { fill: var(--accent); }
+    .eB   { fill: var(--ok); }
+    .eC   { fill: var(--warn); }
+    .l    { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .la   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .lc   { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--ink2)"/></marker>
+    <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--accent)"/></marker>
+    <marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--warn)"/></marker>
+  </defs>
+
+  <rect class="box" x="255" y="12" width="210" height="36" rx="3"/>
+  <text class="ttl mono" x="360" y="29" text-anchor="middle">sge plan</text>
+  <text class="hd"       x="360" y="42" text-anchor="middle">dry_run = yes, createdb = false</text>
+  <path class="l" d="M360 48 V62" marker-end="url(#a1)"/>
+
+  <rect class="pan" x="112" y="64" width="496" height="62" rx="3"/>
+  <text class="hd" x="124" y="79">ONE FUNCTION, TWO CONSECUTIVE STATEMENTS - dbm_log.rs dry_write()</text>
+  <rect class="chip" x="124" y="86" width="226" height="30" rx="2"/>
+  <text class="code mono" x="134" y="98">1  dbm_digest::script(kind, version,</text>
+  <text class="code mono" x="134" y="110">       source, source_dir)</text>
+  <rect class="chip" x="368" y="86" width="226" height="30" rx="2"/>
+  <text class="code mono" x="378" y="98">2  dry_store(format!("\i [{}]{} \n",</text>
+  <text class="code mono" x="378" y="110">       source_dir, source))</text>
+
+  <path class="la" d="M300 116 C330 150 470 142 528 168" marker-end="url(#a2)"/>
+  <text class="hd" x="430" y="140" style="fill:var(--accent)">THE READING, TO THE RIGHT</text>
+  <path class="lc" d="M420 116 C390 150 250 142 192 168" marker-end="url(#a3)"/>
+  <text class="hd" x="290" y="158" text-anchor="end" style="fill:var(--warn)">THE NAME, TO THE LEFT</text>
+
+  <rect class="pan" x="16" y="172" width="332" height="190" rx="3"/>
+  <text class="ttl mono" x="26" y="190">--dry_run_to  plan.sql</text>
+  <text class="hd"       x="26" y="203">THREE KINDS OF LINE, AND NO OTHER</text>
+
+  <rect class="grpA" x="24" y="212" width="316" height="44" rx="2"/>
+  <rect class="eA"   x="24" y="212" width="3"  height="44"/>
+  <text class="hd"        x="34" y="225">FROM THE DECLARATION (S), AS REAL SQL</text>
+  <text class="code mono" x="34" y="238">CREATE TABLE app.orders (id serial, customer text);</text>
+  <text class="code mono" x="34" y="250">ALTER TABLE app.orders ADD COLUMN note text;</text>
+
+  <rect class="grpB" x="24" y="262" width="316" height="44" rx="2"/>
+  <rect class="eB"   x="24" y="262" width="3"  height="44"/>
+  <text class="hd"        x="34" y="275">FROM A DATA FILE, AS REAL SQL</text>
+  <text class="code mono" x="34" y="288">INSERT INTO app.regions VALUES (1, 'north') ...;</text>
+  <text class="code mono" x="34" y="300">SELECT setval('app.regions_id_seq', 2);</text>
+
+  <rect class="grpC" x="24" y="312" width="316" height="42" rx="2"/>
+  <rect class="eC"   x="24" y="312" width="3"  height="42"/>
+  <text class="hd"        x="34" y="325">ONE LINE PER V, R OR P SCRIPT - NOT READ AT ALL</text>
+  <text class="code mono" x="34" y="340">\i [./db/sql]V1_1__orders.sql</text>
+  <rect class="eC" x="196" y="332" width="5" height="9" opacity="0.5"/>
+  <text class="note" x="208" y="340">a space, then the newline</text>
+
+  <rect class="pan" x="372" y="172" width="332" height="190" rx="3"/>
+  <text class="ttl mono" x="382" y="190">standard output</text>
+  <text class="hd"       x="382" y="203">THE MARKDOWN PAGE - THE SAME SCRIPT, READ</text>
+
+  <rect class="grpB" x="380" y="212" width="316" height="96" rx="2"/>
+  <rect class="eA"   x="380" y="212" width="3"  height="96"/>
+  <text class="code mono" x="390" y="226">## sge plan: app@db</text>
+  <text class="code mono" x="390" y="240">tables: 1, scripts: 1</text>
+  <text class="code mono" x="390" y="258">### PROJ-7</text>
+  <text class="code mono" x="390" y="272">- **app.orders**</text>
+  <text class="code mono" x="390" y="286">  - `V1_1__orders.sql`: ddl alter: add note</text>
+  <text class="code mono" x="390" y="300">      | dml insert 3 + 2 statements</text>
+
+  <text class="note" x="382" y="326">The script the file to the left only named is read here by</text>
+  <text class="note" x="382" y="339">sqlparser - and still not run. Informative about a declaration,</text>
+  <text class="note" x="382" y="352">nearly mute about a script - one function's doing.</text>
+
+  <path class="sp" d="M360 172 V362"/>
+
+  <rect class="band" x="16" y="372" width="688" height="40" rx="3"/>
+  <text class="hd"        x="26" y="388">dry_store OPENS THE FILE .append(true).create(true)</text>
+  <text class="code mono" x="26" y="403">\i [./db/sql]V1_1__orders.sql</text>
+  <text class="code mono" x="214" y="403">\i [./db/sql]V1_1__orders.sql</text>
+  <text class="note"      x="410" y="403">a second run doubles it - the workflow truncates it first</text>
+</svg>

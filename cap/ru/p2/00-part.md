@@ -35,5 +35,5 @@ permalink: /cap/ru/2/
 [плане](../../PLAN.md) §4, часть 2.
 
 <!-- nav -->
-*[&larr; 1.30 Выводы и части, которые следуют дальше](../p1/30-conclusions-and-the-parts-that-follow.md) &middot; [вверх: Solving CAP](../README.md) &middot; [2.01 Почему схема - трудная часть высокой доступности &rarr;](01-why-schema-is-the-hard-part-of-high-availability.md)*
+*[&larr; 1.30 Выводы и части, которые следуют дальше](../p1/30-conclusions-and-the-parts-that-follow.md) &middot; [вверх: Solving CAP](../README.md) &middot; [2.01 Промышленный стандарт и то, что из него сохранено &rarr;](01-the-industry-standard-and-what-is-kept.md)*
 <!-- /nav -->

@@ -1,0 +1,23 @@
+# SG-E047 - a changed primary key, with_index_drop off.
+#
+# rf.t's key is (id). This file declares (moved) instead: desired_pk is
+# ["moved"], existing_pk is ["id"], and the two are unequal with desired_pk
+# non-empty - which is what the !desired_pk.is_empty() clause of commit
+# 63721f9 leaves to the comparison. A file that restates NO key, which is the
+# incremental case the clause was added for, is ex/p2/04-absent-means-unchanged.
+#
+# The refusal names both statements it declined: the DROP CONSTRAINT and the
+# ADD PRIMARY KEY it would have been paired with.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: moved
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false

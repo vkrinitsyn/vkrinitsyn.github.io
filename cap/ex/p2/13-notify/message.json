@@ -1,0 +1,57 @@
+{
+  "_what_this_file_is": [
+    "The shape of the one message a roll puts on the notify queue. The first",
+    "object below is quoted from yt-cluster/sge_worker.md section 5, which",
+    "gives it as the message of a FAILED roll; the second is the same shape",
+    "with outcome `finished`, which is derived from the field list in",
+    "ytserv/src/state/sge_worker.rs, sge_notify(). Every value is a",
+    "placeholder. NOTHING HERE WAS CAPTURED from a cluster, and this file is",
+    "not valid input to anything - it is a comment with two examples in it."
+  ],
+  "_fields": {
+    "db": "the database the roll was of: the roll is of the database the yt:roll row was written in",
+    "version": "the target version, as the row gave it, trimmed",
+    "commit": "what the roll deployed - a whole commit, or an archive's tag zip:<name>@<12 hex md5>, a folder's too",
+    "outcome": "finished | failed, and nothing else",
+    "nodes": "empty on a finish; on a failure, one entry per node with its own reason"
+  },
+  "_failed_as_the_document_prints_it": {
+    "db": "app",
+    "version": "1.4",
+    "commit": "3fa9c1e...",
+    "outcome": "failed",
+    "nodes": [
+      {
+        "node": "<uuid>",
+        "reason": "..."
+      }
+    ]
+  },
+  "_finished_derived_from_the_same_field_list": {
+    "db": "app",
+    "version": "1.4",
+    "commit": "<the whole commit, or zip:<name>@<12 hex md5>>",
+    "outcome": "finished",
+    "nodes": []
+  },
+  "_the_key_it_is_put_under": "/q/<queue>/p/<db>-<version>-<outcome>, spaces replaced by underscores",
+  "_said_once_per_outcome": [
+    "The worker keeps a set of the outcomes it has said, keyed",
+    "db/version/outcome, and a second call with the same key returns without",
+    "sending. Tested: the unit test",
+    "what_a_roll_ends_in_is_said_once_and_a_finished_roll_is_told_to_every_member",
+    "in ytserv/src/state/sge_worker_test.rs calls sge_notify twice with the",
+    "same roll and outcome and asserts the key is in that set.",
+    "This does NOT make delivery exactly once. The sender says it once; the",
+    "path between is at least once (etcd/bridge.md line 109), so a receiver",
+    "drops duplicates by the same tuple. receiver.py is that receiver."
+  ],
+  "_a_check_sends_one_too": [
+    "A cross-node plan, snapshot or dump puts its own message on the same",
+    "queue, with `check`, `id`, `origin` and outcome `same` or `differs`",
+    "(shipped, sge_worker.md section 7). A receiver on this queue will see",
+    "those as well as rolls, and they are not versions: `ok` stays false and",
+    "sge counts none of them. receiver.py ignores anything that is not a roll",
+    "it waited on, which is the same defence."
+  ]
+}

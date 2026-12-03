@@ -1,0 +1,27 @@
+# edit.yaml - the same file with one column added and the name left alone.
+#
+# run.sh copies this over scripts/S1_0__schema.yaml for pass 3, which is the
+# move the chapter is about: the schema changed and the number did not. After
+# the copy, scripts/S1_0__schema.yaml is this text and the file it replaced
+# exists nowhere - not in the history, which keeps a path, a version, a digest
+# and an outcome, and not in the digest, which is overwritten.
+#
+# run.sh keeps a copy under /tmp so that the example can be run twice. Your
+# version control is the only thing that would keep one in earnest, which is
+# the convention the chapter ends on: bump the version.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+            - column:
+                name: total
+                type: numeric(12,2)
+            - column:
+                name: note
+                type: text

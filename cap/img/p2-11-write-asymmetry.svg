@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A party of six with one new column: the write from each side, and the failing share climbing across the roll</title>
+  <desc id="de">On the left, one party of six at the moment two nodes have the new column city_id. The
+    upper half shows a write originating on a migrated node: the statement names city_id even though
+    the application never sets it, the four members that lack the column refuse it, and because the
+    commit needs the whole party the write fails with party short or no response from any nodes. The
+    lower half shows a write originating on a node that has not migrated: the statement names only
+    the columns every member has, every member accepts it, it commits, and on the two migrated nodes
+    the column's DEFAULT fills. On the right, a step chart over the roll: the number of migrated
+    nodes runs from zero to six along the bottom, the share of origins that cannot write runs up the
+    side, and the bars rise through 0, 17, 33, 50, 67 and 83 per cent before dropping to 0 at the
+    last step. The two zero ends are labelled as the only moments nothing fails. A dotted line at 50
+    per cent marks the mean across the five steps where anything fails at all. The chart is a share
+    of origins, not a measurement of writes, and no source gives the length of the window.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 8.5px; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .lab  { font-size: 10px; }
+    .sm   { font-size: 9px; }
+    .nd   { font-size: 9px; font-weight: 650; }
+    .note { font-size: 9px; fill: var(--ink3); }
+    .wt   { font-size: 9.5px; fill: var(--warn); font-weight: 650; }
+    .gt   { font-size: 9.5px; fill: var(--ok); font-weight: 650; }
+    .has  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.2; }
+    .lacks{ fill: var(--rest); stroke: var(--rule); stroke-width: 1.2; }
+    .org  { fill: var(--panel); stroke: var(--ink2); stroke-width: 1.2; }
+    .bar  { fill: var(--warn); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ax   { stroke: var(--ink2); stroke-width: 1.1; fill: none; }
+    .ar   { stroke: var(--ink3); stroke-width: 1.1; fill: none; }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .tk   { stroke: var(--ok); stroke-width: 1.6; fill: none; }
+    .dot  { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="16">ONE PARTY OF SIX, TWO NODES HAVE <tspan class="mono">city_id</tspan></text>
+  <text class="hd" x="374" y="16">THE SHARE OF ORIGINS THAT CANNOT WRITE, ACROSS THE ROLL</text>
+  <path class="sp" d="M360 8 V298"/>
+
+  <!-- upper half: write from a migrated origin -->
+  <rect class="org" x="14" y="32" width="122" height="78"/>
+  <text class="lab" x="22" y="48">origin: <tspan font-weight="700">n1</tspan>, migrated</text>
+  <text class="mono" x="22" y="63">insert t (id, name,</text>
+  <text class="mono" x="22" y="75">            city_id)</text>
+  <text class="sm" x="22" y="92">the application never</text>
+  <text class="sm" x="22" y="103">sets it. Named anyway.</text>
+  <g>
+    <rect class="has"   x="146" y="38" width="30" height="26"/>
+    <rect class="has"   x="180" y="38" width="30" height="26"/>
+    <rect class="lacks" x="214" y="38" width="30" height="26"/>
+    <rect class="lacks" x="248" y="38" width="30" height="26"/>
+    <rect class="lacks" x="282" y="38" width="30" height="26"/>
+    <rect class="lacks" x="316" y="38" width="30" height="26"/>
+  </g>
+  <text class="nd" x="161" y="55" text-anchor="middle">n1</text>
+  <text class="nd" x="195" y="55" text-anchor="middle">n2</text>
+  <text class="nd" x="229" y="55" text-anchor="middle">n3</text>
+  <text class="nd" x="263" y="55" text-anchor="middle">n4</text>
+  <text class="nd" x="297" y="55" text-anchor="middle">n5</text>
+  <text class="nd" x="331" y="55" text-anchor="middle">n6</text>
+  <g class="xx">
+    <path d="M222 70 l14 12 M236 70 l-14 12"/>
+    <path d="M256 70 l14 12 M270 70 l-14 12"/>
+    <path d="M290 70 l14 12 M304 70 l-14 12"/>
+    <path d="M324 70 l14 12 M338 70 l-14 12"/>
+  </g>
+  <g class="tk">
+    <path d="M155 72 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M189 72 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="wt" x="146" y="99">the commit needs every member:</text>
+  <text class="mono" x="146" y="108" fill="var(--warn)">party short / no response from any nodes</text>
+
+  <path class="sp" d="M14 120 H346"/>
+
+  <!-- lower half: write from an un-migrated origin -->
+  <rect class="org" x="14" y="132" width="122" height="78"/>
+  <text class="lab" x="22" y="148">origin: <tspan font-weight="700">n4</tspan>, old schema</text>
+  <text class="mono" x="22" y="163">insert t (id, name)</text>
+  <text class="sm" x="22" y="182">only columns every</text>
+  <text class="sm" x="22" y="193">member already has</text>
+  <g>
+    <rect class="has"   x="146" y="138" width="30" height="26"/>
+    <rect class="has"   x="180" y="138" width="30" height="26"/>
+    <rect class="lacks" x="214" y="138" width="30" height="26"/>
+    <rect class="lacks" x="248" y="138" width="30" height="26"/>
+    <rect class="lacks" x="282" y="138" width="30" height="26"/>
+    <rect class="lacks" x="316" y="138" width="30" height="26"/>
+  </g>
+  <text class="nd" x="161" y="155" text-anchor="middle">n1</text>
+  <text class="nd" x="195" y="155" text-anchor="middle">n2</text>
+  <text class="nd" x="229" y="155" text-anchor="middle">n3</text>
+  <text class="nd" x="263" y="155" text-anchor="middle">n4</text>
+  <text class="nd" x="297" y="155" text-anchor="middle">n5</text>
+  <text class="nd" x="331" y="155" text-anchor="middle">n6</text>
+  <g class="tk">
+    <path d="M155 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M189 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M223 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M257 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M291 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M325 170 l4 5 8 -9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="sm" x="146" y="192">on n1 and n2 the column's <tspan class="mono">DEFAULT</tspan> fills</text>
+  <text class="gt" x="146" y="206">commits on all six</text>
+
+  <text class="note" x="14" y="226">Backward compatible is about reading. Replication is stricter: a member</text>
+  <text class="note" x="14" y="238">never drops a column it does not have, so having the column is what breaks</text>
+  <text class="note" x="14" y="250">the write, not using it. Shipped, decided 2026-10-12, strict.</text>
+  <text class="note" x="14" y="268">A failed write leaves nothing behind on any node, and nothing fails once</text>
+  <text class="note" x="14" y="280">every node has the change: both tested, by hand on a running fixture.</text>
+
+  <!-- step chart -->
+  <path class="ax" d="M404 40 V206 H700"/>
+  <text class="sm" x="398" y="50"  text-anchor="end">100%</text>
+  <text class="sm" x="398" y="130" text-anchor="end">50%</text>
+  <text class="sm" x="398" y="209" text-anchor="end">0</text>
+  <path class="dot" d="M404 126 H700"/>
+  <path class="dot" d="M414 70 V120"/>
+  <text class="sm" x="412" y="52" fill="var(--ink2)">50 per cent: the mean across the</text>
+  <text class="sm" x="412" y="64" fill="var(--ink2)">five steps where anything fails</text>
+  <g class="bar">
+    <rect x="450" y="179" width="34" height="27"/>
+    <rect x="492" y="153" width="34" height="53"/>
+    <rect x="534" y="126" width="34" height="80"/>
+    <rect x="576" y="99"  width="34" height="107"/>
+    <rect x="618" y="73"  width="34" height="133"/>
+  </g>
+  <rect x="408" y="202" width="34" height="4" fill="var(--ok)"/>
+  <rect x="660" y="202" width="34" height="4" fill="var(--ok)"/>
+  <text class="sm" x="467" y="175" text-anchor="middle">17</text>
+  <text class="sm" x="509" y="149" text-anchor="middle">33</text>
+  <text class="sm" x="551" y="122" text-anchor="middle">50</text>
+  <text class="sm" x="593" y="95"  text-anchor="middle">67</text>
+  <text class="sm" x="635" y="69"  text-anchor="middle">83</text>
+  <text class="nd" x="425" y="220" text-anchor="middle">0</text>
+  <text class="nd" x="467" y="220" text-anchor="middle">1</text>
+  <text class="nd" x="509" y="220" text-anchor="middle">2</text>
+  <text class="nd" x="551" y="220" text-anchor="middle">3</text>
+  <text class="nd" x="593" y="220" text-anchor="middle">4</text>
+  <text class="nd" x="635" y="220" text-anchor="middle">5</text>
+  <text class="nd" x="677" y="220" text-anchor="middle">6</text>
+  <text class="sm" x="551" y="234" text-anchor="middle">nodes that have the column</text>
+  <text class="gt" x="425" y="250" text-anchor="middle">nothing</text>
+  <text class="gt" x="425" y="261" text-anchor="middle">fails yet</text>
+  <text class="gt" x="677" y="250" text-anchor="middle">nothing</text>
+  <text class="gt" x="677" y="261" text-anchor="middle">fails again</text>
+  <text class="note" x="374" y="280">Derived, under two assumptions no source supplies: writes spread evenly over</text>
+  <text class="note" x="374" y="292">origins, equal time per step. It is a share of origins, never a count of writes.</text>
+</svg>

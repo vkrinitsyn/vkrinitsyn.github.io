@@ -1,0 +1,34 @@
+# sge-mark: {"version":"1.1","tag":"v1.1"}
+# 11-classify/after-compatible.yaml - the same schema with A1, A2, A3, A4 and
+# C1 of classify.py applied, and nothing else:
+#
+#   A1  a nullable column added          app.orders.city_id
+#   A2  a table added                    app.cities
+#   A3  an index added, not unique       orders_customer_ix on customer_id
+#   A4  a type widened                   region varchar(50) -> varchar(200)
+#   C1  a NOT NULL dropped               note
+#
+# A5, an optional function parameter, is not here and cannot be: a snapshot
+# holds no function. That absence is part 4 of classify.py and is the point.
+source: postgres.18
+database:
+- schemaName: app
+  owner: app_owner
+  tables:
+  - table:
+      tableName: orders
+      description: one row per order
+      columns:
+      - column: {name: id, type: bigserial, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: customer_id, type: int8, constraint: {nullable: false}, index: {name: orders_customer_ix}}
+      - column: {name: city, type: varchar(50)}
+      - column: {name: region, type: varchar(200)}
+      - column: {name: channel, type: varchar(20)}
+      - column: {name: total, type: numeric(10,2)}
+      - column: {name: note, type: text}
+      - column: {name: city_id, type: int8}
+  - table:
+      tableName: cities
+      columns:
+      - column: {name: id, type: int8, constraint: {primaryKey: true, nullable: false}}
+      - column: {name: name, type: varchar(200)}

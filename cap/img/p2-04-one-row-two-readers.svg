@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One configuration row, two readers: the migration's options and the cluster's schema gate</title>
+  <desc id="de">A single row at the top centre - the cluster's C sg_migration, here holding with_size_cut.
+    Two arrows lead down from it. On the left, sge's migrate reads the row field by field, once per
+    migrate, into a MigrationOptions that every node's run then clones, so one row relaxes the guards
+    on every node at once with no per-node and no per-archive override. On the right, ytserv's
+    reconciliation gate reads the same row but draws exactly one field of the eight from it,
+    with_size_cut, and carries its primary-key, NOT NULL and missing-column rules as copies written
+    into its own code rather than as reads. Under the gate are its two verdicts: a difference the
+    engine would amend is no block and the comparison runs, while one it would refuse holds that
+    table out of comparison and repair. Across the bottom is the dead end where convergence would
+    be - the gate emits no DDL at all, so it is a detector and a brake, never a repair.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .row  { font-size: 12px; font-weight: 700; }
+    .val  { font-size: 10px; font-weight: 650; fill: var(--accent); }
+    .cap  { font-size: 9px; fill: var(--ink2); }
+    .bd   { font-size: 9.5px; }
+    .bdm  { font-size: 9px; }
+    .nd   { font-size: 9px; font-weight: 650; }
+    .okt  { font-size: 9.5px; font-weight: 650; fill: var(--ok); }
+    .wat  { font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .pay  { font-size: 10px; font-weight: 650; fill: var(--accent); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .rowb { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.4; }
+    .box  { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .node { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .copy { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .ar   { stroke: var(--ink2); stroke-width: 1.3; fill: none; }
+    .brk  { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+    .dead { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .okb  { fill: none; stroke: var(--ok); stroke-width: 1.2; }
+    .wab  { fill: none; stroke: var(--warn); stroke-width: 1.2; }
+  </style>
+
+  <text class="hd" x="260" y="26">ONE ROW IN THE CLUSTER'S CONFIG TABLE</text>
+
+  <rect class="rowb" x="240" y="36" width="240" height="54"/>
+  <text class="row mono" x="360" y="56" text-anchor="middle">C sg_migration</text>
+  <text class="val mono" x="360" y="71" text-anchor="middle">with_size_cut</text>
+  <text class="cap" x="360" y="84" text-anchor="middle">a synced C row - empty or absent means the defaults</text>
+
+  <path class="ar" d="M300 90 V106 H120 V134"/><path class="ar" d="M115 129 l5 5 l5 -5"/>
+  <path class="ar" d="M420 90 V106 H596 V134"/><path class="ar" d="M591 129 l5 5 l5 -5"/>
+
+  <text class="hd" x="14"  y="128">READER 1 - sge's migrate</text>
+  <text class="hd" x="488" y="128">READER 2 - ytserv's reconciliation gate</text>
+
+  <rect class="box" x="14" y="138" width="218" height="48"/>
+  <text class="bdm mono" x="22" y="154">migration_options: the row read</text>
+  <text class="bdm mono" x="22" y="166">field by field, once per migrate</text>
+  <text class="bd" x="22" y="180">all eight fields, nothing dropped</text>
+
+  <path class="ar" d="M120 186 V200"/><path class="ar" d="M115 195 l5 5 l5 -5"/>
+  <text class="cap" x="126" y="198">cloned into every node's run</text>
+
+  <rect class="node" x="14"  y="204" width="66" height="34"/>
+  <rect class="node" x="90"  y="204" width="66" height="34"/>
+  <rect class="node" x="166" y="204" width="66" height="34"/>
+  <text class="nd" x="47"  y="219" text-anchor="middle">node 1</text>
+  <text class="nd" x="123" y="219" text-anchor="middle">node 2</text>
+  <text class="nd" x="199" y="219" text-anchor="middle">node 3</text>
+  <text class="cap" x="47"  y="232" text-anchor="middle">same options</text>
+  <text class="cap" x="123" y="232" text-anchor="middle">same options</text>
+  <text class="cap" x="199" y="232" text-anchor="middle">same options</text>
+
+  <text class="wat" x="14" y="258">The cost, plainly:</text>
+  <text class="bd" x="14" y="272">one row relaxes the guards on every node at</text>
+  <text class="bd" x="14" y="284">once. There is no per-node override and no</text>
+  <text class="bd" x="14" y="296">per-archive one.</text>
+
+  <rect class="box" x="488" y="138" width="218" height="48"/>
+  <text class="bdm mono" x="496" y="154">sg_flag(.., "with_size_cut")</text>
+  <text class="bd" x="496" y="168">one field of the eight - the</text>
+  <text class="bd" x="496" y="180">only one it reads at all</text>
+
+  <rect class="copy" x="488" y="194" width="218" height="46"/>
+  <text class="bd" x="496" y="209">Written in, not read: the primary-key</text>
+  <text class="bd" x="496" y="221">rule, the NOT NULL rule, and a column</text>
+  <text class="bd" x="496" y="233">one side lacks. Copies, marked v1.10.2.</text>
+
+  <rect class="okb" x="488" y="250" width="218" height="20"/>
+  <text class="okt" x="496" y="264">would amend  -&gt;  the comparison runs</text>
+  <rect class="wab" x="488" y="276" width="218" height="32"/>
+  <text class="wat" x="496" y="289">would refuse -&gt;  that table held out of</text>
+  <text class="wat" x="496" y="301">comparison and of repair</text>
+
+  <rect class="dead" x="14" y="322" width="692" height="48"/>
+  <path class="brk" d="M30 334 V358 M40 334 V358"/>
+  <text class="hd" x="56" y="339">WHERE CONVERGENCE WOULD BE - AND IS NOT</text>
+  <text class="bd" x="56" y="353">The gate emits no DDL. Converging would mean generating the statement the generator refused, and the only</text>
+  <text class="bd" x="56" y="365">route to that is turning a destructive default off - which the design analysis says a background path must never do.</text>
+
+  <text class="pay" x="14" y="390">One setting, two readers: the generator's refusal set is the cluster's rule set by construction, not by coordination.</text>
+  <text class="note" x="14" y="406">The row's read and the clone into each node's run are shipped and tested: migration_options_follow_the_clusters_sg_migration.</text>
+  <text class="note" x="14" y="422">The gate's single sg_flag call, its verdict table and its written-in copies of the rules are shipped.</text>
+  <text class="note" x="14" y="438">That no background path may relax a guard is design, in a document with nothing implemented.</text>
+</svg>

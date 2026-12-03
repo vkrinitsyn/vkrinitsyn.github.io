@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" width="720" height="482"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The two safe lists and the five breaking shapes over one table, each of the five carrying its question</title>
+  <desc id="de">One table of changes, grouped into three bands, with a gutter on the right for what each
+    change asks a person. Band one, category one, backward compatible: a nullable column added, a
+    table or an index or a view added, a type widened, an optional function parameter added. The
+    gutter beside all four is blank, because old code never names a structure it does not know.
+    Band two, category two, schema-adaptive code: the code detects which shape it is talking to
+    and handles both, and the gutter holds two arrows in a fixed order - deploy the adaptive code
+    first, the migration strictly after it, never together. Band three, the five shapes that are
+    neither: dropping a column still read, asking whether it is still read; renaming a column or a
+    table in place, asking which spelling the code uses; adding NOT NULL without a default, asking
+    whether there are NULL rows and whether any writer omits the column; narrowing a type or
+    tightening a constraint, asking whether any value is too long; changing a function signature in
+    place, asking whether any caller is on the old signature. Two of the five carry a tag saying the
+    generator refuses them mechanically: a narrowed type unless with_size_cut is set, and NOT NULL,
+    which is never added to an existing column. Under the table a share strip: category one should
+    be the overwhelming majority of migrations, category two a thin remainder, and the five no share
+    at all, because a change that is neither is not a roll.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; font-size: 9.5px; }
+    .hd   { font-size: 9.5px; fill: var(--ink2); font-weight: 650; letter-spacing: .07em; }
+    .band { font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+    .row  { font-size: 10.5px; }
+    .q    { font-size: 10.5px; fill: var(--warn); font-weight: 600; }
+    .note { font-size: 9.5px; fill: var(--ink3); }
+    .tag  { font-size: 8.5px; fill: var(--ink2); font-weight: 650; }
+    .ok   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.1; }
+    .ad   { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.1; }
+    .hole { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .ar   { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  </style>
+
+  <text class="hd" x="20"  y="20">THE CHANGE</text>
+  <text class="hd" x="408" y="20">WHAT IT ASKS OF A PERSON</text>
+  <path class="sp" d="M20 27 H712 M400 14 V404"/>
+
+  <!-- band 1 -->
+  <text class="band" x="20" y="48">(1) BACKWARD COMPATIBLE - OLD CODE RUNS UNCHANGED</text>
+  <rect class="ok" x="20" y="56"  width="372" height="24"/>
+  <rect class="ok" x="20" y="82"  width="372" height="24"/>
+  <rect class="ok" x="20" y="108" width="372" height="24"/>
+  <rect class="ok" x="20" y="134" width="372" height="24"/>
+  <text class="row" x="30" y="72">a <tspan font-weight="700">nullable</tspan> column added</text>
+  <text class="row" x="30" y="98">a table, an index, a view added</text>
+  <text class="row" x="30" y="124">a type widened <tspan class="mono">varchar(50)</tspan> to <tspan class="mono">varchar(200)</tspan>, <tspan class="mono">int</tspan> to <tspan class="mono">bigint</tspan></text>
+  <text class="row" x="30" y="150">an optional function parameter added</text>
+  <rect class="hole" x="408" y="56" width="304" height="102"/>
+  <text class="note" x="560" y="103" text-anchor="middle">nothing. Old code never names</text>
+  <text class="note" x="560" y="117" text-anchor="middle">a structure it does not know.</text>
+
+  <path class="sp" d="M20 170 H712"/>
+
+  <!-- band 2 -->
+  <text class="band" x="20" y="190">(2) SCHEMA-ADAPTIVE CODE</text>
+  <rect class="ad" x="20" y="198" width="372" height="42"/>
+  <text class="row" x="30" y="215">the code detects which shape it is talking to</text>
+  <text class="row" x="30" y="231">and handles both</text>
+  <text class="q" x="408" y="212">in this order only</text>
+  <path class="ar" d="M410 226 H530"/>
+  <path class="ar" d="M524 222 l6 4 -6 4" stroke-linejoin="round"/>
+  <path class="ar" d="M560 226 H700"/>
+  <path class="ar" d="M694 222 l6 4 -6 4" stroke-linejoin="round"/>
+  <text class="tag" x="410" y="238">deploy the adaptive code</text>
+  <text class="tag" x="560" y="238">then the migration</text>
+  <path class="sp" d="M545 216 V238" stroke="var(--warn)" stroke-width="1.4"/>
+  <text class="tag" x="545" y="212" text-anchor="middle" fill="var(--warn)">never together</text>
+
+  <path class="sp" d="M20 252 H712"/>
+
+  <!-- band 3 -->
+  <text class="band" x="20" y="272" fill="var(--warn)">NEITHER - THE FIVE</text>
+  <rect class="bad" x="20" y="280" width="372" height="24"/>
+  <rect class="bad" x="20" y="306" width="372" height="24"/>
+  <rect class="bad" x="20" y="332" width="372" height="24"/>
+  <rect class="bad" x="20" y="358" width="372" height="24"/>
+  <rect class="bad" x="20" y="384" width="372" height="24"/>
+  <text class="row" x="30" y="296">dropping a column still read</text>
+  <text class="row" x="30" y="322">renaming a column or a table in place</text>
+  <text class="row" x="30" y="348">adding <tspan class="mono">NOT NULL</tspan> without a default</text>
+  <text class="row" x="30" y="374">narrowing a type, tightening a constraint</text>
+  <text class="row" x="30" y="400">changing a function signature in place</text>
+  <text class="q" x="408" y="296">is it still read?</text>
+  <text class="q" x="408" y="322">which spelling does the code use?</text>
+  <text class="q" x="408" y="348">any NULL rows, any writer omitting it?</text>
+  <text class="q" x="408" y="374">any value too long?</text>
+  <text class="q" x="408" y="400">any caller on the old signature?</text>
+  <text class="tag" x="712" y="341" text-anchor="end">generator refuses it</text>
+  <text class="tag" x="712" y="367" text-anchor="end">generator refuses it</text>
+  <path class="sp" d="M20 414 H712"/>
+
+  <!-- share strip -->
+  <text class="hd" x="20" y="432">SHARE OF MIGRATIONS THE SUBSYSTEM EXPECTS</text>
+  <rect x="20"  y="438" width="588" height="20" fill="var(--accent)"/>
+  <rect x="608" y="438" width="62"  height="20" fill="var(--accent2)"/>
+  <rect class="hole" x="670" y="438" width="42" height="20"/>
+  <text class="band" x="28"  y="452" fill="var(--onaccent)">category (1): the overwhelming majority</text>
+  <text class="band" x="616" y="452" fill="var(--onaccent2)">(2)</text>
+  <text class="band" x="691" y="452" text-anchor="middle" fill="var(--warn)">none</text>
+  <text class="note" x="20" y="474">A change that is neither is not a roll. The three bands are the rule, not a count of anybody's migrations.</text>
+</svg>

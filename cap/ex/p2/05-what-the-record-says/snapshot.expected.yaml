@@ -1,0 +1,124 @@
+# sge-mark: {"version":"2.0"}
+source: postgres.14
+database:
+- schemaName: public
+  owner: postgres
+  tables:
+  - table:
+      tableName: sge_history
+      description: The schema deployment log
+      columns:
+      - column:
+          name: id
+          type: serial
+          constraint:
+            primaryKey: true
+            nullable: false
+      - column:
+          name: source
+          type: varchar(250)
+          constraint:
+            nullable: false
+      - column:
+          name: target
+          type: varchar(250)
+      - column:
+          name: source_type
+          type: bpchar(1)
+          constraint:
+            nullable: false
+          description: "P: Pre-Deploy, S: Schema, V: Version, R: Re-Runnable, A: After-Migrate"
+      - column:
+          name: version
+          type: varchar(80)
+          constraint:
+            nullable: false
+      - column:
+          name: created_on
+          type: timestamp
+          defaultValue: CURRENT_TIMESTAMP
+          constraint:
+            nullable: false
+      - column:
+          name: checksum
+          type: varchar(80)
+      - column:
+          name: scheduled_on
+          type: timestamp
+      - column:
+          name: script_tag
+          type: varchar(80)
+      - column:
+          name: catalog
+          type: varchar(80)
+      - column:
+          name: executed_on
+          type: timestamptz
+      - column:
+          name: executed_by
+          type: varchar(80)
+      - column:
+          name: ok
+          type: bool
+          defaultValue: "false"
+          constraint:
+            nullable: false
+          description: Successful execution of the script
+      - column:
+          name: msg
+          type: varchar(250)
+      - column:
+          name: took_sec
+          type: int8
+          defaultValue: "0"
+          constraint:
+            nullable: false
+      - column:
+          name: times
+          type: int4
+          defaultValue: "1"
+          constraint:
+            nullable: false
+      - column:
+          name: size
+          type: int8
+          defaultValue: "0"
+          constraint:
+            nullable: false
+      owner: postgres
+- schemaName: test_schema
+  owner: postgres
+  tables:
+  - table:
+      tableName: test_table
+      description: Test table
+      columns:
+      - column:
+          name: id
+          type: serial
+          constraint:
+            primaryKey: true
+            nullable: false
+          description: Primary Key
+      - column:
+          name: test
+          type: varchar(250)
+      - column:
+          name: uuid
+          type: uuid
+          defaultValue: uuid_generate_v4()
+          constraint:
+            nullable: false
+          index:
+            name: test_table_uuid_key
+            unique: true
+      - column:
+          name: updated_at
+          type: timestamp
+      - column:
+          name: extra
+          type: varchar(80)
+          defaultValue: uuid_generate_v4()
+          constraint:
+            nullable: false
+      owner: postgres

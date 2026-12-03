@@ -1,0 +1,21 @@
+# PROJ-1
+# The declarative half. Its generated statements land in the dry run's SQL
+# file, so an edit here, and a change to the database it is generated against,
+# both move the bytes the double check compares. That is the half the gate can
+# see.
+database:
+  - schema:
+    schemaName: app
+    tables:
+      - table:
+          tableName: orders
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: customer
+                type: varchar(60)

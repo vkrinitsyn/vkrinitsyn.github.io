@@ -1,0 +1,7 @@
+-- 10-questions - back to nothing.
+DROP SCHEMA IF EXISTS ask CASCADE;
+DROP SCHEMA IF EXISTS shop CASCADE;
+DROP SEQUENCE IF EXISTS public.s2;
+DROP FUNCTION IF EXISTS public.f();
+DROP TYPE IF EXISTS public.ty;
+DROP TABLE IF EXISTS public.sge_history;

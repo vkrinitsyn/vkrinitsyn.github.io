@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" width="720" height="358"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The four branches that decide a data file's directory, in order</title>
+  <desc id="de">A decision ladder of four rungs, read top to bottom, the first branch that
+    holds deciding. One: snapshot_to names a directory, and that directory is used. Two:
+    snapshot_to names a file, and the directory of that file is used - the branch that
+    surprises people, since out slash snap dot yaml silently makes out slash the data
+    directory. Three: snapshot_to is unset and source_dir is used. Four: neither is set and
+    the current directory is used; the same rung holds the corner where snapshot_to names a
+    bare file with no slash in it, which also resolves to the current directory and drops the
+    name given. Two of the four are named by a unit test that sge's own e2e workflow
+    runs. Beside the ladder, struck through and outside it, the directory of the schema
+    file itself, which is never consulted.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .inb  { font-size: 11.5px; font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .mn   { font-size: 10.5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .dir  { font-size: 12px; font-weight: 650; fill: var(--accent);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .acc  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.75; }
+    .out  { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .num  { fill: var(--accent); }
+    .nmt  { fill: var(--onaccent); font-size: 11px; font-weight: 700; }
+    .fl   { fill: none; stroke: var(--ink3); stroke-width: 1.5; }
+    .strk { stroke: var(--warn); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+    .tag  { font-size: 9.5px; font-weight: 650; fill: var(--ok); letter-spacing: .04em; }
+    .warnt{ font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="36" y="26">WHAT A RELATIVE data_file IS RELATIVE TO - FIRST BRANCH THAT HOLDS WINS</text>
+  <path class="fl" d="M22 40 V306" marker-end="url(#ag)"/>
+
+  <!-- rung 1 -->
+  <rect class="pan" x="36" y="40" width="430" height="54"/>
+  <rect class="out" x="366" y="40" width="100" height="54"/>
+  <circle class="num" cx="52" cy="58" r="9"/>
+  <text class="nmt" x="52" y="62" text-anchor="middle">1</text>
+  <text class="inb" x="70" y="62">--snapshot_to names a directory</text>
+  <text class="mn"  x="70" y="82">--snapshot_to=out/</text>
+  <text class="dir" x="416" y="72" text-anchor="middle">out/</text>
+
+  <!-- rung 2 -->
+  <rect class="acc" x="36" y="102" width="430" height="66"/>
+  <rect class="out" x="366" y="102" width="100" height="66"/>
+  <circle class="num" cx="52" cy="120" r="9"/>
+  <text class="nmt" x="52" y="124" text-anchor="middle">2</text>
+  <text class="inb" x="70" y="124">--snapshot_to names a file: that file's directory</text>
+  <text class="mn"  x="70" y="144">--snapshot_to=out/snap.yaml</text>
+  <text class="warnt" x="70" y="161">and this is the branch that surprises people</text>
+  <text class="dir" x="416" y="132" text-anchor="middle">out/</text>
+  <text class="tag" x="416" y="150" text-anchor="middle">TESTED</text>
+
+  <!-- rung 3 -->
+  <rect class="pan" x="36" y="176" width="430" height="54"/>
+  <rect class="out" x="366" y="176" width="100" height="54"/>
+  <circle class="num" cx="52" cy="194" r="9"/>
+  <text class="nmt" x="52" y="198" text-anchor="middle">3</text>
+  <text class="inb" x="70" y="198">--snapshot_to unset: --source_dir</text>
+  <text class="mn"  x="70" y="218">--source_dir=/scripts/</text>
+  <text class="dir" x="416" y="208" text-anchor="middle">/scripts/</text>
+
+  <!-- rung 4 -->
+  <rect class="pan" x="36" y="238" width="430" height="66"/>
+  <rect class="out" x="366" y="238" width="100" height="66"/>
+  <circle class="num" cx="52" cy="256" r="9"/>
+  <text class="nmt" x="52" y="260" text-anchor="middle">4</text>
+  <text class="inb" x="70" y="260">neither set</text>
+  <text class="mn"  x="70" y="280">--snapshot_to=snap.yaml</text>
+  <text class="warnt" x="70" y="296">no slash in it, so the name given is dropped</text>
+  <text class="dir" x="416" y="268" text-anchor="middle">./</text>
+  <text class="tag" x="416" y="286" text-anchor="middle">TESTED</text>
+
+  <!-- never consulted -->
+  <text class="hd" x="488" y="26">NEVER CONSULTED</text>
+  <rect class="pan" x="488" y="40" width="218" height="54"/>
+  <text class="mn"   x="500" y="62">the schema file's own</text>
+  <text class="mn"   x="500" y="80">directory</text>
+  <path class="strk" d="M496 70 L698 46"/>
+  <text class="note" x="488" y="116">Move a schema file into src/ and</text>
+  <text class="note" x="488" y="130">leave its CSVs where they were:</text>
+  <text class="note" x="488" y="144">the load fails, and nothing in the</text>
+  <text class="note" x="488" y="158">YAML has changed.</text>
+  <text class="note" x="488" y="186">The help documents branches 1</text>
+  <text class="note" x="488" y="200">and 3. Branch 2 is documented</text>
+  <text class="note" x="488" y="214">nowhere.</text>
+
+  <text class="note" x="36" y="328">TESTED: named by the unit test on the configuration, in e2e run 46928947673.</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Five declaration keys against a column being created and against one that already exists</title>
+  <desc id="de">Five rows, each one declaration, read across two tracks. Against a column being
+    created every one is honoured: a default goes into the column definition, NOT NULL goes in,
+    a column comment goes in at table creation, an sql suffix is appended, and a composite primary
+    key is expressed in the CREATE TABLE. Against a column that already exists the first four
+    produce nothing at all, and the fifth is not silence but a refusal under the default options,
+    with chapter 05 holding the case and with_index_drop the option that would make it a drop and
+    re-add. A sixth row below the rule is the exception in the other direction: the table's own
+    comment is written on both tracks, whenever anything about the table changed. At the foot, the
+    one function that assembles a column definition, drawn once, with its two call sites - the
+    CREATE TABLE branch and the ADD COLUMN branch - and an empty dashed slot for the third call
+    site that does not exist.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .dec  { font-size: 10.5px; font-weight: 600; }
+    .in   { font-size: 9.5px; font-weight: 600; }
+    .nil  { font-size: 9.5px; fill: var(--ink3); font-weight: 600; }
+    .warnt{ font-size: 9.5px; font-weight: 650; fill: var(--warn); }
+    .lab  { font-size: 10.5px; font-weight: 650; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .box  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .frk  { fill: var(--accentbg); stroke: var(--accent2); stroke-width: 1.2; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.2; }
+    .nilb { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .gap  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 3; }
+    .ln   { stroke: var(--ink2); stroke-width: 1.4; fill: none; }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="14"  y="22">THE DECLARATION</text>
+  <text class="hd" x="236" y="22">AGAINST A COLUMN BEING CREATED</text>
+  <text class="hd" x="450" y="22">AGAINST ONE THAT ALREADY EXISTS</text>
+  <path class="sp" d="M14 28 H222 M236 28 H436 M450 28 H706"/>
+
+  <text class="mono dec" x="14" y="56">defaultValue changed</text>
+  <rect class="frk"  x="236" y="38" width="200" height="26"/>
+  <text class="in"   x="246" y="56">set in the column definition</text>
+  <rect class="nilb" x="450" y="38" width="256" height="26"/>
+  <text class="nil"  x="460" y="56">nothing</text>
+
+  <text class="mono dec" x="14" y="92">nullable: false</text>
+  <rect class="frk"  x="236" y="74" width="200" height="26"/>
+  <text class="in"   x="246" y="92">NOT NULL in the definition</text>
+  <rect class="nilb" x="450" y="74" width="256" height="26"/>
+  <text class="nil"  x="460" y="92">nothing - NOT NULL is never added</text>
+
+  <text class="dec" x="14" y="128">a column <tspan class="mono">description</tspan></text>
+  <rect class="frk"  x="236" y="110" width="200" height="26"/>
+  <text class="in"   x="246" y="128">COMMENT at table creation</text>
+  <rect class="nilb" x="450" y="110" width="256" height="26"/>
+  <text class="nil"  x="460" y="128">nothing</text>
+
+  <text class="dec" x="14" y="164">a changed <tspan class="mono">sql</tspan> suffix</text>
+  <rect class="frk"  x="236" y="146" width="200" height="26"/>
+  <text class="in"   x="246" y="164">appended to the definition</text>
+  <rect class="nilb" x="450" y="146" width="256" height="26"/>
+  <text class="nil"  x="460" y="164">nothing - nor does constraint</text>
+
+  <text class="dec" x="14" y="200">a composite primary key</text>
+  <rect class="frk"  x="236" y="182" width="200" height="26"/>
+  <text class="in"   x="246" y="200">inside the CREATE TABLE</text>
+  <rect class="bad"  x="450" y="182" width="256" height="26"/>
+  <text class="warnt" x="460" y="200">refused under the default options</text>
+
+  <text class="note" x="14" y="226">The fifth is a refusal, not silence: chapter 05 has the case, and with_index_drop would make</text>
+  <text class="note" x="14" y="240">it a drop and re-add of the index - an option no sge config file can reach (derived).</text>
+
+  <path class="sp" d="M14 254 H706"/>
+
+  <text class="dec" x="14" y="284">the table's own comment</text>
+  <rect class="frk"  x="236" y="266" width="200" height="26"/>
+  <text class="in"   x="246" y="284">written</text>
+  <rect class="frk"  x="450" y="266" width="256" height="26"/>
+  <text class="in"   x="460" y="284">written, whenever the table changed</text>
+  <text class="note" x="14" y="306">the one exception in the other direction - honoured on both tracks</text>
+
+  <text class="hd" x="14" y="332">ONE FUNCTION ASSEMBLES A COLUMN DEFINITION</text>
+  <path class="sp" d="M14 338 H706"/>
+
+  <rect class="box" x="14" y="350" width="196" height="46"/>
+  <text class="mono lab" x="24" y="370">PgColumnDfn::def</text>
+  <text class="note" x="24" y="386">one place, in loader.rs</text>
+
+  <path class="ln" d="M266 363 H216"/><path class="ln" d="M222 358 l-6 5 l6 5"/>
+  <path class="ln" d="M266 397 H240 V368 H216"/><path class="ln" d="M222 363 l-6 5 l6 5"/>
+
+  <rect class="box" x="266" y="350" width="240" height="26"/>
+  <text class="in"  x="276" y="368">the CREATE TABLE branch</text>
+  <rect class="box" x="266" y="384" width="240" height="26"/>
+  <text class="in"  x="276" y="402">the ADD COLUMN branch</text>
+  <rect class="gap" x="266" y="418" width="240" height="26"/>
+
+  <text class="note" x="514" y="368">both inside</text>
+  <text class="mono note" x="514" y="382">Table::deploy_plan_pg</text>
+  <text class="note" x="514" y="430">no third call site: the</text>
+  <text class="note" x="514" y="444">existing-column branch</text>
+
+  <text class="note" x="14" y="462">Shipped, every row. The existing-column branch compares the type and drops NOT NULL one way only, never adds it.</text>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The signatures cover the tool, not the scripts the tool applies</title>
+  <desc id="de">Two halves with a gap between them. On the left, the distribution: the sge package
+    and the static tarball, carrying three seals - the apt repository's key, a .sha256 beside the
+    tarball, and a detached .sig - under a label saying these authenticate the tool. On the right,
+    the subject of this chapter: a script archive with its md5 tag and no seal at all, under one
+    line saying an md5 is a tag against accident and corruption rather than a trust boundary.
+    Below the right half, greyed out and marked as not built, the two designs: a content-addressed
+    archive store - an ordered manifest of versions with their checksums, blobs addressed by those
+    checksums, the archive identified by its manifest's digest - and beside it an object-store
+    source, drawn as nothing more than a fetch placed in front of the existing zip path. A note
+    records that the components a signature would need, node keys and zone signatures, already
+    exist, which is why this is a design rather than new work.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .hdg  { font-size: 10px; fill: var(--ink3); font-weight: 650; letter-spacing: .08em; }
+    .ttl  { font-size: 12px; font-weight: 650; }
+    .ttlg { font-size: 12px; font-weight: 650; fill: var(--ink3); }
+    .lbl  { font-size: 10.5px; fill: var(--ink2); }
+    .lblg { font-size: 10.5px; fill: var(--ink3); }
+    .seal { font-size: 9.5px; font-weight: 650; fill: var(--ok); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .okt  { font-size: 10.5px; fill: var(--ok); font-weight: 650; }
+    .warnt{ font-size: 10.5px; fill: var(--warn); font-weight: 650; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .okb  { fill: var(--panel); stroke: var(--ok); stroke-width: 1.6; }
+    .sealb{ fill: none; stroke: var(--ok); stroke-width: 1.3; }
+    .nosb { fill: none; stroke: var(--warn); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.4; }
+    .grey { fill: none; stroke: var(--ink3); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .gap  { stroke: var(--rule); stroke-width: 1; fill: none; stroke-dasharray: 2 4; }
+    .arr  { stroke: var(--ink3); stroke-width: 1.2; fill: none; }
+    .nos  { stroke: var(--warn); stroke-width: 1.6; fill: none; }
+  </style>
+  <defs>
+    <marker id="e1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <path class="gap" d="M360 14 V170"/>
+
+  <text class="hd" x="14" y="20">WHAT IS SIGNED: THE TOOL'S OWN DISTRIBUTION</text>
+
+  <rect class="okb" x="14" y="30" width="150" height="54" rx="4"/>
+  <text class="ttl" x="26" y="50">the sge package</text>
+  <text class="lbl" x="26" y="66">apt and rpm</text>
+  <text class="lbl" x="26" y="78">from the repository</text>
+
+  <rect class="okb" x="180" y="30" width="150" height="54" rx="4"/>
+  <text class="ttl" x="192" y="50">the static tarball</text>
+  <text class="lbl" x="192" y="66">one binary,</text>
+  <text class="lbl" x="192" y="78">downloaded</text>
+
+  <rect class="sealb" x="14"  y="98" width="100" height="24" rx="12"/>
+  <rect class="sealb" x="122" y="98" width="100" height="24" rx="12"/>
+  <rect class="sealb" x="230" y="98" width="100" height="24" rx="12"/>
+  <text class="seal" x="64"  y="114" text-anchor="middle">apt key</text>
+  <text class="seal mono" x="172" y="114" text-anchor="middle">.sha256</text>
+  <text class="seal mono" x="280" y="114" text-anchor="middle">detached .sig</text>
+
+  <path class="arr" d="M64 94 V88 M172 94 V88 M280 94 V88"/>
+  <text class="okt" x="14" y="142">These authenticate the tool.</text>
+  <text class="lbl" x="14" y="158">They say nothing about what the tool applies.</text>
+
+  <text class="hd" x="378" y="20">WHAT THIS CHAPTER IS ABOUT: THE SCRIPTS</text>
+
+  <rect class="wbx" x="378" y="30" width="200" height="54" rx="4"/>
+  <text class="ttl" x="390" y="50">a script archive</text>
+  <text class="lbl mono" x="390" y="68">zip:rel.zip@9c1f4a0b7d32</text>
+  <text class="lbl" x="390" y="80">its md5, and nothing else</text>
+
+  <rect class="nosb" x="594" y="44" width="112" height="26" rx="13"/>
+  <text class="warnt" x="650" y="61" text-anchor="middle">no seal</text>
+  <path class="nos" d="M600 68 L700 46"/>
+
+  <text class="warnt" x="378" y="110">An md5 is a tag against accident and corruption,</text>
+  <text class="warnt" x="378" y="126">not a trust boundary.</text>
+  <text class="lbl" x="378" y="146">Nothing signs a script archive: not the roll, not the</text>
+  <text class="lbl" x="378" y="158">zip path, not the cluster worker.</text>
+
+  <path class="gap" d="M14 178 H706"/>
+  <text class="hdg" x="14" y="198">DESIGNED, NOT BUILT - NOTHING BELOW THIS LINE EXISTS</text>
+
+  <rect class="grey" x="14" y="208" width="346" height="158" rx="4"/>
+  <text class="ttlg" x="26" y="228">a content-addressed archive store</text>
+
+  <rect class="grey" x="26" y="238" width="152" height="52" rx="3"/>
+  <text class="lblg" x="36" y="256">an ordered manifest</text>
+  <text class="lblg" x="36" y="270">of versions, each with</text>
+  <text class="lblg" x="36" y="284">its checksum</text>
+
+  <rect class="grey" x="196" y="238" width="152" height="52" rx="3"/>
+  <text class="lblg" x="206" y="256">blobs, addressed by</text>
+  <text class="lblg" x="206" y="270">those checksums</text>
+
+  <path class="arr" d="M178 264 H190" marker-end="url(#e1)"/>
+
+  <rect class="grey" x="26" y="296" width="322" height="34" rx="3"/>
+  <text class="lblg" x="36" y="311">the archive identified by its manifest's digest</text>
+  <text class="lblg" x="36" y="325">- what a signature would sign</text>
+
+  <text class="note" x="26" y="346">Node keys and zone signatures already exist, so signing a</text>
+  <text class="note" x="26" y="359">manifest digest would be available rather than new work.</text>
+
+  <rect class="grey" x="378" y="208" width="328" height="158" rx="4"/>
+  <text class="ttlg" x="390" y="228">an object-store source</text>
+
+  <rect class="grey" x="390" y="238" width="112" height="52" rx="3"/>
+  <text class="lblg mono" x="400" y="256">s3:// or</text>
+  <text class="lblg mono" x="400" y="270">https://</text>
+  <text class="lblg" x="400" y="284">a fetch, no more</text>
+
+  <rect class="pan" x="534" y="238" width="160" height="52" rx="3"/>
+  <text class="lbl" x="544" y="256">the existing zip path,</text>
+  <text class="lbl" x="544" y="270">which is shipped: claim,</text>
+  <text class="lbl" x="544" y="284">pid file, unpacking checks</text>
+
+  <path class="arr" d="M502 258 H528" marker-end="url(#e1)"/>
+
+  <text class="note" x="390" y="312">The tool's documentation and the module that would carry</text>
+  <text class="note" x="390" y="326">it end the same way: nothing of that is built yet.</text>
+  <text class="note" x="390" y="344">The analysis proposing the store is headed "Analysis only".</text>
+  <text class="note" x="390" y="358">Chapter 17 carries the object source as a row of its own.</text>
+
+  <text class="note" x="14" y="378">Nothing in this drawing below the dashed line is shipped. The three seals above it</text>
+  <text class="note" x="14" y="392">are, and they cover the tool alone.</text>
+</svg>

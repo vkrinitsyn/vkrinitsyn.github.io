@@ -1,0 +1,119 @@
+# 06-sql-slots - the second half of the chapter's claim, which costs one file.
+#
+# Every WRITE-ONCE slot of S1_0__slots.yaml is changed here, and nothing else
+# is. The table already exists by the time this file is read, so the migration
+# should do nothing about any of them:
+#
+#   - a `sql` suffix is used only when its object is CREATED
+#   - adding or changing `sql` or `constraint` on a column or table the
+#     database already has produces no ALTER TABLE, a foreign key being the
+#     one exception and even there not its `sql`
+#
+# Both are the repository's own restriction notices (sge/README.md, "Schema/
+# Table deploy by definition restriction notice"), which is why they are
+# **shipped** rather than derived.
+#
+# So custom SQL is write-once and undiffable: there is no state to compare, and
+# therefore no drift to detect. A snapshot does not help either - it writes
+# column names, types and the primary key, and not NOT NULL, foreign keys,
+# check constraints or special SQL (sge/README.md, "Schema snapshot restriction
+# notice"). That is chapter 09's.
+#
+# What a reader should NOT conclude is that the changes are refused. They are
+# not refused, not reported and not applied, and the plan for this file is the
+# thing to read.
+#
+# DELIBERATELY NOT CHANGED here: the trigger and the index. Both ARE compared
+# against the database, and a changed one is a numbered refusal - SG-E046 for a
+# trigger, SG-E063 for an index - which is chapter 2.04's subject and
+# ex/p2/04-refusals/, not this chapter's. Changing them would hide the finding
+# behind a refusal on the first difference.
+
+database:
+  - schema:
+    schemaName: slots
+    owner: postgres
+    tables:
+
+      - table:
+          tableName: dept
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+
+      - table:
+          tableName: slotted
+          description: a table with every custom-SQL slot filled
+
+          # was: CHECK (amount >= 0)
+          constraint: CHECK (amount >= 100)
+
+          # was: tablespace pg_default
+          sql: with (fillfactor = 60)
+
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+                description: Primary Key
+
+            - column:
+                name: uuid
+                type: UUID
+                defaultValue: uuid_generate_v4()
+                constraint:
+                  nullable: false
+                # was: UNIQUE - and the unique constraint PostgreSQL made from
+                # it on create is not dropped, because nothing compares this
+                # field at all. The declaration now says the column is not
+                # unique and the database says it is.
+                sql: ""
+
+            - column:
+                name: amount
+                type: "numeric(12,2)"
+                # was: CHECK (amount < 1000000). The CHECK of the old value is
+                # still on the table and the new number reaches nothing.
+                sql: CHECK (amount < 10)
+
+            - column:
+                name: dept_id
+                type: integer
+                constraint:
+                  foreignKey:
+                    references: slots.dept
+                    # was: on delete restrict on update cascade. A foreign key
+                    # is the one object a later file can still add - but not
+                    # its `sql`, and this one already exists.
+                    sql: on delete cascade
+
+            - column:
+                name: label
+                type: varchar(80)
+                index:
+                  name: slotted_label_idx
+                  using: btree
+                  order: desc
+                  nulls: last
+                  collate: '"C"'
+
+            - column:
+                name: updated_at
+                type: timestamp
+
+          triggers:
+            - trigger:
+                name: tr_slotted_updated_at
+                event: before update
+                when: for each row
+                proc: set_updated_at()
+
+          grant:
+            - select: reader

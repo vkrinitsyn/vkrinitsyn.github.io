@@ -1,0 +1,28 @@
+# Something for the migrate to record. This is the product's own logdb example
+# schema (sge/examples/logdb/S1_2__schema.yaml) with the owner left to the
+# connecting user: two tables, one referencing the other.
+database:
+  - schemaName: test_schema
+    tables:
+      - table:
+          tableName: test_table
+          columns:
+            - column:
+                name: tr
+                type: int
+                constraint:
+                  foreignKey:
+                    references: test_ref_table
+
+      - table:
+          tableName: test_ref_table
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+            - column:
+                name: test
+                type: varchar(20)

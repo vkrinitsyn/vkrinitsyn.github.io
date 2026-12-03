@@ -1,0 +1,27 @@
+# The first of the three schemas of schema_guard/tests/mysql_samples.rs's
+# a_change_is_made_in_place_and_a_refusal_runs_nothing, lifted from the test's own text
+# with one line added: `source: mysql.8.0`.
+#
+# The line is needed because the test hands this YAML straight to mysql::migrate, while
+# sge-mysql goes through xdb::for_target first - and a schema with no `source` is
+# PostgreSQL's, so `int auto_increment` would be refused by the postgres-mysql mapping as
+# a type no rule names. Saying the vendor is what makes a same-vendor apply.
+source: mysql.8.0
+database:
+  - schemaName: sg_change
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int auto_increment
+                constraint:
+                  primaryKey: true
+            - column:
+                name: name
+                type: varchar(20)
+            - column:
+                name: active
+                type: tinyint(1)
+                defaultValue: "1"

@@ -1,0 +1,26 @@
+# SG-E046 - a changed trigger, with_trigger_drop and without_failfast off.
+#
+# t_trg exists on rf.t as BEFORE UPDATE FOR EACH ROW. This file names the same
+# trigger with a different event, so the comparison finds it present and
+# different. A trigger named here and absent from the database would be a
+# create and no refusal; a trigger in the database and absent here is not
+# looked at, because the loop walks the declared triggers.
+database:
+  - schema:
+    schemaName: rf
+    tables:
+      - table:
+          tableName: t
+          columns:
+            - column:
+                name: id
+                type: int
+                constraint:
+                  primaryKey: true
+                  nullable: false
+          triggers:
+            - trigger:
+                name: t_trg
+                event: before insert
+                when: for each row
+                proc: rf.touch()

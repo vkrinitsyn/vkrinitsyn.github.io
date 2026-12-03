@@ -1,0 +1,84 @@
+Excerpt, quoted verbatim from a log the repository already holds.
+
+  source : yt-cluster-tests/nightly/logs/20261201-040103/deps.log
+  lines  : 918, then 1211 to 1215, then 1217 to 1267
+  run    : nightly 20261201-040103, started 2026-12-01T04:01:03Z
+  record : nightly/results.yaml, entry "20261201-040103" -
+           deps: {passed: 770, failed: 1, minutes: 4, result: fail}
+           totals: {passed: 9474, failed: 1}; result: fail; published: null
+           note: "not published: a suite failed"
+
+NOTHING BELOW WAS RUN FOR THIS BOOK. It is the nightly's own record of the night
+the cluster's suite ran a changed generator's unit tests and one of them failed.
+Two stretches are elided and marked: the compiler warnings after line 918, and
+the banner art the failing assertion printed, which is decoration and 14 lines
+long. Everything else is byte for byte.
+
+----------------------------------------------------------------- line 918 ----
+== sge: cargo test --workspace --lib --bins
+
+  [... compiler warnings and the library's 150 test lines, lines 919 to 1210 ...]
+
+------------------------------------------------------------ lines 1211-1215 --
+test tests::on_a_cluster_a_scripts_row_is_committed_as_it_ends ... ok
+
+test result: ok. 150 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.60s
+
+------------------------------------------------------------ lines 1217-1238 --
+     Running unittests src/main.rs (target/debug/build/schema_guard/ba2ff5a8a8615481/out/sge-ba2ff5a8a8615481)
+
+running 10 tests
+test tests::an_unknown_key_in_the_definition_is_an_error ... ok
+test tests::a_definition_that_does_not_read_is_an_error ... ok
+Dec 01 05:53:03.382 INFO [rollout] backward compatible
+test tests::banner_shows_the_product_the_logo_and_the_slogan ... FAILED
+test tests::diff_compares_two_snapshot_files ... ok
+test tests::lazy_test ... ok
+test tests::each_command_runs_and_an_unknown_one_is_named ... ok
+test tests::the_command_line_gives_what_was_set_not_the_defaults ... ok
+test tests::config_test ... ok
+test tests::the_exit_code_says_how_the_run_ended ... ok
+test tests::every_command_line_is_the_english_one_translated ... ok
+
+failures:
+
+---- tests::banner_shows_the_product_the_logo_and_the_slogan stdout ----
+
+thread 'tests::banner_shows_the_product_the_logo_and_the_slogan' (1158387) panicked at src/main.rs:238:9:
+assertion `left == right` failed: Schema Guard Enterprise 2.6.0
+Powered by DBinvent:
+
+  [... the banner art the assertion printed, lines 1239 to 1252 ...]
+
+------------------------------------------------------------ lines 1253-1267 --
+  left: "Powered by DBinvent:"
+ right: "Powered by"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::banner_shows_the_product_the_logo_and_the_slogan
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `--bin sge`
+error: 1 target failed:
+    `--bin sge`
+-------------------------------------------------------------------------------
+
+What to read out of it, and nothing more:
+
+1. The gate is per suite. One failed assertion in the binary of a tool the
+   cluster takes from crates.io made the suite fail, the run fail, and the
+   publish not happen. The library's 150 tests all passed in the same run.
+2. What ran was `--lib --bins`. The generator's integration tests, each of which
+   starts a throwaway PostgreSQL of its own, are not in this suite by design
+   (nightly.sh line 646, with the reason: an integration test writes beside the
+   project). They run in sge's own CI instead.
+3. The failing assertion is about a printed string, not about schema. That is
+   the point worth keeping: a cosmetic test and a correctness test have the same
+   weight at a per-suite gate.
+4. `sge` is on the watch list because the cluster builds its crate from
+   crates.io, and the suite ran it because its code changed that night. On a
+   night when it has not changed, the suite reports that there was nothing to
+   test (nightly.sh line 653).

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="720" height="312"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Four prefixes against one question: what an edit means after the file has run</title>
+  <desc id="de">A table of four rows and three columns. The rows are the four script prefixes in one
+    directory: P, the pre-deploy script; V, the versioned script; R, the repeatable script; S, the
+    schema declaration. The columns are the file unchanged, the file edited with the checksum check
+    on, which is the default, and the file edited with it off. Only three outcomes appear in the
+    cells. P and V share the same row shape: passed over when unchanged, refused with SGE-E305 when
+    edited under the check, and passed over again when the check is off - so turning the check off
+    makes the edit legal and still leaves it without effect. An edited R simply runs, because the
+    edit is its deployment. The S row runs in every cell, the unchanged one included, because no
+    history gate stands in front of a declaration. Under the table a band states the review
+    consequence: one commit can hold three one-file diffs that look alike and mean three different
+    things.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .lab  { font-size: 11.5px; font-weight: 650; }
+    .sub  { font-size: 9px; fill: var(--ink2); }
+    .out  { font-size: 11px; font-weight: 650; }
+    .outw { font-size: 11px; font-weight: 650; fill: var(--warn); }
+    .outa { font-size: 11px; font-weight: 650; fill: var(--accent); }
+    .cs   { font-size: 9px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .skip { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ref  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .run  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .mk   { stroke-width: 2; }
+    .band { fill: var(--rest); }
+    .sp   { stroke: var(--rule); stroke-width: 1; fill: none; }
+  </style>
+
+  <text class="hd" x="162" y="22">THE FILE UNCHANGED</text>
+  <text class="hd" x="348" y="22">EDITED, --checksum=yes</text>
+  <text class="hd" x="534" y="22">EDITED, --checksum=no</text>
+  <path class="sp" d="M156 28 V188"/>
+
+  <text class="lab mono" x="14" y="50">P</text>
+  <text class="lab"      x="30" y="50">pre-deploy</text>
+  <text class="sub"      x="14" y="62">runs before the schema files</text>
+  <rect class="skip" x="162" y="34" width="178" height="34"/>
+  <text class="out" x="172" y="49">passed over</text>
+  <text class="cs"  x="172" y="62">the checksum matches</text>
+  <rect class="ref" x="348" y="34" width="178" height="34"/>
+  <text class="outw" x="358" y="49">refused</text>
+  <text class="cs"   x="358" y="62">SGE-E305, the migration fails</text>
+  <rect class="skip" x="534" y="34" width="178" height="34"/>
+  <text class="out" x="544" y="49">passed over</text>
+  <text class="cs"  x="544" y="62">not run again</text>
+
+  <text class="lab mono" x="14" y="90">V</text>
+  <text class="lab"      x="30" y="90">versioned</text>
+  <text class="sub"      x="14" y="102">run once, then immutable</text>
+  <rect class="skip" x="162" y="74" width="178" height="34"/>
+  <text class="out" x="172" y="89">passed over</text>
+  <text class="cs"  x="172" y="102">the checksum matches</text>
+  <rect class="ref" x="348" y="74" width="178" height="34"/>
+  <text class="outw" x="358" y="89">refused</text>
+  <text class="cs"   x="358" y="102">SGE-E305, the migration fails</text>
+  <rect class="skip mk" x="534" y="74" width="178" height="34" stroke="var(--warn)"/>
+  <text class="outw" x="544" y="89">passed over</text>
+  <text class="cs"   x="544" y="102">legal now, and still not effective</text>
+
+  <text class="lab mono" x="14" y="130">R</text>
+  <text class="lab"      x="30" y="130">repeatable</text>
+  <text class="sub"      x="14" y="142">runs again when it changes</text>
+  <rect class="skip" x="162" y="114" width="178" height="34"/>
+  <text class="out" x="172" y="129">passed over</text>
+  <text class="cs"  x="172" y="142">the checksum matches</text>
+  <rect class="run" x="348" y="114" width="178" height="34"/>
+  <text class="outa" x="358" y="129">runs</text>
+  <text class="cs"   x="358" y="142">the edit is the deployment</text>
+  <rect class="run" x="534" y="114" width="178" height="34"/>
+  <text class="outa" x="544" y="129">runs</text>
+  <text class="cs"   x="544" y="142">the flag does not reach it</text>
+
+  <text class="lab mono" x="14" y="170">S</text>
+  <text class="lab"      x="30" y="170">declaration</text>
+  <text class="sub"      x="14" y="182">compared with the database</text>
+  <rect class="run mk" x="162" y="154" width="178" height="34" stroke="var(--accent)"/>
+  <text class="outa" x="172" y="169">runs</text>
+  <text class="cs"   x="172" y="182">no history gate in front of it</text>
+  <rect class="run" x="348" y="154" width="178" height="34"/>
+  <text class="outa" x="358" y="169">runs</text>
+  <text class="cs"   x="358" y="182">the edit is how it is used</text>
+  <rect class="run" x="534" y="154" width="178" height="34"/>
+  <text class="outa" x="544" y="169">runs</text>
+  <text class="cs"   x="544" y="182">the flag does not reach it</text>
+
+  <rect class="band" x="14" y="200" width="698" height="44"/>
+  <text class="out" x="24" y="219">A reviewer reads three kinds of one-file diff in one commit: a changed V is a mistake unless the check is off,</text>
+  <text class="out" x="24" y="235">a changed R is a deployment, and a changed S is a request whose effect depends on the database it meets.</text>
+
+  <text class="note" x="14" y="266">All four contracts are shipped; the V row's three outcomes are tested by one unit test in sge/src/dbm_log.rs that needs no database.</text>
+  <text class="note" x="14" y="282">--checksum=yes is the default; turning it off stops the refusal and does not re-run the file, so the edit never reaches the database.</text>
+  <text class="note" x="14" y="298">Only P and V are gated by a checksum at all. An R compares to re-run, and an S file is never looked up in the history.</text>
+</svg>

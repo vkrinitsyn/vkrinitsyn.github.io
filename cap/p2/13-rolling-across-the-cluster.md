@@ -84,6 +84,16 @@ What this is not is replication of DDL, which is chapter 01's argument; where
 the scripts come from is chapter 10's, and all this chapter needs from it is
 that the same scripts reach every node and each node's row records which.
 
+<figure>
+<img src="/cap/img/p2-13-one-row-every-node.svg" alt="one insert on one node reaching every node, each running its own deploy against its own database">
+<figcaption><b>Figure 2.13.1.</b>
+One row on any node starts it: the trigger wakes that node's service, its
+cluster worker tells the next node over gRPC, and each node's local worker runs
+an ordinary deploy against its own database and writes its own history row. No
+node reads another's rows, and no node holds another's credentials.
+</figcaption>
+</figure>
+
 ## The origin applies first, the leader last
 
 The origin always applies first, then the followers, and the leader last. The
@@ -103,6 +113,16 @@ That is the mechanism chapter 01 argues from: a roll is a row on any node, one
 ordinary `sge` deploy per node against its own database, each node keeping its
 own history rows, no node reading another's rows or holding another's
 credentials, and the order origin, followers, leader.
+
+<figure>
+<img src="/cap/img/p2-13-origin-first-leader-last.svg" alt="two timelines of executed_on timestamps with the origin earliest and the leader latest, and a second case where the origin is the leader">
+<figcaption><b>Figure 2.13.2.</b>
+The order as the rows record it. Two assertions, not one: the origin's timestamp
+is at or before every other node's, and every node's is at or before the
+leader's. Below, the same rule when the origin is the leader - the roll starts
+there, and the reason for the ordering does not apply.
+</figcaption>
+</figure>
 
 ## One row per node, and no node reads another's
 
@@ -192,6 +212,16 @@ abandon, and the 15 s in which a leader takes either up - is chapter 14's.
 
 *Example: `ex/p2/13-halt-written/`.*
 
+<figure>
+<img src="/cap/img/p2-13-halt-on-every-node.svg" alt="a halt recorded in three places, with the failed node switched off and the halt still standing">
+<figcaption><b>Figure 2.13.3.</b>
+A halt is a row, not a fact in one memory. The failed node's own row carries the
+reason, the request row and a row on every other node carry the halt, and the
+leader has no row for the version at all. Switch the failed node off and nothing
+moves on: that duplication is what the drawing is for.
+</figcaption>
+</figure>
+
 ## A worker that dies, and what keeps a script from running twice
 
 The leader enters a roll in one place only: when the cluster worker's own node
@@ -253,6 +283,17 @@ while an unnamed one is asserted at least 9 s apart. Those are tolerances
 chosen to tell "together" from "in turn".
 
 *Example: `ex/p2/13-all-at-once/`.*
+
+<figure>
+<img src="/cap/img/p2-13-serial-vs-all-at-once.svg" alt="the two modes on one unscaled axis, with what each gives up marked">
+<figcaption><b>Figure 2.13.4.</b>
+Serial against all at once, with no scale because none is published. In turn,
+one node is locked at a time and a failure halts with a known prefix of the
+order; together, the window is shorter, every node holds its DDL locks at once,
+and a failure stops nothing - so the shorter window is bought with both of the
+reasons the serial roll was chosen.
+</figcaption>
+</figure>
 
 ## What a roll row is refused for
 
@@ -320,6 +361,16 @@ that rule, chapter 11 the plan and the approval before step 1.
 
 *Example: `ex/p2/13-notify/`.*
 
+<figure>
+<img src="/cap/img/p2-13-ci-waits.svg" alt="the three-step release contract with its two waiting paths and the case that sends no message">
+<figcaption><b>Figure 2.13.5.</b>
+The contract a CI is written to. Add the row before the app, wait - on the
+bridge's call or by polling the row you wrote - then deploy, and a failure stops
+the release. Delivery is at least once and the queue is memory only, so the rows
+are the record and the message is only the prompt.
+</figcaption>
+</figure>
+
 ## The schema gate while the schema is mixed
 
 For the length of a roll the cluster's consistency machinery does one useful
@@ -334,57 +385,46 @@ the other way round, the nodes not yet migrated holding the table out of
 comparison until the roll is done - **tested** by `32_schema_change.sh`. The
 gate itself is chapter 14's.
 
-## Where the argument fails
+## Design: a roll that judges its change first
 
-Seven places, here rather than in a later chapter: a reader who recognises
-their own cluster in one of them should know it before writing the row.
+The cluster's half of the rollout is **design**. Before any node but a trial runs
+a roll, the leader judges the change for backward compatibility, from a diff
+found one of three ways: the roll's own `rollout-<version>.yaml` among its
+scripts, written by a CI's `sge diff` on staging; the one kept from that roll's
+last verdict; or a trial on a follower paused as a spare, which runs the
+migration alone and has its snapshots before and after diffed. The leader will
+not pause a trial that would leave fewer participants than `min_cluster_size`.
 
-**A roll is not ordered against in-flight DML.** The design analysis the worker
-is a subset of calls this the real correctness problem, and the integration does
-not address it. The instruction that follows is blunt: do not roll a schema
-change through a cluster under heavy write load on the tables the migration
-touches. Chapter 01 argues it, chapter 17 has the status.
+A compatible roll goes as before, in turn or all at once. An incompatible one is
+refused on the operator's row with what is not compatible (YT-E1953), unless the
+operator forces it with `yt:roll force`; a forced roll goes all at once, with
+writes to the tables it changes refused meanwhile (YT-E1950). A roll with no diff
+and no follower to try it on is refused (YT-E1954), or forced.
+
+While the roll runs, a rollout gate held by every node, the cluster setting
+`sge_rollout`, refuses a write that sets a column the roll adds to anything but
+its constant default (YT-E1951), and on a node without the column yet applies a
+row holding that default without it. So a write on a migrated node that leaves
+the new column alone commits on every node, where without the gate the first node
+with a new column fails every write naming it until the roll is done. The gate
+closes when the roll is on every node. Chapter 17 lists what it does not judge.
+
+## What this chapter cannot settle
+
+Two limits, and the first bounds everything above it. **A roll is not ordered
+against in-flight DML.** The design analysis the worker is a subset of calls
+that the real correctness problem, and the roll described here does not order a
+migration against the writes running during it. The instruction that follows is
+blunt: do not roll a schema change through a cluster under heavy write load on
+the tables the migration touches. Chapter 01 argues it, chapter 17 has the
+status.
 
 **What a roll costs is unknown.** No source publishes a per-node duration, a
 node-to-node handoff interval, or how either scales with node count. The
 tolerances above are the nightly's own, against `pg_sleep` scripts, and tell one
-mode from another rather than pricing a migration. That fixture is also the only
-end-to-end evidence: no log of a roll on a production-sized cluster exists.
-
-**Nothing watches the interface.** There is no HTTP way in, which the subsystem
-lists among what it has **not built**, and no dashboard or alert either: the
-topology suite's OpenTelemetry check exports no `sge` metric, and the alerting
-work that would add one puts `sge` outside the single sink that exists today, as
-the fourth item of its own order of work - and that work is itself a design with
-nothing built. An operator who polls nothing learns of a halt from the bridge,
-or not at all.
-
-**No archives, no deltas, no promotion.** The deeper integration designs them
-and none exists; a roll carrying a script archive is not that. The in-process
-`mutate()` RPC was declared, never implemented, and removed after a peer calling
-it crashed the node.
-
-**A reviewed plan is not tied to the roll that follows it.** A decision rather
-than an oversight: the CI names the same commit on both rows, but a database
-changed in between is not detected. Chapter 11 has the plan side.
-
-**Several databases, and other jobs, are unanswered.** A roll is of the database
-the row was written in, and no source says how one migration is sequenced across
-several databases of one cluster, or whether two rolls in two databases may run
-at once. Beside a roll, only the refusal of a check during one is documented:
-what a roll does against a concurrent reshape, a stage job or a reconciliation
-repair is stated nowhere.
-
-**The cluster-side rollout controls are specified and not built.** The change
-request of 2026-12-01 settles, as the owner's own decisions, a compatibility
-verdict taken from the schema a migration leaves rather than from its scripts, a
-diff carried on the roll's row or produced by a trial on a follower paused to
-spare, a refusal when no node can be spared, and a forced all-at-once roll with
-writes to the changed tables paused. Its closing section records the `sge` half
-as built and tested in 2.6.0 and not published; the cluster half - the trial,
-the verdict before any other node changes, the forced roll, the apply's drop of
-a new column at its default - is open, and its topology tests are not written.
-Two chapters are reserved for it. This chapter describes the roll that exists.
+mode from another rather than pricing a migration. That container fixture is
+also the only end-to-end evidence here: no log of a roll on a production-sized
+cluster exists.
 
 ## What follows
 
@@ -406,10 +446,13 @@ they are not.
 
 ## Examples
 
-Five directories, none of them written yet. Each needs a multi-node cluster to
-produce any output at all, and all sixteen of the tool's own example directories
-are single-database and roll nothing across anything, so these are derived from
-the two topology scripts above; `ex/README.md` defines the classes.
+Four are **verified** from the cluster's own test estate: the whole write side
+of the operator interface, a node stopped for a whole roll, where a halt is
+recorded and what survives it, and the all-at-once mode as a row the migration
+tool never sees. The fifth is **simulated** and ran here - a receiver written
+to the notification contract's three rules, which drops duplicates by the
+sender's own tuple and keeps a timeout of its own. `ex/README.md` defines the
+classes.
 
 - `ex/p2/13-one-row/` - module `M` set, the table and trigger appearing,
   `yt_info('E')` moving from `off` to `idle`, the insert, then the rows read
@@ -455,11 +498,16 @@ Project material:
   results reach no alert sink, and that adding them is the fourth item of its
   order of work. `etcd/bridge.md` and `etcd/queue.md` - at-least-once delivery
   and a memory-only queue.
-- `sge/rollout.md`, *Change request: a schema rollout across nodes*, 2026-12-01
-  - its *Today* section for what is shipped, its decision table for what is
-  designed, and its closing *Built in sge (2.6.0, 2026-12-01, not published)*
-  section for the half built and tested in the tool and not released.
-  `sge/version.md` line 1 is `sge` 2.6.0, unpublished.
+- `sge/rollout.md`, *Change request: a schema rollout across nodes*, 2026-12-01 -
+  its *Today* section for what is shipped, its decision table for what is
+  designed, and its closing *Built in sge (2.6.0, 2026-12-01, published
+  2026-12-02)* section for the half built and tested in the tool. `sge` 2.6.0
+  **shipped** on 2026-12-02, which `release-notes/2.6.0.md` and a `Cargo.toml` at
+  that version carry, and `sge/version.md` line 1 is the released 2.6.0. Beside
+  them `sge/e2e/run.sh` and `.github/workflows/e2e.yml` stand up a three-node
+  cluster from the published image and assert `sge`'s history on every node -
+  part of 2.6.0, run `46928947673` on its release push - but they drive `sge`
+  directly rather than the worker this chapter describes.
 - Part 2 chapter 01, which hands this chapter the roll mechanism.
 
 To verify before publication: the length of a roll on a cluster of a stated
@@ -467,9 +515,11 @@ size, which no document gives, and with it any per-node or handoff figure - the
 numbers here are test tolerances and say so. Whether two rolls in two databases
 of one cluster may run at once, and how one migration is sequenced across
 several databases. What a roll does beside a concurrent reshape, a stage job or
-a reconciliation repair. And whether `sge` 2.6.0 has published, against the
-integration document's own 2.3.0.
+a reconciliation repair. Answered since this chapter was drafted: `sge` 2.6.0
+**shipped** on 2026-12-02, so what is left of that question is whether the
+integration document, whose status header still reads 2.3.0, has been re-read
+against the released tool.
 
 <!-- nav -->
-*[&larr; 2.12 Backward compatibility: the rule that matters](12-backward-compatibility-the-rule-that-matters.md) &middot; [up: Part 2](00-part.md) &middot; [2.14 Checking state, and recovering a halted roll &rarr;](14-checking-state-and-recovering-a-halted-roll.md)*
+*[&larr; 2.12 Why schema is the hard part of high availability](12-why-schema-is-the-hard-part-of-high-availability.md) &middot; [up: Part 2](00-part.md) &middot; [2.14 Checking state, and recovering a halted roll &rarr;](14-checking-state-and-recovering-a-halted-roll.md)*
 <!-- /nav -->

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 394" width="720" height="394"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three escape rungs, with extract climbing and load descending</title>
+  <desc id="de">A ladder of three rungs in the middle, each a CSV spelling against what it
+    means in a nullable text column: the word NULL is SQL NULL, a backslash and the word is
+    the four-character text NULL, two backslashes and the word is the five-character text
+    backslash NULL. An arrow climbs the left side for extract, adding one backslash a step,
+    and an arrow descends the right side for load, removing one, so the mirror is visible as a
+    mirror. Above the top rung, drawn dashed and struck through, is the rung that is not
+    there: a text value already two backslashes deep goes up unchanged and comes back one
+    backslash shorter, so the round trip does not close. To the left of the ladder, outside
+    it, the empty field and its two destinations - the empty string in a nullable text column,
+    SQL NULL in any other nullable column. To the right, the NOT NULL text column where no
+    rung applies at all and the bare word is the word. A panel underneath carries the types
+    the quoting test does not reach: a date and a timestamptz as the extract writes them,
+    appended to a statement with no quotes, leaving the snapshot correct and arriving
+    broken.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .note { font-size: 10px; fill: var(--ink3); }
+    .sub  { font-size: 10.5px; fill: var(--ink2); }
+    .mn   { font-size: 11.5px; font-weight: 650;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mng  { font-size: 11.5px; font-weight: 650; fill: var(--ink3);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mns  { font-size: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pan  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .rng  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .miss { fill: none; stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wbx  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .fl   { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .flg  { fill: none; stroke: var(--ink3); stroke-width: 1.25; }
+    .strk { stroke: var(--warn); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .warnt{ font-size: 10.5px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== the ladder ===== -->
+  <text class="hd" x="252" y="28">IN THE CSV  -&gt;</text>
+  <text class="hd" x="252" y="42">IN A NULLABLE TEXT COLUMN</text>
+
+  <rect class="miss" x="252" y="56" width="216" height="38"/>
+  <text class="mng"  x="262" y="80">\\\NULL</text>
+  <text class="note" x="330" y="80">the rung that is not there</text>
+  <path class="strk" d="M258 88 L322 62"/>
+
+  <rect class="rng" x="252" y="118" width="216" height="38"/>
+  <text class="mn"   x="262" y="142">\\NULL</text>
+  <text class="note" x="330" y="142">the text \NULL, five characters</text>
+
+  <rect class="rng" x="252" y="168" width="216" height="38"/>
+  <text class="mn"   x="262" y="192">\NULL</text>
+  <text class="note" x="330" y="192">the text NULL, four characters</text>
+
+  <rect class="rng" x="252" y="218" width="216" height="38"/>
+  <text class="mn"   x="262" y="242">NULL</text>
+  <text class="note" x="330" y="242">SQL NULL</text>
+
+  <path class="fl" d="M240 256 V120" marker-end="url(#ai)"/>
+  <path class="fl" d="M478 118 V254" marker-end="url(#ai)"/>
+  <text class="hd" x="246" y="110">EXTRACT</text>
+  <text class="hd" x="472" y="110" text-anchor="end">LOAD</text>
+
+  <!-- ===== left: the empty field, outside the ladder ===== -->
+  <text class="hd" x="14" y="42">THE EMPTY FIELD, OUTSIDE IT</text>
+  <rect class="pan" x="14" y="56" width="218" height="86"/>
+  <text class="mns"  x="24" y="76">4,,2026-10-20</text>
+  <text class="note" x="24" y="96">nullable text column</text>
+  <path class="flg"  d="M150 92 H178" marker-end="url(#ag)"/>
+  <text class="sub"  x="182" y="96">''</text>
+  <text class="note" x="24" y="120">any other nullable column</text>
+  <path class="flg"  d="M164 116 H178" marker-end="url(#ag)"/>
+  <text class="sub"  x="182" y="120">NULL</text>
+  <text class="note" x="24" y="136">the type decides, not the field</text>
+
+  <text class="hd"   x="14" y="174">EXTRACT CLIMBS</text>
+  <text class="note" x="14" y="192">one rung up: a backslash added</text>
+  <text class="hd"   x="14" y="218">LOAD DESCENDS</text>
+  <text class="note" x="14" y="236">one rung down: one removed</text>
+
+  <!-- ===== right: where no rung applies ===== -->
+  <text class="hd" x="488" y="42">WHERE NO RUNG APPLIES</text>
+  <rect class="pan" x="488" y="56" width="218" height="86"/>
+  <text class="note" x="498" y="76">a NOT NULL text column:</text>
+  <text class="note" x="498" y="92">nothing to escape, so the bare</text>
+  <text class="note" x="498" y="108">word is stored as the word</text>
+  <text class="mns"  x="498" y="130">NULL  -&gt;  NULL</text>
+
+  <text class="hd"   x="488" y="174">THE THREE CONSTANTS</text>
+  <text class="note" x="488" y="192">are matched whole, by equality:</text>
+  <text class="note" x="488" y="208">a longer escape matches none of</text>
+  <text class="note" x="488" y="224">them, which is the gap above.</text>
+
+  <rect class="wbx" x="14" y="268" width="692" height="24"/>
+  <text class="warnt" x="24" y="284">A text value already two backslashes deep goes up unchanged and comes down one shorter: the round trip does not close.</text>
+
+  <!-- ===== the types the quoting test does not reach ===== -->
+  <rect class="pan" x="14" y="304" width="692" height="80"/>
+  <text class="hd" x="24" y="321">AND THE TYPES THE QUOTING TEST DOES NOT REACH</text>
+  <text class="mns"  x="24"  y="342">2026-10-20</text>
+  <text class="note" x="110" y="342">a date, as the snapshot writes it</text>
+  <path class="flg"  d="M300 338 H326" marker-end="url(#ag)"/>
+  <text class="mns"  x="332" y="342">VALUES (2026-10-20)</text>
+  <text class="warnt" x="474" y="342">an arithmetic expression</text>
+  <text class="mns"  x="24"  y="362">2026-10-20 12:30:05 UTC</text>
+  <text class="note" x="170" y="362">a timestamptz, likewise</text>
+  <path class="flg"  d="M300 358 H326" marker-end="url(#ag)"/>
+  <text class="mns"  x="332" y="362">VALUES (2026-10-20 12:30:05 UTC)</text>
+  <text class="warnt" x="540" y="362">a syntax error</text>
+  <text class="note" x="24"  y="378">Quoting is decided by a substring test for text or char on the declared type, and by nothing else.</text>
+</svg>

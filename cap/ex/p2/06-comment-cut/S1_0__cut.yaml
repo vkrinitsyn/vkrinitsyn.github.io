@@ -1,0 +1,118 @@
+# 06-comment-cut - the same shapes, in a file the real tool reads.
+#
+# cut.py models the two functions and needs nothing. This file is the other
+# half: every value below is one of the shapes cut.py works through, put where
+# a declaration actually puts it, so that the result can be read out of
+# PostgreSQL's catalog instead of out of a model.
+#
+# NOTHING HERE IS A MISTAKE TO BE FIXED. Each oddity is deliberate and the
+# comment above it says what it is for.
+#
+# Only one table, because a reader has to hold the whole file in their head to
+# read the catalog against it.
+
+database:
+  - schema:
+    schemaName: cut
+    owner: postgres
+    tables:
+      - table:
+          tableName: cut_me
+
+          # a description is the one SQL-bearing field the cut does not touch:
+          # it is written into a COMMENT as one literal. Expect the whole
+          # sentence, dashes and all, in \d+ output.
+          description: this comment keeps its -- dashes, because it is text
+
+          # a value that BEGINS with -- comes out empty, so this table has no
+          # constraint and no suffix. The documentation's own illustrative
+          # schema fills both of these slots with exactly this shape.
+          constraint: -- some SQL as table constraint
+          sql: -- some SQL suffix on table create
+
+          columns:
+            - column:
+                name: id
+                type: serial
+                constraint:
+                  primaryKey: true
+                  nullable: false
+
+            # the 2.3.1 fix: a -- inside a quoted text is part of the text.
+            # Expect the DEFAULT to be the whole string 'a--b'. Before 2.3.1
+            # it was cut to 'a and the statement did not parse.
+            - column:
+                name: quoted_single
+                type: text
+                defaultValue: "'a--b'::text"
+
+            # the same, for PostgreSQL's other two quoting forms. A "..." is
+            # a quoted IDENTIFIER, so the case needs an object whose name
+            # holds a -- : P1_0__fn.sql beside this file creates the function
+            # "odd--name"(). Expect a DEFAULT of "odd--name"().
+            - column:
+                name: quoted_double
+                type: text
+                defaultValue: '"odd--name"()'
+            # $tag$...$tag$, the empty tag $$ included
+            - column:
+                name: quoted_dollar
+                type: text
+                defaultValue: $$a--b$$
+
+            # outside a quote it IS a comment, and everything from it to the
+            # end of the value is dropped. Expect DEFAULT now(), with nothing
+            # after it.
+            - column:
+                name: cut_here
+                type: timestamp
+                defaultValue: now() -- when the row was made
+
+            # a value that begins with -- is nothing at all: expect NO
+            # DEFAULT on this column, not a default of the text.
+            - column:
+                name: no_default
+                type: text
+                defaultValue: -- to be decided
+
+            # one dash is not a comment: expect the whole expression
+            - column:
+                name: one_dash
+                type: integer
+                defaultValue: 7 - 2
+
+            # AND NOW THE OTHER FUNCTION. A name is truncated at the first
+            # space, dot, semicolon, newline or tab - not refused, and
+            # nothing warns. Expect a column called `order` and no column
+            # called `order id` or `id`.
+            - column:
+                name: order id
+                type: integer
+                # and its suffix is gone too, so whatever this was meant to
+                # add is simply not added
+                sql: -- not null for now
+
+            # expect a column called `a`
+            - column:
+                name: a;b
+                type: integer
+
+            # expect a column called `public`
+            - column:
+                name: public.orders
+                type: integer
+
+          triggers:
+            # a trigger's name goes through the same truncation; its event,
+            # when and proc do not - they are written as given. Expect a
+            # trigger called `tr_cut`.
+            - trigger:
+                name: tr_cut me
+                event: before update
+                when: for each row
+                proc: set_cut_at()
+
+          grant:
+            # a grantee's name is truncated too: expect a grant to `reader`
+            # and nothing about `reader; drop table cut.cut_me`
+            - select: reader; drop table cut.cut_me

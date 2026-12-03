@@ -1,0 +1,55 @@
+# A row-security path from a table that is NOT a child, naming the template.
+#
+# Lifted from schema_guard/src/labac_test.rs, the test
+# `a_templates_path_naming_its_table`, which builds this same document inline
+# and asserts:
+#
+#   assert!(link(&mut s, true).unwrap_err()
+#       .contains("public.orders_t is a template, not a table"));
+#
+# `cargo test` runs that case in the crate's CI under both of its feature sets
+# (schema_guard/.github/workflows/ci.yml), so the refusal is **tested**.
+#
+# The schema here is `public`, as the test has it, because the refusal's text
+# names the schema and the table - changing it would change the message.
+#
+# What the file declares:
+#
+#   orders_t      a template, whose security path names its OWN table
+#   orders_2025   a child - the path becomes [orders_2025.dept]
+#   orders_2026   a child - the path becomes [orders_2026.dept]
+#   notes         no child of anything, and its path ends in orders_t.dept
+#
+# The first three are the merge doing its job. `notes` is the refusal: a path
+# through the schema is a path through tables, and the last step of its path
+# names something that is never created.
+#
+# THE LIMIT IS THE POINT, and it is why run.sh checks this case last: the
+# checks run only in the mode that traverses a file, and sge links a parsed
+# file with them OFF, its schema being spread over several files. So the test
+# refuses this document and `sge` does not. Through sge the declaration is
+# accepted at parse time and the path is simply resolved later, or not.
+
+database:
+  - schema:
+    schemaName: public
+    tables:
+      - table:
+          tableName: orders_t
+          template: true
+          security: {schemaPath: [orders_t.dept], alias: dept}
+          columns:
+            - column: {name: id, type: int, constraint: {primaryKey: true}}
+            - column: {name: dept, type: text}
+      - table:
+          tableName: orders_2025
+          template: [orders_t]
+      - table:
+          tableName: orders_2026
+          template: [orders_t]
+      - table:
+          tableName: notes
+          security: {schemaPath: [notes.order_id, orders_t.dept]}
+          columns:
+            - column: {name: id, type: int, constraint: {primaryKey: true}}
+            - column: {name: order_id, type: int}

@@ -1,0 +1,44 @@
+# The left column of the mapping: a changelog in Liquibase's YAML, written for
+# the book from the key names the author's article lists. It is NOT copied from
+# Liquibase's documentation - this estate cites none - and nothing here runs it.
+# What it is for is the shape: two changesets, each a link in a chain, each
+# identified by an id and an author, and the table's state spread across them.
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: dev
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: serial
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 2
+      author: dev
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: org_id
+                  type: int
+                  constraints:
+                    foreignKey:
+                      references: orgs
+
+  # Two changesets, and to know what `users` is now you read both. The third
+  # ticket adds a third, and the order of the three is the structure the
+  # declarative half refuses: no changeset as a predefined linked list, no
+  # unique version or order required on a schema file, one file easy to handle
+  # with diff and merge.
