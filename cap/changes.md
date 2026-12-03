@@ -28,6 +28,11 @@ contents as coming.
 - en 4.16 Commuting patches: the row change that blocks nobody
 - ru: Part 2, 17 chapters and the part page
 - ru 4.16 Коммутирующие патчи: изменение строки, которое никого не блокирует
+- en 2.01 The industry standard, and what is kept
+- en 2.02 Versioned, immutable, repeatable
+- en 2.04 What the generator will not do
+- ru: Part 1, 28 chapters
+- ru: Part 2, 17 chapters
 
 ## 2026-12-01
 

@@ -91,10 +91,10 @@ about how often it runs, and the promises are what a reviewer approves.
 | `D` | `.csv` | with the `S` file of its version | yes, keyed by file name |
 | after | `.sql` | every run, and it cannot fail the migration | no |
 
-Three of these are additions to Flyway's set, and what each adds is a position
-in the order around the schema file. Flyway has `V` and `R`: versioned SQL that
-runs once, repeatable SQL that runs again when its bytes change. This tool keeps
-both, runs them after the schema, and adds the three Flyway has no slot for.
+Three of these are additions to Flyway's set, and what each adds is a position in
+the order around the schema file. Flyway has `V` and `R`: versioned SQL that runs
+once, repeatable SQL that runs again when its bytes change. SGE keeps both, runs
+them after the schema, and adds the three Flyway has no slot for.
 
 | code | what it adds | why it exists |
 |---|---|---|
@@ -110,8 +110,8 @@ then `S`, then `V` and `R` as Flyway would run them, then `D`.
 <figcaption><b>Figure 2.02.1.</b>
 The six codes in the order one version applies them, each with the promise it
 makes about how often it runs and whether it is recorded. Flyway's `V` and `R`
-are marked off from the three slots this tool adds around them, and the after
-script sits outside the recorded region entirely.
+are marked off from the three slots SGE adds around them, and the after script
+sits outside the recorded region entirely.
 </figcaption>
 </figure>
 

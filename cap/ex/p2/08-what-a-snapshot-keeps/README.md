@@ -263,13 +263,13 @@ step E1 and `sge/.github/workflows/e2e.yml` for the run that makes those
 fixtures **tested** - `46928947673` of 2026-12-02, 51 assertions and none
 failed; `sge/test-all.sh` for the same set by hand.
 
-`sge/README.md`, *Schema snapshot restriction notice*, for the four lines and
-the two that are wrong. `sge/man/en.h2m` section 11 for the published warning
-that a limited amount of column information is converted and that some types
-are not supported. `sge/release-notes/2.6.0.md` for the indexes and for the
-*Not judged by `diff`* list - CHECK constraints, functions, triggers, a view's
-query, an index's expression and WHERE - which is the same list from the
-verdict's side. `sge/rollout.md`, *Built in sge (2.6.0, 2026-12-01, not
-published)*, for the release this rests on. Chapter 2.08 for the argument;
+`sge/README.md`, *Schema snapshot restriction notice*, for the four lines and the
+two that are wrong. `sge/man/en.h2m` section 11 for the published warning that a
+limited amount of column information is converted and that some types are not
+supported. `sge/release-notes/2.6.0.md` for the indexes and for the *Not judged
+by `diff`* list - CHECK constraints, functions, triggers, a view's query, an
+index's expression and WHERE - which is the same list from the verdict's side.
+`sge/rollout.md`, *Built in sge (2.6.0, 2026-12-01, published 2026-12-02)*, for
+the release this rests on. Chapter 2.08 for the argument;
 `ex/p2/08-diff-verdict/` for what the verdict does with what is kept, and
 `ex/p2/08-snapshot-and-mark/` for the first line of the same file.

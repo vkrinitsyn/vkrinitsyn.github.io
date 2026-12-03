@@ -93,21 +93,22 @@ the sources carry is not "no `DROP`" but **no `DROP` by default, and never for
 something merely absent** - and the second half is load-bearing, because an
 incremental file depends on it.
 
-The two published restriction notices belong beside that table, because they
-read as a refusal set rather than as caveats. For a column already in the
-database the comparison is narrow: the engine reads its type and its nullability
-and nothing else, so a `sql` fragment or a `constraint` added to an existing
-declaration produces no `ALTER`. Foreign keys are the exception, built in a pass
-of their own after the tables. A composite primary key is honoured only on
-create. A snapshot sees less still, which is chapter 09's subject - and since
-2.6.0 the tool will compare two snapshots and pronounce on the difference, so
-that narrowness turns into a refusal of its own: what a snapshot does not hold,
-a diff cannot judge. CHECK constraints, functions, triggers, a view's query, an
-index's expression and its `WHERE`, and a second index of a column that already
-has a stricter one are therefore outside every verdict it gives - **shipped** in
-2.6.0, and a limit of the feature rather than of a run. And neither notice is
-settled: lifting the column restrictions is partly done on the tool's own open
-list.
+The two published restriction notices belong beside that table, because they read
+as a refusal set rather than as caveats. For a column already in the database the
+comparison is narrow: the engine reads its type and its nullability and nothing
+else, so a `sql` fragment or a `constraint` added to an existing declaration
+produces no `ALTER`. Foreign keys are the exception, built in a pass of their own
+after the tables. Put plainly, custom SQL is applied once and never compared
+again - chapter 06 takes that limit whole. A composite primary key is honoured
+only on create. A snapshot sees less still, which is chapter 09's subject - and
+since 2.6.0 the tool will compare two snapshots and pronounce on the difference,
+so that narrowness turns into a refusal of its own: what a snapshot does not
+hold, a diff cannot judge. CHECK constraints, functions, triggers, a view's
+query, an index's expression and its `WHERE`, and a second index of a column that
+already has a stricter one are therefore outside every verdict it gives -
+**shipped** in 2.6.0, and a limit of the feature rather than of a run. And
+neither notice is settled: lifting the column restrictions is partly done on the
+tool's own open list.
 
 <figure>
 <img src="/cap/img/p2-04-absence-six-paths.svg" alt="six comparison paths and what each does with an entity the declaration never mentions">

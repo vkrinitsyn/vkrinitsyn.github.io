@@ -13,7 +13,7 @@ permalink: /cap/2/01-the-industry-standard-and-what-is-kept/
 # 01. The industry standard, and what is kept
 
 > Flyway's file names run here unchanged, and that parse is the only claim about
-> Flyway itself this tool tests rather than asserts. What it keeps is four
+> Flyway itself SGE tests rather than asserts. What it keeps is four
 > properties: an ordered set of immutable files, a checksum per file, the history
 > in the target database itself, promotion as the replay of an artifact that
 > already ran. What it refuses is the changeset chain and the down migration,
@@ -76,13 +76,13 @@ that need no database. A four-part version is refused too, **derived** from the
 parser rather than pinned by a test.
 
 The `S` prefix collides with Flyway, and the order of events runs the opposite
-way from how the collision reads. `S` has meant the YAML schema in this tool
-since about 2018, years before Flyway gave the same letter to an SQL snapshot.
-It is not a position taken against Flyway's meaning: the letter was in use
-first, for the declarative form, and it kept that meaning. What follows is
-narrow and mechanical - the filter claiming `S` files accepts only a `.yaml`
-name, so a file written with the other meaning matches no filter. The filter is
-**shipped**; the precedence of the letter is **asserted** by the author.
+way from how the collision reads. `S` has meant the YAML schema in SGE since
+about 2018, years before Flyway gave the same letter to an SQL snapshot. It is
+not a position taken against Flyway's meaning: the letter was in use first, for
+the declarative form, and it kept that meaning. What follows is narrow and
+mechanical - the filter claiming `S` files accepts only a `.yaml` name, so a file
+written with the other meaning matches no filter. The filter is **shipped**; the
+precedence of the letter is **asserted** by the author.
 
 So "a full replacement of Flyway" is tested at the file name and asserted
 everywhere else, and nothing anywhere reads Flyway's own history table - a
@@ -201,9 +201,9 @@ rather than the offence.
 
 Ten rows are published on the product page, reproduced here as the vendor's -
 undated, naming no version of either competitor - with a column of this book's
-own saying what kind of difference each row is.
+own saying what the difference in each row is.
 
-| row | Flyway | Liquibase | this tool | kind |
+| row | Flyway | Liquibase | SGE | difference |
 |---|---|---|---|---|
 | SQL execution tracking | yes | yes | yes | none |
 | Can create SQL for you | no | one migration | whole database, one file | capability |
@@ -223,14 +223,14 @@ badly. Chapter 08 has the ETL.
 
 The schema-comparison row is the one the articles expand. Flyway compares no
 schemas - it tracks the versions of the scripts it migrated; Liquibase compares
-two live databases and generates the migration between them; this tool writes
-the schema into a readable text file, and those files can be compared in any
-order, edited and deployed. Two live databases against two texts, so the
-comparison is only as good as the dump; chapter 09 has its limits. Since 2.6.0
-that text says more about where it came from: a YAML schema dump opens with a
-mark naming the last version applied to that database and the tag its
-repeatable scripts last ran with, and each column carries its indexes -
-**shipped**, with no mark where there is no history to read one from.
+two live databases and generates the migration between them; SGE writes the
+schema into a readable text file, and those files can be compared in any order,
+edited and deployed. Two live databases against two texts, so the comparison is
+only as good as the dump; chapter 09 has its limits. Since 2.6.0 that text says
+more about where it came from: a YAML schema dump opens with a mark naming the
+last version applied to that database and the tag its repeatable scripts last ran
+with, and each column carries its indexes - **shipped**, with no mark where there
+is no history to read one from.
 
 The licensing row is MIT, with no license key, activation or expiry, against
 "community edition only" twice; the page adds that there is no split into free
@@ -240,27 +240,27 @@ current competitor release, so the table is **asserted**.
 
 ## The row the table does not have: how many databases
 
-The published rows say nothing about engine coverage, which is the first
-question the `psql` row raises: if SQL reaches the server through the database's
-own client, what happens on a database that is not PostgreSQL. The answer is
+The published rows say nothing about engine coverage, which is the first question
+the `psql` row raises: if SQL reaches the server through the database's own,
+native client, what happens on a database that is not PostgreSQL. The answer is
 three engines, and a different shape of support on two of them.
 
-|  | Flyway | this tool |
+|  | Flyway | SGE |
 |---|---|---|
 | engines covered | many, through one JDBC driver layer | three: PostgreSQL, MySQL, SQLite |
-| how SQL reaches the server | a driver | the engine's own client - `psql`, `mysql`, `sqlite3` |
+| how SQL reaches the server | a driver | the engine's own client, the native DB client - `psql`, `mysql`, `sqlite3` |
 | declarative schema | none | the same YAML schema on all three, converted on apply |
 | what the two newer binaries leave out | - | sge's config file, its data files, compare, digest, and the git and zip script sources |
 
-Flyway's list is the longer one, and the narrower list is a trade made
-knowingly. What it buys is two things. The YAML schema is one declaration on all
-three engines, converted for the target when it is applied - chapter 16 is that
+Flyway's list is the longer one, and the narrower list is a trade made knowingly.
+What it buys is two things. The YAML schema is one declaration on all three
+engines, converted for the target when it is applied - chapter 16 is that
 conversion, its refusals and what a target loses. And SQL is handed to the
-engine's own client rather than to a driver, so a script is not reinterpreted on
-the way to the server and the client's own syntax works unchanged: this is what
-the author calls a transparent pipeline, and it is the mechanism under the
-table's `psql` row. A fourth engine is named on the tool's own not-built list,
-and chapter 16 has it.
+engine's own, native client rather than to a driver, so a script is not
+reinterpreted on the way to the server and the client's own syntax works
+unchanged: this is what the author calls a transparent pipeline, and it is the
+mechanism under the table's `psql` row. A fourth engine is named on the tool's
+own not-built list, and chapter 16 has it.
 
 The breadth of Flyway's support is the vendor's claim, **external** and as
 undated here as the rest of the table. All three binaries are **tested**, each
@@ -279,11 +279,21 @@ is **asserted** by the author.
 <img src="/cap/img/p2-01-transparent-pipeline.svg" alt="a driver layer against three engine clients, with the schema above both">
 <figcaption><b>Figure 2.01.4.</b>
 The row the published table does not have: how the SQL reaches the server. A
-driver layer that reinterprets a script on the way, against the engine's own
-client handed the script unchanged - and above both, the one YAML declaration
-that is converted for whichever of the three engines is being applied to.
+driver layer that reinterprets a script on the way, against the engine's own,
+native client handed the script unchanged - and above both, the one YAML
+declaration that is converted for whichever of the three engines is being applied
+to.
 </figcaption>
 </figure>
+
+A YAML schema also lets a program manage its own database's schema itself, at
+startup - above all in early development and delivery, and in microservices,
+where each service has its own database. SGE will also create the database when
+it is absent: that is the `createdb` option, which chapter 10 turns off for a
+dry run. It is especially useful for microservices, and the author calls the
+feature unique. Database creation is **shipped** - `sge/README.md` lists it
+among the key features and `sge/src/lib.rs` reads `createdb`; the startup
+convenience and the uniqueness are **asserted** by the author.
 
 ## Liquibase's YAML, key by key
 
@@ -291,7 +301,7 @@ Liquibase arrives in these sources as more than table rows in one place: a
 six-row key mapping from the author's migration article, re-checked here against
 the declarative library's own schema definition and still exact.
 
-| Liquibase YAML | this tool's YAML |
+| Liquibase YAML | SGE YAML |
 |---|---|
 | `databaseChangeLog` | `database`, the root document level |
 | `changeSet` | `schema`, with `schemaName` and `owner` |
