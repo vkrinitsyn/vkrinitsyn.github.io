@@ -20,7 +20,7 @@ contents as coming.
 
 | edition | parts | contents |
 |---|---|---|
-| en | 1, 2 | 3, 4, 5 |
+| en | 1, 2, 3, 4 | 5 |
 
 ## 2026-12-05
 
