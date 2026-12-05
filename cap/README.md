@@ -18,9 +18,9 @@ permalink: /cap/
 
 ## Contents
 
-- **[Part 1. Solving CAP - a practical guide](part1.md)** - Theory, confirmed by practice.
-- **[Part 2. SGE: schema in a cluster](part2.md)** - DB Schema migration management tool.
-- **[Part 3. Security: LABAC](part3.md)** - Simplifying configuration without compromise. 
+- **[Part 1. Solving CAP - a practical guide](part1.md)** - Theory + practice.
+- **[Part 2. SGE: schema in a cluster](part2.md)** - DB Schema migration tool.
+- **[Part 3. Security: LABAC](part3.md)** - Simplifying [ABAC](https://en.wikipedia.org/wiki/Attribute-based_access_control). 
 - **[Part 4. Microservices and beyond](part4.md)** - Serverless architecture.
 - **[Part 5. YUI: the cluster's face](part5.md)** - comming...
 
