@@ -16,6 +16,14 @@ permalink: /cap/
 
 [Articles](https://vkrinitsyn.github.io) &middot; [the article this grew from](/cap.md) &middot; [YT Cluster](/yt/) &middot; [the plan](PLAN.md) &middot; [Русский](ru/README.md)
 
+## Contents
+
+- **[Part 1. Solving CAP - a practical guide](part1.md)** - Theory, confirmed by practice.
+- **[Part 2. SGE: schema in a cluster](part2.md)** - DB Schema migration management tool.
+- **[Part 3. Security: LABAC](part3.md)** - Simplifying configuration without compromise. 
+- **[Part 4. Microservices and beyond](part4.md)** - Serverless architecture.
+- **[Part 5. YUI: the cluster's face](part5.md)** - comming...
+
 ---
 
 ## Annotation
@@ -78,6 +86,8 @@ backs all of it, including what it does not cover.
 *[Read Part 1](p1/00-part.md)* &middot; [one page](part1.md)
 
 ### Part 2 - SGE: schema in a cluster
+
+DB Schema migration management tool by practice.
 
 The unglamorous part that decides whether any of the rest works. A cluster whose
 nodes disagree about what a column means has no consistency left to defend, so a

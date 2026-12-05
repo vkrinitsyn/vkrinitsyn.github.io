@@ -32,6 +32,7 @@ contents as coming.
 - ru: Part 3, 19 chapters and the part page
 - ru: Part 4, the part page
 - ru 4.01 Клей переехал в базу данных
+- en: the front page
 
 ## 2026-12-03
 
