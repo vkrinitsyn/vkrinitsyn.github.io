@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A table's declaration: named paths of joins to where a row's values are</title>
+  <desc id="de">Left, a documents table's security key as the schema file says it: schemaPath as a map, dml the path public.docs.project_id then public.projects.dept, and review the path review_level. A map names dml and every other name is a level; a list is the short form of dml alone. Right, the two tables the paths walk. The dml path's first step is the document's project_id column, which leads by one hop to the projects table's one-column primary key id, and ends at projects.dept, the entity; projects, the defining table, says the alias dept, and documents take it without repeating it. The review path is one step, the document's own review_level column, a level by that name. A level's path may also hop, so that a document's clearance can be its project's. Three boxes below: the defining table says the alias once; a path names columns only, with no operator, no literal and no SQL, and the condition is generated from it; the join keys are read from the catalog when the policies are made and nothing of them is stored. Shipped in Schema Guard 2.5.0; tested in the crate and against a real PostgreSQL server.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  </style>
+
+  <text class="hd" x="16" y="22">A ROW'S VALUES, AS PATHS - DML AND EVERY OTHER NAME A LEVEL</text>
+
+  <rect class="bx" x="16" y="34" width="276" height="196" rx="5"/>
+  <text class="nm" x="28" y="54">The schema file says, on docs</text>
+  <text class="cd" xml:space="preserve" x="28" y="78">- table:</text>
+  <text class="cd" xml:space="preserve" x="28" y="92">    tableName: docs</text>
+  <text class="cd" xml:space="preserve" x="28" y="106">    security:</text>
+  <text class="cd" xml:space="preserve" x="28" y="120">      schemaPath:</text>
+  <text class="cd" xml:space="preserve" x="28" y="134">        dml: [public.docs.project_id,</text>
+  <text class="cd" xml:space="preserve" x="28" y="148">              public.projects.dept]</text>
+  <text class="cd" xml:space="preserve" x="28" y="162">        review: [review_level]</text>
+  <text class="dt" x="28" y="188">a map: dml, and every other name a level</text>
+  <text class="dt" x="28" y="202">a list is the short form of dml alone;</text>
+  <text class="dt" x="28" y="216">a table may declare levels and no dml</text>
+
+  <rect class="bx" x="308" y="34" width="180" height="128" rx="5"/>
+  <text class="nm" x="320" y="54">docs</text>
+  <rect class="cel" x="316" y="64" width="164" height="22" rx="3"/>
+  <text class="cd" x="324" y="79">id</text>
+  <rect class="on" x="316" y="90" width="164" height="22" rx="3"/>
+  <text class="cd" x="324" y="105">project_id</text>
+  <text class="tag" x="404" y="105">DML STEP 1</text>
+  <rect class="on" x="316" y="116" width="164" height="22" rx="3"/>
+  <text class="cd" x="324" y="131">review_level</text>
+  <text class="tag" x="404" y="131">LEVEL REVIEW</text>
+  <text class="dt" x="320" y="154">takes the alias dept; repeats nothing</text>
+
+  <rect class="bx" x="524" y="34" width="180" height="128" rx="5"/>
+  <text class="nm" x="536" y="54">projects</text>
+  <rect class="on" x="532" y="64" width="164" height="22" rx="3"/>
+  <text class="cd" x="540" y="79">id</text>
+  <text class="tag" x="590" y="79">ONE-COLUMN KEY</text>
+  <rect class="hi" x="532" y="90" width="164" height="22" rx="3"/>
+  <text class="cd" x="540" y="105">dept</text>
+  <text class="tag" x="590" y="105">THE ENTITY</text>
+  <text class="dt" x="536" y="132">the defining table:</text>
+  <text class="dt" x="536" y="146">it says alias: dept, once</text>
+
+  <path class="ar" d="M480 101 C 502 101, 502 75, 526 75"/>
+  <path class="ah" d="M524 71 L 532 75 L 524 79 Z"/>
+
+  <text class="rl" x="308" y="186">dml</text>
+  <text class="dt" x="340" y="186">docs.project_id - one hop, on projects' key - projects.dept</text>
+  <text class="rl" x="308" y="202">review</text>
+  <text class="dt" x="350" y="202">the row's own column; a level by that name</text>
+  <text class="dt" x="308" y="218">a level's path may hop too: a document's clearance can be its project's</text>
+
+  <rect class="gr" x="16" y="244" width="224" height="78" rx="4"/>
+  <text class="rl" x="28" y="264">The alias is said once</text>
+  <text class="dt" x="28" y="280">by the table whose own column is</text>
+  <text class="dt" x="28" y="294">the entity; a table that reaches it</text>
+  <text class="dt" x="28" y="308">takes it, whatever its place in the file</text>
+
+  <rect class="gr" x="248" y="244" width="224" height="78" rx="4"/>
+  <text class="rl" x="260" y="264">A path names columns only</text>
+  <text class="dt" x="260" y="280">no operator, no literal, no SQL; the</text>
+  <text class="dt" x="260" y="294">condition is generated from it - an</text>
+  <text class="dt" x="260" y="308">EXISTS over the hops, as in chapter 11</text>
+
+  <rect class="gr" x="480" y="244" width="224" height="78" rx="4"/>
+  <text class="rl" x="492" y="264">Join keys come from the catalog</text>
+  <text class="dt" x="492" y="280">read when the policies are made;</text>
+  <text class="dt" x="492" y="294">nothing of them is stored, so a key</text>
+  <text class="dt" x="492" y="308">changed later is the next deploy's</text>
+
+  <text class="stw" x="16" y="346">SHIPPED IN SCHEMA GUARD 2.5.0</text>
+  <text class="st" x="16" y="362">TESTED: PATHS, ALIASES AND LEVELS IN THE CRATE, AND AGAINST A REAL POSTGRESQL SERVER</text>
+</svg>

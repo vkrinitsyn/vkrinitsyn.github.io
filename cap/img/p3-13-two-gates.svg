@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 432" width="720" height="432"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two gates: a group that names the column, and the encryption level</title>
+  <desc id="de">Left, one person with two named levels held apart: the security access level, the clearance that decides which rows the person reaches, and the encryption level, which decides what the person may do with an encrypted column; both are set by signon's mapping rules or by a level set for one person, which stands over the rules, and the session's working level is the one used. The encryption level is signon 1.2.0's, shipped. Middle, two gates a statement on an encrypted column passes: a group whose JSON names the column, with the person a member; and the encryption level reaching what the statement does, 2 for a read and 3 for a write. A refusal names the column, the groups that open it and the level it needed. Right, the scale, cumulative, each level doing every one below: 0 nothing; 1 rotate, never handed a plain value; 2 decrypt; 3 decrypt and encrypt; 4 request the apply job; 5 request the revert job, a declassification; 6 admin, alone updating a row's labels. A band: a person cleared for every row of a department without the encryption level is refused a statement that reads the column; a person with the encryption level and no clearance reaches no row to open. The check in ytproxy 0.3.x is shipped; its unit test was not in a run read. The label columns' grant in PostgreSQL is tested in Schema Guard's crate.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .al   { font-size: 9px; fill: var(--ink2); font-style: italic; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE RIGHT TO DECRYPT IS A SECOND NAMED LEVEL - A GROUP AND A LEVEL, BOTH NEEDED</text>
+
+  <rect class="bx" x="16" y="34" width="208" height="310" rx="5"/>
+  <text class="nm" x="28" y="54">One person, two levels</text>
+  <text class="dt" x="28" y="70">named levels of chapter 09, apart</text>
+  <rect class="cel" x="24" y="80" width="192" height="62" rx="4"/>
+  <text class="rl" x="32" y="97">the security access level</text>
+  <text class="dt" x="32" y="112">the clearance: which rows the</text>
+  <text class="dt" x="32" y="126">person reaches</text>
+  <rect class="on" x="24" y="150" width="192" height="62" rx="4"/>
+  <text class="rl" x="32" y="167">the encryption level</text>
+  <text class="dt" x="32" y="182">what the person may do with an</text>
+  <text class="dt" x="32" y="196">encrypted column</text>
+  <text class="dt" x="28" y="232">both set by signon's mapping rules,</text>
+  <text class="dt" x="28" y="246">or by a level set for one person,</text>
+  <text class="dt" x="28" y="260">which stands over the rules</text>
+  <text class="dt" x="28" y="282">the session's working level is used:</text>
+  <text class="dt" x="28" y="296">a level lowered is lower here too</text>
+  <text class="stw" x="28" y="330">SHIPPED - SIGNON 1.2.0</text>
+
+  <path class="ar" d="M224 181 L 236 181"/>
+  <path class="ah" d="M234 177 L 242 181 L 234 185 Z"/>
+
+  <rect class="hi" x="242" y="34" width="206" height="96" rx="5"/>
+  <text class="tag" x="254" y="52">GATE 1</text>
+  <text class="nm" x="254" y="70">a group that names the column</text>
+  <text class="dt" x="254" y="86">the person is a member of a group</text>
+  <text class="dt" x="254" y="100">whose JSON names it - at every level</text>
+  <text class="dt" x="254" y="114">of the scale</text>
+  <path class="ar" d="M345 130 L 345 140"/>
+  <path class="ah" d="M341 138 L 345 146 L 349 138 Z"/>
+  <rect class="hi" x="242" y="146" width="206" height="96" rx="5"/>
+  <text class="tag" x="254" y="164">GATE 2</text>
+  <text class="nm" x="254" y="182">the encryption level</text>
+  <text class="dt" x="254" y="198">reaches what the statement does</text>
+  <text class="dt" x="254" y="212">with the column: a read 2,</text>
+  <text class="dt" x="254" y="226">a write 3</text>
+  <rect class="bad" x="242" y="254" width="206" height="90" rx="5"/>
+  <text class="wl" x="254" y="272">either fails: refused</text>
+  <text class="dt" x="254" y="288">the refusal names the column, the</text>
+  <text class="dt" x="254" y="302">groups that open it and the level</text>
+  <text class="dt" x="254" y="316">it needed</text>
+
+  <path class="ar" d="M448 194 L 458 194"/>
+  <path class="ah" d="M456 190 L 464 194 L 456 198 Z"/>
+
+  <rect class="bx" x="464" y="34" width="240" height="310" rx="5"/>
+  <text class="nm" x="476" y="54">The scale, cumulative</text>
+  <text class="dt" x="476" y="68">each level does every one below it</text>
+  <rect class="cel" x="470" y="78" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="92">0</text>
+  <text class="rl" x="496" y="92">nothing - the same as not set</text>
+  <rect class="cel" x="470" y="114" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="128">1</text>
+  <text class="rl" x="496" y="128">rotate: a key changed, by a job</text>
+  <text class="dt" x="496" y="140">never handed a plain value</text>
+  <rect class="on" x="470" y="150" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="164">2</text>
+  <text class="rl" x="496" y="164">decrypt</text>
+  <text class="dt" x="496" y="176">a read needs 2</text>
+  <rect class="on" x="470" y="186" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="200">3</text>
+  <text class="rl" x="496" y="200">decrypt, and encrypt what it writes</text>
+  <text class="dt" x="496" y="212">a write needs 3</text>
+  <rect class="cel" x="470" y="222" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="236">4</text>
+  <text class="rl" x="496" y="236">request the apply job</text>
+  <text class="dt" x="496" y="248">existing plain values sealed</text>
+  <rect class="cel" x="470" y="258" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="272">5</text>
+  <text class="rl" x="496" y="272">request the revert job</text>
+  <text class="dt" x="496" y="284">a declassification, audited</text>
+  <rect class="bad" x="470" y="294" width="222" height="32" rx="3"/>
+  <text class="nm" x="480" y="308">6</text>
+  <text class="rl" x="496" y="308">admin</text>
+  <text class="dt" x="496" y="320">alone updates a row's labels</text>
+
+  <rect class="gr" x="16" y="356" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="371">Cleared for every row of a department, no encryption level: a statement that reads the column is refused.</text>
+  <text class="dt" x="28" y="385">The encryption level and no clearance: no row is reached, so there is nothing to open</text>
+
+  <text class="stw" x="16" y="408">SHIPPED: THE CHECK AND THE SCALE IN YTPROXY 0.3.x - ITS UNIT TEST NOT IN A RUN READ</text>
+  <text class="st" x="16" y="424">TESTED: LEVEL 6'S LABEL COLUMNS AS A POSTGRESQL GRANT, IN SCHEMA GUARD'S CRATE</text>
+</svg>

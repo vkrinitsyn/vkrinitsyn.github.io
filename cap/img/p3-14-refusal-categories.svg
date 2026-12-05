@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" width="720" height="488"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Failing closed: the refusal categories of row access and of an encrypted column</title>
+  <desc id="de">A statement that reaches ytproxy has three outcomes: it is rewritten, when its shape is one the rewrite knows; it passes, when it reads nothing covered; or it is refused before any node sees it, with the insufficient-privilege error, when it is in a category the proxy cannot make safe. Left, the categories of row access, which apply under the enforcement setting: a statement that could hide a read from the proxy, such as a DO block or a CREATE of a function, procedure, view, rule or trigger; one that cannot be read and names a covered table, unless its first word reads no table; one that reads a covered table in a form the rewrite does not condition, such as TABLE, an INSERT from a query or a COPY of the table; one that writes past the conditions, such as an upsert, a row moved along its path, or an id or level the subject may not write; and a session with nobody to filter for. Without the setting these go on as written, with whatever conditions could be added. These are tested in the proxy's unit tests, all but the procedure, the rule and the ids dropped when signon cannot be read. Right, the categories of an encrypted column, which apply whatever the setting: a statement that would compute on ciphertext; one that moves values the proxy cannot see one by one; one that would break a value's binding; one that would change what its own names mean; and one that names a column the map refused. These are shipped in ytproxy 0.3.x, their unit tests not in a run read. A band: the proxy does not prove an arbitrary statement safe; it rewrites the shapes it knows, and the list of categories is the security property.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .num  { font-size: 10px; font-weight: 700; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">FAILING CLOSED IS A LIST OF REFUSAL CATEGORIES - AND THE LIST IS THE DESIGN</text>
+
+  <rect class="bx" x="16" y="34" width="120" height="58" rx="5"/>
+  <text class="nm" x="28" y="56">A statement</text>
+  <text class="dt" x="28" y="72">reaches ytproxy:</text>
+  <text class="dt" x="28" y="85">three outcomes</text>
+  <path class="ar" d="M136 63 L 148 63"/>
+  <path class="ah" d="M146 59 L 154 63 L 146 67 Z"/>
+  <rect class="hi" x="154" y="34" width="168" height="58" rx="5"/>
+  <text class="rl" x="166" y="54">rewritten</text>
+  <text class="dt" x="166" y="68">a shape the rewrite knows:</text>
+  <text class="dt" x="166" y="82">conditioned, or sealed</text>
+  <rect class="cel" x="330" y="34" width="150" height="58" rx="5"/>
+  <text class="rl" x="342" y="54">passes</text>
+  <text class="dt" x="342" y="68">it reads nothing covered,</text>
+  <text class="dt" x="342" y="82">or no table at all</text>
+  <rect class="bad" x="488" y="34" width="216" height="58" rx="5"/>
+  <text class="wl" x="500" y="54">refused, before any node</text>
+  <text class="dt" x="500" y="68">a category it cannot make safe;</text>
+  <text class="dt" x="500" y="82">the insufficient-privilege error</text>
+
+  <rect class="bx" x="16" y="104" width="340" height="292" rx="5"/>
+  <text class="tag" x="28" y="122">ROW ACCESS - UNDER THE ENFORCEMENT SETTING</text>
+  <rect class="cel" x="24" y="130" width="324" height="40" rx="3"/>
+  <text class="num" x="32" y="146">1</text>
+  <text class="rl" x="46" y="146">could hide a read from the proxy</text>
+  <text class="dt" x="46" y="160">DO; CREATE of a function, procedure, view, rule, trigger</text>
+  <rect class="cel" x="24" y="174" width="324" height="40" rx="3"/>
+  <text class="num" x="32" y="190">2</text>
+  <text class="rl" x="46" y="190">cannot be read, and names a covered table</text>
+  <text class="dt" x="46" y="204">unless its first word reads no table: SHOW, SET, BEGIN</text>
+  <rect class="cel" x="24" y="218" width="324" height="40" rx="3"/>
+  <text class="num" x="32" y="234">3</text>
+  <text class="rl" x="46" y="234">reads a covered table in a form not conditioned</text>
+  <text class="dt" x="46" y="248">TABLE t; an INSERT from a query; a COPY of the table</text>
+  <rect class="cel" x="24" y="262" width="324" height="40" rx="3"/>
+  <text class="num" x="32" y="278">4</text>
+  <text class="rl" x="46" y="278">writes past the conditions</text>
+  <text class="dt" x="46" y="292">an upsert; a row moved on its path; a value not its to write</text>
+  <rect class="cel" x="24" y="306" width="324" height="40" rx="3"/>
+  <text class="num" x="32" y="322">5</text>
+  <text class="rl" x="46" y="322">has nobody to filter for</text>
+  <text class="dt" x="46" y="336">no subject, or its ids dropped: signon unread</text>
+  <text class="dt" x="28" y="364">without the setting, these go on as written, with</text>
+  <text class="dt" x="28" y="378">whatever conditions could be added</text>
+  <text class="st" x="300" y="122">TESTED</text>
+
+  <rect class="bx" x="364" y="104" width="340" height="292" rx="5"/>
+  <text class="tag" x="376" y="122">AN ENCRYPTED COLUMN - WHATEVER THE SETTING</text>
+  <rect class="cel" x="372" y="130" width="324" height="40" rx="3"/>
+  <text class="num" x="380" y="146">1</text>
+  <text class="rl" x="394" y="146">would compute on ciphertext</text>
+  <text class="dt" x="394" y="160">a comparison but IS [NOT] NULL; ORDER BY; GROUP BY</text>
+  <rect class="cel" x="372" y="174" width="324" height="40" rx="3"/>
+  <text class="num" x="380" y="190">2</text>
+  <text class="rl" x="394" y="190">moves values it cannot see one by one</text>
+  <text class="dt" x="394" y="204">COPY; a cursor; INSERT ... SELECT into the column</text>
+  <rect class="cel" x="372" y="218" width="324" height="40" rx="3"/>
+  <text class="num" x="380" y="234">3</text>
+  <text class="rl" x="394" y="234">would break a value's binding</text>
+  <text class="dt" x="394" y="248">an UPDATE of the key; a write of the version column</text>
+  <rect class="cel" x="372" y="262" width="324" height="40" rx="3"/>
+  <text class="num" x="380" y="278">4</text>
+  <text class="rl" x="394" y="278">would change what its own names mean</text>
+  <text class="dt" x="394" y="292">a search path in the same text; a * the map lacks</text>
+  <rect class="cel" x="372" y="306" width="324" height="40" rx="3"/>
+  <text class="num" x="380" y="322">5</text>
+  <text class="rl" x="394" y="322">names a column the map refused</text>
+  <text class="dt" x="394" y="336">said once in the log, when the map is built</text>
+  <text class="dt" x="376" y="364">each is what PostgreSQL could no longer answer</text>
+  <text class="dt" x="376" y="378">correctly on ciphertext, or what would unbind a value</text>
+  <text class="stw" x="618" y="122">SHIPPED</text>
+
+  <rect class="gr" x="16" y="408" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="423">The proxy does not prove an arbitrary statement safe. It rewrites the shapes it knows.</text>
+  <text class="dt" x="28" y="437">What it cannot make safe it refuses, before any node: the list of categories is the security property</text>
+
+  <text class="st" x="16" y="460">TESTED: THE ROW-ACCESS REFUSALS BUT THE PROCEDURE, THE RULE AND THE IDS DROPPED - THE NIGHTLY RUN OF 2026-12-04</text>
+  <text class="stw" x="16" y="474">SHIPPED: THE ENCRYPTED COLUMN'S REFUSALS - YTPROXY 0.3.x, THEIR UNIT TESTS NOT IN A RUN READ</text>
+</svg>

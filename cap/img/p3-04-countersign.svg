@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 612" width="720" height="612"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Across a link: the upper cluster approves a lower cluster's CA and countersigns it</title>
+  <desc id="de">Two lanes, a lower cluster on the left and an upper cluster on the right. At the
+    top, the link set up from both ends with the command-line tool's link commands: the
+    upper's leader prints its root and the line the lower's operator runs, and the
+    lower's leader pins that root and prints the approval the upper's operator runs;
+    tested in the nightly. Step 1: the lower offers its own self-signed CA with a proof
+    of the CA's key, and its sign-in is refused until that CA is approved, tested in the
+    nightly; on the upper, the leader holds a pending entry named by the lower zone's
+    uuid. Step 2, highlighted, on the upper: the operator approves with the same SQL or
+    the same approve command, given the lower CA's fingerprint, and an approval naming
+    another key is refused, tested in the nightly; the approved-key record then names the
+    zone's CA. Step 3: the upper answers with the lower's CA countersigned by its current
+    version and with its live roots, each newer root cross-signed by the one before;
+    tested in the nightly that every lower node holds the countersigned CA and the
+    upper's root. On the lower, highlighted: it takes only what chains to the upper root
+    it pinned, and nothing without a pin; the countersigned CA is kept as a row of its own
+    and the self-signed CA stays, so a node that misses the new row still speaks TLS
+    inside its own cluster; shipped. Below: rotations keep the chain - a lower's new CA is
+    countersigned by continuity with no operator, its old CA key revoked on the upper, and
+    the upper retires its old version only once every lower holds a CA countersigned by
+    the new one; tested in the nightly. Neighbours under one upper need no approval and
+    sign in to each other, tested in the nightly; neighbours with no common upper approve
+    each other's CA, shipped. Each sign-in proves the CA's key once, over the challenge
+    the upper's last answer handed it, shipped. A band: a link is refused unless
+    skv_secrets and peer_tls are on in both clusters, and no master key crosses a link;
+    shipped in 1.19.0.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">THE LOWER CLUSTER</text>
+  <text class="hd" x="404" y="24">THE UPPER CLUSTER</text>
+
+  <!-- set-up -->
+  <rect class="bx" x="16" y="36" width="688" height="62" rx="5"/>
+  <text class="nm" x="28" y="54">set up from both ends, with the command-line tool's link commands</text>
+  <text class="dt" x="28" y="69">the upper's leader prints its root and the line the lower's operator runs; the lower's leader pins that root</text>
+  <text class="dt" x="28" y="83">and prints the approval the upper's operator runs</text>
+  <text class="st" x="560" y="83">TESTED IN THE NIGHTLY</text>
+
+  <line class="lane" x1="360" y1="106" x2="360" y2="420"/>
+
+  <!-- 1 -->
+  <rect class="bx" x="16" y="112" width="300" height="76" rx="5"/>
+  <text class="nm" x="28" y="130">1  the lower offers its CA</text>
+  <text class="dt" x="28" y="145">its own self-signed CA, with a proof of the CA's key</text>
+  <text class="dt" x="28" y="159">its sign-in refused until that CA is approved</text>
+  <text class="st" x="28" y="176">TESTED IN THE NIGHTLY</text>
+  <path class="arr" d="M316 150 H402" marker-end="url(#aa)"/>
+
+  <rect class="bx" x="404" y="112" width="300" height="76" rx="5"/>
+  <text class="nm" x="416" y="130">a pending entry on the upper's leader</text>
+  <text class="dt" x="416" y="145">named by the lower zone's uuid, holding the</text>
+  <text class="dt" x="416" y="159">lower's CA and its fingerprint</text>
+  <text class="st" x="416" y="176">TESTED IN THE NIGHTLY</text>
+
+  <!-- 2 -->
+  <path class="arr" d="M554 188 V198" marker-end="url(#aa)"/>
+  <rect class="hi" x="404" y="200" width="300" height="90" rx="5"/>
+  <text class="nm" x="416" y="218">2  the upper's operator approves</text>
+  <text class="dt" x="416" y="233">the same SQL or the same approve command, given</text>
+  <text class="dt" x="416" y="247">the lower CA's fingerprint; one naming another key</text>
+  <text class="dt" x="416" y="261">is refused. The record then names the zone's CA</text>
+  <text class="st" x="416" y="278">TESTED IN THE NIGHTLY</text>
+
+  <!-- 3 -->
+  <path class="arr" d="M554 290 V300" marker-end="url(#aa)"/>
+  <rect class="bx" x="404" y="302" width="300" height="104" rx="5"/>
+  <text class="nm" x="416" y="320">3  the upper countersigns</text>
+  <text class="dt" x="416" y="335">the lower's CA, signed by its current version,</text>
+  <text class="dt" x="416" y="349">sent with its live roots - each newer root</text>
+  <text class="dt" x="416" y="363">cross-signed by the one before it</text>
+  <text class="st" x="416" y="380">TESTED IN THE NIGHTLY: COUNTERSIGNED,</text>
+  <text class="st" x="416" y="394">THE ROOT HELD ON EVERY LOWER NODE</text>
+  <path class="arr" d="M404 350 H318" marker-end="url(#aa)"/>
+
+  <rect class="hi" x="16" y="302" width="300" height="104" rx="5"/>
+  <text class="nm" x="28" y="320">the lower takes only what chains</text>
+  <text class="dt" x="28" y="335">to the upper root it pinned - nothing without a pin</text>
+  <text class="dt" x="28" y="349">the countersigned CA is kept as a row of its own;</text>
+  <text class="dt" x="28" y="363">the self-signed CA stays, so a node that misses</text>
+  <text class="dt" x="28" y="377">the new row still speaks TLS in its own cluster</text>
+  <text class="stw" x="28" y="394">SHIPPED</text>
+
+  <!-- rotations -->
+  <rect class="bx" x="16" y="428" width="688" height="62" rx="5"/>
+  <text class="nm" x="28" y="446">rotations keep the chain</text>
+  <text class="dt" x="28" y="461">a lower's new CA is countersigned by continuity, no operator, and its old CA key revoked on the upper; the upper</text>
+  <text class="dt" x="28" y="475">retires its old version only once every lower holds a CA countersigned by the new one</text>
+  <text class="st" x="560" y="475">TESTED IN THE NIGHTLY</text>
+
+  <!-- neighbours, and the sign-in -->
+  <rect class="bx" x="16" y="502" width="336" height="62" rx="5"/>
+  <text class="nm" x="28" y="520">neighbours</text>
+  <text class="dt" x="28" y="535">under one upper: no approval, each signs in to the other</text>
+  <text class="st" x="28" y="549">TESTED IN THE NIGHTLY</text>
+  <text class="dt" x="174" y="549">no common upper: <tspan class="stw">SHIPPED</tspan></text>
+
+  <rect class="bx" x="368" y="502" width="336" height="62" rx="5"/>
+  <text class="nm" x="380" y="520">each sign-in proves the CA's key once</text>
+  <text class="dt" x="380" y="535">over the challenge the upper's last answer handed it,</text>
+  <text class="dt" x="380" y="549">one use each</text>
+  <text class="stw" x="640" y="549">SHIPPED</text>
+
+  <rect class="band" x="16" y="576" width="688" height="28" rx="4"/>
+  <text class="dt" x="30" y="594">A link is refused unless <tspan class="mono">skv_secrets</tspan> and <tspan class="mono">peer_tls</tspan> are on in both clusters; no master key crosses a link.   <tspan class="stw">SHIPPED IN 1.19.0</tspan></text>
+</svg>

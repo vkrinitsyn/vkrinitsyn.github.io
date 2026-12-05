@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" width="720" height="426"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Four estates of evidence</title>
+  <desc id="de">Four estates side by side. The nightly, tested: topology-3 passed 473 checks with none failed in the run of 2026-12-04 08:04 UTC on build 1.21.11 - the join test 41, the privilege test 6, the session lock 20 and the column-encryption job script 9; topology-1 passed 308, the alert script 16 of them; hier passed 111, the link TLS script 15 of them; those runs did not publish because other suites failed. The crates' unit tests, tested in the nightly's deps suite in the forced run of 2026-12-04 05:00 UTC: signon 87, ytproxy 483 and 1, etcds 198 and 1, Schema Guard's crate 208, sge 150 and 10, all passed, default features, library and binary tests only; the release notes state the fuller figures, signon 197, ytproxy 492, Schema Guard 219. The store's own scripts, outside the nightly: genesis, wraps, rotation, retirement, recovery, mutual TLS, a function's secret and the broker bridge, green on a four-node fixture on 2026-10-13 as earlier chapters report, not re-read here. The leveled-access suite, run by hand: the identity provider, signon's rules and both of ytproxy's modes, seven scripts, complete and public, not in the nightly, no run committed, so what it shows is what its scripts assert. Warm: two halves, two runs - the session lock passed in the nightly on a node, the two modes are asserted by hand, and no single run drives a person from the provider through the lock to the rows.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">FOUR ESTATES OF EVIDENCE - WHAT EACH COVERS, AND THE RUN READ</text>
+
+  <rect class="hi" x="16" y="34" width="336" height="150" rx="5"/>
+  <text class="tag" x="28" y="52">THE NIGHTLY - TOPOLOGY AND HIERARCHY</text>
+  <text class="st" x="340" y="52" text-anchor="end">TESTED</text>
+  <text class="rl" x="28" y="72">topology-3: 473 passed, 0 failed</text>
+  <text class="dt" x="28" y="88">run of 2026-12-04 08:04 UTC, build 1.21.11:</text>
+  <text class="dt" x="28" y="102">join test 41, privilege test 6, session lock 20,</text>
+  <text class="dt" x="28" y="116">column-encryption job script 9</text>
+  <text class="rl" x="28" y="136">topology-1: 308 passed - the alert script 16</text>
+  <text class="rl" x="28" y="152">hier: 111 passed - the link TLS script 15</text>
+  <text class="dt" x="28" y="172">not published: other suites failed in those runs</text>
+
+  <rect class="hi" x="368" y="34" width="336" height="150" rx="5"/>
+  <text class="tag" x="380" y="52">THE CRATES' UNIT TESTS - DEPS SUITE</text>
+  <text class="st" x="692" y="52" text-anchor="end">TESTED</text>
+  <text class="rl" x="380" y="72">run of 2026-12-04 05:00 UTC, forced</text>
+  <text class="dt" x="380" y="88">signon 87, ytproxy 483 and 1, etcds 198 and 1,</text>
+  <text class="dt" x="380" y="102">Schema Guard's crate 208, sge 150 and 10: all passed</text>
+  <text class="rl" x="380" y="122">default features, library and binary tests</text>
+  <text class="dt" x="380" y="138">integration tests and features left off: not counted</text>
+  <text class="dt" x="380" y="158">the release notes state the fuller figures:</text>
+  <text class="dt" x="380" y="172">signon 197, ytproxy 492, Schema Guard 219</text>
+
+  <rect class="cel" x="16" y="194" width="336" height="112" rx="5"/>
+  <text class="tag" x="28" y="212">THE STORE'S OWN SCRIPTS - OUTSIDE THE NIGHTLY</text>
+  <text class="rl" x="28" y="232">genesis, wraps, rotation, retirement, recovery</text>
+  <text class="dt" x="28" y="248">mutual TLS, a function's secret, the broker bridge</text>
+  <text class="dt" x="28" y="268">green on a four-node fixture on 2026-10-13,</text>
+  <text class="dt" x="28" y="282">as chapters 02 to 05 and 15 report</text>
+  <text class="stw" x="28" y="298">NOT RE-READ HERE; NO LATER RUN READ</text>
+
+  <rect class="old" x="368" y="194" width="336" height="112" rx="5"/>
+  <text class="tgw" x="380" y="212">THE LEVELED-ACCESS SUITE - RUN BY HAND</text>
+  <text class="rl" x="380" y="232">the identity provider, signon's rules,</text>
+  <text class="rl" x="380" y="248">both of ytproxy's modes</text>
+  <text class="dt" x="380" y="268">seven scripts, complete and public; not in the</text>
+  <text class="dt" x="380" y="282">nightly's suite list, results or coverage file</text>
+  <text class="tgw" x="380" y="298">NO RUN COMMITTED - ITS SCRIPTS ASSERT</text>
+
+  <rect class="bad" x="16" y="316" width="688" height="52" rx="5"/>
+  <text class="wl" x="28" y="334">two halves, two runs</text>
+  <text class="dt" x="28" y="350">the session lock passed in the nightly on a node; the two modes are asserted in the hand-run suite;</text>
+  <text class="dt" x="28" y="364">no single run drives a person from the provider through the lock to the rows</text>
+
+  <text class="st" x="16" y="386">TESTED: ONLY WHERE A RUN'S RESULT WAS READ, NAMED WITH ITS DATE</text>
+  <text class="stw" x="16" y="400">CARRIED: THE STORE'S RECORD OF 2026-10-13, FROM THE CHAPTERS BEFORE THIS ONE</text>
+  <text class="tgw" x="16" y="414">ASSERTED: THE LEVELED-ACCESS SUITE, READ FROM ITS SCRIPTS' TEXT - NO RECORDED RUN</text>
+</svg>

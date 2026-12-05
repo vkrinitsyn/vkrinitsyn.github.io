@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" width="720" height="428"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A refusal is three texts: the client's, the log's and the audit's</title>
+  <desc id="de">Left, one refusal: a statement refused, or a value of the session's that will not open. It is told three ways. The client gets the insufficient-privilege error before the statement reaches a node, with a reason it can act on: for an encrypted column, the column, the groups that open it and the level it needed; for a level or a token, that the statement must be sent alone, as a simple query, between transactions; a token that does not hold is refused as the authorisation failure it is. The log gets the record: who, which column, which rows, and why; a column the map refused is said there once, when the map is built. The audit gets who, which column and which rows, never a value: each decrypt, encrypt, label update, job request and refusal goes to the cluster's append-only, synced audit table of the statement's database, and a refusal and a value that does not open go to the cluster's alert table as well; reading the audit back is chapter 18's and the alerts chapter 17's. Below, what a refusal must not tell: a person's token is taken as a password only under one configured login name, and under another name it fails as a wrong password does; an unknown user is asked the question a known one is asked; the admin endpoint's rows leave out the names of users, databases and applications and the clients' addresses unless a setting asks for them. The three texts, the audit and the alert are shipped in ytproxy 0.3.x; the login's answers and the admin rows are tested in the proxy's unit tests in the nightly run of 2026-12-04.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  </style>
+
+  <text class="hd" x="16" y="22">A REFUSAL IS THREE TEXTS - EACH READER IS TOLD SOMETHING DIFFERENT</text>
+
+  <rect class="bad" x="16" y="34" width="124" height="226" rx="5"/>
+  <text class="wl" x="28" y="54">One refusal</text>
+  <text class="dt" x="28" y="74">a statement in a</text>
+  <text class="dt" x="28" y="88">refused category</text>
+  <text class="dt" x="28" y="112">or a pack of the</text>
+  <text class="dt" x="28" y="126">session's that will</text>
+  <text class="dt" x="28" y="140">not open - which also</text>
+  <text class="dt" x="28" y="154">ends the session</text>
+
+  <path class="ar" d="M140 50 L 617 50"/>
+  <path class="ar" d="M244 50 L 244 60"/>
+  <path class="ah" d="M240 59 L 244 67 L 248 59 Z"/>
+  <path class="ar" d="M432 50 L 432 60"/>
+  <path class="ah" d="M428 59 L 432 67 L 436 59 Z"/>
+  <path class="ar" d="M617 50 L 617 60"/>
+  <path class="ah" d="M613 59 L 617 67 L 621 59 Z"/>
+
+  <rect class="cel" x="154" y="68" width="180" height="192" rx="5"/>
+  <text class="tag" x="166" y="86">THE CLIENT</text>
+  <text class="rl" x="166" y="104">the insufficient-privilege</text>
+  <text class="rl" x="166" y="118">error, before any node</text>
+  <text class="dt" x="166" y="136">with a reason it can act on:</text>
+  <text class="dt" x="166" y="152">an encrypted column - the</text>
+  <text class="dt" x="166" y="166">column, the groups that open</text>
+  <text class="dt" x="166" y="180">it, the level it needed</text>
+  <text class="dt" x="166" y="196">a level or a token - send it</text>
+  <text class="dt" x="166" y="210">alone, as a simple query,</text>
+  <text class="dt" x="166" y="224">between transactions</text>
+  <text class="dt" x="166" y="240">a token that does not hold -</text>
+  <text class="dt" x="166" y="254">the authorisation failure</text>
+
+  <rect class="cel" x="344" y="68" width="176" height="192" rx="5"/>
+  <text class="tag" x="356" y="86">THE LOG</text>
+  <text class="rl" x="356" y="104">the record</text>
+  <text class="dt" x="356" y="122">who, which column, which</text>
+  <text class="dt" x="356" y="136">rows, and why</text>
+  <text class="dt" x="356" y="160">a column the map refused:</text>
+  <text class="dt" x="356" y="174">said once, when the map</text>
+  <text class="dt" x="356" y="188">is built</text>
+
+  <rect class="hi" x="530" y="68" width="174" height="192" rx="5"/>
+  <text class="tag" x="542" y="86">THE AUDIT</text>
+  <text class="rl" x="542" y="104">who, which column, which</text>
+  <text class="rl" x="542" y="118">rows - never a value</text>
+  <text class="dt" x="542" y="136">each decrypt, encrypt, label</text>
+  <text class="dt" x="542" y="150">update, job request and</text>
+  <text class="dt" x="542" y="164">refusal, to the append-only,</text>
+  <text class="dt" x="542" y="178">synced audit table of the</text>
+  <text class="dt" x="542" y="192">statement's database</text>
+  <text class="dt" x="542" y="212">a refusal and a value that</text>
+  <text class="dt" x="542" y="226">does not open: the alert</text>
+  <text class="dt" x="542" y="240">table as well</text>
+
+  <rect class="bx" x="16" y="272" width="688" height="108" rx="5"/>
+  <text class="tag" x="28" y="290">WHAT A REFUSAL MUST NOT TELL</text>
+  <rect class="cel" x="24" y="298" width="672" height="24" rx="3"/>
+  <text class="rl" x="32" y="314">a token is a password only under one configured login name; under another it fails as a wrong password</text>
+  <text class="st" x="652" y="314">TESTED</text>
+  <rect class="cel" x="24" y="326" width="672" height="24" rx="3"/>
+  <text class="rl" x="32" y="342">an unknown user is asked the question a known one is asked, so asking reveals no user</text>
+  <text class="st" x="652" y="342">TESTED</text>
+  <rect class="cel" x="24" y="354" width="672" height="24" rx="3"/>
+  <text class="rl" x="32" y="370">the admin endpoint's rows leave out the names and the clients' addresses unless a setting asks</text>
+  <text class="st" x="652" y="370">TESTED</text>
+
+  <text class="stw" x="16" y="398">SHIPPED: THE THREE TEXTS, THE AUDIT AND THE ALERT - YTPROXY 0.3.x; READ BACK IN CHAPTER 18, THE ALERTS IN 17</text>
+  <text class="st" x="16" y="412">TESTED: THE TOKEN AND LOGIN ANSWERS AND THE ADMIN ROWS - THE PROXY'S UNIT TESTS, THE NIGHTLY RUN OF 2026-12-04</text>
+</svg>

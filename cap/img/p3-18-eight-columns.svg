@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One table, eight columns, no value</title>
+  <desc id="de">The audit table, in the extension's schema beside the configuration table and the job table, drawn as its eight columns: an id, a random uuid made by the database; a time, the time of the insert, by default the node's clock; who, signon's account id or a job's requester; through what, the component that wrote the row; the action, one word - decrypt, encrypt, refuse, label, apply, revert, rotate or compact; the subject, the column by its full name of database, schema, table and column; the rows, a row's key, a count or a range; and a detail, free text such as a reason or a job's id. Beside it, dashed, the value, which is in no column: the subject is a name, the rows are keys or a count, the detail is the engine's own words, so a row records that a person read a column of a row, never what it said. The id is a random uuid rather than a sequence because rows are written on many nodes and replicated to all of them. The table is registered as extension configuration data, so pg_dump carries its rows. Shipped in the extension's SQL version 1.21, in YT Cluster 1.21.7 and YT Cluster lite 1.21.7; the reason for the uuid is derived.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .arw  { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .ahw  { fill: var(--warn); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">ONE TABLE, EIGHT COLUMNS - AND NO VALUE IN ANY OF THEM</text>
+  <rect class="hi" x="16" y="34" width="440" height="320" rx="5"/>
+  <text class="tag" x="28" y="52">THE AUDIT TABLE - IN THE EXTENSION'S SCHEMA</text>
+  <text class="dt" x="28" y="68">beside the configuration table and the job table</text>
+  <rect class="cel" x="28" y="80" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="97">an id</text>
+  <text class="dt" x="136" y="97">a random uuid, made by the database</text>
+  <rect class="cel" x="28" y="110" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="127">a time</text>
+  <text class="dt" x="136" y="127">the time of the insert - by default the node's clock</text>
+  <rect class="cel" x="28" y="140" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="157">who</text>
+  <text class="dt" x="136" y="157">signon's account id, or a job's requester</text>
+  <rect class="cel" x="28" y="170" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="187">through what</text>
+  <text class="dt" x="136" y="187">the component that wrote the row</text>
+  <rect class="cel" x="28" y="200" width="416" height="40" rx="3"/>
+  <text class="rl" x="40" y="217">the action</text>
+  <text class="dt" x="136" y="217">one word: decrypt, encrypt, refuse, label,</text>
+  <text class="dt" x="136" y="231">apply, revert, rotate, compact</text>
+  <rect class="cel" x="28" y="244" width="416" height="40" rx="3"/>
+  <text class="rl" x="40" y="261">the subject</text>
+  <text class="dt" x="136" y="261">the column by its full name: database, schema,</text>
+  <text class="dt" x="136" y="275">table and column</text>
+  <rect class="cel" x="28" y="288" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="305">the rows</text>
+  <text class="dt" x="136" y="305">a row's key, a count, or a range</text>
+  <rect class="cel" x="28" y="318" width="416" height="26" rx="3"/>
+  <text class="rl" x="40" y="335">a detail</text>
+  <text class="dt" x="136" y="335">free text: a reason, a job's id</text>
+  <rect class="old" x="470" y="34" width="234" height="124" rx="5"/>
+  <text class="tgw" x="482" y="52">THE VALUE - IN NO COLUMN</text>
+  <text class="dt" x="482" y="72">the subject is a name</text>
+  <text class="dt" x="482" y="86">the rows are keys or a count</text>
+  <text class="dt" x="482" y="100">the detail is the engine's own words</text>
+  <text class="rl" x="482" y="122">a row records that a person read</text>
+  <text class="rl" x="482" y="136">a column of a row, never what it said</text>
+  <rect class="bx" x="470" y="168" width="234" height="88" rx="5"/>
+  <text class="tag" x="482" y="188">A RANDOM UUID, NOT A SEQUENCE</text>
+  <text class="dt" x="482" y="206">rows are written on many nodes and</text>
+  <text class="dt" x="482" y="220">replicated to all of them; no shared</text>
+  <text class="dt" x="482" y="234">sequence numbers them</text>
+  <rect class="bx" x="470" y="266" width="234" height="88" rx="5"/>
+  <text class="tag" x="482" y="286">EXTENSION CONFIGURATION DATA</text>
+  <text class="dt" x="482" y="304">registered as such, so pg_dump</text>
+  <text class="dt" x="482" y="318">carries its rows, not an empty table</text>
+  <text class="st" x="16" y="376">SHIPPED: THE EXTENSION'S SQL VERSION 1.21, IN YT CLUSTER 1.21.7 AND YT CLUSTER LITE 1.21.7</text>
+  <text class="stw" x="16" y="390">DERIVED: A UUID BECAUSE NO SHARED SEQUENCE NUMBERS ROWS WRITTEN ON MANY NODES</text>
+</svg>

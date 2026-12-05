@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One mapping rule reads one claim and gives up to five things; the rules together make the subject</title>
+  <desc id="de">Three columns. Left, what a rule matches: a source, SAML, OIDC, SCIM or any; a claim name, groups for membership; and a match kind held to four values by a check constraint - by name, the value equal to the pattern; by prefix, the rest captured; by regular expression, the whole value with its groups captured; by id, the group's id at the provider, from SCIM. Rules apply in id order and every matched rule counts. Middle, one worked case: the claim groups = /clearance/3, a regular expression rule capturing the digits, the capture 3, and the rule giving the named level sal = $1, so sal 3. Right, what a rule gives, each optional: an ABAC group; a label with a level that caps what an entry matched through it gives; a ceiling on the action scale, not on levels; the PostgreSQL group role ytproxy logs in to a node as; a named level whose value is a number of 0 or more or a capture. A rule is checked when added. Below, every rule against every claim at each sign-in and SCIM change makes the subject: groups and labels as sets, PostgreSQL roles in rule order once each, the lowest ceiling, the highest named level, and the ids of the rules that fired. The version moves when the access moved and for nothing else. No rule fired means no subject, and a refused token. A line: shipped in signon 1.1.0, the crate's tests of the rules not in a run read, the same mapping simulated in a model.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">ONE RULE: IT READS ONE CLAIM, AND GIVES UP TO FIVE THINGS</text>
+  <rect class="bx" x="16" y="34" width="250" height="232" rx="5"/>
+  <text class="nm" x="28" y="54">What it matches</text>
+  <text class="rl" x="28" y="76">a source</text>
+  <text class="dt" x="28" y="90">SAML, OIDC, SCIM, or any of them</text>
+  <text class="rl" x="28" y="108">a claim name</text>
+  <text class="dt" x="28" y="122">the attribute or claim; groups for membership</text>
+  <text class="rl" x="28" y="140">a match kind</text>
+  <text class="dt" x="28" y="154">held to four values by a check constraint</text>
+  <text class="dt" x="38" y="172">by name: the value equal to the pattern</text>
+  <text class="dt" x="38" y="187">by prefix: the rest of the value captured</text>
+  <text class="dt" x="38" y="202">by regex: the whole value, groups captured</text>
+  <text class="dt" x="38" y="217">by id: the group's id at the provider, from SCIM</text>
+  <text class="dt" x="28" y="256">applied in id order; every matched rule counts</text>
+  <rect class="hi" x="282" y="34" width="156" height="232" rx="5"/>
+  <text class="nm" x="294" y="54">One worked case</text>
+  <text class="rl" x="294" y="78">the claim</text>
+  <text class="cd" x="294" y="93">groups = /clearance/3</text>
+  <text class="rl" x="294" y="115">the rule, by regex</text>
+  <text class="cd" x="294" y="130">^/clearance/([0-9]+)$</text>
+  <text class="rl" x="294" y="152">the capture</text>
+  <text class="cd" x="294" y="167">$1 = 3</text>
+  <text class="rl" x="294" y="189">it gives a named level</text>
+  <text class="cd" x="294" y="204">sal = $1</text>
+  <text class="wl" x="294" y="226">so: sal 3</text>
+  <path class="ar" d="M266 150 L 277 150"/>
+  <path class="ah" d="M276 146 L 276 154 L 282 150 Z"/>
+  <path class="ar" d="M438 150 L 449 150"/>
+  <path class="ah" d="M448 146 L 448 154 L 454 150 Z"/>
+  <rect class="bx" x="454" y="34" width="250" height="232" rx="5"/>
+  <text class="nm" x="466" y="54">What it gives, each optional</text>
+  <text class="rl" x="466" y="76">an ABAC group</text>
+  <text class="dt" x="466" y="90">a name; a capture may be written in</text>
+  <text class="rl" x="466" y="106">a label, with a level</text>
+  <text class="dt" x="466" y="120">a key and a value; the level caps what an</text>
+  <text class="dt" x="466" y="133">entry matched through that label gives</text>
+  <text class="rl" x="466" y="149">a ceiling</text>
+  <text class="dt" x="466" y="163">a cap on the action scale, not on levels</text>
+  <text class="rl" x="466" y="179">a PostgreSQL role</text>
+  <text class="dt" x="466" y="193">the group role ytproxy logs in to a node as</text>
+  <text class="rl" x="466" y="209">a named level</text>
+  <text class="dt" x="466" y="223">a name and a value: a number of 0 or more,</text>
+  <text class="dt" x="466" y="236">or a capture of the claim</text>
+  <text class="dt" x="466" y="257">checked when added; a bad one is refused</text>
+  <text class="hd" x="16" y="292">EVERY RULE AGAINST EVERY CLAIM, AT EACH SIGN-IN AND SCIM CHANGE: THE SUBJECT</text>
+  <rect class="cel" x="16" y="302" width="130" height="40" rx="4"/>
+  <text class="rl" x="26" y="318">groups, labels</text>
+  <text class="dt" x="26" y="332">as sets</text>
+  <rect class="cel" x="155.5" y="302" width="130" height="40" rx="4"/>
+  <text class="rl" x="165.5" y="318">PostgreSQL roles</text>
+  <text class="dt" x="165.5" y="332">rule order, once each</text>
+  <rect class="cel" x="295.0" y="302" width="130" height="40" rx="4"/>
+  <text class="rl" x="305.0" y="318">the ceiling</text>
+  <text class="dt" x="305.0" y="332">the lowest matched</text>
+  <rect class="cel" x="434.5" y="302" width="130" height="40" rx="4"/>
+  <text class="rl" x="444.5" y="318">a named level</text>
+  <text class="dt" x="444.5" y="332">the highest matched</text>
+  <rect class="cel" x="574.0" y="302" width="130" height="40" rx="4"/>
+  <text class="rl" x="584.0" y="318">the rules fired</text>
+  <text class="dt" x="584.0" y="332">by id: the why</text>
+  <rect class="hi" x="16" y="352" width="688" height="44" rx="4"/>
+  <text class="rl" x="28" y="370">The version moves when the access moved, and for nothing else</text>
+  <text class="dt" x="28" y="386">the same groups, labels, ceiling, roles and named levels keep the version; a role less or a lower ceiling is the next one</text>
+  <rect class="bad" x="16" y="404" width="688" height="26" rx="4"/>
+  <text class="wl" x="28" y="421">No rule fired: no subject - signed in at the provider, and refused a token here</text>
+  <text class="stw" x="16" y="450">SHIPPED IN SIGNON 1.1.0 - THE CRATE'S TESTS OF THE RULES NOT IN A RUN READ; THE SAME MAPPING SIMULATED IN A MODEL</text>
+</svg>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A session's life: a row on the server, a cookie that is not in it, and the ways it ends</title>
+  <desc id="de">Left to right, a session's life. A route in: a password, a verification link,
+    a reset, a provider, a customer connection, or a caller that is not a browser, recorded
+    on the session. What is minted: the browser gets 32 random bytes in a cookie that is
+    HttpOnly, SameSite=Lax, Secure and on the root path; the sessions table, highlighted,
+    keeps a row with only the SHA-256 of the cookie, a separate uuid handle for listing and
+    revoking, the route in, and the client's address and user agent. On every request the
+    cookie is hashed and the row found by that hash, with no comparison in application code,
+    and the account and its roles are read again, so a suspension, a revoked role or a
+    sign-out of every device takes effect on the next request; a caller that is not a
+    browser checks its token the same way, and the last-seen time is written at most once a
+    minute. Below, how a session ends: signing out deletes the row; a person ends one
+    session, scoped to the caller in the SQL, or all the others; a password change ends every
+    other session; a reset ends all of them; every session one connection minted ends in one
+    statement; an optional task the host starts sweeps expired rows. All shipped. A band: the
+    shape avoided, a signed token carrying verification and roles, stays valid until it
+    expires; a reader of the table gets no cookie that works. No public check exercises a
+    session.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="16"  y="22">1. A ROUTE IN</text>
+  <text class="hd" x="198" y="22">2. WHAT IS MINTED</text>
+  <text class="hd" x="476" y="22">3. EVERY REQUEST</text>
+
+  <!-- route in -->
+  <rect class="bx" x="16" y="32" width="164" height="168" rx="5"/>
+  <text class="dt" x="28" y="52">a password</text>
+  <text class="dt" x="28" y="68">a verification link</text>
+  <text class="dt" x="28" y="84">a reset</text>
+  <text class="dt" x="28" y="100">a provider</text>
+  <text class="dt" x="28" y="116">a customer connection</text>
+  <text class="dt" x="28" y="132">a caller that is not a</text>
+  <text class="dt" x="28" y="146">browser: a token, no cookie</text>
+  <text class="nm" x="28" y="172">recorded on the session</text>
+  <text class="stw" x="28" y="188">SHIPPED</text>
+
+  <path class="ar" d="M180 116 L 192 116"/>
+  <polygon class="ah" points="198,116 190,112 190,120"/>
+
+  <!-- minted -->
+  <rect class="bx" x="198" y="32" width="260" height="62" rx="5"/>
+  <text class="nm" x="210" y="50">the browser: a cookie</text>
+  <text class="dt" x="210" y="65">32 random bytes; HttpOnly, SameSite=Lax,</text>
+  <text class="dt" x="210" y="79">Secure, root path</text>
+  <text class="stw" x="446" y="50" text-anchor="end">SHIPPED</text>
+
+  <rect class="hi" x="198" y="102" width="260" height="98" rx="5"/>
+  <text class="nm" x="210" y="120">the sessions table: one row</text>
+  <text class="dt" x="210" y="136">the cookie's SHA-256, never the cookie</text>
+  <text class="dt" x="210" y="150">a separate uuid handle, to list and revoke</text>
+  <text class="dt" x="210" y="164">the route in</text>
+  <text class="dt" x="210" y="178">the client's address and user agent</text>
+  <text class="stw" x="446" y="120" text-anchor="end">SHIPPED</text>
+
+  <path class="ar" d="M458 116 L 470 116"/>
+  <polygon class="ah" points="476,116 468,112 468,120"/>
+
+  <!-- every request -->
+  <rect class="bx" x="476" y="32" width="228" height="168" rx="5"/>
+  <text class="dt" x="488" y="52">the cookie hashed, the row found by</text>
+  <text class="dt" x="488" y="66">that hash: no comparison in code</text>
+  <text class="nm" x="488" y="88">the account and its roles</text>
+  <text class="nm" x="488" y="102">read again, every time</text>
+  <text class="dt" x="488" y="118">a suspension, a revoked role, a sign-out</text>
+  <text class="dt" x="488" y="132">of every device: the next request</text>
+  <text class="dt" x="488" y="152">without a browser: the identity check;</text>
+  <text class="dt" x="488" y="166">last seen written at most once a minute</text>
+  <text class="stw" x="488" y="188">SHIPPED</text>
+
+  <!-- how it ends -->
+  <text class="hd" x="16" y="226">4. HOW IT ENDS</text>
+  <rect class="bx" x="16" y="236" width="224" height="52" rx="5"/>
+  <text class="nm" x="28" y="254">signing out</text>
+  <text class="dt" x="28" y="269">deletes the row</text>
+
+  <rect class="bx" x="248" y="236" width="224" height="52" rx="5"/>
+  <text class="nm" x="260" y="254">the person ends one, or the others</text>
+  <text class="dt" x="260" y="269">from a list, the current one marked;</text>
+  <text class="dt" x="260" y="282">one is scoped to the caller in the SQL</text>
+
+  <rect class="bx" x="480" y="236" width="224" height="52" rx="5"/>
+  <text class="nm" x="492" y="254">a password change</text>
+  <text class="dt" x="492" y="269">ends every other session</text>
+
+  <rect class="hi" x="16" y="296" width="224" height="52" rx="5"/>
+  <text class="nm" x="28" y="314">a reset</text>
+  <text class="dt" x="28" y="329">ends all of them: a recovery leaves</text>
+  <text class="dt" x="28" y="342">no other session alive</text>
+
+  <rect class="bx" x="248" y="296" width="224" height="52" rx="5"/>
+  <text class="nm" x="260" y="314">one connection's sessions</text>
+  <text class="dt" x="260" y="329">every session it minted, by the route</text>
+  <text class="dt" x="260" y="342">in: one statement</text>
+
+  <rect class="bx" x="480" y="296" width="224" height="52" rx="5"/>
+  <text class="nm" x="492" y="314">expiry</text>
+  <text class="dt" x="492" y="329">an optional task the host starts</text>
+  <text class="dt" x="492" y="342">sweeps the expired rows</text>
+
+  <text class="stw" x="16" y="366">ALL SHIPPED - NO PUBLIC CHECK EXERCISES A SESSION</text>
+
+  <rect class="band" x="16" y="378" width="688" height="80" rx="4"/>
+  <text class="nm" x="30" y="396">Why a row and not a signed token</text>
+  <text class="dt" x="30" y="412">A row can be deleted, and the account and roles are read beside it on every request. A signed token carrying the</text>
+  <text class="dt" x="30" y="426">account's verification and roles would stay valid until it expired.  <tspan class="stp">AVOIDED - NOT BUILT</tspan></text>
+  <text class="dt" x="30" y="444">A reader of the table - a backup, a log, an injection elsewhere - gets hashes, and no cookie that works.  <tspan class="stw">SHIPPED</tspan></text>
+</svg>

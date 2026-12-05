@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A person signing in and a program signing in as itself, side by side</title>
+  <desc id="de">A grid comparing a person, chapter 06, with a program signing in as a
+    service account, this chapter, row by row. What proves it: a person's address and a
+    password kept as argon2id, or a provider; a program's own secret, a client secret, an
+    API key or a PostgreSQL password. What it holds afterwards: a person, a session row and
+    a cookie, or a session token with no cookie for a caller that is not a browser; a
+    program, a signed token, or the API key itself on every use. What is read on every use:
+    the person's account and roles; the program's row, switched on and not rotated since.
+    Its LABAC subject: for a person, mapping rules at sign-in, with a version every change
+    moves and the embedder told through a hook; for a program, built straight from the
+    row, its groups, its one role, no labels and version 1 always. What ends it: sign-out,
+    a password change, a reset or a suspension for a person; a rotation or the switch for a
+    program. All shipped. Below, the other machine surface: a daemon such as an etcd
+    server's Auth API relays a person's address and password and holds no service account
+    of its own; it is the person's column, not the program's. A band: the two paths meet
+    in nothing but the crate.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="134" y="22">A PERSON - CHAPTER 06</text>
+  <text class="hd" x="424" y="22">A PROGRAM AS ITSELF - THIS CHAPTER</text>
+
+  <!-- row labels -->
+  <text class="rl" x="16" y="52">what proves it</text>
+  <text class="rl" x="16" y="100">what it holds</text>
+  <text class="rl" x="16" y="148">read on every use</text>
+  <text class="rl" x="16" y="196">its LABAC subject</text>
+  <text class="rl" x="16" y="258">what ends it</text>
+
+  <!-- person column -->
+  <rect class="bx" x="134" y="32" width="280" height="40" rx="5"/>
+  <text class="dt" x="146" y="49">an address and a password, kept as argon2id;</text>
+  <text class="dt" x="146" y="63">or a provider</text>
+  <rect class="bx" x="134" y="80" width="280" height="40" rx="5"/>
+  <text class="dt" x="146" y="97">a session row and its cookie; without a</text>
+  <text class="dt" x="146" y="111">browser, a session token with no cookie</text>
+  <rect class="bx" x="134" y="128" width="280" height="40" rx="5"/>
+  <text class="dt" x="146" y="145">the account and its roles, read again</text>
+  <text class="dt" x="146" y="159">on every request</text>
+  <rect class="bx" x="134" y="176" width="280" height="54" rx="5"/>
+  <text class="dt" x="146" y="193">mapping rules at sign-in: groups, labels, roles;</text>
+  <text class="dt" x="146" y="207">a version every change moves, and the</text>
+  <text class="dt" x="146" y="221">embedder told through a hook</text>
+  <rect class="bx" x="134" y="238" width="280" height="40" rx="5"/>
+  <text class="dt" x="146" y="255">signing out, a password change, a reset,</text>
+  <text class="dt" x="146" y="269">a suspension</text>
+
+  <!-- program column -->
+  <rect class="hi" x="424" y="32" width="280" height="40" rx="5"/>
+  <text class="dt" x="436" y="49">its own secret: a client secret, an API key</text>
+  <text class="dt" x="436" y="63">or a PostgreSQL password</text>
+  <rect class="hi" x="424" y="80" width="280" height="40" rx="5"/>
+  <text class="dt" x="436" y="97">a signed token; or the API key itself,</text>
+  <text class="dt" x="436" y="111">looked up on every use</text>
+  <rect class="hi" x="424" y="128" width="280" height="40" rx="5"/>
+  <text class="dt" x="436" y="145">its row: switched on, and not rotated or</text>
+  <text class="dt" x="436" y="159">switched since the token was issued</text>
+  <rect class="hi" x="424" y="176" width="280" height="54" rx="5"/>
+  <text class="dt" x="436" y="193">straight from the row: its groups, its one role,</text>
+  <text class="dt" x="436" y="207">no labels, version 1 always; a change is</text>
+  <text class="dt" x="436" y="221">seen only by reading the row again</text>
+  <rect class="hi" x="424" y="238" width="280" height="40" rx="5"/>
+  <text class="dt" x="436" y="255">a rotation of any of its secrets, or the</text>
+  <text class="dt" x="436" y="269">switch, which closes all three ways at once</text>
+
+  <text class="stw" x="134" y="296">SHIPPED IN 1.1.0</text>
+  <text class="stw" x="424" y="296">SHIPPED IN 1.1.0, BEHIND A FEATURE OFF BY DEFAULT</text>
+
+  <!-- the relay -->
+  <text class="hd" x="16" y="324">THE OTHER MACHINE SURFACE</text>
+  <rect class="bx" x="134" y="334" width="280" height="54" rx="5"/>
+  <text class="nm" x="146" y="352">a daemon that relays a person</text>
+  <text class="dt" x="146" y="368">an etcd server's Auth API: a person's address</text>
+  <text class="dt" x="146" y="382">and password in, a session token out</text>
+  <path class="ar" d="M274 334 L 274 290"/>
+  <polygon class="ah" points="274,284 270,292 278,292"/>
+  <text class="dt" x="424" y="352">The program proves a person's credentials, not its</text>
+  <text class="dt" x="424" y="366">own, and holds no service account: it belongs in the</text>
+  <text class="dt" x="424" y="380">person's column.  <tspan class="stw">SHIPPED</tspan></text>
+
+  <rect class="band" x="16" y="400" width="688" height="40" rx="4"/>
+  <text class="nm" x="30" y="418">The two paths meet in nothing but the crate</text>
+  <text class="dt" x="30" y="432">A program signs in as itself, under the role it was given; a relay signs a person in, under the person's account and roles.</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 318" width="720" height="318"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What lands before the cluster uses the gate</title>
+  <desc id="de">Top, today in YT Cluster: ytserv embeds etcds 0.25 for its leader, leases, locks and sequences, shipped, and builds it without auth and without approvals. Below, five steps in order, each resting on an earlier chapter. One, a peer token: a secret every node shares, on each call between nodes, taken from the cluster's secret store before any node turns authentication on, chapter 05. Two, signon's tables in the cluster's database, synced like any table, so a session is known on every node, with the last-seen time written at most once a minute, chapter 06. Three, ytserv's own in-process membership calls to etcds, sent as a peer's with the token. Four, rppd, which embeds etcds the same way in the full build, taking the same settings from ytserv. Five, then the gate: signon's LABAC tables in the cluster's database and etcds built with approvals, chapters 09 and 10. Every step is design and none is built; the order is the crate's own account of its use in YT. The gate itself is tested standalone in the crate's public CI, not inside the cluster.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 5 3; }
+    .dz   { fill: var(--panel); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 3; }
+    .lv   { font-size: 18px; font-weight: 700; fill: var(--ink3); }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--ink3); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--ink3); }
+  </style>
+
+  <text class="hd" x="16" y="22">WHAT HAS TO LAND BEFORE THE CLUSTER CAN USE THE GATE - FIVE STEPS, IN ORDER</text>
+
+  <rect class="bx" x="16" y="34" width="688" height="44" rx="5"/>
+  <text class="tag" x="28" y="51">TODAY IN YT CLUSTER</text>
+  <text class="rl" x="160" y="51">ytserv embeds etcds 0.25 for its leader, leases, locks and sequences</text>
+  <text class="stw" x="604" y="51">SHIPPED</text>
+  <text class="dt" x="160" y="68">and builds it without auth and without approvals - inside the cluster, the gate is design</text>
+
+  <!-- 1 -->
+  <rect class="dz" x="16" y="92" width="128" height="176" rx="5"/>
+  <text class="lv" x="26" y="114">1</text>
+  <text class="rl" x="26" y="132">a peer token</text>
+  <text class="dt" x="26" y="152">a secret every node</text>
+  <text class="dt" x="26" y="166">shares, on each call</text>
+  <text class="dt" x="26" y="180">between nodes; taken</text>
+  <text class="dt" x="26" y="194">from the secret</text>
+  <text class="dt" x="26" y="208">store, before any</text>
+  <text class="dt" x="26" y="222">node turns auth on</text>
+  <text class="tag" x="26" y="256">CHAPTER 05</text>
+
+  <path class="ar" d="M144 180 L 150 180"/>
+  <path class="ah" d="M149 176 L 156 180 L 149 184 Z"/>
+
+  <!-- 2 -->
+  <rect class="dz" x="156" y="92" width="128" height="176" rx="5"/>
+  <text class="lv" x="166" y="114">2</text>
+  <text class="rl" x="166" y="132">signon's tables</text>
+  <text class="dt" x="166" y="152">in the cluster's</text>
+  <text class="dt" x="166" y="166">database, synced like</text>
+  <text class="dt" x="166" y="180">any table: a session</text>
+  <text class="dt" x="166" y="194">known on every node;</text>
+  <text class="dt" x="166" y="208">last seen written at</text>
+  <text class="dt" x="166" y="222">most once a minute</text>
+  <text class="tag" x="166" y="256">CHAPTER 06</text>
+
+  <path class="ar" d="M284 180 L 290 180"/>
+  <path class="ah" d="M289 176 L 296 180 L 289 184 Z"/>
+
+  <!-- 3 -->
+  <rect class="dz" x="296" y="92" width="128" height="176" rx="5"/>
+  <text class="lv" x="306" y="114">3</text>
+  <text class="rl" x="306" y="132">ytserv's own calls</text>
+  <text class="dt" x="306" y="152">its in-process</text>
+  <text class="dt" x="306" y="166">membership calls to</text>
+  <text class="dt" x="306" y="180">the embedded etcds,</text>
+  <text class="dt" x="306" y="194">sent as a peer's,</text>
+  <text class="dt" x="306" y="208">with the token</text>
+
+  <path class="ar" d="M424 180 L 430 180"/>
+  <path class="ah" d="M429 176 L 436 180 L 429 184 Z"/>
+
+  <!-- 4 -->
+  <rect class="dz" x="436" y="92" width="128" height="176" rx="5"/>
+  <text class="lv" x="446" y="114">4</text>
+  <text class="rl" x="446" y="132">rppd</text>
+  <text class="dt" x="446" y="152">embeds etcds the</text>
+  <text class="dt" x="446" y="166">same way in the full</text>
+  <text class="dt" x="446" y="180">build, and takes the</text>
+  <text class="dt" x="446" y="194">same settings from</text>
+  <text class="dt" x="446" y="208">ytserv</text>
+
+  <path class="ar" d="M564 180 L 570 180"/>
+  <path class="ah" d="M569 176 L 576 180 L 569 184 Z"/>
+
+  <!-- 5 -->
+  <rect class="hi" x="576" y="92" width="128" height="176" rx="5"/>
+  <text class="lv" x="586" y="114">5</text>
+  <text class="rl" x="586" y="132">then the gate</text>
+  <text class="dt" x="586" y="152">signon's LABAC</text>
+  <text class="dt" x="586" y="166">tables in the</text>
+  <text class="dt" x="586" y="180">cluster's database,</text>
+  <text class="dt" x="586" y="194">and etcds built</text>
+  <text class="dt" x="586" y="208">with approvals</text>
+  <text class="tag" x="586" y="256">CHAPTERS 09, 10</text>
+
+  <text class="tgw" x="16" y="290">DESIGN: EVERY STEP - NONE IS BUILT; THE ORDER IS THE CRATE'S OWN ACCOUNT OF ITS USE IN YT</text>
+  <text class="st" x="16" y="306">TESTED STANDALONE: THE GATE ITSELF, IN ETCDS' PUBLIC CI - NOT INSIDE THE CLUSTER</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The action scale is cumulative and the ceiling cuts it; a named level is another scale</title>
+  <desc id="de">Two scales side by side. Left, the action scale, what a person may do to a resource, from entries: 1 select, 2 insert, 3 update, 4 soft delete, an UPDATE that sets the soft-delete column, 5 delete, 6 DDL, lowest first. A level does its action and every one below it: an entry of 3 covers select, insert and update. An entry of 6 makes a person an administrator of a schema; a ceiling of 4 from a rule, the lowest among the matched rules, cuts it, so 5 and 6 are struck and the person is a level 4 there. An action with no level anywhere is refused. Right, a named level, how high a row the person may see, from the rules and a per-person row: the security access level, 0 to 5 in the drawing; the same rule's ceiling of 1 leaves a named level of 5 at 5, because the ceiling caps no named level. Below, the same six numbers read as decisions: view, comment, recommend, approve, veto, override, cumulative in the same way, capped by the same ceiling, with no name on both scales. A line: shipped in signon 1.1.0, the crate's tests of the scales and the ceiling not in a run read.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">TWO SCALES, ONE CEILING - AND THE CEILING BELONGS TO ONLY ONE OF THEM</text>
+
+  <rect class="bx" x="16" y="34" width="420" height="262" rx="5"/>
+  <text class="nm" x="28" y="54">The action scale: what a person may do</text>
+  <text class="dt" x="28" y="70">from entries; a level does its action and every one below it</text>
+  <rect class="cut" x="120" y="86" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="103" text-anchor="end">6</text>
+  <text class="wl" x="130" y="103">DDL</text>
+  <rect class="cut" x="120" y="116" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="133" text-anchor="end">5</text>
+  <text class="wl" x="130" y="133">delete</text>
+  <rect class="on" x="120" y="146" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="163" text-anchor="end">4</text>
+  <text class="rl" x="130" y="163">soft delete</text>
+  <rect class="on" x="120" y="176" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="193" text-anchor="end">3</text>
+  <text class="rl" x="130" y="193">update</text>
+  <rect class="on" x="120" y="206" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="223" text-anchor="end">2</text>
+  <text class="rl" x="130" y="223">insert</text>
+  <rect class="on" x="120" y="236" width="150" height="26" rx="3"/>
+  <text class="rl" x="108" y="253" text-anchor="end">1</text>
+  <text class="rl" x="130" y="253">select</text>
+  <path class="arg" d="M280 88 L 286 88 L 286 260 L 280 260"/>
+  <text class="dt" x="294" y="100">an entry of 6:</text>
+  <text class="dt" x="294" y="114">administrator</text>
+  <text class="dt" x="294" y="128">of a schema</text>
+  <path class="cap" d="M84 144 L 276 144"/>
+  <text class="wl" x="294" y="148">ceiling 4 cuts it: a level 4</text>
+  <text class="dt" x="294" y="162">the lowest ceiling among</text>
+  <text class="dt" x="294" y="176">the person's matched rules</text>
+  <text class="dt" x="294" y="228">an entry of 3: select,</text>
+  <text class="dt" x="294" y="242">insert, update - no delete</text>
+  <text class="dt" x="28" y="278">an action with no level anywhere is refused, not defaulted</text>
+
+  <rect class="bx" x="452" y="34" width="252" height="262" rx="5"/>
+  <text class="nm" x="464" y="54">A named level: how high a row</text>
+  <text class="dt" x="464" y="70">from rules and a per-person row</text>
+  <rect class="on" x="500" y="86" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="103" text-anchor="end">5</text>
+  <rect class="on" x="500" y="116" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="133" text-anchor="end">4</text>
+  <rect class="on" x="500" y="146" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="163" text-anchor="end">3</text>
+  <rect class="on" x="500" y="176" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="193" text-anchor="end">2</text>
+  <rect class="on" x="500" y="206" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="223" text-anchor="end">1</text>
+  <rect class="on" x="500" y="236" width="70" height="26" rx="3"/>
+  <text class="rl" x="488" y="253" text-anchor="end">0</text>
+  <text class="dt" x="508" y="103">by a rule</text>
+  <text class="dt" x="508" y="253">none</text>
+  <text class="dt" x="580" y="103">the same rule's</text>
+  <text class="dt" x="580" y="117">ceiling of 1</text>
+  <text class="rl" x="580" y="131">leaves it at 5</text>
+  <text class="dt" x="580" y="246">0: no row of a</text>
+  <text class="dt" x="580" y="260">table declaring it</text>
+  <text class="dt" x="464" y="278">a row at or below it is reached</text>
+
+  <text class="hd" x="16" y="322">THE SAME SIX NUMBERS READ AS DECISIONS - CUMULATIVE, CAPPED BY THE SAME CEILING</text>
+  <rect class="bx" x="16" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="26" y="353">1  view</text>
+  <rect class="bx" x="131" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="141" y="353">2  comment</text>
+  <rect class="bx" x="246" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="256" y="353">3  recommend</text>
+  <rect class="bx" x="361" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="371" y="353">4  approve</text>
+  <rect class="bx" x="476" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="486" y="353">5  veto</text>
+  <rect class="bx" x="591" y="332" width="108" height="34" rx="4"/>
+  <text class="rl" x="601" y="353">6  override</text>
+  <text class="dt" x="16" y="384">no name is on both scales; no action takes an approval back; a kind may set its own levels for either</text>
+
+  <text class="stw" x="16" y="408">SHIPPED IN SIGNON 1.1.0 - THE CRATE'S TESTS OF THE SCALES AND THE CEILING NOT IN A RUN READ</text>
+</svg>

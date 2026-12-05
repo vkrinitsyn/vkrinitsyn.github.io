@@ -88,8 +88,8 @@ export CFG_TWO=...         # from the operator tool, never hand-written
 - **The error code in round 2, and its absence in round 3.** `40001` in round
   2 is SSI doing its job. Nothing in round 3 raises anything, and the silence
   is the result.
-- **Round 4's error code, whichever of the three it is.** `40409` means the
-  conflict was caught as a sequential-consistency conflict on the shared row;
+- **Round 4's error code, whichever of the three it is.** `55409` means the
+  cluster caught the second write of the shared row as a conflict;
   `23514` means both decrements were applied in order and the `CHECK` refused
   the second; `40001` means local SSI got there first. All three are the cure
   working, which is why the script names three instead of predicting one - the
@@ -145,5 +145,5 @@ adds none. The doctors-on-call invariant is the standard write-skew example
 from the isolation literature. `SIREAD` predicate locks living in the local
 lock table, `23514` check violation, `40001` serialization failure, `COMMIT`
 in an aborted transaction becoming a rollback, and `pg_trigger.tgconstraint`
-are documented PostgreSQL. `40409` as the sequential-consistency conflict is
-the cluster's, from chapter 09.
+are documented PostgreSQL. `55409` as the conflict on the shared row is the
+cluster's, from chapter 16.

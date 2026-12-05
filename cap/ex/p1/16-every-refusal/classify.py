@@ -5,7 +5,7 @@ Class: Simulated. No database, no cluster, no network: a scripted sequence
 of failures and two classifiers, one naive and one following the chapter's
 table. It ran on the authoring machine and its output is in README.md.
 
-The chapter gives five SQL states and what to do about each. The table is
+The chapter gives four SQL states and what to do about each. The table is
 the useful part of the chapter for an application author, and a table is
 easy to nod at and hard to implement correctly - so this is the table as
 code, with a workload that catches the two mistakes a reader is most likely
@@ -16,8 +16,8 @@ to make:
 
 Chapter 03's claim 12 is the frame: a refusal with a message is a correct
 outcome, and the application's job is to route it. Routing is the word that
-matters. Three of these five are retried, one is answered, one is a bug in
-the transaction's shape.
+matters. Two of these four are retried - one of them a minute later - one is
+answered, one is a bug in the transaction's shape.
 """
 
 # ---------------------------------------------------------------------------
@@ -31,21 +31,19 @@ RESTRUCTURE = "restructure"     # no retry will ever succeed
 ANSWER = "answer"               # this IS the result; tell the user
 
 CLUSTER_CODES = {
-    "40409": dict(
-        what="conflict under sequential consistency: two writers met on a "
-             "table that refuses merges",
-        action=RETRY, attempts=3, backoff_ms=5,
-        note="the refusal is the system declining to lose one of the two "
-             "writes"),
     "55409": dict(
-        what="the row changed underneath this write - a stale premise, not "
-             "a stale read",
+        what="a conflict a retry would run over: the row changed underneath "
+             "this write - a stale premise, not a stale read - or two "
+             "writers met under sequential consistency, or a merge's two "
+             "patches touch the same path",
         action=REDECIDE, attempts=1, backoff_ms=0,
         note="chapter 03 routes a changed premise to the user rather than "
              "retrying silently"),
     "40001": dict(
-        what="serialization failure: a lower subterm arrived after a higher "
-             "one committed, or the same conflict under the delta setting",
+        what="a conflict a retry resolves: the retry merges onto the other "
+             "write, the younger of two in-flight writes gives way, a lower "
+             "subterm arrived after a higher one committed, or a 55409 "
+             "under the delta setting",
         action=RETRY, attempts=3, backoff_ms=5,
         note="the same code path the application already has for "
              "single-node PostgreSQL"),
@@ -86,8 +84,8 @@ def classify(code):
 def classify_naive(code):
     """What a reader writes when they skim the table.
 
-    "Retry on 40xxx and 55xxx, those are the cluster ones." It gets three of
-    the five right and the two it gets wrong are the two that cost something.
+    "Retry on 40xxx and 55xxx, those are the cluster ones." It gets two of
+    the four right and the two it gets wrong are the two that cost something.
     """
     if code.startswith("40") or code.startswith("55") or code.startswith("0A"):
         return RETRY, 3, 5
@@ -109,7 +107,7 @@ def classify_naive(code):
 RELEASE_MS = 60000      # the repair's re-check interval, from the chapter
 
 WORKLOAD = [
-    ("transfer-1",   ["40409", None]),
+    ("transfer-1",   ["40001", None]),
     ("transfer-2",   [None]),
     ("transfer-3",   ["40001", "40001", None]),
     ("price-update", ["55409", None]),        # premise changed - do NOT retry
@@ -118,7 +116,7 @@ WORKLOAD = [
     ("ledger-post",  "under-repair"),         # 55000 until the repair lands
     ("signup",       ["23505"]),              # the duplicate is the answer
     ("booking",      ["23P01"]),              # the overlap is the answer
-    ("transfer-4",   ["40409", "40409", "40409", "40409"]),  # never succeeds
+    ("transfer-4",   ["40001", "40001", "40001", "40001"]),  # never succeeds
     ("cover-check",  ["23514"]),              # the invariant is the answer
 ]
 
@@ -210,7 +208,7 @@ def main():
     line("=")
     print()
     print("  %-7s %-20s %-9s %s" % ("state", "action", "attempts", "backoff"))
-    for code in ("40409", "55409", "40001", "55000", "0A000"):
+    for code in ("55409", "40001", "55000", "0A000"):
         c = CLUSTER_CODES[code]
         print("  %-7s %-20s %-9s %s ms"
               % (code, c["action"], c["attempts"], c["backoff_ms"]))
@@ -219,7 +217,7 @@ def main():
     for code, what in sorted(APPLICATION_CODES.items()):
         print("  %-7s %-20s %s" % (code, ANSWER, what))
     print()
-    print("  Five states, four actions. Only three of the five are retried,")
+    print("  Four states, four actions. Only two of the four are retried,")
     print("  and the two that are not are the two a reader gets wrong.")
     print()
 

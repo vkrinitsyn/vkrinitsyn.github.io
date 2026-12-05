@@ -166,7 +166,7 @@ PART 2 - every combination of answers the questions admit
   vacuous: chapter 16 says sequential consistency chooses the
   same set of nodes for a table's writes 'except under nodes=0
   or none, where there is no set to choose'. What is left of it
-  there is the refusal - two writers still meet as 40409 - which
+  there is the refusal - two writers still meet as 55409 - which
   matters exactly when question 3's 'one source' turns out to be
   wrong, and is the cheapest insurance in the table.
 
@@ -288,7 +288,7 @@ psql -f answers.sql -v zero="$CFG_ZERO" -v one="$CFG_ONE" \
 - **`nodes 0, sc on` in part 2's level list is legal and nearly vacuous**, and
   the program says why: chapter 16 excepts `nodes=0` and `none` from the
   same-set-of-nodes rule, so what is left of sequential consistency there is
-  the refusal - two writers still meet as `40409`. Which matters exactly when
+  the refusal - two writers still meet as `55409`. Which matters exactly when
   question 3's "one source" turns out to be wrong, and is the cheapest
   insurance in the table.
 - **Part 4's question 6 row, at 100%.** Then read the paragraph under it: the

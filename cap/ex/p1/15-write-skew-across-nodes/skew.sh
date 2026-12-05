@@ -166,8 +166,8 @@ pair "$A" "$B" serializable predicate
 cover "0 again, at SERIALIZABLE, on two nodes. That is the standing anomaly."
 
 say "ROUND 4: two nodes ($A and $B), the cure - one row, one constraint"
-echo "   Expect ONE refusal: 40409 if the conflict is caught as a sequential"
-echo "   consistency conflict on the same row, 23514 if both decrements are"
+echo "   Expect ONE refusal: 55409 if the cluster catches the second write"
+echo "   of the same row as a conflict, 23514 if both decrements are"
 echo "   applied in order and the CHECK refuses the second, 40001 if local SSI"
 echo "   gets there first. Any of the three is the cure working."
 reset_all

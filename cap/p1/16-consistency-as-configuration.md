@@ -170,7 +170,7 @@ until a lease mechanism needed a third state.
 | value | what it does |
 |---|---|
 | **off** | different rows may be applied in any order relative to each other. A write may take the merge path below |
-| **on** | the same set of nodes is chosen for this table's writes - except under `nodes=0` or none, where there is no set to choose - and a conflicting commit raises `40409` |
+| **on** | the same set of nodes is chosen for this table's writes - except under `nodes=0` or none, where there is no set to choose - and a conflicting commit is refused: `55409`, or `40001` where a retry would merge onto the other write |
 | **on, with leases** | sequential consistency, plus the heuristic pre-check-in leases of chapter 18 for this table |
 
 The third value is where the ordering of the two axes stops being arbitrary.
@@ -183,23 +183,28 @@ cheaper path is available only to tables that have already said they refuse
 conflicts.
 
 With sequential consistency off, there is a faster path for a narrow case: if
-the level is below half, and the set of changed fields matches the table's
-configured merge rule, the update runs its two-phase commit on the
-non-intersecting nodes to go faster, and the other nodes receive the patch after
-the target nodes have committed. Where that does not apply, a conflict is
-`40409` again. This is the one place in the system where concurrent writes to
-one row are merged rather than refused, it is opt-in per table through a
-separate merge field, and chapter 23 is where the merge itself is described.
+the set of changed fields matches the table's configured merge rule, the update
+runs its two-phase commit on the non-intersecting nodes to go faster, and the
+other nodes receive the patch after the target nodes have committed. The level
+is not part of the condition: the merge runs under `half` and `all` as well,
+and only its asynchronous variant, `merge_async`, needs `nodes` with a count of
+one or more. Where the path does not apply, a conflict is `55409` - or `40001`,
+when a retry would merge onto the other write. This is the one place in the
+system where concurrent writes to one row are merged rather than refused, it is
+opt-in per table through a separate merge field, and Part 4 is where the merge
+itself is described.
 
-The merge's mechanism is a published library rather than something internal,
-which makes it the one piece of the consistency machinery a reader can go and
-run. `diff_doc` (`diff-doc-rs`) takes two versions of a structured document
-and produces a patch, and the guarantee it offers is exactly the one this path
-needs: `Base + patch_A + patch_B` equals `Base + patch_B + patch_A` whenever
-the two patches are **disjoint**, and the later patch is refused when they are
-not. So "the set of changed fields matches the table's configured merge rule"
-is, underneath, *these two patches do not touch the same path* - and `40409` is
-what the refusal looks like from SQL.
+The guarantee the merge rests on is exactly the one this path needs:
+`Base + patch_A + patch_B` equals `Base + patch_B + patch_A` whenever the two
+patches are **disjoint**, and the later patch is refused when they are not.
+For a `jsonb` column the server computes the changed paths in its own code. The
+published library `diff_doc` (`diff-doc-rs`), which states the same law as its
+guarantee, does the work only for array changes by position, for BSON
+documents and for the schema gate - so it is the piece of the machinery a
+reader can go and run, not the whole of it. Either way, "the set of changed
+fields matches the table's configured merge rule" is, underneath, *these two
+patches do not touch the same path* - and `55409` is what the refusal looks
+like from SQL.
 
 Which is also why the merge is opt-in and narrow rather than a better default.
 Whether a write commutes is a fact about the shape of the write and not about
@@ -237,7 +242,7 @@ The rest of the fields, one line each, with the chapter that owns them.
 | field | what it does |
 |---|---|
 | `timeout_sec`, `aggregate_timeout` | the SQL timeout for this table, falling back to the database default; whether a transaction's tables aggregate their timeouts or take the maximum |
-| `merge` | the per-path merge rule for the non-sequential fast path above - chapter 23 |
+| `merge` | the per-path merge rule for the non-sequential fast path above - Part 4, chapter 17 |
 | `recon` | background row reconciliation, off unless a mode is set, so an existing cluster is untouched - chapter 23 |
 | `ignore_col` | columns excluded from synchronisation. Marked experimental in the source: switching it at runtime can lose data |
 | `filter` | a SQL boolean over the row deciding whether the row participates at all. It must travel with a comparison request, because a filtered-out row is absent by design and a comparison that does not know the filter reads that absence as divergence |
@@ -272,9 +277,8 @@ route it.
 
 | state | what happened | what to do |
 |---|---|---|
-| `40409` | a conflict under sequential consistency: two writers met on a table that refuses merges | retry the transaction; the refusal is the system declining to lose one of the two writes |
-| `55409` | the row changed underneath this write - a stale premise, not a stale read | re-read and decide again. It is a changed premise, which chapter 03 routes to the user rather than retrying silently |
-| `40001` | serialization failure: a write arriving with a lower subterm after a higher one committed on that node, or the same conflict rendered as a serialization failure when the delta setting is on | retry - the same code path the application already has for single-node PostgreSQL |
+| `55409` | a conflict a retry would run over: the row changed underneath this write - a stale premise, not a stale read - or two writers met under sequential consistency, or a merge's two patches touch the same path | re-read and decide again; the refusal is the system declining to lose one of the two writes. It is a changed premise, which chapter 03 routes to the user rather than retrying silently |
+| `40001` | a conflict a retry resolves: the retry merges onto the other write, the younger of two in-flight writes of one key gives way, a write arrives with a lower subterm after a higher one committed on that node, the node lacks a committed write it is catching up on, or a `55409` is rendered as a serialization failure because the delta setting is on | retry - the same code path the application already has for single-node PostgreSQL |
 | `55000` | the row is under repair: a divergence was detected and the leader has blocked it cluster-wide so the difference cannot grow | wait; it is re-checked every minute and released when the copies agree. Chapter 23 |
 | `0A000` | a savepoint or an `EXCEPTION` block tried to roll back part of a replicated write | restructure the transaction - chapter 11's boundary refuses to half-replicate |
 

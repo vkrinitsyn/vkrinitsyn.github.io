@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What each SQL-side place cannot do: the rewrite in front of the database, row-level security on the table</title>
+  <desc id="de">Two columns, the rewrite in front of the database and row-level security on the table, compared row by row. What it reads: the statement it is sent, against every read of the table however it is reached. A view or a function over a covered table: not seen by the rewrite, whose answers are to cover the view, keep grants off or use row-level security, shipped as its known gap; filtered under row-level security, because the policy is on the table, shipped. A path back to its own table: taken by the rewrite, a tree's path conditioned once, tested in the proxy's unit tests; refused at deploy under row-level security because the policy would recurse, the loop found in Schema Guard's tests and the refusal shipped. Roles: one role per transaction, chosen by the proxy, in both modes; under row-level security the database enforces with it, so every IdP group that reaches rows needs a real group role and the proxy's login is a member of each; the choice and the entry tested in the proxy's unit tests. A refusal inside a transaction: the proxy's own under the rewrite, ending the session; the database's error under row-level security, the session going on; asserted by the public fixture and stated in ytproxy 0.2.0's release notes. A login that does not come through the proxy: under the rewrite it reads what its grants allow; under row-level security nothing is entered, so no id matches and a forced policy denies; both derived. A band: mirror images, and one mode per deploy, so a cluster may run both but never on one table.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">MIRROR IMAGES - WHAT EACH SQL-SIDE PLACE CANNOT DO IS WHAT THE OTHER TAKES</text>
+  <rect class="hi" x="184" y="32" width="256" height="26" rx="4"/>
+  <text class="nm" x="196" y="50">the rewrite: in front of the database</text>
+  <rect class="hi" x="448" y="32" width="256" height="26" rx="4"/>
+  <text class="nm" x="460" y="50">row-level security: on the table</text>
+  <path class="ln" d="M16 62 L 704 62"/>
+  <text class="rl" x="16" y="82">what it reads</text>
+  <rect class="bx" x="184" y="66" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="81">the statement it is sent, and</text>
+  <text class="dt" x="194" y="94">nothing the statement does not name</text>
+  <rect class="bx" x="448" y="66" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="81">every read of the table, however</text>
+  <text class="dt" x="458" y="94">the read reached it</text>
+  <path class="ln" d="M16 118 L 704 118"/>
+  <text class="rl" x="16" y="138">a view or a function</text>
+  <text class="dt" x="16" y="152">over a covered table</text>
+  <rect class="bad" x="184" y="122" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="137">not seen; cover the view, keep grants</text>
+  <text class="dt" x="194" y="150">off, or use row-level security</text>
+  <text class="stw" x="194" y="166">SHIPPED - THE KNOWN GAP</text>
+  <rect class="on" x="448" y="122" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="137">filtered: the policy is on the</text>
+  <text class="dt" x="458" y="150">table, and applies whatever reads it</text>
+  <text class="stw" x="458" y="166">SHIPPED</text>
+  <path class="ln" d="M16 174 L 704 174"/>
+  <text class="rl" x="16" y="194">a path back to</text>
+  <text class="dt" x="16" y="208">its own table (a tree)</text>
+  <rect class="on" x="184" y="178" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="193">taken: the rewrite conditions</text>
+  <text class="dt" x="194" y="206">a tree's path once</text>
+  <text class="st" x="194" y="222">TESTED - PROXY UNIT TESTS</text>
+  <rect class="bad" x="448" y="178" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="193">refused at deploy: the policy</text>
+  <text class="dt" x="458" y="206">would read its own table</text>
+  <text class="st" x="458" y="222">THE LOOP FOUND: TESTED</text>
+  <path class="ln" d="M16 230 L 704 230"/>
+  <text class="rl" x="16" y="250">roles</text>
+  <rect class="bx" x="184" y="234" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="249">one role per transaction, the first</text>
+  <text class="dt" x="194" y="262">granted what the first statement touches</text>
+  <text class="st" x="194" y="278">TESTED - PROXY UNIT TESTS</text>
+  <rect class="bx" x="448" y="234" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="249">the same, and the database enforces</text>
+  <text class="dt" x="458" y="262">with it: a real role for every group</text>
+  <text class="st" x="458" y="278">TESTED - THE PROXY'S ENTRY</text>
+  <path class="ln" d="M16 286 L 704 286"/>
+  <text class="rl" x="16" y="306">a refusal inside</text>
+  <text class="dt" x="16" y="320">a transaction</text>
+  <rect class="bx" x="184" y="290" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="305">the proxy's own refusal;</text>
+  <text class="dt" x="194" y="318">the session ends</text>
+  <text class="stp" x="194" y="334">ASSERTED - THE FIXTURE</text>
+  <rect class="bx" x="448" y="290" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="305">the database's error;</text>
+  <text class="dt" x="458" y="318">the session goes on</text>
+  <text class="stp" x="458" y="334">ASSERTED - THE FIXTURE</text>
+  <path class="ln" d="M16 342 L 704 342"/>
+  <text class="rl" x="16" y="362">a login not through</text>
+  <text class="dt" x="16" y="376">the proxy</text>
+  <rect class="bad" x="184" y="346" width="256" height="50" rx="4"/>
+  <text class="dt" x="194" y="361">no policy on the table: it reads</text>
+  <text class="dt" x="194" y="374">what its grants allow</text>
+  <text class="stw" x="194" y="390">DERIVED</text>
+  <rect class="on" x="448" y="346" width="256" height="50" rx="4"/>
+  <text class="dt" x="458" y="361">nothing entered, so no id matches:</text>
+  <text class="dt" x="458" y="374">a forced policy denies</text>
+  <text class="stw" x="458" y="390">DERIVED</text>
+  <text class="stw" x="608" y="222">REFUSAL: SHIPPED</text>
+  <text class="stw" x="326" y="334">NOTES: SHIPPED</text>
+  <text class="stw" x="590" y="334">NOTES: SHIPPED</text>
+  <rect class="gr" x="16" y="406" width="688" height="30" rx="4"/>
+  <text class="rl" x="28" y="425">One mode per deploy, for every table: a cluster may run both places, never both on one table</text>
+</svg>

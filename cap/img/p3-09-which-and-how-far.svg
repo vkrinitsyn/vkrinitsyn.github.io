@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">An attribute says which rows, a level says how far up, and a row needs both</title>
+  <desc id="de">Three small grids of the same rows, each grid's columns the row's department - sales, engineering, HR - and its rows the row's level, 4 at the top, then 3, 2, 1 and an empty level, which counts as 0. The person is in sales and holds the security access level 2. Left, the attribute half, which rows: the entries give the person's groups the sales department for the action, so the whole sales column is marked, at every level - a list of the ids reached. Middle, the level half, how far up: every row at level 2 or below, and the empty level, is marked in every department - one comparison, no list. Right, both ANDed: only the sales rows at level 2, 1 or empty are reached. A band: either half may refuse, and a table may declare a level alone, with no department at all. Two lines: the model is shipped in signon 1.1.0 behind a feature that is off by default, its crate tests not in a run read; the AND in the policies Schema Guard generates is tested, in the nightly's run of its tests.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">ONE PERSON: IN SALES, HOLDING THE SECURITY ACCESS LEVEL 2</text>
+
+  <!-- panel 1 -->
+  <rect class="bx" x="16" y="34" width="216" height="266" rx="5"/>
+  <text class="nm" x="28" y="54">Attribute: which rows</text>
+  <text class="dt" x="28" y="71">entries give the person's groups</text>
+  <text class="dt" x="28" y="85">the sales department, for the action</text>
+  <text class="dt" x="64" y="122" text-anchor="end">4</text>
+  <rect class="on" x="72" y="106" width="48" height="24"/>
+  <circle class="dot" cx="96" cy="118" r="4"/>
+  <rect class="cel" x="120" y="106" width="48" height="24"/>
+  <rect class="cel" x="168" y="106" width="48" height="24"/>
+  <text class="dt" x="64" y="146" text-anchor="end">3</text>
+  <rect class="on" x="72" y="130" width="48" height="24"/>
+  <circle class="dot" cx="96" cy="142" r="4"/>
+  <rect class="cel" x="120" y="130" width="48" height="24"/>
+  <rect class="cel" x="168" y="130" width="48" height="24"/>
+  <text class="dt" x="64" y="170" text-anchor="end">2</text>
+  <rect class="on" x="72" y="154" width="48" height="24"/>
+  <circle class="dot" cx="96" cy="166" r="4"/>
+  <rect class="cel" x="120" y="154" width="48" height="24"/>
+  <rect class="cel" x="168" y="154" width="48" height="24"/>
+  <text class="dt" x="64" y="194" text-anchor="end">1</text>
+  <rect class="on" x="72" y="178" width="48" height="24"/>
+  <circle class="dot" cx="96" cy="190" r="4"/>
+  <rect class="cel" x="120" y="178" width="48" height="24"/>
+  <rect class="cel" x="168" y="178" width="48" height="24"/>
+  <text class="dt" x="64" y="218" text-anchor="end">empty</text>
+  <rect class="on" x="72" y="202" width="48" height="24"/>
+  <circle class="dot" cx="96" cy="214" r="4"/>
+  <rect class="cel" x="120" y="202" width="48" height="24"/>
+  <rect class="cel" x="168" y="202" width="48" height="24"/>
+  <text class="dt" x="96" y="241" text-anchor="middle">sales</text>
+  <text class="dt" x="144" y="241" text-anchor="middle">eng</text>
+  <text class="dt" x="192" y="241" text-anchor="middle">HR</text>
+  <text class="stw" x="28" y="101">LEVEL</text>
+  <text class="stw" x="216" y="254" text-anchor="end">DEPARTMENT</text>
+  <text class="rl" x="28" y="286">a list of the ids reached</text>
+
+  <!-- panel 2 -->
+  <rect class="bx" x="252" y="34" width="216" height="266" rx="5"/>
+  <text class="nm" x="264" y="54">Level: how far up</text>
+  <text class="dt" x="264" y="71">the row's level at most the</text>
+  <text class="dt" x="264" y="85">person's 2; an empty one is 0</text>
+  <text class="dt" x="300" y="122" text-anchor="end">4</text>
+  <rect class="cel" x="308" y="106" width="48" height="24"/>
+  <rect class="cel" x="356" y="106" width="48" height="24"/>
+  <rect class="cel" x="404" y="106" width="48" height="24"/>
+  <text class="dt" x="300" y="146" text-anchor="end">3</text>
+  <rect class="cel" x="308" y="130" width="48" height="24"/>
+  <rect class="cel" x="356" y="130" width="48" height="24"/>
+  <rect class="cel" x="404" y="130" width="48" height="24"/>
+  <text class="dt" x="300" y="170" text-anchor="end">2</text>
+  <rect class="on" x="308" y="154" width="48" height="24"/>
+  <circle class="dot" cx="332" cy="166" r="4"/>
+  <rect class="on" x="356" y="154" width="48" height="24"/>
+  <circle class="dot" cx="380" cy="166" r="4"/>
+  <rect class="on" x="404" y="154" width="48" height="24"/>
+  <circle class="dot" cx="428" cy="166" r="4"/>
+  <text class="dt" x="300" y="194" text-anchor="end">1</text>
+  <rect class="on" x="308" y="178" width="48" height="24"/>
+  <circle class="dot" cx="332" cy="190" r="4"/>
+  <rect class="on" x="356" y="178" width="48" height="24"/>
+  <circle class="dot" cx="380" cy="190" r="4"/>
+  <rect class="on" x="404" y="178" width="48" height="24"/>
+  <circle class="dot" cx="428" cy="190" r="4"/>
+  <text class="dt" x="300" y="218" text-anchor="end">empty</text>
+  <rect class="on" x="308" y="202" width="48" height="24"/>
+  <circle class="dot" cx="332" cy="214" r="4"/>
+  <rect class="on" x="356" y="202" width="48" height="24"/>
+  <circle class="dot" cx="380" cy="214" r="4"/>
+  <rect class="on" x="404" y="202" width="48" height="24"/>
+  <circle class="dot" cx="428" cy="214" r="4"/>
+  <text class="dt" x="332" y="241" text-anchor="middle">sales</text>
+  <text class="dt" x="380" y="241" text-anchor="middle">eng</text>
+  <text class="dt" x="428" y="241" text-anchor="middle">HR</text>
+  <text class="stw" x="264" y="101">LEVEL</text>
+  <text class="stw" x="452" y="254" text-anchor="end">DEPARTMENT</text>
+  <text class="rl" x="264" y="286">one comparison, no list</text>
+
+  <!-- panel 3 -->
+  <rect class="hi" x="488" y="34" width="216" height="266" rx="5"/>
+  <text class="nm" x="500" y="54">Both, ANDed</text>
+  <text class="dt" x="500" y="71">a row is reached only where</text>
+  <text class="dt" x="500" y="85">both halves admit it</text>
+  <text class="dt" x="536" y="122" text-anchor="end">4</text>
+  <rect class="cel" x="544" y="106" width="48" height="24"/>
+  <rect class="cel" x="592" y="106" width="48" height="24"/>
+  <rect class="cel" x="640" y="106" width="48" height="24"/>
+  <text class="dt" x="536" y="146" text-anchor="end">3</text>
+  <rect class="cel" x="544" y="130" width="48" height="24"/>
+  <rect class="cel" x="592" y="130" width="48" height="24"/>
+  <rect class="cel" x="640" y="130" width="48" height="24"/>
+  <text class="dt" x="536" y="170" text-anchor="end">2</text>
+  <rect class="on" x="544" y="154" width="48" height="24"/>
+  <circle class="dot" cx="568" cy="166" r="4"/>
+  <rect class="cel" x="592" y="154" width="48" height="24"/>
+  <rect class="cel" x="640" y="154" width="48" height="24"/>
+  <text class="dt" x="536" y="194" text-anchor="end">1</text>
+  <rect class="on" x="544" y="178" width="48" height="24"/>
+  <circle class="dot" cx="568" cy="190" r="4"/>
+  <rect class="cel" x="592" y="178" width="48" height="24"/>
+  <rect class="cel" x="640" y="178" width="48" height="24"/>
+  <text class="dt" x="536" y="218" text-anchor="end">empty</text>
+  <rect class="on" x="544" y="202" width="48" height="24"/>
+  <circle class="dot" cx="568" cy="214" r="4"/>
+  <rect class="cel" x="592" y="202" width="48" height="24"/>
+  <rect class="cel" x="640" y="202" width="48" height="24"/>
+  <text class="dt" x="568" y="241" text-anchor="middle">sales</text>
+  <text class="dt" x="616" y="241" text-anchor="middle">eng</text>
+  <text class="dt" x="664" y="241" text-anchor="middle">HR</text>
+  <text class="stw" x="500" y="101">LEVEL</text>
+  <text class="stw" x="688" y="254" text-anchor="end">DEPARTMENT</text>
+  <text class="rl" x="500" y="286">what the person reads</text>
+
+  <rect class="band" x="16" y="312" width="688" height="34" rx="4"/>
+  <text class="nm" x="30" y="334">Either half may refuse; a table may also declare a level alone, with no department at all.</text>
+
+  <text class="stw" x="16" y="366">SHIPPED: THE MODEL, IN SIGNON 1.1.0 BEHIND A FEATURE OFF BY DEFAULT - ITS CRATE TESTS NOT IN A RUN READ</text>
+  <text class="st" x="16" y="382">TESTED: THE AND IN THE POLICIES SCHEMA GUARD GENERATES - THE NIGHTLY'S RUN OF ITS TESTS</text>
+</svg>

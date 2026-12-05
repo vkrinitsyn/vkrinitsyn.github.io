@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" width="720" height="428"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The evaluator turns a resource's entries into one number and its reason</title>
+  <desc id="de">The evaluator, a subject's level on one resource of one kind, in five steps down the left. 1, the candidates: entries on every resource of the kind, entries on the resource itself, and the shared entries of its parents, walking up; a private resource stops the walk, and the walk is bounded so a loop of parents ends. 2, which match: the subject is in the entry's group, or the entry is for every subject; an entry for one person matches only that person while still in the group; a label condition names a key the resource's label of which the subject holds, or a key and value the subject holds, and a shared label entry is judged by the child's label. 3, the highest wins, after each entry's label cap. 4, 0 denies. 5, the ceiling cuts what is left. The answer is one number and its reason: which entry, on which resource, through which label, and whether the ceiling cut it. On the right, two worked cases from the crate's test: an entry of 5 matched through a label held at 3 gives 3; an administrator's 6 under a ceiling of 4 gives 4. Below, what is built on the one number: an action is allowed when the level is above 0 and at least the action's; the ids of a kind a subject may act on; and a SQL condition over those ids for ytproxy. A line: shipped in signon 1.1.0, the crate's test of the evaluator not in a run read.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">A SUBJECT, A KIND, ONE RESOURCE: THE LEVEL, IN A FIXED ORDER</text>
+  <rect class="bx" x="16" y="34" width="420" height="72" rx="5"/>
+  <text class="nm" x="28" y="53">1  the candidates</text>
+  <text class="dt" x="28" y="69">entries on every resource of the kind (*), on the resource,</text>
+  <text class="dt" x="28" y="83">and shared entries of its parents, walking up; a private</text>
+  <text class="dt" x="28" y="97">resource stops the walk; the walk is bounded</text>
+  <path class="arg" d="M60 106 L 60 109"/>
+  <polygon class="ahg" points="60,116 56,109 64,109"/>
+  <rect class="bx" x="16" y="116" width="420" height="72" rx="5"/>
+  <text class="nm" x="28" y="135">2  which match</text>
+  <text class="dt" x="28" y="151">the subject's group, or every subject; a one-person entry</text>
+  <text class="dt" x="28" y="165">only while that person is in its group; a label condition</text>
+  <text class="dt" x="28" y="179">key, or key=value - shared down, judged by the child's label</text>
+  <path class="arg" d="M60 188 L 60 191"/>
+  <polygon class="ahg" points="60,198 56,191 64,191"/>
+  <rect class="bx" x="16" y="198" width="420" height="58" rx="5"/>
+  <text class="nm" x="28" y="217">3  the highest wins</text>
+  <text class="dt" x="28" y="233">after each entry's label cap: matched through a label</text>
+  <text class="dt" x="28" y="247">held at L, an entry gives at most L; a label at 0 caps nothing</text>
+  <path class="arg" d="M60 256 L 60 259"/>
+  <polygon class="ahg" points="60,266 56,259 64,259"/>
+  <rect class="bx" x="16" y="266" width="420" height="30" rx="5"/>
+  <text class="nm" x="28" y="285">4  a level of 0 denies</text>
+  <path class="arg" d="M60 296 L 60 299"/>
+  <polygon class="ahg" points="60,306 56,299 64,299"/>
+  <rect class="bx" x="16" y="306" width="420" height="30" rx="5"/>
+  <text class="nm" x="28" y="325">5  the ceiling cuts what is left</text>
+  <path class="ar" d="M60 336 L 60 341"/>
+  <polygon class="ah" points="60,348 56,341 64,341"/>
+  <rect class="hi" x="16" y="348" width="420" height="46" rx="5"/>
+  <text class="nm" x="28" y="367">one number, and its reason</text>
+  <text class="dt" x="28" y="383">which entry, on which resource, through which label; capped or not</text>
+
+  <rect class="bx" x="452" y="34" width="252" height="200" rx="5"/>
+  <text class="hd" x="464" y="54">TWO CASES FROM THE CRATE'S TEST</text>
+  <text class="rl" x="464" y="78">an entry of 5, matched through</text>
+  <text class="rl" x="464" y="92">a department label held at 3</text>
+  <text class="dt" x="464" y="108">step 3: the label caps it</text>
+  <rect class="on" x="464" y="116" width="96" height="24" rx="3"/>
+  <text class="rl" x="474" y="132">5  becomes  3</text>
+  <line class="sep" x1="464" y1="154" x2="692" y2="154"/>
+  <text class="rl" x="464" y="174">an administrator's entry of 6,</text>
+  <text class="rl" x="464" y="188">a ceiling of 4 from a rule</text>
+  <text class="dt" x="464" y="204">step 5: the ceiling cuts it</text>
+  <rect class="cut" x="604" y="192" width="88" height="24" rx="3"/>
+  <text class="wl" x="614" y="208">6  becomes  4</text>
+
+  <rect class="bx" x="452" y="246" width="252" height="148" rx="5"/>
+  <text class="hd" x="464" y="266">BUILT ON THE ONE NUMBER</text>
+  <text class="rl" x="464" y="288">allowed: above 0 and at least</text>
+  <text class="rl" x="464" y="302">the action's level</text>
+  <text class="rl" x="464" y="324">the ids of a kind the subject</text>
+  <text class="rl" x="464" y="338">may act on</text>
+  <text class="rl" x="464" y="360">a SQL condition over those ids,</text>
+  <text class="rl" x="464" y="374">for ytproxy</text>
+  <path class="ar" d="M436 371 L 444 371"/>
+  <polygon class="ah" points="452,371 444,367 444,375"/>
+
+  <text class="stw" x="16" y="416">SHIPPED IN SIGNON 1.1.0 - THE CRATE'S TEST OF THE EVALUATOR NOT IN A RUN READ</text>
+</svg>

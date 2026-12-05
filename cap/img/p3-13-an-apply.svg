@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">An apply: a cluster job, then the older plaintext's retention</title>
+  <desc id="de">Four steps left to right. One, a person asks through the proxy, with a SELECT of a function the proxy answers itself; the proxy checks the column's group and the level the kind needs - 4 for apply, 5 for revert, 1 for rotate - and writes the job's row, its parameters signed with the proxy's own store key. Two, the leader approves it only when the signature verifies with the key the operator approved for that proxy and the requester's level reaches the kind's; a request older than an hour is refused, and a table has one active job at a time; the refusals of a row without the proxy's parameters, of a level too low and of a signer that is not an approved member are tested by the public topology script in the nightly run of 2026-12-04. Three, the leader runs the job batch by batch back through the node's proxy, as the job's login whose password is a store secret; each batch takes a person's code path, the requester is read again at every batch and the audit rows name the requester; the job resumes after a restart or a change of leader. Four, the apply ends with the table compacted on every node, pg_repack where it is installed and VACUUM FULL otherwise, said as it starts, each node recording it in the audit table, done when every live node has said so. Below, where the plain values were: the dead tuples on every node's table are removed by the compaction; PostgreSQL's WAL already written, every backup and the cluster WAL are not reached, and go only by the operator's retention. A band: a column counts as encrypted only once the WAL, the backups and the cluster WAL older than the apply are gone, as the job's report says. Shipped in YT Cluster 1.21.7 and ytproxy 0.3.x; no public check runs an apply and its compaction.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .al   { font-size: 9px; fill: var(--ink2); font-style: italic; }
+  </style>
+
+  <text class="hd" x="16" y="22">AN APPLY - A CLUSTER JOB ON EVERY NODE, THEN THE OLDER PLAINTEXT'S RETENTION</text>
+
+  <rect class="bx" x="16" y="34" width="160" height="196" rx="5"/>
+  <text class="tag" x="26" y="52">STEP 1</text>
+  <text class="nm" x="26" y="70">a person asks</text>
+  <text class="dt" x="26" y="88">through the proxy: a SELECT</text>
+  <text class="dt" x="26" y="102">of a function it answers</text>
+  <text class="dt" x="26" y="116">itself, naming kind, column</text>
+  <text class="dt" x="26" y="136">the group and the level</text>
+  <text class="dt" x="26" y="150">checked: 4 apply, 5 revert,</text>
+  <text class="dt" x="26" y="164">1 rotate</text>
+  <text class="dt" x="26" y="184">the job's row written, signed</text>
+  <text class="dt" x="26" y="198">with the proxy's store key</text>
+  <path class="ar" d="M176 132 L 186 132"/>
+  <path class="ah" d="M184 128 L 192 132 L 184 136 Z"/>
+  <rect class="hi" x="192" y="34" width="160" height="196" rx="5"/>
+  <text class="tag" x="202" y="52">STEP 2</text>
+  <text class="nm" x="202" y="70">the leader approves</text>
+  <text class="dt" x="202" y="88">only if the signature verifies</text>
+  <text class="dt" x="202" y="102">with the key the operator</text>
+  <text class="dt" x="202" y="116">approved for that proxy,</text>
+  <text class="dt" x="202" y="130">and the requester's level</text>
+  <text class="dt" x="202" y="144">reaches the kind's</text>
+  <text class="dt" x="202" y="164">older than an hour: refused;</text>
+  <text class="dt" x="202" y="178">one active job per table</text>
+  <path class="ar" d="M352 132 L 362 132"/>
+  <path class="ah" d="M360 128 L 368 132 L 360 136 Z"/>
+  <rect class="bx" x="368" y="34" width="160" height="196" rx="5"/>
+  <text class="tag" x="378" y="52">STEP 3</text>
+  <text class="nm" x="378" y="70">batches, via the proxy</text>
+  <text class="dt" x="378" y="88">as the job's own login, its</text>
+  <text class="dt" x="378" y="102">password a store secret</text>
+  <text class="dt" x="378" y="122">each batch a person's code</text>
+  <text class="dt" x="378" y="136">path: sealing, checks, audit</text>
+  <text class="dt" x="378" y="156">the requester read again at</text>
+  <text class="dt" x="378" y="170">every batch; audit rows</text>
+  <text class="dt" x="378" y="184">name the requester</text>
+  <path class="ar" d="M528 132 L 538 132"/>
+  <path class="ah" d="M536 128 L 544 132 L 536 136 Z"/>
+  <rect class="bx" x="544" y="34" width="160" height="196" rx="5"/>
+  <text class="tag" x="554" y="52">STEP 4</text>
+  <text class="nm" x="554" y="70">compaction, every node</text>
+  <text class="dt" x="554" y="88">pg_repack where installed,</text>
+  <text class="dt" x="554" y="102">VACUUM FULL otherwise - said</text>
+  <text class="dt" x="554" y="116">as it starts; the table locked</text>
+  <text class="dt" x="554" y="136">each node records it in the</text>
+  <text class="dt" x="554" y="150">audit table; done when every</text>
+  <text class="dt" x="554" y="164">live node has said so; one</text>
+  <text class="dt" x="554" y="178">that cannot is named</text>
+  <text class="st" x="202" y="220">TESTED: ITS THREE REFUSALS</text>
+
+  <text class="nm" x="16" y="256">Where the plain values were before the apply</text>
+  <rect class="on" x="16" y="264" width="340" height="66" rx="4"/>
+  <text class="rl" x="28" y="282">removed by the apply's compaction</text>
+  <text class="dt" x="28" y="298">the dead tuples the updates left, in the table</text>
+  <text class="dt" x="28" y="312">on every node - each replica included</text>
+  <rect class="bad" x="364" y="264" width="340" height="66" rx="4"/>
+  <text class="wl" x="376" y="282">not reached by the job</text>
+  <text class="dt" x="376" y="298">PostgreSQL's WAL already written, every backup,</text>
+  <text class="dt" x="376" y="312">the cluster WAL - gone only by the operator's retention</text>
+
+  <rect class="gr" x="16" y="342" width="688" height="40" rx="4"/>
+  <text class="rl" x="28" y="358">The job's report: a column counts as encrypted only once the WAL, the backups and the cluster WAL</text>
+  <text class="dt" x="28" y="373">older than the apply are gone. Converted today, it is a plain column to a stolen backup of yesterday</text>
+
+  <text class="st" x="16" y="404">TESTED: THE LEADER'S THREE REFUSALS AND THE APPEND-ONLY AUDIT TABLE - THE NIGHTLY RUN OF 2026-12-04</text>
+  <text class="stw" x="16" y="420">SHIPPED: THE JOBS, THEIR APPROVAL, THE COMPACTION - YT CLUSTER 1.21.7; THE REQUEST, THE BATCHES - YTPROXY 0.3.x</text>
+  <text class="stp" x="16" y="436">NO PUBLIC CHECK RUNS AN APPLY, ITS BATCHES OR ITS COMPACTION</text>
+  <text class="stw" x="16" y="452">SHIPPED: THE JOB'S LOGIN AS A SIGNON SERVICE ACCOUNT - SIGNON 1.2.0</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three shapes of sign-in through a provider, picked by who runs the protocol</title>
+  <desc id="de">Three columns. Left, in process, the default: the site's own
+    process signs in to seven social providers - GitHub, LinkedIn, Google, Apple, Amazon,
+    Facebook and Microsoft - with credentials from the environment or a live registry, and a
+    provider with none has no button; it receives each provider's callback, Apple's as a
+    cross-site form post; an address nobody vouched for gets a mailed code. Shipped. Middle,
+    protocol libraries with no routes: an OIDC relying party and a SAML 2.0 service provider,
+    driven by a separate SSO service that holds every customer connection and every SSO secret;
+    the SAML verifier's use waits on an external review. Shipped in the crate; the service
+    itself is asserted. Right, the broker, on a federated site: buttons, discovery and
+    enforcement come from the service; the site runs no provider protocol, receives no post
+    from an identity provider and has no mailed-code step; it redeems the service's one-time
+    ticket with its own key and the browser's cookie; an address nobody vouched for gets an
+    account with no address. Shipped. An arrow from the service to the broker carries the
+    ticket. A band: federation is for one product's sites, single sign-on between two
+    products is not a goal; no YT source runs an SSO service, and nothing here is
+    measured.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="16" y="22">WHO RUNS THE PROTOCOL</text>
+
+  <text class="hd" x="16"  y="44">IN PROCESS - THE DEFAULT</text>
+  <text class="hd" x="250" y="44">PROTOCOL LIBRARIES, NO ROUTES</text>
+  <text class="hd" x="484" y="44">THE BROKER - A FEDERATED SITE</text>
+
+  <!-- in process -->
+  <rect class="bx" x="16" y="54" width="220" height="264" rx="5"/>
+  <text class="nm" x="28" y="73">the site's own process</text>
+  <text class="dt" x="28" y="91">seven social providers: GitHub,</text>
+  <text class="dt" x="28" y="105">LinkedIn, Google, Apple, Amazon,</text>
+  <text class="dt" x="28" y="119">Facebook and Microsoft</text>
+  <text class="dt" x="28" y="137">credentials from the environment or</text>
+  <text class="dt" x="28" y="151">a live registry; a provider with none</text>
+  <text class="dt" x="28" y="165">has no button</text>
+  <line class="sep" x1="28" y1="177" x2="224" y2="177"/>
+  <text class="rl" x="28" y="195">receives</text>
+  <text class="dt" x="28" y="211">each provider's callback, Apple's</text>
+  <text class="dt" x="28" y="225">as a cross-site form post</text>
+  <line class="sep" x1="28" y1="237" x2="224" y2="237"/>
+  <text class="rl" x="28" y="255">an address nobody vouched for</text>
+  <text class="dt" x="28" y="271">a mailed code, then the account</text>
+  <text class="stw" x="28" y="304">SHIPPED</text>
+
+  <!-- libraries -->
+  <rect class="hi" x="250" y="54" width="220" height="264" rx="5"/>
+  <text class="nm" x="262" y="73">a separate SSO service</text>
+  <text class="dt" x="262" y="91">drives the crate's OIDC relying</text>
+  <text class="dt" x="262" y="105">party and its SAML 2.0 service</text>
+  <text class="dt" x="262" y="119">provider, built on top of it</text>
+  <text class="dt" x="262" y="137">for a customer's own identity</text>
+  <text class="dt" x="262" y="151">provider, over OIDC or SAML</text>
+  <line class="sep" x1="262" y1="163" x2="458" y2="163"/>
+  <text class="dt" x="262" y="181">customer connections live in the</text>
+  <text class="dt" x="262" y="195">service, so one service holds</text>
+  <text class="dt" x="262" y="209">every SSO secret</text>
+  <line class="sep" x1="262" y1="221" x2="458" y2="221"/>
+  <text class="dt" x="262" y="239">the SAML verifier's use for a</text>
+  <text class="dt" x="262" y="253">connection waits on an external</text>
+  <text class="dt" x="262" y="267">review</text>
+  <text class="stw" x="262" y="290">SHIPPED IN THE CRATE</text>
+  <text class="stp" x="262" y="304">THE SERVICE ITSELF: ASSERTED</text>
+
+  <path class="ar" d="M470 120 L 476 120"/>
+  <polygon class="ah" points="484,120 476,116 476,124"/>
+
+  <!-- broker -->
+  <rect class="bx" x="484" y="54" width="220" height="264" rx="5"/>
+  <text class="nm" x="496" y="73">the site, for the service</text>
+  <text class="dt" x="496" y="91">buttons, discovery and enforcement</text>
+  <text class="dt" x="496" y="105">come from the service</text>
+  <text class="dt" x="496" y="123">no provider protocol, no post from</text>
+  <text class="dt" x="496" y="137">an identity provider, no mailed code</text>
+  <line class="sep" x1="496" y1="149" x2="692" y2="149"/>
+  <text class="rl" x="496" y="167">receives</text>
+  <text class="dt" x="496" y="183">a one-time ticket, redeemed with</text>
+  <text class="dt" x="496" y="197">the site's key and the cookie that</text>
+  <text class="dt" x="496" y="211">names the starting browser</text>
+  <line class="sep" x1="496" y1="237" x2="692" y2="237"/>
+  <text class="rl" x="496" y="255">an address nobody vouched for</text>
+  <text class="dt" x="496" y="271">an account with no address</text>
+  <text class="stw" x="496" y="304">SHIPPED</text>
+
+  <rect class="band" x="16" y="332" width="688" height="56" rx="4"/>
+  <text class="nm" x="30" y="350">One product's sites, and not yet a YT deployment</text>
+  <text class="dt" x="30" y="366">Federation is for several sites of one product; single sign-on between two products is not a goal.</text>
+  <text class="dt" x="30" y="380">No YT source runs an SSO service, a broker or a ticket, and nothing here is measured.</text>
+</svg>

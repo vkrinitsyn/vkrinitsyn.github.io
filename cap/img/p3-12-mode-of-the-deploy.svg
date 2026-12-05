@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The mode belongs to the deploy: one schema file, three outcomes</title>
+  <desc id="de">Left, one schema file whose tables carry security declarations: where values are, the alias and the levels, and no key that says how a table is enforced; a mode written on a table is refused by name. Middle, the deploy's mode: through sge, security=lsr or security=rls among its migration options, in any case; on a YT cluster those options are one row of yt_config; not said, off, or any other word is off, and a word that is no mode is said in the log. Right, what is made of every declaration in the file under each mode. Off, the default: the declarations are ignored, nothing installed, registered or changed. The rewrite mode: the tables registered for ytproxy with no policy, and policies an earlier deploy made taken off. Row-level security: row-level security enabled and forced on every declared table, with a policy per action. A band: a table's data rows go in with the forcing lifted wherever its row-level security is forced, also when this deploy takes it off, which it does after the rows. Tested against a real PostgreSQL server in Schema Guard's CI, and through sge's own test against a throwaway server. One file deployed into the public fixture's two databases is asserted: the fixture has no recorded run.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">THE MODE BELONGS TO THE DEPLOY - THE TABLE SAYS WHERE, THE DEPLOY SAYS WHAT IS MADE</text>
+
+  <rect class="bx" x="16" y="34" width="196" height="244" rx="5"/>
+  <text class="nm" x="28" y="54">One schema file</text>
+  <text class="dt" x="28" y="70">every declared table says</text>
+  <text class="rl" x="28" y="92">where its values are</text>
+  <text class="dt" x="28" y="106">schemaPath: dml and levels</text>
+  <text class="rl" x="28" y="128">the attribute's name</text>
+  <text class="dt" x="28" y="142">alias, on the defining table</text>
+  <text class="rl" x="28" y="164">the soft-delete column</text>
+  <text class="dt" x="28" y="178">softDelete</text>
+  <rect class="bad" x="22" y="198" width="184" height="66" rx="4"/>
+  <text class="wl" x="30" y="216">no key for a mode</text>
+  <text class="dt" x="30" y="232">one written on a table is</text>
+  <text class="dt" x="30" y="246">refused by name, never</text>
+  <text class="dt" x="30" y="258">ignored</text>
+
+  <path class="ar" d="M212 156 L 224 156"/>
+  <path class="ah" d="M222 152 L 230 156 L 222 160 Z"/>
+
+  <rect class="hi" x="230" y="34" width="200" height="244" rx="5"/>
+  <text class="nm" x="242" y="54">The deploy's mode</text>
+  <text class="dt" x="242" y="70">one for every table of the deploy</text>
+  <text class="rl" x="242" y="92">through sge</text>
+  <text class="cd" x="242" y="108">security=lsr</text>
+  <text class="cd" x="242" y="122">security=rls</text>
+  <text class="dt" x="242" y="138">among its migration options,</text>
+  <text class="dt" x="242" y="152">in any case</text>
+  <text class="rl" x="242" y="174">on a YT cluster</text>
+  <text class="dt" x="242" y="188">those options are one row</text>
+  <text class="dt" x="242" y="202">of yt_config</text>
+  <text class="rl" x="242" y="224">anything else is off</text>
+  <text class="dt" x="242" y="238">not said, off, or a word that is</text>
+  <text class="dt" x="242" y="252">no mode - said in the log</text>
+
+  <path class="ar" d="M430 72 L 442 72"/>
+  <path class="ah" d="M440 68 L 448 72 L 440 76 Z"/>
+  <path class="ar" d="M430 156 L 442 156"/>
+  <path class="ah" d="M440 152 L 448 156 L 440 160 Z"/>
+  <path class="ar" d="M430 240 L 442 240"/>
+  <path class="ah" d="M440 236 L 448 240 L 440 244 Z"/>
+
+  <rect class="bx" x="448" y="34" width="256" height="76" rx="5"/>
+  <text class="nm" x="460" y="54">off - the default</text>
+  <text class="dt" x="460" y="70">the declarations are ignored:</text>
+  <text class="dt" x="460" y="84">nothing installed, registered or changed;</text>
+  <text class="dt" x="460" y="98">a table is left as an earlier deploy made it</text>
+
+  <rect class="bx" x="448" y="118" width="256" height="76" rx="5"/>
+  <text class="nm" x="460" y="138">the rewrite mode</text>
+  <text class="dt" x="460" y="154">the tables registered for ytproxy, with</text>
+  <text class="dt" x="460" y="168">no policy; policies an earlier deploy</text>
+  <text class="dt" x="460" y="182">made are taken off</text>
+
+  <rect class="bx" x="448" y="202" width="256" height="76" rx="5"/>
+  <text class="nm" x="460" y="222">the row-level security mode</text>
+  <text class="dt" x="460" y="238">registered too; row-level security</text>
+  <text class="dt" x="460" y="252">enabled and forced on every declared</text>
+  <text class="dt" x="460" y="266">table, with a policy per action</text>
+
+  <rect class="gr" x="16" y="290" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="305">A table's data rows go in with the forcing lifted wherever its row-level security is forced -</text>
+  <text class="dt" x="28" y="319">also when this deploy takes it off, which it does after the rows</text>
+
+  <text class="st" x="16" y="346">TESTED: THE MODES AND THE DATA ROWS AGAINST A REAL POSTGRESQL SERVER; SGE'S WORDS AND ITS DEPLOY IN ITS OWN TEST</text>
+  <text class="stp" x="16" y="364">ONE FILE INTO THE PUBLIC FIXTURE'S TWO DATABASES: ASSERTED - THE FIXTURE HAS NO RECORDED RUN</text>
+</svg>

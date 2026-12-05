@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The session lock: a pooled connection entered for one person, locked until the proxy leaves with its code</title>
+  <desc id="de">Four stages of one pooled connection. One, a checkout: the connection is logged in as the proxy's own login, with no person's role and no claims; unentered, nobody writes the claims and a policy that reads them finds no id; tested, L6 and L10. Two, enter: one call from the proxy's login, which is granted the entering function, revoked from PUBLIC, outside a transaction block; it takes the person's role and the person's claims and returns a one-time code to the proxy alone; tested, L1, L7 and L9. Three, entered: the role is the person's, as SET ROLE sets it; the policies read the claims, the ids per attribute and action, the every-resource flags and the levels; the claims are written by the entering call only; a role changed any other way ends the session and nothing runs after it; tested, L1, L2, L4 and L8. Refused while entered: SET ROLE and RESET ROLE, RESET ALL, DISCARD and a write of the claims, tested in L2; SET SESSION AUTHORIZATION, shipped, stated in the release notes and not tried by the script. Four, leave: with the code the connection is the proxy's login again with no claims and is reset for the next person; a wrong code ends the session; tested, L3 and L5. Lines: tested in the nightly, the session-lock script 20 passed and 0 failed in the run 20261204-080407; shipped in YT Cluster 1.21.7 and, for the proxy's entry, ytproxy 0.3.0 carried by 0.3.1; signon's side that makes the claims is shipped in signon 1.2.0.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE SESSION LOCK - ONE POOLED CONNECTION, ENTERED FOR ONE PERSON AND LEFT WITH ITS CODE</text>
+  <rect class="bx" x="16" y="34" width="688" height="56" rx="5"/>
+  <path class="sep" d="M150 42 L 150 82"/>
+  <text class="nm" x="28" y="54">1  a checkout</text>
+  <text class="dt" x="28" y="69">the proxy's login</text>
+  <text class="dt" x="162" y="52">a pooled connection, logged in as the proxy's own login: no person's role, no claims</text>
+  <text class="dt" x="162" y="65">unentered, nobody writes the claims, and a policy that reads them finds no id</text>
+  <text class="st" x="162" y="81">TESTED: L6, L10</text>
+  <path class="ar" d="M76 90 L 76 97"/>
+  <path class="ah" d="M72 96 L 80 96 L 76 102 Z"/>
+  <rect class="hi" x="16" y="102" width="688" height="70" rx="5"/>
+  <path class="sep" d="M150 110 L 150 164"/>
+  <text class="nm" x="28" y="122">2  enter</text>
+  <text class="dt" x="28" y="137">one call</text>
+  <text class="dt" x="162" y="120">from the proxy's login, which is granted the entering function - revoked from PUBLIC -</text>
+  <text class="dt" x="162" y="133">outside a transaction block; it takes the person's role and the person's claims,</text>
+  <text class="dt" x="162" y="146">and returns a one-time code to the proxy alone</text>
+  <text class="st" x="162" y="163">TESTED: L1 (A CODE OF 64 HEX DIGITS), L7, L9</text>
+  <path class="ar" d="M76 172 L 76 179"/>
+  <path class="ah" d="M72 178 L 80 178 L 76 184 Z"/>
+  <rect class="hi" x="16" y="184" width="688" height="140" rx="5"/>
+  <path class="sep" d="M150 192 L 150 316"/>
+  <text class="nm" x="28" y="204">3  entered</text>
+  <text class="dt" x="28" y="219">the person's statements</text>
+  <text class="rl" x="162" y="202">what holds</text>
+  <text class="dt" x="162" y="216">the role is the person's, as SET ROLE sets it</text>
+  <text class="dt" x="162" y="229">the policies read the claims: ids per attribute</text>
+  <text class="dt" x="162" y="242">and action, every-resource flags, levels</text>
+  <text class="dt" x="162" y="255">the claims are written by the entering call only</text>
+  <text class="dt" x="162" y="268">a role changed any other way ends the session,</text>
+  <text class="dt" x="162" y="281">and nothing runs after it</text>
+  <text class="st" x="162" y="312">TESTED: L1, L2, L4, L8</text>
+  <rect class="bad" x="420" y="192" width="276" height="124" rx="4"/>
+  <text class="wl" x="432" y="210">refused while entered</text>
+  <text class="cd" x="432" y="230">SET ROLE, RESET ROLE</text>
+  <text class="st" x="612" y="230">TESTED L2</text>
+  <text class="cd" x="432" y="246">RESET ALL</text>
+  <text class="st" x="612" y="246">TESTED L2</text>
+  <text class="cd" x="432" y="262">DISCARD</text>
+  <text class="st" x="612" y="262">TESTED L2</text>
+  <text class="dt" x="432" y="278">a write of the claims</text>
+  <text class="st" x="612" y="278">TESTED L2</text>
+  <text class="cd" x="432" y="294">SET SESSION AUTHORIZATION</text>
+  <text class="stw" x="612" y="294">SHIPPED</text>
+  <text class="dt" x="432" y="310">the last is in the release notes, not the script</text>
+  <path class="ar" d="M76 324 L 76 331"/>
+  <path class="ah" d="M72 330 L 80 330 L 76 336 Z"/>
+  <rect class="bx" x="16" y="336" width="688" height="56" rx="5"/>
+  <path class="sep" d="M150 344 L 150 384"/>
+  <text class="nm" x="28" y="356">4  leave</text>
+  <text class="dt" x="28" y="371">with the code</text>
+  <text class="dt" x="162" y="354">the proxy's login again, with no claims; the connection is reset for the next person</text>
+  <text class="dt" x="162" y="367">a wrong code ends the session, and nothing runs after it</text>
+  <text class="st" x="162" y="383">TESTED: L3, L5</text>
+  <text class="st" x="16" y="412">TESTED IN THE NIGHTLY: THE SESSION-LOCK SCRIPT, 20 PASSED, 0 FAILED - RUN 20261204-080407</text>
+  <text class="stw" x="16" y="426">SHIPPED IN YT CLUSTER 1.21.7; THE PROXY'S ENTRY IN YTPROXY 0.3.0, CARRIED BY 0.3.1</text>
+  <text class="stw" x="16" y="440">SIGNON'S SIDE, WHAT MAKES THE CLAIMS: SHIPPED IN SIGNON 1.2.0</text>
+</svg>

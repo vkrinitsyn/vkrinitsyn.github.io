@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Retirement against a pause</title>
+  <desc id="de">Top left, the retiring command, ytctl --skv-retire with a node's uuid, run on the leader, as one cluster transaction. It deletes the node's approval record, its kept public key, every wrap addressed to it and its certificates; it lists its key as revoked, and a TLS handshake refuses a revoked key; and it rotates the master key, the new version wrapped for every other approved node and the recovery key, with peer_tls a new CA, the old CA and its certificates deleted once the old version retires. Tested by case K13 of the store's public script, on the design's run record and not in the nightly; the certificates' deletion is shipped and not asserted by it. Top right, a pause: maintenance; the node keeps its versions and its approval record; a rotation while it is paused writes its wrap anyway; on resume it proves it holds the current version and the leader re-arms it with no operator; it revokes nothing and costs nothing to undo; shipped, with no public script aimed at it. Below, the retired node: it keeps every envelope it already has, of every version it held, and what it already read, and the command prints that protecting the older values means changing the values themselves; it loses every value written after the retirement and, with peer_tls required, its seat: a data call is refused, and only the join request, enrollment and an anonymous ping answer, giving nothing until an operator approves it again. Then each value that matters is changed with a value's rotation, derived from the two mechanisms. A retired node that comes back is a fresh identity: a fresh enrollment, approval and record, wraps of the live versions only, the revocation entry removed, tested by K13. A band: pause a box going away for a disk swap; retire a box leaving the operator's custody, and rotate its values after it.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16" y="22">RETIREMENT IS A DELETION AND A ROTATION IN ONE COMMAND - A PAUSE IS NEITHER</text>
+
+  <rect class="hi" x="16" y="34" width="424" height="200" rx="5"/>
+  <text class="tag" x="26" y="52">ytctl --skv-retire &lt;uuid&gt;, ON THE LEADER - ONE CLUSTER TRANSACTION</text>
+
+  <rect class="cel" x="24" y="62" width="128" height="140" rx="4"/>
+  <text class="tag" x="32" y="78">DELETES</text>
+  <text class="rl" x="32" y="96">the approval record</text>
+  <text class="rl" x="32" y="112">the kept public key</text>
+  <text class="rl" x="32" y="128">every wrap addressed</text>
+  <text class="rl" x="32" y="142">to it</text>
+  <text class="rl" x="32" y="158">its certificates</text>
+  <text class="stw" x="32" y="172">SHIPPED, NOT</text>
+  <text class="stw" x="32" y="184">ASSERTED BY K13</text>
+
+  <rect class="cel" x="158" y="62" width="112" height="140" rx="4"/>
+  <text class="tag" x="166" y="78">LISTS AS REVOKED</text>
+  <text class="rl" x="166" y="96">its key</text>
+  <text class="dt" x="166" y="114">a TLS handshake</text>
+  <text class="dt" x="166" y="128">refuses a revoked</text>
+  <text class="dt" x="166" y="142">key</text>
+
+  <rect class="cel" x="276" y="62" width="156" height="140" rx="4"/>
+  <text class="tag" x="284" y="78">ROTATES</text>
+  <text class="rl" x="284" y="96">a new master key version,</text>
+  <text class="rl" x="284" y="110">wrapped for every other</text>
+  <text class="rl" x="284" y="124">approved node and the</text>
+  <text class="rl" x="284" y="138">recovery key</text>
+  <text class="dt" x="284" y="156">with peer_tls, a new CA; the</text>
+  <text class="dt" x="284" y="170">old CA and its certificates</text>
+  <text class="dt" x="284" y="184">go when the old version</text>
+  <text class="dt" x="284" y="198">retires</text>
+
+  <text class="st" x="26" y="222">TESTED - K13, ON THE DESIGN'S RECORD, NOT IN THE NIGHTLY</text>
+
+  <rect class="bx" x="450" y="34" width="254" height="200" rx="5"/>
+  <text class="tag" x="462" y="52">A PAUSE - MAINTENANCE</text>
+  <text class="rl" x="462" y="72">keeps its versions and its</text>
+  <text class="rl" x="462" y="86">approval record</text>
+  <text class="dt" x="462" y="106">a rotation while it is paused</text>
+  <text class="dt" x="462" y="120">writes its wrap anyway</text>
+  <text class="dt" x="462" y="140">on resume it proves it holds the</text>
+  <text class="dt" x="462" y="154">current version; the leader</text>
+  <text class="dt" x="462" y="168">re-arms it, no operator</text>
+  <text class="rl" x="462" y="190">revokes nothing; costs nothing</text>
+  <text class="rl" x="462" y="204">to undo</text>
+  <text class="stw" x="462" y="222">SHIPPED - NO PUBLIC SCRIPT AIMS AT IT</text>
+
+  <text class="hd" x="16" y="256">THE RETIRED NODE</text>
+
+  <rect class="bad" x="16" y="264" width="340" height="104" rx="5"/>
+  <text class="tgw" x="28" y="282">KEEPS</text>
+  <text class="rl" x="28" y="300">every envelope it already has, of every version</text>
+  <text class="rl" x="28" y="314">it held - and every value it already read</text>
+  <text class="dt" x="28" y="332">the command prints it: protecting the older</text>
+  <text class="dt" x="28" y="346">values means changing the values themselves</text>
+  <text class="st" x="28" y="362">ASSERTED; THE SENTENCE TESTED - K13</text>
+
+  <rect class="hi" x="364" y="264" width="340" height="104" rx="5"/>
+  <text class="tag" x="376" y="282">LOSES</text>
+  <text class="rl" x="376" y="300">every value written after the retirement</text>
+  <text class="dt" x="376" y="318">with peer_tls required, its seat: a data call</text>
+  <text class="dt" x="376" y="332">refused; the join request, enrollment and an</text>
+  <text class="dt" x="376" y="346">anonymous ping give nothing until an approval</text>
+  <text class="st" x="376" y="362">TESTED - K13: NO LATER VERSION, THE KEY REVOKED</text>
+
+  <rect class="bx" x="16" y="376" width="340" height="62" rx="5"/>
+  <text class="tag" x="28" y="394">THEN</text>
+  <text class="rl" x="28" y="410">change each value that matters with a value's</text>
+  <text class="rl" x="28" y="424">rotation - the old one still works meanwhile</text>
+  <text class="stw" x="212" y="394">DERIVED - NO RUNBOOK</text>
+
+  <rect class="bx" x="364" y="376" width="340" height="62" rx="5"/>
+  <text class="tag" x="376" y="394">A RETIRED NODE THAT COMES BACK</text>
+  <text class="rl" x="376" y="410">a fresh enrollment, approval and record; wraps</text>
+  <text class="rl" x="376" y="424">of the live versions only; the revocation gone</text>
+  <text class="st" x="636" y="394">TESTED - K13</text>
+
+  <rect class="band" x="16" y="446" width="688" height="22" rx="5"/>
+  <text class="rl" x="28" y="461">Pause a box going away for a disk swap. Retire a box leaving the operator's custody, and rotate its values after it.</text>
+
+  <text class="st" x="16" y="482">TESTED: K13 OF THE STORE'S PUBLIC SCRIPT, ON THE DESIGN'S RUN RECORD - NOT IN THE NIGHTLY</text>
+  <text class="stw" x="16" y="496">SHIPPED 1.19.0: THE CERTIFICATES' DELETION AND THE PAUSE, WITH NO PUBLIC ASSERTION</text>
+</svg>

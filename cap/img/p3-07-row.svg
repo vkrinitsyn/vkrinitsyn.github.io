@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A service account: one row, three ways in, each kept hashed and switched on separately</title>
+  <desc id="de">Left, the three ways a program signs in as a service account: OAuth2
+    client credentials, with a client secret the crate makes from 32 random bytes and shows
+    once, kept as SHA-256; an API key, a fixed prefix and 32 random bytes, made by the crate
+    and shown once, kept as SHA-256; and a PostgreSQL password an administrator chooses, with
+    a minimum length of its own, kept as argon2. Each way is off until the host turns it on,
+    each by itself. Middle, highlighted, the one row all three lead to: a unique name that is
+    the OAuth2 client id and may not contain a colon, one PostgreSQL role, the groups LABAC
+    sees it in as a JSON array, three secret columns each empty until set, a switch on by
+    default, and the times it was made and last rotated or switched. Right, what the program
+    works as: one role and one set of groups whichever way it came in by; and the switch,
+    which closes all three ways at once because every lookup asks for an enabled row. All
+    shipped in signon 1.1.0 behind a feature that is off by default. A band: an account is
+    made switched on and with no credential, and nothing can sign in as it until a secret is
+    set.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="16"  y="22">THREE WAYS IN</text>
+  <text class="hd" x="262" y="22">ONE ROW</text>
+  <text class="hd" x="530" y="22">WHAT IT WORKS AS</text>
+
+  <!-- the three ways -->
+  <rect class="bx" x="16" y="32" width="228" height="70" rx="5"/>
+  <text class="nm" x="28" y="50">OAuth2 client credentials</text>
+  <text class="dt" x="28" y="66">a client secret the crate makes:</text>
+  <text class="dt" x="28" y="80">32 random bytes, shown once</text>
+  <text class="fm" x="232" y="94" text-anchor="end">KEPT AS SHA-256</text>
+
+  <rect class="bx" x="16" y="110" width="228" height="70" rx="5"/>
+  <text class="nm" x="28" y="128">an API key</text>
+  <text class="dt" x="28" y="144">a fixed prefix and 32 random bytes,</text>
+  <text class="dt" x="28" y="158">made by the crate, shown once</text>
+  <text class="fm" x="232" y="172" text-anchor="end">KEPT AS SHA-256</text>
+
+  <rect class="bx" x="16" y="188" width="228" height="70" rx="5"/>
+  <text class="nm" x="28" y="206">a PostgreSQL password</text>
+  <text class="dt" x="28" y="222">chosen by an administrator, with</text>
+  <text class="dt" x="28" y="236">a minimum length of its own</text>
+  <text class="fm" x="232" y="250" text-anchor="end">KEPT AS ARGON2</text>
+
+  <text class="dt" x="16" y="276">each way off until the host turns it on,</text>
+  <text class="dt" x="16" y="290">each by itself</text>
+
+  <path class="ar" d="M244 67 L 256 120"/>
+  <polygon class="ah" points="258,128 252,120 260,118"/>
+  <path class="ar" d="M244 145 L 254 145"/>
+  <polygon class="ah" points="262,145 254,141 254,149"/>
+  <path class="ar" d="M244 223 L 256 170"/>
+  <polygon class="ah" points="258,162 260,172 252,170"/>
+
+  <!-- the row -->
+  <rect class="hi" x="262" y="32" width="250" height="258" rx="5"/>
+  <text class="nm" x="274" y="50">one service account: one row</text>
+  <text class="dt" x="274" y="68">a name, unique: the OAuth2 client id;</text>
+  <text class="dt" x="274" y="82">a name with a colon in it is refused</text>
+  <text class="dt" x="274" y="100">one PostgreSQL role - one, not a list</text>
+  <text class="dt" x="274" y="118">its groups, the ones LABAC sees it in,</text>
+  <text class="dt" x="274" y="132">kept as a JSON array</text>
+  <line class="sep" x1="274" y1="144" x2="500" y2="144"/>
+  <text class="dt" x="274" y="162">three secret columns, one per way in,</text>
+  <text class="dt" x="274" y="176">each empty until set</text>
+  <line class="sep" x1="274" y1="188" x2="500" y2="188"/>
+  <text class="dt" x="274" y="206">a switch, on by default</text>
+  <text class="dt" x="274" y="224">the time it was made, and the time</text>
+  <text class="dt" x="274" y="238">of its last rotation or switch</text>
+  <text class="dt" x="274" y="256">apart from the accounts of people</text>
+  <text class="stw" x="274" y="280">SHIPPED IN 1.1.0</text>
+
+  <path class="ar" d="M512 90 L 524 90"/>
+  <polygon class="ah" points="530,90 522,86 522,94"/>
+  <path class="ar" d="M512 206 L 524 206"/>
+  <polygon class="ah" points="530,206 522,202 522,210"/>
+
+  <!-- what it works as -->
+  <rect class="bx" x="530" y="32" width="174" height="120" rx="5"/>
+  <text class="nm" x="542" y="50">one role, one set of groups</text>
+  <text class="dt" x="542" y="68">whichever way the program</text>
+  <text class="dt" x="542" y="82">came in by: the way in</text>
+  <text class="dt" x="542" y="96">changes nothing about what</text>
+  <text class="dt" x="542" y="110">it may do</text>
+  <text class="stw" x="542" y="140">SHIPPED</text>
+
+  <rect class="bx" x="530" y="160" width="174" height="130" rx="5"/>
+  <text class="nm" x="542" y="178">switched off</text>
+  <text class="dt" x="542" y="196">every lookup asks for an</text>
+  <text class="dt" x="542" y="210">enabled row, so all three</text>
+  <text class="dt" x="542" y="224">ways close at once, and the</text>
+  <text class="dt" x="542" y="238">account leaves the list the</text>
+  <text class="dt" x="542" y="252">proxy reads</text>
+  <text class="stw" x="542" y="278">SHIPPED</text>
+
+  <text class="stw" x="16" y="314">ALL SHIPPED IN SIGNON 1.1.0, BEHIND A FEATURE THAT IS OFF BY DEFAULT - NO PUBLIC CHECK USES A SERVICE ACCOUNT</text>
+
+  <rect class="band" x="16" y="326" width="688" height="56" rx="4"/>
+  <text class="nm" x="30" y="344">No way in until one is set</text>
+  <text class="dt" x="30" y="360">An account is made switched on and with no credential at all. It exists and the proxy can see it,</text>
+  <text class="dt" x="30" y="374">and nothing can sign in as it until a secret is set.  <tspan class="stw">SHIPPED</tspan></text>
+</svg>

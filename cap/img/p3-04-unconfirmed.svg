@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The join gate and the Unconfirmed state: who is asked, and what a held node is kept out of</title>
+  <desc id="de">On the left, who the join gate asks. The gate is one cluster setting, skv, a
+    row of the replicated configuration, false by default; with it off a node joins
+    with no approval. Tested in the nightly, off and on. Asked: a runtime join - a member
+    resuming from a pause, a spare asking the leader to become a follower, and a roster
+    node that missed the cold start and climbs back from spare; a runtime join is
+    refused, which is tested in the nightly. Not asked: the cluster's own cold start,
+    whose roster is promoted in the ping loop, with no exemption for a joiner that calls
+    itself part of one; an approved key restarting, re-admitted by proof; and a key
+    never approved, which comes back by itself from the ping path. Shipped; the restart
+    door is tested. An arrow leads from the runtime join to the right, the Unconfirmed
+    state. Visible to everyone: it pings, appears in yt_info and has a pending entry an
+    operator can read; the leader records it Unconfirmed whatever it reports, wherever
+    it records a peer's state; on its own side it goes to Unconfirmed before it asks
+    and asks again every ten seconds. Counted by no one: outside the quorum, in no
+    election, refusing to vote, not promoted by learning a leader from a ping, and left
+    out wherever a paused node is - the set a write is applied to, the count a commit
+    waits for, the deputies, the name service, the server-function roster and the votes
+    of a repair. Sent nothing: the serving side refuses it the history, the data, a
+    repair, a transfer and a relayed fetch. These are shipped. Highlighted: it reaches
+    neither follower nor spare, because a spare still receives the replication stream;
+    tested in the nightly. A band: turn the gate on only once one build runs across the
+    cluster, because an older build reads the new peer state as healthy and would count
+    an unconfirmed node - the operator's rule, asserted. Shipped in 1.19.0, off by
+    default.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">WHO THE GATE ASKS</text>
+  <text class="hd" x="322" y="24">UNCONFIRMED: VISIBLE TO EVERYONE, COUNTED BY NO ONE</text>
+
+  <!-- the setting -->
+  <rect class="bx" x="16" y="36" width="286" height="74" rx="5"/>
+  <text class="nm" x="28" y="54">the gate: one cluster setting, <tspan class="mono">skv</tspan></text>
+  <text class="dt" x="28" y="69">a row of the replicated configuration, false by</text>
+  <text class="dt" x="28" y="83">default - with it off, a node joins with no approval</text>
+  <text class="st" x="28" y="100">TESTED IN THE NIGHTLY: OFF AND ON</text>
+
+  <!-- asked -->
+  <rect class="hi" x="16" y="122" width="286" height="104" rx="5"/>
+  <text class="nm" x="28" y="140">asked: a runtime join</text>
+  <text class="dt" x="28" y="155">a member resuming from a pause</text>
+  <text class="dt" x="28" y="169">a spare asking the leader to become a follower</text>
+  <text class="dt" x="28" y="183">a roster node that missed the cold start and</text>
+  <text class="dt" x="28" y="197">climbs back from spare</text>
+  <text class="st" x="28" y="214">TESTED IN THE NIGHTLY: REFUSED, HELD</text>
+
+  <!-- not asked -->
+  <rect class="bx" x="16" y="238" width="286" height="118" rx="5"/>
+  <text class="nm" x="28" y="256">not asked</text>
+  <text class="dt" x="28" y="271">the cluster's own cold start: the roster is promoted</text>
+  <text class="dt" x="28" y="285">in its ping loop - and a joiner that calls itself part</text>
+  <text class="dt" x="28" y="299">of one earns no exemption for saying so</text>
+  <text class="dt" x="28" y="313">an approved key restarting: re-admitted by proof</text>
+  <text class="dt" x="28" y="327">a key never approved: back by itself, from pings</text>
+  <text class="stw" x="28" y="344">SHIPPED; <tspan class="st">THE RESTART DOOR: TESTED</tspan></text>
+
+  <path class="arr" d="M302 174 H312 V87 H318" marker-end="url(#aa)"/>
+
+  <!-- visible -->
+  <rect class="bx" x="322" y="36" width="382" height="102" rx="5"/>
+  <text class="nm" x="334" y="54">visible</text>
+  <text class="stw" x="650" y="54">SHIPPED</text>
+  <text class="dt" x="334" y="69">it pings, it appears in <tspan class="mono">yt_info</tspan>, and it has a pending entry</text>
+  <text class="dt" x="334" y="83">an operator can read; the leader records it Unconfirmed</text>
+  <text class="dt" x="334" y="97">whatever it reports, wherever it records a peer's state</text>
+  <text class="dt" x="334" y="111">on its own side it goes to Unconfirmed before it asks,</text>
+  <text class="dt" x="334" y="125">and asks again every ten seconds</text>
+
+  <!-- counted by no one -->
+  <rect class="bx" x="322" y="150" width="382" height="104" rx="5"/>
+  <text class="nm" x="334" y="168">counted by no one</text>
+  <text class="stw" x="650" y="168">SHIPPED</text>
+  <text class="dt" x="334" y="183">outside the quorum; in no election, refuses to vote; not</text>
+  <text class="dt" x="334" y="197">promoted by learning a leader from a ping</text>
+  <text class="dt" x="334" y="211">left out wherever a paused node is: the set a write is applied</text>
+  <text class="dt" x="334" y="225">to, the count a commit waits for, the deputies, the name</text>
+  <text class="dt" x="334" y="239">service, the server-function roster, the votes of a repair</text>
+
+  <!-- sent nothing -->
+  <rect class="bx" x="322" y="266" width="382" height="60" rx="5"/>
+  <text class="nm" x="334" y="284">sent nothing</text>
+  <text class="stw" x="650" y="284">SHIPPED</text>
+  <text class="dt" x="334" y="299">the serving side refuses it the history, the data, a repair,</text>
+  <text class="dt" x="334" y="313">a transfer and a relayed fetch</text>
+
+  <!-- the sharp edge -->
+  <rect class="hi" x="322" y="338" width="382" height="46" rx="5"/>
+  <text class="nm" x="334" y="356">neither follower nor spare</text>
+  <text class="st" x="572" y="356">TESTED IN THE NIGHTLY</text>
+  <text class="dt" x="334" y="372">a spare still receives the replication stream</text>
+
+  <rect class="band" x="16" y="398" width="688" height="44" rx="4"/>
+  <text class="dt" x="30" y="416">Turn the gate on once one build runs across the cluster: an older build reads the gate's new peer state as healthy</text>
+  <text class="dt" x="30" y="430">and would count an unconfirmed node - the operator's rule, <tspan class="stw">ASSERTED</tspan>.   <tspan class="stw">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan></text>
+</svg>

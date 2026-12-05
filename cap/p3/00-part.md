@@ -13,6 +13,17 @@ permalink: /cap/3/
 
 # Part 3. Security: LABAC
 
+Part 3 holds security to one aim: configuration stays simple, and nothing is
+given up in flexibility for it. A protection is switched on by one row of the
+configuration table or declared by one key in the schema file, and it is off
+until it is. Where a framework already exists - PostgreSQL row-level security,
+OAuth2, OIDC and SAML, an OPA policy server, the etcd key-value API, X.509
+certificates and mutual TLS - the part uses it and extends it rather than
+replacing it. And because `ytproxy` rewrites each statement before a node sees
+it, an ad-hoc query is filtered by the same predicate as an application's, which
+is also what lets a statement a language model writes run as the person who
+asked. That guardrail is design, and the chapters say which parts are.
+
 Every node accepts writes, so every node holds key material: that is the threat
 model, and it is harsher than a single-primary one. The chain of protection from
 root to master key to node key to application key, and what the loss of each

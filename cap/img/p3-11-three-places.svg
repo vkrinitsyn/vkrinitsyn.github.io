@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One decision, three places: who calls signon's evaluator and who enforces the answer</title>
+  <desc id="de">Top, signon's evaluator, one Rust function over the subject, with its three answers: may this subject do this action on this resource, yes or no with the reason; the ids of a kind it may act on; a SQL condition over those ids. Shipped in signon 1.1.0, its crate tests not in a run read. Below, three columns. The application: a program that embeds signon calls it once per question; each call site enforces, and a site that forgets is refused by nothing; the crate is deployed inside the program; a login that reaches the database another way sees what its grants allow. Shipped for decisions about objects; no source shows it filtering rows, derived. Row-level security: the proxy calls it and enters the claims at every checkout with the extension's lock; PostgreSQL enforces with forced policies on the table, whatever reads it; deployed are the SQL part, a policy per action, a role per group and the lock; a login that does not come through the proxy has nothing entered, so no id matches and a forced policy denies, derived. Tested: the policies' text, the lock and the proxy's entry. The rewrite: the proxy reads the ids on a refresh and writes them into each statement; ytproxy enforces and the database holds no policy; deployed are the registry, the schema map and the proxy's section; a login that does not come through the proxy reads what its grants allow, derived. Tested: the rewrite in the proxy's unit tests. A band: both SQL-side places compare a row with what signon said, and a deploy runs one of them for every table. A line: the same rows in both SQL-side modes is asserted, the public fixture having no recorded run.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">ONE DECISION, THREE PLACES - THEY DIFFER IN WHO CALLS THE EVALUATOR AND WHO ENFORCES</text>
+  <rect class="hi" x="16" y="34" width="688" height="66" rx="5"/>
+  <text class="nm" x="28" y="52">signon's evaluator: one Rust function over the subject</text>
+  <text class="dt" x="28" y="67">three answers: may this subject do this action on this resource - yes or no, with the reason;</text>
+  <text class="dt" x="28" y="80">the ids of a kind the subject may act on; a SQL condition over those ids</text>
+  <text class="stw" x="28" y="94">SHIPPED IN SIGNON 1.1.0 - ITS CRATE TESTS NOT IN A RUN READ</text>
+  <path class="ar" d="M128 100 L 128 109"/>
+  <path class="ah" d="M124 108 L 132 108 L 128 114 Z"/>
+  <rect class="bx" x="16" y="114" width="224" height="282" rx="5"/>
+  <text class="nm" x="28" y="134">1  The application</text>
+  <text class="dt" x="28" y="149">a program that embeds signon</text>
+  <text class="rl" x="28" y="172">calls it</text>
+  <text class="dt" x="28" y="186">the program, once per question</text>
+  <text class="rl" x="28" y="220">enforces</text>
+  <text class="dt" x="28" y="234">each call site; a site that forgets</text>
+  <text class="dt" x="28" y="247">to ask is refused by nothing</text>
+  <text class="rl" x="28" y="268">deployed</text>
+  <text class="dt" x="28" y="282">the crate, inside the program</text>
+  <rect class="bad" x="22" y="308" width="212" height="50" rx="4"/>
+  <text class="wl" x="30" y="324">a login another way</text>
+  <text class="dt" x="30" y="338">sees what its grants allow</text>
+  <text class="stw" x="28" y="376">SHIPPED: OBJECTS, NOT ROWS</text>
+  <text class="stw" x="28" y="388">NO ROW FILTER SHOWN: DERIVED</text>
+  <path class="ar" d="M360 100 L 360 109"/>
+  <path class="ah" d="M356 108 L 364 108 L 360 114 Z"/>
+  <rect class="bx" x="248" y="114" width="224" height="282" rx="5"/>
+  <text class="nm" x="260" y="134">2  Row-level security</text>
+  <text class="dt" x="260" y="149">policies Schema Guard generates</text>
+  <text class="rl" x="260" y="172">calls it</text>
+  <text class="dt" x="260" y="186">the proxy, at every checkout,</text>
+  <text class="dt" x="260" y="199">entering the claims with the lock</text>
+  <text class="rl" x="260" y="220">enforces</text>
+  <text class="dt" x="260" y="234">PostgreSQL: forced policies on</text>
+  <text class="dt" x="260" y="247">the table, whatever reads it</text>
+  <text class="rl" x="260" y="268">deployed</text>
+  <text class="dt" x="260" y="282">the SQL part, a policy per action,</text>
+  <text class="dt" x="260" y="295">a role per group, the lock</text>
+  <rect class="on" x="254" y="308" width="212" height="50" rx="4"/>
+  <text class="rl" x="262" y="324">a login not through the proxy</text>
+  <text class="dt" x="262" y="338">nothing entered, so no id matches:</text>
+  <text class="dt" x="262" y="351">a forced policy denies - DERIVED</text>
+  <text class="st" x="260" y="376">TESTED: THE POLICIES' TEXT,</text>
+  <text class="st" x="260" y="388">THE LOCK, THE PROXY'S ENTRY</text>
+  <path class="ar" d="M592 100 L 592 109"/>
+  <path class="ah" d="M588 108 L 596 108 L 592 114 Z"/>
+  <rect class="bx" x="480" y="114" width="224" height="282" rx="5"/>
+  <text class="nm" x="492" y="134">3  The rewrite</text>
+  <text class="dt" x="492" y="149">ytproxy, in front of every node</text>
+  <text class="rl" x="492" y="172">calls it</text>
+  <text class="dt" x="492" y="186">the proxy, on a refresh; the ids</text>
+  <text class="dt" x="492" y="199">are written into each statement</text>
+  <text class="rl" x="492" y="220">enforces</text>
+  <text class="dt" x="492" y="234">ytproxy; the database holds</text>
+  <text class="dt" x="492" y="247">no policy</text>
+  <text class="rl" x="492" y="268">deployed</text>
+  <text class="dt" x="492" y="282">the registry, the schema map,</text>
+  <text class="dt" x="492" y="295">the proxy's own section</text>
+  <rect class="bad" x="486" y="308" width="212" height="50" rx="4"/>
+  <text class="wl" x="494" y="324">a login not through the proxy</text>
+  <text class="dt" x="494" y="338">no policy on the table: it reads</text>
+  <text class="dt" x="494" y="351">what its grants allow - DERIVED</text>
+  <text class="st" x="492" y="376">TESTED: THE REWRITE, IN</text>
+  <text class="st" x="492" y="388">THE PROXY'S UNIT TESTS</text>
+  <rect class="gr" x="16" y="408" width="688" height="30" rx="4"/>
+  <text class="rl" x="28" y="427">Both SQL-side places compare a row with what signon said; a deploy runs one of them for every table</text>
+  <text class="stp" x="16" y="456">THE SAME ROWS IN BOTH SQL-SIDE MODES: ASSERTED - THE PUBLIC FIXTURE HAS NO RECORDED RUN</text>
+</svg>

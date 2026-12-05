@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 566" width="720" height="566"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The cluster's CA: one per master key version, and a certificate per approved node per version, made from the approved key</title>
+  <desc id="de">On the left, the leader's approved-key record: the node's uuid mapped to SHA256:
+    and its fingerprint, with the request's public key kept beside it when the store is
+    on, written by the leader alone; the record is tested in the nightly. To the right,
+    two columns, one per master key version. Master key version 1, made at genesis, and
+    version 2, made at a rotation, are highlighted. Each seals its CA: a self-signed P-256
+    certificate naming the cluster and the version, its private key an envelope sealed
+    under that version beside the store's values. Each CA signs a certificate per
+    approved node of its version, highlighted: its public key is the approved key, taken
+    from the leader's record, with no request from the node; its common name and DNS name
+    are the node's uuid; its key usage is signing; its use is client and server. What a
+    certificate carries is shipped, read from the build. A line from the record reaches
+    both certificates: issued for the key the operator approved. Below, a rotation: both
+    CAs are trusted while it lasts and every node holds a certificate of each version;
+    once every member confirms the new one, the first CA and its certificates are
+    retired; tested once by the public mutual-TLS script, which is not in the nightly.
+    Two boxes: when the certificates are made - at genesis, at a rotation, or by the
+    leader's backlog once peer_tls is on; the CA of version 1 with one certificate per
+    node tested once, and every node of the hier suite's three clusters holding its
+    certificate of version 1 tested in the nightly; and what peer_tls stands on - skv on,
+    skv_secrets on, a synced configuration table and an app key on each node, all off or
+    absent by default; shipped. A band: a retired node's certificates are deleted and its
+    key listed as revoked, which is chapter 15's; shipped in 1.19.0, off by default.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .lbl  { font-size: 9.5px; fill: var(--accent); font-style: italic; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">THE LEADER'S RECORD</text>
+  <text class="hd" x="240" y="24">A CA PER MASTER KEY VERSION, A CERTIFICATE PER NODE PER VERSION</text>
+
+  <!-- the record -->
+  <rect class="bx" x="16" y="36" width="208" height="104" rx="5"/>
+  <text class="nm" x="28" y="54">the approved-key record</text>
+  <text class="dt" x="28" y="69">the node's uuid mapped to <tspan class="mono">SHA256:</tspan></text>
+  <text class="dt" x="28" y="83">and its fingerprint; with the store</text>
+  <text class="dt" x="28" y="97">on, the request's public key beside it;</text>
+  <text class="dt" x="28" y="111">written by the leader alone</text>
+  <text class="st" x="28" y="128">TESTED IN THE NIGHTLY</text>
+
+  <!-- version 1 -->
+  <rect class="hi" x="240" y="36" width="224" height="46" rx="5"/>
+  <text class="nm" x="252" y="54">master key version 1</text>
+  <text class="dt" x="252" y="69">made at genesis</text>
+  <path class="arr" d="M352 82 V94" marker-end="url(#aa)"/>
+  <text class="lbl" x="358" y="92">seals its key</text>
+
+  <rect class="bx" x="240" y="96" width="224" height="90" rx="5"/>
+  <text class="nm" x="252" y="114">CA v1</text>
+  <text class="dt" x="252" y="129">a self-signed P-256 certificate</text>
+  <text class="dt" x="252" y="143">naming the cluster and the version</text>
+  <text class="dt" x="252" y="157">its private key: an envelope sealed</text>
+  <text class="dt" x="252" y="171">under v1, beside the store's values</text>
+  <path class="arr" d="M352 186 V198" marker-end="url(#aa)"/>
+  <text class="lbl" x="358" y="196">signs</text>
+
+  <rect class="hi" x="240" y="200" width="224" height="112" rx="5"/>
+  <text class="nm" x="252" y="218">a certificate per node, of v1</text>
+  <text class="dt" x="252" y="233">public key: the approved key, from</text>
+  <text class="dt" x="252" y="247">the leader's record - no request</text>
+  <text class="dt" x="252" y="261">common name and DNS name: its uuid</text>
+  <text class="dt" x="252" y="275">key usage: signing</text>
+  <text class="dt" x="252" y="289">use: client and server</text>
+  <text class="stw" x="252" y="304">SHIPPED, READ FROM THE BUILD</text>
+
+  <!-- version 2 -->
+  <rect class="hi" x="480" y="36" width="224" height="46" rx="5"/>
+  <text class="nm" x="492" y="54">master key version 2</text>
+  <text class="dt" x="492" y="69">made at a rotation</text>
+  <path class="arr" d="M592 82 V94" marker-end="url(#aa)"/>
+  <text class="lbl" x="598" y="92">seals its key</text>
+
+  <rect class="bx" x="480" y="96" width="224" height="90" rx="5"/>
+  <text class="nm" x="492" y="114">CA v2</text>
+  <text class="dt" x="492" y="129">a self-signed P-256 certificate</text>
+  <text class="dt" x="492" y="143">naming the cluster and the version</text>
+  <text class="dt" x="492" y="157">its private key: an envelope sealed</text>
+  <text class="dt" x="492" y="171">under v2, beside the store's values</text>
+  <path class="arr" d="M592 186 V198" marker-end="url(#aa)"/>
+  <text class="lbl" x="598" y="196">signs</text>
+
+  <rect class="hi" x="480" y="200" width="224" height="112" rx="5"/>
+  <text class="nm" x="492" y="218">a certificate per node, of v2</text>
+  <text class="dt" x="492" y="233">public key: the same approved key</text>
+  <text class="dt" x="492" y="247">the same uuid, usage and use</text>
+  <text class="stw" x="492" y="304">SHIPPED, READ FROM THE BUILD</text>
+
+  <!-- issued from the record -->
+  <path class="arr" d="M120 140 V326 H592 V314" marker-end="url(#aa)"/>
+  <path class="arr" d="M352 326 V314" marker-end="url(#aa)"/>
+  <text class="lbl" x="132" y="320">issued for the key the operator approved</text>
+
+  <!-- a rotation -->
+  <rect class="bx" x="16" y="346" width="688" height="62" rx="5"/>
+  <text class="nm" x="28" y="364">a rotation: both CAs trusted while it lasts, then the first retired</text>
+  <text class="dt" x="28" y="379">every node holds a certificate of each version; once every member confirms the new one, the CA of v1 and its certificates go</text>
+  <text class="st" x="28" y="397">TESTED ONCE - THE PUBLIC MUTUAL-TLS SCRIPT, NOT IN THE NIGHTLY</text>
+
+  <!-- when, and what it stands on -->
+  <rect class="bx" x="16" y="420" width="336" height="90" rx="5"/>
+  <text class="nm" x="28" y="438">when they are made</text>
+  <text class="dt" x="28" y="453">at genesis, at a rotation, or by the leader's backlog</text>
+  <text class="dt" x="28" y="467">once <tspan class="mono">peer_tls</tspan> is on</text>
+  <text class="st" x="28" y="483">TESTED ONCE: THE CA OF V1, ONE PER NODE</text>
+  <text class="st" x="28" y="498">TESTED IN THE NIGHTLY: EVERY HIER NODE HOLDS ITS V1</text>
+
+  <rect class="bx" x="368" y="420" width="336" height="90" rx="5"/>
+  <text class="nm" x="380" y="438">what <tspan class="mono">peer_tls</tspan> stands on</text>
+  <text class="dt" x="380" y="453"><tspan class="mono">skv</tspan> on, <tspan class="mono">skv_secrets</tspan> on, a synced configuration</text>
+  <text class="dt" x="380" y="467">table, and an app key on each node - all off or</text>
+  <text class="dt" x="380" y="481">absent by default</text>
+  <text class="stw" x="380" y="498">SHIPPED</text>
+
+  <rect class="band" x="16" y="522" width="688" height="34" rx="4"/>
+  <text class="dt" x="30" y="543">A retired node's certificates are deleted and its key listed as revoked - chapter 15's.   <tspan class="stw">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan></text>
+</svg>

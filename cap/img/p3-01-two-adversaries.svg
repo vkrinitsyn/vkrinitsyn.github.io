@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two adversaries in one part, stopped in two different places</title>
+  <desc id="de">Two panels side by side. The left is the box and the wire: a host that
+    should not hold the key, a node that held it once, a copy of the data that left the
+    building, the network between the nodes. It is stopped at the ytserv leader, which
+    sequences every write to the store and every wrap, and at the join gate, which admits a
+    node only after an operator approves its key. Chapters 02 to 05 and 15 are about it, and
+    it has a written model: the store's design lists what each adversary can and cannot do,
+    which is asserted. The right panel is the authenticated person: someone with an account,
+    a token and a level, reading rows and columns through the cluster. It is stopped at
+    ytproxy, by design, with row-level security in the database as the alternative chapter
+    11 weighs, drawn dashed. Chapters 06 to 14 are about it, and no source writes its threat
+    model: the split rests on the plan's chapter mapping. A band under both says what is
+    out of scope: a node's own PostgreSQL superuser and root, the concession the first
+    model's table rests on.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .alt  { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 6 4; }
+    .num  { fill: var(--accent); }
+    .nd   { fill: var(--onaccent); font-size: 10px; font-weight: 700; }
+    .ttl  { font-size: 13px; font-weight: 650; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+
+  <text class="hd" x="16" y="24">PART 3 CARRIES TWO ADVERSARIES</text>
+  <text class="note" x="704" y="24" text-anchor="end">each is stopped somewhere different</text>
+
+  <!-- left: the box and the wire -->
+  <rect class="bx" x="16" y="38" width="336" height="256" rx="6"/>
+  <circle class="num" cx="36" cy="60" r="10"/><text class="nd" x="36" y="63" text-anchor="middle">1</text>
+  <text class="ttl" x="54" y="65">The box and the wire</text>
+  <text class="dt" x="30" y="90">a host that should not hold the key; a node that held</text>
+  <text class="dt" x="30" y="104">it once; a copy of the data that left the building;</text>
+  <text class="dt" x="30" y="118">the network between the nodes</text>
+
+  <rect class="hi" x="30" y="132" width="308" height="94" rx="4"/>
+  <text class="hd" x="42" y="150">STOPPED AT</text>
+  <text class="nm" x="42" y="170">the <tspan class="mono">ytserv</tspan> leader</text>
+  <text class="dt" x="42" y="184">sequences every write to the store and every wrap</text>
+  <text class="nm" x="42" y="204">the join gate</text>
+  <text class="dt" x="42" y="218">admits a node only after an operator approves its key</text>
+
+  <text class="dt" x="30" y="248">chapters 02 to 05 and 15; this chapter's tables</text>
+  <text class="st" x="30" y="272">A WRITTEN MODEL: THE STORE'S CAN / CANNOT</text>
+  <text class="st" x="30" y="284">TABLE - ASSERTED, REASONED FROM THE CODE</text>
+
+  <!-- right: the authenticated person -->
+  <rect class="bx" x="368" y="38" width="336" height="256" rx="6"/>
+  <circle class="num" cx="388" cy="60" r="10"/><text class="nd" x="388" y="63" text-anchor="middle">2</text>
+  <text class="ttl" x="406" y="65">The authenticated person</text>
+  <text class="dt" x="382" y="90">someone with an account, a token and a level,</text>
+  <text class="dt" x="382" y="104">reading rows and columns through the cluster</text>
+
+  <rect class="hi" x="382" y="132" width="308" height="44" rx="4"/>
+  <text class="hd" x="394" y="150">STOPPED AT</text>
+  <text class="nm" x="394" y="168"><tspan class="mono">ytproxy</tspan>, by design</text>
+  <rect class="alt" x="382" y="184" width="308" height="42" rx="4"/>
+  <text class="dt" x="394" y="201">the alternative chapter 11 weighs:</text>
+  <text class="dt" x="394" y="215">row-level security in the database</text>
+
+  <text class="dt" x="382" y="248">chapters 06 to 14</text>
+  <text class="stw" x="382" y="272">NO WRITTEN MODEL - THE SPLIT RESTS ON</text>
+  <text class="stw" x="382" y="284">THE PLAN'S CHAPTER MAPPING - DERIVED</text>
+
+  <rect class="band" x="16" y="308" width="688" height="32" rx="4"/>
+  <text class="nm" x="30" y="328">Out of scope</text>
+  <text class="dt" x="124" y="328">a node's own PostgreSQL superuser and root - the concession the first model's table rests on</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" width="720" height="444"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The recovery key the cluster never sees</title>
+  <desc id="de">Left, outside the cluster, the operator: a key pair made outside the cluster; its private half is stored nowhere in the cluster and is the operator's to keep; how it is generated, kept and handed over has no stated procedure, the custody gap of chapter 02. Its public half goes to genesis. Middle, the cluster's rows, one group per master key version: version 1, written by ytctl --skv-genesis in one transaction, wraps for the approved nodes and a recovery wrap; version 2, written by a rotation in one transaction, wraps for the approved nodes and a recovery wrap; when version 1 retires its node wraps and canary are deleted and its recovery wrap may stay, for an old backup made under it, shipped with no public check. Right, when every approved node has lost its node.key at once: the recover command on the leader, given the private half's file, opens the current version's recovery wrap and the leader holds that version; the other nodes enroll with new keys, the operator approves each, and the leader's backlog wraps the version for them; tested end to end by case K14 of the store's public script, on the design's run record and not in the nightly. The private half is read from a file the operator gives the recover command. Without a recovery key the only path is ytctl --skv-genesis with its discard option, which after a typed confirmation deletes every row of the store in one transaction, and every value is put again. A band: K14 recovers a live cluster whose keys were deleted; no test opens an old backup with a kept recovery wrap.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16" y="22">THE RECOVERY KEY - ONE MORE WRAP OF EVERY VERSION, OPENED BY A KEY THE CLUSTER NEVER SEES</text>
+
+  <rect class="bad" x="16" y="34" width="184" height="236" rx="5"/>
+  <text class="tgw" x="28" y="52">OUTSIDE THE CLUSTER</text>
+  <text class="nm" x="28" y="72">the operator</text>
+  <text class="rl" x="28" y="92">a key pair made outside</text>
+  <text class="rl" x="28" y="106">the cluster</text>
+  <text class="dt" x="28" y="126">the private half: stored</text>
+  <text class="dt" x="28" y="140">nowhere in the cluster,</text>
+  <text class="dt" x="28" y="154">the operator's to keep</text>
+  <text class="dt" x="28" y="174">the public half: given to</text>
+  <text class="dt" x="28" y="188">genesis</text>
+  <text class="wl" x="28" y="214">custody: no stated</text>
+  <text class="wl" x="28" y="228">procedure - chapter 02's</text>
+  <text class="wl" x="28" y="242">gap</text>
+
+  <path class="ar" d="M200 80 L 214 80"/>
+  <path class="ah" d="M213 76 L 221 80 L 213 84 Z"/>
+
+  <rect class="bx" x="222" y="34" width="248" height="236" rx="5"/>
+  <text class="tag" x="234" y="52">THE CLUSTER'S ROWS, PER VERSION</text>
+
+  <rect class="old" x="230" y="62" width="232" height="58" rx="4"/>
+  <text class="rl" x="240" y="78">v1 - ytctl --skv-genesis, one transaction</text>
+  <text class="dt" x="240" y="94">node wraps and canary,</text>
+  <text class="dt" x="240" y="108">deleted when v1 retires</text>
+  <rect class="hi" x="366" y="98" width="88" height="16" rx="3"/>
+  <text class="tag" x="373" y="109">RECOVERY WRAP</text>
+
+  <rect class="cel" x="230" y="128" width="232" height="58" rx="4"/>
+  <text class="rl" x="240" y="144">v2 - a rotation, one transaction</text>
+  <text class="dt" x="240" y="160">node wraps, canary</text>
+  <text class="dt" x="240" y="174">and beside them</text>
+  <rect class="hi" x="366" y="164" width="88" height="16" rx="3"/>
+  <text class="tag" x="373" y="175">RECOVERY WRAP</text>
+
+  <text class="dt" x="234" y="206">a retired version's recovery wrap may</text>
+  <text class="dt" x="234" y="220">stay, so an old backup made under it</text>
+  <text class="dt" x="234" y="234">can still be opened by the key's holder</text>
+  <text class="stw" x="234" y="256">SHIPPED - NO PUBLIC CHECK OF A KEPT WRAP</text>
+
+  <path class="ar" d="M470 80 L 484 80"/>
+  <path class="ah" d="M483 76 L 491 80 L 483 84 Z"/>
+
+  <rect class="hi" x="492" y="34" width="212" height="160" rx="5"/>
+  <text class="tag" x="504" y="52">EVERY node.key LOST AT ONCE</text>
+  <text class="rl" x="504" y="72">the recover command, on the</text>
+  <text class="rl" x="504" y="86">leader, given the private</text>
+  <text class="rl" x="504" y="100">half's file</text>
+  <text class="dt" x="504" y="118">opens the current version's</text>
+  <text class="dt" x="504" y="132">recovery wrap; the leader holds it</text>
+  <text class="dt" x="504" y="150">the others enroll with new keys;</text>
+  <text class="dt" x="504" y="164">the operator approves each</text>
+  <text class="st" x="504" y="184">TESTED - K14, NOT IN THE NIGHTLY</text>
+
+  <rect class="bx" x="492" y="202" width="212" height="68" rx="5"/>
+  <text class="tag" x="504" y="219">WITHOUT A RECOVERY KEY</text>
+  <text class="dt" x="504" y="235">ytctl --skv-genesis with its discard</text>
+  <text class="dt" x="504" y="249">option: every row of the store deleted,</text>
+  <text class="dt" x="504" y="263">every value put again</text>
+
+  <rect class="band" x="16" y="282" width="688" height="36" rx="5"/>
+  <text class="rl" x="28" y="298">K14 recovers a live cluster whose keys were deleted, and reads the value sealed before the loss on every node.</text>
+  <text class="rl" x="28" y="312">No test opens an old backup with a kept recovery wrap.</text>
+
+  <rect class="bx" x="16" y="326" width="688" height="62" rx="5"/>
+  <text class="tag" x="28" y="344">WHAT THE CLUSTER HOLDS OF THE RECOVERY KEY</text>
+  <text class="rl" x="28" y="362">its public half, and one wrap of each version made since genesis - never the private half</text>
+  <text class="dt" x="28" y="378">the private half is read from a file the operator gives the recover command, on the leader, and kept by the operator</text>
+
+  <text class="st" x="16" y="408">TESTED: K14 OF THE STORE'S PUBLIC SCRIPT, ON THE DESIGN'S RUN RECORD - NOT IN THE NIGHTLY</text>
+  <text class="stw" x="16" y="422">SHIPPED 1.19.0: THE PUBLIC HALF AT GENESIS, A RECOVERY WRAP PER VERSION, KEPT WHEN ITS VERSION RETIRES</text>
+  <text class="stw" x="16" y="436">DERIVED: THE CUSTODY GAP - THE FIXTURE MAKES THE KEY PAIR BESIDE THE TEST, A CONVENIENCE, NOT A PROCEDURE</text>
+</svg>

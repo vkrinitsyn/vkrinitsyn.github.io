@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">signon's place: a crate a site mounts, between the box half and the services</title>
+  <desc id="de">At the top, the line the part is read against: authentication, who the
+    caller is, is signon's; authorization, what the caller may do, is the services' -
+    asserted. In the middle, a site's back office with signon inside it, highlighted: a
+    crate, not a service, that applies its schema at startup, builds its state from the
+    environment and mounts its router under a path of its own, and brings registration,
+    verification, password sign-in, sessions, reset, OAuth2 and OIDC, SAML 2.0 and service
+    accounts - shipped in 1.1.0; below it the site's own database with the accounts, the
+    sessions and the roles, nothing shared between sites but the code. On the left, the box
+    half: the cluster's secret store of chapter 05, named by the crate's documentation as
+    the host's store for YT - asserted - and an arrow to signon carrying the host's data key
+    of 32 bytes or more, shipped in 1.2.0, published. On the right, the services of
+    chapters 09 to 11, which enforce: ytproxy rewrites a statement, a row-level policy
+    compares with what signon's SQL half answers, an etcd server checks key ranges; an arrow
+    from signon carries who the caller is, the account and its roles read again on every
+    request. A band: an etcd server depends on signon, never the reverse - asserted; in
+    etcds' auth feature an etcd user is a signon account and its token a signon session -
+    shipped in etcds; in YT, signon's tables in the cluster's database, synced like any
+    table - design, not turned on. The guardrail for the LLM paths is design, built later.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .arw  { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; }
+    .ah   { fill: var(--accent); }
+    .ahw  { fill: var(--warn); }
+  </style>
+
+  <rect class="bx" x="16" y="12" width="688" height="40" rx="5"/>
+  <text class="nm" x="28" y="29">Authentication is signon's; authorization is the services'</text>
+  <text class="stw" x="692" y="29" text-anchor="end">ASSERTED</text>
+  <text class="dt" x="28" y="44">signon says who the caller is and decides the levels; a service enforces them</text>
+
+  <text class="hd" x="16"  y="74">THE BOX HALF</text>
+  <text class="hd" x="238" y="74">A SITE'S BACK OFFICE</text>
+  <text class="hd" x="512" y="74">THE SERVICES - 09 TO 11</text>
+
+  <!-- box half -->
+  <rect class="bx" x="16" y="84" width="196" height="96" rx="5"/>
+  <text class="nm" x="28" y="102">the cluster's secret store</text>
+  <text class="dt" x="28" y="117">chapter 05's; for YT, the crate's</text>
+  <text class="dt" x="28" y="131">documentation names it as the</text>
+  <text class="dt" x="28" y="145">host's store for its data key</text>
+  <text class="stw" x="28" y="168">ASSERTED</text>
+
+  <!-- arrow box half -> signon -->
+  <path class="arw" d="M212 214 L 232 214"/>
+  <polygon class="ahw" points="238,214 230,210 230,218"/>
+  <rect class="wn" x="16" y="192" width="196" height="64" rx="5"/>
+  <text class="nm" x="28" y="210">the host's data key</text>
+  <text class="dt" x="28" y="225">32 bytes or more; keys a mailed</text>
+  <text class="dt" x="28" y="239">code, derives the PKCE verifier</text>
+  <text class="stw" x="28" y="251">SHIPPED IN 1.2.0, PUBLISHED</text>
+
+  <!-- the site -->
+  <rect class="bx" x="238" y="84" width="258" height="250" rx="6"/>
+  <rect class="hi" x="250" y="96" width="234" height="148" rx="5"/>
+  <text class="nm" x="262" y="114">signon: a crate, not a service</text>
+  <text class="dt" x="262" y="130">applies its schema at startup</text>
+  <text class="dt" x="262" y="144">builds its state from the environment</text>
+  <text class="dt" x="262" y="158">mounts its router under a path of its own</text>
+  <text class="dt" x="262" y="178">registration, verification, password</text>
+  <text class="dt" x="262" y="192">sign-in, sessions, reset, OAuth2 and OIDC,</text>
+  <text class="dt" x="262" y="206">SAML 2.0, service accounts</text>
+  <text class="stw" x="262" y="232">SHIPPED IN 1.1.0, ON THE PUBLIC REGISTRY</text>
+
+  <rect class="bx" x="250" y="254" width="234" height="68" rx="5"/>
+  <text class="nm" x="262" y="272">the site's own database</text>
+  <text class="dt" x="262" y="287">accounts, sessions, roles, events</text>
+  <text class="dt" x="262" y="301">nothing shared between sites</text>
+  <text class="dt" x="262" y="315">but the code</text>
+  <text class="stw" x="472" y="272" text-anchor="end">SHIPPED</text>
+
+  <!-- arrow signon -> services -->
+  <path class="ar" d="M484 170 L 506 170"/>
+  <polygon class="ah" points="512,170 504,166 504,174"/>
+
+  <!-- services -->
+  <rect class="bx" x="512" y="84" width="192" height="52" rx="5"/>
+  <text class="nm" x="524" y="102"><tspan class="mono">ytproxy</tspan></text>
+  <text class="dt" x="524" y="117">rewrites a statement</text>
+
+  <rect class="bx" x="512" y="144" width="192" height="52" rx="5"/>
+  <text class="nm" x="524" y="162">a row-level policy</text>
+  <text class="dt" x="524" y="177">compares with signon's SQL half</text>
+
+  <rect class="bx" x="512" y="204" width="192" height="52" rx="5"/>
+  <text class="nm" x="524" y="222">an etcd server</text>
+  <text class="dt" x="524" y="237">checks key ranges</text>
+
+  <text class="dt" x="512" y="276">what crosses: who the caller is -</text>
+  <text class="dt" x="512" y="290">the account and its roles, read</text>
+  <text class="dt" x="512" y="304">again on every request</text>
+  <text class="stw" x="512" y="320">SHIPPED</text>
+
+  <!-- band -->
+  <rect class="band" x="16" y="350" width="688" height="90" rx="4"/>
+  <text class="nm" x="30" y="368">An etcd server depends on signon, never the reverse  <tspan class="stw">ASSERTED</tspan></text>
+  <text class="dt" x="30" y="384">In <tspan class="mono">etcds</tspan>' auth feature an etcd user is a signon account named by its address, and its token a signon</text>
+  <text class="dt" x="30" y="398">session.  <tspan class="stw">SHIPPED IN ETCDS</tspan>   In YT that means signon's tables in the cluster's database, synced like any</text>
+  <text class="dt" x="30" y="412">other table, so a token is known on every node.  <tspan class="stp">DESIGN - THE CLUSTER DOES NOT TURN IT ON</tspan></text>
+  <text class="dt" x="30" y="428">A guardrail for the LLM paths, running a model's statement as the asking subject.  <tspan class="stp">DESIGN - BUILT LATER</tspan></text>
+</svg>

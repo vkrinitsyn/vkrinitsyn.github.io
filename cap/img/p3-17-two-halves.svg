@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Three parts, not one path</title>
+  <desc id="de">Bottom left, the sink in ytserv on every node, shipped and tested: one function that logs first and then writes a row into the alert table on the node, beside the configuration table; a row it cannot write is a log line, never an error to its caller; yt_info's error view reads the table, and nothing sends it. Above it, dashed, the delivery design, nothing built, laid on top so that a channel down loses nothing: routes by class and source, a group wait of about thirty seconds, a repeat after hours, one resolved message, a silence until a time, the leader sending with a node falling back, five channels on ytserv's own HTTP client, and a mark on the row once sent, at least once. Right, beside both, signon's notifier: a library with no routes and no table, the same five channels at once with one result per channel, sixteen more by templates fixed when the crate is built, features notify and notify-templates, an address kept secret and scrubbed, a bounded request that gives up fast; shipped in 1.0.0 and 1.0.1, tested in its CI at 1.2.0. Warm: it is not wired to the cluster - ytserv does not depend on signon and ytproxy builds it without notify. The sink is tested in the nightly of 2026-12-04; delivery is design; that the halves are separate is derived from the crates' manifests.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">THREE PARTS, NOT ONE PATH - WHAT FILES, WHAT WOULD SEND, WHAT SENDS BESIDE</text>
+
+  <rect class="old" x="16" y="34" width="440" height="150" rx="5"/>
+  <text class="tgw" x="28" y="52">DELIVERY - DESIGN, NOTHING BUILT</text>
+  <text class="rl" x="28" y="72">route by class and source to channels</text>
+  <text class="dt" x="28" y="88">a group wait of about thirty seconds, a repeat after hours,</text>
+  <text class="dt" x="28" y="102">one resolved message, a silence until a time</text>
+  <text class="rl" x="28" y="122">the leader sends, a node falls back</text>
+  <text class="dt" x="28" y="138">five channels on ytserv's own HTTP client:</text>
+  <text class="dt" x="28" y="152">Slack, Teams, Telegram, a webhook, email</text>
+  <text class="dt" x="28" y="172">a mark on the row once sent - at least once</text>
+
+  <path class="ar" d="M236 200 L 236 192"/>
+  <path class="ah" d="M232 193 L 236 185 L 240 193 Z"/>
+  <text class="dt" x="246" y="196">laid on top; a channel down loses nothing</text>
+
+  <rect class="hi" x="16" y="202" width="440" height="102" rx="5"/>
+  <text class="tag" x="28" y="220">THE SINK IN YTSERV - ON EVERY NODE</text>
+  <text class="st" x="330" y="220">SHIPPED - TESTED</text>
+  <text class="rl" x="28" y="240">one function: log first, then a row</text>
+  <text class="dt" x="28" y="256">the alert table on the node, beside the configuration table;</text>
+  <text class="dt" x="28" y="270">a row it cannot write is a log line, never the caller's error</text>
+  <text class="rl" x="28" y="292">yt_info's error view reads it - and nothing sends it</text>
+
+  <rect class="hi" x="490" y="34" width="214" height="200" rx="5"/>
+  <text class="tag" x="502" y="52">SIGNON'S NOTIFIER - BESIDE</text>
+  <text class="rl" x="502" y="72">a library: no routes, no table</text>
+  <text class="dt" x="502" y="88">the same five channels, at once,</text>
+  <text class="dt" x="502" y="102">one result per channel</text>
+  <text class="rl" x="502" y="122">sixteen more by template</text>
+  <text class="dt" x="502" y="138">fixed when the crate is built</text>
+  <text class="dt" x="502" y="154">features notify, notify-templates</text>
+  <text class="dt" x="502" y="170">an address is a secret, scrubbed</text>
+  <text class="dt" x="502" y="186">a request bounded: it gives up fast</text>
+  <text class="st" x="502" y="208">SHIPPED IN 1.0.0 AND 1.0.1</text>
+  <text class="st" x="502" y="222">TESTED IN ITS CI AT 1.2.0</text>
+
+  <rect class="bad" x="490" y="244" width="214" height="60" rx="5"/>
+  <text class="wl" x="502" y="262">not wired to the cluster</text>
+  <text class="dt" x="502" y="278">ytserv does not depend on signon;</text>
+  <text class="dt" x="502" y="292">ytproxy builds it without notify</text>
+
+  <text class="st" x="16" y="324">TESTED: THE SINK IN THE NIGHTLY OF 2026-12-04; THE NOTIFIER IN SIGNON'S PUBLIC CI</text>
+  <text class="tgw" x="16" y="338">DESIGN: EVERY CHANNEL, RULE, ROUTE AND SENDER ON THE CLUSTER'S SIDE - NONE IS IN THE TREE</text>
+  <text class="stw" x="16" y="352">DERIVED: THE TWO HALVES ARE SEPARATE, FROM THE CRATES' MANIFESTS</text>
+</svg>

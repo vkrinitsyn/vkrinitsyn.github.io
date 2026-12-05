@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two directions: the way in rewritten, the way out forwarded but for one case</title>
+  <desc id="de">Left, the client, which sends plain values in any statement, by a simple query or a Parse, and receives the plain value of an encrypted column it may open. Middle, ytproxy, the only component on the path and the only place a plain value of an encrypted column and its key exist. On the way in, the statement is parsed into a tree by the sqlparser crate and printed again, never edited as text; on the tree, PostgreSQL's sequence and advisory-lock calls are renamed to the cluster's own, the row conditions of chapter 11 are added, and a value of an encrypted column is sealed into an envelope; a statement in a refused category is refused before any node sees it. On the way out, the result is forwarded unread, with one exception: for a statement that names an encrypted column, the description of the result's columns is given the type the client sees, and each value packed for this statement is opened. A row the condition excluded never leaves the node, so there is nothing to strip, and there is no masking and no partial value. Right, the node, which stores and replicates only envelopes, holds no key, and whose logs, statistics and the cluster WAL see only envelopes; an error from it can carry only the envelope. A band states the placement: a value is sealed before the first byte reaches a node and opened after the last byte leaves one, asserted by the design. The renames and the row conditions are tested in the proxy's unit tests in the nightly run of 2026-12-04; the sealing and the opening are shipped in ytproxy 0.3.x, their unit tests not in a run read.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE PLAIN VALUE EXISTS ONLY IN THE PROXY - IN, REWRITTEN; OUT, FORWARDED BUT FOR ONE CASE</text>
+
+  <rect class="bx" x="16" y="34" width="156" height="318" rx="5"/>
+  <text class="nm" x="28" y="54">The client</text>
+  <text class="dt" x="28" y="70">any statement, by a simple</text>
+  <text class="dt" x="28" y="84">query or a Parse</text>
+  <text class="rl" x="28" y="112">sends plain values</text>
+  <text class="dt" x="28" y="126">in the type it writes</text>
+  <text class="rl" x="28" y="272">receives the plain value</text>
+  <text class="dt" x="28" y="286">of an encrypted column it</text>
+  <text class="dt" x="28" y="300">may open, in the type it</text>
+  <text class="dt" x="28" y="314">reads; a column it may not</text>
+  <text class="dt" x="28" y="328">open was refused before</text>
+
+  <path class="ar" d="M172 118 L 184 118"/>
+  <path class="ah" d="M182 114 L 190 118 L 182 122 Z"/>
+  <path class="ar" d="M190 284 L 178 284"/>
+  <path class="ah" d="M180 280 L 172 284 L 180 288 Z"/>
+
+  <rect class="bx" x="190" y="34" width="340" height="318" rx="5"/>
+  <text class="nm" x="202" y="54">ytproxy</text>
+  <text class="dt" x="250" y="54">the only component on the path; the key only here</text>
+
+  <rect class="hi" x="198" y="64" width="324" height="150" rx="4"/>
+  <text class="tag" x="208" y="80">THE WAY IN - A REWRITE OF THE PARSE TREE</text>
+  <text class="dt" x="208" y="96">parsed by sqlparser and printed again, never edited as text</text>
+  <rect class="cel" x="206" y="104" width="308" height="22" rx="3"/>
+  <text class="rl" x="214" y="119">function renames: sequences, advisory locks</text>
+  <text class="st" x="440" y="119">TESTED</text>
+  <rect class="cel" x="206" y="130" width="308" height="22" rx="3"/>
+  <text class="rl" x="214" y="145">row conditions, chapter 11</text>
+  <text class="st" x="440" y="145">TESTED</text>
+  <rect class="cel" x="206" y="156" width="308" height="22" rx="3"/>
+  <text class="rl" x="214" y="171">a value sealed into an envelope</text>
+  <text class="stw" x="440" y="171">SHIPPED</text>
+  <rect class="bad" x="206" y="182" width="308" height="24" rx="3"/>
+  <text class="wl" x="214" y="198">a statement in a refused category: refused before any node</text>
+
+  <rect class="cel" x="198" y="222" width="324" height="122" rx="4"/>
+  <text class="tag" x="208" y="238">THE WAY OUT - FORWARDED UNREAD, BUT FOR ONE CASE</text>
+  <text class="dt" x="208" y="254">a row the condition excluded never left the node:</text>
+  <text class="dt" x="208" y="268">nothing to strip, so row access needs no output path</text>
+  <rect class="hi" x="206" y="276" width="308" height="46" rx="3"/>
+  <text class="rl" x="214" y="291">a statement naming an encrypted column</text>
+  <text class="dt" x="214" y="305">its columns given the client's type; each value</text>
+  <text class="dt" x="214" y="317">packed for this statement opened</text>
+  <text class="stw" x="440" y="291">SHIPPED</text>
+  <text class="dt" x="208" y="337">no masking, no partial value, no per-level projection</text>
+
+  <path class="ar" d="M530 118 L 542 118"/>
+  <path class="ah" d="M540 114 L 548 118 L 540 122 Z"/>
+  <path class="ar" d="M548 284 L 536 284"/>
+  <path class="ah" d="M538 280 L 530 284 L 538 288 Z"/>
+
+  <rect class="bx" x="548" y="34" width="156" height="318" rx="5"/>
+  <text class="nm" x="560" y="54">The node</text>
+  <text class="dt" x="560" y="70">and every node the cluster</text>
+  <text class="dt" x="560" y="84">replicates to</text>
+  <text class="rl" x="560" y="112">receives the statement</text>
+  <text class="rl" x="560" y="126">as rewritten</text>
+  <text class="dt" x="560" y="150">stores and replicates</text>
+  <text class="dt" x="560" y="164">envelopes; holds no key</text>
+  <text class="dt" x="560" y="188">its logs, statistics and</text>
+  <text class="dt" x="560" y="202">the cluster WAL see only</text>
+  <text class="dt" x="560" y="216">envelopes</text>
+  <text class="dt" x="560" y="240">an error from it carries</text>
+  <text class="dt" x="560" y="254">only the envelope</text>
+  <text class="rl" x="560" y="284">returns what it holds</text>
+  <text class="dt" x="560" y="298">an encrypted value in a</text>
+  <text class="dt" x="560" y="312">pack the asking statement</text>
+  <text class="dt" x="560" y="326">alone can open</text>
+
+  <rect class="gr" x="16" y="364" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="379">Sealed before the first byte reaches a node, opened after the last byte leaves one.</text>
+  <text class="dt" x="28" y="393">The placement is the design's own argument: no copy PostgreSQL makes of an encrypted value holds it in the clear</text>
+
+  <text class="st" x="16" y="416">TESTED: THE RENAMES AND THE ROW CONDITIONS, IN THE PROXY'S UNIT TESTS - THE NIGHTLY RUN OF 2026-12-04</text>
+  <text class="stw" x="16" y="430">SHIPPED: THE SEALING AND THE OPENING - YTPROXY 0.3.x, THEIR UNIT TESTS NOT IN A RUN READ</text>
+  <text class="stp" x="16" y="444">ASSERTED: THE PLACEMENT, BY THE DESIGN</text>
+</svg>

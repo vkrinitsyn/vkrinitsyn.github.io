@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" width="720" height="408"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The envelope binds a value to its column, its key and its row</title>
+  <desc id="de">Top, what an encrypted column holds, as a strip of bytes: a short fixed header that marks it as an envelope, the length of the key's name, the key's name in clear - a store secret's name that says whether the current or the previous key opens it - a 12-byte nonce, fresh and random for every seal, the ciphertext, and a 16-byte tag; the cipher is AES-256-GCM, the cipher of the store's own envelopes. Middle, what the tag is made over and the envelope does not carry: a fixed domain label, the column's full name, the key's name and the row's primary key as PostgreSQL prints it, a composite key's columns joined by a zero byte, each part framed by its length; so the row's key is taken before a value is sealed, and an INSERT that leaves it to the table has it taken first. Below, four boxes that do not open: a value copied to another row, copied to another column, its header edited to name another key, or with any changed byte. A band: because every seal takes a fresh random nonce, two seals of one value differ, so the database cannot compare, sort or group by the column, match it with LIKE, index it or apply a JSON operator to it, and no deterministic mode is built. Shipped in ytproxy 0.3.x; the proxy's unit tests of the envelope were not in a run read; what the column gives up is asserted by the design and follows from the cipher.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .al   { font-size: 9px; fill: var(--ink2); font-style: italic; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE ENVELOPE BINDS A VALUE TO ITS COLUMN, ITS KEY AND ITS ROW</text>
+
+  <text class="nm" x="16" y="46">What the column holds - an envelope, never a value</text>
+  <rect class="cel" x="16" y="54" width="100" height="40"/>
+  <text class="rl" x="24" y="71">a header</text>
+  <text class="dt" x="24" y="85">marks an envelope</text>
+  <rect class="cel" x="116" y="54" width="84" height="40"/>
+  <text class="rl" x="124" y="71">name length</text>
+  <rect class="on" x="200" y="54" width="120" height="40"/>
+  <text class="rl" x="208" y="71">the key's name</text>
+  <text class="dt" x="208" y="85">in clear</text>
+  <rect class="cel" x="320" y="54" width="92" height="40"/>
+  <text class="rl" x="328" y="71">nonce</text>
+  <text class="dt" x="328" y="85">12 bytes</text>
+  <rect class="cel" x="412" y="54" width="184" height="40"/>
+  <text class="rl" x="420" y="71">ciphertext</text>
+  <text class="dt" x="420" y="85">the value, sealed</text>
+  <rect class="cel" x="596" y="54" width="108" height="40"/>
+  <text class="rl" x="604" y="71">tag</text>
+  <text class="dt" x="604" y="85">16 bytes</text>
+  <text class="dt" x="16" y="110">AES-256-GCM, the cipher of the store's own envelopes; a fresh random nonce for every seal; the name says which key opens it, current or previous</text>
+
+  <text class="nm" x="16" y="140">What the tag is made over - the AAD, carried by no byte of the envelope</text>
+  <rect class="cel" x="16" y="148" width="120" height="40"/>
+  <text class="rl" x="24" y="165">a domain label</text>
+  <text class="dt" x="24" y="179">fixed</text>
+  <rect class="on" x="136" y="148" width="190" height="40"/>
+  <text class="rl" x="144" y="165">the column's full name</text>
+  <text class="dt" x="144" y="179">database.schema.table.column</text>
+  <rect class="on" x="326" y="148" width="130" height="40"/>
+  <text class="rl" x="334" y="165">the key's name</text>
+  <text class="dt" x="334" y="179">as in the header</text>
+  <rect class="on" x="456" y="148" width="248" height="40"/>
+  <text class="rl" x="464" y="165">the row's primary key</text>
+  <text class="dt" x="464" y="179">as PostgreSQL prints it</text>
+  <text class="dt" x="16" y="204">each part framed by its length; a composite key's columns joined by a zero byte. The row's key is needed before sealing:</text>
+  <text class="dt" x="16" y="218">an INSERT that leaves its key to the table has it taken first - a uuid made by the proxy, or the next value of the sequence</text>
+
+  <text class="nm" x="16" y="242">Moved or edited, a value does not open</text>
+  <rect class="bad" x="16" y="250" width="166" height="48" rx="4"/>
+  <text class="wl" x="26" y="268">copied to another row</text>
+  <text class="dt" x="26" y="284">the row's key differs</text>
+  <rect class="bad" x="190" y="250" width="166" height="48" rx="4"/>
+  <text class="wl" x="200" y="268">copied to another column</text>
+  <text class="dt" x="200" y="284">the column's name differs</text>
+  <rect class="bad" x="364" y="250" width="166" height="48" rx="4"/>
+  <text class="wl" x="374" y="268">its key renamed</text>
+  <text class="dt" x="374" y="284">the key's name is bound too</text>
+  <rect class="bad" x="538" y="250" width="166" height="48" rx="4"/>
+  <text class="wl" x="548" y="268">any byte changed</text>
+  <text class="dt" x="548" y="284">the tag does not verify</text>
+
+  <rect class="gr" x="16" y="310" width="688" height="40" rx="4"/>
+  <text class="rl" x="28" y="326">A fresh random nonce: two seals of one value differ, so the database cannot compare, sort, group,</text>
+  <text class="dt" x="28" y="341">match with LIKE, index or apply a JSON operator to the column - and no deterministic mode is built</text>
+
+  <text class="stw" x="16" y="370">SHIPPED: THE ENVELOPE AND ITS BINDING IN YTPROXY 0.3.x - THE PROXY'S UNIT TESTS OF IT NOT IN A RUN READ</text>
+  <text class="stp" x="16" y="386">ASSERTED: WHAT THE COLUMN GIVES UP - BY THE DESIGN, AND FOLLOWING FROM THE CIPHER</text>
+  <text class="stw" x="16" y="402">THE SAME CONSTRUCTION AS THE STORE'S ENVELOPE OF CHAPTER 05, WITH A ROW'S PLACE FOR A SECRET'S</text>
+</svg>

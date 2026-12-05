@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">SecretKV names a mirror: the store is rows of the configuration table, and etcd holds a per-node copy</title>
+  <desc id="de">On the left, the store. The leader alone writes a store row, as a cluster
+    transaction; a quorum commit carries it to every node, and it is never sent across a
+    link between clusters. Every node's configuration table, yt_config, then holds the same
+    rows: envelopes, wraps, public keys, canaries and names. The table survives a restart of
+    every node, and a copy that diverged is repaired against the majority. Shipped in
+    1.19.0. On the right, etcds on every node. Ordinary keys are a shared broadcast store:
+    any node puts, the put is sent to every peer, the last write a node receives wins, and
+    the keys are in memory only. Shipped; a put read on another node and a late node getting
+    the next put are tested in the nightly. An arrow from each node's table leads to its
+    mirror under /secret/, which that node writes from its own rows: every row but the
+    genesis record; local, never sent to a peer; local only, answered to callers on the node
+    itself; read only, every client write refused. A remote get and a remote range are
+    tested by a public script not in the nightly; the other refusals are shipped. Below it:
+    a lost or empty mirror loses nothing, and is written again from the rows; shipped. A
+    band at the foot: no separate vault in deployment - no second process, quorum or
+    lifecycle, derived - and not a vault's features: no access list over the namespace,
+    whose design is etcd users and roles, not built; no value that expires by itself; no
+    policy per secret; no dynamic secrets; no remote read.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">THE STORE: ROWS OF THE CONFIGURATION TABLE</text>
+  <text class="hd" x="380" y="24">ETCDS ON EVERY NODE</text>
+
+  <!-- the writer -->
+  <rect class="hi" x="16" y="36" width="346" height="92" rx="5"/>
+  <text class="nm" x="28" y="54">the leader writes a store row</text>
+  <text class="dt" x="28" y="69">alone, as a cluster transaction</text>
+  <text class="dt" x="28" y="83">a quorum commit carries it to every node</text>
+  <text class="dt" x="28" y="97">never sent across a link between clusters</text>
+  <text class="stw" x="28" y="116">SHIPPED IN 1.19.0</text>
+
+  <path class="arr" d="M189 128 V148" marker-end="url(#aa)"/>
+
+  <!-- every node's table -->
+  <rect class="bx" x="16" y="152" width="346" height="120" rx="5"/>
+  <text class="nm" x="28" y="170"><tspan class="mono">yt_config</tspan> on every node: the same rows</text>
+  <text class="dt" x="28" y="185">envelopes, wraps, public keys, canaries, names</text>
+  <text class="dt" x="28" y="199">no plaintext value in any of them</text>
+  <text class="dt" x="28" y="213">survives a restart of every node</text>
+  <text class="dt" x="28" y="227">a copy that diverged is repaired against the majority</text>
+  <text class="dt" x="28" y="241">the one authority: nothing in etcd is authoritative</text>
+  <text class="stw" x="28" y="260">SHIPPED; <tspan class="st">NO VALUE IN ANY ROW: TESTED, NOT IN THE NIGHTLY</tspan></text>
+
+  <!-- ordinary keys -->
+  <rect class="bx" x="380" y="36" width="324" height="92" rx="5"/>
+  <text class="nm" x="392" y="54">ordinary keys: a shared broadcast store</text>
+  <text class="dt" x="392" y="69">any node puts; the put is sent to every peer</text>
+  <text class="dt" x="392" y="83">the last write a node receives wins; memory only</text>
+  <text class="stw" x="392" y="102">SHIPPED</text>
+  <text class="st" x="392" y="116">A PUT READ ON A PEER: TESTED IN THE NIGHTLY</text>
+
+  <path class="arr" d="M362 212 H376" marker-end="url(#aa)"/>
+
+  <!-- the mirror -->
+  <rect class="hi" x="380" y="152" width="324" height="148" rx="5"/>
+  <text class="nm" x="392" y="170"><tspan class="mono">/secret/</tspan>: this node's mirror</text>
+  <text class="dt" x="392" y="185">written by this node from its own rows</text>
+  <text class="dt" x="392" y="199">every row but the genesis record</text>
+  <text class="dt" x="392" y="213"><tspan font-weight="650">local</tspan>: never sent to a peer</text>
+  <text class="dt" x="392" y="227"><tspan font-weight="650">local only</tspan>: answered to callers on this node</text>
+  <text class="dt" x="392" y="241"><tspan font-weight="650">read only</tspan>: every client write refused</text>
+  <text class="st" x="392" y="260">A REMOTE GET AND RANGE REFUSED: TESTED,</text>
+  <text class="st" x="392" y="272">NOT IN THE NIGHTLY</text>
+  <text class="stw" x="392" y="288">WATCH, SNAPSHOT, HASH, A CLIENT WRITE: SHIPPED</text>
+
+  <!-- lost mirror -->
+  <rect class="bx" x="380" y="312" width="324" height="58" rx="5"/>
+  <text class="nm" x="392" y="330">a lost or empty mirror loses nothing</text>
+  <text class="dt" x="392" y="345">its consumers see nothing; it is written again from the rows</text>
+  <text class="stw" x="392" y="360">SHIPPED</text>
+
+  <!-- consumers -->
+  <rect class="bx" x="16" y="284" width="346" height="86" rx="5"/>
+  <text class="nm" x="28" y="302">who reads which</text>
+  <text class="dt" x="28" y="317">every consumer but one gets its plaintext from <tspan class="mono">ytserv</tspan></text>
+  <text class="dt" x="28" y="331">and does not touch the mirror; the proxy alone reads</text>
+  <text class="dt" x="28" y="345">envelopes and its wrap from <tspan class="mono">/secret/</tspan> and opens them</text>
+  <text class="stw" x="28" y="362">DERIVED</text>
+
+  <rect class="band" x="16" y="386" width="688" height="74" rx="4"/>
+  <text class="nm" x="30" y="404">What the KV adds, and what a vault would</text>
+  <text class="dt" x="30" y="420">no separate vault to deploy: no second process, no second quorum, no second lifecycle <tspan class="stw">DERIVED</tspan></text>
+  <text class="dt" x="30" y="435">not a vault's features: no access list over the namespace - etcd users and roles <tspan class="stp">DESIGN, NOT BUILT</tspan></text>
+  <text class="dt" x="30" y="450">no value that expires by itself, no policy per secret, no dynamic secrets, no remote read</text>
+</svg>

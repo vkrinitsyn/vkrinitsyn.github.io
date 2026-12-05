@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Paused keeps its key; retired loses the next version, not the ones it held</title>
+  <desc id="de">Top, versions v1, v2 and the next rotation's v3, seen by two nodes. A paused
+    node holds all three: v3's wrap is written while it is paused and arrives with the
+    configuration catch-up. A retired node keeps v1 and v2 and is never wrapped for v3.
+    Below, the paused node: maintenance; it keeps its versions and its approved record,
+    and on resume it proves it holds the current version and offers its recorded key,
+    and the leader arms its entry itself with no operator; shipped, with no public
+    script aimed at a pause. The retired node: ytctl --skv-retire on the leader deletes
+    its approval record, its kept public key, its wraps and its certificates, lists its
+    key as revoked and rotates, in one transaction, tested by K13. It keeps every
+    version it held and every envelope it has, and the command prints that converse,
+    tested by K13. It loses every later version, tested by K13; re-admission by proof,
+    derived; and with peer_tls its seat on the transport, shipped. Coming back, as a new
+    member would: a fresh enrollment, approval and record, wraps of the live versions
+    only, and the revocation entry removed, tested by K13. What retirement cannot reach
+    is the app key: a retired box keeps it, and it opens that box's node.key, whose
+    fingerprint is revoked, and through it no wrap written after the retirement;
+    derived. K13 is not in the nightly.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .lb   { font-size: 10px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .div  { stroke: var(--ink3); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .band { fill: var(--rest); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+
+  <!-- the versions -->
+  <text class="hd" x="130" y="24">V1</text>
+  <text class="hd" x="310" y="24">V2</text>
+  <text class="hd" x="500" y="24">V3 - THE NEXT ROTATION</text>
+  <line class="div" x1="490" y1="12" x2="490" y2="128"/>
+
+  <text class="nm" x="16" y="56">paused</text>
+  <rect class="hi" x="130" y="36" width="170" height="32" rx="4"/>
+  <rect class="hi" x="310" y="36" width="170" height="32" rx="4"/>
+  <rect class="hi" x="500" y="36" width="204" height="32" rx="4"/>
+  <text class="dt" x="142" y="56">held</text>
+  <text class="dt" x="322" y="56">held</text>
+  <text class="dt" x="512" y="56">held on resume: its wrap written anyway</text>
+
+  <text class="nm" x="16" y="98">retired</text>
+  <rect class="hi" x="130" y="78" width="170" height="32" rx="4"/>
+  <rect class="hi" x="310" y="78" width="170" height="32" rx="4"/>
+  <rect class="wn" x="500" y="78" width="204" height="32" rx="4"/>
+  <text class="dt" x="142" y="98">held, and kept</text>
+  <text class="dt" x="322" y="98">held, and kept</text>
+  <text class="dt" x="512" y="98">never wrapped for it</text>
+  <text class="note" x="500" y="126">made by its retirement's own rotation</text>
+
+  <!-- paused -->
+  <rect class="bx" x="16" y="142" width="300" height="98" rx="5"/>
+  <text class="nm" x="28" y="160">paused: maintenance</text>
+  <text class="dt" x="28" y="175">keeps its versions and its approved record;</text>
+  <text class="dt" x="28" y="188">on resume it proves it holds the current version</text>
+  <text class="dt" x="28" y="201">and offers its recorded key, and the leader arms</text>
+  <text class="dt" x="28" y="214">its entry itself - no operator</text>
+  <text class="stw" x="28" y="230">SHIPPED - NO PUBLIC SCRIPT AIMED AT A PAUSE</text>
+
+  <!-- coming back -->
+  <rect class="bx" x="16" y="252" width="300" height="94" rx="5"/>
+  <text class="nm" x="28" y="270">retired, coming back as a new member</text>
+  <text class="dt" x="28" y="285">a fresh enrollment, approval and record;</text>
+  <text class="dt" x="28" y="298">wraps of the live versions only; the</text>
+  <text class="dt" x="28" y="311">revocation entry removed with the approval</text>
+  <text class="st" x="28" y="326">TESTED, K13</text>
+
+  <!-- retired -->
+  <rect class="hi" x="332" y="142" width="372" height="204" rx="5"/>
+  <text class="nm" x="344" y="160">retired: <tspan class="mono">ytctl --skv-retire &lt;uuid&gt;</tspan>, on the leader</text>
+  <text class="dt" x="344" y="175">one transaction deletes its approval record, kept public key,</text>
+  <text class="dt" x="344" y="188">wraps and certificates, lists its key as revoked, and rotates</text>
+  <text class="st" x="344" y="201">TESTED, K13</text>
+  <text class="lb" x="344" y="220">it keeps</text>
+  <text class="dt" x="344" y="234">every version it held and every envelope it has; the</text>
+  <text class="dt" x="344" y="247">command prints that converse itself</text>
+  <text class="st" x="344" y="260">TESTED, K13</text>
+  <text class="lb" x="344" y="279">it loses</text>
+  <text class="dt" x="344" y="293">every later version: a value put afterwards does not read there;</text>
+  <text class="dt" x="344" y="306">re-admission by proof; with <tspan class="mono">peer_tls</tspan>, its seat on the transport</text>
+  <text class="st" x="344" y="322">THE NEXT VERSION: TESTED, K13</text>
+  <text class="stw" x="344" y="335">RE-ADMISSION BY PROOF: DERIVED - THE TRANSPORT: SHIPPED</text>
+
+  <!-- the app key -->
+  <rect class="bx" x="16" y="360" width="688" height="56" rx="5"/>
+  <text class="nm" x="28" y="378">what retirement cannot reach: the app key</text>
+  <text class="dt" x="28" y="393">A retired box keeps it. It opens that box's <tspan class="mono">node.key</tspan>, whose fingerprint is revoked, and through it no wrap written</text>
+  <text class="dt" x="28" y="406">after the retirement - <tspan class="stw">DERIVED</tspan>, from the no-chain rule and the retirement transaction.</text>
+
+  <rect class="band" x="16" y="426" width="688" height="28" rx="4"/>
+  <text class="dt" x="30" y="444">K13 is in <tspan class="mono">topology/34_skv_store.sh</tspan>, not in the nightly. The mechanism: <tspan class="st">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan>.</text>
+</svg>

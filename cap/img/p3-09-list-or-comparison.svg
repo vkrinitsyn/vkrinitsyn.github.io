@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The attribute half is a list of ids; the level half is one comparison</title>
+  <desc id="de">The two conditions a statement gets on a table that declares a department and a level, as the policies Schema Guard generates them. Left, the attribute half, a list: the row's department must be one of the ids of the kind the subject may act on for the action, worked out by walking the resources signon holds and asking the evaluator about each; an entry on an id the resources table does not hold reaches nothing; the list grows with every department a person may reach and is recomputed when an entry, a resource or the subject changes. Before the list, a first clause: when the subject has the action on every resource of the kind, through an entry on the star, the department condition is true without it. Right, the level half, a comparison: the person's level is at least 1 and the row's level, an empty one read as 0, is at most the person's; no list, no row registered anywhere, rows nobody has seen covered, the same text at every level. The two are joined by AND. Below, the example of the entry on the star: a reviewer of every department at level 1 selects in every department, and the security access level still keeps the reviewer out of rows above their clearance; the attribute half steps aside, the level half stays. A table of a level alone gets the comparison only; a level in another table sits inside the existence check of the join. Two lines: the policies' text is tested, Schema Guard's tests in the nightly's run; the argument is about shape and nothing is measured.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+  </style>
+
+  <text class="hd" x="16" y="22">THE TWO CONDITIONS ON A TABLE THAT DECLARES A DEPARTMENT AND A LEVEL</text>
+
+  <rect class="bx" x="16" y="34" width="318" height="214" rx="5"/>
+  <text class="nm" x="28" y="54">Which rows: a list</text>
+  <rect class="on" x="28" y="64" width="294" height="40" rx="3"/>
+  <text class="rl" x="36" y="80">the subject acts on every one of the kind, OR</text>
+  <text class="rl" x="36" y="96">the row's department is in the list of ids</text>
+  <text class="dt" x="28" y="124">the ids: signon walks the resources it holds</text>
+  <text class="dt" x="28" y="140">and asks the evaluator about each one</text>
+  <text class="dt" x="28" y="156">an entry on an id it does not hold reaches nothing</text>
+  <text class="dt" x="28" y="172">as long as the person's reach; grows with every</text>
+  <text class="dt" x="28" y="188">department; recomputed when an entry, a resource</text>
+  <text class="dt" x="28" y="204">or the subject changes</text>
+  <text class="rl" x="28" y="220">an entry on *: the first clause is true, no list</text>
+  <text class="nm" x="360" y="146" text-anchor="middle" style="font-size:13px">AND</text>
+
+  <rect class="hi" x="386" y="34" width="318" height="214" rx="5"/>
+  <text class="nm" x="398" y="54">How far up: one comparison</text>
+  <rect class="on" x="398" y="64" width="294" height="40" rx="3"/>
+  <text class="rl" x="406" y="80">the person's level is at least 1, AND</text>
+  <text class="rl" x="406" y="96">the row's level, empty read as 0, is at most it</text>
+  <text class="dt" x="398" y="124">one number per person, one column per row</text>
+  <text class="dt" x="398" y="140">no list: no row registered anywhere</text>
+  <text class="dt" x="398" y="156">covers rows nobody has seen yet</text>
+  <text class="dt" x="398" y="172">the same text for a person at any level</text>
+  <text class="dt" x="398" y="188">level 0, or none: no row; an empty row level: 0</text>
+
+  <text class="hd" x="16" y="276">AN ENTRY ON * - A REVIEWER OF EVERY DEPARTMENT, BELOW THE TOP SECRET ROWS</text>
+  <rect class="bx" x="16" y="286" width="318" height="52" rx="5"/>
+  <text class="rl" x="28" y="306">one entry on * at 1, select</text>
+  <text class="dt" x="28" y="322">the first clause is true: the department steps aside</text>
+  <rect class="hi" x="386" y="286" width="318" height="52" rx="5"/>
+  <text class="rl" x="398" y="306">the comparison stays</text>
+  <text class="dt" x="398" y="322">no row above the reviewer's own clearance</text>
+  <text class="dt" x="16" y="358">a level alone: the comparison only;  a level in another table: inside the EXISTS of the join</text>
+
+  <text class="st" x="16" y="386">TESTED: THE POLICIES' TEXT - SCHEMA GUARD'S TESTS IN THE NIGHTLY'S RUN 20261204-050027</text>
+  <text class="stw" x="16" y="402">THE ARGUMENT IS ABOUT SHAPE - NOTHING HERE IS MEASURED</text>
+</svg>

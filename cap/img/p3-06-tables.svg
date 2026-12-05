@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What each of signon's tables keeps, and in what form</title>
+  <desc id="de">A grid of signon's tables, one per row, and the secret material each keeps,
+    with its form written beside it. Accounts, highlighted: one person per row, the password
+    as argon2id - empty for an account that signs in only through a provider - the address
+    unique, lowercased and trimmed and possibly empty, the verification token as SHA-256, a
+    mailed code keyed under the host's data key - shipped in 1.2.0 - and the unsubscribe token
+    in the clear. Linked identities: none secret, the provider's subject id and the address
+    it reported, for audit. Password resets: the mailed token as SHA-256. Sessions: the
+    cookie as SHA-256. Roles and grants: none, read on every request. Authentication
+    events: none by rule, append only. OAuth states: the state as SHA-256, and the PKCE
+    verifier kept nowhere with a data key - shipped in 1.2.0. Pending sign-ins: the token as
+    SHA-256, a mailed code keyed - 1.2.0 - swept after an hour. Browser marks: the cookie
+    as SHA-256. List subscribers: the confirmation token as SHA-256 and the unsubscribe
+    token in the clear. The send log: none. The forms are marked in words - argon2id, SHA-256,
+    keyed, in the clear, none. A band: every secret handed out by mail or cookie is 32 bytes
+    of the operating system's randomness and lands as its SHA-256, chapter 01's rule; the
+    unsubscribe token is the one kept in the clear, because old mail must keep working and it
+    grants only turning that mail off. The schema's descriptions are the source: shipped,
+    the keyed codes in 1.2.0.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .f    { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; }
+    .fh   { fill: var(--accent); }
+    .fa   { fill: var(--ok); }
+    .fk   { fill: var(--warn); }
+    .fc   { fill: var(--warn); text-decoration: underline; }
+    .fn   { fill: var(--ink3); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">TABLE</text>
+  <text class="hd" x="150" y="22">WHAT IT KEEPS, AND IN WHAT FORM</text>
+
+  <!-- accounts -->
+  <rect class="hi" x="16" y="30" width="688" height="72" rx="5"/>
+  <text class="nm" x="28" y="47">accounts</text>
+  <text class="dt" x="28" y="61">one person</text>
+  <text class="dt" x="150" y="47">the password</text><text class="f fa" x="290" y="47">ARGON2ID</text>
+  <text class="dt" x="370" y="47">empty for an account that only signs in through a provider</text>
+  <text class="dt" x="150" y="61">the address</text><text class="f fn" x="290" y="61">PLAIN</text>
+  <text class="dt" x="370" y="61">unique, lowercased, trimmed; may be empty</text>
+  <text class="dt" x="150" y="75">the verification token</text><text class="f fh" x="290" y="75">SHA-256</text>
+  <text class="dt" x="370" y="75">a mailed code</text><text class="f fk" x="440" y="75">KEYED</text>
+  <text class="stw" x="482" y="75">SHIPPED - 1.2.0</text>
+  <text class="dt" x="150" y="89">the unsubscribe token</text><text class="f fc" x="290" y="89">IN THE CLEAR</text>
+  <text class="dt" x="370" y="89">also: the sign-up and last sign-in address and time</text>
+
+  <!-- rows -->
+  <rect class="bx" x="16" y="108" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="123">linked identities</text>
+  <text class="f fn" x="168" y="123">NONE</text>
+  <text class="dt" x="228" y="123">the provider's stable subject id; the address it reported, for audit only</text>
+
+  <rect class="bx" x="16" y="134" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="149">password resets</text>
+  <text class="f fh" x="168" y="149">SHA-256</text>
+  <text class="dt" x="228" y="149">the mailed token; a used flag and an age checked in code</text>
+
+  <rect class="bx" x="16" y="160" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="175">sessions</text>
+  <text class="f fh" x="168" y="175">SHA-256</text>
+  <text class="dt" x="228" y="175">the cookie; the client's address and user agent beside it</text>
+
+  <rect class="bx" x="16" y="186" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="201">roles and grants</text>
+  <text class="f fn" x="168" y="201">NONE</text>
+  <text class="dt" x="228" y="201">read on every request, so a revocation is immediate</text>
+
+  <rect class="bx" x="16" y="212" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="227">authentication events</text>
+  <text class="f fn" x="168" y="227">NONE</text>
+  <text class="dt" x="228" y="227">by rule never a password or a token; append only; the client's address and user agent</text>
+
+  <rect class="bx" x="16" y="238" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="253">OAuth states</text>
+  <text class="f fh" x="168" y="253">SHA-256</text>
+  <text class="dt" x="228" y="253">the state; the PKCE verifier kept nowhere with a data key</text>
+  <text class="stw" x="692" y="253" text-anchor="end">SHIPPED - 1.2.0</text>
+
+  <rect class="bx" x="16" y="264" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="279">pending sign-ins</text>
+  <text class="f fh" x="168" y="279">SHA-256</text>
+  <text class="dt" x="228" y="279">its token; a mailed code</text><text class="f fk" x="348" y="279">KEYED</text>
+  <text class="dt" x="384" y="279">- swept after an hour</text>
+  <text class="stw" x="692" y="279" text-anchor="end">THE CODE: SHIPPED - 1.2.0</text>
+
+  <rect class="bx" x="16" y="290" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="305">browser marks</text>
+  <text class="f fh" x="168" y="305">SHA-256</text>
+  <text class="dt" x="228" y="305">the cookie, and the accounts that browser made or signed in to</text>
+
+  <rect class="bx" x="16" y="316" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="331">list subscribers</text>
+  <text class="f fh" x="168" y="331">SHA-256</text>
+  <text class="dt" x="228" y="331">the confirmation token; the unsubscribe token</text><text class="f fc" x="448" y="331">IN THE CLEAR</text>
+
+  <rect class="bx" x="16" y="342" width="688" height="22" rx="4"/>
+  <text class="nm" x="28" y="357">the send log</text>
+  <text class="f fn" x="168" y="357">NONE</text>
+  <text class="dt" x="228" y="357">a failure's reason from the relay, never a credential</text>
+
+  <text class="stw" x="16" y="382">FROM THE SCHEMA'S DESCRIPTIONS: SHIPPED, THE KEYED CODES IN 1.2.0</text>
+
+  <rect class="band" x="16" y="392" width="688" height="70" rx="4"/>
+  <text class="nm" x="30" y="410">The rule, and its one exception</text>
+  <text class="dt" x="30" y="426">Every secret handed out by mail or cookie is 32 bytes of the operating system's randomness, and what lands is its</text>
+  <text class="dt" x="30" y="440">SHA-256: chapter 01's rule. The unsubscribe token is kept in the clear because mail sent long ago must keep working,</text>
+  <text class="dt" x="30" y="454">and all it grants is turning that mail off - nothing a reader of the database could not already do.</text>
+</svg>

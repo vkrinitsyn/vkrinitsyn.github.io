@@ -188,7 +188,7 @@ sleep 3
 echo ""
 echo "   Now the same two writers again. With a party of one peer and"
 echo "   conflicts refused rather than merged, one of them should get"
-echo "   40409 instead of both committing."
+echo "   55409 instead of both committing."
 # Heredocs rather than -c: psql will not take a meta-command and SQL in one
 # -c string, and VERBOSITY verbose is what prints the SQL state.
 conflict_write() {       # conflict_write <host> <tag>

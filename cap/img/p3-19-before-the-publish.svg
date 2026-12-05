@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Before the publish</title>
+  <desc id="de">A release left to right. First, every suite of the nightly passes; one failed suite and nothing is published. Second, the release build makes a CycloneDX 1.5 SBOM per binary, shipped in the package, listing each crate it links with its version, package URL and license; a crate with no license stops the build. Third, the gate: three checks, each run whatever the others found - the crates of the tested source, Trivy over the lock file, red on a HIGH or CRITICAL finding that has a fix; ytserv's own tree, cargo audit with each advisory graded by its CVSS score, and cargo check with unsafe code forbidden; and the image, built from this run's package, started, checked and scanned by the same rule. A check that cannot run fails the gate. Fourth, the publish, only after all three. Below, dashed, what is watched after a release, in public workflows with no run of them read: YT Cluster lite and sge run cargo audit and cargo geiger on every push and pull request and weekly, Trivy on the same schedule, and the SBOM workflow on a dependency change; a daily Trivy workflow in the test repository scans the published image and keeps its SBOM. YT Cluster's own source is private and is scanned in its own repository and by the gate. The gate passed before the publishes of 1.21.7, 1.21.8 and 1.21.9; the 1.21.11 package carries eight SBOMs with every component licensed and was not published. No result of a scan is printed.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">WHAT A RELEASE MUST PASS BEFORE IT IS PUBLISHED, AND WHAT IS WATCHED AFTER</text>
+
+  <rect class="cel" x="16" y="34" width="120" height="200" rx="5"/>
+  <text class="tag" x="26" y="52">1 EVERY SUITE</text>
+  <text class="rl" x="26" y="72">the nightly's</text>
+  <text class="rl" x="26" y="86">suites pass</text>
+  <text class="dt" x="26" y="106">one failed suite</text>
+  <text class="dt" x="26" y="120">and nothing is</text>
+  <text class="dt" x="26" y="134">published</text>
+
+  <rect class="hi" x="150" y="34" width="150" height="200" rx="5"/>
+  <text class="tag" x="160" y="52">2 THE RELEASE BUILD</text>
+  <text class="rl" x="160" y="72">an SBOM per binary</text>
+  <text class="dt" x="160" y="88">CycloneDX 1.5, made</text>
+  <text class="dt" x="160" y="102">at the build, shipped</text>
+  <text class="dt" x="160" y="116">in the package</text>
+  <text class="dt" x="160" y="134">each crate it links:</text>
+  <text class="dt" x="160" y="148">version, package URL,</text>
+  <text class="dt" x="160" y="162">license</text>
+  <rect class="bad" x="158" y="174" width="134" height="48" rx="4"/>
+  <text class="wl" x="166" y="192">no license: the</text>
+  <text class="wl" x="166" y="206">build stops</text>
+
+  <rect class="hi" x="314" y="34" width="296" height="200" rx="5"/>
+  <text class="tag" x="324" y="52">3 THE GATE - THREE CHECKS, EACH RUN</text>
+  <text class="tag" x="324" y="64">WHATEVER THE OTHERS FOUND</text>
+  <text class="rl" x="324" y="84">the crates of the tested source</text>
+  <text class="dt" x="324" y="98">Trivy over the lock file: red on a HIGH or</text>
+  <text class="dt" x="324" y="112">CRITICAL finding that has a fix</text>
+  <text class="rl" x="324" y="132">ytserv's own tree</text>
+  <text class="dt" x="324" y="146">cargo audit, each advisory graded by CVSS;</text>
+  <text class="dt" x="324" y="160">cargo check with unsafe code forbidden</text>
+  <text class="rl" x="324" y="180">the image</text>
+  <text class="dt" x="324" y="194">built from this run's package, started,</text>
+  <text class="dt" x="324" y="208">checked and scanned by the same rule</text>
+  <text class="wl" x="324" y="224">a check that cannot run fails the gate</text>
+
+  <rect class="hi" x="624" y="34" width="80" height="200" rx="5"/>
+  <text class="tag" x="634" y="52">4 PUBLISH</text>
+  <text class="dt" x="634" y="72">only after</text>
+  <text class="dt" x="634" y="86">1, 2 and 3</text>
+  <text class="dt" x="634" y="100">pass</text>
+
+  <path class="ar" d="M136 132 L 144 132"/><path class="ah" d="M143 128 L 150 132 L 143 136 Z"/>
+  <path class="ar" d="M300 132 L 308 132"/><path class="ah" d="M307 128 L 314 132 L 307 136 Z"/>
+  <path class="ar" d="M610 132 L 618 132"/><path class="ah" d="M617 128 L 624 132 L 617 136 Z"/>
+
+  <rect class="old" x="16" y="244" width="688" height="96" rx="5"/>
+  <text class="tgw" x="28" y="262">AFTER A RELEASE - PUBLIC WORKFLOWS, LISTED, NO RUN OF THEM READ</text>
+  <text class="rl" x="28" y="282">YT Cluster lite and sge</text>
+  <text class="dt" x="28" y="298">cargo audit and cargo geiger on every push and pull request, and weekly;</text>
+  <text class="dt" x="28" y="312">Trivy on the same schedule, by the same rule; the SBOM workflow on a dependency change</text>
+  <text class="rl" x="28" y="332">the published image: a daily Trivy workflow in the test repository, keeping a CycloneDX SBOM of the image</text>
+
+  <rect class="bad" x="16" y="350" width="688" height="36" rx="5"/>
+  <text class="wl" x="28" y="372">YT Cluster's own source is private: its crates are scanned in its own repository and by the gate</text>
+
+  <text class="st" x="16" y="408">TESTED: THE GATE PASSED BEFORE THE PUBLISHES OF 1.21.7, 1.21.8 AND 1.21.9 (2026-11-27, 11-29, 11-30)</text>
+  <text class="st" x="16" y="422">TESTED: THE 1.21.11 PACKAGE CARRIES EIGHT SBOMS, EVERY COMPONENT WITH A LICENSE - NOT PUBLISHED</text>
+  <text class="stw" x="16" y="436">THE RULE AND THE STEP RESULTS ONLY - NO RESULT OF A SCAN IS PRINTED</text>
+</svg>

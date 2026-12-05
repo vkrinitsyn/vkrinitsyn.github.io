@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" width="720" height="428"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A gate is not a process</title>
+  <desc id="de">A table of three columns: what a process has, what the gate shipped in etcds has, and where the no-code design for YT Cluster puts it, nothing of which is built. Steps in order: the gate has one message and one count; the design makes each step a gate of its own on a queue named for the flow and the step, the order the executor's. Branches: the gate has none; the design branches on the step's outcome, decided by the executor. Deadlines and escalation: a message waits until approved or withdrawn; the design puts a timer on the step, run as a scheduled function of rppd. Who may act at each step: the gate has the levels on one queue; the design writes the step's candidate groups as LABAC entries at the approve level on that step's queue. How many must approve: the gate has need; the design writes the step's completion count as need. Below, the executor that walks a flow's steps, designed to run in rppd beside the functions that consume released messages. Then BPMN as an exchange format, not an engine: a user task to an approval or form step, a service or script task to a script step, an exclusive gateway to one branch, a parallel gateway to all branches, a sub-process to a sub-flow, a timer to a wait; an element outside the subset refused by name; nothing in any source executes, imports or exports BPMN. Shipped: the gate. Design: the third column, the executor and the BPMN subset.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .cel  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dz   { fill: var(--panel); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 5 3; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+  </style>
+
+  <text class="hd" x="16" y="22">A GATE IS NOT A PROCESS - WHAT A FLOW ADDS, AND WHERE THE DESIGN PUTS IT</text>
+
+  <text class="stw" x="16" y="46">A PROCESS HAS</text>
+  <text class="tag" x="182" y="46">THE GATE - SHIPPED IN ETCDS</text>
+  <text class="tgw" x="378" y="46">THE DESIGN - NOTHING BUILT</text>
+
+  <!-- row 1 -->
+  <rect class="bx" x="16" y="54" width="160" height="40" rx="4"/>
+  <text class="rl" x="26" y="78">steps, in order</text>
+  <rect class="cel" x="182" y="54" width="190" height="40" rx="4"/>
+  <text class="dt" x="192" y="78">one message, one count</text>
+  <rect class="dz" x="378" y="54" width="326" height="40" rx="4"/>
+  <text class="dt" x="388" y="70">each step a gate of its own, on a queue named for</text>
+  <text class="dt" x="388" y="84">the flow and the step; the order is the executor's</text>
+
+  <!-- row 2 -->
+  <rect class="bx" x="16" y="100" width="160" height="40" rx="4"/>
+  <text class="rl" x="26" y="124">branches</text>
+  <rect class="cel" x="182" y="100" width="190" height="40" rx="4"/>
+  <text class="dt" x="192" y="124">none</text>
+  <rect class="dz" x="378" y="100" width="326" height="40" rx="4"/>
+  <text class="dt" x="388" y="124">a branch on the step's outcome, decided by the executor</text>
+
+  <!-- row 3 -->
+  <rect class="bx" x="16" y="146" width="160" height="40" rx="4"/>
+  <text class="rl" x="26" y="170">deadlines and escalation</text>
+  <rect class="cel" x="182" y="146" width="190" height="40" rx="4"/>
+  <text class="dt" x="192" y="162">a message waits until it is</text>
+  <text class="dt" x="192" y="176">approved or withdrawn</text>
+  <rect class="dz" x="378" y="146" width="326" height="40" rx="4"/>
+  <text class="dt" x="388" y="170">a timer on the step, run as a scheduled function of rppd</text>
+
+  <!-- row 4 -->
+  <rect class="bx" x="16" y="192" width="160" height="40" rx="4"/>
+  <text class="rl" x="26" y="216">who may act at each step</text>
+  <rect class="cel" x="182" y="192" width="190" height="40" rx="4"/>
+  <text class="dt" x="192" y="216">the levels on one queue</text>
+  <rect class="dz" x="378" y="192" width="326" height="40" rx="4"/>
+  <text class="dt" x="388" y="208">the step's candidate groups, written as LABAC entries</text>
+  <text class="dt" x="388" y="222">at the approve level on that step's queue</text>
+
+  <!-- row 5 -->
+  <rect class="bx" x="16" y="238" width="160" height="40" rx="4"/>
+  <text class="rl" x="26" y="262">how many must approve</text>
+  <rect class="cel" x="182" y="238" width="190" height="40" rx="4"/>
+  <text class="dt" x="192" y="262">need</text>
+  <rect class="dz" x="378" y="238" width="326" height="40" rx="4"/>
+  <text class="dt" x="388" y="262">the step's completion count, written as need</text>
+
+  <text class="dt" x="16" y="298">The executor that walks a flow's steps is designed to run in rppd, beside the functions that would consume the released messages.</text>
+
+  <rect class="dz" x="16" y="308" width="688" height="84" rx="5"/>
+  <text class="tgw" x="28" y="325">BPMN - AN EXCHANGE FORMAT, NOT AN ENGINE: A SUBSET, MAPPED</text>
+  <text class="dt" x="28" y="343">user task - an approval or form step</text>
+  <text class="dt" x="258" y="343">service or script task - a script step</text>
+  <text class="dt" x="488" y="343">exclusive gateway - one branch</text>
+  <text class="dt" x="28" y="359">parallel gateway - all branches</text>
+  <text class="dt" x="258" y="359">sub-process - a sub-flow</text>
+  <text class="dt" x="488" y="359">timer - a wait</text>
+  <text class="wl" x="28" y="381">an element outside the subset is refused by name; nothing in any source executes, imports or exports BPMN</text>
+
+  <text class="stw" x="16" y="410">SHIPPED: THE GATE - ONE COUNT, ONE SET OF LEVELS PER QUEUE, NO MEMORY OF A STEP, NO CLOCK</text>
+  <text class="tgw" x="16" y="424">DESIGN: THE THIRD COLUMN, THE EXECUTOR IN RPPD AND THE BPMN SUBSET - PART 5'S CHAPTER 11 OWNS THE MODELLING</text>
+</svg>

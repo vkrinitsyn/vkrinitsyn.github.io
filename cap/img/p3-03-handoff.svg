@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 594" width="720" height="594"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">How a node gets the master key: a wrap in a replicated row</title>
+  <desc id="de">Three lanes: the node, the leader and the operator, in five steps. One,
+    the node offers its public key, at the join gate when it joins at runtime or by
+    enrolling when it is already a member. Two, the leader records a pending entry - a
+    single-use challenge, an expiry and the key's fingerprint - and refuses for now.
+    Three, the operator compares the fingerprint the leader shows with the one the node
+    prints for itself and approves, with yt_approve on the leader or the command-line
+    tool's approve command; it is the one person's step. Four, the node asks again with
+    a signature over the challenge and the identities on both sides; the leader
+    consumes the entry only if it was approved, the offered key is the approved one, the
+    signature verifies and no other node has that fingerprint, then records the
+    fingerprint and keeps the public key in one cluster transaction. The reply carries
+    no key material. A leader that holds the master key wraps every live version for
+    the key in its own record, never for a key a peer published; that rule is shipped,
+    with no public test aimed at a refusal. The wrap travels as a row of the replicated
+    configuration table. Five, the node opens its wrap, checks the authenticated data
+    against itself - this cluster, its own uuid, its own fingerprint, the version -
+    opens that version's canary, and only then holds the key; that check is shipped,
+    with unit tests in the closed tree. Beside it, the public evidence: K11 tests every
+    other node enrolling, approved and holding version 1, and the keyless leader
+    wrapped for by a holder, not in the nightly; the nightly's hier suite tests three
+    formed clusters turning the store on, every other node approved and every node
+    holding version 1. No script makes the operator's comparison.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .num  { fill: var(--accent); }
+    .nd   { fill: var(--onaccent); font-size: 10px; font-weight: 700; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .dsh  { stroke: var(--ink3); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+    .band { fill: var(--rest); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink3)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">THE NODE</text>
+  <text class="hd" x="252" y="24">THE LEADER</text>
+  <text class="hd" x="532" y="24">THE OPERATOR</text>
+  <line class="lane" x1="234" y1="14" x2="234" y2="384"/>
+  <line class="lane" x1="514" y1="14" x2="514" y2="384"/>
+
+  <!-- 1: the offer -->
+  <rect class="bx" x="16" y="36" width="200" height="46" rx="5"/>
+  <circle class="num" cx="34" cy="52" r="9"/><text class="nd" x="34" y="55" text-anchor="middle">1</text>
+  <text class="nm" x="50" y="56">offers its public key</text>
+  <text class="dt" x="50" y="72">at the join gate, or by enrolling</text>
+  <path class="arr" d="M216 59 H248" marker-end="url(#aa)"/>
+
+  <!-- 2: pending -->
+  <rect class="bx" x="252" y="36" width="244" height="60" rx="5"/>
+  <circle class="num" cx="270" cy="52" r="9"/><text class="nd" x="270" y="55" text-anchor="middle">2</text>
+  <text class="nm" x="286" y="56">holds it pending, refuses for now</text>
+  <text class="dt" x="286" y="72">a single-use challenge, an expiry,</text>
+  <text class="dt" x="286" y="85">the key's fingerprint</text>
+  <path class="arr" d="M496 66 H514 V112 H528" marker-end="url(#aa)"/>
+
+  <!-- 3: the comparison -->
+  <rect class="hi" x="532" y="104" width="172" height="100" rx="5"/>
+  <circle class="num" cx="550" cy="120" r="9"/><text class="nd" x="550" y="123" text-anchor="middle">3</text>
+  <text class="nm" x="566" y="124">compares, approves</text>
+  <text class="dt" x="544" y="140">the fingerprint the leader</text>
+  <text class="dt" x="544" y="153">shows against the one the</text>
+  <text class="dt" x="544" y="166">node prints for itself;</text>
+  <text class="dt" x="544" y="179"><tspan class="mono">yt_approve</tspan>, or the tool's</text>
+  <text class="dt" x="544" y="192">approve command</text>
+  <text class="stw" x="532" y="218">THE ONE PERSON'S STEP</text>
+  <path class="arr" d="M600 224 V244 H500" marker-end="url(#aa)"/>
+
+  <!-- 4: the proof, consumed -->
+  <rect class="bx" x="16" y="226" width="200" height="60" rx="5"/>
+  <circle class="num" cx="34" cy="242" r="9"/><text class="nd" x="34" y="245" text-anchor="middle">4</text>
+  <text class="nm" x="50" y="246">asks again, with a proof</text>
+  <text class="dt" x="28" y="262">a signature over the challenge and</text>
+  <text class="dt" x="28" y="275">the identities on both sides</text>
+  <path class="arr" d="M216 256 H248" marker-end="url(#aa)"/>
+
+  <rect class="bx" x="252" y="226" width="244" height="96" rx="5"/>
+  <text class="nm" x="264" y="244">consumes the entry, only if</text>
+  <text class="dt" x="264" y="259">it was approved, the offered key is the</text>
+  <text class="dt" x="264" y="272">approved one, the signature verifies, and</text>
+  <text class="dt" x="264" y="285">no other node has that fingerprint;</text>
+  <text class="dt" x="264" y="298">then records the fingerprint and keeps the</text>
+  <text class="dt" x="264" y="311">public key, in one cluster transaction</text>
+  <path class="dsh" d="M252 306 H220" marker-end="url(#ag)"/>
+  <text class="note" x="16" y="306">the reply: no key material</text>
+
+  <rect class="hi" x="252" y="334" width="244" height="58" rx="5"/>
+  <text class="nm" x="264" y="352">wraps every live version</text>
+  <text class="dt" x="264" y="367">for the key in its own record, never for</text>
+  <text class="dt" x="264" y="380">a key any peer published</text>
+  <text class="stw" x="532" y="352">THE RULE: SHIPPED -</text>
+  <text class="stw" x="532" y="365">NO TEST AIMED AT A REFUSAL</text>
+  <path class="arr" d="M374 392 V406" marker-end="url(#aa)"/>
+
+  <!-- the row -->
+  <rect class="bx" x="16" y="410" width="688" height="36" rx="5"/>
+  <text class="nm" x="28" y="426">the wrap, as a row of the configuration table</text>
+  <text class="dt" x="28" y="439">replicated like any other change: quorum, durability, repair of a divergent copy, leader-only writes</text>
+  <path class="arr" d="M110 446 V462" marker-end="url(#aa)"/>
+
+  <!-- 5: open and check -->
+  <rect class="hi" x="16" y="466" width="200" height="86" rx="5"/>
+  <circle class="num" cx="34" cy="482" r="9"/><text class="nd" x="34" y="485" text-anchor="middle">5</text>
+  <text class="nm" x="50" y="486">opens it, then holds it</text>
+  <text class="dt" x="28" y="502">checks the authenticated data:</text>
+  <text class="dt" x="28" y="515">this cluster, its own uuid, its own</text>
+  <text class="dt" x="28" y="528">fingerprint, the version; opens</text>
+  <text class="dt" x="28" y="541">that version's canary</text>
+  <text class="stw" x="16" y="566">THE CHECK: SHIPPED, CLOSED UNIT TESTS</text>
+
+  <!-- the evidence -->
+  <text class="hd" x="252" y="478">WHAT THE PUBLIC SCRIPTS SHOW</text>
+  <text class="st" x="252" y="494">TESTED, K11 - NOT IN THE NIGHTLY</text>
+  <text class="dt" x="252" y="507">every other node enrolls, is approved, holds version 1 and reads; a leader</text>
+  <text class="dt" x="252" y="520">that holds no key is wrapped for by a member that holds one</text>
+  <text class="st" x="252" y="536">TESTED IN THE NIGHTLY - THE HIER SUITE, S1</text>
+  <text class="dt" x="252" y="549">three formed clusters turn the store on: every other node approved, all hold v1</text>
+  <text class="note" x="252" y="566">The comparison itself is a person's act; no script makes it.</text>
+
+  <text class="dt" x="252" y="586">The mechanism: <tspan class="st">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan>, behind <tspan class="mono">skv_secrets</tspan>.</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" width="720" height="488"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Where each copy of a secret is, and in what form: ciphertext and names everywhere the rows are, plaintext in two places</title>
+  <desc id="de">Three groups of places. First, everywhere the rows are, on every node: the
+    configuration table; the cluster WAL in fs_dir, holding the same rows as committed; the
+    etcd mirror under /secret/, holding the same rows but the genesis record; and a database
+    backup or physical copy, holding the table's rows. Each holds envelopes, wraps, public
+    keys, canaries and names, and the only plaintext in them is the names. Shipped. A search
+    of the configuration table on every node finds no value, and the row that reached a
+    follower is ciphertext: tested by a public script not in the nightly. A search of the
+    raw bytes of the cluster WAL and of an etcd snapshot is design, still unwritten. Second,
+    node.key under fs_dir, the node's private key, sealed under the app key when there is
+    one; shipped. Third, highlighted, the two places with plaintext: ytserv's memory, which
+    holds the live master key versions and a value while it is used, in a buffer zeroed when
+    released, and not dumpable when ytserv holds an app key; and a file the operator asks
+    for, one value in a file of mode 0600. Shipped. Beside them, what the public checks
+    search for and do not find: the function path leaves the value in no table - not the
+    function's output, not the function log, not the configuration table - tested, not in
+    the nightly; the bridge's password is in no configuration row and no node's log, plain
+    or URL-encoded - tested by a script run by hand, no run cited. A band: a name is plain everywhere
+    the rows are, and on the wire too while the peer transport is plaintext, so a name
+    should say nothing a reader of the table should not learn - derived.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="24">EVERYWHERE THE ROWS ARE: CIPHERTEXT, AND THE NAMES</text>
+  <text class="hd" x="456" y="24">THE PLAINTEXT</text>
+
+  <!-- the four places of the rows -->
+  <rect class="bx" x="16" y="36" width="206" height="62" rx="5"/>
+  <text class="nm" x="28" y="54">the configuration table</text>
+  <text class="dt" x="28" y="69">every node; the store's rows</text>
+  <text class="dt" x="28" y="83">as the leader committed them</text>
+
+  <rect class="bx" x="230" y="36" width="206" height="62" rx="5"/>
+  <text class="nm" x="242" y="54">the cluster WAL in <tspan class="mono">fs_dir</tspan></text>
+  <text class="dt" x="242" y="69">every node; the same rows,</text>
+  <text class="dt" x="242" y="83">as committed</text>
+
+  <rect class="bx" x="16" y="106" width="206" height="62" rx="5"/>
+  <text class="nm" x="28" y="124">the etcd mirror, <tspan class="mono">/secret/</tspan></text>
+  <text class="dt" x="28" y="139">every node; the same rows but</text>
+  <text class="dt" x="28" y="153">the genesis record</text>
+
+  <rect class="bx" x="230" y="106" width="206" height="62" rx="5"/>
+  <text class="nm" x="242" y="124">a backup or physical copy</text>
+  <text class="dt" x="242" y="139">of the database: the table's</text>
+  <text class="dt" x="242" y="153">rows</text>
+
+  <rect class="bx" x="16" y="176" width="420" height="104" rx="5"/>
+  <text class="nm" x="28" y="194">what each of them holds</text>
+  <text class="dt" x="28" y="209">envelopes, wraps, public keys, canaries - and the names, in plain</text>
+  <text class="stw" x="28" y="225">SHIPPED</text>
+  <text class="st" x="28" y="240">NO VALUE IN ANY ROW OF ANY NODE: TESTED, NOT IN THE NIGHTLY</text>
+  <text class="dt" x="28" y="255">the raw bytes of the cluster WAL and of an etcd snapshot, searched:</text>
+  <text class="stp" x="28" y="270">DESIGN - STILL UNWRITTEN</text>
+
+  <!-- node.key -->
+  <rect class="bx" x="16" y="292" width="420" height="70" rx="5"/>
+  <text class="nm" x="28" y="310"><tspan class="mono">node.key</tspan> under <tspan class="mono">fs_dir</tspan></text>
+  <text class="dt" x="28" y="325">the node's private key: sealed under the app key when there is one</text>
+  <text class="stw" x="28" y="345">SHIPPED</text>
+
+  <!-- plaintext -->
+  <rect class="hi" x="456" y="36" width="248" height="118" rx="5"/>
+  <text class="nm" x="468" y="54"><tspan class="mono">ytserv</tspan>'s memory</text>
+  <text class="dt" x="468" y="69">the live master key versions</text>
+  <text class="dt" x="468" y="83">a value while it is used</text>
+  <text class="dt" x="468" y="97">a buffer zeroed when released</text>
+  <text class="dt" x="468" y="111">not dumpable while it holds an app key</text>
+  <text class="dt" x="468" y="125">the price of every node serving a secret</text>
+  <text class="stw" x="468" y="143">SHIPPED</text>
+
+  <rect class="hi" x="456" y="162" width="248" height="62" rx="5"/>
+  <text class="nm" x="468" y="180">a file the operator asks for</text>
+  <text class="dt" x="468" y="195">one value, in a file of mode 0600</text>
+  <text class="stw" x="468" y="212">SHIPPED</text>
+
+  <!-- searched for and not found -->
+  <rect class="bx" x="456" y="232" width="248" height="130" rx="5"/>
+  <text class="nm" x="468" y="250">searched for, and not found</text>
+  <text class="dt" x="468" y="265">a value a server function read: in no</text>
+  <text class="dt" x="468" y="279">table - not its output, not the function</text>
+  <text class="dt" x="468" y="293">log, not the configuration table</text>
+  <text class="st" x="468" y="307">TESTED, NOT IN THE NIGHTLY</text>
+  <text class="dt" x="468" y="324">the bridge's password: in no row and no</text>
+  <text class="dt" x="468" y="338">node's log, plain or URL-encoded</text>
+  <text class="stw" x="468" y="353">TESTED: A SCRIPT RUN BY HAND, NO RUN CITED</text>
+
+  <rect class="band" x="16" y="376" width="688" height="102" rx="4"/>
+  <text class="nm" x="30" y="394">The names are the one plaintext the rows carry</text>
+  <text class="dt" x="30" y="410">A secret's name is not a secret: it is plain in the table, the WAL, the mirror and a backup, and on the wire too while</text>
+  <text class="dt" x="30" y="424">the peer transport is plaintext. So a name should say nothing a reader of the table should not learn.  <tspan class="stw">DERIVED</tspan></text>
+  <text class="dt" x="30" y="444">Every other copy of a value is ciphertext, and opening one needs a wrap the node's own key opens: a node reads a value</text>
+  <text class="dt" x="30" y="458">when it holds a wrap of its version - a node without one holds the same rows and the same mirror, and reads nothing.</text>
+  <text class="st" x="30" y="472">A FOLLOWER WITHOUT THE WRAP SAYS SO, AND A READ THERE IS REFUSED: TESTED, NOT IN THE NIGHTLY</text>
+</svg>

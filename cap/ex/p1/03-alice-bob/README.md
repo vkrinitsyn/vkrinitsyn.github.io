@@ -37,7 +37,7 @@ export NODE1=... NODE2=...
 
 ## What to look for
 
-- **Which error the loser gets.** Chapter 16 lists five refusals, and which one
+- **Which error the loser gets.** Chapter 16 lists four refusals, and which one
   arrives tells you where the conflict was caught: `55409` for a row a concurrent
   write changed, `40001` for a collision the client may retry, `55000` for a row
   blocked because its copies disagree. The script prints the code rather than

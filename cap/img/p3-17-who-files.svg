@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Who writes an alert</title>
+  <desc id="de">Left, ytserv on one node with six sources: recon, critical, when it blocks a row no majority decides; health, its warnings and criticals; config, a setting refused where it is used; meter, the billing ledger's broken chain; apply, critical, a change that fails here in SQL time after time; split, warning, two leaders in one term. They file through one function that logs first, then writes a row, and never fails its caller, into the alert table on this node, which is not replicated: class warning 2 or critical 3 on the health monitor's scale, source, subject, detail and the row's key, beside the configuration table, so one divergence seen from three nodes is three rows. yt_info's error view shows the open alerts, newest first. Below the sources, ytproxy as a second writer: a refused column-encryption statement or a value that does not open, critical, under a source of its own, into the alert table of the statement's database. Dashed, the design adds four sources: a node that is down, filed by the leader; the S3 store; the schema jobs sge runs; rppd's timed functions. Warm: a node that is down writes no row of its own, and each node sees only its own rows. Tested in the nightly of 2026-12-04: recon's blocked row filed at critical, and the two classes; shipped: the other five sources and ytproxy's rows in ytproxy 0.3.x; design: the node, S3, sge and rppd sources.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">WHO WRITES AN ALERT - SIX SOURCES IN THE NODE, ONE PROXY BESIDE IT</text>
+
+  <rect class="bx" x="16" y="34" width="340" height="178" rx="5"/>
+  <text class="tag" x="28" y="52">YTSERV ON ONE NODE - SIX SOURCES</text>
+  <rect class="hi" x="26" y="60" width="155" height="44" rx="4"/>
+  <text class="rl" x="36" y="77">recon - critical</text>
+  <text class="dt" x="36" y="93">blocks a row, no majority</text>
+  <rect class="cel" x="191" y="60" width="155" height="44" rx="4"/>
+  <text class="rl" x="201" y="77">health</text>
+  <text class="dt" x="201" y="93">its warnings and criticals</text>
+  <rect class="cel" x="26" y="110" width="155" height="44" rx="4"/>
+  <text class="rl" x="36" y="127">config</text>
+  <text class="dt" x="36" y="143">a setting refused in use</text>
+  <rect class="cel" x="191" y="110" width="155" height="44" rx="4"/>
+  <text class="rl" x="201" y="127">meter</text>
+  <text class="dt" x="201" y="143">the ledger: a broken chain</text>
+  <rect class="cel" x="26" y="160" width="155" height="44" rx="4"/>
+  <text class="rl" x="36" y="177">apply - critical</text>
+  <text class="dt" x="36" y="193">fails here in SQL, again</text>
+  <rect class="cel" x="191" y="160" width="155" height="44" rx="4"/>
+  <text class="rl" x="201" y="177">split - warning</text>
+  <text class="dt" x="201" y="193">two leaders in one term</text>
+
+  <rect class="bx" x="16" y="222" width="340" height="58" rx="5"/>
+  <text class="tag" x="28" y="240">YTPROXY - A SECOND WRITER</text>
+  <text class="dt" x="28" y="256">a refused column-encryption statement, a value</text>
+  <text class="dt" x="28" y="270">that does not open: critical, a source of its own</text>
+
+  <path class="ar" d="M356 100 L 369 100"/>
+  <path class="ah" d="M368 96 L 376 100 L 368 104 Z"/>
+  <rect class="hi" x="376" y="62" width="120" height="76" rx="5"/>
+  <text class="tag" x="388" y="80">ONE FUNCTION</text>
+  <text class="rl" x="388" y="98">log first,</text>
+  <text class="rl" x="388" y="112">then a row</text>
+  <text class="dt" x="388" y="128">never fails its caller</text>
+  <path class="ar" d="M496 100 L 509 100"/>
+  <path class="ah" d="M508 96 L 516 100 L 508 104 Z"/>
+  <path class="ar" d="M356 251 L 440 251 L 440 165 L 509 165"/>
+  <path class="ah" d="M508 161 L 516 165 L 508 169 Z"/>
+  <text class="dt" x="366" y="270">into the alert table of</text>
+  <text class="dt" x="366" y="283">the statement's database</text>
+
+  <rect class="hi" x="516" y="34" width="188" height="150" rx="5"/>
+  <text class="tag" x="528" y="52">THE ALERT TABLE</text>
+  <text class="rl" x="528" y="72">on this node, not replicated</text>
+  <text class="dt" x="528" y="90">class: warning 2, critical 3,</text>
+  <text class="dt" x="528" y="104">the health monitor's scale</text>
+  <text class="dt" x="528" y="122">source, subject, detail,</text>
+  <text class="dt" x="528" y="136">and the row's key</text>
+  <text class="dt" x="528" y="154">beside the configuration table</text>
+  <text class="dt" x="528" y="168">seen from three nodes: three rows</text>
+
+  <path class="ar" d="M610 184 L 610 189"/>
+  <path class="ah" d="M606 188 L 610 196 L 614 188 Z"/>
+  <rect class="bx" x="516" y="196" width="188" height="48" rx="5"/>
+  <text class="tag" x="528" y="214">YT_INFO'S ERROR VIEW</text>
+  <text class="dt" x="528" y="232">the open alerts, newest first</text>
+
+  <rect class="old" x="16" y="296" width="440" height="52" rx="5"/>
+  <text class="tgw" x="28" y="314">DESIGN ADDS FOUR SOURCES</text>
+  <text class="dt" x="28" y="328">a node that is down, filed by the leader; the S3 store;</text>
+  <text class="dt" x="28" y="342">the schema jobs sge runs; rppd's timed functions</text>
+
+  <rect class="bad" x="466" y="296" width="238" height="52" rx="5"/>
+  <text class="wl" x="478" y="314">a node that is down</text>
+  <text class="dt" x="478" y="328">writes no row of its own;</text>
+  <text class="dt" x="478" y="342">each node sees only its own rows</text>
+
+  <text class="st" x="16" y="370">TESTED IN THE NIGHTLY OF 2026-12-04: RECON'S BLOCKED ROW FILED AT CRITICAL; THE TWO CLASSES</text>
+  <text class="stw" x="16" y="384">SHIPPED: THE OTHER FIVE SOURCES, AND YTPROXY'S ROWS IN YTPROXY 0.3.X</text>
+  <text class="tgw" x="16" y="398">DESIGN: THE NODE, S3, SGE AND RPPD SOURCES</text>
+</svg>

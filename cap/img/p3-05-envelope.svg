@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The envelope and its binding: what is stored, what is rebuilt from the place, and the four substitutions refused</title>
+  <desc id="de">At the top, the envelope as a row of the configuration table keeps it, in base64:
+    a format byte and the key version as four bytes, both in clear; a 12-byte random nonce;
+    the ciphertext; and the GCM tag. The cipher is AES-256-GCM under the master key version
+    the envelope names. The version is in clear because a node needs it to pick the key and a
+    rotation needs it to find what is left to re-seal. Shipped. Below it, the authenticated
+    data, which is not stored: a domain label naming the format, the cluster's uuid, the
+    secret's name, the key version, and the row's term and sequence. The opener rebuilds it
+    from where it found the envelope; derived from the format, since the data is not in the
+    envelope. Arrows lead from the rebuilt data to four refused substitutions, each shipped
+    and a unit test in the closed tree: another name - an envelope copied under another
+    secret's name does not open; another cluster - carried to another cluster it does not
+    open; another version - the clear version field cannot send the opener to another key;
+    another position - an old value written back over a newer one does not open. A box on
+    the right: refused before any decryption, a truncated envelope and an unknown format
+    byte. A band at the foot: a master key rotation re-seals every envelope with a new nonce
+    at its new position; the second format holds a value's rotation as one payload sealed
+    whole under a label of its own.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .fa   { fill: var(--accent); }
+    .fb   { fill: var(--accent2); }
+    .on   { font-size: 10.5px; font-weight: 650; fill: var(--onaccent); }
+    .on2  { font-size: 10.5px; font-weight: 650; fill: var(--onaccent2); }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .rl   { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="24">THE ENVELOPE: WHAT THE ROW STORES, IN BASE64</text>
+  <text class="stw" x="704" y="24" text-anchor="end">SHIPPED</text>
+
+  <!-- the byte strip -->
+  <rect class="fa" x="16"  y="36" width="70"  height="34" rx="3"/>
+  <text class="on" x="51" y="57" text-anchor="middle">format</text>
+  <rect class="fa" x="88"  y="36" width="96"  height="34" rx="3"/>
+  <text class="on" x="136" y="57" text-anchor="middle">key version</text>
+  <rect class="fb" x="186" y="36" width="124" height="34" rx="3"/>
+  <text class="on2" x="248" y="57" text-anchor="middle">nonce</text>
+  <rect class="fb" x="312" y="36" width="270" height="34" rx="3"/>
+  <text class="on2" x="447" y="57" text-anchor="middle">ciphertext</text>
+  <rect class="fb" x="584" y="36" width="120" height="34" rx="3"/>
+  <text class="on2" x="644" y="57" text-anchor="middle">GCM tag</text>
+  <text class="dt" x="51"  y="84" text-anchor="middle">1 byte</text>
+  <text class="dt" x="136" y="84" text-anchor="middle">4 bytes</text>
+  <text class="dt" x="248" y="84" text-anchor="middle">12 random bytes</text>
+  <text class="dt" x="447" y="84" text-anchor="middle">AES-256-GCM under the version named</text>
+  <text class="dt" x="644" y="84" text-anchor="middle">16 bytes</text>
+  <path class="rl" d="M16 92 H184"/>
+  <text class="dt" x="16" y="106">in clear: a node picks the key by the</text>
+  <text class="dt" x="16" y="119">version; a rotation finds what to re-seal</text>
+
+  <!-- the authenticated data -->
+  <text class="hd" x="16" y="148">THE AUTHENTICATED DATA: NOT STORED, REBUILT FROM WHERE THE ENVELOPE IS FOUND</text>
+  <rect class="hi" x="16" y="158" width="688" height="66" rx="5"/>
+  <rect class="bx" x="28"  y="168" width="118" height="26" rx="3"/>
+  <text class="nm" x="87"  y="185" text-anchor="middle">domain label</text>
+  <rect class="bx" x="152" y="168" width="118" height="26" rx="3"/>
+  <text class="nm" x="211" y="185" text-anchor="middle">cluster uuid</text>
+  <rect class="bx" x="276" y="168" width="130" height="26" rx="3"/>
+  <text class="nm" x="341" y="185" text-anchor="middle">secret's name</text>
+  <rect class="bx" x="412" y="168" width="118" height="26" rx="3"/>
+  <text class="nm" x="471" y="185" text-anchor="middle">key version</text>
+  <rect class="bx" x="536" y="168" width="156" height="26" rx="3"/>
+  <text class="nm" x="614" y="185" text-anchor="middle">term and sequence</text>
+  <text class="dt" x="28" y="212">the opener rebuilds it from the row it read, so an envelope moved anywhere else fails its tag</text>
+  <text class="stw" x="692" y="212" text-anchor="end">DERIVED</text>
+
+
+  <path class="arr" d="M360 224 V266" marker-end="url(#aa)"/>
+
+  <!-- four refusals -->
+  <text class="hd" x="16" y="262">FOUR SUBSTITUTIONS, REFUSED BY THE TAG</text>
+  <rect class="bx" x="16"  y="272" width="128" height="84" rx="5"/>
+  <text class="nm" x="28" y="290">another name</text>
+  <text class="dt" x="28" y="305">copied under another</text>
+  <text class="dt" x="28" y="318">secret's name: one value</text>
+  <text class="dt" x="28" y="331">passed off as another</text>
+  <rect class="bx" x="152" y="272" width="128" height="84" rx="5"/>
+  <text class="nm" x="164" y="290">another cluster</text>
+  <text class="dt" x="164" y="305">carried to another</text>
+  <text class="dt" x="164" y="318">cluster, it does not</text>
+  <text class="dt" x="164" y="331">open there</text>
+  <rect class="bx" x="288" y="272" width="128" height="84" rx="5"/>
+  <text class="nm" x="300" y="290">another version</text>
+  <text class="dt" x="300" y="305">the clear field edited:</text>
+  <text class="dt" x="300" y="318">the opener goes to the</text>
+  <text class="dt" x="300" y="331">other key and fails there</text>
+  <rect class="hi" x="424" y="272" width="128" height="84" rx="5"/>
+  <text class="nm" x="436" y="290">another position</text>
+  <text class="dt" x="436" y="305">an old value written</text>
+  <text class="dt" x="436" y="318">back over a newer one</text>
+  <text class="dt" x="436" y="331">does not open</text>
+  <text class="stw" x="16" y="372">SHIPPED - EACH A UNIT TEST IN THE CLOSED TREE; THE PUBLIC CHECK IS END TO END AND COARSER</text>
+
+  <!-- structural refusals -->
+  <rect class="bx" x="564" y="272" width="140" height="84" rx="5"/>
+  <text class="nm" x="576" y="290">before any decryption</text>
+  <text class="dt" x="576" y="305">a truncated envelope</text>
+  <text class="dt" x="576" y="318">an unknown format byte</text>
+  <text class="dt" x="576" y="331">refused by structure</text>
+  <text class="stw" x="576" y="347">SHIPPED</text>
+
+
+  <rect class="band" x="16" y="386" width="688" height="56" rx="4"/>
+  <text class="dt" x="30" y="404">A master key rotation re-seals every envelope with a new nonce at its new position. The second format holds a</text>
+  <text class="dt" x="30" y="418">value's rotation - old value, new value, timers - as one payload sealed whole under a label of its own; finishing</text>
+  <text class="dt" x="30" y="432">the rotation writes the first format back. <tspan class="stw">SHIPPED</tspan></text>
+</svg>

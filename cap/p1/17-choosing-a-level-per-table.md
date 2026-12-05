@@ -117,7 +117,7 @@ the strongest-level rule is visible.
 **`accounts` and `postings` - `nodes` count 1, sequential consistency on.** The
 balance is read and then written, which is question 2's "yes", so two
 transactions that both read the same balance must not both commit: the refusal
-is the point, and `40409` is a correct outcome. One other synchronous copy means
+is the point, and `55409` is a correct outcome. One other synchronous copy means
 losing a machine does not lose an acknowledged posting. Why not `all`: nothing
 about a posting needs every node's agreement, and chapter 14's four round trips
 per transaction would be bought for nothing. Why not `half`: the same, with the

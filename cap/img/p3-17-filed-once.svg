@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Filed once, held back, resolved</title>
+  <desc id="de">A timeline of one alert key, the same source, subject and row key. The first occurrence is filed: a row and a log line. Repeats inside the window, five minutes and not a setting, are held back and counted. A clear gives the open rows a resolved time and keeps them, and forgets the key, so the next occurrence is filed at once without waiting for the window. Below, yt_info's error view: the open alerts newest first with time, class, source, subject, row and detail, and two counters, filed and held back as repeats, without which no alerts and the same alert many times look alike. Two more rules: a check can ask whether a row is due before writing its own log line, and a first pass resolves in one statement its own open rows it no longer finds. A band: nothing here sends a message. Tested in the nightly of 2026-12-04: filed once then held back, rows and sources kept apart, a clear re-arming, and a blocked row filed, unresolved and open in yt_info; shipped: the five minutes, the resolved time, asking first and the first pass.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">FILING DEDUPLICATES AND RESOLVES - IT DOES NOT DELIVER</text>
+  <text class="rl" x="16" y="46">one key: the same source, subject and row key</text>
+
+  <rect class="band" x="70" y="104" width="260" height="12" rx="3"/>
+  <path class="ar" d="M30 110 L 696 110"/>
+  <path class="ah" d="M695 106 L 703 110 L 695 114 Z"/>
+
+  <circle class="hi" cx="70" cy="110" r="7"/>
+  <text class="rl" x="56" y="84">filed</text>
+  <circle class="old" cx="140" cy="110" r="5"/>
+  <circle class="old" cx="200" cy="110" r="5"/>
+  <circle class="old" cx="260" cy="110" r="5"/>
+  <circle class="old" cx="320" cy="110" r="5"/>
+  <text class="rl" x="128" y="84">repeats: held back, counted</text>
+  <text class="dt" x="56" y="134">a row and a log line</text>
+  <text class="dt" x="70" y="150">the window: five minutes, not a setting</text>
+
+  <rect class="cel" x="396" y="102" width="8" height="16"/>
+  <text class="rl" x="384" y="84">a clear</text>
+  <text class="dt" x="360" y="134">the open rows get a resolved time</text>
+  <text class="dt" x="360" y="148">and stay; the key is forgotten</text>
+
+  <circle class="hi" cx="610" cy="110" r="7"/>
+  <text class="rl" x="580" y="84">filed at once</text>
+  <text class="dt" x="574" y="134">the next occurrence</text>
+  <text class="dt" x="574" y="148">waits for no window</text>
+
+  <rect class="hi" x="16" y="172" width="340" height="96" rx="5"/>
+  <text class="tag" x="28" y="190">YT_INFO - THE ERROR VIEW</text>
+  <text class="dt" x="28" y="208">the open alerts, newest first: time, class, source,</text>
+  <text class="dt" x="28" y="222">subject, row and detail</text>
+  <text class="rl" x="28" y="242">two counters: filed, and held back as repeats</text>
+  <text class="dt" x="28" y="258">without them, none and the same alert many times look alike</text>
+
+  <rect class="bx" x="366" y="172" width="338" height="96" rx="5"/>
+  <text class="tag" x="378" y="190">TWO MORE RULES</text>
+  <text class="rl" x="378" y="208">a check can ask first</text>
+  <text class="dt" x="378" y="222">whether a row is due, before its own log line</text>
+  <text class="rl" x="378" y="242">a first pass closes what it no longer sees</text>
+  <text class="dt" x="378" y="256">its own open rows, resolved in one statement</text>
+
+  <rect class="band" x="16" y="278" width="688" height="24" rx="5"/>
+  <text class="rl" x="28" y="294">Nothing here sends a message: a row, a log line and a view are the whole of it.</text>
+
+  <text class="st" x="16" y="322">TESTED, NIGHTLY OF 2026-12-04: FILED ONCE, THEN HELD BACK; ROWS AND SOURCES APART; A CLEAR RE-ARMS</text>
+  <text class="st" x="16" y="336">TESTED, SAME RUN: A BLOCKED ROW FILED, UNRESOLVED, AND OPEN IN YT_INFO</text>
+  <text class="stw" x="16" y="350">SHIPPED: THE FIVE MINUTES, THE RESOLVED TIME, ASKING FIRST, THE FIRST PASS</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Six levels from view to override</title>
+  <desc id="de">A staircase of the approval scale on one queue, from no level to 6. No level: nothing, not even a comment. 1, view: no vote; reading the state is the key's read permission. 2, comment, with its text: kept on the state. 3, recommend: kept, counts for nothing. 4, approve: counts once per account, and the approval that completes the count releases the message. 5, veto: blocks every approval and drops the ones collected. 6, override: lifts a veto, and the count starts from none. Notes: a level gives its action and every one below it; the level is signon's LABAC on the queue as a resource of the definition's kind, and key-range grants play no part; there is no vote that disapproves, an approval is never taken back, and at level 4 a reviewer can only withhold it. Under steps 4, 5 and 6: allows, stops, undoes a stop. A band: stopping a request takes a strictly higher level than allowing it, and reversing a stop a higher one again. Tested in etcds by the crate's integration test: no level refused even a comment, and 3, 4 and 5 each refused the action above. Shipped: the scale in signon 1.1.0 and its effects in etcds 0.25.0; a kind's own levels and the ceiling are not exercised by the tests. Derived: stopping costs more than allowing. Design inside YT Cluster.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .lv   { font-size: 18px; font-weight: 700; fill: var(--ink3); }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16" y="22">SIX LEVELS ON ONE QUEUE, FROM VIEW TO OVERRIDE - SIGNON'S SCALE, THE GATE'S EFFECTS</text>
+
+  <text class="rl" x="16" y="48">a level gives its action and every one below it</text>
+  <text class="dt" x="16" y="64">the level is signon's LABAC on the queue, as a</text>
+  <text class="dt" x="16" y="78">resource of the definition's kind; key-range</text>
+  <text class="dt" x="16" y="92">grants play no part in a vote</text>
+  <text class="wl" x="16" y="112">no vote disapproves: an approval is</text>
+  <text class="wl" x="16" y="126">never taken back - at 4 a reviewer</text>
+  <text class="wl" x="16" y="140">can only withhold it</text>
+
+  <!-- step 0: no level -->
+  <rect class="old" x="16" y="166" width="94" height="84" rx="4"/>
+  <text class="lv" x="26" y="188">0</text>
+  <text class="rl" x="26" y="204">no level</text>
+  <text class="dt" x="26" y="222">nothing, not</text>
+  <text class="dt" x="26" y="236">even a comment</text>
+
+  <!-- 1 view -->
+  <rect class="bx" x="114" y="150" width="94" height="100" rx="4"/>
+  <text class="lv" x="124" y="172">1</text>
+  <text class="rl" x="124" y="188">view</text>
+  <text class="tag" x="124" y="201">no vote</text>
+  <text class="dt" x="124" y="215">reading the state</text>
+  <text class="dt" x="124" y="228">is the key's read</text>
+  <text class="dt" x="124" y="241">permission</text>
+
+  <!-- 2 comment -->
+  <rect class="bx" x="212" y="134" width="94" height="116" rx="4"/>
+  <text class="lv" x="222" y="156">2</text>
+  <text class="rl" x="222" y="172">comment</text>
+  <text class="tag" x="222" y="186">comment TEXT</text>
+  <text class="dt" x="222" y="202">kept on the</text>
+  <text class="dt" x="222" y="216">state, with</text>
+  <text class="dt" x="222" y="230">its author</text>
+
+  <!-- 3 recommend -->
+  <rect class="bx" x="310" y="118" width="94" height="132" rx="4"/>
+  <text class="lv" x="320" y="140">3</text>
+  <text class="rl" x="320" y="156">recommend</text>
+  <text class="tag" x="320" y="170">recommend</text>
+  <text class="dt" x="320" y="186">kept on the</text>
+  <text class="dt" x="320" y="200">state; counts</text>
+  <text class="dt" x="320" y="214">for nothing</text>
+
+  <!-- 4 approve -->
+  <rect class="hi" x="408" y="102" width="94" height="148" rx="4"/>
+  <text class="lv" x="418" y="124">4</text>
+  <text class="rl" x="418" y="140">approve</text>
+  <text class="tag" x="418" y="154">approve</text>
+  <text class="dt" x="418" y="170">counts once per</text>
+  <text class="dt" x="418" y="184">account; the one</text>
+  <text class="dt" x="418" y="198">that completes</text>
+  <text class="dt" x="418" y="212">the count</text>
+  <text class="dt" x="418" y="226">releases it</text>
+
+  <!-- 5 veto -->
+  <rect class="bad" x="506" y="86" width="94" height="164" rx="4"/>
+  <text class="lv" x="516" y="108">5</text>
+  <text class="rl" x="516" y="124">veto</text>
+  <text class="tgw" x="516" y="138">veto</text>
+  <text class="dt" x="516" y="154">blocks every</text>
+  <text class="dt" x="516" y="168">approval and</text>
+  <text class="dt" x="516" y="182">drops the ones</text>
+  <text class="dt" x="516" y="196">collected; carries</text>
+  <text class="dt" x="516" y="210">no reason</text>
+
+  <!-- 6 override -->
+  <rect class="bx" x="604" y="70" width="100" height="180" rx="4"/>
+  <text class="lv" x="614" y="92">6</text>
+  <text class="rl" x="614" y="108">override</text>
+  <text class="tag" x="614" y="122">override</text>
+  <text class="dt" x="614" y="138">lifts a veto; the</text>
+  <text class="dt" x="614" y="152">count starts from</text>
+  <text class="dt" x="614" y="166">none, and the</text>
+  <text class="dt" x="614" y="180">dropped approvals</text>
+  <text class="dt" x="614" y="194">stay dropped</text>
+
+  <text class="tag" x="418" y="266">ALLOWS</text>
+  <text class="tgw" x="516" y="266">STOPS</text>
+  <text class="tag" x="614" y="266">UNDOES A STOP</text>
+
+  <rect class="band" x="16" y="278" width="688" height="24" rx="5"/>
+  <text class="rl" x="28" y="294">Stopping a request takes a strictly higher level than allowing it, and reversing a stop a higher one again.</text>
+
+  <text class="st" x="16" y="322">TESTED IN ETCDS - THE INTEGRATION TEST: NO LEVEL REFUSED EVEN A COMMENT; 3, 4 AND 5 EACH REFUSED THE ACTION ABOVE</text>
+  <text class="stw" x="16" y="336">SHIPPED: THE SCALE IN SIGNON 1.1.0, ITS EFFECTS IN ETCDS 0.25.0 - A KIND'S OWN LEVELS AND THE CEILING NOT IN THE TESTS</text>
+  <text class="stw" x="16" y="350">DERIVED: STOPPING COSTS MORE THAN ALLOWING</text>
+  <text class="tgw" x="16" y="364">DESIGN INSIDE YT CLUSTER: YTSERV BUILDS ETCDS WITHOUT THE FEATURE</text>
+</svg>

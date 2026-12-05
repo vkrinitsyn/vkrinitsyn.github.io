@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 547" width="720" height="547"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Adjacent grants cover a range together; a gap or a grant of the other permission does not</title>
+  <desc id="de">Three cases on one axis of keys a to f, each with a role's grants above the axis and the range asked below it. First, read grants a..c and c..e side by side, asked a read of b..d: yes, together they cover it though neither does alone. Second, read grants a..c and d..f, asked b..e: no, c..d is a gap that no later grant can close. Third, a read grant a..c and a write grant c..e, asked a read of a..e: no, a write grant does not close a gap in a read. Below, the decision as one pure function: keep only the grants giving the permission asked, 1 read, 2 write, 3 both; sort them by start; the covered stretch starts at the asked key and grows with each grant that starts at or before its end; the first grant past it is a gap and the answer is no; a grant to every key from some key on answers at once, and a bounded one never covers an unbounded range. The range convention is etcd's: an empty end is the key alone, a zero byte every key from the key on, any other end not included, so the prefix /app/ is the range up to /app0. Lines: shipped in signon 1.1.0, the crate's tests of the rule not in a run read, the same cases simulated in a model; tested in the nightly, etcds reads the convention the same way and lists every range a transaction touches.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">ADJACENT GRANTS COVER TOGETHER - COVERAGE BY THE GRANTS, NOT CONTAINMENT IN ONE</text>
+  <rect class="bx" x="16" y="36" width="688" height="92" rx="5"/>
+  <text class="nm" x="28" y="54">two read grants side by side</text>
+  <path class="ln" d="M140 98 L 520 98"/>
+  <path class="ln" d="M150 95 L 150 101"/>
+  <text class="cd" x="150" y="112" text-anchor="middle">a</text>
+  <path class="ln" d="M222 95 L 222 101"/>
+  <text class="cd" x="222" y="112" text-anchor="middle">b</text>
+  <path class="ln" d="M294 95 L 294 101"/>
+  <text class="cd" x="294" y="112" text-anchor="middle">c</text>
+  <path class="ln" d="M366 95 L 366 101"/>
+  <text class="cd" x="366" y="112" text-anchor="middle">d</text>
+  <path class="ln" d="M438 95 L 438 101"/>
+  <text class="cd" x="438" y="112" text-anchor="middle">e</text>
+  <path class="ln" d="M510 95 L 510 101"/>
+  <text class="cd" x="510" y="112" text-anchor="middle">f</text>
+  <rect class="on" x="151" y="64" width="142" height="16" rx="2"/>
+  <text class="dt" x="222" y="76" text-anchor="middle">read a..c</text>
+  <rect class="on" x="295" y="64" width="142" height="16" rx="2"/>
+  <text class="dt" x="366" y="76" text-anchor="middle">read c..e</text>
+  <path class="ar" d="M222 90 L 222 98 L 366 98 L 366 90"/>
+  <text class="rl" x="132" y="102" text-anchor="end">asked read b..d</text>
+  <text class="rl" x="560" y="76">yes</text>
+  <text class="dt" x="560" y="92">a..c and c..e together</text>
+  <text class="dt" x="560" y="106">cover b..d; neither does alone</text>
+  <rect class="bx" x="16" y="138" width="688" height="92" rx="5"/>
+  <text class="nm" x="28" y="156">a gap between them</text>
+  <path class="ln" d="M140 200 L 520 200"/>
+  <path class="ln" d="M150 197 L 150 203"/>
+  <text class="cd" x="150" y="214" text-anchor="middle">a</text>
+  <path class="ln" d="M222 197 L 222 203"/>
+  <text class="cd" x="222" y="214" text-anchor="middle">b</text>
+  <path class="ln" d="M294 197 L 294 203"/>
+  <text class="cd" x="294" y="214" text-anchor="middle">c</text>
+  <path class="ln" d="M366 197 L 366 203"/>
+  <text class="cd" x="366" y="214" text-anchor="middle">d</text>
+  <path class="ln" d="M438 197 L 438 203"/>
+  <text class="cd" x="438" y="214" text-anchor="middle">e</text>
+  <path class="ln" d="M510 197 L 510 203"/>
+  <text class="cd" x="510" y="214" text-anchor="middle">f</text>
+  <rect class="cut" x="294" y="164" width="72" height="20" rx="2"/>
+  <rect class="on" x="151" y="166" width="142" height="16" rx="2"/>
+  <text class="dt" x="222" y="178" text-anchor="middle">read a..c</text>
+  <rect class="on" x="367" y="166" width="142" height="16" rx="2"/>
+  <text class="dt" x="438" y="178" text-anchor="middle">read d..f</text>
+  <path class="ar" d="M222 192 L 222 200 L 438 200 L 438 192"/>
+  <text class="rl" x="132" y="204" text-anchor="end">asked read b..e</text>
+  <text class="wl" x="560" y="178">no</text>
+  <text class="dt" x="560" y="194">c..d is a gap that no</text>
+  <text class="dt" x="560" y="208">later grant can close</text>
+  <rect class="bx" x="16" y="240" width="688" height="92" rx="5"/>
+  <text class="nm" x="28" y="258">a grant of the other permission</text>
+  <path class="ln" d="M140 302 L 520 302"/>
+  <path class="ln" d="M150 299 L 150 305"/>
+  <text class="cd" x="150" y="316" text-anchor="middle">a</text>
+  <path class="ln" d="M222 299 L 222 305"/>
+  <text class="cd" x="222" y="316" text-anchor="middle">b</text>
+  <path class="ln" d="M294 299 L 294 305"/>
+  <text class="cd" x="294" y="316" text-anchor="middle">c</text>
+  <path class="ln" d="M366 299 L 366 305"/>
+  <text class="cd" x="366" y="316" text-anchor="middle">d</text>
+  <path class="ln" d="M438 299 L 438 305"/>
+  <text class="cd" x="438" y="316" text-anchor="middle">e</text>
+  <path class="ln" d="M510 299 L 510 305"/>
+  <text class="cd" x="510" y="316" text-anchor="middle">f</text>
+  <rect class="cut" x="294" y="266" width="144" height="20" rx="2"/>
+  <rect class="on" x="151" y="268" width="142" height="16" rx="2"/>
+  <text class="dt" x="222" y="280" text-anchor="middle">read a..c</text>
+  <rect class="gr" x="295" y="268" width="142" height="16" rx="2"/>
+  <text class="dt" x="366" y="280" text-anchor="middle">write c..e</text>
+  <path class="ar" d="M150 294 L 150 302 L 438 302 L 438 294"/>
+  <text class="rl" x="132" y="306" text-anchor="end">asked read a..e</text>
+  <text class="wl" x="560" y="280">no</text>
+  <text class="dt" x="560" y="296">a write grant does not</text>
+  <text class="dt" x="560" y="310">close a gap in a read</text>
+  <text class="hd" x="16" y="354">THE DECISION IS ONE PURE FUNCTION: SORT AND SWEEP</text>
+  <rect class="hi" x="16" y="364" width="688" height="102" rx="5"/>
+  <text class="dt" x="28" y="384">1  keep only the grants that give the permission asked: 1 read, 2 write, 3 both</text>
+  <text class="dt" x="28" y="402">2  turn each into an interval of keys and sort them by where they start</text>
+  <text class="dt" x="28" y="420">3  the covered stretch starts at the asked key and grows with every grant that starts at or before its end</text>
+  <text class="dt" x="28" y="438">4  the first grant that starts past the covered stretch is a gap: the answer is no</text>
+  <text class="dt" x="28" y="456">5  a grant to every key from some key on answers at once; a bounded one never covers an unbounded range</text>
+  <text class="dt" x="16" y="484">the range convention, etcd's: an empty end is the key alone; a zero byte, every key from the key on; any other end is</text>
+  <text class="dt" x="16" y="498">not included - so the prefix /app/ is the range from /app/ up to /app0</text>
+  <text class="stw" x="16" y="522">SHIPPED IN SIGNON 1.1.0 - THE CRATE'S TESTS OF THE RULE NOT IN A RUN READ; THE SAME CASES SIMULATED IN A MODEL</text>
+  <text class="st" x="16" y="537">TESTED IN THE NIGHTLY: ETCDS READS THE CONVENTION THE SAME WAY AND LISTS EVERY RANGE A TRANSACTION TOUCHES</text>
+</svg>

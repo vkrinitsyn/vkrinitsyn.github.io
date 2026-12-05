@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Which account a provider's identity may join: a fixed order, and one rule above it</title>
+  <desc id="de">Left, the order in which a provider's identity, keyed by the
+    provider and its subject id and never by the address, is resolved. First, an existing
+    link wins: the person signs in to the linked account. If not linked, second, a connect
+    request: if someone was signed in when the flow started, the identity joins that
+    account whatever address it reports; on a federated site this holds for a social
+    identity only, a customer connection's identity never joins the signed-in account, and
+    a connect is no way around a domain's enforcement. If no one was signed in, third, the
+    address, and only a vouched one: a vouched address joins the account that has it or
+    makes one with no password, and an unconfirmed local account becomes confirmed; a
+    provider that vouches and did not vouch for this address is refused. Below, a provider
+    that never vouches - Amazon, Facebook and Microsoft, a set the nightly's unit run tests:
+    in process, a mailed code, and the identity joins an existing account only after it;
+    on a federated site, an account with no address, the reported address kept on the
+    identity row for display only; a typed address from a customer connection may create an
+    account at that address and never enter an existing one, answered 409 when one exists. A highlighted
+    band: the one rule, an address nobody vouched for never enters an existing account. A
+    line: the order and both answers shipped, the non-vouching set tested, the flow
+    suite's tests not run.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+  </style>
+
+  <text class="hd" x="16" y="22">A PROVIDER'S IDENTITY: THE PROVIDER AND ITS SUBJECT ID, NEVER THE ADDRESS</text>
+
+  <!-- step 1 -->
+  <rect class="bx" x="16" y="34" width="300" height="54" rx="5"/>
+  <text class="nm" x="28" y="53">1  an existing link wins</text>
+  <text class="dt" x="28" y="71">this provider and subject id are linked</text>
+  <path class="ar" d="M316 61 L 348 61"/>
+  <polygon class="ah" points="356,61 348,57 348,65"/>
+  <rect class="bx" x="356" y="34" width="348" height="54" rx="5"/>
+  <text class="rl" x="368" y="53">signs in to that account</text>
+  <text class="dt" x="368" y="71">whatever address the provider reports now</text>
+
+  <path class="arg" d="M60 88 L 60 94"/>
+  <polygon class="ahg" points="60,100 56,93 64,93"/>
+  <text class="dt" x="70" y="97">not linked</text>
+
+  <!-- step 2 -->
+  <rect class="bx" x="16" y="100" width="300" height="84" rx="5"/>
+  <text class="nm" x="28" y="119">2  a connect request</text>
+  <text class="dt" x="28" y="137">someone was signed in on this site</text>
+  <text class="dt" x="28" y="151">when the flow started: the person</text>
+  <text class="dt" x="28" y="165">proved both ends in one browser</text>
+  <path class="ar" d="M316 142 L 348 142"/>
+  <polygon class="ah" points="356,142 348,138 348,146"/>
+  <rect class="bx" x="356" y="100" width="348" height="84" rx="5"/>
+  <text class="rl" x="368" y="119">joins that account, whatever address it reports</text>
+  <text class="dt" x="368" y="137">federated: a social identity only - a customer</text>
+  <text class="dt" x="368" y="151">connection's identity never joins whoever is signed in</text>
+  <text class="dt" x="368" y="165">and a connect is no way around a domain's enforcement</text>
+
+  <path class="arg" d="M60 184 L 60 190"/>
+  <polygon class="ahg" points="60,196 56,189 64,189"/>
+  <text class="dt" x="70" y="193">no one signed in</text>
+
+  <!-- step 3 -->
+  <rect class="bx" x="16" y="196" width="300" height="60" rx="5"/>
+  <text class="nm" x="28" y="215">3  then the address - a vouched one only</text>
+  <text class="dt" x="28" y="233">the provider says it verified it</text>
+  <path class="ar" d="M316 223 L 348 223"/>
+  <polygon class="ah" points="356,223 348,219 348,227"/>
+  <rect class="bx" x="356" y="196" width="348" height="60" rx="5"/>
+  <text class="rl" x="368" y="215">joins the account at that address, or makes one</text>
+  <text class="dt" x="368" y="231">with no password; an unconfirmed one becomes confirmed</text>
+  <text class="dt" x="368" y="246">a vouching provider that did not vouch for it: refused</text>
+
+  <!-- never vouches -->
+  <text class="hd" x="16" y="284">A PROVIDER THAT NEVER VOUCHES - AMAZON, FACEBOOK, MICROSOFT</text>
+  <text class="st" x="704" y="284" text-anchor="end">THE SET: TESTED</text>
+
+  <rect class="bx" x="16" y="294" width="220" height="74" rx="5"/>
+  <text class="rl" x="28" y="312">in process: a mailed code</text>
+  <text class="dt" x="28" y="328">the identity joins an existing</text>
+  <text class="dt" x="28" y="342">account only after the code comes</text>
+  <text class="dt" x="28" y="356">back; wrong codes are capped</text>
+
+  <rect class="bx" x="250" y="294" width="220" height="74" rx="5"/>
+  <text class="rl" x="262" y="312">federated: no address at all</text>
+  <text class="dt" x="262" y="328">an account with no address; the</text>
+  <text class="dt" x="262" y="342">one reported is kept on the identity</text>
+  <text class="dt" x="262" y="356">row only, for display</text>
+
+  <rect class="bx" x="484" y="294" width="220" height="74" rx="5"/>
+  <text class="rl" x="496" y="312">a typed address</text>
+  <text class="dt" x="496" y="328">from a customer connection: may</text>
+  <text class="dt" x="496" y="342">create an account at that address,</text>
+  <text class="dt" x="496" y="356">never enter one; if one exists: 409</text>
+
+  <rect class="hi" x="16" y="380" width="688" height="36" rx="4"/>
+  <text class="nm" x="30" y="403">The one rule: an address nobody vouched for never enters an existing account.</text>
+
+  <text class="stw" x="16" y="436">THE ORDER AND BOTH ANSWERS SHIPPED - THE FLOW SUITE'S TESTS OF THEM NOT RUN IN ANY RUN READ</text>
+</svg>

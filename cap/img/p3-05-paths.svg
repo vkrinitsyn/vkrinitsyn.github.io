@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Who gets a plaintext value, by which path: authorization is the path, because loopback is not identity</title>
+  <desc id="de">At the top, the premise: a loopback connection carries no caller identity, so
+    every process on the host looks the same to a server bound there - asserted - and the
+    store offers no generic read of a plaintext value through etcd. Four paths hand out a
+    value. ytserv itself opens a value in process by name, for a bridge's password, a database
+    password and the object store's keys; it admits ytserv's own code; shipped in 1.19.0. A
+    server function calls SECRET.get for a name in the function's list; it admits whoever may
+    write the function table; shipped in rppd 0.2.16, and the list check tested by a public
+    script not in the nightly. The operator uses the command-line tool's get over the unix
+    socket, MACed under the app key, and gets a file of mode 0600, or the value printed when
+    asked; it admits whoever reaches the socket - ytserv's OS user and root - and holds the
+    app key; shipped. The proxy, an approved member, reads its own wrap and the envelopes from
+    the mirror under /secret/ on its node's host and opens them in its own code; shipped in
+    1.21.7, with no public test aimed at its enrollment. On the right, what hands out nothing:
+    SQL returns no value at all; an etcd client on the node reads ciphertext under /secret/
+    and has no key to open it; an etcd client elsewhere gets nothing under /secret/, a remote
+    get and range refused, tested by a public script not in the nightly. A box marked design,
+    not built: a decrypt-on-read view under /secret/ for local callers, and the etcd users
+    and roles that would give it a caller to check. A band: the floor is the node's
+    superuser - the socket and the 0600 file keep other OS users out, not the user ytserv
+    runs as, nor root.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <rect class="bx" x="16" y="12" width="688" height="40" rx="5"/>
+  <text class="nm" x="28" y="29">A loopback connection names no caller</text>
+  <text class="stw" x="692" y="29" text-anchor="end">ASSERTED</text>
+  <text class="dt" x="28" y="44">every process on the host looks the same to a server bound there - so who may read is decided by the path a value takes</text>
+
+  <text class="hd" x="16"  y="74">THE FOUR PATHS TO A PLAINTEXT VALUE</text>
+  <text class="hd" x="476" y="74">WHAT HANDS OUT NOTHING</text>
+
+  <!-- ytserv -->
+  <rect class="hi" x="16" y="84" width="444" height="58" rx="5"/>
+  <text class="nm" x="28" y="102"><tspan class="mono">ytserv</tspan> itself: opened in process, by name</text>
+  <text class="dt" x="28" y="117">a bridge's password, a database password, the object store's keys</text>
+  <text class="dt" x="28" y="131">admits: <tspan font-weight="650">ytserv's own code</tspan></text>
+  <text class="stw" x="448" y="102" text-anchor="end">SHIPPED IN 1.19.0</text>
+
+  <!-- function -->
+  <rect class="hi" x="16" y="150" width="444" height="70" rx="5"/>
+  <text class="nm" x="28" y="168">a server function: <tspan class="mono">SECRET.get</tspan>, for a name in its list</text>
+  <text class="dt" x="28" y="183">opened in the node's memory, into that interpreter only</text>
+  <text class="dt" x="28" y="197">admits: <tspan font-weight="650">whoever may write the function table</tspan></text>
+  <text class="stw" x="448" y="168" text-anchor="end">SHIPPED IN RPPD 0.2.16</text>
+  <text class="st" x="28" y="212">THE LIST CHECK: TESTED, NOT IN THE NIGHTLY</text>
+
+  <!-- operator -->
+  <rect class="hi" x="16" y="228" width="444" height="70" rx="5"/>
+  <text class="nm" x="28" y="246">the operator: the command-line tool's get</text>
+  <text class="dt" x="28" y="261">over the unix socket, MACed under the app key; a file of mode 0600,</text>
+  <text class="dt" x="28" y="275">or printed when asked</text>
+  <text class="dt" x="28" y="289">admits: <tspan font-weight="650">whoever reaches the socket - ytserv's OS user, root - and holds the app key</tspan></text>
+  <text class="stw" x="448" y="246" text-anchor="end">SHIPPED</text>
+
+  <!-- proxy -->
+  <rect class="hi" x="16" y="306" width="444" height="70" rx="5"/>
+  <text class="nm" x="28" y="324">the proxy: its own wrap and the envelopes, from <tspan class="mono">/secret/</tspan></text>
+  <text class="dt" x="28" y="339">read on the loopback of its node's host, opened in its own code</text>
+  <text class="dt" x="28" y="353">admits: <tspan font-weight="650">the proxy, an approved member</tspan>, for the secrets it lists</text>
+  <text class="stw" x="448" y="324" text-anchor="end">SHIPPED IN 1.21.7</text>
+  <text class="stw" x="28" y="368">NO PUBLIC TEST AIMED AT ITS ENROLLMENT</text>
+
+  <!-- nothing -->
+  <rect class="bx" x="476" y="84" width="228" height="58" rx="5"/>
+  <text class="nm" x="488" y="102">SQL</text>
+  <text class="stw" x="692" y="102" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="488" y="117">nothing returns a value, so none</text>
+  <text class="dt" x="488" y="131">lands in a client's or statement log</text>
+
+  <rect class="bx" x="476" y="150" width="228" height="70" rx="5"/>
+  <text class="nm" x="488" y="168">an etcd client on the node</text>
+  <text class="dt" x="488" y="183">ciphertext under <tspan class="mono">/secret/</tspan>, and no</text>
+  <text class="dt" x="488" y="197">key to open it</text>
+  <text class="stw" x="488" y="212">DERIVED</text>
+
+  <rect class="bx" x="476" y="228" width="228" height="70" rx="5"/>
+  <text class="nm" x="488" y="246">an etcd client elsewhere</text>
+  <text class="dt" x="488" y="261">nothing under <tspan class="mono">/secret/</tspan>: a remote get</text>
+  <text class="dt" x="488" y="275">and a remote range refused</text>
+  <text class="st" x="488" y="290">TESTED, NOT IN THE NIGHTLY</text>
+
+  <rect class="wn" x="476" y="306" width="228" height="70" rx="5"/>
+  <text class="nm" x="488" y="324">a plaintext view for local callers</text>
+  <text class="dt" x="488" y="339">decrypt on read under <tspan class="mono">/secret/</tspan>, and the</text>
+  <text class="dt" x="488" y="353">etcd users and roles to check</text>
+  <text class="stp" x="488" y="368">DESIGN - NOT BUILT</text>
+
+  <rect class="band" x="16" y="392" width="688" height="72" rx="4"/>
+  <text class="nm" x="30" y="410">The floor is the node's superuser</text>
+  <text class="dt" x="30" y="426">The socket and the 0600 file keep other OS users out. They do not keep out the user <tspan class="mono">ytserv</tspan> runs as - the database</text>
+  <text class="dt" x="30" y="440">superuser's - or root, and nothing in the store keeps a value from them. Until the view on the right exists, the four</text>
+  <text class="dt" x="30" y="454">paths are the whole list of ways to plaintext.  <tspan class="stw">ASSERTED</tspan></text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 514" width="720" height="514"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The approval as a signed row: the leader signs, the row is written and armed, and what a change of leader keeps</title>
+  <desc id="de">On the left, an approval on the leader in three numbered steps. The operator runs
+    select yt_approve with the node's uuid on the leader, or the command-line tool's approve
+    command, which shows the uuid, the fingerprint and the expiry, asks, and is refused on a
+    follower. Step 1, highlighted: the leader signs the entry it holds, an HMAC-SHA256 over a
+    length-prefixed transcript of a domain label, a key id, the challenge, the expiry, the
+    uuid and the fingerprint; the key id names the master key version, the key derived by
+    HKDF, or else the leader's own process key; the key never leaves ytserv's memory. Step
+    2: the row is written, and a trigger on the configuration table refuses it from a
+    non-local connection, hands it to the leader, and refuses the write unless the leader
+    checked it against its live entry and armed that entry. Refused, changing nothing, when
+    the node is not the leader, no join is pending, the challenge expired, the value names
+    another fingerprint or challenge, a key id the leader does not hold, a MAC that does not
+    verify, or carries no signature. A bad MAC and a follower are tested in the nightly; the
+    other reasons are shipped. Step 3, highlighted: the node's next ask, within ten seconds,
+    is consumed - the row goes, the age check decides, the fingerprint is recorded; tested
+    in the nightly, admitted within 120 seconds. On the right, a change of leader. With a
+    synced configuration table the rows reach every node in one cluster transaction and the
+    next leader adopts them on its first sweep. A pending entry keeps its challenge and
+    expiry: tested in the nightly. An approval signed under the master key stays armed,
+    because the next leader holds the version and can verify it: shipped, no public test,
+    since the fixture makes no master key. An approval signed under the old leader's
+    process key goes back to pending, is approved again and admitted: tested in the
+    nightly. Without a synced table the rows stay on the leader and go when it stops
+    leading: shipped. A band: the arming is the decision and the row is the record, so a
+    hand-written row admits nothing, tested in the nightly; whoever may write yt_config on
+    the leader may approve, the privilege tested in the nightly. Shipped in 1.19.0, off by
+    default.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .dtb  { font-size: 10px; fill: var(--ink); font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .div  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">AN APPROVAL, ON THE LEADER</text>
+  <text class="hd" x="456" y="24">A CHANGE OF LEADER</text>
+
+  <!-- the operator's act -->
+  <rect class="bx" x="16" y="36" width="424" height="62" rx="5"/>
+  <text class="nm" x="28" y="54"><tspan class="mono">select yt_approve('&lt;uuid&gt;')</tspan> on the leader</text>
+  <text class="dt" x="28" y="69">or the command-line tool's approve command, which shows the uuid,</text>
+  <text class="dt" x="28" y="83">the fingerprint and the expiry, and asks; refused on a follower</text>
+  <path class="arr" d="M60 98 V108" marker-end="url(#aa)"/>
+
+  <!-- 1 the leader signs -->
+  <rect class="hi" x="16" y="110" width="424" height="90" rx="5"/>
+  <text class="nm" x="28" y="128">1  the leader signs the entry it holds</text>
+  <text class="dt" x="28" y="143">an HMAC-SHA256 over a length-prefixed transcript:</text>
+  <text class="dt mono" x="28" y="158">domain label | key id | challenge | expiry | uuid | fingerprint</text>
+  <text class="dt" x="28" y="173">the key id names the master key version, by HKDF - or else the</text>
+  <text class="dt" x="28" y="187">leader's own process key; the key never leaves <tspan class="mono">ytserv</tspan>'s memory</text>
+  <path class="arr" d="M60 200 V210" marker-end="url(#aa)"/>
+
+  <!-- 2 the row is written -->
+  <rect class="bx" x="16" y="212" width="424" height="166" rx="5"/>
+  <text class="nm" x="28" y="230">2  the row is written - and handed back</text>
+  <text class="dt" x="28" y="245">a trigger on the configuration table refuses it from a non-local</text>
+  <text class="dt" x="28" y="259">connection, hands it to the leader, and refuses the write unless</text>
+  <text class="dt" x="28" y="273">the leader checked it against its live entry and armed that entry</text>
+  <line class="div" x1="28" y1="284" x2="428" y2="284"/>
+  <text class="dtb" x="28" y="301">refused, changing nothing, when:</text>
+  <text class="dt" x="28" y="316">not the leader; no join pending; the challenge expired; another</text>
+  <text class="dt" x="28" y="330">fingerprint or challenge; a key id it does not hold; a MAC that</text>
+  <text class="dt" x="28" y="344">does not verify; no signature at all</text>
+  <text class="st" x="28" y="364">TESTED IN THE NIGHTLY: A BAD MAC, A FOLLOWER</text>
+  <text class="stw" x="322" y="364">OTHERS: SHIPPED</text>
+  <path class="arr" d="M60 378 V388" marker-end="url(#aa)"/>
+
+  <!-- 3 consumed -->
+  <rect class="hi" x="16" y="390" width="424" height="56" rx="5"/>
+  <text class="nm" x="28" y="408">3  consumed at the node's next ask, within ten seconds</text>
+  <text class="dt" x="28" y="423">the row goes; the age check decides; the fingerprint is recorded</text>
+  <text class="st" x="28" y="439">TESTED IN THE NIGHTLY: ADMITTED WITHIN 120 S</text>
+
+  <!-- a change of leader -->
+  <rect class="bx" x="456" y="36" width="248" height="76" rx="5"/>
+  <text class="nm" x="468" y="54">with a synced table</text>
+  <text class="dt" x="468" y="69">the rows reach every node in one cluster</text>
+  <text class="dt" x="468" y="83">transaction, and the next leader adopts</text>
+  <text class="dt" x="468" y="97">them on its first sweep of the term</text>
+
+  <rect class="bx" x="456" y="124" width="248" height="62" rx="5"/>
+  <text class="nm" x="468" y="142">a pending entry</text>
+  <text class="dt" x="468" y="157">keeps its challenge and its expiry</text>
+  <text class="st" x="468" y="174">TESTED IN THE NIGHTLY</text>
+
+  <rect class="hi" x="456" y="198" width="248" height="76" rx="5"/>
+  <text class="nm" x="468" y="216">an approval under the master key</text>
+  <text class="dt" x="468" y="231">stays armed: the next leader holds the</text>
+  <text class="dt" x="468" y="245">version and can verify it</text>
+  <text class="stw" x="468" y="262">SHIPPED - NO PUBLIC TEST</text>
+
+  <rect class="bx" x="456" y="286" width="248" height="76" rx="5"/>
+  <text class="nm" x="468" y="304">an approval under a process key</text>
+  <text class="dt" x="468" y="319">the old leader's own: back to pending,</text>
+  <text class="dt" x="468" y="333">approved again, then admitted</text>
+  <text class="st" x="468" y="350">TESTED IN THE NIGHTLY</text>
+
+  <rect class="bx" x="456" y="374" width="248" height="72" rx="5"/>
+  <text class="nm" x="468" y="392">without a synced table</text>
+  <text class="dt" x="468" y="407">the rows stay on the leader and go</text>
+  <text class="dt" x="468" y="421">when it stops leading</text>
+  <text class="stw" x="468" y="437">SHIPPED</text>
+
+  <rect class="band" x="16" y="460" width="688" height="44" rx="4"/>
+  <text class="dt" x="30" y="478">The arming is the decision; the row is the record - a hand-written row admits nothing, <tspan class="st">TESTED IN THE NIGHTLY</tspan>.</text>
+  <text class="dt" x="30" y="492">Whoever may write <tspan class="mono">yt_config</tspan> on the leader may approve, <tspan class="st">TESTED IN THE NIGHTLY</tspan>.   <tspan class="stw">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan></text>
+</svg>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 556" width="720" height="556"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Admission: a node gets the master key only after one comparison</title>
+  <desc id="de">A sequence across three lanes: the joining box, the leader and the operator.
+    The joining box offers its public key and asks to join. The leader records a pending
+    entry - a single-use challenge, an expiry and a SHA256 fingerprint of the offered key -
+    and holds the node out of the quorum, sending it no history. The operator reads the
+    fingerprint on the leader; the joining box prints its own through the command-line tool,
+    out of band; the operator compares the two, the one act a person performs. The operator
+    approves, by SQL on the leader or the tool's approve command. The leader signs the
+    approval with a MAC under a key derived from the master key, a trigger hands the value
+    back, and the leader checks it against its live entry and arms it, or refuses the write.
+    The node is admitted, and the master key is wrapped only for the approved fingerprint.
+    Shipped in 1.19.0, off by default. Below, two panels. What the comparison buys: key
+    substitution in flight and a forged approval, both tested by the public join test in the
+    nightly; a stale approval, tested for the challenge, with the sweep of an expired entry
+    not timed by the test; and no wrap for an unapproved key, shipped with no public test.
+    What it does not buy: an uncompared approval is trust on first use; one operator's
+    approval is enough, with no dual control; and the data plane stays plaintext until
+    peer_tls is required.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .ln   { fill: var(--rest); }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .life { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .oob  { stroke: var(--ink2); stroke-width: 1.25; fill: none; stroke-dasharray: 5 4; }
+    .al   { font-size: 10px; fill: var(--ink2); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--ink2)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="24">ADMISSION IS THE BOUNDARY</text>
+  <text class="st" x="704" y="24" text-anchor="end">SHIPPED IN 1.19.0 - THE GATE IS OFF BY DEFAULT</text>
+
+  <!-- lanes -->
+  <rect class="ln" x="16"  y="36" width="150" height="28" rx="4"/>
+  <rect class="ln" x="260" y="36" width="150" height="28" rx="4"/>
+  <rect class="ln" x="540" y="36" width="150" height="28" rx="4"/>
+  <text class="nm" x="91"  y="54" text-anchor="middle">the joining box</text>
+  <text class="nm" x="335" y="54" text-anchor="middle">the leader</text>
+  <text class="nm" x="615" y="54" text-anchor="middle">the operator</text>
+  <path class="life" d="M91 64 V408 M335 64 V408 M615 64 V408"/>
+
+  <!-- 1 the offer -->
+  <text class="al" x="213" y="80" text-anchor="middle">offers its public key, asks to join</text>
+  <path class="arr" d="M91 88 H331" marker-end="url(#aa)"/>
+
+  <!-- 2 the pending entry -->
+  <rect class="bx" x="236" y="98" width="200" height="66" rx="4"/>
+  <text class="dt" x="246" y="114">a pending entry: a single-use</text>
+  <text class="dt" x="246" y="128">challenge, an expiry, and a <tspan class="mono">SHA256:</tspan></text>
+  <text class="dt" x="246" y="142">fingerprint of the offered key;</text>
+  <text class="dt" x="246" y="156">the node held out, sent no history</text>
+
+  <!-- 3 the operator reads the leader's fingerprint -->
+  <text class="al" x="475" y="178" text-anchor="middle">reads the fingerprint on the leader</text>
+  <path class="arr" d="M335 186 H611" marker-end="url(#aa)"/>
+
+  <!-- 4 the box's own fingerprint, out of band -->
+  <text class="al" x="100" y="204">prints its own fingerprint through</text>
+  <text class="al" x="100" y="216">the command-line tool - out of band</text>
+  <path class="oob" d="M91 226 H611" marker-end="url(#ag)"/>
+
+  <!-- 5 the comparison -->
+  <rect class="hi" x="540" y="236" width="150" height="38" rx="4"/>
+  <text class="nm" x="615" y="252" text-anchor="middle">compares the two</text>
+  <text class="dt" x="615" y="266" text-anchor="middle">the one act of a person</text>
+
+  <!-- 6 the approval -->
+  <text class="al" x="475" y="290" text-anchor="middle">approves: <tspan class="mono">yt_approve('&lt;uuid&gt;')</tspan> on the</text>
+  <text class="al" x="475" y="302" text-anchor="middle">leader, or the tool's approve command</text>
+  <path class="arr" d="M615 310 H339" marker-end="url(#aa)"/>
+
+  <!-- 7 signed, handed back, armed -->
+  <rect class="bx" x="236" y="318" width="200" height="66" rx="4"/>
+  <text class="dt" x="246" y="334">signed: a MAC under a key derived</text>
+  <text class="dt" x="246" y="348">from the master key; a trigger</text>
+  <text class="dt" x="246" y="362">hands it back, checked against</text>
+  <text class="dt" x="246" y="376">the live entry: armed, or refused</text>
+
+  <!-- 8 admitted -->
+  <text class="al" x="140" y="384" text-anchor="middle">admitted; the master key wrapped</text>
+  <text class="al" x="140" y="396" text-anchor="middle">only for the approved fingerprint</text>
+  <path class="arr" d="M335 404 H95" marker-end="url(#aa)"/>
+
+  <!-- what it buys -->
+  <rect class="bx" x="16" y="420" width="420" height="122" rx="6"/>
+  <text class="hd" x="30" y="438">WHAT THE COMPARISON BUYS</text>
+  <text class="note" x="424" y="438" text-anchor="end">the public join test, in the nightly</text>
+  <text class="nm" x="30" y="462">key substitution in flight</text>
+  <text class="st" x="424" y="462" text-anchor="end">TESTED</text>
+  <text class="nm" x="30" y="484">a forged approval</text>
+  <text class="st" x="424" y="484" text-anchor="end">TESTED</text>
+  <text class="nm" x="30" y="506">a stale approval</text>
+  <text class="stp" x="424" y="506" text-anchor="end">TESTED: THE CHALLENGE - THE SWEEP UNTIMED</text>
+  <text class="nm" x="30" y="528">a wrap for an unapproved key</text>
+  <text class="stw" x="424" y="528" text-anchor="end">SHIPPED - NO PUBLIC TEST</text>
+
+  <!-- what it does not buy -->
+  <rect class="bx" x="452" y="420" width="252" height="122" rx="6"/>
+  <text class="hd" x="466" y="438">WHAT IT DOES NOT BUY</text>
+  <text class="dt" x="466" y="460">an approval given without comparing:</text>
+  <text class="dt" x="466" y="472">trust on first use</text>
+  <text class="dt" x="466" y="492">dual control: one operator's</text>
+  <text class="dt" x="466" y="504">approval is enough</text>
+  <text class="dt" x="466" y="524">the data plane: plaintext until</text>
+  <text class="dt" x="466" y="536"><tspan class="mono">peer_tls</tspan> is required</text>
+</svg>

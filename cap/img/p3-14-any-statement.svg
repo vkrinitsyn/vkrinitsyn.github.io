@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Any statement, including one a model writes, goes through the same rewrite</title>
+  <desc id="de">Left, four writers of a statement: a person typing an ad-hoc query in psql, a report tool that builds one, an application's prepared statement, and, drawn dashed and marked design, a language model writing a statement over the cluster's tables on the ClickHouse and DataFusion paths. Every one goes into the same box in the middle, the proxy's rewrite of the parse tree, which does not care who typed the statement: the same rule, the same LABAC predicate for the subject who asked, and the same list of refusal categories; nothing about it assumes a known set of queries. For the model, the design adds that its statement runs as the subject who asked and that its tables are limited to the ones the subject reaches. Right, what the subject may read, and nothing more. A band: a model is one more client of the rewrite, not a new trust boundary; what it can read is what the person could have typed. The rewrite is shipped in ytproxy, its row conditions tested in the proxy's unit tests in the nightly run of 2026-12-04; the model's path is design, described in signon's architecture and not built.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .dsn  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; stroke-dasharray: 5 3; }
+    .ard  { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; }
+    .ahd  { fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  </style>
+
+  <text class="hd" x="16" y="22">ANY STATEMENT, WHOEVER WROTE IT, GOES THROUGH THE SAME REWRITE</text>
+
+  <rect class="cel" x="16" y="34" width="200" height="48" rx="4"/>
+  <text class="rl" x="28" y="53">a person, in psql</text>
+  <text class="dt" x="28" y="69">an ad-hoc query typed by hand</text>
+  <rect class="cel" x="16" y="90" width="200" height="48" rx="4"/>
+  <text class="rl" x="28" y="109">a report tool</text>
+  <text class="dt" x="28" y="125">a query it builds</text>
+  <rect class="cel" x="16" y="146" width="200" height="48" rx="4"/>
+  <text class="rl" x="28" y="165">an application</text>
+  <text class="dt" x="28" y="181">its prepared statement</text>
+  <rect class="dsn" x="16" y="202" width="200" height="64" rx="4"/>
+  <text class="rl" x="28" y="221">a language model</text>
+  <text class="dt" x="28" y="237">a statement over the cluster's</text>
+  <text class="dt" x="28" y="251">tables: ClickHouse, DataFusion</text>
+  <text class="stp" x="150" y="221">DESIGN</text>
+
+  <path class="ar" d="M216 58 L 236 58 L 236 140 L 246 140"/>
+  <path class="ar" d="M216 114 L 236 114"/>
+  <path class="ar" d="M216 170 L 236 170 L 236 140"/>
+  <path class="ah" d="M244 136 L 252 140 L 244 144 Z"/>
+  <path class="ard" d="M216 234 L 236 234 L 236 200 L 246 200"/>
+  <path class="ahd" d="M244 196 L 252 200 L 244 204 Z"/>
+
+  <rect class="hi" x="252" y="34" width="268" height="232" rx="5"/>
+  <text class="tag" x="264" y="52">THE PROXY'S REWRITE OF THE PARSE TREE</text>
+  <text class="dt" x="264" y="68">it does not ask who typed the statement</text>
+  <rect class="cel" x="260" y="78" width="252" height="24" rx="3"/>
+  <text class="rl" x="268" y="94">the same rule, on the same tree</text>
+  <rect class="cel" x="260" y="106" width="252" height="24" rx="3"/>
+  <text class="rl" x="268" y="122">the same LABAC predicate for the subject</text>
+  <rect class="cel" x="260" y="134" width="252" height="24" rx="3"/>
+  <text class="rl" x="268" y="150">the same list of refusal categories</text>
+  <text class="dt" x="264" y="174">no known set of queries is assumed,</text>
+  <text class="dt" x="264" y="188">which is what lets it take an ad-hoc one</text>
+  <rect class="dsn" x="260" y="196" width="252" height="64" rx="3"/>
+  <text class="stp" x="268" y="212">DESIGN - FOR THE MODEL</text>
+  <text class="dt" x="268" y="228">its statement runs as the subject who</text>
+  <text class="dt" x="268" y="242">asked; its tables limited to the ones the</text>
+  <text class="dt" x="268" y="255">subject reaches</text>
+
+  <path class="ar" d="M520 150 L 538 150"/>
+  <path class="ah" d="M536 146 L 544 150 L 536 154 Z"/>
+
+  <rect class="bx" x="544" y="34" width="160" height="232" rx="5"/>
+  <text class="nm" x="556" y="54">What comes back</text>
+  <text class="dt" x="556" y="74">the rows the subject may</text>
+  <text class="dt" x="556" y="88">reach, and nothing more</text>
+  <text class="dt" x="556" y="112">or a refusal, before any</text>
+  <text class="dt" x="556" y="126">node, of a category the</text>
+  <text class="dt" x="556" y="140">rewrite cannot make safe</text>
+  <text class="dt" x="556" y="164">the same answer, whoever</text>
+  <text class="dt" x="556" y="178">wrote the statement</text>
+
+  <rect class="gr" x="16" y="280" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="295">A model is one more client of the rewrite, not a new trust boundary.</text>
+  <text class="dt" x="28" y="309">What it can read is what the person who asked could have typed</text>
+
+  <text class="st" x="16" y="334">TESTED: THE ROW CONDITIONS AND THEIR REFUSALS - THE PROXY'S UNIT TESTS, THE NIGHTLY RUN OF 2026-12-04</text>
+  <text class="stw" x="16" y="348">SHIPPED: THE REWRITE OF ANY STATEMENT - YTPROXY 0.2.0 FOR ROWS, 0.3.x FOR THE ENCRYPTED COLUMN</text>
+  <text class="stp" x="16" y="362">DESIGN: THE MODEL'S STATEMENT RUN AS THE ASKING SUBJECT - SIGNON'S ARCHITECTURE, NOT BUILT</text>
+</svg>

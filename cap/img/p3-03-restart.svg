@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A restart by proof: what a node holds locally, and what a restart settles</title>
+  <desc id="de">On the left, what a node holds, in two halves and memory. Under fs_dir, a
+    directory of its own, mode 0700, owned by ytserv's OS user: node.key, PKCS#8, mode
+    0600, sealed under the app key; the public key as PEM, readable; and a note of the
+    key the leader approved. In its database: its wraps, rows of the configuration
+    table, durable there already; no wrap and no master key anywhere else on disk. In
+    memory only: every live master key version. The two halves are copied by different
+    tools, and a physical copy of the database takes the wraps and not fs_dir. All of it
+    is shipped. On the right, what a restart settles. The versions: the node opens its
+    key, its own wraps and each version's canary and holds again what it held, one node
+    or the whole cluster at once, with no peer, no leader and no quorum; shipped, and
+    the leader restarted holding version 1 by the canary at boot is tested by K10, not
+    in the nightly. Membership, with the join gate on: an approved member does not
+    promote itself; it stays a spare and asks to follow, and the leader re-admits it by
+    possession of its key and the leader's own record of that key; tested in the
+    nightly by section 11 of the public join test. With the store on, the member also
+    proves it holds the current version; shipped, with no public test, since that
+    fixture makes no master key. A member whose key was never approved, a cold-start
+    roster member, comes back by itself; shipped. A band: for secrets the restart door
+    is harmless either way, since a node holds exactly the versions its own key opens
+    from its own rows, which is asserted; the directory under fs_dir is not named,
+    because the two design documents differ.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .band { fill: var(--rest); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16"  y="24">WHAT A NODE HOLDS</text>
+  <text class="hd" x="322" y="24">WHAT A RESTART SETTLES</text>
+
+  <!-- the two halves -->
+  <rect class="bx" x="16" y="36" width="270" height="96" rx="5"/>
+  <text class="nm" x="28" y="54">under <tspan class="mono">fs_dir</tspan>, a directory of its own</text>
+  <text class="dt" x="28" y="69">0700, owned by <tspan class="mono">ytserv</tspan>'s OS user</text>
+  <text class="dt" x="28" y="84"><tspan class="mono">node.key</tspan>: PKCS#8, 0600, under the app key if given</text>
+  <text class="dt" x="28" y="98">the public key as PEM, readable</text>
+  <text class="dt" x="28" y="112">a note of the key the leader approved</text>
+
+  <rect class="bx" x="16" y="144" width="270" height="62" rx="5"/>
+  <text class="nm" x="28" y="162">in its database</text>
+  <text class="dt" x="28" y="177">its wraps, rows of the configuration table,</text>
+  <text class="dt" x="28" y="190">durable there already</text>
+
+  <rect class="hi" x="16" y="218" width="270" height="34" rx="5"/>
+  <text class="nm" x="28" y="239">in memory only: every live version</text>
+
+  <text class="dt" x="16" y="272">No wrap and no master key anywhere else on disk.</text>
+  <text class="dt" x="16" y="286">The two halves are copied by different tools: a physical</text>
+  <text class="dt" x="16" y="300">copy of the database takes the wraps, not <tspan class="mono">fs_dir</tspan>.</text>
+  <text class="stw" x="16" y="316">SHIPPED</text>
+
+  <path class="arr" d="M286 84 H318" marker-end="url(#aa)"/>
+  <path class="arr" d="M286 175 H302 V100 H318" marker-end="url(#aa)"/>
+
+  <!-- the versions -->
+  <rect class="bx" x="322" y="36" width="382" height="110" rx="5"/>
+  <text class="nm" x="334" y="54">the versions: from its own two halves</text>
+  <text class="dt" x="334" y="69">opens <tspan class="mono">node.key</tspan>, its own wraps and each version's canary, and</text>
+  <text class="dt" x="334" y="83">holds again what it held - one node, or the whole cluster at</text>
+  <text class="dt" x="334" y="97">once - with no peer, no leader and no quorum</text>
+  <text class="stw" x="334" y="112">SHIPPED</text>
+  <text class="st" x="334" y="125">TESTED, K10: THE LEADER RESTARTED HOLDS V1 BY ITS CANARY</text>
+  <text class="stw" x="334" y="138">K10 IS NOT IN THE NIGHTLY</text>
+
+  <!-- membership -->
+  <rect class="hi" x="322" y="158" width="382" height="124" rx="5"/>
+  <text class="nm" x="334" y="176">membership: by proof, with the join gate on</text>
+  <text class="dt" x="334" y="191">an approved member does not promote itself: it stays a spare</text>
+  <text class="dt" x="334" y="205">and asks to follow, and the leader re-admits it by possession</text>
+  <text class="dt" x="334" y="219">of its key and the leader's own record of that key - no operator</text>
+  <text class="st" x="334" y="234">TESTED IN THE NIGHTLY: THE JOIN TEST, SECTION 11</text>
+  <text class="dt" x="334" y="252">with the store on, also a proof under the current version</text>
+  <text class="stw" x="334" y="266">SHIPPED - NO PUBLIC TEST: THAT FIXTURE MAKES NO MASTER KEY</text>
+
+  <rect class="bx" x="322" y="294" width="382" height="48" rx="5"/>
+  <text class="nm" x="334" y="312">a member whose key was never approved</text>
+  <text class="dt" x="334" y="327">a cold-start roster member: it comes back by itself</text>
+  <text class="stw" x="600" y="327">SHIPPED</text>
+
+  <rect class="band" x="16" y="356" width="688" height="44" rx="4"/>
+  <text class="dt" x="30" y="374">For secrets the restart door is harmless either way: a node holds exactly the versions its own key opens from its own</text>
+  <text class="dt" x="30" y="388">rows - <tspan class="stw">ASSERTED</tspan>. The directory under <tspan class="mono">fs_dir</tspan> is not named: the two design documents differ.</text>
+</svg>

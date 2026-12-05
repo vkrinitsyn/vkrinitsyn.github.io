@@ -1,0 +1,11 @@
+[package]
+name = "argon-decoy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+argon2 = { version = "=0.5.3", features = ["std"] }
+
+[profile.release]
+debug = false

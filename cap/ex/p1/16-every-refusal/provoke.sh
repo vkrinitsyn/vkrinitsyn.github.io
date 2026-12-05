@@ -1,5 +1,5 @@
 #!/bin/sh
-# 16-every-refusal/provoke.sh - each of the five, on purpose.
+# 16-every-refusal/provoke.sh - each of the four, on purpose.
 #
 # Illustrative: needs a cluster of two or more nodes. Nothing here was run
 # for the book. Hosts come from the environment - no host, key or path from
@@ -9,11 +9,11 @@
 # come from, so a reader can put the two side by side and see their own
 # driver's error path exercised by the real codes instead of by a mock.
 #
-# Four of the five are provoked automatically. The fifth is not, and the
+# Three of the four are provoked automatically. The fourth is not, and the
 # reason is in its block.
 #
-#   40409  two writers meet under sequential consistency
-#   55409  the row changed underneath the write - a stale premise
+#   55409  the row changed underneath the write - a stale premise; two
+#          writers meeting under sequential consistency get it too
 #   40001  the same conflict with the delta setting on, and the lower
 #          subterm case ex/p1/12-lower-subterm-retry covers properly
 #   0A000  a savepoint inside a replicated write - one session, no setup
@@ -64,7 +64,7 @@ select x.name, x.value
 SQL
 
 # --------------------------------------------------------------------------
-# The overlapping pair, which produces 40409 or 55409 depending on the delta
+# The overlapping pair, which produces 55409 or 40001 depending on the delta
 # setting. One function, called twice.
 # --------------------------------------------------------------------------
 collide() {              # collide <delta-setting> <label>
@@ -113,14 +113,15 @@ echo "   argued: the setting changes the refusal and leaves the change"
 echo "   stream untouched, which makes it a promise rather than a mechanism."
 collide on 2
 
-say "4: 40409 - two writers meeting where a merge is not configured"
-echo "   The pair above may already have produced it. If both commits"
-echo "   land and neither raises, sequential consistency is not on for"
-echo "   this table - check the setup block's output, not the timing."
+say "4: two writers meeting where a merge is not configured"
+echo "   The pair above is already this case: under sequential consistency"
+echo "   a conflicting commit is refused 55409, and only a table whose two"
+echo "   writes would merge gets 40001 instead. If both commits land and"
+echo "   neither raises, check the setup block's output, not the timing."
 echo ""
-echo "   The cleanest 40409 is two origins writing simultaneously rather"
-echo "   than one after the other, which is ex/p1/12-subterm-order's shape."
-echo "   Run it with this table's configuration and read its digests."
+echo "   Two origins writing simultaneously rather than one after the"
+echo "   other is ex/p1/12-subterm-order's shape. Run it with this table's"
+echo "   configuration and read its digests."
 
 say "5: 0A000 - one session, no setup, no second node"
 echo "   This one needs nothing. A savepoint around part of a replicated"
@@ -176,7 +177,7 @@ not need the demonstration to be correct.
 == what to compare this output with
 
 classify.py prints the table these codes are routed by. Run both, put them
-side by side, and check your own driver against the five. The two that are
+side by side, and check your own driver against the four. The two that are
 most often wrong in real code are the two that are not retried at all:
 55409, which is a changed premise and belongs to the caller, and 0A000,
 which says the transaction's shape is wrong and will refuse every attempt

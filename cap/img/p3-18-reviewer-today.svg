@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What a reviewer gets today</title>
+  <desc id="de">Pillar 24 calls YT Cluster audit-ready: the source of ytctl, ytserv and the extension open to audit under either licence, the code and not a promise. Left, highlighted, what a reviewer reads today with no agreement, shipped: the extension, yt_cluster, MIT, from the public yt-cluster-lite repository, its DDL including the audit table's; the components around it, MIT and public - ytproxy, signon, etcds, rppd, sge and diff-doc-rs; the test estate, yt-cluster-tests, dual-licensed as the package with public scripts; and the coordinated-disclosure policy and supported versions published by yt-cluster-lite and sge. Right, ytctl and ytserv, dual-licensed, shipped: PolyForm Noncommercial 1.0.0 or a DBinvent commercial licence, with evaluation free and no cap on nodes or features; the licence grants use, not a public source tree. Below it, dashed, their review path, a design under agreement: a private read-only copy per customer with the public repositories pinned by commit, not copied; an open comparison tool, copy against copy; and a rebuild that proves the copy byte for byte, which depends on build work still to do. A band: source-available under agreement is not open source in the OSI's sense; open source is the stated goal. Shipped: the licences, from the licence files, and the disclosure policy and supported versions, from yt-cluster-lite and sge; all three parts of the review path are design.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .old  { fill: var(--rest); stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .tag  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .06em; }
+    .tgw  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .06em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .arw  { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .ahw  { fill: var(--warn); }
+    .band { fill: var(--rest); }
+  </style>
+  <text class="hd" x="16" y="22">AUDIT-READY, BY COMPONENT - WHAT A REVIEWER READS TODAY, AND WHAT IS A PLAN</text>
+  <text class="rl" x="16" y="44">pillar 24: the source of ytctl, ytserv and the extension open to audit, under either licence - the code, not a promise</text>
+  <rect class="hi" x="16" y="56" width="340" height="226" rx="5"/>
+  <text class="tag" x="28" y="74">TODAY, WITH NO AGREEMENT</text>
+  <text class="st" x="250" y="74">SHIPPED</text>
+  <rect class="cel" x="28" y="84" width="316" height="42" rx="3"/>
+  <text class="rl" x="40" y="100">the extension, yt_cluster - MIT</text>
+  <text class="dt" x="40" y="116">from public yt-cluster-lite; its DDL, the audit table's too</text>
+  <rect class="cel" x="28" y="132" width="316" height="42" rx="3"/>
+  <text class="rl" x="40" y="148">the components around it - MIT, public</text>
+  <text class="dt" x="40" y="164">ytproxy, signon, etcds, rppd, sge, diff-doc-rs</text>
+  <rect class="cel" x="28" y="180" width="316" height="42" rx="3"/>
+  <text class="rl" x="40" y="196">the test estate, yt-cluster-tests</text>
+  <text class="dt" x="40" y="212">dual-licensed as the package; its scripts public</text>
+  <rect class="cel" x="28" y="228" width="316" height="42" rx="3"/>
+  <text class="rl" x="40" y="244">coordinated disclosure, supported versions</text>
+  <text class="dt" x="40" y="260">published by yt-cluster-lite and sge</text>
+  <rect class="bx" x="370" y="56" width="334" height="88" rx="5"/>
+  <text class="tag" x="382" y="74">YTCTL AND YTSERV - DUAL-LICENSED</text>
+  <text class="st" x="626" y="74">SHIPPED</text>
+  <text class="dt" x="382" y="92">PolyForm Noncommercial 1.0.0, or a DBinvent commercial</text>
+  <text class="dt" x="382" y="106">licence; evaluation free, no cap on nodes or features</text>
+  <text class="wl" x="382" y="128">the licence grants use, not a public source tree</text>
+  <path class="ar" d="M537 146 L 537 158"/><path class="ah" d="M533 157 L 537 165 L 541 157 Z"/>
+  <rect class="old" x="370" y="168" width="334" height="114" rx="5"/>
+  <text class="tgw" x="382" y="186">THEIR REVIEW PATH - DESIGN, UNDER AGREEMENT</text>
+  <text class="rl" x="382" y="204">a private, read-only copy per customer</text>
+  <text class="dt" x="382" y="218">the public repositories pinned by commit, not copied</text>
+  <text class="rl" x="382" y="236">an open comparison tool, copy against copy</text>
+  <text class="rl" x="382" y="254">a rebuild that proves the copy, byte for byte</text>
+  <text class="dt" x="382" y="268">it depends on build work still to do</text>
+  <rect class="band" x="16" y="292" width="688" height="24" rx="5"/>
+  <text class="rl" x="28" y="308">Source-available under agreement is not open source in the OSI's sense; open source is the stated goal.</text>
+  <text class="st" x="16" y="338">SHIPPED: THE LICENCES, FROM THE LICENCE FILES; DISCLOSURE AND SUPPORTED VERSIONS, FROM YT-CLUSTER-LITE AND SGE</text>
+  <text class="tgw" x="16" y="352">DESIGN: THE COPY PER CUSTOMER, THE COMPARISON TOOL AND THE REBUILD - ALL THREE</text>
+</svg>

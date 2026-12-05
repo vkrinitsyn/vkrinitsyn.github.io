@@ -228,7 +228,7 @@ def main():
     print("  vacuous: chapter 16 says sequential consistency chooses the")
     print("  same set of nodes for a table's writes 'except under nodes=0")
     print("  or none, where there is no set to choose'. What is left of it")
-    print("  there is the refusal - two writers still meet as 40409 - which")
+    print("  there is the refusal - two writers still meet as 55409 - which")
     print("  matters exactly when question 3's 'one source' turns out to be")
     print("  wrong, and is the cheapest insurance in the table.")
     print()

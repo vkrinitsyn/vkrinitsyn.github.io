@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What each handler checks before a provider's word reaches the account rules</title>
+  <desc id="de">Four panels. A social provider's callback, in process: the
+    state is one row under its SHA-256, spent by the read that finds it, and a replay, an
+    old state or another provider's state is refused, shipped; PKCE with S256 where the
+    provider takes it, and for Apple a nonce and a form post instead, tested; three
+    providers never vouch, so their address is no proof, tested. A customer's OIDC
+    connection, in the SSO service: the discovery document's issuer must be the one named,
+    byte for byte, and endpoints must be https or plain http only to loopback, shipped;
+    always PKCE and a nonce, and userinfo's subject must equal the token's, shipped; the
+    id_token's key comes from the provider's key set by kid, only asymmetric algorithms,
+    with issuer, audience, expiry, subject, authorized party and nonce checked, tested;
+    an address only inside a verified domain, asserted. A SAML response, in the SSO
+    service: a configured certificate, KeyInfo ignored; one Assertion read by structure;
+    a DOCTYPE, an encrypted assertion, SHA-1 or another transform refused; success,
+    destination, issuer, a bearer confirmation for this request, audience and expiry
+    required; comments cannot split a signed value; shipped, and its use waits on an
+    external review. A broker's ticket, on a federated site: redeemed with the site's key
+    and the cookie of the browser that started, and another site's or browser's, spent or
+    expired ticket gets one 401, shipped; a domain that must use its connection gets a
+    403 decided from the domain alone, shipped; the return path stays site-relative,
+    tested. All four lead down to a highlighted band: the account rules of Figure 3.08.2.
+    A line: tested means the nightly's run of the crate's unit tests; shipped means in the
+    crate, with any tests of it not run in a run read for this book.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+  </style>
+
+  <!-- A: social callback -->
+  <rect class="bx" x="16" y="16" width="338" height="160" rx="5"/>
+  <text class="nm" x="28" y="35">a social provider's callback</text>
+  <text class="hd" x="342" y="35" text-anchor="end">IN PROCESS</text>
+  <text class="dt" x="28" y="55">state: one row under its SHA-256, spent by the</text>
+  <text class="dt" x="28" y="69">read that finds it; a replay, an old state or</text>
+  <text class="dt" x="28" y="83">another provider's: refused</text>
+  <text class="stw" x="342" y="83" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="28" y="103">PKCE S256 where the provider takes it; Apple:</text>
+  <text class="dt" x="28" y="117">a nonce and a form post instead</text>
+  <text class="st" x="342" y="117" text-anchor="end">TESTED</text>
+  <text class="dt" x="28" y="137">three providers never vouch, and their</text>
+  <text class="dt" x="28" y="151">address is no proof</text>
+  <text class="st" x="342" y="151" text-anchor="end">TESTED</text>
+
+  <!-- B: customer OIDC -->
+  <rect class="bx" x="366" y="16" width="338" height="160" rx="5"/>
+  <text class="nm" x="378" y="35">a customer's OIDC connection</text>
+  <text class="hd" x="692" y="35" text-anchor="end">IN THE SSO SERVICE</text>
+  <text class="dt" x="378" y="55">discovery: the issuer byte for byte as named;</text>
+  <text class="dt" x="378" y="69">endpoints https, or http only to loopback</text>
+  <text class="stw" x="692" y="69" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="378" y="87">always PKCE and a nonce; userinfo's sub must</text>
+  <text class="dt" x="378" y="101">equal the token's</text>
+  <text class="stw" x="692" y="101" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="378" y="119">id_token: key from the JWKS by kid, asymmetric</text>
+  <text class="dt" x="378" y="133">only; iss, aud, exp, sub, azp, the nonce</text>
+  <text class="st" x="692" y="133" text-anchor="end">TESTED</text>
+  <text class="dt" x="378" y="151">an address only inside a verified domain</text>
+  <text class="stp" x="692" y="151" text-anchor="end">ASSERTED</text>
+  <text class="dt" x="378" y="167">(the same id_token verifier serves Apple)</text>
+
+  <!-- C: SAML -->
+  <rect class="bx" x="16" y="188" width="338" height="148" rx="5"/>
+  <text class="nm" x="28" y="207">a SAML response</text>
+  <text class="hd" x="342" y="207" text-anchor="end">IN THE SSO SERVICE</text>
+  <text class="dt" x="28" y="227">a configured certificate; KeyInfo ignored</text>
+  <text class="dt" x="28" y="245">one Assertion, read by structure; a DOCTYPE, an</text>
+  <text class="dt" x="28" y="259">encrypted assertion, SHA-1, another transform: refused</text>
+  <text class="dt" x="28" y="277">success, destination, issuer, a bearer confirmation</text>
+  <text class="dt" x="28" y="291">for this request, the audience, an expiry</text>
+  <text class="dt" x="28" y="309">comments cannot split a signed value</text>
+  <text class="stw" x="28" y="327">SHIPPED</text>
+  <text class="stp" x="342" y="327" text-anchor="end">USE WAITS ON AN EXTERNAL REVIEW</text>
+
+  <!-- D: broker ticket -->
+  <rect class="bx" x="366" y="188" width="338" height="148" rx="5"/>
+  <text class="nm" x="378" y="207">a broker's ticket</text>
+  <text class="hd" x="692" y="207" text-anchor="end">ON A FEDERATED SITE</text>
+  <text class="dt" x="378" y="227">redeemed with the site's key and the cookie of</text>
+  <text class="dt" x="378" y="241">the browser that started; another site's or</text>
+  <text class="dt" x="378" y="255">browser's, spent or expired: one 401</text>
+  <text class="stw" x="692" y="255" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="378" y="275">a domain that must use its connection: 403,</text>
+  <text class="dt" x="378" y="289">decided from the domain alone</text>
+  <text class="stw" x="692" y="289" text-anchor="end">SHIPPED</text>
+  <text class="dt" x="378" y="309">the return path: one slash, site-relative</text>
+  <text class="st" x="692" y="309" text-anchor="end">TESTED</text>
+
+  <!-- into the rules -->
+  <path class="ar" d="M185 336 L 185 346"/>
+  <polygon class="ah" points="185,354 181,346 189,346"/>
+  <path class="ar" d="M535 336 L 535 346"/>
+  <polygon class="ah" points="535,354 531,346 539,346"/>
+  <path class="ar" d="M354 98 L 360 98"/>
+  <path class="ar" d="M366 98 L 360 98"/>
+  <path class="ar" d="M360 98 L 360 346"/>
+  <polygon class="ah" points="360,354 356,346 364,346"/>
+
+  <rect class="hi" x="16" y="354" width="688" height="36" rx="4"/>
+  <text class="nm" x="30" y="377">only then the account rules of Figure 3.08.2: a link, a connect, a vouched address</text>
+
+  <text class="stw" x="16" y="410">TESTED: THE NIGHTLY'S RUN OF THE CRATE'S UNIT TESTS - SHIPPED: IN THE CRATE, ITS TESTS NOT IN A RUN READ</text>
+</svg>

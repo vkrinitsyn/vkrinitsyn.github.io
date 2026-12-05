@@ -58,7 +58,7 @@ to control; the file's header gives the order.
 
 - **`40001` is a success, not a failure.** It means the database detected what
   the application could not and refused rather than guessing. Chapter 16 lists it
-  among the five refusals an application must handle, and chapter 04's bounded
+  among the four refusals an application must handle, and chapter 04's bounded
   retry is what handles it.
 - **The wait in the fourth run.** It is measured in the time the other
   transaction takes, which in a cluster is the write path of chapter 14 - which

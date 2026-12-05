@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 484" width="720" height="484"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">How each credential reaches a PostgreSQL role, in a host and through ytproxy</title>
+  <desc id="de">Two paths. Top, in a program that embeds signon: a client secret goes to
+    the token endpoint, which answers a signed token; the current check verifies the
+    signature and then reads the row, which must be switched on and not rotated or switched
+    since the token was issued, and answers the row's role and groups. An API key is looked
+    up by its hash among enabled rows, with no comparison in code, and reaches the same role
+    and groups. Shipped in signon 1.1.0; what the role then opens is the host's. Bottom, on
+    YT's path: a program signs in to ytproxy as a database user with its PostgreSQL password,
+    and the proxy proves it against its own verifiers, SCRAM-SHA-256 verifiers it makes or a
+    SCRAM verifier or md5 hash from a PgBouncer user list; that check is tested by the
+    proxy's unit tests in the nightly. The user name is the service account of that name.
+    On a timer the proxy reads every enabled account from signon's database with the access
+    lists and keeps each account's reachable ids and groups by name; a change arrives with
+    the next read, and with signon unread for too long every subject's ids are dropped.
+    PostgreSQL then sees the statement limited to what the account may reach, or, in the
+    row-level security mode, a connection entered for the account. Shipped in ytproxy.
+    Dashed, signon's own argon2 check of the account's password: shipped, and not called
+    by the proxy. A band: the proxy proves who the program is and signon's row says what it
+    may reach; the cluster's column-encryption jobs signing in as an account of their own
+    are shipped in signon 1.2.0.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .ds   { fill: none; stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 4 3; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ard  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- in a host -->
+  <text class="hd" x="16" y="22">IN A PROGRAM THAT EMBEDS SIGNON</text>
+
+  <rect class="bx" x="16" y="32" width="150" height="56" rx="5"/>
+  <text class="nm" x="28" y="52">a client secret</text>
+  <text class="dt" x="28" y="68">form fields or HTTP Basic</text>
+
+  <path class="ar" d="M166 58 L 180 58"/>
+  <polygon class="ah" points="186,58 178,54 178,62"/>
+
+  <rect class="bx" x="186" y="32" width="170" height="56" rx="5"/>
+  <text class="nm" x="198" y="52">the token endpoint</text>
+  <text class="dt" x="198" y="68">RFC 6749 4.4: a signed token</text>
+
+  <path class="ar" d="M356 58 L 370 58"/>
+  <polygon class="ah" points="376,58 368,54 368,62"/>
+
+  <rect class="bx" x="376" y="32" width="170" height="56" rx="5"/>
+  <text class="nm" x="388" y="52">the current check</text>
+  <text class="dt" x="388" y="68">the signature, then the row: on,</text>
+  <text class="dt" x="388" y="80">not rotated since</text>
+
+  <rect class="bx" x="16" y="96" width="150" height="52" rx="5"/>
+  <text class="nm" x="28" y="116">an API key</text>
+  <text class="dt" x="28" y="132">the whole key, every use</text>
+
+  <path class="ar" d="M166 122 L 180 122"/>
+  <polygon class="ah" points="186,122 178,118 178,126"/>
+
+  <rect class="bx" x="186" y="96" width="360" height="52" rx="5"/>
+  <text class="nm" x="198" y="116">looked up by its hash among enabled rows</text>
+  <text class="dt" x="198" y="132">the database finds the row or it does not: no comparison in code</text>
+
+  <path class="ar" d="M546 58 L 560 58"/>
+  <polygon class="ah" points="566,58 558,54 558,62"/>
+  <path class="ar" d="M546 122 L 560 122"/>
+  <polygon class="ah" points="566,122 558,118 558,126"/>
+
+  <rect class="hi" x="566" y="32" width="138" height="116" rx="5"/>
+  <text class="nm" x="578" y="52">the row's role</text>
+  <text class="nm" x="578" y="66">and groups</text>
+  <text class="dt" x="578" y="84">read now, not taken</text>
+  <text class="dt" x="578" y="98">from the token</text>
+
+  <text class="stw" x="16" y="166">SHIPPED IN SIGNON 1.1.0 - WHAT THE ROLE THEN OPENS IS THE HOST'S</text>
+
+  <!-- on YT's path -->
+  <text class="hd" x="16" y="196">ON YT'S PATH: THROUGH YTPROXY</text>
+
+  <rect class="bx" x="16" y="206" width="150" height="92" rx="5"/>
+  <text class="nm" x="28" y="226">a PostgreSQL password</text>
+  <text class="dt" x="28" y="242">the program signs in to</text>
+  <text class="dt" x="28" y="256">the proxy as a database</text>
+  <text class="dt" x="28" y="270">user</text>
+
+  <path class="ar" d="M166 252 L 180 252"/>
+  <polygon class="ah" points="186,252 178,248 178,256"/>
+
+  <rect class="hi" x="186" y="206" width="170" height="92" rx="5"/>
+  <text class="nm" x="198" y="226">the proxy's own verifiers</text>
+  <text class="dt" x="198" y="242">SCRAM-SHA-256 it makes, or a</text>
+  <text class="dt" x="198" y="256">SCRAM verifier or md5 hash</text>
+  <text class="dt" x="198" y="270">from a PgBouncer user list</text>
+  <text class="st" x="198" y="288">TESTED - PROXY UNIT TESTS</text>
+
+  <path class="ar" d="M356 252 L 370 252"/>
+  <polygon class="ah" points="376,252 368,248 368,256"/>
+
+  <rect class="bx" x="376" y="206" width="170" height="92" rx="5"/>
+  <text class="nm" x="388" y="226">the user name is</text>
+  <text class="nm" x="388" y="240">the account</text>
+  <text class="dt" x="388" y="256">the signon service account</text>
+  <text class="dt" x="388" y="270">of that name</text>
+  <text class="stw" x="388" y="288">SHIPPED IN YTPROXY</text>
+
+  <path class="ar" d="M546 252 L 560 252"/>
+  <polygon class="ah" points="566,252 558,248 558,256"/>
+
+  <rect class="bx" x="566" y="206" width="138" height="92" rx="5"/>
+  <text class="nm" x="578" y="226">PostgreSQL</text>
+  <text class="dt" x="578" y="242">held to what it may</text>
+  <text class="dt" x="578" y="256">reach; or, in the RLS</text>
+  <text class="dt" x="578" y="270">mode, its connection</text>
+  <text class="dt" x="578" y="284">entered for the account</text>
+
+  <!-- the timer read -->
+  <rect class="bx" x="376" y="318" width="328" height="78" rx="5"/>
+  <text class="nm" x="388" y="336">read on a timer from signon's database</text>
+  <text class="dt" x="388" y="352">every enabled account, with the access lists: each one's</text>
+  <text class="dt" x="388" y="366">reachable ids and groups, kept by name; a change comes</text>
+  <text class="dt" x="388" y="380">with the next read; unread too long, every id is dropped</text>
+  <path class="ar" d="M461 318 L 461 304"/>
+  <polygon class="ah" points="461,298 457,306 465,306"/>
+
+  <!-- the argon2 check nobody calls -->
+  <rect class="ds" x="16" y="318" width="340" height="78" rx="5"/>
+  <text class="nm" x="28" y="336">signon's own argon2 check of the password</text>
+  <text class="dt" x="28" y="352">in the crate, a facility for an embedder; the proxy</text>
+  <text class="dt" x="28" y="366">does not call it, and reads nothing of the service</text>
+  <text class="dt" x="28" y="380">side but the enabled list</text>
+  <path class="ard" d="M110 318 L 110 298"/>
+  <text class="stw" x="344" y="388" text-anchor="end">SHIPPED - NOT ON YT'S PATH</text>
+
+  <rect class="band" x="16" y="412" width="688" height="62" rx="4"/>
+  <text class="nm" x="30" y="430">The proxy proves who the program is; signon's row says what it may reach</text>
+  <text class="dt" x="30" y="448">The one call into the service-account side the proxy makes is the read of the enabled list.  <tspan class="stw">SHIPPED IN YTPROXY</tspan></text>
+  <text class="dt" x="30" y="464">The cluster's column-encryption jobs sign in to the proxy as an account of their own.  <tspan class="stw">SHIPPED - SIGNON 1.2.0</tspan></text>
+</svg>

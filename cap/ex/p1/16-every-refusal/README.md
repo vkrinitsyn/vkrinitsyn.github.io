@@ -1,4 +1,4 @@
-# 16-every-refusal - five SQL states, four actions
+# 16-every-refusal - four SQL states, four actions
 
 **Class: Simulated** - `classify.py` is a self-contained program, no
 database, run on the authoring machine, and the output below is its real
@@ -8,20 +8,20 @@ cluster nodes and a level with sequential consistency on, from the operator
 tool, in `CFG_SC`.
 
 **Chapter:** 1.16, *Consistency as configuration*
-**Supports:** §The refusals, by SQL state - the table of `40409`, `55409`,
-`40001`, `55000` and `0A000` with what to do about each - under chapter 03's
+**Supports:** §The refusals, by SQL state - the table of `55409`, `40001`,
+`55000` and `0A000` with what to do about each - under chapter 03's
 claim 12, that a refusal with a message is a correct outcome and the
 application's job is to route it.
 
 ## What it shows
 
-A table of five error codes is easy to nod at and hard to implement
+A table of four error codes is easy to nod at and hard to implement
 correctly. So `classify.py` writes the chapter's table as code and runs one
 workload through it twice: once through the chapter's table, once through
 what a reader writes after skimming it - *retry on 40xxx, 55xxx and 0A000,
 those are the cluster ones*.
 
-That naive rule gets three of the five right. The two it gets wrong are the
+That naive rule gets two of the four right. The two it gets wrong are the
 two that cost something, and the shape of the result is the finding:
 
 **Both handlers finish four operations, and they are not the same four.** The
@@ -51,9 +51,9 @@ the wrong piece.
 
 `provoke.sh` is the other side: where the codes come from, so a reader can
 exercise their own driver's error path with real refusals instead of a mock.
-Four of the five are provoked automatically - the overlapping pair with
+Three of the four are provoked automatically - the overlapping pair with
 `yt_cluster.delta` off and on, which is ch.14's finding reused, and `0A000` in
-one session with no setup at all. The fifth, `55000`, is **not provoked**: it
+one session with no setup at all. The fourth, `55000`, is **not provoked**: it
 needs a genuine divergence, and the script gives the procedure, says plainly
 what it costs, and declines to run it.
 
@@ -66,7 +66,6 @@ PART 1 - the chapter's table, as code
 ==========================================================================
 
   state   action               attempts  backoff
-  40409   retry                3         5 ms
   55409   re-read and decide   1         0 ms
   40001   retry                3         5 ms
   55000   wait, then retry     2         60000 ms
@@ -77,7 +76,7 @@ PART 1 - the chapter's table, as code
   23514   answer               check violation - the invariant IS the answer
   23P01   answer               exclusion violation - the overlap IS the answer
 
-  Five states, four actions. Only three of the five are retried,
+  Four states, four actions. Only two of the four are retried,
   and the two that are not are the two a reader gets wrong.
 
 ==========================================================================
@@ -210,14 +209,14 @@ export CFG_SC=...                  # a level with sequential consistency on
   a repair is a reading of "re-checked every minute" and not a published
   figure. An application's budgets belong to its service level, which is
   chapter 04.
-- It covers the five states the chapter lists and not every state a cluster
+- It covers the four states the chapter lists and not every state a cluster
   node can raise. A code this classifier has not read falls through to
   *restructure* - do not retry something you have not understood - which is a
   defensible default and is not knowledge.
 
 ## Source
 
-§The refusals, by SQL state is the chapter's own, including all five codes,
+§The refusals, by SQL state is the chapter's own, including all four codes,
 what each means and what to do about it, and the sentence that `55000` is
 re-checked every minute and released when the copies agree. Claim 12 and the
 routing of a changed premise to the user are chapter 03's. The bounded retry

@@ -364,8 +364,10 @@ the local engine inferred.
 A test deploys a two-table directory onto an embedded database and asserts the
 file order, the keyless table unsynced, a locally written row going up with the
 cluster's type ids rather than SQLite's, a second run doing nothing and a
-changed script refused. It needs no server, but it compiles only with the Turso
-feature while the coverage run builds the default ones. Its MySQL twin adds a
+changed script refused. It needs no server and compiles only with the Turso
+feature, which the lite project's coverage and end-to-end workflows switch on
+through the whole workspace; it passed in coverage run `47476676017` of
+2026-12-05. Its MySQL twin adds a
 round trip down again, needs a server, and is ignored unless a URL is given.
 
 *Example: `ex/p2/16-lite-migrate/`.*
@@ -418,9 +420,10 @@ the built `sge-sqlite` and `sge-mysql` against a real SQLite file and a MySQL
 container - `.github/workflows/e2e.yml` with `e2e/run.sh` - is part of `sge`
 2.6.0 and ran on its release push, run `46928947673`; its steps S1 and M1 assert
 that a second run applies nothing again and that a plan after the run names no
-file. On the lite node the migration test needs no server but compiles only with
-the `turso` feature, which none of that project's workflows builds for a test
-run.
+file. On the lite node the migration test needs no server and compiles only
+with the `turso` feature, which that project's coverage and end-to-end workflows
+build through the workspace; it passed in coverage run `47476676017` and e2e run
+`47476676050`, both of 2026-12-05.
 
 Both sample suites carry PostgreSQL-source schemas only, so of the six mapping
 files the four that start from MySQL or SQLite are exercised against the

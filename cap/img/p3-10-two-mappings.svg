@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" width="720" height="444"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Two mappings kept apart: a role onto a key range, and a provider's claims onto a subject</title>
+  <desc id="de">Two panels side by side. Left, the role half: an account's roles, read from the database on every request; a grant of a role on a key space, a key and a range end, with 1 read, 2 write, 3 both; the decision whether the role's grants together cover a range; and its consumer, an etcd server's Auth API, which YT has not adopted, so that consumer is design. With the database down, a TOML file answers as written. Right, the subject half: what an identity provider says of a person - OIDC groups, SAML attributes, SCIM changes; the mapping rules in id order, each reading one claim and giving up to five things; the subject and its version; and its consumers, ytproxy's rewrite and row-level security, reached through a token that carries an account and a version. With the database down there is no subject and no token. Between them a crossed gap: no rule reads the roles an account holds and no rule's output is a role. The two places the vocabularies touch: deleting a role takes its key-range grants, even in a build without the feature; and etcds' approvals read both a subject and roles, chapter 16's and design in YT. A line: shipped in signon 1.1.0, both halves, their crate tests not in a run read; the absence of a bridge is derived.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">TWO MAPPINGS, KEPT APART - THE TITLE'S BRIDGE FROM A ROLE TO AN ATTRIBUTE IS NOT THERE</text>
+  <rect class="bx" x="16" y="34" width="330" height="278" rx="5"/>
+  <text class="nm" x="28" y="54">The role half: a role onto a key range</text>
+  <text class="dt" x="28" y="70">for an etcd server; decided on every request</text>
+  <rect class="bx" x="374" y="34" width="330" height="278" rx="5"/>
+  <text class="nm" x="386" y="54">The subject half: claims onto a subject</text>
+  <text class="dt" x="386" y="70">for rows; decided at each sign-in and SCIM change</text>
+  <rect class="cel" x="28" y="82" width="306" height="40" rx="4"/>
+  <text class="rl" x="38" y="98">an account's roles</text>
+  <text class="dt" x="38" y="112">read from the database on every request</text>
+  <path class="ar" d="M181 122 L 181 131"/>
+  <path class="ah" d="M177 130 L 185 130 L 181 136 Z"/>
+  <rect class="hi" x="28" y="136" width="306" height="40" rx="4"/>
+  <text class="rl" x="38" y="152">a grant: a role, a key space, a key</text>
+  <text class="dt" x="38" y="166">and a range end, with 1 read, 2 write, 3 both</text>
+  <path class="ar" d="M181 176 L 181 185"/>
+  <path class="ah" d="M177 184 L 185 184 L 181 190 Z"/>
+  <rect class="cel" x="28" y="190" width="306" height="40" rx="4"/>
+  <text class="rl" x="38" y="206">the decision on a range</text>
+  <text class="dt" x="38" y="220">do the role's grants, together, cover it?</text>
+  <path class="ar" d="M181 230 L 181 239"/>
+  <path class="ah" d="M177 238 L 185 238 L 181 244 Z"/>
+  <rect class="cel" x="28" y="244" width="306" height="40" rx="4"/>
+  <text class="rl" x="38" y="260">an etcd server's Auth API</text>
+  <rect class="cel" x="386" y="82" width="306" height="40" rx="4"/>
+  <text class="rl" x="396" y="98">what the provider says of a person</text>
+  <text class="dt" x="396" y="112">OIDC groups, SAML attributes, SCIM changes</text>
+  <path class="ar" d="M539 122 L 539 131"/>
+  <path class="ah" d="M535 130 L 543 130 L 539 136 Z"/>
+  <rect class="hi" x="386" y="136" width="306" height="40" rx="4"/>
+  <text class="rl" x="396" y="152">the mapping rules, in id order</text>
+  <text class="dt" x="396" y="166">each reads one claim and gives up to five things</text>
+  <path class="ar" d="M539 176 L 539 185"/>
+  <path class="ah" d="M535 184 L 543 184 L 539 190 Z"/>
+  <rect class="cel" x="386" y="190" width="306" height="40" rx="4"/>
+  <text class="rl" x="396" y="206">the subject and its version</text>
+  <text class="dt" x="396" y="220">groups, labels, ceiling, roles, named levels</text>
+  <path class="ar" d="M539 230 L 539 239"/>
+  <path class="ah" d="M535 238 L 543 238 L 539 244 Z"/>
+  <rect class="cel" x="386" y="244" width="306" height="40" rx="4"/>
+  <text class="rl" x="396" y="260">ytproxy's rewrite, row-level security</text>
+  <text class="dt" x="396" y="274">through a token: an account and a version</text>
+  <text class="stp" x="38" y="274">DESIGN IN YT - THE AUTH API IS NOT ADOPTED</text>
+  <text class="dt" x="28" y="300">the database down: a TOML file answers, as written</text>
+  <text class="dt" x="386" y="300">the database down: no subject, so no token</text>
+  <path class="das" d="M346 150 L 374 150"/>
+  <path class="xx" d="M354 144 L 366 156 M366 144 L 354 156"/>
+  <rect class="bad" x="16" y="326" width="688" height="30" rx="4"/>
+  <text class="wl" x="28" y="345">No bridge: no rule reads the roles an account holds, and no rule's output is a role of the first half</text>
+  <text class="hd" x="16" y="378">WHERE THE TWO VOCABULARIES TOUCH - EXACTLY TWO PLACES</text>
+  <text class="rl" x="16" y="396">1</text><text class="dt" x="30" y="396">deleting a role takes its key-range grants with it, even in a build without the key-range feature</text>
+  <text class="rl" x="16" y="412">2</text><text class="dt" x="30" y="412">etcds' approvals read both a subject and the roles, to decide who may approve - chapter 16's, design in YT</text>
+  <text class="stw" x="16" y="436">SHIPPED IN SIGNON 1.1.0 - BOTH HALVES, THEIR CRATE TESTS NOT IN A RUN READ; THE ABSENCE OF A BRIDGE: DERIVED</text>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A forest more than a chain: what each of the seven roots reaches</title>
+  <desc id="de">On the left, the two roots that reach the cluster's master key. The app key,
+    one per node and given out of band, opens the node's private key, which opens the
+    node's wrap of the master key. The recovery key, optional and kept offline, reaches
+    the master key through one more wrap of each version, and its private half never
+    touches the cluster. The master key, every live version, seals what hangs from it:
+    the values an operator puts, the passwords a bridge or an S3 location names by a
+    setting, the secrets a server function reads through SECRET.get, and the private key
+    of each version of the cluster's CA. On the right, the five roots beside it, with no
+    arrow to the master key: the web UI's key file, signon's environment, the environment
+    and configuration file etcds starts with, the lite node's CA key file and ytproxy's
+    files. Each protects its own values, by file mode and the host's administration. A
+    band says that the sorting is this book's, derived, and that the store is shipped in
+    1.19.0 and off by default.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .arr  { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .al   { font-size: 10px; fill: var(--ink2); }
+    .sep  { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+    .band { fill: var(--rest); }
+    .note { font-size: 10px; fill: var(--ink3); }
+  </style>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="var(--accent)"/></marker>
+  </defs>
+
+  <text class="hd" x="16" y="24">TWO ROOTS REACH THE MASTER KEY</text>
+  <text class="hd" x="432" y="24">FIVE ROOTS BESIDE IT</text>
+
+  <!-- the two roots that reach -->
+  <rect class="hi" x="16" y="38" width="170" height="58" rx="5"/>
+  <text class="nm" x="28" y="57">the app key</text>
+  <text class="dt" x="28" y="73">a key file or a passphrase;</text>
+  <text class="dt" x="28" y="87">a node's own, out of band</text>
+
+  <rect class="hi" x="196" y="38" width="204" height="58" rx="5"/>
+  <text class="nm" x="208" y="57">the recovery key</text>
+  <text class="dt" x="208" y="73">optional, kept offline; its</text>
+  <text class="dt" x="208" y="87">private half never in the cluster</text>
+
+  <path class="arr" d="M70 96 V146" marker-end="url(#aa)"/>
+  <text class="al" x="78" y="114">opens <tspan class="mono">node.key</tspan>,</text>
+  <text class="al" x="78" y="127">which opens</text>
+  <text class="al" x="78" y="140">the node's wrap</text>
+  <path class="arr" d="M270 96 V146" marker-end="url(#aa)"/>
+  <text class="al" x="278" y="120">one more wrap</text>
+  <text class="al" x="278" y="133">of each version</text>
+
+  <!-- the master key -->
+  <rect class="hi" x="16" y="150" width="384" height="52" rx="6"/>
+  <text class="nm" x="30" y="171">the master key, every live version</text>
+  <text class="dt" x="30" y="189">made on the leader; held as wraps, one per approved node</text>
+
+  <path class="arr" d="M208 202 V236" marker-end="url(#aa)"/>
+  <text class="al" x="216" y="223">seals</text>
+
+  <!-- what hangs from it -->
+  <rect class="bx" x="16"  y="240" width="90" height="62" rx="5"/>
+  <rect class="bx" x="114" y="240" width="90" height="62" rx="5"/>
+  <rect class="bx" x="212" y="240" width="90" height="62" rx="5"/>
+  <rect class="bx" x="310" y="240" width="90" height="62" rx="5"/>
+  <text class="dt" x="23"  y="259">values an</text>
+  <text class="dt" x="23"  y="273">operator puts</text>
+  <text class="dt" x="121" y="259">bridge or S3</text>
+  <text class="dt" x="121" y="273">passwords a</text>
+  <text class="dt" x="121" y="287">setting names</text>
+  <text class="dt" x="219" y="259">a function's</text>
+  <text class="dt" x="219" y="273">secrets, via</text>
+  <text class="dt" x="219" y="287"><tspan class="mono">SECRET.get</tspan></text>
+  <text class="dt" x="317" y="259">each version's</text>
+  <text class="dt" x="317" y="273">CA private key</text>
+
+  <line class="sep" x1="416" y1="34" x2="416" y2="306"/>
+
+  <!-- the five beside it -->
+  <rect class="bx" x="432" y="38"  width="272" height="44" rx="5"/>
+  <rect class="bx" x="432" y="88"  width="272" height="44" rx="5"/>
+  <rect class="bx" x="432" y="138" width="272" height="44" rx="5"/>
+  <rect class="bx" x="432" y="188" width="272" height="44" rx="5"/>
+  <rect class="bx" x="432" y="238" width="272" height="44" rx="5"/>
+  <text class="nm" x="444" y="56">the web UI's key file (<tspan class="mono">yui</tspan>)</text>
+  <text class="dt" x="444" y="72">the row it shares with <tspan class="mono">ytctl</tspan>; the UI's sessions</text>
+  <text class="nm" x="444" y="106"><tspan class="mono">signon</tspan>'s environment</text>
+  <text class="dt" x="444" y="122">OAuth client secrets; mail, admin, signing keys</text>
+  <text class="nm" x="444" y="156"><tspan class="mono">etcds</tspan>'s environment and config file</text>
+  <text class="dt" x="444" y="172">its peer token; its bridges' passwords</text>
+  <text class="nm" x="444" y="206">the lite node's CA key file</text>
+  <text class="dt" x="444" y="222">the lite node's certificates</text>
+  <text class="nm" x="444" y="256"><tspan class="mono">ytproxy</tspan>'s own files</text>
+  <text class="dt" x="444" y="272">backend passwords, token-check key, TLS keys</text>
+  <text class="note" x="432" y="298">each protects its own values; the master key none</text>
+
+  <rect class="band" x="16" y="320" width="688" height="58" rx="4"/>
+  <text class="dt" x="30" y="338">A forest more than a chain: two roots reach the master key, five reach none - <tspan class="stw">DERIVED</tspan>, this book's sorting.</text>
+  <text class="dt" x="30" y="353">The five are held by file mode and the host's administration; <tspan class="mono">signon</tspan>'s is chapter 06's, <tspan class="mono">ytproxy</tspan>'s chapter 14's.</text>
+  <text class="dt" x="30" y="368">The store and what hangs from it: <tspan class="st">SHIPPED IN 1.19.0, OFF BY DEFAULT</tspan>, behind <tspan class="mono">skv_secrets</tspan>.</text>
+</svg>

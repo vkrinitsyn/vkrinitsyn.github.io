@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The registry: a declaration kept beside the schema and read back by three consumers</title>
+  <desc id="de">Top left, the schema file, where each table's security declaration is written. An arrow to the database after the first deploy that makes anything of a declaration: the SQL part, installed once with its own version stamp, holding the functions the policies call; and the registry, one row per declared table holding its path as written, its alias, its entity and its levels as a map from name to path. Three consumers below. The loader: reading a live database, Schema Guard takes each table's declaration from the registry and writes it as it is read, the list for a dml path alone and the map with levels, never the mode; so a snapshot, sge's too, carries row access; the reading and writing tested in the crate, sge's snapshot shipped. Later deploys: the registry answers for an alias across files, a defining table's new alias is carried to the tables that reach it, a registry an older Schema Guard left is read as it is, and policies are made again only when the declaration changed; tested against a real PostgreSQL server. The proxy: ytserv keeps a schema map in etcd with each table's structure, primary key, grants and security declaration, and ytproxy reads the covered tables and their join keys from it; shipped in ytproxy 0.2.0; the public fixture puts the map itself and asserts the documents' paths there, with no recorded run. A band: one statement of where a row's values are, with no second copy maintained by hand.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE REGISTRY - THE DECLARATION KEPT BESIDE THE SCHEMA, AND WHO READS IT BACK</text>
+
+  <rect class="bx" x="16" y="34" width="170" height="104" rx="5"/>
+  <text class="nm" x="28" y="54">The schema file</text>
+  <text class="dt" x="28" y="72">each table's security key,</text>
+  <text class="dt" x="28" y="86">written once, by hand</text>
+  <text class="dt" x="28" y="108">the file a deploy</text>
+  <text class="dt" x="28" y="122">already reads</text>
+
+  <path class="ar" d="M186 86 L 198 86"/>
+  <path class="ah" d="M196 82 L 204 86 L 196 90 Z"/>
+
+  <rect class="hi" x="204" y="34" width="500" height="104" rx="5"/>
+  <text class="nm" x="216" y="54">The database, from the first deploy that makes anything</text>
+  <rect class="cel" x="214" y="64" width="232" height="64" rx="4"/>
+  <text class="rl" x="224" y="82">the SQL part, installed once</text>
+  <text class="dt" x="224" y="96">with its own version stamp;</text>
+  <text class="dt" x="224" y="110">the functions the policies call</text>
+  <rect class="cel" x="456" y="64" width="238" height="64" rx="4"/>
+  <text class="rl" x="466" y="82">the registry: a row per declared table</text>
+  <text class="dt" x="466" y="96">its path as written, its alias,</text>
+  <text class="dt" x="466" y="110">its entity, its levels as name to path</text>
+
+  <path class="ar" d="M128 138 L 128 156"/>
+  <path class="ah" d="M124 154 L 132 154 L 128 162 Z"/>
+  <path class="ar" d="M360 138 L 360 156"/>
+  <path class="ah" d="M356 154 L 364 154 L 360 162 Z"/>
+  <path class="ar" d="M592 138 L 592 156"/>
+  <path class="ah" d="M588 154 L 596 154 L 592 162 Z"/>
+
+  <rect class="bx" x="16" y="162" width="224" height="168" rx="5"/>
+  <text class="nm" x="28" y="182">1  The loader</text>
+  <text class="dt" x="28" y="200">reading a live database, Schema</text>
+  <text class="dt" x="28" y="214">Guard takes each declaration</text>
+  <text class="dt" x="28" y="228">from the registry</text>
+  <text class="dt" x="28" y="246">written as it is read: the list for</text>
+  <text class="dt" x="28" y="260">dml alone, the map with levels;</text>
+  <text class="dt" x="28" y="274">the mode never written</text>
+  <text class="dt" x="28" y="292">a snapshot - sge's too - carries it</text>
+  <text class="st" x="28" y="310">TESTED IN THE CRATE</text>
+  <text class="stw" x="28" y="322">SGE'S SNAPSHOT: SHIPPED</text>
+
+  <rect class="bx" x="248" y="162" width="224" height="168" rx="5"/>
+  <text class="nm" x="260" y="182">2  Later deploys</text>
+  <text class="dt" x="260" y="200">the registry answers for an alias</text>
+  <text class="dt" x="260" y="214">across files; a defining table's</text>
+  <text class="dt" x="260" y="228">new alias is carried to the tables</text>
+  <text class="dt" x="260" y="242">that reach it</text>
+  <text class="dt" x="260" y="260">an older Schema Guard's registry</text>
+  <text class="dt" x="260" y="274">is read as it is</text>
+  <text class="dt" x="260" y="292">policies made again only when</text>
+  <text class="dt" x="260" y="306">the declaration changed</text>
+  <text class="st" x="260" y="322">TESTED ON A REAL SERVER</text>
+
+  <rect class="bx" x="480" y="162" width="224" height="168" rx="5"/>
+  <text class="nm" x="492" y="182">3  The proxy</text>
+  <text class="dt" x="492" y="200">ytserv keeps a schema map in</text>
+  <text class="dt" x="492" y="214">etcd: each table's structure,</text>
+  <text class="dt" x="492" y="228">primary key, grants and security</text>
+  <text class="dt" x="492" y="246">ytproxy reads the covered tables</text>
+  <text class="dt" x="492" y="260">and their join keys from it</text>
+  <text class="stw" x="492" y="284">SHIPPED IN YTPROXY 0.2.0</text>
+  <text class="stp" x="492" y="304">THE FIXTURE'S CHECK OF THE MAP:</text>
+  <text class="stp" x="492" y="318">ASSERTED - NO RECORDED RUN</text>
+
+  <rect class="gr" x="16" y="342" width="688" height="30" rx="4"/>
+  <text class="rl" x="28" y="361">One statement of where a row's values are: written in the file, kept in the database, read back, republished</text>
+
+  <text class="stw" x="16" y="390">SHIPPED IN SCHEMA GUARD 2.5.0 AND SGE 2.5.0</text>
+</svg>

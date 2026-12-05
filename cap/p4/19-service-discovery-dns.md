@@ -12,36 +12,385 @@ permalink: /cap/4/19-service-discovery-dns/
 
 # 19. Service discovery: DNS
 
-> **Planned - not written yet (step 2).** The chapter's contract, from the plan:
-> what the cluster expects of the network.
+> Chapter 01 left the service registry as the one of six that did not move,
+> a set of expectations about DNS. This chapter replaces the expectation
+> with the contract: a DNS responder compiled into every `ytserv`, off by
+> default, that serves one private zone from the membership the ping loop
+> already keeps. It covers which names answer and with what, how fresh the
+> answer is, which node the CNAME names, what an operator has to choose
+> before turning it on, and what the cluster still needs some other
+> resolver for. The reader should finish able to point a client at the
+> cluster by name, choose the write node from the answer, and say which
+> part of name resolution is still the network's job.
 
-## Planned sections
+## The sixth service did not move, it moved inside
 
-*To be written. The thesis above is this chapter's contract: it says what the
-reader should be able to do afterwards, and the written chapter has to deliver
-exactly that or the plan entry is wrong and gets corrected rather than quietly
-widened.*
+Chapter 01 closed on a concession: five services moved into the database,
+and service discovery became expectations about DNS, which are still a
+dependency on DNS. What exists is narrower and can be checked line by line.
+Every `ytserv` carries a DNS responder built on the `hickory-server` crate.
+It answers for one private zone, `pgcluster.lan` unless configured
+otherwise, and it builds its records from the peer registry the cluster
+protocol already maintains. There is no second store and no replication
+channel of its own: each node answers from its own copy of the membership.
 
-1. **The sixth service did not move, it moved inside**
-2. **What the responder serves: three record types, one label, and NXDOMAIN
-   for the rest**
-3. **The names: an alias, the cluster UUID in three forms, each node's UUID in
-   three**
-4. **The CNAME is the elected leader, and nothing re-points it by hand**
-5. **The answer is the ping loop's membership, one tick behind**
-6. **A linked cluster's nodes are not this cluster's addresses**
-7. **The address list is sorted on purpose, which is not round-robin**
-8. **The port is the first thing an operator has to decide**
-9. **UDP, TCP, and the answer that stops fitting at about twenty-five nodes**
-10. **What the cluster will not resolve for itself**
-11. **Discovery as a step before connecting: CNAME for writes, addresses plus
-    a probe for reads**
-12. **A DNS row committed at run time used to freeze the node**
-13. **Where the argument fails**
-14. **What follows**
+The responder is in the build by default - `dns` is one of the default
+features of `ytserv` - and it does nothing until the C row `serve_dns` is
+`true`. It is **shipped**: the module is the same in the published 1.21.7
+as in the current source.
 
-*Projected at about 24 K characters across 14 sections - the sources carry the
-chapter.*
+What it serves is clients. Whether that removes the dependency on DNS is
+a separate question, and the answer is no; it moves the dependency to a
+different place, which is the tenth section of this chapter.
+
+## What the responder serves: three record types, one label, and NXDOMAIN for the rest
+
+The contract is short enough to state in full, read off the request
+handler.
+
+| Query | Answer |
+|---|---|
+| `A` for a known name | the IPv4 addresses that name stands for |
+| `AAAA` for a known name | the IPv6 addresses that name stands for |
+| `CNAME` for a cluster name | the leader's name, with its `A` record in ADDITIONAL |
+| `ANY` for a cluster name | the CNAME and every `A` and `AAAA` together |
+| any other type for a known name | NOERROR with no records |
+| a name not known, two labels deep, or the zone itself | NXDOMAIN |
+| a message with no question | REFUSED |
+
+A known name is exactly one label under the zone: `local.pgcluster.lan` is
+one, `x.local.pgcluster.lan` is not, and `pgcluster.lan` alone is not
+either. Only the first question in a message is read. Every positive answer
+carries the authoritative bit and a TTL of 60 seconds, a compile-time
+constant rather than a setting.
+
+The absences matter as much as the table. There is no `SOA`, no `NS`, no
+`SRV`, no `PTR` and no `TXT`; no recursion, no forwarding and no zone
+transfer. Two consequences follow from the missing `SOA`. A parent zone
+cannot delegate to this one in the usual way, because delegation needs the
+child to answer for its own apex. And a negative answer carries no caching
+bound: RFC 2308 §5 takes a negative answer's TTL from the `SOA` and says
+that negative responses without one should not be cached, so a resolver
+that follows it asks again every time.
+
+A name outside the zone is answered NXDOMAIN rather than REFUSED. A client
+that sends this responder a name it does not own learns that the name does
+not exist, which is not the same thing as learning that it asked the wrong
+server.
+
+## The names: an alias, the cluster UUID in three forms, each node's UUID in three
+
+Two kinds of name answer.
+
+**Cluster names** stand for every live node. They are three forms of the
+cluster's UUID, which is the C row `cluster` and the same on every member,
+plus an alias:
+
+- the hyphenated UUID in lower case, `b8fac1a5-7c40-5dc0-a033-6c5aa173661d`;
+- the same 32 hex digits without hyphens;
+- the first 8 hex digits, `b8fac1a5`;
+- `cluster_alias`, `local` by default, kept whole: no short form is made of
+  an alias.
+
+**Node names** stand for one node. Each node's own UUID answers in the same
+three forms with that node's address alone, so `b8fac1a5.pgcluster.lan`
+names a cluster or a node depending on whose UUID it is.
+
+The hyphenated form comes first in each list because it is the one a CNAME
+points at. The forms are generated by one function, and its unit tests,
+`uuid_answers_under_three_forms` and `short_and_empty_names_are_not_uuids`,
+passed in the nightly runs `20261204-050027` and `20261204-133615`.
+
+The cluster's UUID is not invented by a node. Without the C row `cluster`,
+`ytserv` logs an error at start that says, among other things, that DNS
+answers no cluster names. The mechanism is narrower than the message: the
+three UUID forms are missing, and the alias still answers, so
+`local.pgcluster.lan` keeps resolving to every live node on a cluster that
+has no identity configured.
+
+## The CNAME is the elected leader, and nothing re-points it by hand
+
+The address list says which nodes are alive. It cannot say which of them
+takes writes, and that is what the CNAME is for. A `CNAME` query for any
+cluster name answers with the hyphenated UUID label of the leader the
+cluster protocol elected, and puts that leader's `A` record in the
+ADDITIONAL section so a client does not need a second lookup.
+
+The target is computed on every refresh from the elected leader. There is
+no stored CNAME, no second zone and no operation that sets it, so an
+election re-points it and nothing else does. The project's published
+article on this design offers the CNAME for blue/green migration and for
+switching to a disaster-recovery cluster; the code has no mechanism for
+either.
+
+The leader is published only while it is itself among the nodes the
+responder would answer for. A node that has no leader in view - at
+startup, before the first ping tick has run, or during an election -
+answers a `CNAME` query with NOERROR and no record rather than with the
+last leader it knew. A client that gets an empty answer has to wait and
+ask again; it does not get a stale write target from this responder. What
+counts as "in view" is the node's own ping loop, so a node that has not yet
+marked a dead leader off still names it, for as long as the ping loop takes
+to notice.
+
+Two edges. The ADDITIONAL glue is IPv4 only: a leader with an IPv6 address
+gets the CNAME and no glue. And an `ANY` query returns the CNAME together
+with the `A` and `AAAA` records of the same name. RFC 1034 §3.6.2 says that
+if a CNAME is present at a node, no other data should be present. The
+source design says the CNAME goes only to a `CNAME` or `ANY` query and the
+addresses only to an `A` query, which is true for `A`, `AAAA` and `CNAME`
+and not for `ANY`, where both come back in one answer.
+
+## The answer is the ping loop's membership, one tick behind
+
+The records are rebuilt inside the ping round, on the cluster heartbeat,
+`ping_tick_sleep_ms`, 1230 ms by default. The same round that writes the
+peer registry reads it for DNS, so a node that joined, left, changed
+address or won an election is reflected one tick later. The refresh is a
+no-op when nothing moved.
+
+Who is in the answer is decided by each peer's ping state.
+
+| Ping state | Published |
+|---|---|
+| `Good` (a follower or candidate that answers) | yes |
+| `Leader` | yes |
+| `Spare` (in the roster, not yet a follower, outside the quorum) | yes |
+| `Collision` | yes |
+| `Na`, `Paused`, `Down`, `Unconfirmed` | no |
+
+A `Spare` is published. A joining node therefore appears in the address
+list before it counts in any quorum, which is right for discovery - it is a
+live PostgreSQL - and wrong for anyone who reads the list as the set of
+nodes that vote.
+
+Addresses are filtered as well: a loopback or unspecified address
+(`127.0.0.1`, `0.0.0.0`) is never published, because it means nothing to a
+remote client. The node's own address comes from its `host` setting; if
+that is a name, it is resolved once and kept until the setting changes,
+because the lookup blocks and the refresh runs every tick. If the setting
+yields nothing usable, the node takes the local address of the interface
+that would route to a public address, found by connecting a UDP socket
+that sends nothing.
+
+A node always lists itself. Its ping state is not consulted for its own
+entry, so a node that is cut off from the rest keeps answering with its own
+address and with whichever peers its ping loop still holds as live.
+"Every node returns the same answer" is true when every node's membership
+agrees, and during a split each side answers with its own view.
+
+The unit test `a_round_of_a_node_that_serves_dns_refreshes_its_records`
+passed in the two nightly runs named above; it checks that two ping rounds
+of a node with DNS on complete, not what the records contain. No test
+checks freshness end to end, which the second-last section returns to.
+
+## A linked cluster's nodes are not this cluster's addresses
+
+A cluster linked to another (Part 1 chapter 26) holds peers that belong to
+the other cluster: an upper node it signs in to, a lower one that signed in,
+a neighbour. They sit in the same peer registry as members. The refresh
+takes the set of cross-cluster links and leaves every one of them out of
+the answer, so another cluster's nodes are never published under this
+cluster's names, and a link that signed in from below - which this cluster
+holds at `0.0.0.0` - would be filtered as unspecified in any case.
+
+The rppd roster and the etcd peer list use members only on the same rule.
+This is **shipped**: the release notes of 0.18.81 list DNS, rppd and etcd
+among the parts that use the cluster's own members only.
+
+The other side of the rule is a gap: links are never named, so there is no
+way to discover an upper, lower or neighbour cluster through this
+responder. A client that needs the cluster above asks that cluster's nodes.
+
+## The address list is sorted on purpose, which is not round-robin
+
+After filtering, the refresh sorts the addresses. Two nodes with the same
+membership then return not merely the same set but the same list in the
+same order, and any node is interchangeable as the resolver a client asks.
+
+The same sort means the responder never rotates. Both versions of the
+project's article say that standard DNS round-robin gives clients a load
+distribution across the cluster. Any distribution comes from the stub
+resolver or the client, not from this server, which hands every client the
+same list in the same order. A client library that always takes the first
+address of a sorted list sends every connection to the lowest address in
+the cluster.
+
+## The port is the first thing an operator has to decide
+
+Four C rows configure the responder, and they split by scope.
+
+| Row | Default | Scope |
+|---|---|---|
+| `serve_dns` | `false` | per node |
+| `dns_port` | `5353` | per node |
+| `dns_zone` | `pgcluster.lan` | cluster |
+| `cluster_alias` | `local` | cluster |
+
+A per-node row is written as `serve_dns@<node uuid>` for one node, with the
+plain row as the default for the rest; the scope table in the server and
+`combined-config.md` say the same. The `ytctl` console lists all four under
+one DNS capability.
+
+The default port is the first thing to change. UDP 5353 is the multicast
+DNS port (RFC 6762 §2), and the source design says what follows: on a host
+running avahi-daemon or Bonjour, the bind loses the race and the responder
+never starts. Its own choice is 5354. The zone suffix is `.lan` rather
+than `.local` for the same family of reasons - RFC 6762 §3 makes any name
+ending in `.local.` link-local, and the design notes that systemd-resolved
+and Bonjour take queries for it.
+
+A bind that fails is logged as `YT-E1812` for UDP or `YT-E1813` for TCP,
+and the node carries on without DNS. Nothing retries the bind until a DNS
+row changes. The one place an operator sees the state without reading
+logs is the `features` row of `yt_info('E')`, where `dns` is listed while
+the server runs; a DNS server that could not start is not listed.
+
+Why the default is not 53, and how `ytserv` would get the privilege to
+bind a port below 1024, no source says.
+
+## UDP, TCP, and the answer that stops fitting at about twenty-five nodes
+
+Both sockets are bound on the same port. UDP carries the queries a
+database cluster produces in practice; TCP is there because a resolver
+falls back to it when a UDP answer is truncated. RFC 1035 §4.2.1 limits a
+UDP message to 512 bytes without extensions, and the code puts the point
+where a cluster's answer stops fitting at roughly 25 nodes. An idle TCP
+connection is dropped after 5 seconds, and the TCP read buffer is 4 KiB.
+
+The project's published article still says "UDP only". The repository
+copy of the same article and the code agree on both.
+
+Both sockets bind the IPv4 unspecified address. The responder publishes
+`AAAA` records, but a client that can reach a node only over IPv6 cannot
+ask it; no source states what the cluster expects of an IPv6-only or
+dual-stack network.
+
+## What the cluster will not resolve for itself
+
+This is the answer to chapter 01's last paragraph. The responder serves
+clients. The cluster does not use it to find its own members.
+
+A roster row - module `N` - names a peer by host and port. When such a row
+is written at run time, the host is resolved through the operating
+system's resolver as part of applying it, and a host that does not resolve
+fails the write (`YT-E1620` or `YT-E1621`). At startup every roster row is
+resolved the same way. A name that does not resolve then leaves that peer
+out of the peer list with a warning, counts it against the majority as a
+member that does not answer, and adds it when a later pass finds the name
+resolves. The peer is held by the address the name resolved to; the name
+is not looked up again on every ping.
+
+So the roster must carry addresses, or names that some resolver other than
+this responder already answers. The project's own test harness writes
+addresses. A host whose stub resolver sends roster names to a cluster
+node's responder would make the roster depend on the cluster it is meant
+to assemble, and a node's own responder starts only after its roster has
+been read.
+
+The dependency on DNS did not disappear. It moved to bootstrap, where it
+is smaller and earlier, and it is still the network's job.
+
+## Discovery as a step before connecting: CNAME for writes, addresses plus a probe for reads
+
+The pattern the design is for treats a lookup as the first step of
+connecting rather than as a static mapping. The application keeps the
+alias in its configuration and asks the cluster at connect time:
+
+- **for writes**, a `CNAME` query on the alias names the node that takes
+  writes, and the ADDITIONAL record gives its address in the same answer;
+- **for reads**, where any node will do, an `A` query returns every live
+  node, and the client probes them in parallel and takes the fastest. The
+  source design calls this the T3 protocol: discover, probe, select.
+
+Part 1 chapter 01 already used the design's worked example - 2 ms to a
+node in the same zone against 15 ms across one - in its round-trip
+accounting, and it is not restated here.
+
+Everything on the client side of this pattern is **design**: the source
+gives Rust and Python sketches, and the cluster ships no client library
+that does it. Both sketches resolve the alias through the operating
+system (`lookup_host`, `getaddrinfo`), which reaches this responder only if
+the host's stub resolver sends `pgcluster.lan` to a node's DNS port. No
+source says how that is configured.
+
+## A DNS row committed at run time restarts the responder off the lock
+
+Changing `serve_dns`, `dns_port`, `dns_zone` or `cluster_alias`, or
+setting `cluster` for the first time, restarts the responder while the node
+runs. The way it restarts is worth a section because it concerns runtime
+reconfiguration generally.
+
+A configuration row is applied while the node holds its configuration for
+writing. A DNS restart needs to read that same configuration: the refresh
+asks for the cross-cluster link set, and that set is computed from the
+configuration, recomputed whenever a row is applied. Run inline, the
+restart would wait on a lock its own caller holds, and the node would stop
+answering pings. So the restart runs on a task of its own, after the
+change is applied. It holds a separate DNS task lock to the end, so two
+changes in a row restart one after the other rather than over each other,
+and it waits until the old server and its sockets are gone before the new
+one binds the port.
+
+The unit test `a_dns_row_committed_at_run_time_does_not_freeze_the_node`
+commits two `dns_zone` rows in a row on a node with DNS on, requires each
+commit and the link lookup after it to finish within 10 seconds, and
+requires the server to be running again with the second zone. It passed
+in the nightly runs `20261204-050027` and `20261204-133615`.
+
+## Where the argument fails
+
+**No end-to-end test.** The topology test plan lists a `32_dns.sh` -
+records refresh on the ping tick, a leader change is reflected, the
+`dns_port` collision with avahi is avoided by configuration - and no such
+script is among the 75 in that directory. The unit tests cover the label
+forms, the CNAME target's place under the zone, loopback filtering and the
+runtime restart; nothing tests a query against a running cluster. The
+source design reports how fast a stopped node leaves the answer and how
+fast a handover re-points the CNAME, with no test document, node count
+conditions or round-trip time, so this book prints no figure for either.
+
+**The client side is unbuilt and its first step is undocumented.** The
+zone is served on a non-standard port. Nothing says how a host's stub
+resolver is pointed at it, and without an `SOA` the zone cannot be
+delegated from a parent.
+
+**The TTL outlives the refresh.** Records change as often as every 1.23
+seconds and are published with a fixed 60-second TTL. A caching resolver
+between the client and the node may hold a dead node's address or an old
+leader's CNAME for up to a minute. No source addresses it, and the TTL is
+not a setting.
+
+**No access control.** The responder answers any source address. There is
+no ACL, rate limit, response-size cap, TSIG or transport security, and any
+client that reaches the port gets the cluster's full node list and the
+leader's identity. That is a property to place behind the network
+boundary, not one the responder handles.
+
+**The published article is behind the code.** It says UDP only, offers the
+CNAME for manual migration, and gives a line count; the repository copy of
+the article corrects the first two, and neither copy's line count matches
+the module. Both copies also claim improved failure detection latency,
+with no measurement before or after.
+
+**The answer is one node's view.** Freshness is one tick, and agreement
+between nodes is only as good as agreement between their membership
+views. During a split, two nodes can give two different answers, each
+correct for its side.
+
+**The cost is unmeasured.** "No network hop" and "no coordination
+overhead" are asserted by the design; there is no figure for query
+latency, load or memory.
+
+## What follows
+
+Chapter 20 turns from where the nodes are to where the data is: `yt_llm()`
+writes PostgreSQL SQL, ClickHouse SQL or a DataFusion script according to
+where the rows live, and chapter 21 says what one suite of ten questions shows
+of how often it gets that right.
+A name that resolves to every live node says nothing about which of them
+holds the rows a query wants; that is chapter 18's placement decision, and
+the language model of chapter 20 is its consumer.
 
 ## Examples
 
@@ -53,9 +402,31 @@ chapter.*
 
 ## Sources
 
-Planned source material, from [the plan](../PLAN.md) §4 Part 4:
+Public, quotable with attribution:
 
-- `dns.md`, `yt/dns.md`
+- `yt-cluster-tests` (PolyForm Noncommercial): nightly runs
+  `20261204-050027` and `20261204-133615`, suite `unit` (the five
+  `state::dns` tests, `a_round_of_a_node_that_serves_dns_refreshes_its_records`,
+  `a_dns_row_committed_at_run_time_does_not_freeze_the_node`, all `ok`);
+  `suites.tsv` of runs `20261204-175924`, `20261204-133615`,
+  `20261204-080407` and `20261204-050027`; `topology/PLAN.md` Group 7
+  (the planned `32_dns.sh`) and the directory listing of `topology/`;
+  `rmc/results.md` §Smaller findings; release notes 0.18.81 and 1.20.2.
+- The project's published article on the design, `yt/dns.md` on this site.
+
+Internal, read for mechanism and not reproduced: the repository version of
+the same article, the DNS module of `ytserv`, the restart path and the
+roster handling in its state machine, the configuration defaults and scope
+table, the capability list, the error catalogue, and the release notes of
+1.21.7.
+
+External: RFC 1034 §3.6.2 (CNAME and other data), RFC 1035 §4.1.1 and
+§4.2.1 (header bits, the 512-byte UDP limit), RFC 2308 §5 (negative
+caching and the `SOA`), RFC 6762 §2 and §3 (port 5353, `.local.`),
+rfc-editor.org, read 2026-12-05.
+
+Earlier chapters this one refers to: Part 1 chapters 01 and 26; chapters
+01 and 18 of this part.
 
 <!-- nav -->
 *[&larr; 4.18 Data placement: PostgreSQL, ClickHouse, Mongo, S3](18-data-placement-postgresql-clickhouse-mongo-s3.md) &middot; [up: Part 4](00-part.md) &middot; [4.20 LLM as glue &rarr;](20-llm-as-glue.md)*

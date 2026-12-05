@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" width="720" height="408"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The token carries an account and a version; a group change at the provider makes the old token stale</title>
+  <desc id="de">Top left, what a token carries: the account's id as the subject, the subject's version in the custom claim ver, the issue time and the expiry, and the levels it was minted at in lv, only when some were asked. Not in it: groups, labels, roles, or the ids a person may reach. Top right, what the enforcing side does: it reads the stored subject itself; a token is good only while its version is the stored subject's version, and a token of an older subject or of an account with no subject answers nothing. So the version is the revocation: no list of issued tokens and no token id; when the mapping moves a person's access every token the person holds is stale at once, and nothing retires one token alone. Below, a group change at the provider as the public fixture checks it for alice, in five steps: she signs in and gets a token T1 for clearance 2; the provider moves her to clearance 3 and signon is not told, so T1 is still the old access; at her next sign-in the rules remap her, the version moves and T2 is the new access; the proxy re-reads signon's tables on its interval, 2 seconds in the fixture, which waits 5; T1 is refused as of an older subject with nothing read. Both of ytproxy's modes; dave and carol go the same way. A deployment that needs a change sooner shortens the re-read, since the token is stale by version. Lines: shipped in signon 1.1.0, the token and its version check, the crate's tests not in a run read; asserted, the five steps are what the fixture's script checks with no run recorded, the same sequence simulated in a model.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .stp  { font-size: 8.5px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+    .band { fill: var(--rest); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ahg  { fill: var(--ink3); }
+    .arg  { stroke: var(--ink3); stroke-width: 1.25; fill: none; }
+    .cd   { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 9.5px; fill: var(--ink); }
+    .cel  { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .on   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .dot  { fill: var(--accent); }
+    .cut  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
+    .cap  { stroke: var(--warn); stroke-width: 2; fill: none; }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+    .das  { stroke: var(--ink3); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+    .std  { font-size: 8.5px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ln   { stroke: var(--rule); stroke-width: 1; }
+    .bad  { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16" y="22">THE TOKEN IS A POINTER: AN ACCOUNT, A VERSION, THE LEVELS ASKED - AND NOTHING TO TRUST ON ITS OWN</text>
+  <rect class="hi" x="16" y="34" width="232" height="120" rx="5"/>
+  <text class="nm" x="28" y="54">What a token carries</text>
+  <text class="rl" x="28" y="76">the account's id, as the subject</text>
+  <text class="rl" x="28" y="94">the subject's version, as ver</text>
+  <text class="rl" x="28" y="112">the issue time and the expiry</text>
+  <text class="rl" x="28" y="130">the levels asked, as lv</text>
+  <text class="dt" x="28" y="148">lv only when levels were asked</text>
+  <rect class="bad" x="16" y="160" width="232" height="44" rx="5"/>
+  <text class="wl" x="28" y="178">not in it: groups, labels, roles,</text>
+  <text class="wl" x="28" y="194">or the ids a person may reach</text>
+  <path class="ar" d="M248 94 L 263 94"/>
+  <path class="ah" d="M262 90 L 262 98 L 268 94 Z"/>
+  <rect class="bx" x="268" y="34" width="436" height="170" rx="5"/>
+  <text class="nm" x="280" y="54">What the enforcing side does with it</text>
+  <text class="rl" x="280" y="76">it reads the stored subject itself, for the access</text>
+  <text class="dt" x="280" y="93">a token is good only while its version is the stored subject's version</text>
+  <text class="dt" x="280" y="109">a token of an older subject, or of an account with no subject, answers nothing</text>
+  <text class="rl" x="280" y="133">so the version is the revocation</text>
+  <text class="dt" x="280" y="150">there is no list of issued tokens and no token id: when the mapping moves</text>
+  <text class="dt" x="280" y="166">a person's access, every token the person holds is stale at once,</text>
+  <text class="dt" x="280" y="182">and nothing retires one token alone</text>
+  <text class="hd" x="16" y="232">A GROUP CHANGE AT THE PROVIDER, AS THE PUBLIC FIXTURE CHECKS IT FOR ALICE</text>
+  <rect class="cel" x="16" y="244" width="128" height="78" rx="4"/>
+  <text class="rl" x="24" y="261">1  she signs in</text>
+  <text class="dt" x="24" y="277">the subject at its</text>
+  <text class="dt" x="24" y="290">version, a token T1</text>
+  <text class="dt" x="24" y="303">for clearance 2</text>
+  <path class="ar" d="M144 283 L 151 283"/>
+  <path class="ah" d="M150 279 L 150 287 L 156 283 Z"/>
+  <rect class="cel" x="156" y="244" width="128" height="78" rx="4"/>
+  <text class="rl" x="164" y="261">2  at the provider</text>
+  <text class="dt" x="164" y="277">she moves to clearance 3;</text>
+  <text class="dt" x="164" y="290">signon is not told:</text>
+  <text class="dt" x="164" y="303">T1 is the old access</text>
+  <path class="ar" d="M284 283 L 291 283"/>
+  <path class="ah" d="M290 279 L 290 287 L 296 283 Z"/>
+  <rect class="hi" x="296" y="244" width="128" height="78" rx="4"/>
+  <text class="rl" x="304" y="261">3  her next sign-in</text>
+  <text class="dt" x="304" y="277">the rules remap her;</text>
+  <text class="dt" x="304" y="290">the version moves;</text>
+  <text class="dt" x="304" y="303">T2 is the new access</text>
+  <path class="ar" d="M424 283 L 431 283"/>
+  <path class="ah" d="M430 279 L 430 287 L 436 283 Z"/>
+  <rect class="cel" x="436" y="244" width="128" height="78" rx="4"/>
+  <text class="rl" x="444" y="261">4  the proxy re-reads</text>
+  <text class="dt" x="444" y="277">signon's tables on</text>
+  <text class="dt" x="444" y="290">its interval: 2 s in</text>
+  <text class="dt" x="444" y="303">the fixture, waited 5</text>
+  <path class="ar" d="M564 283 L 571 283"/>
+  <path class="ah" d="M570 279 L 570 287 L 576 283 Z"/>
+  <rect class="bad" x="576" y="244" width="128" height="78" rx="4"/>
+  <text class="rl" x="584" y="261">5  T1 is refused</text>
+  <text class="dt" x="584" y="277">as of an older</text>
+  <text class="dt" x="584" y="290">subject, with</text>
+  <text class="dt" x="584" y="303">nothing read</text>
+  <text class="dt" x="16" y="342">in both of ytproxy's modes; dave, who leaves HR, and carol, who leaves every group and gets no subject, go the same way</text>
+  <text class="dt" x="16" y="358">a deployment that needs a change to land sooner shortens the re-read: the token's life does not matter, it is stale by version</text>
+  <text class="stw" x="16" y="382">SHIPPED IN SIGNON 1.1.0 - THE TOKEN AND ITS VERSION CHECK; THE CRATE'S TESTS OF THEM NOT IN A RUN READ</text>
+  <text class="stw" x="16" y="397">ASSERTED - STEPS 1 TO 5 ARE WHAT THE FIXTURE'S SCRIPT CHECKS, WITH NO RUN RECORDED; THE SAME SEQUENCE SIMULATED IN A MODEL</text>
+</svg>

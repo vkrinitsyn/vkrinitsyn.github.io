@@ -87,9 +87,11 @@ spirit as chapter 01's rule that both numbers go together.
 Two programs carry almost all of it, and both are described honestly by their
 own sources.
 
-**`rppd`** is a PostgreSQL extension plus a service. The extension puts a
-trigger on a target table; the trigger notifies the service on insert, update
-or delete; the service runs a Python function. Its configuration is rows in
+**`rppd`** is a PostgreSQL extension plus a service. Standalone, the extension
+puts a trigger on a target table and the trigger notifies the service on
+insert, update or delete; inside YT Cluster the cluster hands the change over
+itself, after the commit (chapter 02). Either way the service runs a Python
+function. Its configuration is rows in
 tables the extension creates - which is the same shape as Part 1's `yt_config`
 and the same operating language, SQL. The function receives the connection as
 `DB`, the topic as `TOPIC`, the table as `TABLE`, the operation as `TRIG`, and
@@ -141,8 +143,8 @@ messages, if a dispatcher's node stops. There is also a narrower leak worth
 knowing before it is met in production: a message forwarded from a producer on
 another node arrives carrying that producer's own key, which has no index, so a
 consumer on the dispatcher's own node deletes nothing when it acknowledges. The
-message is not delivered twice - it simply stays in memory, and that queue is
-never reapable.
+message stays in memory, held for the stream it went to - chapter 07 says what
+follows if that stream closes - and that queue is never reapable.
 
 Two more, for the operator rather than the application author. Without a peer
 token, a client that sets the peer header can pass for a peer. And without an
@@ -184,7 +186,7 @@ This is the table to keep. Everything else in Part 4 is read against it.
 | survives a full cluster stop | yes | **no** - starts empty | **no** | configuration yes, in-flight no |
 | ordering | per statement, per transaction | no revisions; a watch starts from now | ordered, one consumer per message | by arrival at the function |
 | delivery | committed or refused | - | **at least once** | at least once, with the master gap |
-| what happens on a split | refused, with a SQL state, at `half` and `all` | both sides accept and diverge | a leader each side unless fenced | two masters until one write wins |
+| what happens on a split | refused, with a SQL state, at `half` and `all` | the first put each side fails, the unreachable peers turn spare, then both sides accept and diverge | each side can claim its own dispatcher | two masters until one write wins |
 | how it is configured | rows in `yt_config` | the same keys any etcd client uses | keys under `/q/` | rows in `rppd`'s tables |
 
 The second column is not a failure. A cache that loses its contents on a full
@@ -218,8 +220,8 @@ dependency and costs it every language binding it does not have.
 
 The latency argument - a message reaching a Python function with no SQL and no
 database on the way, which is pillar 13 - is the real performance claim of this
-part, and it is deferred to chapter 08 where it can be measured rather than
-asserted.
+part, and it is deferred to chapter 08, which says what of it is measured and
+what is not.
 
 ## Where the argument fails
 

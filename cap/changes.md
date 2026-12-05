@@ -22,6 +22,17 @@ contents as coming.
 |---|---|---|
 | en | 1, 2 | 3, 4, 5 |
 
+## 2026-12-05
+
+- en 1.16 Consistency as configuration
+- en 1.17 Choosing a level per table
+- en 2.16 One schema, several engines
+- en: Part 3, 19 chapters and the part page
+- en: Part 4, 21 chapters
+- ru: Part 3, 19 chapters and the part page
+- ru: Part 4, the part page
+- ru 4.01 Клей переехал в базу данных
+
 ## 2026-12-03
 
 - en: Part 2, 17 chapters and the part page

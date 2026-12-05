@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What a deploy checks and refuses before any DDL runs</title>
+  <desc id="de">Three gates a schema file's declarations pass, left to right, before the DDL is made. One, reading the file: refused are a step that is not a string, a path with no step, a map of paths with no name, a level's name that is not a plain name, an alias or a soft-delete column on a table of levels alone, a mode key written on the table, a level given anywhere but in schemaPath, and a first step in another schema; tested in the crate. Two, linking the file: under the checked rewrite variant only, every step a column of a table of the same file, each hop's table with a one-column primary key, a foreign key the file declares on a hop's column pointing at the next step's table, and one alias for one entity; tested in the crate. Under either mode, an alias that contradicts its entity's, said by the file or by the registry of earlier deploys; tested in the crate and against a real server. Three, at deploy: a level whose column is not a whole number, said by level, table and column before any SQL is made; and under row-level security a path back to its own table, a tree or two tables reading each other, which deploys under the rewrite instead; two tables reading each other and the level's type tested against a real server, the tree found in the crate. Last, the DDL a deploy that passes every check makes: the tables, the SQL part once with its version stamp, the registry rows and the policies, made again only when a declaration changed. A band: a refused schema does not deploy, the error names what is wrong, and most refusals come before any statement runs; every name and step must be a plain name because each goes into DDL. Shipped in Schema Guard 2.5.0.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .rl   { font-size: 10px; font-weight: 650; fill: var(--ink); }
+    .wl   { font-size: 10px; font-weight: 650; fill: var(--warn); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .st   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .stw  { font-size: 8.5px; fill: var(--ink3); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .gr   { fill: var(--rest); stroke: var(--rule); stroke-width: 1; }
+    .xx   { stroke: var(--warn); stroke-width: 1.5; fill: none; }
+  </style>
+
+  <text class="hd" x="16" y="22">WHAT A DEPLOY CHECKS - A SCHEMA THAT CANNOT BE ENFORCED AS WRITTEN DOES NOT DEPLOY</text>
+
+  <rect class="bx" x="16" y="34" width="166" height="290" rx="5"/>
+  <text class="nm" x="28" y="54">1  Reading the file</text>
+  <text class="wl" x="28" y="76">refused</text>
+  <text class="dt" x="28" y="92">a step that is not a string -</text>
+  <text class="dt" x="28" y="106">one fewer is another entity</text>
+  <text class="dt" x="28" y="124">a path with no step; a map</text>
+  <text class="dt" x="28" y="138">of paths with no name</text>
+  <text class="dt" x="28" y="156">a level's name that is not</text>
+  <text class="dt" x="28" y="170">a plain name</text>
+  <text class="dt" x="28" y="188">alias or softDelete on a</text>
+  <text class="dt" x="28" y="202">table of levels alone</text>
+  <text class="dt" x="28" y="220">a mode key on the table;</text>
+  <text class="dt" x="28" y="234">a level outside schemaPath -</text>
+  <text class="dt" x="28" y="248">each by name, not ignored</text>
+  <text class="dt" x="28" y="266">a first step in another</text>
+  <text class="dt" x="28" y="280">schema</text>
+  <text class="st" x="28" y="310">TESTED IN THE CRATE</text>
+
+  <path class="ar" d="M182 179 L 190 179"/>
+  <path class="ah" d="M188 175 L 196 179 L 188 183 Z"/>
+
+  <rect class="bx" x="196" y="34" width="166" height="290" rx="5"/>
+  <text class="nm" x="208" y="54">2  Linking the file</text>
+  <text class="rl" x="208" y="76">the checked rewrite variant</text>
+  <text class="dt" x="208" y="92">every step a column of a table</text>
+  <text class="dt" x="208" y="106">of this same file</text>
+  <text class="dt" x="208" y="124">each hop's table has a</text>
+  <text class="dt" x="208" y="138">one-column primary key</text>
+  <text class="dt" x="208" y="156">a foreign key the file declares</text>
+  <text class="dt" x="208" y="170">points the path's way</text>
+  <text class="dt" x="208" y="188">one alias, one entity</text>
+  <text class="st" x="208" y="204">TESTED IN THE CRATE</text>
+  <text class="rl" x="208" y="228">under either mode</text>
+  <text class="dt" x="208" y="244">an alias against its entity's,</text>
+  <text class="dt" x="208" y="258">said by the file or by the</text>
+  <text class="dt" x="208" y="272">registry of earlier deploys</text>
+  <text class="st" x="208" y="296">TESTED IN THE CRATE AND</text>
+  <text class="st" x="208" y="310">AGAINST A REAL SERVER</text>
+
+  <path class="ar" d="M362 179 L 370 179"/>
+  <path class="ah" d="M368 175 L 376 179 L 368 183 Z"/>
+
+  <rect class="bx" x="376" y="34" width="166" height="290" rx="5"/>
+  <text class="nm" x="388" y="54">3  At deploy</text>
+  <text class="rl" x="388" y="76">a level's last column</text>
+  <text class="dt" x="388" y="92">not a whole number: said by</text>
+  <text class="dt" x="388" y="106">level, table and column,</text>
+  <text class="dt" x="388" y="120">before any SQL is made</text>
+  <text class="rl" x="388" y="142">under row-level security</text>
+  <text class="dt" x="388" y="158">a path back to its own table -</text>
+  <text class="dt" x="388" y="172">a tree, or two tables reading</text>
+  <text class="dt" x="388" y="186">each other: its policy would</text>
+  <text class="dt" x="388" y="200">read its own table and recurse</text>
+  <text class="dt" x="388" y="218">such a schema deploys under</text>
+  <text class="dt" x="388" y="232">the rewrite, which takes it;</text>
+  <text class="dt" x="388" y="246">a level's path checked the same</text>
+  <text class="st" x="388" y="282">TESTED ON A REAL SERVER:</text>
+  <text class="st" x="388" y="296">TWO TABLES, A LEVEL'S TYPE;</text>
+  <text class="st" x="388" y="310">THE TREE FOUND IN THE CRATE</text>
+
+  <path class="ar" d="M542 179 L 550 179"/>
+  <path class="ah" d="M548 175 L 556 179 L 548 183 Z"/>
+
+  <rect class="hi" x="556" y="34" width="148" height="290" rx="5"/>
+  <text class="nm" x="568" y="54">The DDL</text>
+  <text class="dt" x="568" y="76">what a deploy that passes</text>
+  <text class="dt" x="568" y="90">every check makes:</text>
+  <text class="rl" x="568" y="114">the tables</text>
+  <text class="rl" x="568" y="134">the SQL part, once,</text>
+  <text class="dt" x="568" y="148">with its version stamp</text>
+  <text class="rl" x="568" y="172">the registry rows</text>
+  <text class="rl" x="568" y="196">the policies</text>
+  <text class="dt" x="568" y="210">under row-level security,</text>
+  <text class="dt" x="568" y="224">made again only when the</text>
+  <text class="dt" x="568" y="238">declaration changed</text>
+
+  <rect class="gr" x="16" y="336" width="688" height="36" rx="4"/>
+  <text class="rl" x="28" y="351">Refused, a schema does not deploy, and the error names what is wrong; most refusals come before any statement runs.</text>
+  <text class="dt" x="28" y="365">Every name and step must be a plain name, because each goes into DDL.</text>
+
+  <text class="stw" x="16" y="392">SHIPPED IN SCHEMA GUARD 2.5.0; THROUGH SGE, ITS REWRITE MODE LEAVES THE FILE'S CHECKS OUT</text>
+</svg>
