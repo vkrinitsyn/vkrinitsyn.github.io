@@ -22,6 +22,10 @@ contents as coming.
 |---|---|---|
 | en | 1, 2, 3, 4 | 5 |
 
+## 2026-12-06
+
+- ru: Part 4, 20 chapters
+
 ## 2026-12-05
 
 - en 1.16 Consistency as configuration
