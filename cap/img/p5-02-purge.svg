@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Purging a node: three reported steps, then the node dropped from yui only if all three succeeded</title>
+  <desc id="de">A row of three steps for POST /c/purge/{cid}/{node}. One, PostgreSQL
+    directories: the node's own server is asked for PKGLIBDIR and SHAREDIR from pg_config, because
+    the host's pg_config may be another major version's. Two, ytctl --purge over SSH with those
+    directories, with sudo -n unless the SSH user is root; ytctl's step. Three, DROP EXTENSION
+    yt_cluster: every database that allows connections is visited and, where the extension is,
+    DROP EXTENSION IF EXISTS yt_cluster CASCADE runs; yui's own step, because ytctl leaves the
+    databases alone. Then a decision: all three succeeded, and the node is dropped from yui and the
+    row saved; one failed, and the node stays in yui with the steps saying which. The cluster
+    route does this for every node and drops the cluster only when every node went cleanly.
+    Tested by S16 c1, c2 and a1. A warn band: one POST, no preview, no confirmation, not undone.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="16" y="22">POST /C/PURGE/{CID}/{NODE} - EACH STEP REPORTED</text>
+
+  <rect class="bx" x="16" y="34" width="200" height="120" rx="5"/>
+  <text class="fm" x="28" y="52">1  ON THE NODE'S POSTGRESQL</text>
+  <text class="nm" x="28" y="70">PostgreSQL directories</text>
+  <text class="cd mono" x="28" y="88">pg_config: PKGLIBDIR,</text>
+  <text class="cd mono" x="28" y="101">SHAREDIR</text>
+  <text class="dt" x="28" y="120">the server's own: the host's</text>
+  <text class="dt" x="28" y="133">pg_config may be another</text>
+  <text class="dt" x="28" y="146">major version's</text>
+
+  <path class="ag" d="M216 94 H 226"/><polygon class="agh" points="232,94 226,91 226,97"/>
+
+  <rect class="bx" x="232" y="34" width="200" height="120" rx="5"/>
+  <text class="fm" x="244" y="52">2  OVER SSH - YTCTL'S STEP</text>
+  <text class="nm" x="244" y="70">ytctl --purge</text>
+  <text class="cd mono" x="244" y="88">[sudo -n] ytctl --purge</text>
+  <text class="cd mono" x="244" y="101">'&lt;lib&gt;:&lt;share&gt;/extension'</text>
+  <text class="dt" x="244" y="120">the service, its WAL directory,</text>
+  <text class="dt" x="244" y="133">the extension's files; the</text>
+  <text class="dt" x="244" y="146">databases are left alone</text>
+
+  <path class="ag" d="M432 94 H 442"/><polygon class="agh" points="448,94 442,91 442,97"/>
+
+  <rect class="hi" x="448" y="34" width="256" height="120" rx="5"/>
+  <text class="fm" x="460" y="52">3  EVERY DATABASE - YUI'S OWN STEP</text>
+  <text class="nm" x="460" y="70">DROP EXTENSION yt_cluster</text>
+  <text class="cd mono" x="460" y="88">pg_database: datallowconn,</text>
+  <text class="cd mono" x="460" y="101">  NOT datistemplate</text>
+  <text class="cd mono" x="460" y="118">where yt_cluster is in pg_extension:</text>
+  <text class="cd mono" x="460" y="131">DROP EXTENSION IF EXISTS</text>
+  <text class="cd mono" x="460" y="144">  yt_cluster CASCADE</text>
+
+  <!-- outcome -->
+  <path class="ag" d="M360 154 V 174"/>
+  <path class="ag" d="M190 174 H 530"/>
+  <path class="ag" d="M190 174 V 184"/><polygon class="agh" points="190,190 187,184 193,184"/>
+  <path class="ag" d="M530 174 V 184"/><polygon class="agh" points="530,190 527,184 533,184"/>
+
+  <rect class="bx" x="16" y="190" width="340" height="50" rx="5"/>
+  <text class="nm" x="28" y="208">all three succeeded</text>
+  <text class="dt" x="28" y="224">step 4, "Drop the node from yui": the row is saved</text>
+  <text class="ok" x="344" y="234" text-anchor="end">TESTED S16 C1</text>
+
+  <rect class="bx" x="364" y="190" width="340" height="50" rx="5"/>
+  <text class="nm" x="376" y="208">one failed</text>
+  <text class="dt" x="376" y="224">the node stays in yui; the steps say which</text>
+  <text class="fw" x="692" y="234" text-anchor="end">READ FROM THE CODE</text>
+
+  <rect class="wn" x="16" y="252" width="688" height="36" rx="4"/>
+  <text class="nm" x="28" y="268">One POST, no body, no preview, no confirmation, not undone.</text>
+  <text class="dt" x="28" y="281">Root or an Admin listing the cluster (S16 a1). POST /c/purge/{cid} does every node and drops the cluster only if all went cleanly (S16 c2).</text>
+</svg>

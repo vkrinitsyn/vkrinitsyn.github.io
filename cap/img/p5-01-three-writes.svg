@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">yui's writes to a cluster, in three kinds, and the all-nodes routes beside them</title>
+  <desc id="de">Three columns. First, writes through the cluster's own functions: a table's
+    settings written as yt_ct_encode of the JSON on the leader, and a node's pause written as
+    the replicated node_run row through yt_complete, with the node's state read back from
+    yt_info('e'); tested by S14 and S16. Second, a write by yui's own statement: CREATE TRIGGER
+    yt_sync_ the table, after insert or update or delete, for each row, executing
+    yt_synchronize; tested that it is made and dropped, derived that it is the only statement;
+    drawn in the warn colour as the kind the chapter's rule is about. Third, arbitrary SQL: a
+    job on the nodes an operator names, and one statement on one node; SQL handed through and
+    labelled as SQL; tested by S12 and S15. Below, the three routes that act on every node:
+    trigger-all reports each node that refused and answers an error; config-all and wipe-all
+    skip a node they cannot reach, ignore a failed statement and answer true.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sep  { stroke: var(--rule); stroke-width: 1; }
+  </style>
+
+  <text class="hd" x="16"  y="22">1  THROUGH THE CLUSTER'S FUNCTIONS</text>
+  <text class="hd" x="252" y="22">2  BY YUI'S OWN STATEMENT</text>
+  <text class="hd" x="488" y="22">3  ARBITRARY SQL</text>
+
+  <!-- 1 -->
+  <rect class="hi" x="16" y="32" width="220" height="214" rx="5"/>
+  <text class="nm" x="28" y="52">a table's settings</text>
+  <text class="cd mono" x="28" y="70">value = yt_ct_encode($2)</text>
+  <text class="dt" x="28" y="86">module A, on the leader; yui</text>
+  <text class="dt" x="28" y="99">supplies the JSON, the extension</text>
+  <text class="dt" x="28" y="112">encodes it</text>
+  <line class="sep" x1="28" y1="124" x2="224" y2="124"/>
+  <text class="nm" x="28" y="142">a node's pause</text>
+  <text class="cd mono" x="28" y="160">node_run via yt_complete</text>
+  <text class="dt" x="28" y="176">the operator command's path;</text>
+  <text class="dt" x="28" y="189">the node's state read back</text>
+  <text class="dt" x="28" y="202">from yt_info('e'), not assumed</text>
+  <text class="fm" x="224" y="236" text-anchor="end">TESTED S14, S16</text>
+
+  <!-- 2 -->
+  <rect class="wn" x="252" y="32" width="220" height="214" rx="5"/>
+  <text class="nm" x="264" y="52">putting a table under replication</text>
+  <text class="cd mono" x="264" y="70">CREATE TRIGGER "yt_sync_&lt;t&gt;"</text>
+  <text class="cd mono" x="264" y="83">  AFTER INSERT OR UPDATE</text>
+  <text class="cd mono" x="264" y="96">  OR DELETE ON "&lt;s&gt;"."&lt;t&gt;"</text>
+  <text class="cd mono" x="264" y="109">  FOR EACH ROW EXECUTE</text>
+  <text class="cd mono" x="264" y="122">  FUNCTION yt_synchronize()</text>
+  <text class="dt" x="264" y="144">yui's own description of the</text>
+  <text class="dt" x="264" y="157">operation: whatever else the</text>
+  <text class="dt" x="264" y="170">extension's set-up would do,</text>
+  <text class="dt" x="264" y="183">this route does not do</text>
+  <text class="fw" x="460" y="222" text-anchor="end">MADE AND DROPPED: TESTED</text>
+  <text class="fw" x="460" y="236" text-anchor="end">ONLY STATEMENT: DERIVED</text>
+
+  <!-- 3 -->
+  <rect class="bx" x="488" y="32" width="216" height="214" rx="5"/>
+  <text class="nm" x="500" y="52">a job</text>
+  <text class="dt" x="500" y="68">the SQL an operator gives, on</text>
+  <text class="dt" x="500" y="81">the nodes the operator names</text>
+  <line class="sep" x1="500" y1="96" x2="692" y2="96"/>
+  <text class="nm" x="500" y="114">one statement, one node</text>
+  <text class="cd mono" x="500" y="132">/c/exec/{cid}/{node}/sql</text>
+  <text class="dt" x="500" y="154">not operations yui defines:</text>
+  <text class="dt" x="500" y="167">the SQL API handed through,</text>
+  <text class="dt" x="500" y="180">labelled as SQL</text>
+  <text class="fm" x="692" y="236" text-anchor="end">TESTED S12, S15</text>
+
+  <!-- all-nodes routes -->
+  <text class="hd" x="16" y="276">THE ROUTES THAT ACT ON EVERY NODE</text>
+  <rect class="bx" x="16" y="286" width="220" height="90" rx="5"/>
+  <text class="nm mono" x="28" y="306">trigger-all</text>
+  <text class="dt" x="28" y="324">a node not reached, or one that</text>
+  <text class="dt" x="28" y="337">refused, is named; the answer</text>
+  <text class="dt" x="28" y="350">is an error</text>
+  <text class="ok" x="224" y="368" text-anchor="end">TESTED S14 F2</text>
+
+  <rect class="wn" x="252" y="286" width="452" height="90" rx="5"/>
+  <text class="nm mono" x="264" y="306">config-all, wipe-all</text>
+  <text class="dt" x="264" y="324">a node it cannot reach is skipped, a statement that fails is ignored,</text>
+  <text class="dt" x="264" y="337">and the answer is true either way: the route has decided that partial</text>
+  <text class="dt" x="264" y="350">is good enough, and the operator did not</text>
+  <text class="fw" x="692" y="368" text-anchor="end">DERIVED FROM THE CODE; NO TEST TAKES A NODE AWAY</text>
+</svg>

@@ -69,3 +69,16 @@ export NODE1=... NODE2=... NODE3=...
 
 Each script says in its header which of the three it must run on, and none of
 them assumes shell access to the other two unless it says so.
+
+## Part 5: the suites' lab run
+
+Part 5's **Verified** examples quote the end-to-end suites of `yui` itself,
+as one run of them logged its results: `tests/run.sh` on the project's lab
+docker host, 2026-12-06 23:50 to 2026-12-07 00:03 UTC, read from the
+runner's `target/suites/` files. Those suites are the repository's own tests
+and the output is theirs, but they are run by hand, not in CI; the one
+workflow every push runs is the four login tests, quoted in
+`p5/14-what-ci-runs/`. Each README names its run, the tree it was made on
+(`8a808fd` with uncommitted changes, committed as `263e232`), and the
+published commit `f1f521f` its code is quoted from. One of them,
+`p5/08-the-first-no-code-suite/`, is a failing run, and says so.

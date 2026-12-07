@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The Vue application's ten routed pages, the reads behind three of them, and the views no route reaches</title>
+  <desc id="de">Left, seven doors, each a guest or register page: login, register, and the five
+    sso pages - confirm, register, verify, forgot, reset. Middle, the application shell, which
+    needs a session, and its three pages: the clusters list, one cluster's nodes as configured,
+    and the same nodes at runtime. Each page is joined to the reads it calls: GET /c/cfg for the
+    list and the side navigation, GET /c/stat/{cid} for the configured nodes, and GET
+    /c/cfg/{cid} and GET /c/tree/{cid} for the runtime tab. No routed page calls a route that
+    writes to a cluster. Right, in a dashed box: three views in the tree with no route, Monitor,
+    Jobs and Diff, and the no-code module, neither compiled into the server nor routed. The
+    layout is derived from web/src/router.ts and the views' calls at f1f521f, not from a
+    screenshot.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .dash { fill: none; stroke: var(--warn); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">SEVEN DOORS</text>
+  <text class="hd" x="196" y="22">BEHIND A SESSION</text>
+  <text class="hd" x="370" y="22">WHAT EACH READS</text>
+  <text class="hd" x="540" y="22">IN THE TREE, NO ROUTE</text>
+
+  <!-- doors -->
+  <rect class="bx" x="16" y="32" width="160" height="30" rx="4"/>
+  <text class="cd mono" x="26" y="51">/login</text>
+  <text class="fm" x="166" y="51" text-anchor="end">GUEST</text>
+  <rect class="bx" x="16" y="68" width="160" height="30" rx="4"/>
+  <text class="cd mono" x="26" y="87">/register</text>
+  <text class="fm" x="166" y="87" text-anchor="end">FIRST ROOT</text>
+  <rect class="bx" x="16" y="104" width="160" height="138" rx="4"/>
+  <text class="cd mono" x="26" y="123">/sso/confirm</text>
+  <text class="cd mono" x="26" y="141">/sso/register</text>
+  <text class="cd mono" x="26" y="159">/sso/verify</text>
+  <text class="cd mono" x="26" y="177">/sso/forgot</text>
+  <text class="cd mono" x="26" y="195">/sso/reset</text>
+  <text class="dt" x="26" y="217">signon's sign-in pages</text>
+  <text class="fm" x="166" y="233" text-anchor="end">GUEST</text>
+
+  <!-- shell -->
+  <rect class="hi" x="196" y="32" width="160" height="210" rx="5"/>
+  <text class="nm" x="206" y="50">AppShell</text>
+  <text class="dt" x="206" y="64">side navigation, top bar</text>
+  <rect class="bx" x="206" y="76" width="140" height="44" rx="4"/>
+  <text class="cd mono" x="216" y="94">/</text>
+  <text class="dt" x="216" y="110">the clusters list</text>
+  <rect class="bx" x="206" y="128" width="140" height="44" rx="4"/>
+  <text class="cd mono" x="216" y="146">clusters/:cid</text>
+  <text class="dt" x="216" y="162">nodes as configured</text>
+  <rect class="bx" x="206" y="180" width="140" height="44" rx="4"/>
+  <text class="cd mono" x="216" y="198">clusters/:cid/runtime</text>
+  <text class="dt" x="216" y="214">nodes, connected or not</text>
+
+  <!-- reads -->
+  <path class="ag" d="M346 98 H 364"/><polygon class="agh" points="370,98 364,95 364,101"/>
+  <text class="cd mono" x="374" y="102">GET /c/cfg</text>
+  <path class="ag" d="M346 150 H 364"/><polygon class="agh" points="370,150 364,147 364,153"/>
+  <text class="cd mono" x="374" y="154">GET /c/stat/{cid}</text>
+  <path class="ag" d="M346 202 H 364"/><polygon class="agh" points="370,202 364,199 364,205"/>
+  <text class="cd mono" x="374" y="196">GET /c/cfg/{cid}</text>
+  <text class="cd mono" x="374" y="210">GET /c/tree/{cid}</text>
+  <text class="fm" x="374" y="236">READS ONLY</text>
+
+  <!-- not routed -->
+  <rect class="dash" x="540" y="32" width="164" height="210" rx="5"/>
+  <text class="cd mono" x="552" y="56">MonitorView.vue</text>
+  <text class="cd mono" x="552" y="74">JobsView.vue</text>
+  <text class="cd mono" x="552" y="92">DiffView.vue</text>
+  <text class="dt" x="552" y="110">files with no route</text>
+  <text class="cd mono" x="552" y="144">src/nocode, web/src/nocode</text>
+  <text class="dt" x="552" y="162">not compiled into the server,</text>
+  <text class="dt" x="552" y="175">not routed in the application</text>
+  <text class="fw" x="692" y="233" text-anchor="end">NOT ON SCREEN</text>
+
+  <!-- band -->
+  <rect class="band" x="16" y="260" width="688" height="72" rx="4"/>
+  <text class="nm" x="28" y="280">The face, as a person sees it in 0.4.1, is read-only.</text>
+  <text class="dt" x="28" y="296">No routed page calls a route that writes to a cluster; every write is reached over the HTTP API,</text>
+  <text class="dt" x="28" y="309">by the suites or a script. Drawn from web/src/router.ts and the views' calls at f1f521f - a</text>
+  <text class="dt" x="28" y="322">map of the routes, not a picture of the screens. Tested: S9 drives the list, the page and its tab.</text>
+</svg>

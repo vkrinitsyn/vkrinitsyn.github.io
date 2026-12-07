@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One request to a guarded route of a yui started with --sso, from the origin guard to the route's own check</title>
+  <desc id="de">Left to right, the checks a request meets. One, the origin guard around every route
+    while --sso is on: a request that is not GET, HEAD or OPTIONS and carries an Origin header must
+    name an allowed origin, every Origin header it carries, or it is answered 403; a request with no
+    Origin goes on. Two, signon's session cookie, SameSite=Lax, read: no session is 401; yui's own
+    session cookie is no session here. Three, the session read from yui's database on every request
+    and the group computed from the file's rules afresh: an account no rule gives a group is 403 with
+    the reason. Four, the route's own expect: the least group it needs, and for a scoped group the
+    cluster in its list. No proof of possession is asked on this path. Tested: S10 d1 for 401, S10 e1
+    for the origin guard; no signed-in caller in any suite.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .ex   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .exn  { font-size: 10px; font-weight: 700; fill: var(--warn); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .fg   { font-size: 9px; fill: var(--ink2); font-weight: 700; letter-spacing: .08em; }
+    .num  { font-size: 10px; font-weight: 700; fill: var(--onaccent); }
+    .dot  { fill: var(--accent); }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .aw   { stroke: var(--warn); stroke-width: 1.25; fill: none; }
+    .awh  { fill: var(--warn); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16" y="22">A REQUEST TO A GUARDED ROUTE, --SSO ON</text>
+
+  <!-- 1 -->
+  <rect class="bx" x="16" y="34" width="160" height="128" rx="5"/>
+  <circle class="dot" cx="32" cy="52" r="8"/><text class="num" x="32" y="56" text-anchor="middle">1</text>
+  <text class="nm" x="46" y="56">origin guard</text>
+  <text class="dt" x="26" y="76">not GET, HEAD, OPTIONS,</text>
+  <text class="dt" x="26" y="89">and an Origin header:</text>
+  <text class="dt" x="26" y="102">every one must be allowed</text>
+  <text class="dt" x="26" y="120">no Origin: a tool, or the</text>
+  <text class="dt" x="26" y="133">site's own navigation - on</text>
+  <text class="ok" x="164" y="154" text-anchor="end">TESTED S10 E1</text>
+  <path class="ag" d="M176 98 H 186"/><polygon class="agh" points="192,98 186,95 186,101"/>
+
+  <!-- 2 -->
+  <rect class="bx" x="192" y="34" width="160" height="128" rx="5"/>
+  <circle class="dot" cx="208" cy="52" r="8"/><text class="num" x="208" y="56" text-anchor="middle">2</text>
+  <text class="nm" x="222" y="56">signon's cookie</text>
+  <text class="dt" x="202" y="76">SameSite=Lax: another</text>
+  <text class="dt" x="202" y="89">site's POST does not</text>
+  <text class="dt" x="202" y="102">carry it</text>
+  <text class="dt" x="202" y="120">yui's own cookie is no</text>
+  <text class="dt" x="202" y="133">session here</text>
+  <text class="ok" x="340" y="154" text-anchor="end">TESTED S10 D1</text>
+  <path class="ag" d="M352 98 H 362"/><polygon class="agh" points="368,98 362,95 362,101"/>
+
+  <!-- 3 -->
+  <rect class="hi" x="368" y="34" width="160" height="128" rx="5"/>
+  <circle class="dot" cx="384" cy="52" r="8"/><text class="num" x="384" y="56" text-anchor="middle">3</text>
+  <text class="nm" x="398" y="56">session and group</text>
+  <text class="dt" x="378" y="76">the session read from</text>
+  <text class="dt" x="378" y="89">yui's database; the group</text>
+  <text class="dt" x="378" y="102">computed from the rules,</text>
+  <text class="dt" x="378" y="115">every request</text>
+  <text class="dt" x="378" y="133">a database read; unmeasured</text>
+  <text class="fg" x="516" y="154" text-anchor="end">SHIPPED; NO SIGN-IN TESTED</text>
+  <path class="ag" d="M528 98 H 538"/><polygon class="agh" points="544,98 538,95 538,101"/>
+
+  <!-- 4 -->
+  <rect class="bx" x="544" y="34" width="160" height="128" rx="5"/>
+  <circle class="dot" cx="560" cy="52" r="8"/><text class="num" x="560" y="56" text-anchor="middle">4</text>
+  <text class="nm" x="574" y="56">the route's expect</text>
+  <text class="dt" x="554" y="76">the least group it needs;</text>
+  <text class="dt" x="554" y="89">a scoped group's list</text>
+  <text class="dt" x="554" y="102">must hold the cluster</text>
+  <text class="dt" x="554" y="120">then the handler</text>
+
+  <!-- refusals -->
+  <path class="aw" d="M96 162 V 184"/><polygon class="awh" points="96,190 93,184 99,184"/>
+  <rect class="ex" x="56" y="190" width="80" height="24" rx="3"/><text class="exn" x="96" y="206" text-anchor="middle">403</text>
+  <path class="aw" d="M272 162 V 184"/><polygon class="awh" points="272,190 269,184 275,184"/>
+  <rect class="ex" x="232" y="190" width="80" height="24" rx="3"/><text class="exn" x="272" y="206" text-anchor="middle">401</text>
+  <path class="aw" d="M448 162 V 184"/><polygon class="awh" points="448,190 445,184 451,184"/>
+  <rect class="ex" x="378" y="190" width="140" height="24" rx="3"/><text class="exn" x="448" y="206" text-anchor="middle">403 + the reason</text>
+  <path class="aw" d="M624 162 V 184"/><polygon class="awh" points="624,190 621,184 627,184"/>
+  <rect class="ex" x="584" y="190" width="80" height="24" rx="3"/><text class="exn" x="624" y="206" text-anchor="middle">403</text>
+  <text class="dt" x="378" y="230">no domain, no rule, no address</text>
+
+  <rect class="band" x="16" y="246" width="688" height="42" rx="4"/>
+  <text class="nm" x="28" y="264">No proof of possession on this path: the origin guard and SameSite stand in for one.</text>
+  <text class="dt" x="28" y="280">A suspended account or an ended session is out on its next request, because nothing is cached in a token.</text>
+</svg>

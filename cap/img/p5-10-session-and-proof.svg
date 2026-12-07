@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">yui's own session as a sequence: a key made at login, a token in an encrypted cookie, and a proof on every request after it</title>
+  <desc id="de">Two lifelines, the page and yui, and a store of keys in yui's memory. At login the
+    page makes an RSA-2048 key pair with Web Crypto, the private key not extractable and kept in the
+    page's memory, and sends PUT /auth/login with the login, the password and the public key as a
+    JWK, with no proof. yui checks the password with Argon2id, stores the JWK against the login,
+    replacing any earlier one, and answers with Set-Cookie Authentication: a JWT with u, aud ytui,
+    sub and exp one hour, signed HS256 with a purpose key, inside a private cookie encrypted with a
+    second purpose key, HttpOnly, Secure, SameSite=Strict, kept a week. On every later request the
+    page signs a proof with header alg RS256, typ dpop+jwt and the JWK, and claims htm, htu without
+    the query, iat and jti, and sends it as the DPoP header with the cookie. yui opens the cookie,
+    verifies the token, reads the group from its configuration row, and checks the proof with the
+    stored JWK: htm, htu against the path and query as sent, iat within 30 seconds, jti unseen within
+    60 seconds. Any failure is 401 and the page's session ends. A warn note marks the query: the page
+    signs without it and the server compares with it. Logout drops the key; a restart forgets all
+    keys; a reload loses the private key.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .life { stroke: var(--rule); stroke-width: 2; stroke-dasharray: 4 4; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ag   { stroke: var(--ink2); stroke-width: 1.5; fill: none; }
+    .agh  { fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="16"  y="22">THE PAGE</text>
+  <text class="hd" x="486" y="22">YUI</text>
+  <line class="life" x1="110" y1="30" x2="110" y2="350"/>
+  <line class="life" x1="560" y1="30" x2="560" y2="350"/>
+
+  <!-- login -->
+  <text class="fm" x="16" y="44">AT LOGIN</text>
+  <rect class="bx" x="16" y="52" width="190" height="50" rx="5"/>
+  <text class="nm" x="26" y="69">key pair, Web Crypto</text>
+  <text class="dt" x="26" y="84">RSA-2048, PKCS#1 v1.5, SHA-256;</text>
+  <text class="dt" x="26" y="96">private: not extractable, in memory</text>
+
+  <path class="ar" d="M206 122 H 478"/><polygon class="ah" points="486,122 478,118 478,126"/>
+  <text class="cd mono" x="216" y="116">PUT /auth/login  {login, new_pwd, dpop_key: JWK}</text>
+  <text class="dt" x="216" y="136">no proof on the login or register request</text>
+
+  <rect class="hi" x="486" y="52" width="218" height="104" rx="5"/>
+  <text class="dt" x="496" y="69">Argon2id password check</text>
+  <text class="nm" x="496" y="86">JWK stored against the login</text>
+  <text class="dt" x="496" y="100">in memory; replaces an earlier one</text>
+  <text class="cd mono" x="496" y="118">JWT {u, aud: ytui, sub, exp 1 h}</text>
+  <text class="dt" x="496" y="131">HS256, a purpose key of the key file</text>
+  <text class="dt" x="496" y="146">inside a private, encrypted cookie</text>
+
+  <path class="ag" d="M486 172 H 214"/><polygon class="agh" points="206,172 214,168 214,176"/>
+  <text class="cd mono" x="216" y="166">Set-Cookie: Authentication=&lt;ciphertext&gt;</text>
+  <text class="dt" x="216" y="186">HttpOnly, Secure, SameSite=Strict, Path=/, a week</text>
+
+  <!-- every request -->
+  <text class="fm" x="16" y="214">EVERY LATER REQUEST</text>
+  <rect class="bx" x="16" y="222" width="190" height="88" rx="5"/>
+  <text class="nm" x="26" y="239">a proof, signed</text>
+  <text class="cd mono" x="26" y="255">{alg RS256, typ dpop+jwt,</text>
+  <text class="cd mono" x="26" y="268"> jwk}</text>
+  <text class="cd mono" x="26" y="284">{htm, htu without ?query,</text>
+  <text class="cd mono" x="26" y="297"> iat, jti: a UUID}</text>
+
+  <path class="ar" d="M206 262 H 478"/><polygon class="ah" points="486,262 478,258 478,266"/>
+  <text class="cd mono" x="216" y="256">Cookie: Authentication=...  DPoP: &lt;proof&gt;</text>
+
+  <rect class="hi" x="486" y="222" width="218" height="124" rx="5"/>
+  <text class="dt" x="496" y="239">the cookie opened, the JWT verified;</text>
+  <text class="dt" x="496" y="252">the group read from the row, not sub</text>
+  <text class="nm" x="496" y="270">the proof, with the stored JWK:</text>
+  <text class="cd" x="496" y="286">1 signature   2 htm</text>
+  <text class="cd" x="496" y="300">3 htu = path and query as sent</text>
+  <text class="cd" x="496" y="314">4 iat within 30 s   5 jti unseen, 60 s</text>
+  <text class="fw" x="692" y="336" text-anchor="end">ANY FAILURE: 401, SESSION ENDS</text>
+
+  <rect class="wn" x="216" y="280" width="258" height="40" rx="5"/>
+  <text class="fw" x="226" y="296">THE QUERY</text>
+  <text class="dt" x="226" y="311">signed without it, compared with it</text>
+
+  <!-- ends -->
+  <rect class="bx" x="16" y="358" width="688" height="56" rx="5"/>
+  <text class="nm" x="28" y="376">Where the key ends</text>
+  <text class="dt" x="28" y="392">logout drops it; a restart of yui forgets every key; a reload loses the private key; a second sign-in</text>
+  <text class="dt" x="28" y="405">of the same login replaces it and breaks the first session. With --sso none of this path is reached.</text>
+</svg>

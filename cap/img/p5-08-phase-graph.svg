@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The no-code plan as a dependency graph, with the four milestones and what the tree holds of each phase</title>
+  <desc id="de">Phases as boxes with arrows from what each depends on. P0, the decisions, partly
+    taken by the code. P1, the tables, types, validation, metadata and generated forms: the form
+    half in the tree, the OpenFlow types not written. P2, forms in yui: access, the runner, cells,
+    the API and every page in the tree; the signon caller not wired and the texts not translated.
+    P1 and P2 make milestone 1, forms, which needs nothing from another repository. P4, the etcd
+    server's authentication adopted in YT, outside yui and depending on nothing in this plan. P5,
+    the flow executor in rppd, outside yui and not started, depending on P1 and P2's runner;
+    milestone 2. P6, approval steps, depending on P4 and P5; milestone 3 with P4. P7, the flow
+    pages, depending on P5 and P6; P8, BPMN, depending on P6 and P7; milestone 4. Nothing of P6
+    to P8 is in the tree. Fill shows the state: in the tree partly, outside yui, nothing; the word
+    is written in each box as well. Below: what stands between the tree and milestone 1 - declare
+    the module, add its mount, route the pages, wire the signon caller, translate the texts - and
+    the suites S7a to S7e, of which S7a is written and failed 11 of 13.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .tree { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .out  { fill: var(--panel); stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 2 2; }
+    .none { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .ms   { fill: none; stroke: var(--rule); stroke-width: 6; stroke-linejoin: round; opacity: .9; }
+    .nm   { font-size: 11.5px; font-weight: 700; }
+    .dt   { font-size: 9.5px; fill: var(--ink2); }
+    .st   { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; fill: var(--accent); }
+    .sg   { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .mlab { font-size: 9px; font-weight: 700; fill: var(--ink2); letter-spacing: .06em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+  </style>
+
+  <!-- milestone outlines -->
+  <rect class="ms" x="10" y="30" width="318" height="96" rx="10"/>
+  <text class="mlab" x="20" y="24">MILESTONE 1 - FORMS - NEEDS NO OTHER REPOSITORY</text>
+  <rect class="ms" x="356" y="30" width="150" height="70" rx="10"/>
+  <text class="mlab" x="364" y="24">MILESTONE 2</text>
+  <rect class="ms" x="10" y="150" width="496" height="74" rx="10"/>
+  <text class="mlab" x="20" y="144">MILESTONE 3 - APPROVALS</text>
+  <rect class="ms" x="530" y="150" width="182" height="146" rx="10"/>
+  <text class="mlab" x="538" y="144">MILESTONE 4</text>
+
+  <!-- P0 -->
+  <rect class="tree" x="530" y="38" width="110" height="54" rx="5"/>
+  <text class="nm" x="540" y="56">P0</text>
+  <text class="dt" x="540" y="70">decisions</text>
+  <text class="st" x="540" y="84">PARTLY; BEFORE P1</text>
+
+  <!-- P1 -->
+  <rect class="tree" x="20" y="40" width="140" height="78" rx="5"/>
+  <text class="nm" x="30" y="58">P1</text>
+  <text class="dt" x="30" y="72">tables, validation,</text>
+  <text class="dt" x="30" y="84">metadata, generated forms</text>
+  <text class="st" x="30" y="100">FORM HALF IN THE TREE</text>
+  <text class="sg" x="30" y="112">OPENFLOW TYPES: NONE</text>
+
+  <!-- P2 -->
+  <rect class="tree" x="180" y="40" width="140" height="78" rx="5"/>
+  <text class="nm" x="190" y="58">P2</text>
+  <text class="dt" x="190" y="72">forms in yui: access,</text>
+  <text class="dt" x="190" y="84">runner, cells, pages</text>
+  <text class="st" x="190" y="100">IN THE TREE</text>
+  <text class="sg" x="190" y="112">NOT COMPILED, NOT ROUTED</text>
+
+  <!-- P5 -->
+  <rect class="out" x="366" y="40" width="130" height="52" rx="5"/>
+  <text class="nm" x="376" y="58">P5</text>
+  <text class="dt" x="376" y="72">executor, rppd</text>
+  <text class="sg" x="376" y="85">OUTSIDE YUI; NOT STARTED</text>
+
+  <!-- P4 -->
+  <rect class="out" x="20" y="160" width="150" height="54" rx="5"/>
+  <text class="nm" x="30" y="178">P4</text>
+  <text class="dt" x="30" y="192">etcd authentication in YT</text>
+  <text class="sg" x="30" y="205">OUTSIDE YUI</text>
+
+  <!-- P6 -->
+  <rect class="none" x="346" y="160" width="150" height="54" rx="5"/>
+  <text class="nm" x="356" y="178">P6</text>
+  <text class="dt" x="356" y="192">approval steps, sign-offs</text>
+  <text class="sg" x="356" y="205">NOTHING</text>
+
+  <!-- P7, P8 -->
+  <rect class="none" x="540" y="160" width="162" height="54" rx="5"/>
+  <text class="nm" x="550" y="178">P7</text>
+  <text class="dt" x="550" y="192">editor, run view, inbox</text>
+  <text class="sg" x="550" y="205">NOTHING</text>
+  <rect class="none" x="540" y="232" width="162" height="54" rx="5"/>
+  <text class="nm" x="550" y="250">P8</text>
+  <text class="dt" x="550" y="264">BPMN in and out</text>
+  <text class="sg" x="550" y="277">NOTHING</text>
+
+  <!-- arrows -->
+  <path class="ag" d="M160 79 H 174"/><polygon class="agh" points="180,79 174,76 174,82"/>
+  <path class="ag" d="M320 66 H 360"/><polygon class="agh" points="366,66 360,63 360,69"/>
+  <path class="ag" d="M170 187 H 340"/><polygon class="agh" points="346,187 340,184 340,190"/>
+  <path class="ag" d="M431 92 V 154"/><polygon class="agh" points="431,160 428,154 434,154"/>
+  <path class="ag" d="M496 187 H 534"/><polygon class="agh" points="540,187 534,184 534,190"/>
+  <path class="ag" d="M496 76 H 522 V 170 H 534" /><polygon class="agh" points="540,170 534,167 534,173"/>
+  <path class="ag" d="M621 214 V 226"/><polygon class="agh" points="621,232 618,226 624,226"/>
+  <path class="ag" d="M421 214 V 230 H 528 V 259 H 534"/><polygon class="agh" points="540,259 534,256 534,262"/>
+
+  <!-- between tree and milestone 1 -->
+  <rect class="wn" x="10" y="240" width="496" height="56" rx="5"/>
+  <text class="fw" x="22" y="256">BETWEEN THE TREE AND A FORM A PERSON CAN OPEN</text>
+  <text class="dt" x="22" y="272">declare the module in main.rs; add its mount; route the pages; wire the signon</text>
+  <text class="dt" x="22" y="285">caller; translate the texts - then S7a to S7e, of which S7a is written: 2 of 13</text>
+
+  <text class="dt" x="10" y="318">Solid: in the tree (partly where marked). Dotted: outside yui. Dashed: nothing yet. Each box says it in words too.</text>
+  <text class="dt" x="10" y="332">S1 (schema_guard's history key), T (an end-to-end suite) and the optional P9, P10 are left out of the drawing;</text>
+  <text class="dt" x="10" y="346">the chapter's table has them. The graph is the plan's; the state in each box is derived from the files at f1f521f.</text>
+</svg>

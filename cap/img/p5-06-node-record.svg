@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" width="720" height="324"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A node's record in yui's row: its fields grouped by the wire each serves, with the two rules enforced on them and the screen on the way out</title>
+  <desc id="de">One record drawn as three groups. The SSH group: host_addr, ssh_port and user for
+    the session; rsa_pem, ssh_pwd, use_ssh_pwd and use_cluster_key for how it authenticates - the
+    node's key, a password, or the cluster's shared key; ssh_fingerprint, the host key pinned at the
+    first good login. The PostgreSQL group: url, the client URL every read and write uses; pg_db, the
+    node's catalog, postgres by default; pg_user and pg_pwd for the connection test. The installer
+    group: yt_port, passed to the installer only. Two rules on the right: a host key that changed is
+    refused, naming both fingerprints, until an Admin accepts the new one; a cluster key is 100
+    characters or more, an empty value clears it and a short one is refused. Below: on the way out
+    every secret - the key, the passwords, the URL's password - is replaced by five asterisks, and
+    the stored row, read over SQL, holds none of them in clear. Tested by S4 and S11.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .sec  { font-size: 9.5px; fill: var(--warn); font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .lock { fill: none; stroke: var(--warn); stroke-width: 1.25; }
+  </style>
+
+  <text class="hd" x="16"  y="22">ONE NODE'S RECORD, BY THE WIRE EACH FIELD SERVES</text>
+  <text class="hd" x="480" y="22">RULES ON IT</text>
+
+  <rect class="bx" x="16" y="32" width="448" height="104" rx="5"/>
+  <text class="nm" x="28" y="50">SSH</text>
+  <text class="cd mono" x="28" y="68">host_addr, ssh_port, user</text>
+  <text class="dt" x="250" y="68">the session</text>
+  <text class="cd mono" x="28" y="86"><tspan class="sec">rsa_pem</tspan>, <tspan class="sec">ssh_pwd</tspan>, use_ssh_pwd,</text>
+  <text class="cd mono" x="28" y="100">use_cluster_key</text>
+  <text class="dt" x="250" y="86">how it authenticates: the node's</text>
+  <text class="dt" x="250" y="100">key, a password, the cluster's key</text>
+  <text class="cd mono" x="28" y="122">ssh_fingerprint</text>
+  <text class="dt" x="250" y="122">the host key, pinned on first use</text>
+
+  <rect class="bx" x="16" y="144" width="448" height="76" rx="5"/>
+  <text class="nm" x="28" y="162">PostgreSQL</text>
+  <text class="cd mono" x="28" y="180">url <tspan class="dt">(its password)</tspan></text>
+  <text class="dt" x="250" y="180">every read and write</text>
+  <text class="cd mono" x="28" y="196">pg_db</text>
+  <text class="dt" x="250" y="196">the node's catalog; postgres</text>
+  <text class="cd mono" x="28" y="212">pg_user, <tspan class="sec">pg_pwd</tspan></text>
+  <text class="dt" x="250" y="212">the connection test</text>
+
+  <rect class="bx" x="16" y="228" width="448" height="34" rx="5"/>
+  <text class="nm" x="28" y="249">the installer</text>
+  <text class="cd mono" x="130" y="249">yt_port</text>
+  <text class="dt" x="250" y="249">passed as --bind only (chapter 02)</text>
+
+  <rect class="hi" x="480" y="32" width="224" height="104" rx="5"/>
+  <text class="nm" x="492" y="50">a changed host key</text>
+  <text class="dt" x="492" y="66">refused, naming both fingerprints,</text>
+  <text class="dt" x="492" y="79">until an Admin of the cluster</text>
+  <text class="dt" x="492" y="92">accepts the new one</text>
+  <text class="ok" x="692" y="126" text-anchor="end">TESTED S11 A1, B1</text>
+
+  <rect class="hi" x="480" y="144" width="224" height="118" rx="5"/>
+  <text class="nm" x="492" y="162">the cluster's shared key</text>
+  <text class="dt" x="492" y="178">100 characters or more, or</text>
+  <text class="dt" x="492" y="191">empty, which clears it; a short</text>
+  <text class="dt" x="492" y="204">one refused, the stored one kept</text>
+  <text class="dt" x="492" y="224">a node added by it: S11 a2</text>
+  <text class="ok" x="692" y="252" text-anchor="end">TESTED S4 B1</text>
+
+  <rect class="bx" x="16" y="274" width="688" height="38" rx="5"/>
+  <text class="nm" x="28" y="291">Out of the server: every secret read as <tspan class="mono">*****</tspan>. In the stored row: none in clear.</text>
+  <text class="dt" x="28" y="305">The secrets: rsa_pem, ssh_pwd, pg_pwd and the URL's password (in the warn colour). S4 c1 reads them screened; e2 reads the row over SQL.</text>
+</svg>

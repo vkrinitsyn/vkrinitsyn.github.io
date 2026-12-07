@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">From a signon account to a yui group: the domain check, the rules in order, the default, and the five groups</title>
+  <desc id="de">Left, a signon account: its address and the roles granted to it in signon by hand.
+    First check: an account with no address, or one whose domain is not in allowed_domains when that
+    list is set, gets no group and is refused with 403. Then the map rules in file order: a rule
+    names a user by address, compared in lower case, or a group, a role in signon; the first rule
+    that names the account decides its yui group, with clusters for admin, oper and user. No rule:
+    default_group, none which refuses with 403, or guest, which is allowed only with allowed_domains.
+    Right, the five groups in order - Root, Admin, Oper, User, Guest - each passing every check of the
+    groups below it, the three middle ones scoped to a list of clusters or all. The sample file's four
+    rules are shown as the example: alice as root, platform as admin of all, dba as oper of one
+    cluster, bob as guest. Below: the group is computed again on every request from the signon
+    session read from the database; nothing is cached in a token.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .gr   { font-size: 11px; font-weight: 700; }
+    .num  { font-size: 9px; font-weight: 700; fill: var(--onaccent); }
+    .dot  { fill: var(--accent); }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .aw   { stroke: var(--warn); stroke-width: 1.25; fill: none; }
+    .awh  { fill: var(--warn); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">AN ACCOUNT</text>
+  <text class="hd" x="150" y="22">THE FILE, READ IN ORDER</text>
+  <text class="hd" x="540" y="22">YUI'S GROUPS</text>
+
+  <rect class="bx" x="16" y="32" width="118" height="84" rx="5"/>
+  <text class="nm" x="26" y="50">signon account</text>
+  <text class="dt" x="26" y="66">its address</text>
+  <text class="dt" x="26" y="80">its roles, granted</text>
+  <text class="dt" x="26" y="93">in signon by hand</text>
+  <path class="ag" d="M134 74 H 144"/><polygon class="agh" points="150,74 144,71 144,77"/>
+
+  <!-- domain check -->
+  <rect class="wn" x="150" y="32" width="360" height="42" rx="5"/>
+  <text class="nm" x="162" y="50">allowed_domains, when set</text>
+  <text class="dt" x="162" y="65">no address, or a domain not listed: no group at all</text>
+  <text class="fw" x="498" y="50" text-anchor="end">403, WITH THE REASON</text>
+
+  <!-- rules -->
+  <rect class="hi" x="150" y="84" width="360" height="148" rx="5"/>
+  <text class="nm" x="162" y="102">[[map]] rules - the first that names the account decides</text>
+  <circle class="dot" cx="170" cy="122" r="7"/><text class="num" x="170" y="125" text-anchor="middle">1</text>
+  <text class="cd mono" x="184" y="126">user = "alice@example.com"</text><text class="cd mono" x="410" y="126">as = "root"</text>
+  <circle class="dot" cx="170" cy="146" r="7"/><text class="num" x="170" y="149" text-anchor="middle">2</text>
+  <text class="cd mono" x="184" y="150">group = "platform"</text><text class="cd mono" x="410" y="150">admin, "all"</text>
+  <circle class="dot" cx="170" cy="170" r="7"/><text class="num" x="170" y="173" text-anchor="middle">3</text>
+  <text class="cd mono" x="184" y="174">group = "dba"</text><text class="cd mono" x="410" y="174">oper, [one id]</text>
+  <circle class="dot" cx="170" cy="194" r="7"/><text class="num" x="170" y="197" text-anchor="middle">4</text>
+  <text class="cd mono" x="184" y="198">user = "bob@example.com"</text><text class="cd mono" x="410" y="198">as = "guest"</text>
+  <text class="dt" x="162" y="222">user: an address, lower case; group: a role in signon</text>
+
+  <!-- default -->
+  <rect class="bx" x="150" y="242" width="360" height="40" rx="5"/>
+  <text class="nm" x="162" y="259">no rule: default_group</text>
+  <text class="dt" x="162" y="274">"none" (default) refuses: 403; "guest" only with allowed_domains</text>
+
+
+  <!-- groups -->
+  <path class="ag" d="M510 158 H 534"/><polygon class="agh" points="540,158 534,155 534,161"/>
+  <rect class="hi" x="540" y="48" width="164" height="36" rx="4"/>
+  <text class="gr" x="552" y="70">Root</text><text class="dt" x="692" y="70" text-anchor="end">no clusters</text>
+  <rect class="bx" x="540" y="90" width="164" height="36" rx="4"/>
+  <text class="gr" x="552" y="112">Admin</text><text class="dt" x="692" y="112" text-anchor="end">[ids] or all</text>
+  <rect class="bx" x="540" y="132" width="164" height="36" rx="4"/>
+  <text class="gr" x="552" y="154">Oper</text><text class="dt" x="692" y="154" text-anchor="end">[ids] or all</text>
+  <rect class="bx" x="540" y="174" width="164" height="36" rx="4"/>
+  <text class="gr" x="552" y="196">User</text><text class="dt" x="692" y="196" text-anchor="end">[ids] or all</text>
+  <rect class="bx" x="540" y="216" width="164" height="36" rx="4"/>
+  <text class="gr" x="552" y="238">Guest</text><text class="dt" x="692" y="238" text-anchor="end">no clusters</text>
+  <text class="dt" x="540" y="270">each passes every check of</text>
+  <text class="dt" x="540" y="283">the groups below it</text>
+
+  <rect class="band" x="16" y="298" width="688" height="50" rx="4"/>
+  <text class="nm" x="28" y="318">Computed again on every request, from the signon session read from yui's database.</text>
+  <text class="dt" x="28" y="334">An empty cluster list would mean every cluster in yui's own rule, so the file refuses a scoped rule without one;</text>
+  <text class="dt" x="28" y="346">clusters = "all" says it on purpose. The four rules are sso.sample.toml's. A rule's file order is its priority.</text>
+</svg>

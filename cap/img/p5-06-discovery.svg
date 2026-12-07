@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">PUT /c/init: three answers read on yui's own database become a cluster, and every node's URL is yui's own with the host replaced</title>
+  <desc id="de">Left, yui's own database with the extension, answering three reads: yt_info('roei')
+    and yt_info('t') give self, the roster nodes, and one row per node whose value starts with three
+    parts separated by colons, the second the host and the third the ytserv port; yt_info('r') gives
+    config, the configuration table's name, yt_config when absent. Middle, the cluster yui builds:
+    one record per node in the roster, with its id, host, ytserv port and URL. Right, the URLs: the
+    node named by self gets yui's own --db URL; every other node gets the same URL with only the
+    host replaced, keeping user, password, port, database and parameters. A warn note: a node that
+    needs another password, port or database gets a URL that does not connect, and its record is
+    corrected by hand. Requirements below: the extension in yui's database, the five names
+    answered, one set of credentials on every node. Tested by S4 a1 and a2 on the stub and S13 a1
+    and a2 on three live nodes.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .cda  { font-size: 9.5px; fill: var(--accent); font-weight: 650; }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">YUI'S OWN DATABASE ANSWERS</text>
+  <text class="hd" x="262" y="22">THE CLUSTER YUI BUILDS</text>
+  <text class="hd" x="488" y="22">EACH NODE'S URL</text>
+
+  <rect class="bx" x="16" y="32" width="228" height="196" rx="5"/>
+  <text class="cd mono" x="28" y="50">yt_info('roei'), yt_info('t')</text>
+  <text class="cd mono" x="36" y="68">self</text><text class="dt" x="110" y="68">this node's id</text>
+  <text class="cd mono" x="36" y="84">nodes</text><text class="dt" x="110" y="84">ids, comma-separated</text>
+  <text class="cd mono" x="36" y="100">&lt;id&gt;</text><text class="dt" x="110" y="100">per node:</text>
+  <text class="cd mono" x="44" y="116">&lt;x&gt;:&lt;host&gt;:&lt;yt_port&gt;,...</text>
+  <text class="dt" x="44" y="130">three parts, or "unexpected format"</text>
+  <text class="cd mono" x="28" y="156">yt_info('r')</text>
+  <text class="cd mono" x="36" y="174">config</text><text class="dt" x="110" y="174">the config table's</text>
+  <text class="dt" x="110" y="187">name; yt_config if absent</text>
+  <text class="dt" x="28" y="214">no extension: the database's error</text>
+
+  <path class="ar" d="M244 120 H 254"/><polygon class="ah" points="262,120 254,116 254,124"/>
+
+  <rect class="hi" x="262" y="32" width="208" height="196" rx="5"/>
+  <text class="cd mono" x="274" y="50">PUT /c/init</text>
+  <text class="dt" x="274" y="64">Root; a name and a new id</text>
+  <rect class="bx" x="274" y="76" width="184" height="42" rx="4"/>
+  <text class="nm" x="284" y="93">n1 - self</text>
+  <text class="dt" x="284" y="108">id, host, yt_port, url</text>
+  <rect class="bx" x="274" y="124" width="184" height="42" rx="4"/>
+  <text class="nm" x="284" y="141">n2</text>
+  <text class="dt" x="284" y="156">id, host, yt_port, url</text>
+  <rect class="bx" x="274" y="172" width="184" height="42" rx="4"/>
+  <text class="nm" x="284" y="189">n3</text>
+  <text class="dt" x="284" y="204">id, host, yt_port, url</text>
+
+  <path class="ar" d="M458 97 H 480"/><polygon class="ah" points="488,97 480,93 480,101"/>
+  <path class="ar" d="M458 145 H 480"/><polygon class="ah" points="488,145 480,141 480,149"/>
+  <path class="ar" d="M458 193 H 480"/><polygon class="ah" points="488,193 480,189 480,197"/>
+
+  <rect class="bx" x="488" y="76" width="216" height="42" rx="4"/>
+  <text class="dt" x="498" y="93">yui's own --db URL, as it is</text>
+  <text class="cd mono" x="498" y="108">pg://u:p@<tspan class="cda">h0</tspan>:5432/app</text>
+  <rect class="bx" x="488" y="124" width="216" height="42" rx="4"/>
+  <text class="dt" x="498" y="141">the same, host replaced</text>
+  <text class="cd mono" x="498" y="156">pg://u:p@<tspan class="cda">n2</tspan>:5432/app</text>
+  <rect class="bx" x="488" y="172" width="216" height="42" rx="4"/>
+  <text class="dt" x="498" y="189">the same, host replaced</text>
+  <text class="cd mono" x="498" y="204">pg://u:p@<tspan class="cda">n3</tspan>:5432/app</text>
+
+  <rect class="wn" x="262" y="240" width="442" height="44" rx="5"/>
+  <text class="nm" x="274" y="258">One set of credentials is assumed.</text>
+  <text class="dt" x="274" y="274">A node needing another password, port or database gets a URL that does not connect.</text>
+
+  <rect class="band" x="16" y="240" width="234" height="96" rx="5"/>
+  <text class="nm" x="28" y="258">What a node must have</text>
+  <text class="dt" x="28" y="274">the extension, in yui's database</text>
+  <text class="dt" x="28" y="288">self, nodes, a row per node, config</text>
+  <text class="dt" x="28" y="302">yui's user, password, port and</text>
+  <text class="dt" x="28" y="315">database valid on every node</text>
+  <text class="ok" x="238" y="330" text-anchor="end">TESTED S4, S13</text>
+  <text class="dt" x="262" y="302">pg:// stands for the URL's scheme. The second /c/init of the same id is refused (S4 a2);</text>
+  <text class="dt" x="262" y="315">each node read from itself is S13 a2. Hosts and credentials are placeholders.</text>
+</svg>

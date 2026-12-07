@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Five levels on one ladder, and the two readings of a node's report that are placed on it</title>
+  <desc id="de">A horizontal ladder of five steps, rising left to right: Ok, Info, Unknown, Warn,
+    Crit, with Unknown in the middle, drawn hatched. Above the ladder, state_level: Leader and Good
+    on Ok; Spare, GoodCandidate and Paused on Info; anything else on Unknown; Off, Conflict,
+    Collision and Unconfirmed on Warn. Below the ladder, level, from the health monitor's first
+    word: ok on Ok, info on Info, warn on Warn, crit on Crit, and a line ending (mon off) on
+    Unknown whatever its first word, as is a report with no health line. To the right, attention:
+    the larger of the two, because the order is the type's declaration order and max is the whole
+    rule. Three worked cases from the unit test: Good with warn gives Warn; Off with ok gives Warn;
+    Spare with ok gives Info. A band: a node that does not answer has no report and is pg_ok false,
+    which the ladder does not grade; each node grades itself.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .s1   { fill: var(--panel); stroke: var(--ok); stroke-width: 1.5; }
+    .s2   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.5; }
+    .s3   { fill: url(#hatch); stroke: var(--ink2); stroke-width: 1.5; }
+    .s4   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.5; }
+    .s5   { fill: var(--warn); stroke: var(--warn); stroke-width: 1.5; }
+    .lv   { font-size: 12px; font-weight: 700; }
+    .lvw  { font-size: 12px; font-weight: 700; fill: var(--onaccent); }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .tick { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+    .band { fill: var(--rest); }
+    .hl   { stroke: var(--ink3); stroke-width: 1; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill: var(--panel)"/>
+      <line class="hl" x1="0" y1="0" x2="0" y2="6"/>
+    </pattern>
+  </defs>
+
+  <text class="hd" x="16" y="22">STATE_LEVEL - THE NODE'S STATE IN THE CLUSTER</text>
+
+  <!-- state labels above -->
+  <text class="cd mono" x="66"  y="44" text-anchor="middle">Leader</text>
+  <text class="cd mono" x="66"  y="58" text-anchor="middle">Good</text>
+  <text class="cd mono" x="166" y="44" text-anchor="middle">Spare...</text>
+  <text class="cd mono" x="166" y="58" text-anchor="middle">GoodCandidate</text>
+  <text class="cd mono" x="166" y="72" text-anchor="middle">Paused</text>
+  <text class="dt" x="266" y="58" text-anchor="middle">anything else</text>
+  <text class="cd mono" x="366" y="44" text-anchor="middle">Off, Conflict</text>
+  <text class="cd mono" x="366" y="58" text-anchor="middle">Collision</text>
+  <text class="cd mono" x="366" y="72" text-anchor="middle">Unconfirmed</text>
+  <text class="dt" x="466" y="58" text-anchor="middle">-</text>
+
+  <line class="tick" x1="66"  y1="80" x2="66"  y2="104"/>
+  <line class="tick" x1="166" y1="80" x2="166" y2="96"/>
+  <line class="tick" x1="266" y1="80" x2="266" y2="88"/>
+  <line class="tick" x1="366" y1="80" x2="366" y2="80"/>
+
+  <!-- ladder -->
+  <rect class="s1" x="20"  y="104" width="92" height="40" rx="4"/>
+  <text class="lv" x="66" y="129" text-anchor="middle">Ok</text>
+  <rect class="s2" x="120" y="96"  width="92" height="48" rx="4"/>
+  <text class="lv" x="166" y="125" text-anchor="middle">Info</text>
+  <rect class="s3" x="220" y="88"  width="92" height="56" rx="4"/>
+  <text class="lv" x="266" y="121" text-anchor="middle">Unknown</text>
+  <rect class="s4" x="320" y="80"  width="92" height="64" rx="4"/>
+  <text class="lv" x="366" y="117" text-anchor="middle">Warn</text>
+  <rect class="s5" x="420" y="72"  width="92" height="72" rx="4"/>
+  <text class="lvw" x="466" y="113" text-anchor="middle">Crit</text>
+  <text class="dt" x="20" y="160">lower</text>
+  <text class="dt" x="512" y="160" text-anchor="end">needs the operator more</text>
+
+  <!-- health labels below -->
+  <text class="hd" x="16" y="186">LEVEL - THE HEALTH MONITOR'S FIRST WORD</text>
+  <text class="cd mono" x="66"  y="206" text-anchor="middle">ok</text>
+  <text class="cd mono" x="166" y="206" text-anchor="middle">info</text>
+  <text class="cd mono" x="266" y="206" text-anchor="middle">... (mon off)</text>
+  <text class="dt" x="266" y="220" text-anchor="middle">or no health line</text>
+  <text class="cd mono" x="366" y="206" text-anchor="middle">warn</text>
+  <text class="cd mono" x="466" y="206" text-anchor="middle">crit</text>
+
+  <!-- attention -->
+  <rect class="s2" x="532" y="72" width="172" height="72" rx="5"/>
+  <text class="nm" x="544" y="92">attention</text>
+  <text class="cd mono" x="544" y="110">max(state_level, level)</text>
+  <text class="dt" x="544" y="126">the order is the type's</text>
+  <text class="dt" x="544" y="138">declaration order</text>
+  <text class="hd" x="532" y="168">FROM THE UNIT TEST</text>
+  <rect class="bx" x="532" y="176" width="172" height="62" rx="5"/>
+  <text class="cd mono" x="544" y="194">Good + warn   = Warn</text>
+  <text class="cd mono" x="544" y="210">Off  + ok     = Warn</text>
+  <text class="cd mono" x="544" y="226">Spare + ok    = Info</text>
+
+  <rect class="band" x="16" y="252" width="688" height="66" rx="4"/>
+  <text class="nm" x="28" y="272">Unknown sits between Info and Warn: not reporting is worse than joining, better than failing.</text>
+  <text class="dt" x="28" y="288">Each node grades its own report; a peer's view is not read. A node that does not answer has no report</text>
+  <text class="dt" x="28" y="301">at all - pg_ok: false - and the ladder does not grade it. Shipped; the live probe of three nodes tested</text>
+  <text class="dt" x="28" y="314">by S13 b1; the grading's unit test not in a run this book read.</text>
+</svg>

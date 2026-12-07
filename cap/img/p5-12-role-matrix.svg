@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">yui 0.4.1's access as a matrix: what each of the five groups may do, on a cluster in its list</title>
+  <desc id="de">Rows are operations, columns the five groups: Root, Admin, Oper, User, Guest. A filled
+    mark with a check word means allowed on a cluster the group lists; an empty cell means refused.
+    Read a cluster, its nodes and its tables: Root, Admin, Oper, User. Run a job of plain SELECTs,
+    start a diff: Root, Admin, Oper, User. Run a job that writes, confirm a diff's primary: Root,
+    Admin, Oper. Change the cluster and its nodes, accept a host key, provision, install, run
+    commands and SQL, write table settings and triggers, pause, resume, purge: Root, Admin. Make and
+    delete a cluster, make users and set their groups: Root only. Sign in: all five; a Guest reads
+    no cluster. Each row names the suite that checks it. Below: Admin, Oper and User carry a list of
+    clusters, and an empty list is every cluster; nothing in the matrix is about rows or fields, and
+    no level is read.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .row  { fill: var(--panel); }
+    .y    { fill: var(--accent); }
+    .yt   { font-size: 8.5px; font-weight: 700; fill: var(--onaccent); letter-spacing: .05em; }
+    .n    { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .nm   { font-size: 10.5px; font-weight: 650; }
+    .dt   { font-size: 9.5px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .gh   { font-size: 11px; font-weight: 700; }
+    .ok   { font-size: 8.5px; fill: var(--ok); font-weight: 700; letter-spacing: .06em; }
+    .band { fill: var(--rest); }
+  </style>
+  <defs>
+    <g id="Y"><rect class="y" x="-24" y="-9" width="48" height="16" rx="8"/><text class="yt" x="0" y="2.5" text-anchor="middle">YES</text></g>
+    <g id="N"><rect class="n" x="-24" y="-9" width="48" height="16" rx="8"/></g>
+  </defs>
+
+  <text class="hd" x="16" y="22">OPERATION, ON A CLUSTER THE GROUP LISTS</text>
+  <text class="gh" x="358" y="22" text-anchor="middle">Root</text>
+  <text class="gh" x="418" y="22" text-anchor="middle">Admin</text>
+  <text class="gh" x="478" y="22" text-anchor="middle">Oper</text>
+  <text class="gh" x="538" y="22" text-anchor="middle">User</text>
+  <text class="gh" x="598" y="22" text-anchor="middle">Guest</text>
+  <text class="hd" x="700" y="22" text-anchor="end">CHECKED BY</text>
+
+  <rect class="row" x="16" y="32" width="688" height="36"/>
+  <text class="nm" x="24" y="47">read the cluster, its nodes, its tables</text>
+  <text class="dt" x="24" y="60">list, cluster, node and table reads, compare</text>
+  <use href="#Y" x="358" y="50"/><use href="#Y" x="418" y="50"/><use href="#Y" x="478" y="50"/><use href="#Y" x="538" y="50"/><use href="#N" x="598" y="50"/>
+  <text class="ok" x="700" y="54" text-anchor="end">S3 B1-B3, S14 E1</text>
+
+  <text class="nm" x="24" y="85">a job of plain SELECTs; start a diff</text>
+  <text class="dt" x="24" y="98">the SQL is read-only</text>
+  <use href="#Y" x="358" y="88"/><use href="#Y" x="418" y="88"/><use href="#Y" x="478" y="88"/><use href="#Y" x="538" y="88"/><use href="#N" x="598" y="88"/>
+  <text class="ok" x="700" y="92" text-anchor="end">S8 C1</text>
+
+  <rect class="row" x="16" y="108" width="688" height="36"/>
+  <text class="nm" x="24" y="123">a job that writes; confirm a diff's primary</text>
+  <text class="dt" x="24" y="136">the Oper's own two</text>
+  <use href="#Y" x="358" y="126"/><use href="#Y" x="418" y="126"/><use href="#Y" x="478" y="126"/><use href="#N" x="538" y="126"/><use href="#N" x="598" y="126"/>
+  <text class="ok" x="700" y="130" text-anchor="end">S8 C1, C3</text>
+
+  <text class="nm" x="24" y="161">change the cluster and its nodes; table settings,</text>
+  <text class="nm" x="24" y="174">triggers; /cmd, /sql, /ssh; pause, resume, purge</text>
+  <use href="#Y" x="358" y="166"/><use href="#Y" x="418" y="166"/><use href="#N" x="478" y="166"/><use href="#N" x="538" y="166"/><use href="#N" x="598" y="166"/>
+  <text class="ok" x="700" y="170" text-anchor="end">S3, S12, S14, S16</text>
+
+  <rect class="row" x="16" y="186" width="688" height="36"/>
+  <text class="nm" x="24" y="201">make or delete a cluster; make users, set groups</text>
+  <text class="dt" x="24" y="214">Root only</text>
+  <use href="#Y" x="358" y="204"/><use href="#N" x="418" y="204"/><use href="#N" x="478" y="204"/><use href="#N" x="538" y="204"/><use href="#N" x="598" y="204"/>
+  <text class="ok" x="700" y="208" text-anchor="end">S3 A2, B2, C1</text>
+
+  <text class="nm" x="24" y="239">sign in</text>
+  <text class="dt" x="24" y="252">a Guest then reads no cluster</text>
+  <use href="#Y" x="358" y="242"/><use href="#Y" x="418" y="242"/><use href="#Y" x="478" y="242"/><use href="#Y" x="538" y="242"/><use href="#Y" x="598" y="242"/>
+  <text class="ok" x="700" y="246" text-anchor="end">S2, S3 B1</text>
+
+  <rect class="band" x="16" y="270" width="688" height="100" rx="4"/>
+  <text class="nm" x="28" y="290">A group per route, on the cluster the route names. Nothing here is about rows or fields.</text>
+  <text class="dt" x="28" y="306">Admin, Oper and User carry a list of clusters; outside it, the same operation is 403 (S3 b2). An empty list is every</text>
+  <text class="dt" x="28" y="319">cluster (S3 b4). Each group passes every check of the groups to its right. signon is built in without its LABAC</text>
+  <text class="dt" x="28" y="332">part, so no level is read, with or without --sso. An empty cell is a refusal. The rows group chapter 09's table;</text>
+  <text class="dt" x="28" y="345">the suites named passed in the lab run of 2026-12-06. A Guest's refusals are S3 b1 and S14 e1; an Oper's and a</text>
+  <text class="dt" x="28" y="358">User's on the change row are S3 b3 and S14 e1.</text>
+</svg>

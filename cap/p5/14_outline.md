@@ -120,31 +120,17 @@ chapter needs.
    `ClusterConfig.environment`, `NodeConfig.pg_port`, `NodeConfig.is_self`
    dropped because serde ignores unknown fields), F2 the trigger mismatch
    where the web creates only `yt_sync_<table>` while ytctl's `yt_setup` also
-   creates `yt_synct_<table>` and the web's wipe drops only the first, F3 the
-   purge stubs. Also F4: DPoP keys are per user and in memory, so a restart
-   silently stops enforcement and a second browser 403s the first, with no
+   creates `yt_synct_<table>` and the web's wipe drops only the first; F3
+   (pause and purge printed and returned 200) is fixed: yui writes the
+   `node_run` rows and answers 409 when a node did not follow, tested by S16.
+   Also F4: DPoP keys are per user and in memory, so a restart silently stops
+   enforcement and a second browser 403s the first, with no
    `jti` replay check. Checked against the tree 2026-11-30: F7's design
    objection was answered by shape - `/api/v1` is now mounted
    (`src/ytc/mod.rs:160`) and its three routes are POST, not GET with
    PostgreSQL URLs in the query string (`src/api/mod.rs:39-43`).
 
-9. **The dialog that returns 200 and does nothing**
-   Settles the chapter's worst status fact on its own, because it is the one a
-   reader can be harmed by. `vue-plan.md` §7 F3 (severe): `purge_api.rs`
-   prints and returns 200 for all four routes while the Ext JS dialog (S20,
-   with its two confirmations and its label "will remove triggers, extensions
-   and backend app") reported success, and `ytctl` has no pause or purge
-   function - only the CLI `purge_extensions`. The workaround is "Do not use
-   the Purge dialog." Verified in the tree 2026-11-30: `src/ytc/purge_api.rs`
-   still has four handlers whose bodies are a role check, a `println!` and
-   `Ok(())`; what was added since is the authorisation guard (Root, or an
-   Admin listing that cluster - the owner's rule, 2026-11-09) and its unit
-   tests, not the action. D3 (§8) - what Complete Purge should do, and whether
-   ytctl gets the function - is unanswered. Settles the general rule this part
-   inherits: an interface that reports an outcome it did not cause is worse
-   than a missing button.
-
-10. **What arrived after the plan was written: SSO and the second config
+9. **What arrived after the plan was written: SSO and the second config
     format**
     Settles the progress the two named sources cannot show, because it
     postdates them. `README.md` §*Sign-in through signon* documents
@@ -162,7 +148,7 @@ chapter needs.
     yet." `src/ytc/sso.rs` and two SSO views in `web/src/views/` are in the
     tree (2026-11-30).
 
-11. **The roadmap is costed in lines, days and tokens - and that is an
+10. **The roadmap is costed in lines, days and tokens - and that is an
     estimate**
     Settles the roadmap's size and the status of its numbers. `nocode.md` §6.2
     costs the forms-and-flows core (P0-P8, S1, T) at 15,700-24,600 lines of
@@ -176,23 +162,29 @@ chapter needs.
     under the book's R2 this is **design**, and the chapter says so rather
     than presenting a table of numbers as progress.
 
-12. **What is tested, and what CI actually gates**
+11. **What is tested, and what CI actually gates**
     Settles the evidence floor under every claim in Part 5. Counted in the
     tree 2026-11-30 (derived): about 154 `#[test]`/`#[tokio::test]` attributes
     across `src/`, concentrated in `ytc/auth.rs` (27) and `ytc/config.rs`
     (24), with `locale_test.rs` and `dot_dot_test.rs` as dedicated files -
     unit coverage of guards, config encoding, path traversal and locales.
-    Against that: `.github/workflows/` holds one workflow, `audit.yml`, so the
-    only automated gate is a dependency audit, not a build or a test run;
-    `version.md` records that `test_cfg` and `test_connect` skip without the
-    lab key (`lab2rsa.pem`); `.cargo/audit.toml` carries an accepted RUSTSEC
-    ignore (RUSTSEC-2023-0071, rsa/Marvin) with the condition for dropping it,
-    per `TODO.txt` [audit]. No browser test, no end-to-end suite: `nocode.md`
-    §6.2 row T proposes a `nocode/` suite in yt-cluster-tests and it is not
-    built. So no screen in this part is **tested** in the book's sense, and
-    the chapter states that once, here, for all of Part 5.
+    Since then: `tests/` holds the end-to-end suites of `SUITES.md` (group 1:
+    database only, S1-S10; group 2: three YT nodes, S11-S16), run by
+    `tests/run.sh`; `test.yml` runs group 1 on the lab10 runner on every push.
+    The last full run (2026-12-06) passed 16 of 17 suites; S7a fails because
+    no-code is not mounted. `version.md` records that `test_cfg` and
+    `test_connect` skip without the lab key (`lab2rsa.pem`); `.cargo/audit.toml`
+    carries an accepted RUSTSEC ignore (RUSTSEC-2023-0071, rsa/Marvin) with the
+    condition for dropping it, per `TODO.txt` [audit]. What the suites cover is
+    **tested**: login, first run, users and roles, cluster config, the API, jobs
+    and diff, node onboarding, exec by role, tables, pause and purge, SSO, and
+    the browser screens S1 and S9. No-code (S7a-S7e) and LABAC at runtime (S17)
+    are not.
+    On GitHub, `TestYUI` (`test.yml`) passed on pushes to master on
+    2026-12-06 and 2026-12-07 (latest: commit f1f521f, 2026-12-07); earlier
+    runs that day failed or were cancelled.
 
-13. **Where the argument fails**
+12. **Where the argument fails**
     Concedes what the sources will not carry. (a) "Done" here means present in
     the working tree, not released: the repository has no tags (checked
     2026-11-30) and `release-notes/0.4.0.md` says in its own second line "Not
@@ -210,7 +202,7 @@ chapter needs.
     screenshots to be of the shipped UI, and no source read for this chapter
     contains one.
 
-14. **What follows**
+13. **What follows**
     Closes the book's body. Points back across Part 5 - the SQL-is-the-API
     rule of chapter 01 that the roadmap must not quietly break (pillar 22,
     `yt/pillars.md`), the dashboard of chapter 04 whose data the
@@ -239,9 +231,7 @@ chapter needs.
 - No screenshots anywhere in the sources read, although `PLAN.md` §8 makes
   screenshots of the shipped UI the reason Part 5 is written last. Step 4's
   ~18 figures for this part have no photographic basis in the repository.
-- No build or test gate in CI: `.github/workflows/` holds only `audit.yml`.
-  There is no statement of what a green run means for yui, so the chapter
-  cannot say what is continuously verified.
+- A green run is defined now: `tests/SUITES.md` and `test.yml` (above, §11).
 - No dated progress for any phase after 2026-11-14. Nothing maps plan C's
   eight work items or [flows]'s components onto the vue-plan phase numbers the
   rest of Part 5 uses, and no branch, issue tracker or changelog gives
@@ -284,10 +274,9 @@ chapter needs.
   and §TODO is seven unexplained bullets and four SQL snippets. Treated as the
   chapter's spine it would support almost nothing; the substantive status is
   in `TODO.txt`, `vue-plan.md`, `nocode.md`, the release notes and the tree.
-- Any claim that a finding was fixed. The chapter can say F7's objection was
-  answered by shape (the routes are POST now) and that F3's stubs are
-  unchanged, both read from the tree today, but no source states a fix, a
-  closure or a regression test for any of F1-F12.
+- Fixes: F7's objection was answered by shape (the routes are POST now),
+  and F3 is fixed with a regression test (S16). No source states a fix or a
+  closure for the other findings of F1-F12.
 
 ## On the sources
 
@@ -309,11 +298,12 @@ the chapter, with the file and line): `/api/v1` is now mounted at
 which answers F7's query-string-password objection by shape; `src/api/` has
 grown to five files, 1,329 lines, with `sampler.rs` and `yt_info.rs` not in
 the plan's inventory; `src/ytc/purge_api.rs` still returns `Ok(())` after a
-`println!` for all four pause/purge handlers, so F3 is open - what was added
-is the role guard and its tests, not the action; `src/ytc/sso.rs` exists and
+`println!` for all four pause/purge handlers (superseded: F3 fixed by
+2026-12-06, see §8); `src/ytc/sso.rs` exists and
 `web/src/views/` has `SsoAccountView.vue` and `SsoConfirmView.vue`; `static/`
 holds only `favicon.ico`; about 154 `#[test]`/`#[tokio::test]` attributes
-across `src/`; `.github/workflows/` holds only `audit.yml`; `git tag` is empty
+across `src/`; `.github/workflows/` then held only `audit.yml` (now also
+`test.yml`, `publish.yml`, `trivy.yml`); `git tag` is empty
 (run with the repo's `safe.directory` flag, read-only).  PLAN CORRECTION
 NEEDED: `PLAN.md` §"Where the source material is" has no row for
 `ytcluster_ui`, so its "everything else -> `../../yt-cluster/`" rule points
@@ -326,8 +316,8 @@ location table just needs the row. `combined-config.md` (chapter 06's source)
 was not looked for in this task.  NOT FOUND: no `yui`-related material in
 `yt-cluster-tests/` (a recursive grep there was abandoned after it exceeded
 two minutes on the network drive, so this is "not found within the time
-taken", not "confirmed absent"); `nocode.md` §6.2 row T describes the
-`nocode/` suite as still to be written, which is consistent with that.
+taken", not "confirmed absent"). The yui suites live in
+`ytcluster_ui/tests/` instead (SUITES.md).
 
 ## The Russian titles
 

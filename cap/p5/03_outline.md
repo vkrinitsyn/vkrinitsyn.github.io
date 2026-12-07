@@ -170,14 +170,9 @@ chapter needs.
     dist is stale and packs it as it is; without web/dist the four routes
     still mount, so `/` redirects to a 404; the DPoP key pair lives in memory,
     so a page reload asks for a login again (F4), and the job and diff
-    registries are lost on restart (F5); purge and pause are stubs that answer
-    200 (F3); the only test that starts yui for real is `#[ignore]` and needs
-    `YTCTL_YUI`, and its match string still looks for `launching rocket at
-    ...` while locales/en.toml now logs `launching the web server at ...`, so
-    it would not pass as written; nothing is measured - no first paint, no
-    request latency, no size the embed adds, and one 195 KB JS chunk that
+    registries are lost on restart (F5); nothing is measured - no first paint,
+    no request latency, no size the embed adds, and one 195 KB JS chunk that
     nobody has profiled. Sources: vue-plan.md §§5, 7; build_proxy_ui.sh;
-    ytctl/src/tui/db.rs `yui_listens`; locales/en.toml line 64;
     web/dist/assets.
 
 15. **What follows**
@@ -200,11 +195,15 @@ chapter needs.
   size, no first paint, no request latency for /v, and no memory figure.
   Everything in the chapter about serving is 'shipped' and 'tested by unit
   test', never 'measured'.
-- No verified live browser run. vue-plan.md §5 lists phase 1's remaining
-  checks as not run, and the one integration test that starts yui against real
-  PostgreSQL (ytctl/src/tui/db.rs live_yui_starts_on_a_config_the_tui_saved)
-  is #[ignore] and gated on the YTCTL_YUI environment variable. No source
-  records a passing run of it.
+- Live browser runs exist now: the browser suites S1 (Register) and S9
+  (screens) in `ytcluster_ui/tests` passed on 2026-12-06 (SUITES.md).
+  What S9 (`tests/screens_test.rs`, headless Chrome at its default window)
+  checks: the Clusters list and side navigation, a cluster's page with its
+  node and the Runtime tab, the role badge, the language switch (German
+  offered, the page title no longer English), logout, a Guest sees no
+  cluster. Of phase 1's sign-off items, phone width (16 px gutter) and
+  dark-theme parity are still not checked by any test; of the locales, only
+  that a switch to German changes the title.
 - No upgrade or rollback story for the built-in UI. Content-hashed asset names
   and the no-cache page are in the code, but no source says what happens to an
   open browser session across a yui package upgrade, or how a bad UI build is
@@ -217,10 +216,13 @@ chapter needs.
   linux nodes', while create_systemd_service and write_with_mode are Unix-only
   (std::os::unix) and the only installer path is ytctl --ui writing a systemd
   unit. How yui runs as a service on Windows is in no source.
-- No CI that builds web/dist. build_proxy_ui.sh states npm run build is done
-  'by hand, not here', and .github/workflows carries an audit job; nothing
-  guarantees a package's embedded UI matches web/src at the commit it was cut
-  from.
+- CI: `.github/workflows/` now holds `test.yml` (group 1 suites on the lab10
+  runner, every push), `publish.yml`, `audit.yml` and `trivy.yml`.
+  `publish.yml` runs after `TestYUI` (`test.yml`) succeeds on a push to
+  master, on that same commit only (`head_sha == github.sha`), or by hand;
+  its `dist/build.sh` builds the web UI first (`cd web && npm ci && npm run
+  build`), so a package's embedded UI is built from `web/src` at the tested
+  commit. A manual run (`workflow_dispatch`) skips the test condition.
 
 ## In the contract, in no source read
 
@@ -263,8 +265,7 @@ web/vite.config.ts, web/scripts/check-locales.mjs, web/public/theme-init.js,
 web/dist/ (index.html 617 bytes, 11 assets, 256 KB total), locales/en.toml and
 ru.toml, release-notes/0.4.0.md, version.md. Service side:
 yt-cluster/ytctl/src/consts.rs, ytctl/src/actions/server_install.rs (ui_exec,
-ui_identity, ui_key_text and tests), ytctl/src/tui/db.rs (yui_listens,
-live_yui_starts_on_a_config_the_tui_saved), yt-cluster/build_proxy_ui.sh.
+ui_identity, ui_key_text and tests), yt-cluster/build_proxy_ui.sh.
 Three places where the docs are behind the code, so the chapter must prefer
 the code and say so: (1) vue-plan.md F7/D4 says keep /api/v1 unmounted, but
 src/ytc/mod.rs mounts it and src/api/mod.rs resolves URLs server-side from ids
@@ -274,16 +275,12 @@ longer builds ytctl', src/api/mod.rs), so every 'back by ytctl lib' verdict in
 that plan is design, not code; (3) web/README.md's Layout section lists four
 views while web/src/views holds six (SsoAccountView.vue, SsoConfirmView.vue),
 and vue-plan.md's whole §2 is written against Rocket, with a note at the top
-redirecting the reader to the axum code. One stale test worth reporting as
-content: ytctl's yui_listens matches the log line 'launching rocket at
-https://localhost:<port> ' while locales/en.toml line 64 now reads 'launching
-the web server at https://%{host}:%{port} ...', so the ignored live round-trip
-check would not pass as written. Status vocabulary for this chapter: the
+redirecting the reader to the axum code. Status vocabulary for this chapter: the
 embed, the four routes, the path refusals, the security headers, the TLS
 listener, the unit writers and the setup token are shipped and covered by unit
-tests in the repository; the ytctl--yui round trip is tested but opt-in and
-currently stale; nothing here is measured; phases 2-8, the no-code
-applications and the flow engine are design.
+tests in the repository; yui itself runs in the end-to-end suites
+(tests/run.sh); nothing here is measured; phases 2-8, the no-code applications
+and the flow engine are design.
 
 ## The Russian titles
 

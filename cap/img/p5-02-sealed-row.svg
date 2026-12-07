@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">One configuration row read and saved by two programs: the key file, the sealed row's bytes, and the compare-and-swap save</title>
+  <desc id="de">Top left, the 32-byte key file. HKDF-SHA256 derives a key for each purpose: the
+    row's encryption, the row's checksum, and, in yui, the session token, the session cookie and
+    signon's data key. Top right, the row: instance uuid as the key, config bytea, checksum bytea.
+    The config bytes laid out: four bytes YTC2, eight bytes of version, twelve bytes of nonce, then
+    the AES-256-GCM ciphertext of the JSON and its tag; the associated data is ytcc-config/2, the
+    instance id and the version, so a row from another instance does not open and an older version
+    than one already read is refused. The checksum is an HMAC-SHA256 of the JSON. Below, two
+    programs, ytctl's console and yui, each reading the row and saving it with an update that
+    matches the checksum it read; the second writer's update matches nothing and is refused with an
+    error, and nothing merges. Each program keeps the other's fields as it found them. Shipped; the
+    format unit-tested in yui with no recorded run; the two-program test is ytctl's and manual.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .seg  { fill: var(--accent); }
+    .seg2 { fill: var(--accent2); }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .ina  { font-size: 9.5px; font-weight: 650; fill: var(--onaccent); }
+    .ina2 { font-size: 9.5px; font-weight: 650; fill: var(--onaccent2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="16"  y="22">ONE KEY FILE</text>
+  <text class="hd" x="236" y="22">ONE ROW PER INSTANCE</text>
+
+  <!-- key file -->
+  <rect class="hi" x="16" y="34" width="196" height="40" rx="5"/>
+  <text class="nm" x="28" y="52">32 bytes, base64</text>
+  <text class="dt" x="28" y="66">between KEY lines</text>
+  <path class="ag" d="M114 74 V 86"/><polygon class="agh" points="114,92 111,86 117,86"/>
+  <text class="fm" x="122" y="88">HKDF-SHA256</text>
+  <rect class="bx" x="16" y="96" width="196" height="108" rx="5"/>
+  <text class="cd mono" x="28" y="114">ytcc-config/2 encryption</text>
+  <text class="cd mono" x="28" y="129">ytcc-config/2 checksum</text>
+  <text class="dt" x="28" y="148">in yui also:</text>
+  <text class="cd mono" x="28" y="163">yui-session-jwt/1</text>
+  <text class="cd mono" x="28" y="178">yui-cookie/1</text>
+  <text class="cd mono" x="28" y="193">yui-signon-data/1</text>
+
+  <!-- the row -->
+  <rect class="bx" x="236" y="34" width="468" height="170" rx="5"/>
+  <text class="cd mono" x="248" y="52">instance uuid (key)  |  config bytea  |  checksum bytea</text>
+  <text class="hd" x="248" y="76">CONFIG, IN THE SECOND FORMAT</text>
+  <rect class="seg"  x="248" y="84" width="52"  height="26"/>
+  <text class="ina" x="274" y="101" text-anchor="middle">YTC2</text>
+  <rect class="seg2" x="302" y="84" width="76"  height="26"/>
+  <text class="ina2" x="340" y="101" text-anchor="middle">version 8</text>
+  <rect class="seg"  x="380" y="84" width="84"  height="26"/>
+  <text class="ina" x="422" y="101" text-anchor="middle">nonce 12</text>
+  <rect class="hi"   x="466" y="84" width="226" height="26"/>
+  <text class="nm" x="579" y="101" text-anchor="middle">AES-256-GCM(JSON) + tag</text>
+  <text class="dt" x="248" y="128">associated data:</text>
+  <text class="cd mono" x="336" y="128">"ytcc-config/2" 0 &lt;instance id&gt; 0 &lt;version&gt;</text>
+  <text class="dt" x="248" y="146">another instance's row does not open; a version older than one</text>
+  <text class="dt" x="248" y="159">already read in the process is refused as a rollback</text>
+  <text class="dt" x="248" y="178">checksum = HMAC-SHA256 of the JSON; the first, older format is</text>
+  <text class="dt" x="248" y="191">still read, and written again in this one at once</text>
+
+  <!-- two writers -->
+  <text class="hd" x="16" y="232">TWO PROGRAMS, ONE SAVE RULE</text>
+  <rect class="bx" x="16" y="242" width="160" height="58" rx="5"/>
+  <text class="nm" x="28" y="260">ytctl's console</text>
+  <text class="dt" x="28" y="276">reads, keeps yui's fields,</text>
+  <text class="dt" x="28" y="289">saves</text>
+  <rect class="bx" x="16" y="306" width="160" height="46" rx="5"/>
+  <text class="nm" x="28" y="324">yui</text>
+  <text class="dt" x="28" y="340">keeps the console's fields</text>
+
+  <path class="ag" d="M176 270 H 222"/><polygon class="agh" points="228,270 222,267 222,273"/>
+  <path class="ag" d="M176 328 H 222"/><polygon class="agh" points="228,328 222,325 222,331"/>
+
+  <rect class="hi" x="228" y="242" width="250" height="110" rx="5"/>
+  <text class="fm" x="240" y="260">ONE TRANSACTION, ONE SAVE AT A TIME</text>
+  <text class="cd mono" x="240" y="278">update ... set config = $1,</text>
+  <text class="cd mono" x="240" y="292">  checksum = $2</text>
+  <text class="cd mono" x="240" y="306">where instance = $3</text>
+  <text class="cd mono" x="240" y="320">  and checksum = $4</text>
+  <text class="dt" x="240" y="340">$4: the checksum this program read</text>
+
+  <path class="ag" d="M478 296 H 494"/><polygon class="agh" points="500,296 494,293 494,299"/>
+  <rect class="wn" x="500" y="242" width="204" height="110" rx="5"/>
+  <text class="nm" x="512" y="260">the second writer</text>
+  <text class="dt" x="512" y="278">its update matches no row:</text>
+  <text class="cd mono" x="512" y="294">check checksum wrong,</text>
+  <text class="cd mono" x="512" y="308">if yes, then reload and fail</text>
+  <text class="dt" x="512" y="326">nothing merges; it loses</text>
+  <text class="dt" x="512" y="339">its save and learns it here</text>
+</svg>

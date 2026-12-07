@@ -20,7 +20,12 @@ contents as coming.
 
 | edition | parts | contents |
 |---|---|---|
-| en | 1, 2, 3, 4 | 5 |
+| en | 1, 2, 3, 4, 5 | |
+
+## 2026-12-07
+
+- en: the front page
+- en: Part 5, 14 chapters and the part page
 
 ## 2026-12-06
 

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A form in layers: generated from the catalog, overridden by a document, checked by thirteen rules, saved as a version</title>
+  <desc id="de">Left to right. The base, one of a table, a function or a configuration module. The
+    generated form, built from the catalog with no document: a table from pg_attribute, its key and
+    its single-column foreign keys; a function from pg_proc's input arguments; a module from
+    yt_help_with_defaults; each field typed from its PostgreSQL type, titled with its name,
+    described by its comment, required when not nullable, without a default and not generated. The
+    document, which only overrides: schema, uischema, meta, fields, access, rows, soft_delete. The
+    validator: thirteen rules, each problem with its place in the document; any problem and the
+    document is not saved, whoever wrote it, a person or the model service, whose draft route
+    answers 501. The saved row in yt_nc_form, a draft or published version. All of it is in the
+    tree and not compiled into the binary.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fg   { font-size: 9px; fill: var(--ink2); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">BASE</text>
+  <text class="hd" x="138" y="22">GENERATED</text>
+  <text class="hd" x="318" y="22">DOCUMENT</text>
+  <text class="hd" x="452" y="22">VALIDATOR</text>
+  <text class="hd" x="596" y="22">SAVED</text>
+
+  <rect class="bx" x="16" y="32" width="110" height="150" rx="5"/>
+  <text class="cd mono" x="26" y="52">table:</text>
+  <text class="dt" x="26" y="66">db.schema.table</text>
+  <text class="cd mono" x="26" y="92">function:</text>
+  <text class="dt" x="26" y="106">db.schema.name</text>
+  <text class="cd mono" x="26" y="132">config:</text>
+  <text class="dt" x="26" y="146">module</text>
+  <path class="ag" d="M126 107 H 132"/><polygon class="agh" points="138,107 132,104 132,110"/>
+
+  <rect class="hi" x="138" y="32" width="168" height="150" rx="5"/>
+  <text class="dt" x="148" y="50">from the catalog, no document:</text>
+  <text class="cd mono" x="148" y="68">pg_attribute</text><text class="dt" x="218" y="68">, key, FKs</text>
+  <text class="cd mono" x="148" y="84">pg_proc</text><text class="dt" x="196" y="84">input arguments</text>
+  <text class="cd mono" x="148" y="100">yt_help_with_defaults</text>
+  <text class="dt" x="148" y="120">typed from the PostgreSQL</text>
+  <text class="dt" x="148" y="133">type; titled, described by</text>
+  <text class="dt" x="148" y="146">the comment; required when</text>
+  <text class="dt" x="148" y="159">not null, no default, not</text>
+  <text class="dt" x="148" y="172">generated</text>
+  <path class="ag" d="M306 107 H 312"/><polygon class="agh" points="318,107 312,104 312,110"/>
+
+  <rect class="bx" x="318" y="32" width="122" height="150" rx="5"/>
+  <text class="dt" x="328" y="50">only overrides:</text>
+  <text class="cd mono" x="328" y="68">schema</text>
+  <text class="cd mono" x="328" y="84">uischema</text>
+  <text class="cd mono" x="328" y="100">meta</text>
+  <text class="cd mono" x="328" y="116">fields</text>
+  <text class="cd mono" x="328" y="132">access</text>
+  <text class="cd mono" x="328" y="148">rows, soft_delete</text>
+  <text class="dt" x="328" y="170">as YAML text</text>
+  <path class="ag" d="M440 107 H 446"/><polygon class="agh" points="452,107 446,104 446,110"/>
+
+  <rect class="hi" x="452" y="32" width="132" height="150" rx="5"/>
+  <text class="nm" x="462" y="50">thirteen rules</text>
+  <text class="dt" x="462" y="66">each problem: a place</text>
+  <text class="dt" x="462" y="79">in the document and</text>
+  <text class="dt" x="462" y="92">a text</text>
+  <text class="dt" x="462" y="112">any problem: not</text>
+  <text class="dt" x="462" y="125">saved, whoever</text>
+  <text class="dt" x="462" y="138">wrote it</text>
+  <path class="ag" d="M584 107 H 590"/><polygon class="agh" points="596,107 590,104 590,110"/>
+
+  <rect class="bx" x="596" y="32" width="108" height="150" rx="5"/>
+  <text class="cd mono" x="606" y="52">yt_nc_form</text>
+  <text class="dt" x="606" y="70">path</text>
+  <text class="dt" x="606" y="84">version</text>
+  <text class="dt" x="606" y="98">draft or</text>
+  <text class="dt" x="606" y="111">published</text>
+  <text class="dt" x="606" y="125">base, doc</text>
+
+  <rect class="wn" x="318" y="196" width="266" height="40" rx="5"/>
+  <text class="dt" x="330" y="212">a model's draft: forms/draft answers 501,</text>
+  <text class="dt" x="330" y="226">no model service is configured</text>
+  <path class="ag" d="M450 196 V 188"/><polygon class="agh" points="450,182 447,188 453,188"/>
+
+  <rect class="band" x="16" y="250" width="688" height="38" rx="4"/>
+  <text class="nm" x="28" y="268">In the tree, not compiled into 0.4.1: src/nocode, web/src/nocode.</text>
+  <text class="dt" x="28" y="282">A form exists for every base before anyone writes a document; a document says only what the catalog does not.</text>
+</svg>

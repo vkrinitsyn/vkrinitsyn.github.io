@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The no-code base: one published format for each part of the problem, and what follows or runs each</title>
+  <desc id="de">Three lanes. Forms: a document of JSON Schema overrides and a JSON Forms UI schema,
+    kept as YAML in yt_nc_form, rendered by JSON Forms' Vue renderer with yui's own cell renderers
+    registered above the vanilla ones; the dependencies are in the shipped application's build and
+    the pages are not routed - in the tree. Flows: an OpenFlow document, the flow format Windmill
+    publishes, kept in yt_nc_flow; one module kind to one thing YT runs - a script to rppd or to SQL
+    as the caller's role, an approval to the etcd server's gate, a branch and a loop to an executor
+    YT would write in Rust from the documentation, which does not exist - design. BPMN 2.0: read and
+    written for exchange, mapped onto OpenFlow's subset, an element outside it refused by name, never
+    executed - design, nothing in the tree. Below, the two filters applied before the four measures:
+    no format without a published specification, no code under a licence that would bind yui; and
+    the four measures, reuse, popularity, extensibility, complexity.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .ds   { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fg   { font-size: 9px; fill: var(--ink2); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">THE FORMAT</text>
+  <text class="hd" x="252" y="22">KEPT IN</text>
+  <text class="hd" x="400" y="22">FOLLOWED OR RUN BY</text>
+
+  <!-- forms -->
+  <rect class="hi" x="16" y="32" width="220" height="70" rx="5"/>
+  <text class="nm" x="28" y="50">a form</text>
+  <text class="dt" x="28" y="66">JSON Schema overrides and a</text>
+  <text class="dt" x="28" y="79">JSON Forms UI schema, as YAML</text>
+  <text class="fm" x="224" y="94" text-anchor="end">IN THE TREE</text>
+  <path class="ag" d="M236 67 H 246"/><polygon class="agh" points="252,67 246,64 246,70"/>
+  <rect class="bx" x="252" y="32" width="132" height="70" rx="5"/>
+  <text class="cd mono" x="262" y="50">yt_nc_form</text>
+  <text class="dt" x="262" y="66">a row per version:</text>
+  <text class="dt" x="262" y="79">path, state, base</text>
+  <path class="ag" d="M384 67 H 394"/><polygon class="agh" points="400,67 394,64 394,70"/>
+  <rect class="hi" x="400" y="32" width="304" height="70" rx="5"/>
+  <text class="nm" x="412" y="50">JSON Forms' Vue renderer, 3.6</text>
+  <text class="dt" x="412" y="66">vanilla renderers, yui's own above them: a blob,</text>
+  <text class="dt" x="412" y="79">an encrypted value, JSON as a table, a reference</text>
+  <text class="dt" x="412" y="94">in the shipped build; the pages are not routed</text>
+
+  <!-- flows -->
+  <rect class="bx" x="16" y="112" width="220" height="84" rx="5"/>
+  <text class="nm" x="28" y="130">a flow</text>
+  <text class="dt" x="28" y="146">an OpenFlow document: modules -</text>
+  <text class="dt" x="28" y="159">script, sub-flow, loop, branch one,</text>
+  <text class="dt" x="28" y="172">branch all; a suspend for approvals</text>
+  <text class="fg" x="224" y="188" text-anchor="end">DESIGN; ONE SAMPLE</text>
+  <path class="ag" d="M236 154 H 246"/><polygon class="agh" points="252,154 246,151 246,157"/>
+  <rect class="bx" x="252" y="112" width="132" height="84" rx="5"/>
+  <text class="cd mono" x="262" y="130">yt_nc_flow</text>
+  <text class="dt" x="262" y="146">runs, steps and sign-</text>
+  <text class="dt" x="262" y="159">offs declared in</text>
+  <text class="cd mono" x="262" y="172">yt_nc.yaml</text>
+  <path class="ag" d="M384 154 H 394"/><polygon class="agh" points="400,154 394,151 394,157"/>
+  <rect class="ds" x="400" y="112" width="304" height="84" rx="5"/>
+  <text class="nm" x="412" y="130">an executor YT would write, in Rust</text>
+  <text class="dt" x="412" y="146">script -&gt; rppd, or SQL as the caller's role</text>
+  <text class="dt" x="412" y="159">approval -&gt; the etcd server's approval gate</text>
+  <text class="dt" x="412" y="172">branch, loop -&gt; the executor itself</text>
+  <text class="fg" x="692" y="188" text-anchor="end">DOES NOT EXIST</text>
+
+  <!-- bpmn -->
+  <rect class="ds" x="16" y="206" width="220" height="62" rx="5"/>
+  <text class="nm" x="28" y="224">BPMN 2.0</text>
+  <text class="dt" x="28" y="240">every process tool's exchange</text>
+  <text class="dt" x="28" y="253">format</text>
+  <text class="fg" x="224" y="260" text-anchor="end">DESIGN; NOT IN THE TREE</text>
+  <path class="ag" d="M236 237 H 394"/><polygon class="agh" points="400,237 394,234 394,240"/>
+  <text class="dt" x="262" y="230">read and written,</text>
+  <text class="dt" x="262" y="252">as a flow</text>
+  <rect class="ds" x="400" y="206" width="304" height="62" rx="5"/>
+  <text class="nm" x="412" y="224">translated onto OpenFlow's subset</text>
+  <text class="dt" x="412" y="240">an element outside it refused by name</text>
+  <text class="dt" x="412" y="253">never executed as BPMN</text>
+
+  <rect class="band" x="16" y="282" width="688" height="56" rx="4"/>
+  <text class="nm" x="28" y="302">Two filters first: a published specification, and no code under a licence that would bind yui.</text>
+  <text class="dt" x="28" y="318">Then four measures: reuse, popularity, extensibility, complexity. A format was taken where its engine's</text>
+  <text class="dt" x="28" y="331">code was not: followed from its documentation. Solid panels: in the tree; dashed: design, nothing built.</text>
+</svg>

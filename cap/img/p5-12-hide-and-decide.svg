@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A form in the tree: the server computes a caller's rights, the browser draws them, and every write is decided again on the server</title>
+  <desc id="de">Left, two kinds of caller: a LABAC caller, yui started with --sso, whose level on the
+    form's resource comes from signon; and a Role caller, yui's own sign-in, level 5 if it may write
+    the cluster and 1 if it may only read. Middle, the server computes the caller's rights from the
+    form document: the actions its level reaches - select 1, insert 2, update 3, soft delete 4,
+    delete 5 - and the fields hidden or read only below a level. Up to the browser: the rights, used
+    only to draw - a button not offered, a field greyed or absent. Back from the browser: a write,
+    trusted for nothing. On the server again: the action allowed; refused_fields, which refuses the
+    whole request if it names a hidden or read-only field; the table's cluster settings; and the row
+    predicate appended to the WHERE of every statement - column = ANY of the person's values, or
+    FALSE - for a LABAC caller. A warn note: the LABAC caller is not wired, signon is built without
+    LABAC, and the module is not compiled. In the tree, not in the binary.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .ds   { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+  </style>
+
+  <text class="hd" x="16"  y="22">CALLERS</text>
+  <text class="hd" x="196" y="22">THE SERVER</text>
+  <text class="hd" x="548" y="22">THE BROWSER</text>
+
+  <rect class="ds" x="16" y="34" width="164" height="62" rx="5"/>
+  <text class="nm" x="26" y="52">LABAC caller</text>
+  <text class="dt" x="26" y="67">--sso; a level per resource</text>
+  <text class="dt" x="26" y="80">from signon</text>
+  <rect class="bx" x="16" y="104" width="164" height="62" rx="5"/>
+  <text class="nm" x="26" y="122">Role caller</text>
+  <text class="dt" x="26" y="137">yui's own sign-in: 5 if it may</text>
+  <text class="dt" x="26" y="150">write the cluster, else 1</text>
+  <path class="ag" d="M180 100 H 190"/><polygon class="agh" points="196,100 190,97 190,103"/>
+
+  <rect class="hi" x="196" y="34" width="330" height="132" rx="5"/>
+  <text class="nm" x="208" y="52">rights(caller, form document)</text>
+  <text class="dt" x="208" y="70">actions the level reaches</text>
+  <text class="cd mono" x="208" y="86">select 1  insert 2  update 3</text>
+  <text class="cd mono" x="208" y="100">soft_delete 4  delete 5</text>
+  <text class="dt" x="208" y="118">fields hidden or read only below a level;</text>
+  <text class="dt" x="208" y="131">an encrypted cell's reveal, decrypted here</text>
+  <text class="fm" x="514" y="158" text-anchor="end">FOR DRAWING ONLY</text>
+
+  <path class="ar" d="M526 80 H 540"/><polygon class="ah" points="548,80 540,76 540,84"/>
+  <rect class="bx" x="548" y="34" width="156" height="132" rx="5"/>
+  <text class="nm" x="560" y="52">hides</text>
+  <text class="dt" x="560" y="68">a button not offered</text>
+  <text class="dt" x="560" y="81">a field greyed or absent</text>
+  <text class="nm" x="560" y="112">sends a write</text>
+  <text class="dt" x="560" y="128">trusted for nothing</text>
+
+  <path class="ag" d="M626 166 V 190 H 532"/><polygon class="agh" points="526,190 532,187 532,193"/>
+
+  <rect class="hi" x="196" y="180" width="330" height="112" rx="5"/>
+  <text class="nm" x="208" y="198">every write, decided again</text>
+  <text class="dt" x="208" y="215">1  the action allowed for this caller</text>
+  <text class="dt" x="208" y="230">2  refused_fields: a hidden or read-only field named -</text>
+  <text class="dt" x="222" y="243">the request refused whole</text>
+  <text class="dt" x="208" y="258">3  the table's cluster settings do not refuse it</text>
+  <text class="dt" x="208" y="273">4  the row predicate in the statement's WHERE</text>
+  <text class="cd mono" x="236" y="286">"region" = ANY($n)   or   FALSE</text>
+
+  <rect class="wn" x="16" y="180" width="164" height="112" rx="5"/>
+  <text class="fw" x="26" y="198">NOT YET</text>
+  <text class="dt" x="26" y="214">signon built without LABAC;</text>
+  <text class="dt" x="26" y="227">the LABAC caller not wired:</text>
+  <text class="dt" x="26" y="240">the form routes build a</text>
+  <text class="dt" x="26" y="253">Role caller only; the</text>
+  <text class="dt" x="26" y="266">module not compiled</text>
+
+  <rect class="bx" x="548" y="202" width="156" height="90" rx="5"/>
+  <text class="nm" x="560" y="220">who edits a form</text>
+  <text class="dt" x="560" y="236">LABAC: update on the</text>
+  <text class="dt" x="560" y="249">kind nocode at its path</text>
+  <text class="dt" x="560" y="265">Role: may write the</text>
+  <text class="dt" x="560" y="278">cluster</text>
+
+  <rect class="ds" x="16" y="304" width="688" height="44" rx="5"/>
+  <text class="nm" x="28" y="322">The screen is a projection of a decision the server makes per request.</text>
+  <text class="dt" x="28" y="338">src/nocode/access.rs and runner.rs: in the tree, not in the binary. Dashed: not wired or not built.</text>
+</svg>

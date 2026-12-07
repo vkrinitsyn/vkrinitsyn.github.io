@@ -114,18 +114,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
     face calls the function, and never re-types what the function does.
     Source: vue-plan.md §7 F2.
 
-11. **Four routes that print and return 200, and a dialog that reports
-    success**
-    Finding F3, severe: purge_api.rs prints and returns 200 for all four purge
-    and pause routes while the dialog reports success to the operator, and
-    ytctl has no pause or purge function to call either - the advice is to use
-    the CLI's purge_extensions and check the result on the server. Same class
-    as Part 1 ch16's wal field, which was accepted, stored, displayed and
-    inert: an interface that cannot fail is worse than one that refuses, and
-    this is the strongest argument in the chapter for its own thesis. Sources:
-    vue-plan.md §7 F3, cap/p1/16.
-
-12. **What the face is today: six views, four of them a door**
+11. **What the face is today: six views, four of them a door**
     web/src/views/ holds LoginView, RegisterView, SsoAccountView,
     SsoConfirmView, ClustersView and ClusterView - about 1,400 lines, "phase
     1" by nocode.md §1's own label - so four of the six screens are sign-in.
@@ -136,7 +125,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
     plan C applications instead. Sources: ytcluster_ui/web/src/views/,
     nocode.md §1, README.md §§done, TODO, vue-plan.md §5.
 
-13. **Where the argument fails**
+12. **Where the argument fails**
     Five concessions, each sourced: the row is SQL-shaped and not SQL-readable
     (module A is base64 protobuf through yt_ct_encode, the console's own
     config an AES blob), so "operated through SQL" is not "inspectable in
@@ -152,7 +141,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
     query strings; and nothing in this chapter is measured - the claim that a
     cluster needs a face is asserted everywhere and priced nowhere.
 
-14. **What follows**
+13. **What follows**
     ch02 ytctl as installer and operator; ch03 the Vue app inside the binary;
     ch04 the five seconds a dashboard has; ch05 the sub-cell editor over one
     cell of yt_config; ch06 the configuration minimum; ch07-08 the no-code
@@ -182,11 +171,11 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
   qualitatively but not bounded - the chapter cannot say what a compromised
   yui can and cannot do.
 - There is no written contract or policy anywhere for what the face may not
-  do. The chapter's central rule has to be derived from findings F1, F2 and F3
+  do. The chapter's central rule has to be derived from findings F1 and F2
   rather than cited from a design document, and that derivation is the book's
   own, not the project's.
-- Status of the three severe findings is open. F1, F2 and F3 each have an
-  owner decision pending (D1, D2, D3 in vue-plan.md §8) and no source read
+- Status of the severe findings F1 and F2 is open (F3 is fixed). Each has an
+  owner decision pending (D1, D2 in vue-plan.md §8) and no source read
   says any of them has been decided since 2026-11-14, so every one must be
   dated rather than reported as current.
 - Part 1 ch29's reason 3 - a change is tracked by adding a history table with
@@ -203,10 +192,9 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
 
 - "Never a second control plane" is not a description of what is built. The
   sources document the opposite in four shipped places: the web's own trigger
-  SQL (F2, severe), the purge and pause stubs that report success (F3,
-  severe), the in-memory job and diff registries (F5), and the encrypted
-  InstanceConfig blob with its field loss (F1, severe). The chapter can hold
-  the clause only as a rule the system is measured against, with the
+  SQL (F2, severe), the in-memory job and diff registries (F5), and the
+  encrypted InstanceConfig blob with its field loss (F1, severe). The chapter
+  can hold the clause only as a rule the system is measured against, with the
   violations named - not as a statement of fact, and the plan row should be
   corrected to say so rather than quietly widened.
 - "Every operation is a row" overstates pillar 22, which itself says "almost
@@ -257,18 +245,18 @@ with its three properties. Under R2's one-sentence-once rule this chapter
 cites all four and develops only reasons 4 and 5 (operators without shell
 access; rows are easier to expose in a web interface) and the three job
 properties, which it then shows the web UI not having. Part 1 ch16 owns the
-inert wal field; §11 names the purge stubs as the same class rather than
-re-arguing it.  Dating caveat that applies to every number taken from
-vue-plan.md: it was written 2026-11-09 by a read-only analysis that built and
-ran nothing, and it carries its own 2026-11-14 note that the Rocket-to-axum
-move and the Ext JS removal happened after it was written. Its route counts
-(65 mounted API handlers, 36 static, 1 unmounted; 102 handler attributes),
-line counts and findings F1-F12 are "facts as observed" on that date and must
-be tagged with it. vue-plan.md §8 D6 is decided (owner, 2026-11-11); D1-D5 are
-open.  One plan/source naming mismatch, noted for ch02 rather than fixed here:
-the plan's ch02 row cites "ytcluster_ui/README.md §ytctl TUI", and the section
-is actually headed "One config with ytctl's TUI". No source named for this
-chapter is missing.
+inert wal field; the purge stubs are not in this chapter (F3 fixed, cut).
+Dating caveat that applies to every number taken from vue-plan.md: it was
+written 2026-11-09 by a read-only analysis that built and ran nothing, and it
+carries its own 2026-11-14 note that the Rocket-to-axum move and the Ext JS
+removal happened after it was written. Its route counts (65 mounted API
+handlers, 36 static, 1 unmounted; 102 handler attributes), line counts and
+findings F1-F12 are "facts as observed" on that date and must be tagged with it.
+vue-plan.md §8 D6 is decided (owner, 2026-11-11); D1-D5 are open.  One
+plan/source naming mismatch, noted for ch02 rather than fixed here: the plan's
+ch02 row cites "ytcluster_ui/README.md §ytctl TUI", and the section is actually
+headed "One config with ytctl's TUI". No source named for this chapter is
+missing.
 
 ## The Russian titles
 

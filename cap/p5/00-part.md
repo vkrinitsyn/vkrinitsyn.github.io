@@ -15,13 +15,17 @@ permalink: /cap/5/
 
 Almost every operation in this system is a row in a table and almost every
 status is a `select`, which is the right API and a poor interface. This part is
-about the interface: a console installer that shows every command it runs, a
-dashboard built for the five seconds an operator has, and a typed editor over a
-single cell of configuration. Sign-in through the identity service, bearer tokens
-against proof of possession and which one an operator console actually needs,
-approvals as a modelled process, and what a user at a given level may see. It
-closes with the roadmap as it stands - done, in progress, not started - because
-this is the part of the system that changes fastest.
+about `yui`, the interface: one binary that speaks PostgreSQL and SSH to the
+cluster and HTTPS to a browser, with its Vue application built in. What it
+reads and how it grades a node's own report; the configuration rows it writes,
+and where a save overwrites more than it shows; what it runs on a host through
+`ytctl`, and the minimum it needs to start. Sign-in through `signon` by a
+strict rules file, and a session that carries a proof of possession, read
+against the standards. Then the no-code forms and flows - the formats chosen,
+the plan, approvals as a modelled process, levels applied to rows and fields -
+which are in the repository and not yet in the binary, and what an audit trail
+of the interface would need. It closes with the state of all of it on one
+date, because this is the part of the system that changes fastest.
 
 14 chapters. The author's original outline for this part is kept verbatim
 in [the outline](../part_plan.md); the bullet-to-chapter mapping is in

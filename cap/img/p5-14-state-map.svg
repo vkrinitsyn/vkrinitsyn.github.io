@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">Where each part of yui stands on 2026-12-07: on a page, in the API only, in the tree, design, or in no plan</title>
+  <desc id="de">Five lanes from left to right, each a state: shipped and on a page; shipped in the
+    API only; in the tree, not in the product; design; neither code nor plan. Each item is a chip in its lane,
+    with a tick and the word tested where a suite of the lab run covers it. On a page: sign-in,
+    own and through signon; the clusters list; a cluster's nodes and their runtime state. API only:
+    discovery and nodes over SSH; provision, install, purge, pause; tables, settings, triggers;
+    jobs and diffs, in memory; SQL and shell on a node; health, samples, activity. In the tree: the
+    Monitor, Jobs and Diff pages; the no-code forms and their pages; the access module with levels;
+    a row's history panel. Design: flows and their executor; approval steps; BPMN in and out;
+    hashed sign-offs; administration pages that write, waiting on a decision. Neither code nor plan in
+    any source read: certificate renewal; a record of an operation with the person in it; a dnf
+    provisioning path. Below: CI runs the four login tests on every push; the suites ran
+    once by hand on the lab host; the unit tests have no recorded run.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .lane { fill: var(--panel); }
+    .c1   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .c2   { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.25; }
+    .c3   { fill: none; stroke: var(--ink2); stroke-width: 1.25; }
+    .c4   { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .c5   { fill: none; stroke: var(--warn); stroke-width: 1.25; stroke-dasharray: 2 3; }
+    .nm   { font-size: 10px; font-weight: 600; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .lh   { font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+    .ls   { font-size: 9px; fill: var(--ink2); }
+    .tk   { font-size: 8px; fill: var(--ok); font-weight: 700; letter-spacing: .05em; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <!-- lanes -->
+  <rect class="lane" x="16"  y="16" width="132" height="290" rx="4"/>
+  <rect class="lane" x="156" y="16" width="132" height="290" rx="4"/>
+  <rect class="lane" x="296" y="16" width="132" height="290" rx="4"/>
+  <rect class="lane" x="436" y="16" width="132" height="290" rx="4"/>
+  <rect class="lane" x="576" y="16" width="128" height="290" rx="4"/>
+  <text class="lh" x="24"  y="34">ON A PAGE</text><text class="ls" x="24" y="47">shipped, shown</text>
+  <text class="lh" x="164" y="34">API ONLY</text><text class="ls" x="164" y="47">shipped, no page calls it</text>
+  <text class="lh" x="304" y="34">IN THE TREE</text><text class="ls" x="304" y="47">written, not in the product</text>
+  <text class="lh" x="444" y="34">DESIGN</text><text class="ls" x="444" y="47">specified, nothing built</text>
+  <text class="lh" x="584" y="34">NO CODE, NO PLAN</text><text class="ls" x="584" y="47">in no source read</text>
+
+  <!-- on a page -->
+  <rect class="c1" x="22" y="58" width="120" height="38" rx="5"/><text class="nm" x="30" y="74">sign-in, own</text><text class="tk" x="30" y="88">TESTED S1 S2 S9</text>
+  <rect class="c1" x="22" y="102" width="120" height="38" rx="5"/><text class="nm" x="30" y="118">sign-in, --sso</text><text class="tk" x="30" y="132">TESTED S10, NO LOGIN</text>
+  <rect class="c1" x="22" y="146" width="120" height="38" rx="5"/><text class="nm" x="30" y="162">the clusters list</text><text class="tk" x="30" y="176">TESTED S9</text>
+  <rect class="c1" x="22" y="190" width="120" height="38" rx="5"/><text class="nm" x="30" y="206">nodes, runtime tab</text><text class="tk" x="30" y="220">TESTED S9 S13</text>
+
+  <!-- api only -->
+  <rect class="c2" x="162" y="58" width="120" height="38" rx="5"/><text class="nm" x="170" y="74">discovery, nodes</text><text class="tk" x="170" y="88">TESTED S4 S11 S13</text>
+  <rect class="c2" x="162" y="102" width="120" height="38" rx="5"/><text class="nm" x="170" y="118">provision, purge</text><text class="tk" x="170" y="132">TESTED S11 S16</text>
+  <rect class="c2" x="162" y="146" width="120" height="38" rx="5"/><text class="nm" x="170" y="162">tables, triggers</text><text class="tk" x="170" y="176">TESTED S14</text>
+  <rect class="c2" x="162" y="190" width="120" height="38" rx="5"/><text class="nm" x="170" y="206">jobs, diffs (memory)</text><text class="tk" x="170" y="220">TESTED S8 S15</text>
+  <rect class="c2" x="162" y="234" width="120" height="38" rx="5"/><text class="nm" x="170" y="250">SQL, shell on a node</text><text class="tk" x="170" y="264">TESTED S12</text>
+  <rect class="c2" x="162" y="278" width="120" height="24" rx="5"/><text class="nm" x="170" y="294">health, samples  <tspan class="tk">S6 S13</tspan></text>
+
+  <!-- in the tree -->
+  <rect class="c3" x="302" y="58" width="120" height="38" rx="5"/><text class="nm" x="310" y="74">Monitor, Jobs, Diff</text><text class="dt" x="310" y="88">pages, no route</text>
+  <rect class="c3" x="302" y="102" width="120" height="38" rx="5"/><text class="nm" x="310" y="118">no-code forms</text><text class="dt" x="310" y="132">S7a: 2 of 13</text>
+  <rect class="c3" x="302" y="146" width="120" height="38" rx="5"/><text class="nm" x="310" y="162">levels on a form</text><text class="dt" x="310" y="176">caller not wired</text>
+  <rect class="c3" x="302" y="190" width="120" height="38" rx="5"/><text class="nm" x="310" y="206">a row's history</text><text class="dt" x="310" y="220">reads, writes nothing</text>
+
+  <!-- design -->
+  <rect class="c4" x="442" y="58" width="120" height="38" rx="5"/><text class="nm" x="450" y="74">flows</text><text class="dt" x="450" y="88">OpenFlow; a sample</text>
+  <rect class="c4" x="442" y="102" width="120" height="38" rx="5"/><text class="nm" x="450" y="118">approval steps</text><text class="dt" x="450" y="132">waits on P4, P5</text>
+  <rect class="c4" x="442" y="146" width="120" height="38" rx="5"/><text class="nm" x="450" y="162">BPMN in and out</text><text class="dt" x="450" y="176">P8</text>
+  <rect class="c4" x="442" y="190" width="120" height="38" rx="5"/><text class="nm" x="450" y="206">sign-offs, hashed</text><text class="dt" x="450" y="220">table declared</text>
+  <rect class="c4" x="442" y="234" width="120" height="38" rx="5"/><text class="nm" x="450" y="250">pages that write</text><text class="dt" x="450" y="264">wait on a decision</text>
+
+  <!-- not built -->
+  <rect class="c5" x="582" y="58" width="116" height="38" rx="5"/><text class="nm" x="590" y="74">certificate renewal</text><text class="dt" x="590" y="88">/auth/cert is 501</text>
+    <rect class="c5" x="582" y="102" width="116" height="38" rx="5"/><text class="nm" x="590" y="118">a record with</text><text class="dt" x="590" y="132">the person in it</text>
+  <rect class="c5" x="582" y="146" width="116" height="38" rx="5"/><text class="nm" x="590" y="162">dnf provisioning</text><text class="dt" x="590" y="176">APT only</text>
+
+  <rect class="band" x="16" y="318" width="688" height="70" rx="4"/>
+  <text class="nm" x="28" y="336">The evidence under each word</text>
+  <text class="dt" x="28" y="352">tested: one lab run of the suites, 2026-12-06, tree 8a808fd with uncommitted changes. CI on every push: the four</text>
+  <text class="dt" x="28" y="365">login tests (run 47723229542 on f1f521f). Unit tests: no recorded run. Shipped: 0.4.1 as published from f1f521f.</text>
+  <text class="dt" x="28" y="378">Lanes differ by outline as well as colour: solid, solid, thin, dashed, dotted.</text>
+</svg>

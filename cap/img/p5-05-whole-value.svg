@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">A save of a table's settings: ten fields in, twenty-one written, the stored value never read</title>
+  <desc id="de">Left, the request: ten fields, each with its default, and one of them, timeout_sec,
+    changed by the operator. Middle, the value yui builds and passes to yt_ct_encode on the leader:
+    the ten fields mapped into the extension's table configuration, and eleven more fields written
+    with fixed empty or default values - wal, recon, ignore_col, filter, db_source, az_routing,
+    shard_cfg, parallel_apply, ts_col, blob, cluster_sequence, asz, on_commit_clickhouse. Right, a
+    stored value set another way, with a shard policy, ignored columns and a row filter; the arrow
+    from it to the save is crossed out, because the save does not read it, and the fields set
+    another way are struck through as reset. Below, the statement: a plain UPDATE whose WHERE names
+    the row and not its old value, so the last writer wins. A dashed panel: what an edit that is
+    safe would need - read the stored value, change only the fields changed, refuse if the stored
+    value moved - drawn as not built.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .nb   { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .cdw  { font-size: 9.5px; fill: var(--warn); }
+    .cdm  { font-size: 9.5px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .fg   { font-size: 9px; fill: var(--ink2); font-weight: 700; letter-spacing: .08em; }
+    .strike { stroke: var(--warn); stroke-width: 1.25; }
+    .ar   { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .ah   { fill: var(--accent); }
+    .x    { stroke: var(--warn); stroke-width: 2.25; }
+    .aw   { stroke: var(--warn); stroke-width: 1.25; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <text class="hd" x="16"  y="22">THE REQUEST</text>
+  <text class="hd" x="214" y="22">WHAT YUI WRITES</text>
+  <text class="hd" x="510" y="22">WHAT WAS STORED</text>
+
+  <!-- request -->
+  <rect class="bx" x="16" y="32" width="176" height="196" rx="5"/>
+  <text class="cd mono" x="26" y="50">timeout_sec</text><text class="cd mono" x="182" y="50" text-anchor="end">30</text>
+  <rect class="hi" x="20" y="39" width="168" height="16" rx="3" style="fill:none"/>
+  <text class="cdm mono" x="26" y="68">aggregate_timeout</text><text class="cdm mono" x="182" y="68" text-anchor="end">true</text>
+  <text class="cdm mono" x="26" y="84">sequential_consist.</text><text class="cdm mono" x="182" y="84" text-anchor="end">false</text>
+  <text class="cdm mono" x="26" y="100">cluster_commit</text><text class="cdm mono" x="182" y="100" text-anchor="end">"half"</text>
+  <text class="cdm mono" x="26" y="116">document_merge</text><text class="cdm mono" x="182" y="116" text-anchor="end">false</text>
+  <text class="cdm mono" x="26" y="132">on_commit_python</text><text class="cdm mono" x="182" y="132" text-anchor="end">false</text>
+  <text class="cdm mono" x="26" y="148">on_commit_etcd</text><text class="cdm mono" x="182" y="148" text-anchor="end">false</text>
+  <text class="cdm mono" x="26" y="164">on_commit_queue</text><text class="cdm mono" x="182" y="164" text-anchor="end">false</text>
+  <text class="cdm mono" x="26" y="180">shard, az</text><text class="cdm mono" x="182" y="180" text-anchor="end">refused</text>
+  <text class="dt" x="26" y="204">one field sent; the rest</text>
+  <text class="dt" x="26" y="217">are the form's defaults</text>
+
+  <path class="ar" d="M192 120 H 206"/><polygon class="ah" points="214,120 206,116 206,124"/>
+
+  <!-- written -->
+  <rect class="hi" x="214" y="32" width="276" height="196" rx="5"/>
+  <text class="fm" x="226" y="50">FROM THE FORM</text>
+  <text class="cd mono" x="226" y="66">timeout_sec 30, aggregate_timeout,</text>
+  <text class="cd mono" x="226" y="80">sequential_consistency 0,</text>
+  <text class="cd mono" x="226" y="94">cluster_commit {at_least 0, mode 1},</text>
+  <text class="cd mono" x="226" y="108">merge null, on_commit_python/etcd/queue</text>
+  <text class="fw" x="226" y="132">FIXED, EVERY SAVE</text>
+  <text class="cdw mono" x="226" y="148">wal null, recon null, ignore_col [],</text>
+  <text class="cdw mono" x="226" y="162">filter "", db_source "", az_routing null,</text>
+  <text class="cdw mono" x="226" y="176">shard_cfg null, parallel_apply false,</text>
+  <text class="cdw mono" x="226" y="190">ts_col "", blob [], cluster_sequence false,</text>
+  <text class="cdw mono" x="226" y="204">asz null, on_commit_clickhouse false</text>
+  <text class="fm" x="478" y="221" text-anchor="end">21 FIELDS -> yt_ct_encode($2)</text>
+
+  <!-- stored -->
+  <rect class="bx" x="510" y="32" width="194" height="196" rx="5"/>
+  <text class="dt" x="522" y="50">set another way, e.g. by ytctl:</text>
+  <text class="cd mono" x="522" y="72">cluster_commit nodes&gt;=3</text>
+  <line class="strike" x1="520" y1="69" x2="664" y2="69"/>
+  <text class="cd mono" x="522" y="90">shard_cfg {column ...}</text>
+  <line class="strike" x1="520" y1="87" x2="650" y2="87"/>
+  <text class="cd mono" x="522" y="108">ignore_col [a column]</text>
+  <line class="strike" x1="520" y1="105" x2="644" y2="105"/>
+  <text class="cd mono" x="522" y="126">filter "a row filter"</text>
+  <line class="strike" x1="520" y1="123" x2="644" y2="123"/>
+  <text class="cd mono" x="522" y="144">timeout_sec 8</text>
+  <line class="strike" x1="520" y1="141" x2="602" y2="141"/>
+  <text class="dt" x="522" y="168">each struck field is reset</text>
+  <text class="dt" x="522" y="181">by a save that only changed</text>
+  <text class="dt" x="522" y="194">the timeout</text>
+  <path class="aw" d="M510 120 H 494"/>
+  <line class="x" x1="497" y1="112" x2="507" y2="128"/>
+  <line class="x" x1="507" y1="112" x2="497" y2="128"/>
+  <text class="fw" x="696" y="221" text-anchor="end">NOT READ BEFORE THE WRITE</text>
+
+  <!-- statement -->
+  <rect class="wn" x="16" y="242" width="474" height="58" rx="5"/>
+  <text class="cd mono" x="28" y="262">UPDATE &lt;config table&gt; SET value = yt_ct_encode($2)</text>
+  <text class="cd mono" x="28" y="276"> WHERE name = $1 AND module = 'A'</text>
+  <text class="dt" x="28" y="292">on the leader; no condition on the old value: the last writer wins</text>
+
+  <rect class="nb" x="16" y="314" width="688" height="56" rx="5"/>
+  <text class="fg" x="28" y="332">WHAT "SAFELY" WOULD NEED - NOT BUILT</text>
+  <text class="dt" x="28" y="348">read the stored value; change only the fields the operator changed; refuse the write if the stored</text>
+  <text class="dt" x="28" y="361">value moved since it was read - as yui's own configuration row is already saved, by its checksum</text>
+  <text class="fw" x="476" y="292" text-anchor="end">DERIVED</text>
+</svg>

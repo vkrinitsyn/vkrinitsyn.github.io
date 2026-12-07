@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">yui's start, step by step, with the exit code of each failure and the first run's questions and token</title>
+  <desc id="de">A vertical ladder of nine steps, each with its exit code on failure: read the --sso
+    file strictly (7); parse the arguments (1); read the key file or offer to make one (5 refused,
+    6 unreadable); the key is 32 bytes (7); connect to --db (4); read the table or offer to make it
+    from src/schema.yaml (3); read and open this instance's row or make one (10); a first start's
+    port is a number (9); launch with certificate, port and routes (2). Beside the row step, the
+    first start's four questions - make the table, the host name, the bind address, the port -
+    each defaulting from YUI_HOST, YUI_BIND, YUI_PORT or localhost, 127.0.0.1, 8083, and taken
+    with nothing on standard input. Beside the launch, the first-run state: while no user exists,
+    32 random bytes written base64url to setup-token beside the key file, mode 0600, its path
+    logged and never the token; the first-run routes need it in X-Setup-Token; once a user exists
+    it is dropped and the file emptied; under --sso there is no first run. Shipped; the --sso exit
+    tested by S10, the token by S1.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .ex   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .exn  { font-size: 10px; font-weight: 700; fill: var(--warn); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .sp   { stroke: var(--rule); stroke-width: 1.25; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; stroke-dasharray: 3 3; }
+  </style>
+
+  <text class="hd" x="16"  y="22">THE START, IN ORDER</text>
+  <text class="hd" x="284" y="22">EXIT</text>
+  <text class="hd" x="356" y="22">A FIRST START</text>
+
+  <line class="sp" x1="24" y1="34" x2="24" y2="352"/>
+
+  <g>
+    <rect class="bx" x="34" y="32"  width="236" height="28" rx="4"/>
+    <text class="cd mono" x="44" y="50">--sso=&lt;file&gt;, read strictly, first</text>
+    <rect class="ex" x="280" y="36" width="32" height="20" rx="3"/><text class="exn" x="296" y="50" text-anchor="middle">7</text>
+
+    <rect class="bx" x="34" y="66"  width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="84">the arguments parsed</text>
+    <rect class="ex" x="280" y="70" width="32" height="20" rx="3"/><text class="exn" x="296" y="84" text-anchor="middle">1</text>
+
+    <rect class="bx" x="34" y="100" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="118">the key file read, or made if offered</text>
+    <rect class="ex" x="280" y="104" width="54" height="20" rx="3"/><text class="exn" x="307" y="118" text-anchor="middle">5 / 6</text>
+
+    <rect class="bx" x="34" y="134" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="152">the key is exactly 32 bytes</text>
+    <rect class="ex" x="280" y="138" width="32" height="20" rx="3"/><text class="exn" x="296" y="152" text-anchor="middle">7</text>
+
+    <rect class="bx" x="34" y="168" width="236" height="28" rx="4"/>
+    <text class="cd mono" x="44" y="186">connect to --db</text>
+    <rect class="ex" x="280" y="172" width="32" height="20" rx="3"/><text class="exn" x="296" y="186" text-anchor="middle">4</text>
+
+    <rect class="bx" x="34" y="202" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="220">the table read, or made (schema.yaml)</text>
+    <rect class="ex" x="280" y="206" width="32" height="20" rx="3"/><text class="exn" x="296" y="220" text-anchor="middle">3</text>
+
+    <rect class="hi" x="34" y="236" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="254">this instance's row opened, or made</text>
+    <rect class="ex" x="280" y="240" width="32" height="20" rx="3"/><text class="exn" x="296" y="254" text-anchor="middle">10</text>
+
+    <rect class="bx" x="34" y="270" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="288">a first start's port is a number</text>
+    <rect class="ex" x="280" y="274" width="32" height="20" rx="3"/><text class="exn" x="296" y="288" text-anchor="middle">9</text>
+
+    <rect class="hi" x="34" y="304" width="236" height="28" rx="4"/>
+    <text class="cd" x="44" y="322">launch: certificate, port, routes</text>
+    <rect class="ex" x="280" y="308" width="32" height="20" rx="3"/><text class="exn" x="296" y="322" text-anchor="middle">2</text>
+  </g>
+
+  <!-- first start -->
+  <path class="ag" d="M338 220 H 356"/>
+  <rect class="bx" x="356" y="32" width="348" height="196" rx="5"/>
+  <text class="nm" x="368" y="52">four questions, each with a default</text>
+  <text class="dt" x="368" y="70">make the table?</text>
+  <text class="dt" x="368" y="86">the host name the certificate names</text>
+  <text class="cd mono" x="590" y="86">YUI_HOST localhost</text>
+  <text class="dt" x="368" y="102">the address to bind</text>
+  <text class="cd mono" x="590" y="102">YUI_BIND 127.0.0.1</text>
+  <text class="dt" x="368" y="118">the port</text>
+  <text class="cd mono" x="590" y="118">YUI_PORT 8083</text>
+  <text class="dt" x="368" y="140">nothing on standard input (a service, a container):</text>
+  <text class="dt" x="368" y="153">every default taken</text>
+  <text class="dt" x="368" y="174">the row sealed and stored: the answers, a self-signed</text>
+  <text class="dt" x="368" y="187">P-256 certificate for 100 days, an empty user list;</text>
+  <text class="dt" x="368" y="200">with no --uuid given, a last question: a systemd unit?</text>
+  <text class="fm" x="692" y="220" text-anchor="end">SHIPPED</text>
+
+  <path class="ag" d="M338 322 H 356"/>
+  <rect class="hi" x="356" y="240" width="348" height="112" rx="5"/>
+  <text class="nm" x="368" y="260">while no user exists: a setup token</text>
+  <text class="dt" x="368" y="277">32 random bytes, base64url, to setup-token beside the</text>
+  <text class="dt" x="368" y="290">key file, mode 0600; the path logged, never the token</text>
+  <text class="dt" x="368" y="306">the first-run routes need it in X-Setup-Token</text>
+  <text class="dt" x="368" y="319">a user exists: the token dropped, the file emptied</text>
+  <text class="dt" x="368" y="332">under --sso: no first run, no token</text>
+  <text class="ok" x="692" y="346" text-anchor="end">TESTED S1, S10</text>
+</svg>

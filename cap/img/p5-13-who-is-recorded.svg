@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">What yui 0.4.1 records of each operation it performs: a log line or none, and whether the line names the person</title>
+  <desc id="de">Operations in rows, ordered from those that leave a line naming the person to
+    those that leave nothing. A sign-in or a token refresh: a line, naming the login. A proof
+    refused: a line, with the login for a bad signature or a replay. Then lines that name no person:
+    a table's settings written, with the statement and the value; a pause or resume; a purge; a
+    cluster made by /c/init; a node added or changed; a host key pinned or accepted; yui's
+    configuration saved, as a byte count. Then operations that leave no line at all: a job's SQL on
+    several nodes, one statement through /sql, a shell command through /cmd or /ssh, provisioning a
+    node, a trigger made or dropped, a node removed, a user made or given a group. The widest
+    operations are in the last group. On the right, where every line goes: standard output, kept as
+    the host or container runtime decides - no table, no retention, writable by the service's
+    account. Below, what the no-code tree adds, not compiled: a history panel that reads a row's
+    history table and writes nothing, and a sign-off table that would hold a hash of what was
+    signed.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .g1   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .g2   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .g3   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1.25; }
+    .ds   { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fg   { font-size: 9px; fill: var(--ink2); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="16"  y="22">OPERATION</text>
+  <text class="hd" x="500" y="22">WHERE A LINE GOES</text>
+
+  <rect class="g1" x="16" y="32" width="468" height="56" rx="5"/>
+  <text class="fm" x="28" y="49">A LINE THAT NAMES THE PERSON</text>
+  <text class="cd mono" x="28" y="66">registered login: &lt;login&gt;</text><text class="dt" x="250" y="66">a sign-in, a refresh</text>
+  <text class="cd mono" x="28" y="80">DPoP verify failed for &lt;login&gt;</text><text class="dt" x="250" y="80">a proof refused, some reasons</text>
+
+  <rect class="g2" x="16" y="98" width="468" height="128" rx="5"/>
+  <text class="fg" x="28" y="115">A LINE, NO PERSON</text>
+  <text class="cd mono" x="28" y="132">update config / insert config</text><text class="dt" x="250" y="132">a table's settings, with the value</text>
+  <text class="cd mono" x="28" y="146">[pause] ... / [purge] ...</text><text class="dt" x="250" y="146">pause, resume, purge</text>
+  <text class="cd mono" x="28" y="160">init: &lt;name&gt;</text><text class="dt" x="250" y="160">a cluster made by /c/init</text>
+  <text class="cd mono" x="28" y="174">add node / update node at cluster</text><text class="dt" x="250" y="174">a node added or changed</text>
+  <text class="cd mono" x="28" y="188">SSH host key pinned / accepted</text><text class="dt" x="250" y="188">with the fingerprint</text>
+  <text class="cd mono" x="28" y="202">stored to db [&lt;bytes&gt;]</text><text class="dt" x="250" y="202">yui's configuration saved</text>
+  <text class="dt" x="28" y="218">who asked is known to yui at the request, and not written</text>
+
+  <rect class="g3" x="16" y="236" width="468" height="100" rx="5"/>
+  <text class="fw" x="28" y="253">NO LINE AT ALL</text>
+  <text class="nm" x="28" y="270">a job's SQL on several nodes; one statement through /sql;</text>
+  <text class="nm" x="28" y="284">a shell command through /cmd or /ssh</text>
+  <text class="dt" x="28" y="302">provisioning a node; a trigger made or dropped; a node removed;</text>
+  <text class="dt" x="28" y="315">a user made or given a group</text>
+  <text class="fw" x="472" y="328" text-anchor="end">THE WIDEST REACH, THE LEAST RECORD</text>
+
+  <path class="ag" d="M484 120 H 494"/><polygon class="agh" points="500,120 494,117 494,123"/>
+  <rect class="g2" x="500" y="32" width="204" height="194" rx="5"/>
+  <text class="nm" x="512" y="50">standard output</text>
+  <text class="dt" x="512" y="66">kept as the host or the</text>
+  <text class="dt" x="512" y="79">container runtime decides</text>
+  <text class="dt" x="512" y="100">no table</text>
+  <text class="dt" x="512" y="114">no retention of its own</text>
+  <text class="dt" x="512" y="128">writable by the service's</text>
+  <text class="dt" x="512" y="141">account</text>
+  <text class="dt" x="512" y="162">no route or page reads</text>
+  <text class="dt" x="512" y="175">any record back</text>
+  <text class="fg" x="692" y="216" text-anchor="end">SHIPPED 0.4.1</text>
+
+  <rect class="ds" x="16" y="348" width="688" height="70" rx="5"/>
+  <text class="fg" x="28" y="366">IN THE TREE, NOT COMPILED</text>
+  <text class="dt" x="28" y="383">a history panel beside a form: reads a row's history table by its key, newest first, at most 200 rows; writes nothing,</text>
+  <text class="dt" x="28" y="396">so who changed a row is whatever filled the table. yt_nc_signoff: account, action, reason, time and a hash of what</text>
+  <text class="dt" x="28" y="409">was signed - declared, written by nothing yet. Neither records an operation of the first three groups.</text>
+</svg>

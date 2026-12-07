@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">From web/ to four packages: the front end's three gated steps, the table build.rs makes, and the four routes that serve it</title>
+  <desc id="de">Top row, left to right: npm run build in web/ as three steps that each stop the
+    next - check-locales.mjs comparing every locale with en.json, vue-tsc type-checking, vite
+    build with base /v/ into dist. Then build.rs walking web/dist, leaving out dot files, sorting,
+    and writing one generated table of every path under /v and its bytes by include_bytes, plus
+    the icon. An empty dist is a warning in a developer's build and a failed build when
+    YUI_REQUIRE_WEB=1, which the Dockerfile and the package builds set. Then the one binary.
+    Middle row: the four published forms of one version - deb 7.2 MB, rpm 7.7 MB, tarball 14 MB
+    static musl, image dbinvent/yui - the image started and its /health checked before the push.
+    Bottom: the four routes mounted after the API: / redirects to /v/, /favicon.ico, /v and /v/
+    serve index.html, /v/{*path} serves a file of the build, index.html for a path with no
+    extension, 404 otherwise; assets cached immutable for a year, the page no-cache.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ok   { font-size: 9px; fill: var(--ok); font-weight: 700; letter-spacing: .08em; }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+  </style>
+
+  <text class="hd" x="16"  y="22">NPM RUN BUILD - EACH STEP STOPS THE NEXT</text>
+  <text class="hd" x="430" y="22">CARGO BUILD</text>
+
+  <rect class="bx" x="16" y="32" width="122" height="96" rx="5"/>
+  <text class="fm" x="26" y="48">1</text>
+  <text class="cd mono" x="26" y="64">check-locales</text>
+  <text class="dt" x="26" y="80">six languages against</text>
+  <text class="dt" x="26" y="93">en.json: keys, {names},</text>
+  <text class="dt" x="26" y="106">no empty value, every</text>
+  <text class="dt" x="26" y="119">file registered</text>
+  <path class="ag" d="M138 80 H 146"/><polygon class="agh" points="152,80 146,77 146,83"/>
+
+  <rect class="bx" x="152" y="32" width="110" height="96" rx="5"/>
+  <text class="fm" x="162" y="48">2</text>
+  <text class="cd mono" x="162" y="64">vue-tsc --noEmit</text>
+  <text class="dt" x="162" y="80">the application</text>
+  <text class="dt" x="162" y="93">type-checked</text>
+  <path class="ag" d="M262 80 H 270"/><polygon class="agh" points="276,80 270,77 270,83"/>
+
+  <rect class="bx" x="276" y="32" width="134" height="96" rx="5"/>
+  <text class="fm" x="286" y="48">3</text>
+  <text class="cd mono" x="286" y="64">vite build</text>
+  <text class="dt" x="286" y="80">base /v/, into dist,</text>
+  <text class="dt" x="286" y="93">emptied first; assets</text>
+  <text class="dt" x="286" y="106">named by their content</text>
+  <path class="ag" d="M410 80 H 424"/><polygon class="agh" points="430,80 424,77 424,83"/>
+
+  <rect class="hi" x="430" y="32" width="160" height="96" rx="5"/>
+  <text class="cd mono" x="440" y="50">build.rs</text>
+  <text class="dt" x="440" y="66">walks web/dist, no dot files,</text>
+  <text class="dt" x="440" y="79">sorted: one generated table,</text>
+  <text class="dt" x="440" y="92">path under /v and its bytes</text>
+  <text class="dt" x="440" y="105">by include_bytes!, and the icon</text>
+  <text class="fm" x="580" y="121" text-anchor="end">NOTHING READ AT RUN TIME</text>
+  <path class="ag" d="M590 80 H 604"/><polygon class="agh" points="610,80 604,77 604,83"/>
+
+  <rect class="hi" x="610" y="32" width="94" height="96" rx="5"/>
+  <text class="nm" x="620" y="54">yui</text>
+  <text class="dt" x="620" y="70">one binary:</text>
+  <text class="dt" x="620" y="83">server and</text>
+  <text class="dt" x="620" y="96">application,</text>
+  <text class="dt" x="620" y="109">one version</text>
+
+  <rect class="wn" x="430" y="138" width="274" height="40" rx="4"/>
+  <text class="dt" x="440" y="154">no dist: a warning, and a binary with no page;</text>
+  <text class="dt" x="440" y="168">YUI_REQUIRE_WEB=1 (image, packages): a failed build</text>
+
+  <!-- forms -->
+  <text class="hd" x="16" y="206">FOUR FORMS OF 0.4.1, PUBLISHED 2026-12-07</text>
+  <rect class="bx" x="16"  y="216" width="164" height="54" rx="5"/>
+  <text class="nm" x="26" y="234">deb</text><text class="dt" x="170" y="234" text-anchor="end">7.2 MB</text>
+  <text class="dt" x="26" y="250">apt, the yt-cluster distribution</text>
+  <text class="dt" x="26" y="263">the build host's glibc</text>
+  <rect class="bx" x="188" y="216" width="164" height="54" rx="5"/>
+  <text class="nm" x="198" y="234">rpm</text><text class="dt" x="342" y="234" text-anchor="end">7.7 MB</text>
+  <text class="dt" x="198" y="250">dnf, yum/el9</text>
+  <text class="dt" x="198" y="263">glibc 2.34</text>
+  <rect class="bx" x="360" y="216" width="164" height="54" rx="5"/>
+  <text class="nm" x="370" y="234">tarball</text><text class="dt" x="514" y="234" text-anchor="end">14 MB</text>
+  <text class="dt" x="370" y="250">paks/yui-latest.tar.gz</text>
+  <text class="dt" x="370" y="263">static, musl</text>
+  <rect class="hi" x="532" y="216" width="172" height="54" rx="5"/>
+  <text class="nm" x="542" y="234">image dbinvent/yui</text>
+  <text class="dt" x="542" y="250">0.4.1, 0.4, latest; started,</text>
+  <text class="dt" x="542" y="263">/health checked, then pushed</text>
+
+  <!-- routes -->
+  <text class="hd" x="16" y="298">FOUR ROUTES, MOUNTED AFTER EVERY API ROUTE</text>
+  <rect class="bx" x="16" y="308" width="688" height="68" rx="5"/>
+  <text class="cd mono" x="28" y="326">/</text>
+  <text class="dt" x="140" y="326">redirect to /v/</text>
+  <text class="cd mono" x="28" y="341">/favicon.ico</text>
+  <text class="dt" x="140" y="341">the icon, or 404</text>
+  <text class="cd mono" x="28" y="356">/v, /v/</text>
+  <text class="dt" x="140" y="356">index.html, no-cache</text>
+  <text class="cd mono" x="28" y="371">/v/{*path}</text>
+  <text class="dt" x="140" y="371">a file of the build; no extension: index.html; else 404</text>
+  <text class="dt" x="430" y="326">assets/: public, max-age=31536000,</text>
+  <text class="dt" x="430" y="341">immutable</text>
+  <text class="dt" x="430" y="356">a path holding .. (sent or decoded,</text>
+  <text class="dt" x="430" y="371">up to three times): 400 before any route</text>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">The cluster page's Runtime state tab, laid out from its Vue template, with the three reads behind it and what two of its lines really carry</title>
+  <desc id="de">Left, a wireframe of the page as ClusterView.vue at f1f521f lays it out, with the
+    English strings of en.json: the heading Cluster: [name] with the cluster id under it and a
+    Refresh button; two tabs, Node data and Runtime state, the second selected; and one card per
+    node, here two: a header with the node's name in brackets, its id and, on one card, the badge
+    self host; a PostgreSQL group with its statistics line avg, median, count, the line client:
+    connected, and YtServer version and YtTrigger version; and, on the card that is not the self
+    host, an SSH group with its statistics line and config: connected. Right, the reads: GET
+    /c/stat/{cid} for the configured nodes, GET /c/cfg/{cid} for the clients' state matched to the
+    nodes by position, GET /c/tree/{cid} for the versions and the self-host mark. Two warn notes:
+    the statistics line's readers are switched off in the code, so its count is always zero; and
+    connected is the pool's state, refreshed by a task that sleeps 1000 seconds between passes. A
+    band: no level, state, term or alert is on the page. The layout is derived from the code, not a
+    screenshot; the values are placeholders.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .page { fill: none; stroke: var(--rule); stroke-width: 1.25; }
+    .card { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .tab  { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1; }
+    .btn  { fill: none; stroke: var(--ink2); stroke-width: 1; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .h1   { font-size: 13px; font-weight: 700; }
+    .nm   { font-size: 11px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .sm   { font-size: 9px; fill: var(--ink2); }
+    .okt  { font-size: 10px; fill: var(--ok); }
+    .cd   { font-size: 9.5px; fill: var(--ink); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .bdg  { fill: var(--accent); }
+    .bdt  { font-size: 9px; font-weight: 700; fill: var(--onaccent); }
+    .ag   { stroke: var(--ink2); stroke-width: 1.25; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .aw   { stroke: var(--warn); stroke-width: 1.25; fill: none; stroke-dasharray: 3 3; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="20">THE RUNTIME STATE TAB, FROM ITS TEMPLATE</text>
+  <text class="hd" x="470" y="20">WHAT FILLS IT</text>
+
+  <rect class="page" x="16" y="30" width="436" height="282" rx="6"/>
+  <text class="h1" x="30" y="52">Cluster: [&lt;name&gt;]</text>
+  <text class="sm mono" x="30" y="66">&lt;cluster id&gt;</text>
+  <rect class="btn" x="384" y="40" width="56" height="22" rx="4"/>
+  <text class="dt" x="412" y="55" text-anchor="middle">Refresh</text>
+  <text class="dt" x="30" y="90">Node data</text>
+  <rect class="tab" x="92" y="76" width="88" height="22" rx="4"/>
+  <text class="nm" x="136" y="91" text-anchor="middle">Runtime state</text>
+
+  <!-- card 1 -->
+  <rect class="card" x="30" y="108" width="200" height="190" rx="5"/>
+  <text class="nm" x="40" y="126">[n1]</text>
+  <text class="sm mono" x="70" y="126">&lt;node id&gt;</text>
+  <rect class="bdg" x="168" y="116" width="52" height="14" rx="7"/>
+  <text class="bdt" x="194" y="126" text-anchor="middle">self host</text>
+  <text class="nm" x="40" y="150">PostgreSQL</text>
+  <text class="sm" x="40" y="164">avg: 0, median: 0, count: 0</text>
+  <text class="okt" x="40" y="182">client: connected</text>
+  <text class="dt" x="40" y="198">YtServer version: &lt;v&gt;</text>
+  <text class="dt" x="40" y="212">YtTrigger version: &lt;v&gt;</text>
+  <text class="sm" x="40" y="246">no SSH group on the</text>
+  <text class="sm" x="40" y="258">node yui runs beside</text>
+
+  <!-- card 2 -->
+  <rect class="card" x="240" y="108" width="200" height="190" rx="5"/>
+  <text class="nm" x="250" y="126">[n2]</text>
+  <text class="sm mono" x="280" y="126">&lt;node id&gt;</text>
+  <text class="nm" x="250" y="150">PostgreSQL</text>
+  <text class="sm" x="250" y="164">avg: 0, median: 0, count: 0</text>
+  <text class="okt" x="250" y="182">client: connected</text>
+  <text class="dt" x="250" y="198">YtServer version: &lt;v&gt;</text>
+  <text class="dt" x="250" y="212">YtTrigger version: &lt;v&gt;</text>
+  <text class="nm" x="250" y="240">SSH</text>
+  <text class="sm" x="250" y="254">avg: 0, median: 0, count: 0</text>
+  <text class="okt" x="250" y="272">config: connected</text>
+
+  <!-- reads -->
+  <rect class="card" x="470" y="30" width="234" height="96" rx="5"/>
+  <text class="cd mono" x="482" y="50">GET /c/stat/{cid}</text>
+  <text class="dt" x="482" y="63">the nodes as configured, screened</text>
+  <text class="cd mono" x="482" y="82">GET /c/cfg/{cid}</text>
+  <text class="dt" x="482" y="95">the clients' state; no node id, so</text>
+  <text class="dt" x="482" y="108">matched to the nodes by position</text>
+  <text class="cd mono" x="482" y="122">GET /c/tree/{cid}: versions, self</text>
+  <path class="ag" d="M470 78 H 458"/><polygon class="agh" points="452,78 458,75 458,81"/>
+
+  <!-- warn notes -->
+  <rect class="wn" x="470" y="140" width="234" height="62" rx="5"/>
+  <text class="fw" x="482" y="156">COUNT IS ALWAYS ZERO</text>
+  <text class="dt" x="482" y="172">both readers of the statistics line,</text>
+  <text class="dt" x="482" y="185">over SSH and over SQL, are switched</text>
+  <text class="dt" x="482" y="198">off in the code</text>
+  <path class="aw" d="M470 170 H 400 V 168"/>
+
+  <rect class="wn" x="470" y="212" width="234" height="62" rx="5"/>
+  <text class="fw" x="482" y="228">"CONNECTED" IS THE POOL'S STATE</text>
+  <text class="dt" x="482" y="244">not a probe: a task walks the nodes,</text>
+  <text class="dt" x="482" y="257">reconnects, then sleeps 1000 s</text>
+  <path class="aw" d="M470 240 H 380 V 276"/>
+
+  <rect class="band" x="16" y="324" width="688" height="56" rx="4"/>
+  <text class="nm" x="28" y="344">No level, no state in the cluster, no term and no alert is on this page.</text>
+  <text class="dt" x="28" y="360">They are in /api/v1, which no routed page calls. Laid out from ClusterView.vue and en.json at f1f521f -</text>
+  <text class="dt" x="28" y="373">a wireframe, not a screenshot; names and versions are placeholders. Tested: S13 c1, S9 a2.</text>
+</svg>

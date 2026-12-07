@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384"
+     role="img" aria-labelledby="ti de">
+  <title id="ti">yui between a browser and a node: HTTPS in, PostgreSQL and SSH out, and no third wire</title>
+  <desc id="de">Left, a browser speaking HTTPS to yui on yui's own address and port. Middle,
+    yui: one binary with its own PostgreSQL database below it, holding yui's configuration as
+    one sealed row and, with --sso, signon's tables. Right, one node of a cluster: a host
+    with sshd, PostgreSQL with the YT extension, and ytserv listening on its own port. Two
+    wires go from yui to the node: PostgreSQL to the node's database, carrying yt_info reads,
+    PostgreSQL's statistics views, configuration and node_run rows, triggers, a job's SQL and
+    the extension's create and drop; and SSH to the host, carrying the package install, the
+    provisioning script that calls ytctl --batch, an Admin's command and ytctl --purge. A
+    dashed line from yui to ytserv's port is crossed out: the port is stored and passed to the
+    installer as --bind, and never dialled. A band: everything a browser asks becomes one of
+    these two wires; the cluster's API stays SQL.</desc>
+  <style>
+    svg { --ink:#1b1f24; --ink2:#6c7681; --ink3:#9aa4af;
+          --panel:#eef2f7; --rest:#ccd6e0; --rule:#c9d1da;
+          --accent:#1f6fb2; --accent2:#4f88b5; --accentbg:#e8f1f9;
+          --warn:#a8481f; --warnbg:#f6ead9; --ok:#2f7d4f;
+          --onaccent:#ffffff; --onaccent2:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e9edf2; --ink2:#99a3af; --ink3:#6e7883;
+            --panel:#191e24; --rest:#333c46; --rule:#39414a;
+            --accent:#78b7e9; --accent2:#3d6c96; --accentbg:#152a3b;
+            --warn:#df9262; --warnbg:#2e2419; --ok:#6fbe8c;
+            --onaccent:#10151a; --onaccent2:#ffffff; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+            "Liberation Mono", monospace; }
+    .bx   { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
+    .hi   { fill: var(--accentbg); stroke: var(--accent); stroke-width: 1.25; }
+    .wn   { fill: var(--warnbg); stroke: var(--warn); stroke-width: 1; }
+    .nm   { font-size: 11.5px; font-weight: 650; }
+    .dt   { font-size: 10px; fill: var(--ink2); }
+    .hd   { font-size: 10px; fill: var(--ink2); font-weight: 650; letter-spacing: .08em; }
+    .fm   { font-size: 9px; fill: var(--accent); font-weight: 700; letter-spacing: .08em; }
+    .fw   { font-size: 9px; fill: var(--warn); font-weight: 700; letter-spacing: .08em; }
+    .ar   { stroke: var(--accent); stroke-width: 1.75; fill: none; }
+    .ah   { fill: var(--accent); }
+    .ag   { stroke: var(--ink2); stroke-width: 1.5; fill: none; }
+    .agh  { fill: var(--ink2); }
+    .no   { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .x    { stroke: var(--warn); stroke-width: 2.25; }
+    .band { fill: var(--rest); }
+  </style>
+
+  <text class="hd" x="16"  y="22">A BROWSER</text>
+  <text class="hd" x="160" y="22">YUI</text>
+  <text class="hd" x="500" y="22">ONE NODE OF A CLUSTER</text>
+
+  <!-- browser -->
+  <rect class="bx" x="16" y="40" width="102" height="64" rx="5"/>
+  <text class="nm" x="28" y="62">the Vue pages</text>
+  <text class="dt" x="28" y="78">and anything else</text>
+  <text class="dt" x="28" y="92">that speaks HTTP</text>
+
+  <path class="ag" d="M118 80 H 152"/>
+  <polygon class="agh" points="160,80 152,76 152,84"/>
+  <text class="fm" x="121" y="72">HTTPS</text>
+
+  <!-- yui -->
+  <rect class="hi" x="160" y="40" width="160" height="128" rx="5"/>
+  <text class="nm" x="172" y="62">yui</text>
+  <text class="dt" x="172" y="78">one binary, its own address</text>
+  <text class="dt" x="172" y="92">and port; a 32-byte key file</text>
+  <text class="dt" x="172" y="106">and an instance id</text>
+  <text class="dt" x="172" y="128">routes under /auth, /health,</text>
+  <text class="dt" x="172" y="142">/c, /api/v1; pages under /v</text>
+  <text class="fm" x="308" y="160" text-anchor="end">SHIPPED 0.4.1</text>
+
+  <!-- yui's own db -->
+  <path class="ag" d="M240 168 V 196"/>
+  <polygon class="agh" points="240,204 236,196 244,196"/>
+  <rect class="bx" x="160" y="204" width="160" height="78" rx="5"/>
+  <text class="nm" x="172" y="224">yui's own PostgreSQL</text>
+  <text class="dt" x="172" y="240">its configuration: one row,</text>
+  <text class="dt" x="172" y="254">one sealed bytea</text>
+  <text class="dt" x="172" y="270">with --sso: signon's tables</text>
+
+  <!-- node -->
+  <rect class="bx" x="500" y="40" width="204" height="242" rx="5"/>
+  <rect class="bx" x="510" y="56" width="184" height="40" rx="4"/>
+  <text class="nm" x="520" y="74">the host, sshd</text>
+  <text class="dt" x="520" y="88">the yt-cluster package, ytctl</text>
+  <rect class="bx" x="510" y="108" width="184" height="62" rx="4"/>
+  <text class="nm" x="520" y="126">PostgreSQL, the YT extension</text>
+  <text class="dt mono" x="520" y="142">yt_info(...), config,</text>
+  <text class="dt mono" x="520" y="156">node_run, pg_stat_*</text>
+  <rect class="bx" x="510" y="214" width="184" height="56" rx="4"/>
+  <text class="nm" x="520" y="234">ytserv</text>
+  <text class="dt" x="520" y="250">listens on its own port</text>
+  <text class="dt mono" x="520" y="264">(yt_port)</text>
+
+  <!-- the two wires -->
+  <path class="ar" d="M320 76 H 502"/>
+  <polygon class="ah" points="510,76 502,72 502,80"/>
+  <text class="fm" x="330" y="68">SSH</text>
+  <text class="dt" x="330" y="92">install, provision</text>
+  <text class="dt" x="330" y="104">(ytctl --batch), a command,</text>
+  <text class="dt" x="330" y="116">purge (ytctl --purge)</text>
+
+  <path class="ar" d="M320 140 H 502"/>
+  <polygon class="ah" points="510,140 502,136 502,144"/>
+  <text class="fm" x="330" y="134">POSTGRESQL</text>
+  <text class="dt" x="330" y="154">reads; config and node_run</text>
+  <text class="dt" x="330" y="166">rows, triggers, a job's SQL,</text>
+  <text class="dt" x="330" y="178">the extension made, dropped</text>
+
+  <!-- no third wire -->
+  <path class="no" d="M320 236 H 502"/>
+  <line class="x" x1="388" y1="234" x2="404" y2="250"/>
+  <line class="x" x1="404" y1="234" x2="388" y2="250"/>
+  <text class="fw" x="330" y="224">NO THIRD WIRE</text>
+  <text class="dt" x="330" y="264">yt_port: stored, passed to the</text>
+  <text class="dt" x="330" y="276">installer as --bind, never dialled</text>
+
+  <!-- band -->
+  <rect class="band" x="16" y="300" width="688" height="56" rx="4"/>
+  <text class="nm" x="28" y="320">Everything a browser asks of yui becomes one of the two wires.</text>
+  <text class="dt" x="28" y="336">The HTTP routes are yui's own API, to its own pages; the cluster's API stays SQL. No agent</text>
+  <text class="dt" x="28" y="350">runs on a node for yui, and the cluster has no endpoint that exists for the interface.</text>
+</svg>
