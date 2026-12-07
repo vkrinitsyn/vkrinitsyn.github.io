@@ -26,6 +26,7 @@ contents as coming.
 
 - en: the front page
 - en: Part 5, 14 chapters and the part page
+- ru: Part 5, 14 chapters and the part page
 
 ## 2026-12-06
 
