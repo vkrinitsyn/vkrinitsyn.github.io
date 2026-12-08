@@ -18,26 +18,43 @@ permalink: /cap/5/11-bpmn-for-approvals-and-processes/
 > of the right groups, refuses the requester's own vote, can be vetoed and
 > overridden, ends at a deadline - and treats BPMN as the format such
 > processes are drawn and exchanged in, not a thing to execute. This chapter
-> states plainly that none of it runs in `yui` today, and then sets out the
-> model the plan commits to, so a reader can tell a design that holds
-> together from one that does not. The reader should finish able to say what
+> states what of it runs in `yui` 0.4.2 - the approval itself, on the etcd
+> server's gate, voted on through no-code forms - and what does not - the
+> process around it - and then sets out the model the plan commits to, so a
+> reader can tell a design that holds together from one that does not. The reader should finish able to say what
 > an approval step is in `yui`'s plan, what the six actions mean, what BPMN
 > would and would not be used for, and what record a sign-off leaves.
 
-## What runs today: nothing
+## What runs today: the approval, not the process
 
-Nothing of approvals or processes runs in `yui` 0.4.1. There is no flow
-executor, no approval step, no BPMN import or export, no editor, no run view
-and no inbox. What the repository holds is a plan, a sample document and the
-declarations of the tables a run would write. `yui`'s own suite plan lists
-approvals among the things "not built in yui yet", with no suite until they
-are. **Not built**.
+`yui` 0.4.2 runs approvals on the etcd server's approval gate. A no-code
+form's base can be etcd keys (`etcd:<prefix>`) as well as a table: a queue's
+waiting messages are a form over `/approval/<queue>/`, its producer's side a
+form over `/q/<queue>/p/`, and the message itself is drawn by the request's
+own form, read only - a cell drawn by another form. A request is put through
+the producer's form and waits; on its page each person's votes are buttons,
+the ones above their level named with the level they need; when the gate's
+count is reached (`{"need": 2}`) the message goes into the queue. `yui` is an
+etcd client here and nothing more: every call carries the person's own
+`signon` session as etcd's token, and etcd, reading the same accounts,
+checks each put and each vote again. No YT server is on the way; an
+approval is not a database task.
 
-The reasons are dependencies, not neglect. An approval step needs the etcd
-server's approval gate, which YT does not yet build in, because it needs the
-etcd server's authentication adopted in the cluster first; and it needs a
-flow executor, planned for `rppd`. Both are outside `yui` (chapter 08's P4
-and P5).
+`yui`'s suite S17q runs it end to end, in the API and in a browser, on an
+etcd server with `approvals` and its authentication on `signon`'s accounts:
+a recommendation recorded and not counted, one approval, the second
+releasing the payment, a veto that blocks the approvals after it, an
+override that lifts it and starts the voting again, a withdraw by the
+producer and none by anyone else, a put refused by etcd for a person without
+the queue's permission. It is recorded as a video on dbinvent.com/yui.
+**Verified**.
+
+What does not run is what makes an approval a step of a process: there is
+no flow executor, no approval step with a deadline, no BPMN import or
+export, no editor, no run view and no inbox. The executor is planned for
+`rppd` (chapter 08's P5); the cluster's own etcd, in `ytserv`, does not yet
+have the authentication and the gate (P4), so until it does the etcd `yui`
+votes on is an etcd server of its own, as the suite runs. **Not built**.
 
 ## An approval is a step, not a button
 
@@ -100,7 +117,11 @@ step's count is void and the step ends vetoed. An override of a veto opens
 the voting again, with the count from zero. And level 0, the default, denies
 everything. A level is an attribute of the account, as a clearance is, so an
 account of level 4 can do everything at 4 and under without a rule for each.
-**Design**, recorded in `yui`'s TODO.
+The scale is `signon`'s approval scale, and the etcd gate applies it: in
+0.4.2 a vote is checked by the voter's level on the queue, a veto blocks the
+approvals after it, and an override lifts it and the voting starts again
+(S17q). **Verified**; level 0 and the rule that saying no takes the veto's
+level are recorded in `yui`'s TODO and not tested.
 
 The scale is fixed, and the interface's job is to apply it, not to extend it:
 an interface that offered a seventh action would be defining a rule the gate
@@ -114,7 +135,8 @@ with a form's rows.
 <figcaption><b>Figure 5.11.1.</b>
 An approval step as the plan describes it: the scale that decides who may
 act, the step's states and the events between them, and the component each
-part would live in. All of it is design.
+part would live in. The scale, the waiting count, approved and vetoed run on
+the etcd gate in 0.4.2; the deadline and the step around them are design.
 </figcaption>
 </figure>
 
@@ -122,7 +144,9 @@ part would live in. All of it is design.
 
 An approval step's waiting is the etcd server's approval gate: a message that
 waits in a queue until it has the needed votes, each vote's right decided by
-the voter's level in `signon`. The plan adds, per step, a gate of its own -
+the voter's level in `signon`. In 0.4.2 that gate runs on its own: one queue,
+its count put by root, each group's level on the queue a `signon` access
+entry. The plan adds, per step, a gate of its own -
 one queue per flow step - whose required count comes from the step, whose
 candidate groups become `signon` access entries at the approve level, and
 whose deadline and escalation are an `rppd` scheduled job. Self-approval
@@ -188,11 +212,14 @@ it to the exact content that was approved. **Design**, with the declaration
 
 ## Where the argument fails
 
-**Nothing runs.** Every row of this chapter is design or a declaration.
+**Only the approval runs.** The gate, the scale and the votes on screen run
+and are tested; every row about steps, flows, BPMN, the editor and the
+record is design or a declaration.
 
-**The critical path is in other repositories.** The gate needs the etcd
-server's authentication adopted by the cluster; the executor needs `rppd`.
-`yui` cannot ship approvals alone.
+**The process is in other repositories.** The approval needed only an etcd
+server, which `yui` reaches as a client of its own; the executor needs
+`rppd`, and the cluster's own etcd needs the authentication and the gate
+(P4). `yui` cannot ship flows alone.
 
 **The editor is undecided, and so is a licence.** D9 and the modeler's terms
 are open.
@@ -201,8 +228,9 @@ are open.
 YT may call its flow format compatible with OpenFlow, pending a reading of the
 specification's licence.
 
-**The scale is in a TODO.** The six actions and their rules are the owner's
-notes in `yui`'s TODO, not a specification with tests.
+**The scale is tested in part.** The levels, the veto and the override are
+tested by S17q; level 0, and a no that takes the veto's level, are the
+owner's notes in `yui`'s TODO, not a specification with tests.
 
 ## What follows
 
@@ -212,7 +240,8 @@ sign-off would add.
 
 ## Examples
 
-Nothing of this chapter runs, so neither example is verified. One is
+Both examples are of the plan's step, which does not run, so neither is
+verified (the approval that runs is S17q's). One is
 **simulated**: a program run on the machine this book was written on that
 plays the plan's rules out on one request, and its real output. One is
 **illustrative**: the sign-off table's declaration, read from the source.
@@ -240,8 +269,10 @@ The `yui` repository, `DBinvent/ytcluster_ui` (MIT):
   (the BPMN subset), §5 R5, §6.2 (P4-P8), §6.4 (D9), §7 (Q1, Q2).
 - `src/nocode/flow.rs` (the sample); `src/nocode/yt_nc.yaml` (`yt_nc_run`,
   `yt_nc_step`, `yt_nc_signoff`).
+- `src/nocode/etcd.rs` (a form over etcd keys, the votes);
+  `tests/approvals_screens_test.rs` (S17q); `nocode.md` §5.2.
 - `arch.md` §6; `tasks.md` "Waiting" (P4-P8).
-- `tests/SUITES.md` - "Not built in yui yet" (Flows, Approvals).
+- `tests/SUITES.md` - S17q; "Not built in yui yet" (Flows, Approvals).
 
 External: OMG BPMN 2.0 specification (the element names); Windmill's OpenFlow
 documentation (the suspend step's fields).

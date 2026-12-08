@@ -22,6 +22,10 @@ contents as coming.
 |---|---|---|
 | en | 1, 2, 3, 4, 5 | |
 
+## 2026-12-08
+
+- en: Part 5, 6 chapters
+
 ## 2026-12-07
 
 - en: the front page

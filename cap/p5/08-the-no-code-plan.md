@@ -23,8 +23,8 @@ permalink: /cap/5/08-the-no-code-plan/
 
 ## The state, before the plan
 
-Everything this chapter describes is **design** or **in the tree**; nothing
-is shipped. The tree holds the server side of the forms in `src/nocode` -
+In 0.4.1 everything this chapter describes is **design** or **in the tree**;
+nothing is shipped. The tree holds the server side of the forms in `src/nocode` -
 5,096 lines of Rust and a 378-line table file - and their pages in
 `web/src/nocode`, 2,334 lines. The server module is not declared in
 `src/main.rs`, so it is not compiled; its mount, one line in
@@ -32,6 +32,12 @@ is shipped. The tree holds the server side of the forms in `src/nocode` -
 first suite written against it, S7a, ran in the lab run and passed 2 of 13:
 the two that expect a 404. **In the tree**, and **tested (failing)** in that
 sense.
+
+0.4.2, published the next day, shipped milestone 1: the module declared,
+mounted and routed, the `signon` caller wired, and on top of the plan a cell
+drawn by another form and forms over etcd keys. S7a passes 18 of 18, and the
+suites S7e, S7f, S17s, S17q and S17p pass (chapter 14). **Shipped**; the
+phase table below keeps the 0.4.1 column and says what 0.4.2 changed.
 
 *Example: `ex/p5/08-the-first-no-code-suite/`.*
 
@@ -88,14 +94,14 @@ The plan's phases, with what each delivers and what the tree holds of it:
 |---|---|---|---|
 | P0 | the decisions; the licence readings | - | partly: the code takes six decisions (below) |
 | P1 | the tables, form and flow types, validation, metadata sources, generated forms, the schema reader, the table-settings reader | P0 | the form half: `model`, `store`, `meta`, `sg`, `generate`, `tblcfg`, `validate`; the OpenFlow types are not written - `flow.rs` is a sample |
-| P2 | forms in `yui`: the query runner, the renderers, access on actions, rows and fields, the settings beside the form, the form editor, the cell views | P1 | `access`, `runner`, `cells`, `draft`, `api`, and every page in `web/src/nocode`; the access path for `signon` callers not wired; the pages' texts not in the six languages |
-| P4 | the etcd server's authentication adopted in YT, so approvals can be built in | - | outside `yui` |
+| P2 | forms in `yui`: the query runner, the renderers, access on actions, rows and fields, the settings beside the form, the form editor, the cell views | P1 | `access`, `runner`, `cells`, `draft`, `api`, and every page in `web/src/nocode`; the access path for `signon` callers not wired; the pages' texts not in the six languages. In 0.4.2 shipped, the `signon` caller wired |
+| P4 | the etcd server's authentication adopted in YT, so approvals can be built in | - | outside `yui`; in 0.4.2 approvals run without it, on an etcd server of their own (chapter 11) |
 | P5 | the flow executor in `rppd` | P1, P2's runner | outside `yui`; not started |
-| P6 | approval steps: a gate per step, groups as access entries, self-approval refused, deadlines, a signed resume link, the sign-off with its hash | P4, P5 | nothing |
+| P6 | approval steps: a gate per step, groups as access entries, self-approval refused, deadlines, a signed resume link, the sign-off with its hash | P4, P5 | nothing; in 0.4.2 a queue's gate, its groups' levels as access entries, voted on through forms over etcd keys - no step around it |
 | P7 | flows in `yui`: editor, run view, my-tasks inbox | P5, P6 | nothing |
 | P8 | BPMN processes in and out | P6, P7 | nothing |
 | S1 | `schema_guard`'s `history` key | a decision | nothing |
-| T | an end-to-end suite of the no-code features | each phase | the plan's per-feature suites S7a-S7e are named in `yui`'s suite plan; S7a is written |
+| T | an end-to-end suite of the no-code features | each phase | the plan's per-feature suites S7a-S7e are named in `yui`'s suite plan; S7a is written. In 0.4.2 S7a and S7e pass, with S7f, S17s, S17q and S17p; S7b-S7d are not written |
 | P9, P10 | optional: files in git; read-only imports of other flow formats | P1, P5 | nothing |
 
 Read as a graph rather than a schedule, the order is forced. P1 is the root,
@@ -135,6 +141,10 @@ suites S7a to S7e, of which one exists. **Design** for the milestones; the
 remaining steps **in the tree** as `tasks.md` and `tests/SUITES.md` list
 them.
 
+0.4.2 shipped milestone 1, and ahead of milestone 3 the approval itself: a
+queue's gate voted on through no-code forms over etcd keys, with no flow
+around it (chapter 11). **Shipped**.
+
 ## The decisions, and the ones the code took
 
 The plan names nine decisions to make before P1. The code in the tree did not
@@ -144,7 +154,7 @@ confirmed" and each in one place in the code:
 | decision | the question | the code's choice |
 |---|---|---|
 | D1 | OpenFlow as the flow format, or YT's own with a converter | OpenFlow |
-| D2 | a form's rows read by `yui` with `signon`'s predicate applied by `yui`, or through the proxy with the person's token | `yui` reads and applies the predicate |
+| D2 | a form's rows read by `yui` with `signon`'s predicate applied by `yui`, or through the proxy with the person's token | `yui` reads and applies the predicate; in 0.4.2 the proxy is an option beside it (`[labac]`) |
 | D3 | the executor in `rppd` or in `ytserv` | not taken |
 | D4 | a small expression language of YT's own, or an embedded JavaScript engine | not taken |
 | D5 | applications of pages and widgets on the same form rows, or apart | later, on the same rows |
@@ -157,13 +167,14 @@ confirmed" and each in one place in the code:
 widest consequence: it makes `yui` itself the place a person's rows are
 filtered, so the access rules of chapter 12 run in `yui`'s code, and the
 planned group-3 suite holds `yui`'s rows to the proxy's row by row for every
-person and table.
+person and table. 0.4.2 made the proxy an option beside it, so the person's
+token route is built too (chapter 12).
 
 ## What the plan estimated, and what the tree measured
 
 The plan gives each phase a range of lines of code. P1 and P2 together are
 estimated at 6,500 to 10,000 lines before tests. The tree's no-code code is
-7,808 lines - Rust, the table file and the pages - with the OpenFlow types,
+7,808 lines in 0.4.1 - Rust, the table file and the pages - with the OpenFlow types,
 the `signon` caller and the translations still to write. That is within the
 range, for a body of code that is not yet compiled. It is one data point, of
 size and not of effort or correctness, and the plan's own day and cost columns
@@ -172,13 +183,15 @@ have no counterpart in any source. **Derived** from `wc -l` and `nocode.md`
 
 ## Where the argument fails
 
-**Nothing here runs.** The code is complete enough to be counted and not
-enough to be compiled into the product; until it is, every property in this
-chapter is a property of source text.
+**Milestone 1 runs, the rest does not.** In 0.4.1 the code was complete
+enough to be counted and not to be compiled; 0.4.2 compiled and shipped it,
+so the forms' properties are the product's, each tested by one run of its
+suite. Flows, approval steps and BPMN are still source text and plans.
 
-**The critical path is elsewhere.** Milestones 2 to 4 wait on the etcd
-server's authentication in the cluster and on an executor in `rppd`, neither
-of which this repository can deliver.
+**The critical path is elsewhere.** Milestones 2 to 4 wait on an executor in
+`rppd` and, for approval steps in the cluster's own etcd, on the etcd
+server's authentication there, neither of which this repository can
+deliver; the approval itself did not wait (chapter 11).
 
 **Decisions were taken by default.** Six of nine are in the code as "open
 until confirmed"; a different answer to D2 in particular would move the row
@@ -187,9 +200,10 @@ filter out of `yui`.
 **The record of edits to forms is thin.** The form table has no history
 table, though the plan says each table gets one.
 
-**The end-to-end suite is mostly a list.** One of five no-code suites in
-`yui` is written, and the suite the plan puts in the public test repository
-is not.
+**The end-to-end suite is half a list.** Two of the five planned no-code
+suites in `yui` are written (S7a, S7e), with S7f and the access and approval
+suites S17s, S17q and S17p beside them; S7b to S7d are not, and neither is
+the suite the plan puts in the public test repository.
 
 ## What follows
 

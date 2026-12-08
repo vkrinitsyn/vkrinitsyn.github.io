@@ -14,7 +14,7 @@ permalink: /cap/5/14-status-and-roadmap/
 
 > Every chapter of this part tags its claims shipped, tested, in the tree,
 > design or not built. This chapter puts the tags in one place: what `yui`
-> 0.4.1 is, what the test suites showed on the day this part was written,
+> 0.4.1 is, what 0.4.2 added a day later, what the test suites showed,
 > what is in the repository and not in the product, what is known to be wrong,
 > and what waits on what. It is a snapshot, and says so. The reader should
 > finish able to tell, for any feature of `yui` the part has described,
@@ -30,6 +30,38 @@ hours before. Anything later is outside it. The release notes for 0.4.1 list
 a dependency fix, two test changes and the banner; they do not list most of
 what the published build contains, so the build, not the notes, is the
 reference here. **Shipped**.
+
+0.4.2, published on 2026-12-08 in the same four forms, is the next
+section's. It moves the rows it names; the tables after it keep the 0.4.1
+they were written for.
+
+## What 0.4.2 added
+
+| area | in 0.4.2 | chapter |
+|---|---|---|
+| the no-code forms: the server module compiled and mounted, its pages routed, the form editor | yes | 07, 08 |
+| a cell drawn by another form: a JSON value shown and edited through the form it names, as one object or a table of rows | yes | 05, 08 |
+| LABAC on screen: a person's level on a form, the fields above it read only or hidden, each save checked again on the server | yes | 12 |
+| forms over etcd keys, and approvals on the etcd server's gate: votes by level, etcd checking each | yes | 11 |
+| a person's rows through `ytproxy` (`[labac]` in the `--sso` file): the SQL rewritten by labels and levels | yes | 12 |
+
+The release notes for 0.4.2 list these. Its suites, run on the lab's docker
+host on 2026-12-08, on a tree with uncommitted changes that were committed as
+0.4.2 less than an hour later:
+
+| suite | covers | result |
+|---|---|---|
+| S7a | no-code forms through the API | 18 passed |
+| S7e | no-code forms in a browser, a cell drawn by another form | 2 passed, 1 ignored (the recorded demo) |
+| S7f | the forms' tables made at the first save | 1 passed |
+| S17s | LABAC in the interface, with `signon`'s sessions | 1 passed |
+| S17q | approvals over etcd, in the API and a browser | 1 passed |
+| S17p | each person's rows through `ytproxy` | 1 passed |
+
+With the 0.4.1 run of the suites 0.4.2 did not change, the runner's state
+holds 30 suites passed and none failed, the recorded demos included; two of
+those demos, the approvals and the rows through `ytproxy`, are on
+dbinvent.com/yui. **Shipped**; **tested**, one run each.
 
 ## What is shipped
 
@@ -119,7 +151,7 @@ result. **Shipped** for the workflows.
 |---|---|---|
 | a Monitor page over samples and activity | written, no route | 04 |
 | Jobs and Diff pages | written, no route | 01 |
-| the no-code forms: server module and pages | written, not compiled, not routed; the `signon` LABAC caller not wired | 07, 08, 12 |
+| the no-code forms: server module and pages | written, not compiled, not routed; the `signon` LABAC caller not wired - all shipped in 0.4.2 (above) | 07, 08, 12 |
 | a data diff on the cluster's own diff module | written, not compiled | - |
 | an OpenFlow sample | a document in a comment | 07, 11 |
 
@@ -153,7 +185,8 @@ rows from the suite notes.
 `yui`'s task list orders the rest of the work. What is ready, with its parts
 written as first drafts and to be finished by hand, is the no-code
 milestone: compile and mount the module, route its pages, wire the `signon`
-caller, translate the texts, then write the suites S7b to S7e. What waits:
+caller, translate the texts, then write the suites S7b to S7e - in 0.4.2 all
+done but S7b to S7d. What waits:
 
 | work | waits for |
 |---|---|
@@ -161,7 +194,7 @@ caller, translate the texts, then write the suites S7b to S7e. What waits:
 | tables and triggers pages | a decision on what putting a table under replication and wiping it mean |
 | features, schema, environments and topology pages | a port of `ytctl` code, since `yui` no longer builds `ytctl` |
 | a configuration-table editor | replaced by the no-code form over a configuration module |
-| flows, approvals, BPMN | the etcd server's authentication in the cluster, an executor in `rppd` (chapters 08, 11) |
+| flows and BPMN (approvals themselves run in 0.4.2) | an executor in `rppd`; the cluster's own etcd with the authentication and the gate (chapters 08, 11) |
 | applications: pages of widgets on the form rows | the forms first |
 | dropping an ignored dependency advisory | an upstream release |
 
@@ -221,14 +254,16 @@ classes.
 
 The `yui` repository, `DBinvent/ytcluster_ui` (MIT):
 
-- `release-notes/0.4.0.md`, `release-notes/0.4.1.md`, `version.md`,
-  `Cargo.toml`; the tags `v0.4.0`, `v0.4.1`.
+- `release-notes/0.4.0.md`, `release-notes/0.4.1.md`,
+  `release-notes/0.4.2.md`, `version.md`, `Cargo.toml`; the tags `v0.4.0`,
+  `v0.4.1`, `v0.4.2`.
 - `.github/workflows/test.yml`, `audit.yml`, `trivy.yml`, `publish.yml`;
   `.cargo/audit.toml`.
 - `tests/SUITES.md` (the suites, the defects found and fixed, the open list,
   the runner), `tests/run.sh`; `target/suites/state` and
   `target/suites/<suite>.log` of the lab run, 2026-12-06 23:50 to
-  2026-12-07 00:03 UTC.
+  2026-12-07 00:03 UTC, and of the 0.4.2 suites, 2026-12-08 16:17 to 17:37
+  UTC.
 - `tasks.md`, `TODO.md`, `arch.md` §3, `nocode.md` §6.
 - `web/src/router.ts`, `web/src/views/`, `src/main.rs`, `src/ytc/mod.rs`
   (what is routed, compiled and mounted).

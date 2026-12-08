@@ -19,8 +19,8 @@ permalink: /cap/5/05-configuration-as-rows-edited-safely/
 > the list `yui` reads, through the request an Admin sends, to the statement
 > that lands on the leader. It then shows where "safely" holds and where it
 > does not: `yui` writes a whole value from ten fields, so a save resets what it
-> does not show. Last, it describes the typed cell editors that are in the
-> tree and not in the binary. The reader should finish able to put a table
+> does not show. Last, it describes the typed cell editors of the no-code
+> forms - in the tree in 0.4.1, shipped in 0.4.2. The reader should finish able to put a table
 > under replication through `yui`, predict the row it writes, and know which
 > settings a `yui` save will overwrite.
 
@@ -176,12 +176,12 @@ settings is the shape of its own request - a timeout that fits in 16 bits, a
 commit count from 1 to 65535 - and the extension's encoder after it.
 **Derived**.
 
-## The typed cell editors in the tree
+## The typed cell editors of the no-code forms
 
 The no-code work of chapters 07 and 08 carries the editor this chapter's title
-describes, and it is in the repository and not in the binary: the module
-`src/nocode` is not compiled, and its pages are not routed. What it holds for
-configuration:
+describes. In 0.4.1 it was in the repository and not in the binary: the
+module `src/nocode` not compiled, its pages not routed. 0.4.2 ships it. What
+it holds for configuration:
 
 - **A form over a configuration module.** A form's base may be a table, a
   function or a configuration module, and a form over a module is generated
@@ -200,11 +200,20 @@ configuration:
 - **Cell renderers.** A JSON cell as a table of its paths, an encrypted cell
   shown masked and revealed only by a level that reaches its `reveal` action,
   decrypted on `yui`'s server, and a binary cell shown by what its first bytes
-  say it is.
+  say it is. A JSON column the form says nothing of is drawn as the table of
+  its paths.
+- **A cell drawn by another form** (0.4.2). A JSON value whose field names a
+  form is shown and edited through that form - one object, or a table of
+  rows - so a value nested in another is edited with its own fields, labels
+  and checks, and the server checks it against that form on every save.
 
-**In the tree, not built into the product.** The suite that would test the
-forms, S7a, ran in the lab run and failed 11 of its 13 tests because the
-module is not mounted; chapter 08 owns its state.
+**Shipped** in 0.4.2, and **tested** by one run each: S7a opens the
+generated form of a table, a function and a configuration module through the
+API (18 passed); S7e edits a table's rows through a form in a browser, with
+the table's cluster-settings note, a JSON cell drawn by another form and a
+JSON column as the table of its paths. The encrypted and binary cells have
+no suite yet (S7d is a plan). In 0.4.1 S7a failed 11 of its 13 tests because
+the module was not mounted; chapter 08 owns its state.
 
 ## Where the argument fails
 
@@ -217,9 +226,10 @@ module is not mounted; chapter 08 owns its state.
 **One module only.** An operator who needs to change any cluster or node
 setting uses SQL or `ytctl`; `yui` neither writes nor reads it.
 
-**No types anywhere in the product.** The design that would bring them is in
-the tree and depends on a source of types the cluster does not yet publish,
-or on a query an author writes per form.
+**No types from the cluster.** The forms of 0.4.2 take a field's type from
+a table's columns, from the form or from a metadata query; for a
+configuration module the cluster publishes none, so there a type is only as
+good as the query an author writes per form.
 
 **Nothing is measured.** No source counts how often an operator edits a
 table's settings, or what a wrong one cost.

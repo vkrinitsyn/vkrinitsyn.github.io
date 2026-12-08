@@ -19,8 +19,9 @@ permalink: /cap/5/07-no-code-forms-and-flows-choosing-a-base/
 > under it - what kind of definition a form and a flow should be, and whose
 > format to take - and about what that choice already looks like in `yui`'s
 > tree: forms as JSON Schema with a UI schema, drawn by JSON Forms in Vue;
-> flows as OpenFlow documents; BPMN read and written, not executed. None of it
-> is in the binary yet. The reader should finish able to say what a `yui`
+> flows as OpenFlow documents; BPMN read and written, not executed. In 0.4.1
+> none of it was in the binary; 0.4.2 ships the forms, and the flows and BPMN
+> are still design. The reader should finish able to say what a `yui`
 > form document is, why it is that and not a page of SQL or another product's
 > export, and what the choice commits the project to.
 
@@ -103,8 +104,15 @@ The rendering is JSON Forms' Vue renderer, with its vanilla renderers and
 an encrypted value, a JSON value as a table, a reference as a dropdown. The
 application's dependencies include `@jsonforms/core`, `@jsonforms/vue` and
 `@jsonforms/vue-vanilla` 3.6, and `FormView.vue` and `FormEditor.vue` render
-through them. **In the tree** - the dependencies are in the shipped
-application's build, and the pages that use them are not routed.
+through them. **Shipped** in 0.4.2, the pages routed (in 0.4.1 the
+dependencies were in the build and the pages not routed); **tested** in a
+browser by S7e.
+
+0.4.2 adds a cell drawn by another form: a field that names a form gets that
+form's schema in its place, and the renderers draw it as one object or as a
+table of rows - the basis a configuration value nested in another, like
+`yt_config`'s, is edited on. A form named again below itself is refused, and
+forms nest four deep at most.
 
 Why this and not another form format: JSON Schema is a standard with
 validators in every language, JSON Forms' UI schema is published and
@@ -120,7 +128,14 @@ input arguments, the last ones with defaults optional; for a configuration
 module, from `yt_help_with_defaults`. Each field is a property typed from the
 column's PostgreSQL type, titled with its name, described by its comment; a
 field is required when it is not nullable, has no default and is not
-generated. A stored document only overrides. **In the tree.**
+generated. A stored document only overrides. **Shipped** in 0.4.2;
+**tested** by S7a.
+
+0.4.2 adds a fourth base, etcd keys (`etcd:<prefix>`): a row is a key, its
+value a JSON object of the form's fields, and etcd's own permissions and
+approval gate decide who reads, puts and votes, with `yui` as an etcd client
+carrying the person's `signon` session (chapter 11). **Shipped**; **tested**
+by S17q.
 
 *Example: `ex/p5/07-a-form-document/`.*
 
@@ -146,8 +161,9 @@ The tables a flow's state would live in are declared: `yt_nc_flow` and its
 history, `yt_nc_run` for an instance, `yt_nc_step` for each step's attempts
 and result, `yt_nc_signoff` for each sign-off with the account, the action,
 the reason, the time and a hash of what was signed. They are in
-`src/nocode/yt_nc.yaml`, a `schema_guard` file, and are deployed by the
-no-code module, which is not compiled. **Design.**
+`src/nocode/yt_nc.yaml`, a `schema_guard` file, which the no-code module
+deploys whole at a form's first save in 0.4.2 (S7f); no flow runs, so
+nothing writes the flow tables. **Design.**
 
 *Example: `ex/p5/07-the-sample-flow/`.*
 
@@ -196,7 +212,9 @@ the plan.
 
 The plan's replacement for "a page someone writes" is "a document someone - or
 something - drafts, and a validator checks". `src/nocode/validate.rs` checks
-every document before it is saved, whoever wrote it, against thirteen rules:
+every document before it is saved, whoever wrote it, against thirteen rules
+(fourteen in 0.4.2, the last for a form over etcd keys: no row rule, soft
+delete or history table, since etcd's permissions decide):
 among them, a later version may not change what a path edits, every field
 named is a field of the generated form, a cell's view fits its column's type,
 a nested form is a known form and not the document itself, a level is 1 to 6,
@@ -205,15 +223,15 @@ every UI schema control points at a field, and every metadata query is one
 document with any is not saved. A route `forms/draft` is meant to ask a model
 service for a first
 document from a request in words; no model service is configured, and the
-route answers 501. **In the tree**; the suite that exercises the forms' API,
-S7a, includes `e1_draft_has_no_model_service_yet`.
+route answers 501. **Shipped** in 0.4.2; the suite that exercises the forms'
+API, S7a, includes `e1_draft_has_no_model_service_yet`.
 
 *Example: `ex/p5/07-a-form-document/`.*
 
 <figure>
 <img src="/cap/img/p5-07-form-layers.svg" alt="a form in five layers left to right - the base, the form generated from the catalog, the document's overrides, the thirteen-rule validator, the saved version in yt_nc_form - with a model's draft feeding the validator and answering 501">
 <figcaption><b>Figure 5.07.2.</b>
-How a form is made in the tree: generated from its base, overridden by a
+How a form is made (in the tree in 0.4.1, shipped in 0.4.2): generated from its base, overridden by a
 document, checked, and saved as a version; a model's draft enters at the
 same check.
 </figcaption>
@@ -237,10 +255,11 @@ anyone writes a definition.
 
 ## Where the argument fails
 
-**None of it is in the binary.** The no-code module is not compiled and its
-pages are not routed. S7a, the first suite over it, ran in the lab run and
-failed 11 of 13, because its routes answer 404; the other four no-code
-suites are not written. Chapter 08 has the plan and its state.
+**Only the forms are in the binary.** In 0.4.1 the no-code module was not
+compiled and S7a failed 11 of 13, its routes answering 404; 0.4.2 ships the
+forms, S7a passes 18 of 18 and S7e passes in a browser, each one run. S7b to
+S7d are not written, and flows and BPMN are design. Chapter 08 has the plan
+and its state.
 
 **The flow format has no engine.** The choice of OpenFlow is a choice of what
 to build, not of what to reuse.
@@ -262,8 +281,8 @@ chapter 12 the access checks a form applies.
 
 ## Examples
 
-Both are **illustrative**: read from the no-code module's source, which is
-not compiled into the binary, with no output. `ex/README.md` defines the
+Both are **illustrative**: read from the no-code module's source as it stood
+in 0.4.1, not compiled into the binary, with no output. `ex/README.md` defines the
 classes.
 
 - `ex/p5/07-a-form-document/` - a form over a table of four columns, as

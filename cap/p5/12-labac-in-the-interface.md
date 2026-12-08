@@ -15,17 +15,19 @@ permalink: /cap/5/12-labac-in-the-interface/
 > LABAC - leveled attribute-based access control - gives each person a number
 > per resource and each action a number to reach; Part 3 is its subject. An
 > interface over it has one rule: it may hide what a person cannot do, and it
-> may never be the thing that decides. This chapter shows what `yui` decides
-> today, which is a group per route and no level at all, and then the level
-> checks that are written for the no-code forms and not yet in the binary: an
-> action by level, a row by a predicate, a field hidden or read only below a
-> level, and every write checked again on the server. The reader should
+> may never be the thing that decides. This chapter shows what `yui` 0.4.1
+> decided, which is a group per route and no level at all, and then the level
+> checks 0.4.2 ships for the no-code forms: an action by level, a row by a
+> predicate, a field hidden or read only below a level, every write checked
+> again on the server - and, as an option, a person's rows sent through the
+> proxy that rewrites them. The reader should
 > finish able to say where in `yui` each kind of decision is made, what the
 > browser is told, and what has to happen before a level reaches a screen.
 
 ## What `yui` decides today: a group, per route
 
-`yui` 0.4.1 has no levels. Its access is the five groups of chapter 09 -
+`yui` 0.4.1 has no levels, and outside the no-code forms 0.4.2 has none
+either. Its access is the five groups of chapter 09 -
 Root, Admin, Oper, User, Guest, the middle three with a list of clusters - and
 every route asks for the least group it needs, on the cluster it names. That
 decides which cluster a person may read and which operations they may run;
@@ -47,8 +49,14 @@ dependency's features are its OAuth providers and mail, not `labac`. So with
 `--sso` a person's `signon` roles become a `yui` group by the file's rules,
 and their levels are not read. **Shipped**; `Cargo.toml`.
 
-Everything that follows is the no-code access module, `src/nocode/access.rs`,
-**in the tree** and not compiled.
+0.4.2 adds it: `labac` is among the dependency's features, and with `--sso`
+the form routes build the LABAC caller from the signed-in person's subject
+and the access list. Everything that follows is the no-code access module,
+`src/nocode/access.rs`: in 0.4.1 in the tree and not compiled, in 0.4.2
+**shipped**, and **tested** by S17s - three people signed in through
+`signon`'s sessions, each seeing the rows of their department, a field
+hidden below level 4, the actions their level reaches - and by S17p, through
+the proxy.
 
 ## Two kinds of caller
 
@@ -62,7 +70,7 @@ A form's access module knows two callers:
 The resource kinds are meant to be the ones the cluster's own LABAC
 resources use, so a form over a table is governed by the same entry as the
 table itself. The source flags that as a thing to check before the module is
-applied. **In the tree.**
+applied. **Shipped** in 0.4.2.
 
 ## An action is a level to reach
 
@@ -95,15 +103,22 @@ of the form `"region" = ANY($n)` with the person's values as one array
 parameter, or `FALSE` when they reach none. The predicate is appended to the
 `WHERE` of every statement the form's runner builds - the page, the single
 row, the save, the delete - so a row the person does not reach is neither
-listed nor changed. A Role caller has no row rule. **In the tree**:
-`row_filter`, `src/nocode/runner.rs`.
+listed nor changed. A Role caller has no row rule. **Shipped** in 0.4.2,
+**tested** by S17s: `row_filter`, `src/nocode/runner.rs`.
 
 This is the plan's decision D2: `yui` applies the predicate itself, reading
 the database directly, rather than sending the form's SQL through the proxy
-that rewrites queries per person. The planned group-3 suite exists to keep
-the two honest - for each person and each table, the rows a form shows must
-equal the rows the proxy gives the same person, row by row. **Design**; the
-suite is not written.
+that rewrites queries per person. 0.4.2 offers the other route as well:
+when the `--sso` file has a `[labac]` section naming a `ytproxy`, a person's
+form rows go through it, entered with a labac token `yui` signs for that
+person, and the proxy's rewrite decides the rows - a write's department and
+level checked as it adds them. S17p runs four people through it - an
+operator, two managers of two departments, a boss of every one - and checks
+that each sees exactly their department up to their level, that a write
+into another department is refused, and that each person's screen shows
+the same rows. **Shipped** in 0.4.2, **tested** by S17p; it is recorded as a
+video on dbinvent.com/yui. The group-3 suite that would compare the two
+routes for the same person, row by row, is not written. **Design**.
 
 ## A field is hidden or read only below a level
 
@@ -112,7 +127,8 @@ level is under it sees the field hidden, or read only, as `below` says
 (read only by default). `hidden: true` and `readonly: true` apply to everyone.
 An encrypted cell has a `reveal` action: its plain value goes to the browser
 only when the caller's level reaches it, and it is decrypted on `yui`'s
-server, so the key never does. **In the tree**: `rights`, `src/nocode/cells.rs`.
+server, so the key never does. **Shipped** in 0.4.2 (a field hidden below a
+level **tested** by S17s): `rights`, `src/nocode/cells.rs`.
 
 Field levels live in the form document and are checked by `yui`'s server -
 the plan's decision D8 - because `signon`'s LABAC has no column-level rule.
@@ -125,7 +141,8 @@ field greyed out or absent. None of it is trusted on the way back. Every
 write is checked again on the server: the action allowed, no field written
 that is hidden or read only to this caller, the table's cluster settings not
 refusing it, and the row filter in the statement's `WHERE`. A request that
-names a refused field is refused whole. **In the tree**: `refused_fields`,
+names a refused field is refused whole. **Shipped** in 0.4.2:
+`refused_fields`,
 `runner.rs` (its module doc: "never trusting what the browser sends").
 
 *Example: `ex/p5/12-the-rights-of-a-caller/`.*
@@ -143,13 +160,15 @@ the server makes per request.
 <figcaption><b>Figure 5.12.2.</b>
 The access module in the tree: the two callers, the rights the server
 computes and the browser draws with, and the four checks every write meets
-on the way back. A warn box names what keeps a level off the screen.
+on the way back. A warn box names what kept a level off the screen in 0.4.1;
+0.4.2 did it.
 </figcaption>
 </figure>
 
-## Before a level reaches a screen
+## Before a level reached a screen
 
-What stands between the module and a person seeing a level-filtered form:
+What stood, in 0.4.1, between the module and a person seeing a
+level-filtered form:
 
 1. `signon`'s `labac` feature added to `yui`'s dependency;
 2. the no-code module compiled and mounted (chapter 08);
@@ -159,15 +178,13 @@ What stands between the module and a person seeing a level-filtered form:
 4. the suites: S7c for access by role and by level, and the group-3 suite
    against the proxy.
 
-**In the tree** as `tasks.md` and the module docs list them.
+0.4.2 did the first three, and of the fourth wrote S17s and S17p in place
+of the group-3 suite; S7c is still a plan. **Shipped**.
 
 ## Where the argument fails
 
-**No level in the product.** The shipped `yui` decides by group and cluster;
-nothing it shows depends on a level.
-
-**The LABAC caller is not wired.** Even compiled, the form routes would treat
-every caller as Role until step 3 lands.
+**A level only on the forms.** `yui` decides everything outside the no-code
+forms by group and cluster; nothing else it shows depends on a level.
 
 **Field rules are `yui`'s, not `signon`'s.** A level on a field lives in a form
 document, so another client of the same table - the proxy, a script - does
@@ -177,8 +194,8 @@ not see that rule.
 every row their action level reaches; a table whose rows differ by more than
 one column's value needs more than this module offers.
 
-**Untested.** S7c and the group-3 suite are plans; the module's unit tests
-have no recorded run.
+**Tested by one run each.** S17s and S17p ran once, on 2026-12-08; S7c and
+the group-3 suite are plans; the module's unit tests run in no workflow.
 
 ## What follows
 
@@ -189,8 +206,9 @@ itself: the levels, the subjects and the proxy's enforcement.
 
 One is **verified**: suite S3, with the group checks of three other
 suites, as the lab run logged them. One is **illustrative**: the access
-module's unit-test fixtures, read with no output, because the module is not
-compiled and no run of its tests was read. `ex/README.md` defines the
+module's unit-test fixtures, read with no output, as they stood in 0.4.1,
+when the module was not compiled; the level checks that run are S17s's and
+S17p's. `ex/README.md` defines the
 classes.
 
 - `ex/p5/12-a-group-per-route/` - how a user gets a group, and what each of
@@ -216,10 +234,11 @@ The `yui` repository, `DBinvent/ytcluster_ui` (MIT):
   `readonly`); `src/nocode/runner.rs` - the module doc;
   `src/nocode/cells.rs` - the encrypted cell and `reveal`;
   `src/nocode/api.rs` - the module doc (the Role caller; the LABAC caller
-  "wired later").
+  "wired later" in 0.4.1), the `[labac]` proxy client in 0.4.2.
 - `nocode.md` §5 R4, §6.4 D2 and D8; `arch.md` §4.6, §8; `tasks.md` (N1.0,
   N2.6, N2.7).
-- `tests/SUITES.md` - S3, S7c, S17 and the group-3 note.
+- `tests/SUITES.md` - S3, S7c, S17, S17s, S17p and the group-3 note;
+  `tests/labac_screens_test.rs` (S17s), `tests/labac_proxy_test.rs` (S17p).
 
 Earlier parts this one refers to: Part 3 for LABAC itself.
 
