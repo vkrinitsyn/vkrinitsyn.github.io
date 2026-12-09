@@ -57,6 +57,11 @@ corrected together, in both editions.
 | `ex/p5/12-the-rights-of-a-caller/` - a document's rights for two Role callers | **Illustrative** example; **in the tree** - `src/nocode/access.rs` and its unit tests at `f1f521f`, not compiled, no run read |
 | Figure 5.12.1 `img/p5-12-role-matrix.svg` | **tested** - S2, S3, S8, S12, S14, S16 as each row names; the rows regroup chapter 09's table |
 | Figure 5.12.2 `img/p5-12-hide-and-decide.svg` | **in the tree** - `access.rs`, `runner.rs`; the warn box **shipped** (`Cargo.toml` features) and **in the tree** (`tasks.md`) |
+| signon up to 1.2 has no column-level rule; 1.3.0 has one | **in the tree** - `signon/src/labac_data.rs`; `release-notes/1.3.0.md` ("Not published yet") |
+| yui 0.5.0: a column the person may not read is hidden and never read (page, sort, single row), a key naming it refused; read-not-update read only; actions follow the columns; insert per column, a request naming another refused whole | **in the tree** - `ytcluster_ui/src/nocode/access.rs` `with_columns`, `TreeColumns`, `refused_insert`; `src/nocode/runner.rs` `read_list`, `key_where`; `release-notes/0.5.0.md` §Column level |
+| A form-document level stands beside it; the stricter decides | **in the tree** - `with_columns` adds to the form's `hidden`/`readonly`, never removes a form's own |
+| 309 unit tests passed 2026-12-09; S17p's column case passed once 2026-12-08 | **in the tree** - `cargo test` in `ytcluster_ui`, 309 passed (session run); `tests/SUITES.md` S17p PASS 2026-12-08 19:27 CST (2 passed) |
+| Limit: a column inserted and not updated shows read only on a new row | **in the tree** - `TreeColumns.readonly` comment in `access.rs` (one read-only flag in the form schema) |
 
 Open (steps 3 and 4):
 

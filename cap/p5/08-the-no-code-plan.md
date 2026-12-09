@@ -160,7 +160,7 @@ confirmed" and each in one place in the code:
 | D5 | applications of pages and widgets on the same form rows, or apart | later, on the same rows |
 | D6 | history by a `schema_guard` key with a naming convention as fallback, or the convention alone | the key, else the convention |
 | D7 | a dropdown's label named in the form, or a new key on the foreign key | named in the form, else the first unique text column |
-| D8 | a field's level set in the form and checked by `yui`, or a column rule in `signon` | in the form, checked by `yui` |
+| D8 | a field's level set in the form and checked by `yui`, or a column rule in `signon` | in the form, checked by `yui`; 0.5.0, not released, also reads `signon` 1.3.0's column level, the stricter deciding |
 | D9 | the BPMN editor: a third-party modeler, or `yui`'s own step editor that reads and writes BPMN | not taken |
 
 **Design**, with the code's choices **in the tree**. D2 is the one with the

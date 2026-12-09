@@ -92,6 +92,8 @@ corrected together, in both editions.
 | The recovery field is read and carried, acted on by nothing; erasure by key deletion not built | **not built** - `signon/src/labac.rs` `EncColumn.recovery`; `ytproxy/src/colenc/map.rs`, `source.rs` (field carried, no use) |
 | Root on the node is out of scope | **asserted** - chapter 01 §"Out of scope" |
 | No source compares with pgcrypto, TDE builds or other encrypting proxies | **derived** - absence in the sources read |
+| yui's recorded demo 2026-12-08: three nodes, key in the cluster's store, note sealed by the proxy, psql on a node shows the envelope, boss reads plain, other department's manager sees no row; its test asserts the envelope; forms in yui 0.5.0, not released | **in the tree** - `ytcluster_ui/tests/suites/demo-colenc.sh` header; `tests/labac_proxy_test.rs` `demo_colenc` (asserts `YTE1\x07doc-key`, no plain piece); `release-notes/0.5.0.md` §Encrypted columns |
+| Column level vs encryption: the level keeps a column from a person and stores it as is; encryption keeps it from the nodes; a column needs both when some may not see it and no node may hold it plain | **derived** - from chapter 09 §14 and this chapter's envelope sections |
 
 ## Outline points dropped or changed
 

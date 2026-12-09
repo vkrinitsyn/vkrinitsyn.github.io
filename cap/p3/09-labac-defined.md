@@ -491,6 +491,51 @@ committed files, and what each person gets and what the checks show are
 
 *Example: `ex/p3/09-the-fixture/`.*
 
+## A level down to the column: the database's own tree
+
+Every kind so far is one a site chooses - a department, a project, a table a
+statement touches. `signon` 1.3.0 adds four kinds the database defines itself:
+`pg.database`, `pg.schema`, `pg.table` and `pg.column`. Each id is the dotted
+path in lower case - `postgres`, `postgres.public`, `postgres.public.docs`,
+`postgres.public.docs.note` - and each parent is the path one step shorter,
+unless the resources table names another. An entry on them is an entry like any
+other: a group or one person, a level on the action scale, a label condition, a
+flag that shares it down. Four rules make the tree a column model rather than
+one more kind.
+
+- **Off until an entry reaches the table.** A table is governed when an entry is
+  on it, on one of its columns, on every table or every column, or shared down
+  from its schema or its database. A table with none keeps the node's grants, as
+  it did before the tree existed.
+- **A column's level stands over its table's.** A table's level covers each of
+  its columns: a column is a part of its table, not a child that needs a shared
+  entry. An entry on the column itself, or on every column, may raise it. A
+  private column takes only the entries that name it, so an entry on every
+  column does not reach it, and whoever has none of its own does not see it.
+- **Reaching a column means reaching its row.** To write a column a person has
+  to find the row, so any level on a column gives the read of its table's whole
+  rows - still only the rows the attribute half and the levels admit. A schema
+  or a database asks no level here: connecting stays open, and a schema is
+  reached through its tables.
+- **A private table stops it.** A table marked private takes its own entries
+  alone: a level on one of its columns does not open its rows, and nothing
+  shared down from its schema reaches its columns.
+
+Two entries show the shape. Staff hold update on `postgres.public.docs.note`,
+so they read the documents of their departments and change one field of them;
+`postgres.public.docs.sal` is private with an entry for hr alone, so no one
+else's statement may name it. Which statement that is, and what a `SELECT *`
+returns, is chapter 11's.
+
+The tree is built in `signon` 1.3.0, and 1.3.0 is not released, so by this
+book's tags it is not yet **shipped**. The crate's tests of the tree - which
+tables are governed, a column over its table, the read a column gives, a
+private table and a private column, the entry on every column, a name with a
+dot in it - passed with every feature in a run on the machine this book was
+written on, 211 tests on 2026-12-09; the nightly does not build the feature.
+A name with a dot in it is not a name of the tree: its ids would read as
+another table's.
+
 ## Where the argument fails
 
 **Nothing is measured.** The case for the level half is the shape of the
@@ -521,6 +566,10 @@ grant that allows a higher action and not a lower one cannot be written. Chapter
 store and secret management, and none of them mentions LABAC or levels, so the
 model is a subsystem without a public sentence attached to it yet.
 
+**The column tree is not released.** `signon` 1.3.0, which carries it, is not
+published, and the enforcement in `ytproxy` 0.4 is not either: section 14 is a
+model in code and tests, not in a release.
+
 **The check is not in the nightly.** The nightly builds `signon` with its
 default features, so the crate's LABAC tests are not compiled there, and no
 other run of them was read. The public environment that drives the model end
@@ -532,7 +581,8 @@ model is Schema Guard's, of the policies it generates from a level.
 Chapter 10 takes the mapping rules that make a subject, the version every change
 moves, and the token that carries the account, the version and the levels asked.
 Chapter 11 takes the three places this model can be enforced, and what
-`ytproxy`'s rewrite and row-level security each cost. Chapter 12 is how a table
+`ytproxy`'s rewrite and row-level security each cost, and the check of each
+column a statement names, in both modes. Chapter 12 is how a table
 declares a level - which column, through which joins - and the modes Schema
 Guard deploys under. Chapter 13 is the encryption level and the groups that
 encrypt columns. Chapter 14 is what the proxy may rewrite on the way in and open

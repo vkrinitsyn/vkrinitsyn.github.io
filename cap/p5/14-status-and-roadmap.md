@@ -14,7 +14,8 @@ permalink: /cap/5/14-status-and-roadmap/
 
 > Every chapter of this part tags its claims shipped, tested, in the tree,
 > design or not built. This chapter puts the tags in one place: what `yui`
-> 0.4.1 is, what 0.4.2 added a day later, what the test suites showed,
+> 0.4.1 is, what 0.4.2 added a day later, what is built after it and not
+> released, what the test suites showed,
 > what is in the repository and not in the product, what is known to be wrong,
 > and what waits on what. It is a snapshot, and says so. The reader should
 > finish able to tell, for any feature of `yui` the part has described,
@@ -62,6 +63,21 @@ With the 0.4.1 run of the suites 0.4.2 did not change, the runner's state
 holds 30 suites passed and none failed, the recorded demos included; two of
 those demos, the approvals and the rows through `ytproxy`, are on
 dbinvent.com/yui. **Shipped**; **tested**, one run each.
+
+## Built after 0.4.2, not released
+
+0.5.0 is built and not published, so none of it is **shipped**.
+
+| area | in 0.5.0 | chapter |
+|---|---|---|
+| encrypted columns: a form over a table whose column `ytproxy` encrypts reads and writes it plain, the node holding the envelope | built, text columns only | Part 3, 13 |
+| column level: by `signon`'s tree, a column the person may not read hidden and never read, one they may not update read only, an insert per column | built | 12 |
+
+It needs `signon` 1.3.0 and is checked against `ytproxy` 0.4.0, neither
+published. Its unit tests, 309, passed on 2026-12-09 in a run on the machine
+this book was written on; S17p, with the column level's case added, passed
+once on 2026-12-08 (2 passed). The encrypted column has a recorded demo, a
+form beside `psql` on a node, whose test asserts the envelope.
 
 ## What is shipped
 
@@ -215,7 +231,8 @@ no-code code in the tree is within the plan's range for its first two phases
 ## Where the argument fails
 
 **A snapshot.** Every row here is true of one published build and one suite
-run. The repository moves daily.
+run. The repository moves daily; 0.5.0's rows are of a build that is not
+published at all.
 
 **"Tested" means one run.** On a lab host, at a tree with uncommitted changes
 that were committed minutes later; repeatable by the suite runner, and not
@@ -256,7 +273,7 @@ The `yui` repository, `DBinvent/ytcluster_ui` (MIT):
 
 - `release-notes/0.4.0.md`, `release-notes/0.4.1.md`,
   `release-notes/0.4.2.md`, `version.md`, `Cargo.toml`; the tags `v0.4.0`,
-  `v0.4.1`, `v0.4.2`.
+  `v0.4.1`, `v0.4.2`; `release-notes/0.5.0.md` (not released).
 - `.github/workflows/test.yml`, `audit.yml`, `trivy.yml`, `publish.yml`;
   `.cargo/audit.toml`.
 - `tests/SUITES.md` (the suites, the defects found and fixed, the open list,

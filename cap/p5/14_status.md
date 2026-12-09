@@ -64,6 +64,9 @@ corrected together, in both editions.
 | `ex/p5/14-the-suite-run/` - `target/suites/state` | **Verified** example; **tested** - the lab run's state file, 17 lines, read on lab3 |
 | `ex/p5/14-what-ci-runs/` - `TestYUI` run 47723229542 | **Verified** example; **tested** - GitHub's log, 4 passed, on `f1f521f` (`headSha` `f1f521f4937d...`) |
 | Figure 5.14.1 `img/p5-14-state-map.svg` | each chip carries its chapter's tag; the last lane, "no code, no plan", collects three things no source read builds or plans (certificate renewal, a record with the person, `dnf` provisioning) - **derived**, and deliberately not tagged **not built**, which R2 keeps for what was considered and deferred |
+| 0.5.0 built, not published: encrypted text columns through ytproxy; column level by signon's tree | **in the tree** - `ytcluster_ui/release-notes/0.5.0.md` ("Not published yet"), `version.md` |
+| Needs signon 1.3.0, checked against ytproxy 0.4.0, neither published | **in the tree** - `ytcluster_ui/Cargo.toml` (`signon = 1.3.0`, `[patch.crates-io]`); both release notes "Not published yet" |
+| 309 unit tests 2026-12-09; S17p 2 passed 2026-12-08; colenc demo asserts the envelope | **in the tree** - session run; `tests/SUITES.md` S17p; `tests/labac_proxy_test.rs` `demo_colenc` |
 
 Open (steps 3 and 4):
 

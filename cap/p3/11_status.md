@@ -72,6 +72,16 @@ corrected together, in both editions.
 | Nothing is measured; no scaling statement | **derived** - absence in every source read |
 | No move between modes described | **derived** - absence; `schema_guard/README.md` says only that a rewrite deploy takes policies off |
 | One identity provider (FerrisKey 0.10.0) | **shipped** - `yt-cluster-tests/labac/README.md` §Notes (the fixture's own statement; no run recorded) |
+| Columns: one check in front of both modes, ytproxy 0.4.0, on the statement as sent, for tables the tree governs; columns from the schema map; a governed table not in the map passes nothing | **in the tree** - `ytproxy/src/columns.rs` module doc; `src/rewrite.rs` `rewrite_in`; `src/rewrite_labac.rs` `governed_tables`, `set_tables`; `release-notes/0.4.0.md` ("Not published yet") |
+| `*`, `t.*`, `RETURNING *` narrowed; `USING`/`NATURAL` join refused | **in the tree** - `columns.rs`; tests in `src/columns_test.rs` |
+| A name anywhere is a read; bare name against every governed table that has it, a qualifier against every relation it can mean; a whole row needs every column | **in the tree** - `columns_test.rs` `qualified_whole_rows_and_shared_qualifiers_are_checked`, `paths_cases_withs_inserts_and_unparsed_words` |
+| Writes per column: INSERT insert, UPDATE/ON CONFLICT update, DELETE/TRUNCATE table delete level, COPY read or insert; MERGE into a governed table refused | **in the tree** - `columns.rs`; `columns_test.rs` |
+| Refused: functions/procedures/triggers made by such a person, SQL-text and whole-table functions, `dblink`, `set_config` of the search path; `SET search_path` followed in the batch; unparsed statement naming a governed table | **in the tree** - `columns_test.rs` `sql_in_text_is_refused`; `src/server/session.rs` |
+| No person, no governed table, both modes | **in the tree** - `session.rs` `column_ids` nobody fallback; `columns_test.rs` `the_maps_tables_end_the_path_and_nobody_reaches_nothing` |
+| A prepared statement checked again at its next bind after columns change | **in the tree** - `rewrite_labac.rs` generation counter, `session.rs` (`secured` on PARSE) |
+| 546 unit tests passed 2026-12-09; an independent review found about a dozen bypasses, each closed with a test | **in the tree** - `cargo test --lib --bins` in `ytproxy`, 546 passed (session run); review findings and fixes in the session record, not a public source |
+| yui's S17p drove a person from signon through the proxy: private column refused, `*` without it, an updatable column written | **in the tree** - `ytcluster_ui/tests/labac_proxy_test.rs` `a2_a_column_level_hides_a_column_and_gives_its_rows_read`; `tests/SUITES.md` S17p PASS 2026-12-08 19:27 CST |
+| Table row: columns a person may not read - application's / column check (built, not released) in both SQL places | **in the tree** - restates the section |
 
 Cut by the disclosure rules and not in the prose: how a bare role switch could
 be undone from inside a session and the proxy's own refusal of role-changing

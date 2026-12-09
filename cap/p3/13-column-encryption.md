@@ -493,10 +493,28 @@ The status, said by part rather than implied:
   path: an operator stores a PDF through the proxy, a second person reads it
   back and renders its text, and the node, queried directly, shows only the
   envelope. It is a scripted demonstration, with no assertions.
+- **Recorded in yui, not released.** yui's recorded demo of 2026-12-08 runs
+  a three-node cluster
+  with the key in the cluster's secret store: a note typed into a no-code form
+  is sealed by the proxy, `psql` on a node shows the envelope - its key's name
+  and no plain text - the boss reads the note plain through the proxy, and
+  another department's manager does not see the row. Its test asserts the
+  envelope. The forms that read and write an encrypted column are in yui
+  0.5.0, which is not released.
 
 The public LABAC test environment of chapters 09 to 12 builds on the
 published `signon` 1.1 and Schema Guard 2.5, and so exercises none of this
 chapter.
+
+Encryption is not the column level of chapter 09's section 14, and the two
+compose. The column level keeps a column from a person - the proxy refuses a
+statement that names it and narrows a `*` around it - and the column is stored
+as it is, in the clear on every node, in every backup, to every direct login.
+Encryption keeps it from the database: the nodes hold only the envelope, and
+the proxy opens it for a member of a naming group with the encryption level.
+A column that some may not see and that no node may hold in the clear needs
+both; one that only some people may not see needs the column level alone, and
+none of the limits encryption puts on what a statement may do with it.
 
 ## Where the argument fails
 

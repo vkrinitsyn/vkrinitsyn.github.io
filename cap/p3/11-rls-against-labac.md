@@ -472,6 +472,54 @@ Guard's.
 *Examples: `ex/p3/11-both-modes/`, `ex/p3/11-the-proxys-rewrite/`,
 `ex/p3/11-the-policies-text/`, `ex/p3/11-three-places/`.*
 
+## Columns: one check in front of both modes
+
+Row-level security filters rows. PostgreSQL's own answer for columns is a grant
+per role, and neither mode here has a role per person: the rewrite keeps the
+login's role, and the row-level mode enters a role per group. So `ytproxy` 0.4
+checks columns itself, for the tables chapter 09's database tree governs (its
+section 14), in both modes, on the statement as the client sent it and before
+either mode touches it. The columns come from the schema map; a governed table
+the map does not list passes nothing.
+
+- **A `*` is narrowed.** `SELECT *`, `t.*` and a `RETURNING *` become the
+  columns the person may read, the other relations' kept as they were. A join
+  by `USING` or `NATURAL` merges columns the narrowing cannot qualify, and is
+  refused instead: name the columns.
+- **A name is a read.** A column named anywhere - the select list, `WHERE`,
+  `ORDER BY`, a join's condition, a function's argument, a subquery - must be
+  readable. A bare name is checked against every governed table of the
+  statement that has it, a qualifier against every relation it can mean, and a
+  whole row - `t` alone, `to_jsonb(t.*)`, `public.docs`, `TABLE t` - needs
+  every column.
+- **A write is per column.** An `INSERT` needs insert on each column it fills,
+  an `UPDATE` and an `ON CONFLICT` update on each it sets; `DELETE` and
+  `TRUNCATE` need the table's delete level; `COPY` the read or the insert of
+  each column it moves. A `MERGE` into a governed table is refused.
+- **What the proxy would not read is refused.** A function, procedure or
+  trigger made by such a person, `query_to_xml` and the other functions that
+  run a text or read a whole table by name, `dblink`, and a `set_config` of the
+  search path. A `SET search_path` is followed, in the same text too, and an
+  unqualified name is the first table on the path the schema map has, as
+  PostgreSQL resolves it. A statement that does not parse and names a governed
+  table is refused.
+- **No person, no governed table.** A session with no person and no service
+  account reaches none of these tables, in either mode.
+
+A refusal names the column, with the permission error's code. A statement
+prepared before someone's columns changed is checked again at its next bind.
+What the check cannot see is what the rewrite cannot see: a function made
+before that reads a governed table, and a login that reaches PostgreSQL without
+the proxy, which reads what its grants allow.
+
+The check is built in `ytproxy` 0.4.0 and is not released, so it is not
+**shipped**. Its unit tests passed in a run on the machine this book was
+written on, 546 on 2026-12-09, after an independent review of the change found
+a dozen ways round it and each was closed with a test of its own. An
+end-to-end run of yui's suite the same day drove a person from `signon` through
+the proxy: the private column named was refused, `*` came back without it, a
+column the person may update was written.
+
 ## Choosing: the table
 
 The chapter's contract is the trade each place makes. No source prices any of
@@ -489,6 +537,7 @@ restates a section above.
 | what is deployed | the crate in the program | the SQL part, a policy per action, a role per group, the lock | the registry, the schema map, the proxy's section |
 | a refusal inside a transaction | the caller's | a database error; the session goes on | the proxy's; the session ends |
 | what it gives up | rows | trees; a role per group | what the statement does not name |
+| columns a person may not read | the application's | the proxy's column check, before the role is entered (built, not released) | the same check, before the rewrite (built, not released) |
 | measured cost | none | none | none |
 
 A reading of the table, for a deployment choosing:
@@ -543,6 +592,10 @@ shows a second provider's groups reaching either mode.
 
 **Part of it is new.** The claims maker and the ES256 token are only in
 `signon` 1.2.0, published on crates.io on 2026-11-29.
+
+**The column check is not released.** It is in `ytproxy` 0.4.0 and `signon`
+1.3.0, neither published; its end-to-end run is yui's suite, which is not
+public.
 
 ## What follows
 

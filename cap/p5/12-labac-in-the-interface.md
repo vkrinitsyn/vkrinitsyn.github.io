@@ -20,7 +20,8 @@ permalink: /cap/5/12-labac-in-the-interface/
 > checks 0.4.2 ships for the no-code forms: an action by level, a row by a
 > predicate, a field hidden or read only below a level, every write checked
 > again on the server - and, as an option, a person's rows sent through the
-> proxy that rewrites them. The reader should
+> proxy that rewrites them. Last, it shows the column level of `signon`'s own
+> tree, which 0.5.0 reads and which is not yet released. The reader should
 > finish able to say where in `yui` each kind of decision is made, what the
 > browser is told, and what has to happen before a level reaches a screen.
 
@@ -131,7 +132,36 @@ server, so the key never does. **Shipped** in 0.4.2 (a field hidden below a
 level **tested** by S17s): `rights`, `src/nocode/cells.rs`.
 
 Field levels live in the form document and are checked by `yui`'s server -
-the plan's decision D8 - because `signon`'s LABAC has no column-level rule.
+the plan's decision D8 - because `signon`'s LABAC up to 1.2 has no
+column-level rule. 1.3.0 has one, and the next section is `yui`'s use of it.
+
+## A column the database's tree hides
+
+`signon` 1.3.0 gives a level per column on the database's own tree - Part 3,
+chapter 09's section 14 - and `yui` 0.5.0 reads it for a form over a table
+that tree governs. For a person signed in through `signon`:
+
+- **A column the person may not read is hidden and never read.** It is left
+  out of the page's columns, of the sort and of a single row's read, and a
+  key that names it is refused, so the browser gets neither its value nor a
+  way to find a row by it.
+- **A column the person may read and not update is read only.**
+- **The actions follow the columns.** A level on any column gives the read
+  of the table's rows, update is offered while some column may be updated,
+  a soft delete needs its column's update, and delete the table's own level.
+- **An insert writes only what the person may insert.** A request that names
+  another column is refused whole, as one naming a hidden field is.
+
+A level set in the form document stands beside it, and the stricter of the
+two decides. When the form's rows go through the proxy, the proxy checks the
+same columns again on every statement (Part 3, chapter 11), so the form and
+the proxy refuse the same column. The column level is built in 0.5.0, which
+is not released, so it is not **shipped**. Its unit tests, among 309, passed
+in a run on the machine this book was written on on 2026-12-09, and S17p's
+case for it passed once on 2026-12-08: a manager reads the rows of their
+department without the private column, the column they may only read comes
+back read only, a write that names the private column is refused, and the
+proxy, asked directly, refuses the column by name and narrows `*` without it.
 
 ## The browser hides; the server decides
 
@@ -188,7 +218,12 @@ forms by group and cluster; nothing else it shows depends on a level.
 
 **Field rules are `yui`'s, not `signon`'s.** A level on a field lives in a form
 document, so another client of the same table - the proxy, a script - does
-not see that rule.
+not see that rule. A column level in `signon` 1.3.0 is seen by both, and it is
+not released.
+
+**A column inserted and not updated shows read only.** A column a person may
+insert and not update is drawn read only on a new row too, though the
+server writes it; the form has one read-only flag for both.
 
 **A row rule needs a column.** A form with no `rows` rule shows a LABAC caller
 every row their action level reaches; a table whose rows differ by more than
@@ -234,11 +269,15 @@ The `yui` repository, `DBinvent/ytcluster_ui` (MIT):
   `readonly`); `src/nocode/runner.rs` - the module doc;
   `src/nocode/cells.rs` - the encrypted cell and `reveal`;
   `src/nocode/api.rs` - the module doc (the Role caller; the LABAC caller
-  "wired later" in 0.4.1), the `[labac]` proxy client in 0.4.2.
+  "wired later" in 0.4.1), the `[labac]` proxy client in 0.4.2;
+  `src/nocode/access.rs` `with_columns`, `TreeColumns`, `refused_insert` and
+  `src/nocode/runner.rs` `key_where` (0.5.0, not released);
+  `release-notes/0.5.0.md`.
 - `nocode.md` §5 R4, §6.4 D2 and D8; `arch.md` §4.6, §8; `tasks.md` (N1.0,
   N2.6, N2.7).
 - `tests/SUITES.md` - S3, S7c, S17, S17s, S17p and the group-3 note;
-  `tests/labac_screens_test.rs` (S17s), `tests/labac_proxy_test.rs` (S17p).
+  `tests/labac_screens_test.rs` (S17s), `tests/labac_proxy_test.rs` (S17p),
+  its case `a2_a_column_level_hides_a_column_and_gives_its_rows_read`.
 
 Earlier parts this one refers to: Part 3 for LABAC itself.
 

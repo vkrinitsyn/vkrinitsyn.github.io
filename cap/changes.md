@@ -22,6 +22,20 @@ contents as coming.
 |---|---|---|
 | en | 1, 2, 3, 4, 5 | |
 
+## 2026-12-09
+
+- en 3.09 LABAC defined
+- en 3.11 RLS against LABAC
+- en 3.13 Column encryption
+- en 5.08 The no-code plan
+- en 5.12 LABAC in the interface
+- en 5.14 Status and roadmap
+- ru: Part 3, 8 chapters
+- ru 4.01 Клей переехал в базу данных
+- ru 4.05 Каденция, предохранитель, формирователь трафика
+- ru 4.06 etcd API v3 как хранилище ключ-значение кластера
+- ru: Part 5, 6 chapters
+
 ## 2026-12-08
 
 - en: Part 5, 6 chapters
