@@ -269,7 +269,7 @@ permalink: /cap/ru/1/21-sharding-and-placement-you-can-plan-against/
 - `yt-cluster/topo-jobs.md` - устаревшие держатели после переезда,
   автоматическое отцепление, ручная чистка и правило о том, что без просьбы
   данные не удаляются.
-- `yt-cluster-tests/topology/README.md` - проверка размещения и стенд.
+- `yt-cluster-lite/tests/topology/README.md` - проверка размещения и стенд.
 
 <!-- nav -->
 *[&larr; 1.20 Зоны, ярусы и форма как данные](20-zones-tiers-and-the-shape-as-data.md) &middot; [вверх: Часть 1](00-part.md) &middot; [1.22 Смена формы под нагрузкой &rarr;](22-changing-the-shape-under-load.md)*

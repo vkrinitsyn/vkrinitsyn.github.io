@@ -1,7 +1,7 @@
 #!/bin/sh
 # 14-halt-recovery: a halt end to end, and the two ways out.
 #
-# It follows W4 of yt-cluster-tests/topology/38_sge_worker.sh in that test's own
+# It follows W4 of yt-cluster-lite/tests/topology/38_sge_worker.sh in that test's own
 # order - stage the failure, roll, read the halt everywhere, take the failed
 # node away, set back, finish - and then W15's abandon beside it, driven by psql
 # instead of the repository's fixture helpers.

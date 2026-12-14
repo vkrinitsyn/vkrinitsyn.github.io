@@ -47,7 +47,7 @@ Unless a README says otherwise, "the three-node lab" means three PostgreSQL 18
 instances, each with the cluster extension installed and the service running,
 reachable from one another, with `max_prepared_transactions` raised. The test
 repository's own initialisation file is the reference for the configuration rows
-a fresh node needs: `yt-cluster-tests/it_init.sql`. The public Docker guide's
+a fresh node needs: `yt-cluster-lite/tests/it_init.sql`. The public Docker guide's
 compose file brings up the same shape without the repository.
 
 Three conventions the examples follow, because the product does:

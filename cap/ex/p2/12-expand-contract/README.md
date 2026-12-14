@@ -72,7 +72,7 @@ A table that has had a column dropped keeps it in its descriptor -
 every member's `INSERT` named it, and the statement **failed with a syntax
 error on every node, for good**. Fixed in `yt_cluster.c`, deb 1.18.84.
 **Shipped** fix, and the source for both the defect and the fix is the comment
-in `yt-cluster-tests/topology/32_schema_change.sh` at its contract step.
+in `yt-cluster-lite/tests/topology/32_schema_change.sh` at its contract step.
 
 The shape of the defect is why the script checks three statements rather than
 one: `UPDATE` and `DELETE` send only the changed and key columns, while
@@ -147,7 +147,7 @@ REGISTERED=1 sh three-rolls.sh
 
 The script stops after creating the table on every node, because registering
 one takes an encoded configuration value from the operator tool and this book
-never spells one by hand; `yt-cluster-tests/it_init.sql` is the reference for
+never spells one by hand; `yt-cluster-lite/tests/it_init.sql` is the reference for
 what a fresh node needs. The second half rolls all three steps by hand, one
 `psql` DDL per node, **followers first and the leader last** - the order a real
 roll uses, staged the way `32_schema_change.sh` stages it.
@@ -212,7 +212,7 @@ threaten no promotion; they are still missing rows on a copy.
 breaks, the three steps of expand and contract, the contract step having to be a
 versioned script, and the gate holding a column until the drop has rolled;
 section 2 for SchemaGuard's options on a cluster and what the defaults amend.
-`yt-cluster-tests/topology/32_schema_change.sh` - its `SCHEMA_SQL` is
+`yt-cluster-lite/tests/topology/32_schema_change.sh` - its `SCHEMA_SQL` is
 `schema.sql` here, its contract-step comment is the source for the dropped-column
 defect and the `yt_cluster.c` deb 1.18.84 fix, and its S8 asserts the three
 statement shapes; `topology/run_a.sh` lines 145 to 147 for the hold of
@@ -220,7 +220,7 @@ statement shapes; `topology/run_a.sh` lines 145 to 147 for the hold of
 `sge/examples/sql-and-yaml/S1_0__schema.yaml` for the YAML format.
 `sge/rollout.md`, the decisions of 2026-12-01 and its closing section *Built in
 sge (2.6.0, 2026-12-01, published 2026-12-02)*, for the compatibility verdict
-from a schema diff. `yt-cluster-tests/it_init.sql` for what a fresh node needs.
+from a schema diff. `yt-cluster-lite/tests/it_init.sql` for what a fresh node needs.
 `ex/p2/08-diff-verdict/`, `ex/p2/12-gate/`, `ex/p2/12-mixed-window/` and
 `ex/p2/12-roll/` are the four this one leans on, and `ex/README.md` defines the
 classes.

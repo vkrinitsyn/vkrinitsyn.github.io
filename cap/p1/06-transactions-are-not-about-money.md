@@ -367,12 +367,12 @@ last one needs `max_prepared_transactions` raised, which is zero by default.
 
 ## Sources
 
-- `yt-cluster-tests/jepsen/findings.md` and `findings.html` - the published
+- `yt-cluster-lite/tests/jepsen/findings.md` and `findings.html` - the published
   record: 51 findings by severity, each in its session, with the fix named.
   Findings 20, 22, 25 and 26 are this chapter's evidence. Jepsen material is
   cited here deliberately: it is public, the defects are fixed, and the project
   published them itself.
-- `yt-cluster-tests/jepsen/README.md` - the harness: workloads `append` and
+- `yt-cluster-lite/tests/jepsen/README.md` - the harness: workloads `append` and
   `rw`, the fault schedules, and the checker's isolation verdict.
 - Jepsen, *jepsen.io* - the tool and its method.
 - PostgreSQL documentation, *Transaction Isolation* and *Explicit Locking* -

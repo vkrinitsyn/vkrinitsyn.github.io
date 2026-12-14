@@ -593,11 +593,11 @@ Public, quotable with attribution:
   1.21.7 (a secret written into a URL is refused with an alert).
 - `signon/release-notes/1.0.0.md` (the feature `notify`, five channels) and
   `signon/release-notes/1.0.1.md` (the feature `notify-templates`).
-- `yt-cluster-tests`, topology script for alerts (PolyForm Noncommercial):
+- `yt-cluster-lite/tests`, topology script for alerts (PolyForm Noncommercial):
   the split vote, the blocked row and what it asserts of the alert table and
   `yt_info`; its run in the nightly of 2026-12-04 05:00 UTC, suite
   `topology-1`, with the unit suite of the same run, from
-  `yt-cluster-tests/nightly/`.
+  `yt-cluster-lite/tests/nightly/`.
 - `signon`'s public CI, the `e2e` workflow's run of 2026-12-04 17:19 UTC at
   1.2.0 with every feature: the notifier's and the templates' tests.
 - `ytproxy/README.md`, Column encryption, Audit: refusals and values that do

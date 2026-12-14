@@ -2,7 +2,7 @@
 
 **Class: Verified** - every rule, state and refusal quoted below is an assertion
 of a test that runs unattended, with the assertion named. The cluster half is
-`yt-cluster-tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
 the nightly's second topology group (`topology/run_a.sh`, `PART_2`); W18 to W22
 are the groups this directory is built from, with W25 for the dump kind and W26
 for the CI's way in. The unit half is
@@ -203,12 +203,12 @@ queue is configured.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh` (W18 to W22, W25, W26) and
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` (W18 to W22, W25, W26) and
 `ytserv/src/state/sge_worker_test.rs`. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker                   # the unit half
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh   # the cluster half
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh   # the cluster half
 ```
 
 The lab half, which was not run:
@@ -298,7 +298,7 @@ database`, `a_dump_is_a_check_with_its_groups`,
 `a_check_is_begun_once_for_a_row_while_it_runs`,
 `a_roll_waits_for_a_check_and_refuses_another_commit_of_a_version_rolling` and
 `a_dump_asks_the_database_what_to_leave_out_and_reports_pg_dump_failing`.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W18 to W18i for the plan and the
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W18 to W18i for the plan and the
 three assertions, W19 to W19g for the snapshot and the retention, W20 for a
 difference named, W21 for `no answer`, W22 and W22a for the refusal on record,
 W25 for the dump kind, W26 for the CI's role.

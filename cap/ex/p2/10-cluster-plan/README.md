@@ -4,7 +4,7 @@
 authoring machine has no cluster, no container runtime and no PostgreSQL. Every
 statement, column name, message string and refusal below is read out of
 `yt-cluster/sge_worker.md` and out of the assertions of
-`yt-cluster-tests/topology/38_sge_worker.sh`, cited by section and by check
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, cited by section and by check
 number, and the four SQL files and `review.sh` are those readings written so
 that running them on a lab is a matter of having the lab rather than of writing
 anything new.
@@ -16,7 +16,7 @@ drives it, and the host of **one** node rather than the cluster's DNS alias.
 calls in `01-request.sql` and `04-roll.sql` each add one row, and the roll in
 `04-roll.sql` applies a migration to every node, so run that one knowingly.
 The cluster's own test harness is the reference for bringing such a lab up:
-`yt-cluster-tests/topology/10_up.sh` and `15_setup.sh`, with
+`yt-cluster-lite/tests/topology/10_up.sh` and `15_setup.sh`, with
 `38_sge_worker.sh` as the script that exercises all of this nightly.
 
 **Chapter:** 2.10, *On a cluster the plan is a row, and the commit ties it to
@@ -60,7 +60,7 @@ own status table, and the public topology suite asserts each half of it:
 | `W21` a node down: `yt:differs no answer: <uuid>` | an absent node is never counted as agreeing |
 | `W22` a check asked for during a roll: `yt:failed ... in progress`, recorded as `refused`, and the roll undisturbed | the nodes differ by design during a roll |
 
-**Tested**, `yt-cluster-tests/topology/38_sge_worker.sh`, W18 to W22, in the
+**Tested**, `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W18 to W22, in the
 nightly.
 
 **The commit is the whole of the tie.** A `yt:plan` and a `yt:roll` row may each
@@ -221,7 +221,7 @@ psql -f sql/04-roll.sql                 # the roll of the same commit, and every
 To see the whole of it exercised rather than performed, there is the nightly:
 
 ```sh
-cd yt-cluster-tests && topology/38_sge_worker.sh
+cd yt-cluster-lite/tests && topology/38_sge_worker.sh
 ```
 
 W18 to W27 are this directory's subject; the rest of that file is the roll
@@ -262,7 +262,7 @@ itself, with nodes killed, paused and cut off during it.
 - **Nothing in this directory was run, here or anywhere, for the book.** Every
   statement, column, message and refusal is read out of
   `yt-cluster/sge_worker.md` sections 5, 7, 10 and 12 and out of
-  `yt-cluster-tests/topology/38_sge_worker.sh`'s assertions, cited above by
+  `yt-cluster-lite/tests/topology/38_sge_worker.sh`'s assertions, cited above by
   section and check number. No transcript, no row count, no timing and no
   cluster output appears below or above.
 - **No body of a cluster check is recorded in any source.** The chapter says
@@ -330,7 +330,7 @@ directory is made of:
   and 4 the approval of a plan that differs; *The flow*; *Changes*, whose last
   row names W23 to W27; *Later*; and *Decided* rows 1 to 4.
 
-`yt-cluster-tests/topology/38_sge_worker.sh`, read for its header and for W18 to
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, read for its header and for W18 to
 W27: the header's own summary of each check, and the bodies for the exact
 assertions quoted in the tables above - `check_row`, `check_wait`,
 `check_states`, `ci_row`, `group_diff` and `dump_md5` as the helpers, and the

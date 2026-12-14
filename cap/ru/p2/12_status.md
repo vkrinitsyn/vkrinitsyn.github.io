@@ -17,7 +17,7 @@ published: false
 `sge/rollout.md` (заявка на изменение раскатки от 2026-12-01, проект целиком),
 а `version.md` - `sge/version.md`; `topology-todo.md` - это
 `yt-cluster/topology-todo.md`; три скрипта, `env.sh`, `run_a.sh` и список
-дефектов `PLAN.md` лежат в `yt-cluster-tests/topology/`.
+дефектов `PLAN.md` лежат в `yt-cluster-lite/tests/topology/`.
 
 Обновлено 2026-12-02, после перепроверки утверждений о тестах и CI против `sge`
 и `schema_guard` на 2.6.0 и против собственного исходника ворот, а также для

@@ -165,7 +165,7 @@ chapter needs.
     read from code and prose rather than demonstrated (single-node integration
     tests in `etcd/tests/queue.rs`, 11 pure routing tests in `src/route.rs`,
     and one happy-path end-to-end in
-    `yt-cluster-tests/topology/93b_etcd_upsert.sh`); and §Open in
+    `yt-cluster-lite/tests/topology/93b_etcd_upsert.sh`); and §Open in
     `queue-p2p-route.md` still owes ordering across a stream-to-unary fallback
     and what happens to an open stream when a consumer moves under it.
 
@@ -193,7 +193,7 @@ chapter needs.
 - No adversarial or multi-node test of the failure paths.
   `etcd/tests/queue.rs` has 8 tests against one in-process server
   (`testing::start_server`), `src/route.rs`'s 11 routing tests are pure, and
-  `yt-cluster-tests/topology/93b_etcd_upsert.sh` drives a queue across three
+  `yt-cluster-lite/tests/topology/93b_etcd_upsert.sh` drives a queue across three
   nodes on the happy path plus one rejected value. Nothing kills a dispatcher
   mid-flight, partitions a consumer's node or exercises the 300 s `;gone`
   path, so the tombstone-crossing and `release_stream` rules are documented
@@ -272,7 +272,7 @@ DISPATCH_TIMEOUT 5 s, REMOTE_DISPATCH_TIMEOUT 2 s, REDISPATCH 1 s /
 REDISPATCH_MAX 30 s, PIN_STABLE 30 s, QUEUE_IDLE 600 s, `first_idx`),
 `etcd/src/route.rs` (17 named unit tests including `the_cost_model_holds` and
 `a_consumer_claim_outranks_a_producer_claim`), `etcd/tests/queue.rs` (8 tests,
-single in-process server), and `yt-cluster-tests/topology/93_etcd.sh` +
+single in-process server), and `yt-cluster-lite/tests/topology/93_etcd.sh` +
 `93b_etcd_upsert.sh` for what is exercised end to end. `etcd/approval.md` (4.7
 K) was read and is used only as a named boundary: it is not in the plan's
 source table for this chapter, and `agent.md` records approvals as not adopted

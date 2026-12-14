@@ -105,7 +105,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    version so a mixed-version cluster would slice inconsistently; an unsynced
    table is refused and pointed at `yt_info('P')`. placement.rs:244-252; both
    refusals are asserted on text, including the presence of the alternative,
-   in yt-cluster-tests/topology/95_partition.sh.
+   in yt-cluster-lite/tests/topology/95_partition.sh.
 
 9. **Tiling, executed rather than inspected**
    The two live checks, on the easy shape and the hard one. `95_partition.sh`:
@@ -115,7 +115,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    is what distinguishes `ntile` from equal-width slicing. `97_mpp.sh`: the
    same layout over a table sharded `shard=owner; outer=pin`, 2000 rows,
    `complete:true` asserted, four partials aggregated in parallel and compared
-   against the whole-table sum. Both in yt-cluster-tests/topology/, green in
+   against the whole-table sum. Both in yt-cluster-lite/tests/topology/, green in
    the 2026-11-30 nightly.
 
 10. **End to end, with the engine standing in the same container**
@@ -129,7 +129,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
     modes (config never loaded, import failed, scheduler silent) all present
     as `DF` absent, so the function records whether it was bound before using
     it. Nightly 20261130-040041, topology-py 347 passed / 0 failed
-    (yt-cluster-tests/nightly/results.yaml).
+    (yt-cluster-lite/tests/nightly/results.yaml).
 
 11. **What that test had to work around is the real design constraint**
     The honest centre of the chapter: `ctx.from_pydict` builds an in-memory
@@ -263,14 +263,14 @@ source is where most of this chapter's substance lives, so four unnamed
 sources were read and carry it: yt-cluster/ytserv/src/state/placement.rs (639
 lines, the implementation of both surfaces, with a module doc that states the
 contract and 18 unit tests that fix it);
-yt-cluster-tests/topology/95_partition.sh, 97_mpp.sh, 98_mpp_df.sh and
+yt-cluster-lite/tests/topology/95_partition.sh, 97_mpp.sh, 98_mpp_df.sh and
 98_mpp_df.py (the three live checks, with long explanatory headers recording
 what previously passed while measuring nothing); yt-cluster/ytserv/src/rmc.rs
 ([df] markers: `datafusion_url` default empty, Cluster scope, a URL with a
 password refused) and ytserv/src/state/mod.rs:1682-1700 (the spawned arm); and
 yt-cluster/ytserv/src/state/recon.rs:104,131 for the stability window the
 planner shares with the repair. The nightly status is
-yt-cluster-tests/nightly/results.yaml, run 20261130-040041: topology-py 347/0,
+yt-cluster-lite/tests/nightly/results.yaml, run 20261130-040041: topology-py 347/0,
 every suite green, so 95, 97 and 98_mpp_df can be cited as tested rather than
 written.  rppd/README.md was read at the real path (rppd/README.md, 20.6 K)
 and contributes only its short §DataFusion / Ballista client - the `DF`

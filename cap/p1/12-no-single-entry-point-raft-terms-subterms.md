@@ -403,10 +403,10 @@ the classes.
 - `yt-cluster/health.md` - the roster as the election denominator, the position
   comparison on a vote, the ping cadence that carries `rank`, and the
   configuration gates the live-rank work sits behind.
-- `yt-cluster-tests/jepsen/` summary of findings - 42, 36, 13, 4, 44, 33, 46
+- `yt-cluster-lite/tests/jepsen/` summary of findings - 42, 36, 13, 4, 44, 33, 46
   and 11 with their severities and fixes, and the 51/24/none-critical
   classification. Public, and fixed before publication.
-- `yt-cluster-tests/cluster-test3.md` §Where the time goes - the three checkin
+- `yt-cluster-lite/tests/cluster-test3.md` §Where the time goes - the three checkin
   costs, per stage, on the rig chapter 14 describes in full.
 - `cap.md` §2 - the overview's per-shard-groups claim, quoted here so that the
   difference between it and the current code is on the page.

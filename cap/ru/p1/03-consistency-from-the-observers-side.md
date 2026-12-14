@@ -597,15 +597,15 @@ CAP - не та переменная, а чувствительность к з�
 
 Материалы проекта:
 
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
   main AND yt leader*. Таблицы «только запись» и 80/20, постадийная разбивка и
   находка 3, формулировку которой эта глава приводит, а не пересказывает.
-- `yt-cluster-tests/cluster-test1.md`, 2026-09-13 - измерения с удалённым
+- `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - измерения с удалённым
   лидером, источник `checkin` в 2,50 мс.
 - `combined-config.md` - `nodes`, `half`, `at_least`, `sc`, `wal` как настройки
   уровня таблицы; справочная глава - 16.
 - `cap.md` §3.3 - согласованность на уровне таблицы, как её формулирует статья.
-- `yt-cluster-tests/jepsen/findings.md` - 51 находка. Те, что касаются
+- `yt-cluster-lite/tests/jepsen/findings.md` - 51 находка. Те, что касаются
   упорядочивания, отказа при конфликте и 2PC, цитируются в главах про
   соответствующие механизмы (14, 16, 23, 24), а не здесь, где речь об
   определениях.

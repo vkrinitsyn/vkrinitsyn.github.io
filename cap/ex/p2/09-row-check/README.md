@@ -2,10 +2,10 @@
 
 **Class: Verified** - the query in `row_check.sql` and the loop in `rows.sh`
 are the topology fixture's `row_note` and `each_row_says`, lifted from
-`yt-cluster-tests/topology/38_sge_worker.sh` lines 448 to 453 and quoted at
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` lines 448 to 453 and quoted at
 the top of each file, and the five assertions below are that fixture's, read
 out of the W11, W12 and W13 groups. It runs in the cluster's nightly,
-`yt-cluster-tests/nightly/nightly.sh` stage `s_topology`, on the six-node
+`yt-cluster-lite/tests/nightly/nightly.sh` stage `s_topology`, on the six-node
 topology `topology/env.sh` defines. Nothing in this directory **was run**:
 there is no cluster on the authoring machine, so no output of `rows.sh`,
 `row_check.sql` or `decoy.sh` is shown anywhere below.
@@ -141,14 +141,14 @@ behind it in any repository read for the chapter.
 The quoted half needs only the fixture, read:
 
 ```sh
-sed -n '448,453p' yt-cluster-tests/topology/38_sge_worker.sh   # row_note, each_row_says
-sed -n '460,559p' yt-cluster-tests/topology/38_sge_worker.sh   # W11, W12, W13
+sed -n '448,453p' yt-cluster-lite/tests/topology/38_sge_worker.sh   # row_note, each_row_says
+sed -n '460,559p' yt-cluster-lite/tests/topology/38_sge_worker.sh   # W11, W12, W13
 ```
 
 And run, which needs the six-node fixture:
 
 ```sh
-cd yt-cluster-tests/topology && ./38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./38_sge_worker.sh
 ```
 
 The operator's check, after any roll:
@@ -238,13 +238,13 @@ than an operator's.
 
 ## Source
 
-`yt-cluster-tests/topology/38_sge_worker.sh`: lines 448 to 453 for `row_note`
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`: lines 448 to 453 for `row_note`
 and `each_row_says`, lifted into `row_check.sql` and `rows.sh` and quoted at
 the top of each; lines 460 to 511 for W11 and its assertions W11d, W11e, W11f,
 W11g, W11h, W11i, W11j and W11k; lines 513 to 529 for W12d; lines 531 to 559
 for W13c - **tested**, on the six-node fixture `topology/env.sh` defines,
 PolyForm Noncommercial and public, run by `nightly/nightly.sh` stage
-`s_topology`. `yt-cluster-tests/it_init.sql` for the configuration rows a
+`s_topology`. `yt-cluster-lite/tests/it_init.sql` for the configuration rows a
 fresh node needs before any of it.
 
 `yt-cluster/ytserv/src/state/sge_worker.rs`: `sge_note_archive` for the one

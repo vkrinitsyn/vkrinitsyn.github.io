@@ -449,7 +449,7 @@ guessed.
   run.
 - `yt-cluster/topology.md` §Invariants - never two writers, the party spanning
   two groups during a move, and the collapse rule.
-- `yt-cluster-tests/topology/README.md` - the placement-move check and what its
+- `yt-cluster-lite/tests/topology/README.md` - the placement-move check and what its
   three added assertions exist to distinguish.
 
 <!-- nav -->

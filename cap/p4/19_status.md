@@ -28,7 +28,7 @@ Sources read. Internal: `yt-cluster/dns.md` in full;
 `release-notes/1.21.7.md`, `1.21.10.md`, `1.21.11.md` headers. Read-only
 git: `git diff v1.21.7 -- ytserv/src/state/dns.rs` (one copyright line),
 `git show v1.21.7:` of `dns.rs`, `mod.rs` (`restart_dns` spawned) and
-`rmc.rs` (same defaults). Public: `yt-cluster-tests/nightly/logs/`
+`rmc.rs` (same defaults). Public: `yt-cluster-lite/tests/nightly/logs/`
 `20261204-133615/unit.log` 9136-9140, 11141, 17670-17679 and
 `20261204-050027/unit.log` 9101-9105, 11067, 19035-19044; `suites.tsv` of
 `20261204-175924`, `20261204-133615`, `20261204-080407`, `20261204-050027`
@@ -102,7 +102,7 @@ unpublished build 1.21.11; the behaviour they test is the published one.
 | Claim | Status |
 |---|---|
 | Cross-cluster links left out of the answer; a link from below held at `0.0.0.0` | **shipped** - `refresh_records` 156-161; `mod.rs` `reconcile_roster` comment 1573-1578 |
-| DNS, rppd and etcd use own members only | **shipped** - `yt-cluster-tests/release-notes/0.18.81.md` line 102-104 |
+| DNS, rppd and etcd use own members only | **shipped** - `yt-cluster-lite/tests/release-notes/0.18.81.md` line 102-104 |
 | No way to discover a linked cluster by name | **not built** - absence in `dns.rs`; no source discusses it |
 
 ## Order, configuration and transport
@@ -138,7 +138,7 @@ unpublished build 1.21.11; the behaviour they test is the published one.
 | Counted against the majority meanwhile | **shipped** - `mod.rs` 845-851, 1657-1665; `release-notes/1.20.2.md` 91-92 |
 | Added once the name resolves | **shipped** - `mod.rs` `add_missing_peers` 1617-1652 |
 | Peer held by resolved address, not re-resolved per ping | **shipped** - `Host { host: IpAddr, .. }`, `iputil.rs` 337-375 |
-| The test harness writes addresses | **asserted** - `yt-cluster-tests/rmc/results.md` line 655 |
+| The test harness writes addresses | **asserted** - `yt-cluster-lite/tests/rmc/results.md` line 655 |
 | Note: `rmc/results.md` 650-655 still says a node exits at startup on an unresolved roster name | source stale - code and 0.18.81 notes say it skips the peer |
 | Pointing the stub resolver at the cluster for roster names is circular | **derived** |
 | CNAME for writes, A plus parallel probe (T3) for reads | **design** - `yt-cluster/dns.md` §§Option 1-3 |

@@ -17,7 +17,7 @@ implemented"); `rollout.md` is `sge/rollout.md` (the rollout change request of
 2026-12-01, design throughout) and `version.md` is `sge/version.md`;
 `topology-todo.md` is `yt-cluster/topology-todo.md`; the three scripts,
 `env.sh`, `run_a.sh` and the defect list `PLAN.md` are in
-`yt-cluster-tests/topology/`.
+`yt-cluster-lite/tests/topology/`.
 
 Refreshed 2026-12-02, after the tests-and-CI re-verification against `sge` and
 `schema_guard` at 2.6.0 and against the gate's own source, and for the figures

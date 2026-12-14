@@ -32,7 +32,7 @@ chapter needs.
    test script says exactly that about `cluster_commit=ALL`: every node is in
    every party, the party's row locks serialise two writers on one row, 'a
    better outcome than detecting it' but it would test the row lock rather
-   than the commute path (`yt-cluster-tests/topology/96_jsonb_merge.sh` lines
+   than the commute path (`yt-cluster-lite/tests/topology/96_jsonb_merge.sh` lines
    44-50, with `half` chosen because it is what a real table runs). A
    commuting patch removes the need to serialise; it does not shorten the
    window.
@@ -103,7 +103,7 @@ chapter needs.
    surfaces as SQLSTATE **55409** and not **40409**, because class 40 tells
    every driver to retry and a retry re-reads and discards one of the two
    edits - the one action that cannot converge
-   (`yt-cluster-tests/topology/96_jsonb_merge.sh` lines 440-470; p1/16's
+   (`yt-cluster-lite/tests/topology/96_jsonb_merge.sh` lines 440-470; p1/16's
    SQL-state table for 40409's ordinary meaning).
 
 9. **The same law over text, GNU patches and five other formats - and the wire
@@ -160,7 +160,7 @@ chapter needs.
 
 13. **Proven on real nodes, and what the first run found**
     The integration evidence, with its history, from
-    `yt-cluster-tests/topology/96_jsonb_merge.sh`: the first run failed for
+    `yt-cluster-lite/tests/topology/96_jsonb_merge.sh`: the first run failed for
     the right reason - `ClusterCommitMerge` was declared in `cluster.proto`,
     surfaced by `yt_info`, and read by nothing, so the apply was a
     whole-column compare-and-set; two writers on disjoint keys failed each
@@ -281,7 +281,7 @@ proto/diff_doc.proto, c/Makefile, locales/error.yml lines 165-224,
 yt-cluster/ytserv/src/state/schema.rs (the diff_doc call sites and their
 surrounding comments); greps confirming the consumer set in
 ytserv/ytpgc/ytcluster-types; topology-todo.md and rdbm.md for the S0 shipped
-status. Tests: yt-cluster-tests/topology/96_jsonb_merge.sh (25K; read the
+status. Tests: yt-cluster-lite/tests/topology/96_jsonb_merge.sh (25K; read the
 130-line header, the section map and the 'THE merge property' block with the
 55409/40409 argument); 96b_merge_more.sh exists (22K) and was not read in
 detail - it covers increments, text and arrays and is worth a pass before

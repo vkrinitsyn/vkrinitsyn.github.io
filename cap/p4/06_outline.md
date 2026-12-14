@@ -24,7 +24,7 @@ chapter needs.
    and Maintenance `status` is the reachability probe open to any caller.
    Sources: `etcd/agent.md` §In YT Cluster ("One port"), §Supported API
    (Maintenance), `etcd/agent.md` §Embedding it (`serve`, `add_all_services`);
-   `yt-cluster-tests/topology/93_etcd.sh` (header "it has to be a gRPC
+   `yt-cluster-lite/tests/topology/93_etcd.sh` (header "it has to be a gRPC
    client", check 1, §6 on the default); `yt-cluster/combined-config.md` (the
    node-level `serve_etcd` row); `yt-cluster/tpl2.md` §7 for the logged defect
    where `serve_etcd=false` still ran the etcd peer retry.
@@ -52,7 +52,7 @@ chapter needs.
    the containers and asserts status, put/get/range/delete, absence as exit 3
    rather than a blank, a key written on one node read from another, a watch
    event arriving as it happens rather than on a poll, and a node late for one
-   put getting the next. Sources: `yt-cluster-tests/topology/93_etcd.sh`
+   put getting the next. Sources: `yt-cluster-lite/tests/topology/93_etcd.sh`
    (whole file), `etcd/examples/yxetcd.rs`, `etcd/tests/` (`services.rs`,
    `namespace.rs`, `lease_lock.rs`, `sys.rs`, `client.rs`, `testing.rs`),
    `etcd/agent.md` §Changing the crate (Tests).
@@ -210,7 +210,7 @@ chapter needs.
     stays missed; alarms are each node's own. Sources: `etcd/agent.md` §Known
     gaps, §What it is, §Running it standalone, `etcd/problems.md` ("None
     open", and the Spare promotion as not etcd's to fix),
-    `yt-cluster-tests/topology/93_etcd.sh` §5.
+    `yt-cluster-lite/tests/topology/93_etcd.sh` §5.
 
 15. **What follows**
     Hands off the carve-outs this chapter deliberately left closed: chapter 07
@@ -265,7 +265,7 @@ chapter needs.
   corrected to: `etcd/agent.md` §§Supported API, Keys, Running it standalone,
   Leader/leases/locks, System records and sequences, Auth, Language, Known
   gaps; `etcd/README.md`; `etcd/release-notes/*`;
-  `etcd/.github/proto-compare.sh`; `yt-cluster-tests/topology/93_etcd.sh`;
+  `etcd/.github/proto-compare.sh`; `yt-cluster-lite/tests/topology/93_etcd.sh`;
   `yt-cluster/arch1_22.md`.
 - Pillar 12's "any language with an etcd client is already a client" is
   asserted, not demonstrated. One Rust client is tested from outside; the
@@ -300,7 +300,7 @@ Changing the crate), `etcd/problems.md`, `etcd/version.md`,
 `0.25.0.md`, `0.25.1.md`, `etcd/.github/proto-compare.sh` and
 `.github/workflows/proto.yml`, the test inventory `etcd/tests/` with the
 headers of `services.rs` and `namespace.rs`, `etcd/tests/README.md`, and
-`yt-cluster-tests/topology/93_etcd.sh` (9,843 b, read whole). Also
+`yt-cluster-lite/tests/topology/93_etcd.sh` (9,843 b, read whole). Also
 `yt-cluster/arch1_22.md` §1 (cluster lock and sequence, `[done]` markers),
 `yt-cluster/combined-config.md` (the node-level `serve_etcd` row),
 `yt-cluster/tpl2.md` §7 (the `serve_etcd=false` peer-retry defect),

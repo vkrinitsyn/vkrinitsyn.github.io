@@ -5,7 +5,7 @@
 run), the section for `signon`, trimmed where marked. The suite runs the
 crate's library and binary tests with its default features
 (`cargo test --workspace --lib --bins`, from
-`yt-cluster-tests/nightly/nightly.sh`).
+`yt-cluster-lite/tests/nightly/nightly.sh`).
 The tests are the crate's own unit tests, in its internal repository; the
 crate's tree the run compiled is at 1.2.0, the version published on crates.io
 on 2026-11-29. Nothing was run on the authoring machine.

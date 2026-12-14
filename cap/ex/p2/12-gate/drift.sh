@@ -5,7 +5,7 @@
 # NOT RUN for the book. The authoring machine has no PostgreSQL, no container
 # runtime and no cluster, so this file and its README show no output at all.
 # The five things it checks are the five numbered assertions of
-# yt-cluster-tests/topology/86_schema_block.sh, which does run - in the
+# yt-cluster-lite/tests/topology/86_schema_block.sh, which does run - in the
 # nightly's third topology group (topology/run_a.sh, PART_3).
 #
 #   export NODE_LEADER=...     # the leader: it is the reference and never

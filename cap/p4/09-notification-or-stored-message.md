@@ -84,7 +84,7 @@ That is the right trade for a change stream, and it is the whole contract:
 an edge, delivered to whoever is there.
 
 The happy path is proven from outside. `topology/93_etcd.sh` in
-`yt-cluster-tests` runs a watch with the third-party `etcd-client` crate and
+`yt-cluster-lite/tests` runs a watch with the third-party `etcd-client` crate and
 asserts that a put made while the watch waits is streamed as it happens. In
 nightly run `20261204-080407`, suite `topology-3`: "the watch streamed the
 change as it happened (1 event(s))", 14 passed, 0 failed. **Tested**.
@@ -450,7 +450,7 @@ commit `9cffb8e`):
   2026-12-04 (`gh run view 47381468400 -R vkrinitsyn/etcd --log`).
 - `rppd/README.md` - Top features, Overall architecture, Circuit breaker.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/93_etcd.sh` - checks 4 and 5; nightly run `20261204-080407`,

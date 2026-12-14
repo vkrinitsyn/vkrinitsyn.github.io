@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - no run of this environment is recorded anywhere, so
 no output is shown. It is the public suite for the leveled access path in
-`yt-cluster-tests` (PolyForm Noncommercial), run by hand and not by the
+`yt-cluster-lite/tests` (PolyForm Noncommercial), run by hand and not by the
 nightly; chapter 19 sets out that no run of it is committed. What each person
 reaches is described below from its committed files - the rules and entries,
 the test schema and its rows - and from its README's own account of what the
@@ -74,7 +74,7 @@ anyone with a level of 1 or more in its department.
 
 ## Source
 
-`yt-cluster-tests/labac/README.md` (PolyForm Noncommercial), sections *The
+`yt-cluster-lite/tests/labac/README.md` (PolyForm Noncommercial), sections *The
 fixture* and *What the checks show*; the suite's `signon.json`,
 `schema.yaml` and `data.sql`. The per-person consequences in the last column
 are worked out from those files by the chapter's rules, not read from a run.

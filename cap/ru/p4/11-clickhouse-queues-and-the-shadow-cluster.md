@@ -263,7 +263,7 @@ PostgreSQL, поэтому `public.t` попадает в `public.t`. `clickhous
 Приёмник не выдаёт DDL. ClickHouse уже должен содержать таблицу с
 соответствующими столбцами, а отсутствующая или несоответствующая таблица - это
 4xx, который в предыдущем разделе считается потерянным. Тест топологии
-`94_clickhouse.sh` в `yt-cluster-tests` утверждает это в заголовке - приёмник не
+`94_clickhouse.sh` в `yt-cluster-lite/tests` утверждает это в заголовке - приёмник не
 создаёт таблицу - и создаёт `ch_t` в ClickHouse, прежде чем указать на неё
 кластеру.
 
@@ -562,7 +562,7 @@ ClickHouse, Mongo и S3, и что каждое хранилище хранит 
 - CI: e2e run 47381468400 от 04.12.2026, `cargo test --all-features` (`gh run
   view 47381468400 -R vkrinitsyn/etcd --log`) - прошло 15 тестов `clickhouse::`.
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/94_clickhouse.sh` - таблица в заголовке, приёмник не создаёт таблицу,

@@ -591,7 +591,7 @@ example.
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/34_skv_store.sh` - K12 (rotation with readers on every node, a

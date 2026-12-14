@@ -25,7 +25,7 @@ chapter needs.
    header documents at length (an empty sink, no output, no error row).
    `print` is captured only with `fn_logging`, by setting the process-wide
    `sys.stdout`. Sources: `rppd/rppd/src/py.rs` (`invoke`, lines 254-331),
-   `yt-cluster-tests/topology/98_mpp_df.py` header,
+   `yt-cluster-lite/tests/topology/98_mpp_df.py` header,
    `rppd/release-notes/0.2.18.md`.
 
 2. **Every binding, and the condition each one is there under**
@@ -50,7 +50,7 @@ chapter needs.
    records whether `DF` was bound before touching it; the README's own `TRACE`
    example uses `'TRACE' in dir()` for the same reason. Sources:
    `rppd/rppd/src/py.rs` (`new_py_context`), `rppd/locales/en.yml`
-   (E140-E142), `yt-cluster-tests/topology/98_mpp_df.sh` §"three things that
+   (E140-E142), `yt-cluster-lite/tests/topology/98_mpp_df.sh` §"three things that
    have to line up", `rppd/README.md` §Tracing.
 
 4. **`DB`: one connection, reused, and the transaction is yours to end**
@@ -70,7 +70,7 @@ chapter needs.
    prepared transactions finishing in their own database. The role is the
    service's, not the committing client's, and the honest limit is the one the
    secret design states for its own file boundary: that OS user is the
-   database superuser. Sources: `yt-cluster-tests/topology/README.md`
+   database superuser. Sources: `yt-cluster-lite/tests/topology/README.md`
    (`25_cross_db.sh`), `yt-cluster/ytserv/skv-secrets.md` §"Who may read" (the
    0600 boundary and its limit), `rppd/rppd/src/py.rs`.
 
@@ -129,8 +129,8 @@ chapter needs.
     2026-10-13. `04_consumers.sh` adds the surrounding silence: with
     `log_statement=all`, no value in the PostgreSQL log, `pg_stat_statements`,
     journald or `~/.psql_history`. Status, stated: both are tested and **not
-    in the nightly yet**. Sources: `yt-cluster-tests/topology/36_skv_rppd.sh`,
-    `yt-cluster-tests/topology/README.md`, `yt-cluster/ytserv/skv-secrets.md`
+    in the nightly yet**. Sources: `yt-cluster-lite/tests/topology/36_skv_rppd.sh`,
+    `yt-cluster-lite/tests/topology/README.md`, `yt-cluster/ytserv/skv-secrets.md`
     §Built.
 
 11. **`CH`: rows configure it, and the password is not in the URL**
@@ -147,7 +147,7 @@ chapter needs.
     §ClickHouse, `rppd/rppd/src/arg_config.rs` (`ch_url`),
     `yt-cluster/ytserv/src/state/url_secret.rs`,
     `yt-cluster/ytserv/src/rmc.rs` (the handoff),
-    `yt-cluster-tests/topology/94_clickhouse.sh` header,
+    `yt-cluster-lite/tests/topology/94_clickhouse.sh` header,
     `rppd/examples/fn2_queue_to_clickhouse.py`.
 
 12. **DataFusion: a feature, a package, a scheduler - and a planner inside the
@@ -161,8 +161,8 @@ chapter needs.
     needs the `datafusion` cargo feature, the `ballista` wheel on every node
     that may run the function, and a scheduler answering `df_url`; a URL with
     a password is refused like ClickHouse's. Sources: `rppd/README.md`
-    §DataFusion / Ballista client, `yt-cluster-tests/topology/98_mpp_df.sh`,
-    `yt-cluster-tests/topology/98_mpp_df.py`, `yt-cluster/ytserv/src/rmc.rs`,
+    §DataFusion / Ballista client, `yt-cluster-lite/tests/topology/98_mpp_df.sh`,
+    `yt-cluster-lite/tests/topology/98_mpp_df.py`, `yt-cluster/ytserv/src/rmc.rs`,
     `yt-cluster/df-todo.md` §0.
 
 13. **`TRACE`, `RPPD_RUNTIME`, and two columns that reach nothing**
@@ -284,7 +284,7 @@ runtime-neutral policy and its unit tests), rd_rpc.rs (`KEY`,
 rppd-pg-c/pg_setup.sql, locales/en.yml (RPPD-E140-E147). The namespace change
 was dated by `git log -S` on py.rs: commit 0ce6ba3, 2026-11-02, shipped in
 0.2.18 and not called out in that version's notes. Evidence from
-yt-cluster-tests (public, PolyForm Noncommercial - quoted with attribution per
+yt-cluster-lite/tests (public, PolyForm Noncommercial - quoted with attribution per
 R4): topology/36_skv_rppd.sh, 98_mpp_df.sh, 98_mpp_df.py, 94_clickhouse.sh
 headers, topology/README.md, topology/PLAN.md (92_rppd 9/9 PASS). Internal
 sources handled under R4: yt-cluster/ytserv/skv-secrets.md (97K, internal) was

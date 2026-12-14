@@ -6,7 +6,7 @@
 -- type.
 
 -- 1. A yt:pending row naming a node that is not in the cluster.
---    Tested: W3g of yt-cluster-tests/topology/38_sge_worker.sh writes exactly
+--    Tested: W3g of yt-cluster-lite/tests/topology/38_sge_worker.sh writes exactly
 --    this, waits 8 s, and asserts that no row for this node's own uuid at
 --    version 0.1 appeared. A pending row is a LOCAL worker's word about
 --    itself; nothing treats one as an instruction, so a target no node

@@ -1,6 +1,6 @@
 -- Version 1.0, rolled from a FOLLOWER. One nullable column, one table.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W3, which writes
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W3, which writes
 -- it into the script source directory on every node under this name. The
 -- table it changes is the test's own, sw_t (id int primary key, v text).
 --

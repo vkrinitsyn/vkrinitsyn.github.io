@@ -254,11 +254,11 @@ refused otherwise.
 
 ## Run it yourself
 
-The whole test is public: the [llm folder](https://github.com/DBinvent/yt-cluster-tests/tree/main/llm)
+The whole test is public: the [llm folder](https://github.com/DBinvent/yt-cluster-lite/tree/main/tests/llm)
 of the YT Cluster test repository. Its
-[README](https://github.com/DBinvent/yt-cluster-tests/blob/main/llm/README.md) explains the
+[README](https://github.com/DBinvent/yt-cluster-lite/blob/main/tests/llm/README.md) explains the
 setup, the model service included, and
-[results.md](https://github.com/DBinvent/yt-cluster-tests/blob/main/llm/results.md) is the
+[results.md](https://github.com/DBinvent/yt-cluster-lite/blob/main/tests/llm/results.md) is the
 detailed record of this run.
 
 ```

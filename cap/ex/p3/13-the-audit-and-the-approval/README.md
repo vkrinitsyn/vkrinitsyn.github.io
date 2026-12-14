@@ -6,7 +6,7 @@ rerun), the section for the script `topology/34d_colenc.sh`, trimmed where
 marked. The suite ran on a cluster built from the YT Cluster 1.21.11 package
 in containers, and the script passed 9 checks, failed none; the suite as a
 whole passed 473, failed none. Nothing was run on the authoring machine.
-**Requires:** to read: nothing. To run: a checkout of `yt-cluster-tests`, its
+**Requires:** to read: nothing. To run: a checkout of `yt-cluster-lite/tests`, its
 topology fixture (`topology/run_a.sh` runs this script in its third part) and
 a YT Cluster package with column encryption, 1.21.7 or later.
 
@@ -80,6 +80,6 @@ past the proxy, in the chapter's words. Each refusal comes from the leader.
 
 The cases and the run are the nightly's `topology-3` log of the run
 `20261204-080407`; what each case checks is read from the header and the cases
-of `yt-cluster-tests/topology/34d_colenc.sh` (PolyForm Noncommercial), listed
+of `yt-cluster-lite/tests/topology/34d_colenc.sh` (PolyForm Noncommercial), listed
 in `topology/run_a.sh`'s third part. The log lines are the script's own output,
 quoted as it printed them, with one uuid cut.

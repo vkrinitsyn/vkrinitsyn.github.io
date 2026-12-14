@@ -581,7 +581,7 @@ Public, quotable with attribution:
   migration options and the mode words, the backward-compatibility rule; and
   `sge`'s test of a schema file's declarations deployed, read in its `e2e`
   workflow run `47284153669`.
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial): its schema file with the four shapes, its README,
   and its setup script's checks of the two databases and the schema map.
 

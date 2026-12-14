@@ -490,14 +490,14 @@ loopback, доступный как `/<name>/` через тот же прокс
 
 Публичные, цитируемые с указанием авторства:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): ночной запуск `20261204-133615`,
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): ночной запуск `20261204-133615`,
   набор `llm` (101 прошло, 0 не прошло, deb 1.21.11) - проверки модельного
   сервиса, вопросы S1 к R4 на трёх узлах, два отказа, примечание ClickHouse,
   планы и примечания `df`, тайминги; `unit.log` того же запуска, тесты `llm::`,
   все `ok`; запуск `20261204-050027`, набор `llm` (101 прошло, 0 не прошло);
   `suites.tsv` запусков `20261204-175924` и `20261204-080407`, которые содержат
   эти два журнала.
-- `yt-cluster-tests/llm/report.md` и `README.md` - тест, данные, три модели,
+- `yt-cluster-lite/tests/llm/report.md` и `README.md` - тест, данные, три модели,
   модельная коробка и её доступ.
 - `yt-cluster-lite/ytpgc` (MIT): `src/llm.c` (`yt_llm_query`,
   `llm_check_select`), блок `[llm]` из `yt_cluster--1.21.sql` (`yt_llm`,

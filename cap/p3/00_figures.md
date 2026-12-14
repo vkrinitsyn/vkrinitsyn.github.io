@@ -1376,7 +1376,7 @@ chapter's own tag for that claim, from its status table.
   subject's parts - shipped, `signon`'s LABAC schema and source, as in the
   status table; the crate's tests not in a run read
   (`ex/p3/10-the-crates-mapping-tests/`). The worked case is the public
-  fixture's clearance rule, `yt-cluster-tests/labac/signon.json`. The version
+  fixture's clearance rule, `yt-cluster-lite/tests/labac/signon.json`. The version
   and no subject without a rule - shipped, and the simulated model's section
   2 (`ex/p3/10-two-mappings/`).
 
@@ -1416,7 +1416,7 @@ chapter's own tag for that claim, from its status table.
   shipped and derived, `signon`'s LABAC source and README, as in the status
   table; the crate's tests not in a run read
   (`ex/p3/10-the-crates-mapping-tests/`). The five steps, both modes, dave
-  and carol - asserted, `yt-cluster-tests/labac/60_regroup.sh` with no run
+  and carol - asserted, `yt-cluster-lite/tests/labac/60_regroup.sh` with no run
   recorded (`ex/p3/10-the-regroup/`); the fixture's 2 s and 5 s - shipped in
   its files. The same sequence with its own names is the simulated model's
   section 3 (`ex/p3/10-two-mappings/`).
@@ -1470,7 +1470,7 @@ chapter's own tag for that claim, from its status table.
   `ytproxy`'s `server::tests`, `security::tests` and `rewrite::tests` in the
   `deps` run (`ex/p3/11-the-proxys-entry/`, `ex/p3/11-the-proxys-rewrite/`).
   The direct-login boxes - derived, the chapter's choosing table. The same
-  rows - asserted, `yt-cluster-tests/labac/50_queries.sh` with no run
+  rows - asserted, `yt-cluster-lite/tests/labac/50_queries.sh` with no run
   recorded (`ex/p3/11-both-modes/`).
 
 ### Figure 3.11.2 - `img/p3-11-session-lock.svg`
@@ -1506,7 +1506,7 @@ chapter's own tag for that claim, from its status table.
   Placed at the end of *Why the switch is locked, and what the
   lock refuses*, after its signpost.
 - **rests on:** Every case - tested,
-  `yt-cluster-tests/topology/34c_session_lock.sh` 20/0 in `logs/20261204-080407/topology-3.log`
+  `yt-cluster-lite/tests/topology/34c_session_lock.sh` 20/0 in `logs/20261204-080407/topology-3.log`
   (`ex/p3/11-the-session-lock/`); how a role is changed in L4 and L8 is not
   drawn. The grant revoked from `PUBLIC` and `SET SESSION AUTHORIZATION` -
   shipped, `yt-cluster/release-notes/1.21.7.md` and `ytproxy/README.md`. The
@@ -1638,7 +1638,7 @@ chapter's own tag for that claim, from its status table.
   `a_schema_files_security_is_deployed` in `sge`'s `e2e` run `47284153669`
   (`ex/p3/12-sges-deploy/`). The `yt_config` row and the log line - shipped,
   `sge/README.md`. The fixture's two databases - asserted,
-  `yt-cluster-tests/labac/30_setup.sh` with no run recorded.
+  `yt-cluster-lite/tests/labac/30_setup.sh` with no run recorded.
 
 ### Figure 3.12.3 - `img/p3-12-before-any-ddl.svg`
 
@@ -1726,7 +1726,7 @@ chapter's own tag for that claim, from its status table.
   Guard's `ci` run `46926610278` (`ex/p3/12-against-a-real-server/`).
   `sge`'s snapshot - shipped, `sge/release-notes/2.5.0.md`. The schema map -
   shipped, `ytproxy/release-notes/0.2.0.md` and the fixture's README; its
-  check asserted, `yt-cluster-tests/labac/30_setup.sh` with no run recorded.
+  check asserted, `yt-cluster-lite/tests/labac/30_setup.sh` with no run recorded.
 
 ## 3.13
 
@@ -1907,7 +1907,7 @@ chapter's own tag for that claim, from its status table.
 - **rests on:** The request - shipped, `ytproxy/src/colenc/job.rs` module
   header and `Kind::need`, `ytproxy/README.md` "Jobs". The approval -
   shipped, `yt-cluster/release-notes/1.21.7.md`; its refusals and the audit
-  table tested, `yt-cluster-tests/topology/34d_colenc.sh` C1-C5, 9/0 in the
+  table tested, `yt-cluster-lite/tests/topology/34d_colenc.sh` C1-C5, 9/0 in the
   `topology-3` run `20261204-080407`
   (`ex/p3/13-the-audit-and-the-approval/`). The hour - shipped,
   `ytproxy/README.md`. The batches, the re-read, the compaction and its
@@ -2601,7 +2601,7 @@ chapter's own tag for that claim, from its status table.
   and its comment above the table. `ytctl` - shipped,
   `ytctl/src/actions/server_config.rs` and `job_table.rs` (read for
   mechanism). The topology script - listed, no run result read,
-  `yt-cluster-tests/topology/34d_colenc.sh`, as the status table. Modelled
+  `yt-cluster-lite/tests/topology/34d_colenc.sh`, as the status table. Modelled
   in `ex/p3/18-an-append-only-record-model/`.
 
 ### Figure 3.18.3 - `img/p3-18-three-tables.svg`
@@ -2652,7 +2652,7 @@ chapter's own tag for that claim, from its status table.
   `yt_cluster`, MIT, from public `yt-cluster-lite`, its DDL and the audit
   table's; the components around it, MIT and public - `ytproxy`, `signon`,
   `etcds`, `rppd`, `sge`, `diff-doc-rs`; the test estate,
-  `yt-cluster-tests`, dual-licensed as the package, its scripts public;
+  `yt-cluster-lite/tests`, dual-licensed as the package, its scripts public;
   coordinated disclosure and supported versions, published by
   `yt-cluster-lite` and `sge`. Right, YTCTL AND YTSERV - DUAL-LICENSED -
   SHIPPED: PolyForm Noncommercial 1.0.0 or a DBinvent commercial licence,
@@ -2669,7 +2669,7 @@ chapter's own tag for that claim, from its status table.
   three. Placed at the end of *What a reviewer gets today, and what is still
   a plan*.
 - **rests on:** The licences - shipped, `yt-cluster/ytctl/LICENSE`,
-  `yt-cluster-tests/LICENSE` and each component's MIT licence. Disclosure -
+  `yt-cluster-lite/tests/LICENSE` and each component's MIT licence. Disclosure -
   shipped, `yt-cluster-lite/SECURITY.md`, `sge/SECURITY.md`. Pillar 24 -
   `yt/pillars.md`. The review path - design, `yt-cluster/osi_watermark.md`
   (marking mechanics and layout not reproduced).
@@ -2812,5 +2812,5 @@ chapter's own tag for that claim, from its status table.
   package's SBOMs - tested, run `20261204-080407`. The after-release
   workflows - shipped, listed with no run read, the `audit.yml`,
   `trivy.yml` and `sbom.yml` of `yt-cluster-lite` and `sge` and
-  `yt-cluster-tests/.github/workflows/trivy.yml`. No scan result - R4. The
+  `yt-cluster-lite/tests/.github/workflows/trivy.yml`. No scan result - R4. The
   rules as a model: `ex/p3/19-a-gate-that-fails-closed/`.

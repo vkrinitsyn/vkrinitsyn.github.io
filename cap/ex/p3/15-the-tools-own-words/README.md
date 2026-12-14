@@ -10,7 +10,7 @@ the run's binaries, and the next step's first line reports them as
 checks, failed none. Nothing was run on the authoring machine. What the log
 records is the shipped tool's own description of its commands: it is
 evidence of what the tool says, not a test that the store behaves so.
-**Requires:** to read: nothing. To run: a checkout of `yt-cluster-tests`, an
+**Requires:** to read: nothing. To run: a checkout of `yt-cluster-lite/tests`, an
 LXD host for its `lxc` suite, and the cluster's package or binaries.
 
 **Chapter:** 3.15, *Key rotation, revocation, recovery*
@@ -80,7 +80,7 @@ The help's long lines are the tool's own.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a host with LXD, from `lxc/`, as that
+In a clone of `yt-cluster-lite/tests`, on a host with LXD, from `lxc/`, as that
 suite's README describes; or, on any host with the package installed:
 
 ```sh
@@ -118,4 +118,4 @@ ytctl --help
 
 The nightly's log of the run `20261204-050027`, suite `lxc`, its second
 step (the assertion that `ytctl --help` runs), and the suite's last line.
-The step's script is in `yt-cluster-tests/lxc/` (PolyForm Noncommercial).
+The step's script is in `yt-cluster-lite/tests/lxc/` (PolyForm Noncommercial).

@@ -30,7 +30,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    with no run is abandoned and a leader takes it up, a roll has no deadline,
    and `pg_terminate_backend` on `application_name = 'sge-roll'` is the only
    way to end a script that never returns. `yt-cluster/sge_worker.md` §7; the
-   idle state asserted in `yt-cluster-tests/topology/38_sge_worker.sh` W19e
+   idle state asserted in `yt-cluster-lite/tests/topology/38_sge_worker.sh` W19e
    (shipped, tested).
 
 3. **The check row: a read that applies nothing**

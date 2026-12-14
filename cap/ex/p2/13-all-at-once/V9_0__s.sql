@@ -1,7 +1,7 @@
 -- Version 9.0. A script that does nothing but take time, rolled for a NAMED
 -- table.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W9, where the
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W9, where the
 -- setting holds one table name and the roll's row names that table in its
 -- `source` column:
 --

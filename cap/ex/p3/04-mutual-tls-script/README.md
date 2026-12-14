@@ -1,13 +1,13 @@
 # 04-mutual-tls-script - the transport's own public script, case by case
 
 **Class: Illustrative** - no run of this script was read for the book, so no
-output is shown. The script is `yt-cluster-tests/topology/35_skv_mtls.sh`, a
+output is shown. The script is `yt-cluster-lite/tests/topology/35_skv_mtls.sh`, a
 public script (PolyForm Noncommercial). It is not in any of the nightly's
 groups (`topology/run_a.sh` lists it in none of `PART_1` to `PART_4`), and the
 suite's own index says it is not in the nightly yet. The chapter's one run of
 it - green, 32 checks, on a four-node store fixture - is the store design's
 own record, which this book reports and did not re-read as a log.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host able to bring up the topology fixture, the cluster's package built
 with the store, and an app key for every node (`YX_SECRET`, which the
 fixture's bring-up passes to each node).
@@ -58,7 +58,7 @@ TLS. The chapter's "Nothing is priced" rests on that.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 store's package built as the suite's README describes:
 
 ```sh
@@ -97,7 +97,7 @@ When it is run:
 
 ## Source
 
-`yt-cluster-tests/topology/35_skv_mtls.sh`, cases M1 to M10 as its header lists
+`yt-cluster-lite/tests/topology/35_skv_mtls.sh`, cases M1 to M10 as its header lists
 them; `topology/README.md` for its description and "Not in the nightly yet";
 `topology/run_a.sh` for the parts that do not list it. The record of its one
 green run is the store design's, as the chapter reports it.

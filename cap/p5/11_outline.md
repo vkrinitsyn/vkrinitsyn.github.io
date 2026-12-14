@@ -125,7 +125,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     decided by the leader (`etcd/tests/approvals.rs`, run as `cargo test
     --features approvals --test approvals`); the only approval interface that
     exists is a terminal one, the demo program `apv`
-    (`yt-cluster-tests/demo/approvals/`, `src/main.rs` 440 lines, on etcds
+    (`yt-cluster-lite/tests/demo/approvals/`, `src/main.rs` 440 lines, on etcds
     0.25 and signon 1.2), scripted scene by scene in
     `dbinvent-infogr/demos/approvals.md`; the end-to-end `nocode/` suite that
     would cover a two-step BPMN process, two of three approving, a veto, an
@@ -258,7 +258,7 @@ operator narrative of the approval flow with the labac_rules / labac_entries /
 labac_actions rows printed, and the §"To know before building it" note headed
 "BPMN in the caption, checked" which is the cleanest status statement in any
 source: no BPMN engine, no XML import, no flow executor. Its companion
-yt-cluster-tests/demo/approvals/ holds the built demo (Cargo.toml on etcds
+yt-cluster-lite/tests/demo/approvals/ holds the built demo (Cargo.toml on etcds
 0.25 features=["approvals"] and signon 1.2 features=["labac"], src/main.rs 440
 lines, the `apv` binary with idp and desk subcommands, prepare.sh, run.sh,
 director.sh, pane.sh, pay_release.py) - the only approval interface that

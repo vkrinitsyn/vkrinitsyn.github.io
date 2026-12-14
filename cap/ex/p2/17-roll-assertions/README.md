@@ -8,7 +8,7 @@ evidence about *this chapter's bookkeeping* - which of Part 2's propositions has
 a named check behind it - and never evidence that the product behaves as the
 script says. Only a run of the suite is that, and no run of the suite happened
 here.
-**Requires:** `python3` 3.8 or later, and a checkout of `yt-cluster-tests` so
+**Requires:** `python3` 3.8 or later, and a checkout of `yt-cluster-lite/tests` so
 that `topology/38_sge_worker.sh` can be read. Nothing else - no PostgreSQL, no
 Docker, no cluster, no network, and it writes no file. Pass the script's path as
 the one argument, or set `ROLL_SCRIPT`; with neither it looks five directories
@@ -193,14 +193,14 @@ behind, which is the only maintenance this directory needs.
 
 ## Source
 
-`yt-cluster-tests/topology/38_sge_worker.sh` - its header's twenty-seven groups,
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - its header's twenty-seven groups,
 lines 8 to 57, and every `ok` and `check` call site in the file; 979 lines at the
-time of reading. `yt-cluster-tests/topology/run_a.sh` line 50 for `PART_2`, which
+time of reading. `yt-cluster-lite/tests/topology/run_a.sh` line 50 for `PART_2`, which
 puts this script in the nightly's `topology-2` with one other, and the comment
 above the group-3 loop for the hold of 2026-10-12 on `32_schema_change.sh`.
-`yt-cluster-tests/nightly/results.yaml`, entry `20261130-040041`, for
+`yt-cluster-lite/tests/nightly/results.yaml`, entry `20261130-040041`, for
 `topology-2` at 368 checks and the run's totals.
-`yt-cluster-tests/migrate/README.md` for what P6's suite covers. The
+`yt-cluster-lite/tests/migrate/README.md` for what P6's suite covers. The
 propositions themselves are this chapter's first section, which states them as
 propositions a check could falsify; the chapters
 they belong to are 13, 05, 14, 15, 16 and 17. `ex/README.md` defines the four

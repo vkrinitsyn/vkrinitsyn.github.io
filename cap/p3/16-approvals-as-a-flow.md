@@ -57,7 +57,7 @@ sources ship a gate.
   in the `etcds` it embeds, so that a queue function takes a message once its
   approvals are in. The feature is in the packages of `rppd` 0.2.22 and later
   on crates.io, though no `rppd` release note names it: **shipped**, with no
-  test of it read. A public demo in `yt-cluster-tests` uses it: a requester's
+  test of it read. A public demo in `yt-cluster-lite/tests` uses it: a requester's
   payment waits for two approvals, the people sign in through a mock identity
   provider, `signon`'s rules give their groups levels on the queue, and the
   second approval hands the payment to a Python function. The demo builds
@@ -562,7 +562,7 @@ Public, quotable with attribution:
   vote judged by level; the tests run in the crate's `ci` workflow, run
   `46927785438`, job `test (--features approvals)`, read with
   `gh run view --log`.
-- `yt-cluster-tests` (PolyForm Noncommercial), the approvals demo: its scripts
+- `yt-cluster-lite/tests` (PolyForm Noncommercial), the approvals demo: its scripts
   and its manifest, for the standalone path through `rppd` and the `signon`
   1.2 it builds against. Run by hand; no run cited.
 - `rppd/rppd/Cargo.toml` (MIT): the build feature that turns the gate on;

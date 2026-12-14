@@ -64,5 +64,5 @@ statement (Gilbert and Lynch, 2002) rather than from the project. The
 configuration mechanics - one row per table, an encoded rule value, the
 information call that reads the effective rule back - are the product's, as
 chapters 16 and 29 describe them. The repository's integration initialisation
-file, `yt-cluster-tests/it_init.sql`, is the reference for the rows a fresh node
+file, `yt-cluster-lite/tests/it_init.sql`, is the reference for the rows a fresh node
 needs before any of this.

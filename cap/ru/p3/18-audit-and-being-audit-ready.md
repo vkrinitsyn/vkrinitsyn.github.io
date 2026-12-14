@@ -345,7 +345,7 @@ YT Cluster 1.21.7.
 - **Компоненты вокруг них имеют лицензии MIT и являются общедоступными**:
   `ytproxy`, `signon`, `etcds`, `rppd`, `sge` и `diff-doc-rs`, каждый со своим
   файлом лицензии.
-- **Тестовая среда** `yt-cluster-tests` имеет двойную лицензию, как и пакет,
+- **Тестовая среда** `yt-cluster-lite/tests` имеет двойную лицензию, как и пакет,
   который она тестирует, PolyForm Noncommercial или коммерческая, а её скрипты
   общедоступны.
 
@@ -479,10 +479,10 @@ Schema Guard для каждого узла. Глава 13 части 5 счит
   вставка аудита `signon` и её комментарий.
 - `signon/release-notes/1.2.0.md` (опубликовано на crates.io 2026-11-29, хотя в
   примечании сказано, что это не так): аудит изменений меток и грантов.
-- `yt-cluster-tests` (PolyForm Noncommercial), скрипт топологии для таблицы
+- `yt-cluster-lite/tests` (PolyForm Noncommercial), скрипт топологии для таблицы
   аудита шифрования столбцов и утверждения заданий. Указан в списке; нет ссылок
   на запуск.
-- Файлы лицензий: `yt-cluster/ytctl/LICENSE`, `yt-cluster-tests/LICENSE` и
+- Файлы лицензий: `yt-cluster/ytctl/LICENSE`, `yt-cluster-lite/tests/LICENSE` и
   лицензии MIT `yt-cluster-lite`, `ytproxy`, `signon`, `etcd`, `rppd`, `sge` и
   `diff-doc-rs`.
 - `yt-cluster-lite/SECURITY.md` и `sge/SECURITY.md`: сообщение об уязвимости и

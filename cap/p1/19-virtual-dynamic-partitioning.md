@@ -453,7 +453,7 @@ asking.*
 - `yt-cluster/az.md` §Commit-mode guardrail - the node set as the party's
   denominator, read against the code, and what `half` and `all` mean on a
   placed table.
-- `yt-cluster-tests/topology/README.md` - the live checks behind the layout
+- `yt-cluster-lite/tests/topology/README.md` - the live checks behind the layout
   surface and the placement rules.
 
 <!-- nav -->

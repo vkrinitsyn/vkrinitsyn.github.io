@@ -481,14 +481,14 @@ guardrail this path is designed to be one more client of.
 
 Public, quotable with attribution:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): nightly run
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): nightly run
   `20261204-133615`, suite `llm` (101 passed, 0 failed, deb 1.21.11) - the
   model-service checks, the questions S1 to R4 on three nodes, the two
   refusals, the ClickHouse note, the `df` plans and notes, the timings;
   `unit.log` of the same run, the `llm::` tests, all `ok`; run
   `20261204-050027`, suite `llm` (101 passed, 0 failed); `suites.tsv` of runs
   `20261204-175924` and `20261204-080407`, which carry those two logs.
-- `yt-cluster-tests/llm/report.md` and `README.md` - the test, the data, the
+- `yt-cluster-lite/tests/llm/report.md` and `README.md` - the test, the data, the
   three models, the model box and its access.
 - `yt-cluster-lite/ytpgc` (MIT): `src/llm.c` (`yt_llm_query`,
   `llm_check_select`), the `[llm]` block of `yt_cluster--1.21.sql`

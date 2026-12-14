@@ -434,7 +434,7 @@ Public, quotable with attribution:
   session's database user, the refresh interval, the row-level security mode
   entering a connection for a service account, and the proxy's own login
   verifiers.
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial), its README, Notes: the feature migrated for the
   table's sake, no service account used.
 

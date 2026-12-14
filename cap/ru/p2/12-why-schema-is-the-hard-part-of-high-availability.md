@@ -461,7 +461,7 @@ Expand/contract - это три наката, каждый безопасен с
   работающие, в `ytserv/src/state/schema.rs`; оттуда же прочитаны пять значений
   вердикта и `permits_compare`, а все пять называет
   `only_a_differs_verdict_stops_the_compare` в `schema_test.rs`.
-- `yt-cluster-tests/topology/32_schema_change.sh`, чей заголовок формулирует
+- `yt-cluster-lite/tests/topology/32_schema_change.sh`, чей заголовок формулирует
   правило о записях в смешанном окне полностью, с утверждениями S1-S9;
   `38_sge_worker.sh`, двадцать семь групп утверждений о накате;
   `86_schema_block.sh`, пять нумерованных утверждений и заголовок, который

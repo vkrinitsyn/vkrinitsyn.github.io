@@ -8,7 +8,7 @@ each row of the inventory still describes the tree - and never evidence that
 anything is or is not implemented. A text search cannot establish that; see
 *What it cannot show*.
 **Requires:** `python3` 3.6 or later, and checkouts of `yt-cluster`,
-`yt-cluster-tests`, `sge`, `schema_guard` and `rppd` side by side. Nothing else
+`yt-cluster-lite/tests`, `sge`, `schema_guard` and `rppd` side by side. Nothing else
 - no PostgreSQL, no Docker, no cluster, no network - and it writes no file. Give
 the directory holding the checkouts as the one argument or in `GIT_ROOT`; with
 neither it looks five directories up from here.
@@ -222,7 +222,7 @@ boundary against ordering writes. `yt-cluster/rdbm.md` line 3, the file's own
 disclaimer. `yt-cluster/ytcluster-types/protos/rg.proto` lines 81 to 85, the
 comment where the RPC was. `yt-cluster/ytserv/src/state/` and `yt-cluster/*.md`,
 searched for the diff options and the library entry point.
-`yt-cluster-tests/topology/*.sh`, seventy-three scripts, searched for the same
+`yt-cluster-lite/tests/topology/*.sh`, seventy-three scripts, searched for the same
 and for in-flight DML. `schema_guard/src/schema.yaml` lines 29 to 49 - the
 comment and the five reserved blocks. `rppd/release-notes/0.2.19.md` line 7 -
 the column stored only; `rppd/README.md` lines 318 to 321 for what it would mean.

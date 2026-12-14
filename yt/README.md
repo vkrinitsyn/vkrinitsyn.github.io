@@ -10,7 +10,7 @@ title: "YT Cluster"
 **Every node accepts writes. On the Postgres you already run.**
 YT Cluster: vanilla PostgreSQL plus an extension and a server process - no forked engine, no proxy in front, no managed-cloud lock-in - [dbinvent.com](https://dbinvent.com/)
 
-Released - tested and ready: [![nightly end-to-end](https://apt.dbinvent.com/paks/nightly/badge.svg)](https://github.com/DBinvent/yt-cluster-tests/blob/main/nightly/results.yaml)
+Released - tested and ready: [![nightly end-to-end](https://apt.dbinvent.com/paks/nightly/badge.svg)](https://github.com/DBinvent/yt-cluster-lite/blob/main/tests/nightly/results.yaml)
 - **No data transfer** - your database becomes a cluster node where it already sits; nothing is dumped, copied or migrated
 - **No vendor lock** - remove the extension and you are back to a single plain PostgreSQL, with your data in place
 - **No code change** - same SQL, same drivers, same extensions; a plain `COMMIT` is a cluster commit, with no PgBouncer and no explicit completion call
@@ -33,7 +33,7 @@ Measured, not asserted: **1.7x the throughput (171%)** of PostgreSQL synchronous
 - Linear scalability possible: [CAP](/cap.md)
 - DNS for service discovery: [DNS](dns.md)
 - Questions in plain language, answered by PostgreSQL, DataFusion or ClickHouse: [LLM](llm.md)
-- Resilience and membership under change, on three linked clusters: [RMC](https://github.com/DBinvent/yt-cluster-tests/tree/main/rmc) ([results](https://github.com/DBinvent/yt-cluster-tests/blob/main/rmc/results.md))
+- Resilience and membership under change, on three linked clusters: [RMC](https://github.com/DBinvent/yt-cluster-lite/tree/main/tests/rmc) ([results](https://github.com/DBinvent/yt-cluster-lite/blob/main/tests/rmc/results.md))
 
 ### Run it
 Three writable nodes, on your laptop - a container each, [`dbinvent/yt`](https://hub.docker.com/r/dbinvent/yt): PostgreSQL 18 with the extension and ytserv beside it. Take `compose.yml` and `schema.sql` from [Running in Docker](https://www.dbinvent.com/cluster/guide/docker#cluster), then:
@@ -50,8 +50,8 @@ docker run -d --name yt1 --hostname yt1 -e POSTGRES_PASSWORD=secret -e POSTGRES_
 ```
 Or the integration tests' own container, with the package from the public repository:
 ```
-git clone https://github.com/DBinvent/yt-cluster-tests.git
-cd yt-cluster-tests
+git clone https://github.com/DBinvent/yt-cluster-lite.git
+cd yt-cluster-lite/tests
 APT_HOST=apt.dbinvent.com APT_HOST_IP= ./docker.sh
 
 # then, inside the container - a three-node cluster:

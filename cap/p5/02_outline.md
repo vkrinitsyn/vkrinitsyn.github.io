@@ -139,7 +139,7 @@ chapter needs.
 
 12. **What the nightly asserts about the installer, and what it never
     touches**
-    Settles the evidence line by name: the LXC suite in yt-cluster-tests/lxc/
+    Settles the evidence line by name: the LXC suite in yt-cluster-lite/tests/lxc/
     runs install, `--batch`, purge, reinstall and the negative paths in a
     disposable `ubuntu:24.04` container - `20_batch.sh` asserting the config
     table, the extension, the unit's presence, activity and binary;
@@ -148,9 +148,9 @@ chapter needs.
     change nothing unless `--force`), L2, L3 and L6 (exit 33,
     `--drop-extension` in every database), every run wrapped in `timeout` so a
     hang is a FAIL - and it stands at 99 checks, 0 failed, 2 minutes in the
-    newest run of yt-cluster-tests/nightly/results.yaml (20261130-040041, deb
-    1.21.9), while yt-cluster-tests/README.md's own table records that ytctl's
-    TUI is not in the nightly at all and yt-cluster-tests/nightly/coverage.md
+    newest run of yt-cluster-lite/tests/nightly/results.yaml (20261130-040041, deb
+    1.21.9), while yt-cluster-lite/tests/README.md's own table records that ytctl's
+    TUI is not in the nightly at all and yt-cluster-lite/tests/nightly/coverage.md
     puts the crate at 78.1 % of 27,170 lines, 75.5 % from unit tests and 9.4 %
     from end-to-end suites.
 
@@ -174,7 +174,7 @@ chapter needs.
     before the extension and so never installed it, found by the walk and
     fixed as F2 (test-report-2026-11-09.md), and its join-an-existing-cluster
     and link steps are still open in tui-todo.md; neither TUI is in the
-    nightly (yt-cluster-tests/README.md), so the mode a human uses is the one
+    nightly (yt-cluster-lite/tests/README.md), so the mode a human uses is the one
     with the least standing evidence; the LXC suite pins one Ubuntu image, so
     no rpm or EL9 install is asserted anywhere; `--dry_run` does not cover
     `--purge`, leaving the destructive mode the one with no rehearsal;
@@ -196,13 +196,13 @@ chapter needs.
 
 - No wall-clock for an install: the LXC suite's 2 minutes covers install,
   purge, reinstall and the negative cases together
-  (yt-cluster-tests/nightly/results.yaml), and nothing measures `--batch` on
+  (yt-cluster-lite/tests/nightly/results.yaml), and nothing measures `--batch` on
   its own, on a real host or at a given PostgreSQL size.
 - No stated behaviour on a host without systemd beyond the wizard's `[3/5] no
   systemd unit`, and no non-Linux story for ytctl at all;
   ytcluster_ui/README.md says the web UI runs on Windows and manages Linux
   nodes, and there is no equivalent sentence for ytctl.
-- No install check outside one image: yt-cluster-tests/lxc/env.sh defaults to
+- No install check outside one image: yt-cluster-lite/tests/lxc/env.sh defaults to
   `ubuntu:24.04`, so the rpm, the EL9 glibc 2.34 build and the musl tarball
   are built and published but their install path is asserted nowhere.
 - No mid-install recovery story: nothing says what state a host is in when
@@ -245,7 +245,7 @@ chapter needs.
   nightly. This is Shipped-with-named-gaps, not Tested.
 - `--batch` converging an already-configured node to the flags given. The only
   source on repeat installs says the opposite: an existing `ytserver` unit
-  cancels the setup unless `--force` (yt-cluster-tests/lxc/50_negative.sh,
+  cancels the setup unless `--force` (yt-cluster-lite/tests/lxc/50_negative.sh,
   case L5).
 - The plan's named source `ytcluster_ui/README.md` §ytctl TUI does not exist
   under that heading. The section is "One config with ytctl's TUI" and it
@@ -269,7 +269,7 @@ list). Read in part: src/exit_codes.rs, src/consts.rs (`SUPPORTED_VERSIONS =
 (the 13 checks, the statuses, `WizardAction`, the `[n/5]` service sub-checks),
 src/output.rs, locales/en.yml (475 lines; the dry-run, verbose, sudo, check
 and copy-step families), tests/audit_locale.sh, tests/README.md,
-tests/tui_bench.sh header. Also yt-cluster-tests/lxc/README.md,
+tests/tui_bench.sh header. Also yt-cluster-lite/tests/lxc/README.md,
 lxc/50_negative.sh, lxc/20_batch.sh, nightly/results.yaml (newest run
 20261130-040041: lxc 99 passed, 0 failed, 2 minutes, deb 1.21.9 published),
 nightly/coverage.md (run 20261128-040032: ytctl 27,170 lines, 78.1 % covered,

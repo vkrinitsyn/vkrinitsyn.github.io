@@ -611,7 +611,7 @@ group changes, described with no output, because no run of either was read.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests` (PolyForm
+- the public suite for the leveled access path in `yt-cluster-lite/tests` (PolyForm
   Noncommercial): its README (the path, the rules, the checks), its rules and
   entries file, and its sign-in and regroup scripts, which assert each person's
   groups, roles, levels and tops, the asked-level refusals, the refusal of an

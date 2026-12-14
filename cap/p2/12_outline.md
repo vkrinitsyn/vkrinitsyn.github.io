@@ -27,7 +27,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    pushed down that path arrives as data, not as structure - so a migration is
    a second distributed protocol rather than a cluster write.
    yt-cluster/sge_worker.md §1 ("Is not"), restated in the header of
-   yt-cluster-tests/topology/32_schema_change.sh.
+   yt-cluster-lite/tests/topology/32_schema_change.sh.
 
 3. **A roll is a row, a worker, and one ordinary sge run per node**
    Settles the shape of the answer in one page, so the rest of the chapter can
@@ -48,7 +48,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    commit and replicate fine, a failed write leaves nothing behind on any
    node, and nothing fails once every node has the change -
    yt-cluster/sge_worker.md §6 "Writes to the changing table, while it rolls",
-   asserted as S2 in yt-cluster-tests/topology/32_schema_change.sh.
+   asserted as S2 in yt-cluster-lite/tests/topology/32_schema_change.sh.
 
 5. **Two categories are safe; the third breaks both halves of the cluster**
    Settles the classification every rolled migration must fall into: (1)
@@ -91,7 +91,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    nor repairs its rows, converging the schema clears the gate on its own, and
    writes are not refused by it - yt-cluster/rdbm.md §2,
    yt-cluster/topology-todo.md §1.4 and its S0 row,
-   yt-cluster-tests/topology/86_schema_block.sh assertions 1-5,
+   yt-cluster-lite/tests/topology/86_schema_block.sh assertions 1-5,
    32_schema_change.sh S3/S5, and cap/p1/23 where the gate was first named.
 
 9. **The one problem a cluster has that a single database does not: ordering
@@ -132,7 +132,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     writes and compares every node's columns, types, nullability, defaults,
     positions, constraints and named indexes before and after, then an index,
     a NOT NULL column with a default and the contract step; 86_schema_block.sh
-    covers the gate's five assertions - yt-cluster-tests/topology/README.md
+    covers the gate's five assertions - yt-cluster-lite/tests/topology/README.md
     rows for 32, 38 and 86, the three scripts themselves, and
     yt-cluster/sge_worker.md §10 "Tested". Status: tested, in the nightly.
 
@@ -238,10 +238,10 @@ the way cap/p4/01 does. Added, all inside the corpus the plan assigns to Part
 "Analysis only - nothing here is implemented", written 2026-09-19 - the source
 for the DML-ordering argument and for every not-built item);
 yt-cluster/topology-todo.md §1.4 and its S0 row (the schema gate is shipped,
-state/schema.rs); yt-cluster-tests/topology/32_schema_change.sh (its header is
+state/schema.rs); yt-cluster-lite/tests/topology/32_schema_change.sh (its header is
 the clearest written statement of the mixed-window write rule, with assertions
 S1-S6 and S9), 86_schema_block.sh (the gate's three-valued verdict, Unknown
-never blocks, five assertions) and yt-cluster-tests/topology/README.md rows
+never blocks, five assertions) and yt-cluster-lite/tests/topology/README.md rows
 for 32, 38 and 86; vkrinitsyn.github.io/yt/pillars.md pillars 18-20 for the
 claim side; sge/README.md head for what sge is and for the rollback limit.
 Read for continuity, not cited as evidence:

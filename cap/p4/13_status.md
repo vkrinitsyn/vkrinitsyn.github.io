@@ -22,7 +22,7 @@ full, `yt-turso-load/src/main.rs` header, `ytpgc/src/yt_cluster.c` (grep
 `coverage.yml`, `e2e.yml`, `suites.yml` head, `release-notes/1.21.7.md`,
 `1.21.8.md`. CI logs (`gh run view --log`): `sqlite` run `47476675969`,
 `coverage` run `47476676017`, `e2e` run `47476676050`, all on `90679c2`,
-all `success`. `yt-cluster-tests`: `hier/run_all.sh`, headers of
+all `success`. `yt-cluster-lite/tests`: `hier/run_all.sh`, headers of
 `85_lite.sh`, `86_mixed.sh`, `87_load.sh`, `88_converge.sh`,
 `yt-sqlite-load`; `nightly/logs/{20261204-175924,20261204-133615,
 20261204-080407,20261204-050027}/suites.tsv`;
@@ -133,9 +133,9 @@ in 0.00 s, which are skips and are not counted. The `turso` feature is not a
 | `sqlite_ext.rs` skips without `YT_SQLITE_EXT`, set only in `sqlite` workflow | **shipped** - `sqlite_ext.rs` 61-64, 150-153; `sqlite.yml` |
 | `hier/85_lite.sh`, `86_mixed.sh`, `87_load.sh` (`YX_LOAD_LEAF` pg/turso/sqlite), `88_converge.sh` exist with the stated scope | **shipped** - script headers; in no run read |
 | hier `run_all.sh` stops at `80_skv_link_tls.sh`; hier log ends "111 passed, 0 failed" | **tested** (as a fact about the run) - `hier/run_all.sh`; `nightly/logs/20261204-133615/hier.log` 540 |
-| SQLite leaf "98 checks, as the pg and Turso leaves" | **asserted** - `yt-cluster-tests/release-notes/1.21.8.md` 11-13; no log read |
+| SQLite leaf "98 checks, as the pg and Turso leaves" | **asserted** - `yt-cluster-lite/tests/release-notes/1.21.8.md` 11-13; no log read |
 | Outbox has no cap; only passed rows deleted | **derived** - `lite.rs` (no size check; `passed` 876-887) |
-| No measured numbers for any embedded form | **derived** - no recorded run of `87_load.sh` in `yt-cluster-tests` |
+| No measured numbers for any embedded form | **derived** - no recorded run of `87_load.sh` in `yt-cluster-lite/tests` |
 | No conflict queue, no compare-and-set, no rejected-rows table at the edge; nothing above takes part in the leaf's commit | **not built** - absent from `lite.rs`; `yt-core/README.md` §Limits; (design reasoning: `yt-lite.md` §15, internal) |
 | Guard trigger for down-only tables; outbox bound; hook-based capture | **not built** - absent from source; guard listed in `yt-lite.md` §8.3 (internal) and not in code |
 

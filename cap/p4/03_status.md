@@ -24,9 +24,9 @@ corrected together, in both editions.
 | README lists `TRIG` only to TRUNCATE = 3 and omits `KEY`, `VALUE`, `SECRET`, `TRACE` from its names list | **shipped** - `rppd/README.md` §variables - kwargs (documentation defect, to report upstream) |
 | On failure to build the etcd client, DataFusion session or ClickHouse client rppd logs RPPD-E140 / E141 / E142 and builds the context without the name; the call runs; the function sees NameError | **shipped** - `py.rs` `new_py_context` (error arms -> None / Err, logged with `py.etcd`, `py.df`, `py.clickhouse`); `rppd/rppd/locales/en.yml` E140-E142; `rppd/README.md` §ClickHouse client ("simply leaves CH unbound"), §DataFusion ("simply not injected") |
 | A unit test builds a context with `ballista` and `clickhouse_connect` absent and etcd refusing, and a call runs | **shipped** - `rppd/rppd/src/py_cov_test.rs` `a_context_without_its_optional_clients_and_etcd_still_runs`; needs a database (`cov_node` returns early without one), so its pass in a CI run is not counted as evidence |
-| The deb declares `psycopg2` and `etcd3` but cannot declare `clickhouse_connect` (PyPI only), so `CH` is documented optional | **shipped** - `yt-cluster-tests/topology/94_clickhouse.sh` header ("unlike psycopg2 and etcd3 the deb cannot declare it") |
-| `ballista` needed on every node that may run the function | **shipped** - `yt-cluster-tests/topology/98_mpp_df.sh` §1 comment and its check message ("PyPI only; the deb cannot declare it") |
-| Three independent failures behind an absent `DF`: the URL setting not reaching the node, the import, the scheduler; the last two logged; the function records whether `DF` is bound first (code quoted) | **shipped** - `98_mpp_df.sh` header §"The three things that have to line up"; `yt-cluster-tests/topology/98_mpp_df.py` (quoted try/except) |
+| The deb declares `psycopg2` and `etcd3` but cannot declare `clickhouse_connect` (PyPI only), so `CH` is documented optional | **shipped** - `yt-cluster-lite/tests/topology/94_clickhouse.sh` header ("unlike psycopg2 and etcd3 the deb cannot declare it") |
+| `ballista` needed on every node that may run the function | **shipped** - `yt-cluster-lite/tests/topology/98_mpp_df.sh` §1 comment and its check message ("PyPI only; the deb cannot declare it") |
+| Three independent failures behind an absent `DF`: the URL setting not reaching the node, the import, the scheduler; the last two logged; the function records whether `DF` is bound first (code quoted) | **shipped** - `98_mpp_df.sh` header §"The three things that have to line up"; `yt-cluster-lite/tests/topology/98_mpp_df.py` (quoted try/except) |
 | README tests `TRACE` with `'TRACE' in dir()` | **shipped** - `rppd/README.md` §Tracing |
 | Testing for the name first and saying which was missing | **derived** - recommendation from the rows above |
 | `DB` connects with the URL's user and password | **shipped** - `rppd/release-notes/0.2.23.md` §Fixed ("A connection URL's user and password are the connection's"); `rppd/rppd/src/arg_config.rs` `url_userinfo` |
@@ -34,7 +34,7 @@ corrected together, in both editions.
 | Session state (`SET`, temp table, prepared statement, open transaction) left by one function's call is on the connection the next call of any function gets | **derived** - `engine.rs` `pop_context` (shared by runtime) with `py.rs` (no reset between calls). Not run |
 | A context idle over a second is retired when the executor finds its queue empty or the pool full; the next call builds new clients | **derived** - `rppd/rppd/src/rd_config.rs` `TIMEOUT_MS = 1000`, `PyContext::alive`, `reap_contexts` called from `execute` (empty queue) and at a full pool |
 | The sandbox's `DB` returns the connection reset after each call, uncommitted work rolled back | **shipped** - `rppd/monty.md` §The services in the sandbox (`DB`) |
-| `DB` reaches the one database its instance serves; one instance per database, cross-database isolation asserted | **tested** - by reference to ch. 02 (`25_cross_db.sh`, nightly `20261204-175924`, suite `topology-py`, 185 passed, 0 failed - `yt-cluster-tests/nightly/logs/20261204-175924/topology-py.log`) |
+| `DB` reaches the one database its instance serves; one instance per database, cross-database isolation asserted | **tested** - by reference to ch. 02 (`25_cross_db.sh`, nightly `20261204-175924`, suite `topology-py`, 185 passed, 0 failed - `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log`) |
 | The event carries table, operation, columns and trace, not the committing role; a function cannot act as the writer | **derived** - ch. 02 status (`ytserv` `send_to_rppd`, `DbEventRequest` fields); `rd_rpc.rs` (no role in the request) |
 | Whether a function's SQL meets the cluster's access control is answered by no source read | **not built** as documentation - gap from `03_outline.md` §What no source provides; deferred to Part 3 |
 | `ETCD` is a plain etcd3 client on the node's etcd host and port, no account, no prefix | **shipped** - `py.rs` `new_py_context` (`client(host, port)`); `rmc.rs` (`bind: val.host`), internal |
@@ -55,23 +55,23 @@ corrected together, in both editions.
 | During `ytctl --rotate_key`, `get` returns the new value, `check` accepts old and new until discard; check presented keys with `check` | **shipped** - `rppd/README.md` §Secrets; `rppd/release-notes/0.2.17.md` §New |
 | Taking the new value with `get` or a matching `check` is a use, and the first use starts the discard clock | **shipped** - `rppd/README.md` §Secrets ("Taking the new value, or a match of it, is what tells ytserv"); p3/05 §Rotating a value |
 | A function calling `get` on every call marks the new value used at its first call after the start, so the old value goes a fixed interval later regardless of clients | **derived** - from the row above and p3/05's discard interval |
-| `36_skv_rppd.sh` asserts R1-R10 as listed (read listed, refused unlisted, plaintext in no table on any node, rotation through `check`) | **shipped** - `yt-cluster-tests/topology/36_skv_rppd.sh` header and checks; `yt-cluster-tests/topology/README.md` ("Not in the nightly yet"); no log of it found under `yt-cluster-tests/nightly/logs/` |
+| `36_skv_rppd.sh` asserts R1-R10 as listed (read listed, refused unlisted, plaintext in no table on any node, rotation through `check`) | **shipped** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` header and checks; `yt-cluster-lite/tests/topology/README.md` ("Not in the nightly yet"); no log of it found under `yt-cluster-lite/tests/nightly/logs/` |
 | Standalone `ch_url` (argument or key), bare `host:port` becomes `http://` | **shipped** - `rppd/rppd/src/arg_config.rs` `ch_url()`, `try_parse_cfg(..., "http://", CH)`; unit test `ch_url_normalize_test` |
 | `ch_url_normalize_test`, `df_url_normalize_test` passed | **tested** - `rppd` `ci` run 46928313824, 2026-12-02 (log lines `arg_config::tests::ch_url_normalize_test ... ok`, `df_url_normalize_test ... ok`) |
 | In YT Cluster `CH` comes from node-level `serve_clickhouse` and `clickhouse_url`; the URL is handed over only with `serve_clickhouse` on | **shipped** - `rppd/README.md` §ClickHouse client; `rmc.rs` `From<SmCfg>` (`ch_url` only if `serve_clickhouse` and no password), internal; `rmc.rs` scope table (`serve_clickhouse` Node) |
 | A password in a URL setting is refused where used; the password is in the store under a name another setting holds | **shipped** - by reference to p3/05 §A secret named is not a secret set and its status |
 | A `clickhouse_url` with a password is not handed to rppd, so `CH` is not bound | **shipped** - `rmc.rs` `From<SmCfg>` (`!has_password(...)`), internal, mechanism only |
 | A URL with only a user binds a client that logs in as that user with no password | **derived** - from what is handed over |
-| A function needing the password lists the secret in its `secret_names` and makes its own client; no worked example | **shipped** as mechanism - `rmc.rs` comment at `ch_url` ("a function that needs the password names ... in its secret_names"), internal; no example in `rppd/examples/` or `yt-cluster-tests` (gap from `03_outline.md`) |
+| A function needing the password lists the secret in its `secret_names` and makes its own client; no worked example | **shipped** as mechanism - `rmc.rs` comment at `ch_url` ("a function that needs the password names ... in its secret_names"), internal; no example in `rppd/examples/` or `yt-cluster-lite/tests` (gap from `03_outline.md`) |
 | `on_commit_clickhouse` is ytserv posting `JSONEachRow` from Rust; `CH` is a Python client | **shipped** - `94_clickhouse.sh` header table |
-| 94: ClickHouse up, the sink checked, `clickhouse_connect` installed on the leader, a function writes through `CH` | **tested** - `94_clickhouse.sh`; nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-tests/nightly/logs/20261204-175924/topology-py.log`: `a python function wrote to ClickHouse through CH - rppd+ch is wired`, 11 passed, 0 failed |
+| 94: ClickHouse up, the sink checked, `clickhouse_connect` installed on the leader, a function writes through `CH` | **tested** - `94_clickhouse.sh`; nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log`: `a python function wrote to ClickHouse through CH - rppd+ch is wired`, 11 passed, 0 failed |
 | `DF` is a `BallistaSessionContext`; DataFusion planning on the client | **shipped** - `py.rs` (`DATAFUSION_PY`, `BallistaSessionContext`); `rppd/monty.md` §DF ("DataFusion planning on the client") |
 | The YT Cluster build that carries rppd turns on `datafusion` (and `tracer`) | **shipped** - `yt-cluster/ytserv/Cargo.toml` feature `rppd = ["dep:rppd", "rppd/tracer", "rppd/datafusion", ...]`, internal |
 | `df_url` normalised to `df://`; YT Cluster sets it through `datafusion_url`, not handed over with a password | **shipped** - `arg_config.rs` `df_url()`; `rmc.rs` `From<SmCfg>` (`df_url` None if `has_password`), internal; `datafusion_url` named in public `98_mpp_df.sh` |
 | 98: layout from `yt_info('p:<table>/<n>')`, partitions extracted to CSV and registered, partials in parallel on a thread pool, sum compared with PostgreSQL's whole-table aggregate | **shipped** - `98_mpp_df.py` |
 | In-memory table cannot be handed to Ballista executors | **shipped** - `98_mpp_df.py` comment ("NOT `ctx.from_pydict`...") |
 | In the fixture the scheduler and an executor run in each node's container beside the function | **shipped** - `98_mpp_df.sh` header §"Why this is possible after all"; log line `starting a Ballista scheduler + executor on 7 nodes` |
-| 98 run: four partitions of 500 rows, partials 125250, 375250, 625250, 875250, sum 2001000 = pg_whole; 14 passed | **tested** - nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-tests/nightly/logs/20261204-175924/topology-py.log` (`df_sink:` block; `the DataFusion partials sum to PostgreSQL's whole-table aggregate`), YT Cluster 1.21.11 for PostgreSQL 18, seven-node docker fixture |
+| 98 run: four partitions of 500 rows, partials 125250, 375250, 625250, 875250, sum 2001000 = pg_whole; 14 passed | **tested** - nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log` (`df_sink:` block; `the DataFusion partials sum to PostgreSQL's whole-table aggregate`), YT Cluster 1.21.11 for PostgreSQL 18, seven-node docker fixture |
 | 98 asserts correctness and times nothing | **derived** - absence of any timing assertion in `98_mpp_df.sh` |
 | `TRACE`: with a tracer, the call's own span, child of the event's trace or a root; without a tracer, the event's traceparent | **shipped** - `rppd/rppd/src/rd_config.rs` (span per call, `traceparent_of(s).or(f.traceparent)`); `rppd/rppd/src/trace.rs` `pp_span` |
 | A queue message carries no trace (etcds' KeyValue has no field), so a queue call never continues its producer's trace | **shipped** - `rppd/rppd/src/rd_etcd.rs` comment at both consumers (`traceparent: String::new()`) |
@@ -92,7 +92,7 @@ corrected together, in both editions.
 - `03_outline.md` is stale against the source in these places, and the chapter
   follows the source: (1) the outline dates the module-namespace change and
   calls the bindings "locals until 0.2.18" - history, dropped; (2)
-  `yt-cluster-tests/topology/98_mpp_df.py`'s header still says rppd runs the
+  `yt-cluster-lite/tests/topology/98_mpp_df.py`'s header still says rppd runs the
   body with globals `None` and a separate locals dict, so a nested `def` raises
   `NameError`; current `py.rs` passes the dict as globals - the test's header
   is out of date (its default-argument workaround still works); (3) a missing
@@ -100,7 +100,7 @@ corrected together, in both editions.
   client that cannot be built does; (4) a queue-driven call can have `TRACE`
   (a root span of its own) when a tracer is configured; (5) `04_consumers.sh`,
   cited for the PostgreSQL-log and `~/.psql_history` checks, is not in
-  `yt-cluster-tests`, so that claim was dropped; (6) the outline's "green on a
+  `yt-cluster-lite/tests`, so that claim was dropped; (6) the outline's "green on a
   four-node fixture 2026-10-13" for `36_skv_rppd.sh` comes from an internal
   design document, not a run log, so it is not used; (7) the sandbox is built
   (`rppd` 0.2.22), so section 14 states it as shipped and refers to ch. 02.

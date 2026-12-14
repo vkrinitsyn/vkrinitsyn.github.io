@@ -487,9 +487,9 @@ shows none. `ex/README.md` defines the classes.
 - `yt-cluster/az.md` - the placement guardrail: the rule, what the code did
   before it, what is refused and what is only warned, and how the warnings are
   re-checked.
-- `yt-cluster-tests/cluster-test3.md` - the inert `wal` field, the measured
+- `yt-cluster-lite/tests/cluster-test3.md` - the inert `wal` field, the measured
   levels, and the single-source caveat on `nodes=0`.
-- `yt-cluster-tests/jepsen/findings.md` - findings 29, 37 and 41 with their
+- `yt-cluster-lite/tests/jepsen/findings.md` - findings 29, 37 and 41 with their
   fixes. Public, and fixed before publication.
 - `yt-cluster/ytserv/serializable.md` - the author's rules for what `all` and
   `half` count, and the quorum guard every write passes.

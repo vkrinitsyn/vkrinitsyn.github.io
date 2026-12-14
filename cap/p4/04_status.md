@@ -46,7 +46,7 @@ corrected together, in both editions.
 | `STAMP_TEST` binds the code, `for update skip locked`; rppd has one connection; a writer may hold the row for minutes | **shipped** - `rd_test.rs` `STAMP_TEST` and its comment |
 | Code changed during the test or row locked -> no stamp -> tested again; so at-least-once | **derived** - `STAMP_TEST`, `test_still_due`, reload copying `test_timestamp` (`rd_fn.rs`) |
 | The stamp is written whether the test passed or failed; a failed deploy test is not retried | **derived** - `rd_test.rs` `test_run` (stamp under `by == TestBy::Deploy`, independent of `outcome`) |
-| Standalone: trigger reload within seconds, whole reload every minute; YT Cluster has no `rppd_event()`, so a minute or a restart | **shipped** - README §Test a function closing paragraph; `yt-cluster-tests/topology/92e_rppd_test.sh` header; `topology/92_rppd.sh` header; ch. 02 |
+| Standalone: trigger reload within seconds, whole reload every minute; YT Cluster has no `rppd_event()`, so a minute or a restart | **shipped** - README §Test a function closing paragraph; `yt-cluster-lite/tests/topology/92e_rppd_test.sh` header; `topology/92_rppd.sh` header; ch. 02 |
 | `rppd_cron.test_level` runs the test instead of the UPDATE; `started_at`/`finished_at`/`error_msg`; `trig_value` names the cron; not used by a cadence row | **shipped** - `rppd.yaml` `rppd_cron.test_level`; `rppd/rppd/src/cron.rs` (test job branch); `rd_test.rs` `test_cron`, `CRON_STARTED`, `CRON_FINISHED` |
 | `column_name` is NOT NULL; README's example fills it | **shipped** - `rppd.yaml` `rppd_cron.column_name`; README insert statement |
 | Jobs on the master only; others move schedules on | **shipped** - `cron.rs` comment and branch; README §Overall architecture |
@@ -57,7 +57,7 @@ corrected together, in both editions.
 | One test at a time per instance (semaphore of one, waits); same function twice dropped with `test.busy` | **shipped** - `rppd/rppd/src/rd_config.rs` `test_slots: Semaphore::new(1)`, `testing`; `rd_test.rs` `test_fn`; `en.yml` `test.busy` |
 | Busy and tick paths exercised against a started PostgreSQL | **shipped** - `rppd/rppd/src/rd_test_cov_test.rs` `test_columns_and_runs_on_a_real_install`, `the_master_tick_runs_only_the_due_tests`; ok in run 46928313824 but `Pg::start` returns early without PostgreSQL and the log does not show which, so not counted as evidence |
 | A check exercises none of the queue, pool, breaker, shaper | **derived** - from the rows above |
-| 92e: two functions registered on every node, restart, T1-T7 as listed | **tested** - `yt-cluster-tests/topology/92e_rppd_test.sh`; nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-tests/nightly/logs/20261204-175924/topology-py.log` lines 249-271: T1-T7 OK, `17 passed, 0 failed`, `92e_rppd_test.sh: PASS (122 s)`; YT Cluster 1.21.11 for PostgreSQL 18 (log line 1), seven-node docker fixture |
+| 92e: two functions registered on every node, restart, T1-T7 as listed | **tested** - `yt-cluster-lite/tests/topology/92e_rppd_test.sh`; nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log` lines 249-271: T1-T7 OK, `17 passed, 0 failed`, `92e_rppd_test.sh: PASS (122 s)`; YT Cluster 1.21.11 for PostgreSQL 18 (log line 1), seven-node docker fixture |
 | In the fixture `rppd_function` is each node's own; the stamp belongs to the node that tested | **shipped** - `92e_rppd_test.sh` comments ("rppd_function is a local table", "each node's rppd_function is its own here") |
 | T6 took the leader-moved branch (n1 -> n4): new master's row never stamped, tested once on deploy | **tested** - same log, line 269 |
 | A change of master is a new deploy-time test wherever `rppd_function` is per node | **derived** - from T6 and `test_due` |
@@ -79,7 +79,7 @@ corrected together, in both editions.
 | A failed test gates nothing; function keeps taking events; no alert or `notify_q` path | **derived** - `rd_test.rs` (no write to `error`, no state change, no queue put); absence across `rppd/README.md` and `rppd/rppd/src` |
 | After 60 s or `timeout_sec` the log says the test still runs; not stopped; CPython test has no time limit; holds the single slot | **shipped** - `rd_test.rs` `SLOW`, `test_run` (`select!` then waits), `en.yml` `test.slow`; README bullet "Not a call"; slot from `test_fn` |
 | The body is exercised by no check; no source offers a factoring pattern | **derived** - `TEST_RUNNER`; absence in `rppd/README.md`, `test_health_fn.py` (duplicates setup) |
-| No harness or pre-deploy check of function bodies in any source | **not built** - absence across `rppd/`, `yt-cluster-tests/topology/`, `rppd/.github/workflows/` |
+| No harness or pre-deploy check of function bodies in any source | **not built** - absence across `rppd/`, `yt-cluster-lite/tests/topology/`, `rppd/.github/workflows/` |
 | No timing of a check in any source; `took_ms` recorded | **derived** - absence; 92e's 122 s is the whole script, not a test |
 | Hand-offs to 05 (breaker probes at once on code UPDATE), 03, 09+; a failed test sends nothing to a queue | **shipped** - README §Circuit breaker ("An UPDATE of the function's code - the fix - probes at once"); `rd_fn.rs` `breaker_code_changed`; the last clause **derived** from `rd_test.rs` |
 
@@ -109,7 +109,7 @@ corrected together, in both editions.
   events". The code gates nothing: events run while and after a deploy test
   runs. Worth correcting in 02 (both editions); this chapter states the code's
   behaviour.
-- `yt-cluster-tests/topology/README.md` line 102 lists the server-function
+- `yt-cluster-lite/tests/topology/README.md` line 102 lists the server-function
   scripts without `92e` although `run_a.sh` runs it; a documentation gap there,
   not used in prose.
 - `rppd/test.py` contains a local connection literal; not reproduced.

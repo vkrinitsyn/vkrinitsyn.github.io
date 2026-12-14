@@ -27,7 +27,7 @@ permalink: /cap/4/21-measured-model-quality-and-the-guardrail/
 
 ## What 101 checks assert, and what they cannot
 
-The suite `llm` in `yt-cluster-tests` is the only measurement of
+The suite `llm` in `yt-cluster-lite/tests` is the only measurement of
 `yt_llm()` that has a run log behind it. Its 101 checks split three ways.
 
 | part | checks | what each one asserts |
@@ -402,14 +402,14 @@ turns to the cluster's face.
 
 Public, quotable with attribution:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): nightly run
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): nightly run
   `20261204-133615`, `llm.log` (101 passed, 0 failed; the questions S1 to
   R4 on three nodes, the timings, the plans) and `unit.log` (the `llm::`
   tests); nightly run `20261204-050027`, `llm.log` (101 passed, 0 failed);
   `nightly/results.yaml` (the 96 `llm` entries);
   `nightly/coverage.yaml` (run `20261205-042014`); `nightly/nightly.sh`
   (skip, rerun probe, publish gate).
-- `yt-cluster-tests/llm`: `README.md`, `report.md` (its lessons),
+- `yt-cluster-lite/tests/llm`: `README.md`, `report.md` (its lessons),
   `results.md`, `test.sh`, `probe.sh`, `lib.sh`, `up.sh`,
   `data/grade.sql`, `data/pg.sql`, `data/ch.sql`.
 

@@ -578,7 +578,7 @@ refusal and both rotations, from the nightly's hier suite - are
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - the public join test - sections 1 and 2 (the gate off and on), 3 and 3b (the
   pending entry naming the key), 4 (a stable challenge), 5 to 8b (the trigger,

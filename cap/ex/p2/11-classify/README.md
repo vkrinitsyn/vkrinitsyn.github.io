@@ -268,7 +268,7 @@ version. `schema_guard/agent.md` for the generator's mirror of two of the five
 - a narrowed type refused unless `with_size_cut`, `NOT NULL` never added to an
 existing column.
 
-`yt-cluster-tests/release-notes/1.18.86.md`, published 2026-10-13, for the
+`yt-cluster-lite/tests/release-notes/1.18.86.md`, published 2026-10-13, for the
 strict no-drop decision of 2026-10-12 under *Changed* and for the
 dropped-column defect under *Fixed*, whose code is
 `yt-cluster-lite/ytpgc/src/yt_cluster.c` - the comment there records the failure

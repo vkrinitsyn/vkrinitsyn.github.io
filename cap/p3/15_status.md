@@ -24,7 +24,7 @@ at steps 3 and 4: the nightly run `20261204-080407` (`hier.log`:
 | Claim | Status |
 |---|---|
 | Four rotations: master key version, a secret's value, the CA and certificates (riding the version), a column's key | **shipped** - `skv-secrets.md` §Rotation, §Rotating a secret's value, §Built P7 row ("made at genesis/rotation"); `yt-cluster/release-notes/1.21.7.md` §Transparent column encryption |
-| Master key rotation: the rotate command (`--skv-rotate`) on the leader, or `ytctl --skv-retire` | **shipped** - `skv-secrets.md` §Rotation (first line), §Operator surface, ytctl table; `yt-cluster-tests/release-notes/1.19.0.md` §New: secrets and TLS |
+| Master key rotation: the rotate command (`--skv-rotate`) on the leader, or `ytctl --skv-retire` | **shipped** - `skv-secrets.md` §Rotation (first line), §Operator surface, ytctl table; `yt-cluster-lite/tests/release-notes/1.19.0.md` §New: secrets and TLS |
 | A value's rotation is the tool's command naming one secret (`--rotate_key`) | **shipped** - `release-notes/1.20.8.md` §New |
 | The column key's rotation is a cluster job requested through `ytproxy` | **shipped** - `yt-cluster/release-notes/1.21.7.md`; `ytproxy/README.md` §Column encryption, "Jobs" |
 | None implies another: an MK rotation keeps values, a value rotation keeps the MK, a column rotation touches neither | **derived** - from §Rotation (re-seal keeps the plaintext) and §Rotating a secret's value; column key a store secret per `secrets.md` §Main config |
@@ -52,7 +52,7 @@ at steps 3 and 4: the nightly run `20261204-080407` (`hier.log`:
 | M8: 40 rounds of a put and a read on every node during a rotation with `peer_tls` required; v1 CA and certificates gone by the end; every node on v2 alone; no failure | **tested** - `35_skv_mtls.sh` M8; run record above. Corrected at step 3: M8 polls until the v1 CA row is gone and checks the end state; that it waited for every member's confirmation is its label, not an assertion - the order is **shipped** |
 | M8 looks for both versions' certificates on every node and only notes it when missed | **derived** - `35_skv_mtls.sh` M8 (`seen_both`, a NOTE rather than `bad`) |
 | Four-node fixture | **shipped** (fact about the record) - `skv-secrets.md` §Built, Tests line |
-| Both scripts not yet in the nightly | **shipped** (fact about the suite) - `yt-cluster-tests/topology/README.md` rows for `34_skv_store.sh` and `35_skv_mtls.sh` |
+| Both scripts not yet in the nightly | **shipped** (fact about the suite) - `yt-cluster-lite/tests/topology/README.md` rows for `34_skv_store.sh` and `35_skv_mtls.sh` |
 | No script times a pass | **derived** from absence - K12 and M8 count failures; `skv_wait` loops bound the test only |
 | Value rotation mechanism as in chapter 05 | **shipped** - `release-notes/1.20.8.md`; `skv-secrets.md` §Rotating a secret's value (chapter 05's rows) |
 | A split or a combine carries a rotating secret whole; the other leader takes the rotation on | **shipped** - `skv-secrets.md` §Rotating a secret's value, "A split or a combine"; no public test aimed at it |
@@ -98,7 +98,7 @@ at steps 3 and 4: the nightly run `20261204-080407` (`hier.log`:
 | Encryptions counted per key; warning past 2^31, no sealing near 2^32 | **shipped** - `ytproxy/README.md` §Column encryption, "Keys" |
 | An MK rotation re-seals the column key's envelope and leaves the column's rows | **derived** - the column key is a store secret (§Main config) and the MK re-seal rewrites store envelopes only (`skv-secrets.md` §Rotation step 4) |
 | Job and approval in YT Cluster 1.21.7; batches and use count in `ytproxy` 0.3.x | **shipped** - `yt-cluster/release-notes/1.21.7.md`; `ytproxy/README.md` |
-| The one public check on a rotate job: the leader refuses a row no approved proxy signed | **tested** - `yt-cluster-tests/topology/34d_colenc.sh` C5 (a `colenc_rotate` row); nightly run `20261204-080407`, `topology-3.log`, the script 9/0 (`ex/p3/13-the-audit-and-the-approval/`). Upgraded at step 3 from shipped |
+| The one public check on a rotate job: the leader refuses a row no approved proxy signed | **tested** - `yt-cluster-lite/tests/topology/34d_colenc.sh` C5 (a `colenc_rotate` row); nightly run `20261204-080407`, `topology-3.log`, the script 9/0 (`ex/p3/13-the-audit-and-the-approval/`). Upgraded at step 3 from shipped |
 | No public script reads a column across the two keys | **derived** from absence - `34d_colenc.sh` header leaves the crypto to `ytproxy`'s unit tests |
 | The app key seals `node.key` and authenticates `ytctl`; nothing crosses nodes under it | **shipped** - `skv-secrets.md` §Hierarchy and the app key, the app key's row and the list of what it changes (as chapter 02) |
 | Another app key: `node.key` does not open; member without secrets; the way back is a deleted `node.key`, enroll, approve | **shipped** - `skv-secrets.md` §Failure and recovery, "app key lost or changed on one node" (its module-K clause not used) |

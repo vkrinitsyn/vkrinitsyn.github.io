@@ -4,7 +4,7 @@
 of a test that runs unattended, with the test named. The unit half is
 `ytserv/src/state/schema_test.rs`, nineteen tests, run by `cargo test
 --workspace` in the nightly's `unit` suite; the cluster half is the five
-numbered assertions of `yt-cluster-tests/topology/86_schema_block.sh`, in the
+numbered assertions of `yt-cluster-lite/tests/topology/86_schema_block.sh`, in the
 nightly's third topology group (`topology/run_a.sh`, `PART_3`). `drift.sh` and
 `tables.sql` here are the same scenario from the command line and **were not
 run**: the authoring machine has no PostgreSQL, no container runtime and no
@@ -233,7 +233,7 @@ wants to see it rather than read it.
 
 The quoted half needs nothing: it is read out of
 `ytserv/src/state/schema_test.rs` and
-`yt-cluster-tests/topology/86_schema_block.sh`. To run the unit half yourself,
+`yt-cluster-lite/tests/topology/86_schema_block.sh`. To run the unit half yourself,
 from the `yt-cluster` tree:
 
 ```sh
@@ -313,11 +313,11 @@ the gate before answering and for the fragment and diff rows.
 `ytserv/src/state/recon.rs` for the two log lines and for a peer of another
 shape being left out.
 `ytserv/locales/en.yml` lines 1131 and 1132 for the two format strings.
-`yt-cluster-tests/topology/86_schema_block.sh` - the five numbered assertions,
+`yt-cluster-lite/tests/topology/86_schema_block.sh` - the five numbered assertions,
 the reason the drift has to be on a follower, and the control table;
 `topology/PLAN.md` for its ten checks in the run record; `topology/run_a.sh`
 `PART_3` for its nightly membership.
-`yt-cluster-tests/topology/32_schema_change.sh` S3, S5, S7 and S9 for the gate
+`yt-cluster-lite/tests/topology/32_schema_change.sh` S3, S5, S7 and S9 for the gate
 across a roll, and `topology/run_a.sh` lines 145 to 147 for the hold of
 2026-10-12.
 `yt-cluster/topology-todo.md` section 1.4 and its summary row for the gate as S0.

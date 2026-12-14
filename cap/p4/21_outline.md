@@ -21,8 +21,8 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    a page of yt_llm_query rows, the rows of yt_llm()), a df answer a fourth
    (plan and script), a refusal exactly one (the refusal text and its reason).
    So 101/0 asserts that routing, checking and paging are right on every node
-   - not that the model is good. Source: yt-cluster-tests/llm/results.md
-   §Results, yt-cluster-tests/llm/README.md §The questions; the
+   - not that the model is good. Source: yt-cluster-lite/tests/llm/results.md
+   §Results, yt-cluster-lite/tests/llm/README.md §The questions; the
    counter-statement is yt-cluster/llm/agent.md §Model quality, "one sample,
    not a benchmark".
 
@@ -32,7 +32,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    total_duration_ms, total_view_duration and total_view_duration_ms on
    different nodes and runs, with identical values. A suite that compared SQL
    text or column names would have failed on correct answers. Source:
-   yt-cluster-tests/llm/results.md §Results (the C2 note), report.md §Lessons.
+   yt-cluster-lite/tests/llm/results.md §Results (the C2 note), report.md §Lessons.
 
 3. **Ten questions chosen for four outcomes**
    The question set is not a coverage of engines but of outcomes: PostgreSQL
@@ -41,7 +41,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    fallback for a table not whole here with the "not whole on this node" note
    (R1), ClickHouse's own same-named table answering a ring-hash shard (R3),
    and two required refusals (R2, R4). Two of ten correct answers are
-   refusals. Source: yt-cluster-tests/llm/README.md §The questions, results.md
+   refusals. Source: yt-cluster-lite/tests/llm/README.md §The questions, results.md
    question table, report.md §The questions.
 
 4. **The suite's first two failures were the suite's own**
@@ -51,7 +51,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    answers too, so the model took the other honest reading. The fix was to the
    questions and the fixtures, not the code - and the rule it yields is that
    an ambiguous question must have exactly one table that answers it. Source:
-   yt-cluster-tests/llm/results.md §The three runs of the day, report.md §What
+   yt-cluster-lite/tests/llm/results.md §The three runs of the day, report.md §What
    the test found.
 
 5. **The bug it found: a fallback that had never run**
@@ -63,7 +63,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    route::decide(), which looks names up in the PostgreSQL lists first, where
    the pinned shard shadows ClickHouse's table of the same name. Fix
    route::decide_written, a unit test in route.rs, ytserv's 232 tests pass,
-   shipped as yt-cluster 0.16.7. Source: yt-cluster-tests/llm/results.md §The
+   shipped as yt-cluster 0.16.7. Source: yt-cluster-lite/tests/llm/results.md §The
    bug this test found, yt-cluster/llm/llm2.md §9.1 ("That fallback never ran
    until ytserv 0.19.7"). The general lesson - designed, reviewed and
    documented is not covered - is report.md §Lessons, "Every path needs a
@@ -81,7 +81,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    and a further page of its rows 0.1-0.4 s, because the statement is kept and
    the model is not asked again. Without a ch model XiYanSQL named a
    ClickHouse table wrong twice and the node refused both statements. Source:
-   yt-cluster/llm/llm2.md §2.5 and §2.4, yt-cluster-tests/llm/results.md
+   yt-cluster/llm/llm2.md §2.5 and §2.4, yt-cluster-lite/tests/llm/results.md
    (timings), agent.md §Configuration notes (LLM_NGL).
 
 7. **The same question does not give the same statement**
@@ -108,7 +108,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    code that runs, and the COPY runs as the caller in one REPEATABLE READ
    snapshot. One retry with the engine's error, then a refusal naming both
    statements. Cancel reaches the model, the ClickHouse read and the python
-   subprocess. Source: yt-cluster-tests/llm/report.md §How a node answers a
+   subprocess. Source: yt-cluster-lite/tests/llm/report.md §How a node answers a
    question step 5, yt-cluster/llm/llm2.md §3.4, §3.5, §9.1, agent.md §"Checks
    on the generated statement".
 
@@ -122,7 +122,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    the suite's 4 model-service checks are three /health calls and one
    connection refused without a client certificate. Source:
    yt-cluster/llm/agent.md §In the database: yt_llm() step 1 and §Test status;
-   yt-cluster-tests/llm/results.md §Results (the model-service row).
+   yt-cluster-lite/tests/llm/results.md §Results (the model-service row).
 
 10. **A refusal is the contract: never a partial number**
     Decision 4 of 2026-09-28: when the chosen target cannot answer exactly the
@@ -133,7 +133,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     published reason for it. A refused question is checked exactly as strictly
     as an answered one, and a partial number would have been the real failure.
     Source: yt-cluster/llm/llm2.md §2.2 and §6 decision 4,
-    yt-cluster-tests/llm/results.md R2/R4, report.md §Lessons ("A refusal is a
+    yt-cluster-lite/tests/llm/results.md R2/R4, report.md §Lessons ("A refusal is a
     correct answer").
 
 11. **Two kinds of shard, two different refusals**
@@ -147,7 +147,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     the PostgreSQL one is refused (R4). R4 leans on the model more than any
     other question, because the table is on no list the model sees and the
     name it writes is a guess the node then refuses. Source:
-    yt-cluster-tests/llm/results.md §What the runs showed about shards,
+    yt-cluster-lite/tests/llm/results.md §What the runs showed about shards,
     README.md §What up.sh configures, yt-cluster/df-todo.md §0.3, llm2.md
     §4.6.
 
@@ -176,7 +176,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     failed - and on 2026-11-29 the suite was nonetheless logged as 0 passed /
     1 failed in 34 minutes, then rerun green at 101/0 the same day, which is
     the honest limit of that rule. Source:
-    yt-cluster-tests/nightly/results.yaml (85 llm rows, run 20261129-062042
+    yt-cluster-lite/tests/nightly/results.yaml (85 llm rows, run 20261129-062042
     and its rerun 20261129-124450), nightly/coverage.yaml (suites list, by.llm
     8.6, lines 102233/89.5), llm/README.md §Run it (probe, exit 77).
 
@@ -192,7 +192,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     cache is keyed on role but no test asks whether one role can be served
     another's kept answer; and the title's guardrail is a sentence. Source:
     yt-cluster/llm/agent.md §Model quality, and the absence of the
-    corresponding cases in yt-cluster-tests/llm/README.md and results.md.
+    corresponding cases in yt-cluster-lite/tests/llm/README.md and results.md.
 
 15. **What follows**
     Closes Part 4 and hands over: the model path is the first subsystem in
@@ -274,9 +274,9 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full: yt-cluster-tests/llm/results.md (9.7 K, the plan's named
-source), yt-cluster-tests/llm/report.md (13.4 K),
-yt-cluster-tests/llm/README.md (10.2 K). Read the LLM-relevant parts of
+Read in full: yt-cluster-lite/tests/llm/results.md (9.7 K, the plan's named
+source), yt-cluster-lite/tests/llm/report.md (13.4 K),
+yt-cluster-lite/tests/llm/README.md (10.2 K). Read the LLM-relevant parts of
 yt-cluster/arch1_22.md (37.4 K, the plan's second named source) - it yields
 exactly two lines on this subject, quoted in the unsupported list. Read
 yt-cluster/llm/llm2.md (40.9 K: §0, §2.2-2.5, §3.4-3.5, §4.6, §5, §6, §7, §8,
@@ -286,10 +286,10 @@ chapter 20's named sources, used here because the measurements, the status
 marks P1-P5 and the statement checks live there and nowhere else. Read
 signon/README.md §Architecture (the guardrail paragraph; the file is 42 K, the
 rest is Part 3's) and yt-cluster/df-todo.md §0.3, §0.7. Read
-yt-cluster-tests/nightly/results.yaml (all 85 llm rows; the single fail is run
+yt-cluster-lite/tests/nightly/results.yaml (all 85 llm rows; the single fail is run
 20261129-062042 and its green rerun 20261129-124450) and nightly/coverage.yaml
 (run 20261128-040032, suites list, by.llm 8.6, lines 102 233 / 89.5 %). Not
-read, not needed: the raw run logs under yt-cluster-tests/llm/results/ (three
+read, not needed: the raw run logs under yt-cluster-lite/tests/llm/results/ (three
 logs, 5.5-16.2 K; results.md says the committed record is itself the detailed
 one and the raw output \"is not committed\" - three files are in fact
 present), lab/test-yt-llm.sh (54 K of shell) and lab/test-models.py (15 K).

@@ -470,7 +470,7 @@ Project material:
   second workflow that runs the examples unattended, `e2e.yml` with `e2e/run.sh`,
   is part of `sge` 2.6.0 and ran on its release push as run `46928947673`, and it
   hands those two binaries a directory in any case.
-- `yt-cluster-tests/topology/38_sge_worker.sh`, PolyForm Noncommercial and
+- `yt-cluster-lite/tests/topology/38_sge_worker.sh`, PolyForm Noncommercial and
   public - the W11, W12 and W13 groups on the six-node fixture `env.sh` defines,
   which are every cluster-side assertion cited here.
 - `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed "Analysis only - nothing here

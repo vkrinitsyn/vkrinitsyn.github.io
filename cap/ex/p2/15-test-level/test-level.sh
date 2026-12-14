@@ -2,7 +2,7 @@
 # 15-test-level: deploy with the test armed, read the failure, then watch
 # the body run anyway.
 #
-# It follows yt-cluster-tests/topology/92e_rppd_test.sh - the public check
+# It follows yt-cluster-lite/tests/topology/92e_rppd_test.sh - the public check
 # of test(level) - in the order that script makes its assertions, with two
 # differences, and both are this directory's point:
 #

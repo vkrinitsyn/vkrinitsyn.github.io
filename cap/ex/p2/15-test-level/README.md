@@ -4,7 +4,7 @@
 shown below.** This directory's own scenario - a test that fails because the
 *database* is one column short, read together with the stamp that was written
 anyway - is in **no test anywhere**. The halves are tested separately and are
-cited that way, all by `yt-cluster-tests/topology/92e_rppd_test.sh`, seven
+cited that way, all by `yt-cluster-lite/tests/topology/92e_rppd_test.sh`, seven
 assertion groups run on a real cluster in the nightly's Python group
 (`PY_SCRIPTS` in `topology/run_a.sh`): T1, the test ran on deploy at its level
 with no error and its own output; T2, the body did not run and what the test
@@ -208,12 +208,12 @@ without a timestamp would be stamped nowhere and tested at every start.
 `rppd/rppd/rppd.yaml` for `test_level` and `test_timestamp`'s own descriptions,
 and for the three schema-requirement columns `deploy.sql` sets beside them.
 
-`yt-cluster-tests/topology/92e_rppd_test.sh` - the public check, cited above
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` - the public check, cited above
 assertion by assertion, including its header on rppd having no `rppd_event`
 trigger in a YT Cluster so a deploy is a restart or that minute, its comment
 that `rppd_function` is a local table there read by the master the restart
 elects, and T6's two branches on the stamp being the node's that tested.
-`yt-cluster-tests/topology/run_a.sh` for `PY_SCRIPTS`, the group that runs it.
+`yt-cluster-lite/tests/topology/run_a.sh` for `PY_SCRIPTS`, the group that runs it.
 `92_rppd.sh` for the dispatch path a cluster commit uses and for the same
 statement about the table being local.
 

@@ -483,21 +483,21 @@ own subject. `ex/README.md` defines the classes.
 
 Project material:
 
-- `yt-cluster-tests/nightly/nightly.sh` with `nightly/results.yaml` - which
+- `yt-cluster-lite/tests/nightly/nightly.sh` with `nightly/results.yaml` - which
   suites run, which are exempt from the coverage measurement, and the per-suite
   counts. The runs cited: 2026-11-30 (8903 passed, 0 failed, published 1.21.9)
   and 2026-12-01 (9474 passed, 1 failed, nothing published), whose `deps` log
   holds the generator's unit tests inside the nightly.
-- `yt-cluster-tests/README.md` and `nightly/coverage.md`, from `coverage.yaml`
+- `yt-cluster-lite/tests/README.md` and `nightly/coverage.md`, from `coverage.yaml`
   for the run of 2026-11-28 at `ytserv` 1.21.7 - the suite inventory, the
   coverage policy, and the per-crate and per-suite tables.
-- `yt-cluster-tests/topology/`: `38_sge_worker.sh`, its twenty-seven groups and
+- `yt-cluster-lite/tests/topology/`: `38_sge_worker.sh`, its twenty-seven groups and
   155 labelled assertions; `32_schema_change.sh`, nine assertions and the schema
   comparison's scope; `86_schema_block.sh`, five assertions and ten assertion
   calls; `run_a.sh` for the group membership, each script's partition and the
   hold of 2026-10-12; `env.sh` for the TCP-attached spare; `PLAN.md` for the
   gate script's 10/10 record.
-- `yt-cluster-tests/migrate/README.md` with `writer.sh`, `verify.py`,
+- `yt-cluster-lite/tests/migrate/README.md` with `writer.sh`, `verify.py`,
   `35_copy.sh`, `hot.sh`, `40_term.sh` and `50_compare.sh` - the migration in and
   its conditions, the writers' log as the oracle, and the copy's own checks.
 - `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and

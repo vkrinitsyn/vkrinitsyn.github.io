@@ -10,7 +10,7 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-No run result of `yt-cluster-tests/topology/34d_colenc.sh` was read (a search
+No run result of `yt-cluster-lite/tests/topology/34d_colenc.sh` was read (a search
 of the test tree for a recorded run was stopped unfinished), so no row is
 tagged **tested**; the script is named as "listed, no run result read".
 `signon` 1.2.0 is "Not published yet" in its release notes, but crates.io
@@ -31,7 +31,7 @@ Cluster 1.21.7 is published 2026-11-28.
 | Shipped in SQL 1.21, YT Cluster 1.21.7 and lite 1.21.7 release notes name it | **shipped** - `yt-cluster/release-notes/1.21.7.md` §Transparent column encryption; `yt-cluster-lite/release-notes/1.21.7.md` §New |
 | Row trigger refuses update and delete; statement trigger refuses truncate; one function raises insufficient privilege naming the operation | **shipped** - `yt_cluster--1.21.sql` `yt_audit_append_only()` and the two triggers (trigger names and error code described in words) |
 | The extension grants no privilege; operator grants INSERT to the proxy's audit login, SELECT to readers | **shipped** - DDL comment above `yt_audit` |
-| A role granted UPDATE, DELETE, TRUNCATE is refused each, and the row stays | listed, no run result read - `yt-cluster-tests/topology/34d_colenc.sh` C2 and the check after it |
+| A role granted UPDATE, DELETE, TRUNCATE is refused each, and the row stays | listed, no run result read - `yt-cluster-lite/tests/topology/34d_colenc.sh` C2 and the check after it |
 | ytctl makes the table, function and triggers where missing, same columns | **shipped** - `yt-cluster/ytctl/src/actions/server_config.rs` `audit_ddl` and its call; unit test in the same file listed |
 | ytctl registers it for replication and says, in every run, when the two triggers are not both there | **shipped** - `ytctl/src/actions/job_table.rs` (trigger count after `setup_trigger`; message key described in words) |
 | Seven places a value shows in PostgreSQL; pgaudit records statements, which carry values | **derived** - chapter 14 (its source `yt-cluster/secrets.md` §Where a secret shows in PostgreSQL) |
@@ -67,7 +67,7 @@ Cluster 1.21.7 is published 2026-11-28.
 | Extension MIT, from yt-cluster-lite; packages' licence says so | **shipped** - `yt-cluster-lite/LICENSE`; `yt-cluster/ytctl/LICENSE` paragraph on the extension |
 | ytctl, ytserv dual-licensed: PolyForm NC 1.0.0 or DBinvent commercial; evaluation free, no cap on nodes or features | **shipped** - `yt-cluster/ytctl/LICENSE` header and "Evaluation" |
 | ytproxy, signon, etcds, rppd, sge, diff-doc-rs MIT | **shipped** - each repo's `LICENSE`; `signon/COPYRIGHT` and `signon/Cargo.toml` `license = "MIT"` |
-| yt-cluster-tests dual-licensed as the package | **shipped** - `yt-cluster-tests/LICENSE` |
+| yt-cluster-lite/tests dual-licensed as the package | **shipped** - `yt-cluster-lite/tests/LICENSE` |
 | Private read-only copy per customer, public repos pinned by commit not copied | **design** - `yt-cluster/osi_watermark.md` §Repos (marking mechanics not reproduced) |
 | Open comparison tool | **design** - `osi_watermark.md` §Main idea, §Comparison tool |
 | Byte-for-byte rebuild of server binaries and the extension's library; depends on build work still to do | **design** - `osi_watermark.md` §The code they have is the one we build |

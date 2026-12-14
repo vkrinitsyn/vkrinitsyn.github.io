@@ -82,7 +82,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    by `health.md` §1 (the WAL group and its analogue), the
    `data_version.*.missed`, `recon.outdated`, `recon.blocked.*` and
    `divergent` rows in `ytserv/src/state/stat.rs`, and
-   `yt-cluster-tests/topology/85_alert.sh` (55000 read from the error's own
+   `yt-cluster-lite/tests/topology/85_alert.sh` (55000 read from the error's own
    field, not from its text).
 
 8. **The reconciliation panel says absent, off or running - and speaks for one
@@ -264,7 +264,7 @@ tests. - `yt-cluster/ytctl/src/tui/ui/monitoring_cov_test.rs`,
 which is the letter the dashboard's reads use. -
 `ytcluster_ui/src/api/{mod,health,cluster,sampler,yt_info}.rs` (1,329 lines
 with tests), `ytcluster_ui/web/src/api.ts`, `web/src/views/`. -
-`yt-cluster-tests/topology/85_alert.sh` (204 lines) - the one live test that
+`yt-cluster-lite/tests/topology/85_alert.sh` (204 lines) - the one live test that
 reaches this chapter's material.  Four corrections the chapter must carry
 rather than repeat: 1. **`vue-plan.md` is stale on the API.** It records
 `/api/v1` as declared-but-not-mounted, GET with PostgreSQL URLs in the query

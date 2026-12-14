@@ -170,7 +170,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     scripted latencies in `shaper.rs`, because "a live downstream that slows
     on cue would measure the test's timing more than the shaper") and the
     code-change reset. All in the nightly's `topology-py` suite;
-    `yt-cluster-tests/nightly/results.yaml`, run 20261130-040041, 347 passed
+    `yt-cluster-lite/tests/nightly/results.yaml`, run 20261130-040041, 347 passed
     and 0 failed.
 
 14. **Where the argument fails**
@@ -287,11 +287,11 @@ are this chapter's half and the OpenTelemetry material is not);
 cap/p4/01-the-glue-moved-into-the-database.md and p4/01_status.md (house style
 and the status-table shape); p1/16 section shape; p4/00-part.md; PLAN.md §2
 (R1-R8), §3, §4 Part 4.  Also read:
-yt-cluster-tests/topology/92b_rppd_breaker.sh (B1-B5 and its own exclusions),
+yt-cluster-lite/tests/topology/92b_rppd_breaker.sh (B1-B5 and its own exclusions),
 92c_rppd_cadence.sh (C1-C6, the CAD_SYNC and min_cluster_size notes),
 92d_rppd_shaper.sh (D1-D4 and its own exclusions), topology/README.md rows
 80-83 and the topology-py / topology suite split;
-yt-cluster-tests/nightly/results.yaml (latest run 20261130-040041: topology-py
+yt-cluster-lite/tests/nightly/results.yaml (latest run 20261130-040041: topology-py
 347 passed / 0 failed; results.yaml is per suite, so no per-script row exists
 and the chapter cites the suite); rppd/release-notes/0.2.16.md, TODO.md,
 version.md (0.2.21); vkrinitsyn.github.io/yt/pillars.md.  Four discrepancies

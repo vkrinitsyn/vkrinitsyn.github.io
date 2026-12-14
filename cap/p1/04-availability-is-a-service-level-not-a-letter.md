@@ -442,7 +442,7 @@ Author's definition:
 
 Project material:
 
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - the measured latencies and
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - the measured latencies and
   throughputs, the synchronous-replication baseline and its settings, and
   finding 3.
 - `resilience.md` - cadence, circuit breaker and traffic shaper: the adaptive

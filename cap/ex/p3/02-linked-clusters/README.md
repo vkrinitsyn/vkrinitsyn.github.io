@@ -2,11 +2,11 @@
 
 **Class: Verified** - the lines quoted below are assertions of two public
 scripts (PolyForm Noncommercial) of the nightly's `hier` suite:
-`yt-cluster-tests/hier/15_store.sh`, cases S3 to S6, and
-`yt-cluster-tests/hier/80_skv_link_tls.sh`, cases H7 to H9. The output shown is
+`yt-cluster-lite/tests/hier/15_store.sh`, cases S3 to S6, and
+`yt-cluster-lite/tests/hier/80_skv_link_tls.sh`, cases H7 to H9. The output shown is
 the nightly's own log of the run `20261204-080407`, suite `hier`, build
 1.21.11, trimmed where marked. Nothing was run on the authoring machine.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host able to bring up the hierarchical fixture - an upper cluster of
 three nodes and two lower clusters, east and west, of four each - and the
 cluster's package built for it.
@@ -122,7 +122,7 @@ to the design document in the S3 and S5 lines; nothing else is changed.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `hier/`, with
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `hier/`, with
 `YT_CLUSTER_DEB` naming the package to test:
 
 ```sh
@@ -161,7 +161,7 @@ stay on to the end; a hierarchy cannot run without them.
 
 ## Source
 
-`yt-cluster-tests/hier/15_store.sh`, cases S3 to S6, and
+`yt-cluster-lite/tests/hier/15_store.sh`, cases S3 to S6, and
 `hier/80_skv_link_tls.sh`, cases H7 to H9, as their headers list them;
 `hier/run_all.sh` for their order. The log is the nightly's record of run
 `20261204-080407`, suite `hier` (111 passed, 0 failed; `15_store.sh` 30 passed

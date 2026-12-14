@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - no run of this environment is recorded anywhere, so
 no output is shown. It is the public suite for the leveled access path in
-`yt-cluster-tests` (PolyForm Noncommercial), run by hand and not by the
+`yt-cluster-lite/tests` (PolyForm Noncommercial), run by hand and not by the
 nightly; chapter 19 sets out that no run of it is committed. What follows is
 described from its committed files - the rules, the sign-in script and the
 regroup script - and what the scripts expect is **asserted** here: it is what
@@ -79,7 +79,7 @@ statement under an old token is expected to be refused with nothing read.
 
 ## Source
 
-`yt-cluster-tests/labac/README.md` (PolyForm Noncommercial), sections *The
+`yt-cluster-lite/tests/labac/README.md` (PolyForm Noncommercial), sections *The
 fixture* and *What the checks show*; the suite's `signon.json`,
 `40_login.sh`, `60_regroup.sh` and the proxies' configuration written by
 `30_setup.sh`.

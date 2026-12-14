@@ -10,12 +10,12 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-Runs read for this chapter (`yt-cluster-tests/nightly/results.yaml` and
+Runs read for this chapter (`yt-cluster-lite/tests/nightly/results.yaml` and
 `nightly/logs/<run>/`): `20261130-040041` (2026-11-30, every suite green,
 gate passed, 1.21.9 published); `20261204-050027` (2026-12-04 05:00 UTC,
 forced, `deps` and `topology-1` read); `20261204-080407` (2026-12-04 08:04
 UTC, rerun, `topology-3` and `hier` read, its deb's file list and SBOMs read).
-No run of `yt-cluster-tests/labac/` exists in `results.yaml`, `coverage.yaml`,
+No run of `yt-cluster-lite/tests/labac/` exists in `results.yaml`, `coverage.yaml`,
 `nightly.sh`, the test repository's README or any committed file found, so
 no labac row is **tested**; those rows are tagged **asserted** (the scripts'
 own assertions, read from their text). `yt-cluster/ytserv/skv-secrets.md`
@@ -27,7 +27,7 @@ from `15_status.md`, not re-read. No GitHub workflow run was read.
 | A check is **tested** here only where a run result was read, named with its date | **derived** - this chapter's rule, from the brief and `cap/PLAN.md` R2 |
 | `topology-3` 473 passed, 0 failed, run of 2026-12-04 08:04 UTC on 1.21.11 | **tested** - `nightly/results.yaml` run `20261204-080407`; `logs/20261204-080407/topology-3.log` last lines |
 | The same 473 in the run of 2026-11-30 that published 1.21.9 | **tested** - `results.yaml` run `20261130-040041` (`topology-3` 473/0, `published` 1.21.9) |
-| `topology-3` holds the join test, privilege test, session-lock script and column-encryption job script | **shipped** - `yt-cluster-tests/topology/run_a.sh` `PART_3` |
+| `topology-3` holds the join test, privilege test, session-lock script and column-encryption job script | **shipped** - `yt-cluster-lite/tests/topology/run_a.sh` `PART_3` |
 | Per-script: join test 41, privilege test 6, session-lock 20, column-encryption job 9, none failed | **tested** - `logs/20261204-080407/topology-3.log`: `98_skv_join.sh` 41/0, `34b_doors.sh` 6/0, `34c_session_lock.sh` 20/0, `34d_colenc.sh` 9/0 |
 | The alert script passed 16 checks in the run of 2026-12-04 05:00 | **tested** - `logs/20261204-050027/topology-1.log` `85_alert.sh` 16/0; `topology-1` 308/0 in `results.yaml`; `PART_1` in `run_a.sh` |
 | The hierarchy's link TLS script passed 15 checks in the run of 08:04; `hier` 111 | **tested** - `logs/20261204-080407/hier.log` `80_skv_link_tls.sh` 15/0, `hier: 111 passed, 0 failed` |
@@ -41,8 +41,8 @@ from `15_status.md`, not re-read. No GitHub workflow run was read.
 | `signon` 1.1.0: 197 tests with every feature | **shipped** - `signon/release-notes/1.1.0.md` §Tested |
 | `ytproxy` 0.2.0: 492 unit tests with `labac` | **shipped** - `ytproxy/release-notes/0.2.0.md` §Tested |
 | Schema Guard 2.5.0: 219 tests, 15 on a real PostgreSQL, 9 on RLS policies | **shipped** - `schema_guard/release-notes/2.5.0.md` §Tested |
-| The leveled-access suite runs seven scripts in order | **shipped** - `yt-cluster-tests/labac/run_all.sh` |
-| It is absent from the nightly's suite list, results file and coverage file; no run committed | **derived** - `grep -c labac` = 0 in `nightly/nightly.sh`, `results.yaml`, `coverage.yaml`, `coverage.md`, `yt-cluster-tests/README.md`; no labac log name in `nightly/logs/` |
+| The leveled-access suite runs seven scripts in order | **shipped** - `yt-cluster-lite/tests/labac/run_all.sh` |
+| It is absent from the nightly's suite list, results file and coverage file; no run committed | **derived** - `grep -c labac` = 0 in `nightly/nightly.sh`, `results.yaml`, `coverage.yaml`, `coverage.md`, `yt-cluster-lite/tests/README.md`; no labac log name in `nightly/logs/` |
 | Six containers: PostgreSQL with four databases, FerrisKey, etcd, the host, ytproxy twice | **shipped** - `labac/env.sh` header; `labac/README.md` table; `labac/10_up.sh` per README |
 | Tested with FerrisKey 0.10.0 | **asserted** - `labac/README.md` §Notes |
 | Each proxy enforcing, re-reading signon every 2 s, checking the token with the host's signing key | **shipped** - `labac/30_setup.sh` generated config (`enforce = true`, `refresh_sec = 2`, `token_key_file`) |
@@ -85,15 +85,15 @@ from `15_status.md`, not re-read. No GitHub workflow run was read.
 | The gate's three checks and their rules | **shipped** - `nightly/security.sh` `security_gate` and its comment; `nightly/safety_badge.py` module comment (CVSS grading, `-F unsafe_code`) |
 | A check that cannot run fails the gate | **shipped** - `security.sh` FAIL lines ("or Trivy did not run", "a check that did not run"); `safety_badge.py` `--gate` |
 | The gate passed before the publishes of 1.21.7, 1.21.8, 1.21.9 | **tested** - `results.yaml` runs `20261127-180920`, `20261129-124450`, `20261130-040041` (`security-gate` pass, `published`) |
-| No scan result printed | **derived** - R4; `yt-cluster-tests/security/` not opened |
+| No scan result printed | **derived** - R4; `yt-cluster-lite/tests/security/` not opened |
 | Lite and sge: cargo audit and geiger on push, pull request, weekly; Trivy on the same, failing HIGH/CRITICAL with a fix, to code scanning where available; SBOM on a dependency change | **shipped** (listed, no run read) - `yt-cluster-lite/.github/workflows/audit.yml`, `trivy.yml`, `sbom.yml`; `sge/.github/workflows/audit.yml`, `trivy.yml`, `sbom.yml` headers |
 | In lite the scanner's action is pinned to a commit | **shipped** - `yt-cluster-lite/.github/workflows/trivy.yml` `uses:` lines |
-| Daily Trivy on the published image, same rule, image SBOM kept | **shipped** (listed, no run read) - `yt-cluster-tests/.github/workflows/trivy.yml` header |
-| YT Cluster's source is private; its crates scanned in its own repository and by the gate | **shipped** - `yt-cluster-tests/.github/workflows/trivy.yml` header; `security.sh` |
+| Daily Trivy on the published image, same rule, image SBOM kept | **shipped** (listed, no run read) - `yt-cluster-lite/tests/.github/workflows/trivy.yml` header |
+| YT Cluster's source is private; its crates scanned in its own repository and by the gate | **shipped** - `yt-cluster-lite/tests/.github/workflows/trivy.yml` header; `security.sh` |
 | Lite and sge publish a reporting policy and a supported-version table | **shipped** - `yt-cluster-lite/SECURITY.md`; `sge/SECURITY.md`; chapter 18 |
 | Not exercised: authorization code, SAML at a real provider, a second provider | **derived** - `labac/README.md` §Notes (password grant, no browser); chapter 08 |
 | No service account used, no column sealed, no audit row, no approval in the suite | **derived** - `labac/README.md` §Notes (service accounts); the scripts read; chapters 13, 14, 18 |
-| Encryption level, encrypting groups, ES256 in signon 1.2.0, which the suite does not build on | **shipped** - crates.io lists `signon` 1.2.0, published 2026-11-29, not yanked; `signon/release-notes/1.2.0.md` still says "Not published yet"; `yt-cluster-tests/labac/README.md` (the host on signon 1.1); chapters 09 to 13. Corrected from **design** |
+| Encryption level, encrypting groups, ES256 in signon 1.2.0, which the suite does not build on | **shipped** - crates.io lists `signon` 1.2.0, published 2026-11-29, not yanked; `signon/release-notes/1.2.0.md` still says "Not published yet"; `yt-cluster-lite/tests/labac/README.md` (the host on signon 1.1); chapters 09 to 13. Corrected from **design** |
 | No single run drives a person through the lock to the rows | **derived** - chapter 11 (`11_status.md`); the two estates above |
 | A test needing a scratch PostgreSQL returns early where none is set and counts as passed | **derived** - `09_status.md` ("database tests return early"), `07_status.md`; Rust's harness counts a returning test as passed |
 | Nothing measured | **derived** - absence in every source read; chapters 11, 13 |

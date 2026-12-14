@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - **not run for the book, so no output of any kind is
 shown below.** The declaration half is asserted by one public cluster check -
-`yt-cluster-tests/topology/92e_rppd_test.sh` T7, that rppd's start adds
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` T7, that rppd's start adds
 `required_version` one character wide and that it is NULL unless somebody sets
 it - and the history half by `sge`'s own unit tests. **What no test joins is
 the join**: there is no assertion anywhere that reads a function's three
@@ -208,7 +208,7 @@ columns - `target`, `version` as a `varchar(80)`, `script_tag`, `source_type`
 with its five kinds, `ok` and `times`. `sge/README.md`, *Schema snapshot
 restriction notice*, for what a snapshot does and does not keep.
 
-`yt-cluster-tests/topology/92e_rppd_test.sh` T7 for `required_version` arriving
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` T7 for `required_version` arriving
 one character wide and NULL unless set, asserted on a real cluster in the
 nightly's `PY_SCRIPTS` group (`topology/run_a.sh`); its header, and
 `92_rppd.sh`'s, for `rppd_function` being a plain local table there and for

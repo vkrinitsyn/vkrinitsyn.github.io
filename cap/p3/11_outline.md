@@ -160,7 +160,7 @@ chapter needs.
     only: a refusal inside an open transaction is a database ERROR under rls
     (the session goes on) and ytproxy's own refusal under lsr, which ends the
     session (FATAL) - SQLSTATE 42501 in both. Source:
-    yt-cluster-tests/labac/README.md §What the checks show; ytproxy/README.md;
+    yt-cluster-lite/tests/labac/README.md §What the checks show; ytproxy/README.md;
     schema_guard/README.md; yt-cluster/arch1_22.md §Levels (the hidden parent
     found by that environment).
 
@@ -198,7 +198,7 @@ chapter needs.
     proxy and the same group keys, chapter 14 what the proxy may rewrite in
     and redact out, and chapter 19 the `labac` end-to-end check this chapter
     borrowed one result from. Source: cap/PLAN.md §4 Part 3;
-    yt-cluster-tests/labac/README.md.
+    yt-cluster-lite/tests/labac/README.md.
 
 ## What no source provides
 
@@ -261,7 +261,7 @@ chapter needs.
   be written into it. secrets.md's implementation plan records every phase
   done as of 2026-11-26 (P3a the session lock, P3b ytproxy in skv, P7 the
   column encryption), the two modes are tested end to end in
-  yt-cluster-tests/labac, and unit counts are given (ytproxy 494, signon labac
+  yt-cluster-lite/tests/labac, and unit counts are given (ytproxy 494, signon labac
   24, schema_guard labac 21). The honest tags here are shipped and tested,
   with "not published yet" on signon 1.2.0 and schema_guard_tokio 2.6.0 and
   "uncommitted" on the 2026-11-21 work.
@@ -303,7 +303,7 @@ access: security (2.5.0) at line 121 (SecurityMode Off/Lsr(traversal)/Rls, the
 generated policies, the hidden parent, the refusal of a self-returning path);
 signon/README.md (§Without a browser and key-range permissions at 169, §LABAC
 at 206, §Groups that encrypt columns at 279) and
-signon/release-notes/1.2.0.md; yt-cluster-tests/labac/README.md (the FerrisKey
+signon/release-notes/1.2.0.md; yt-cluster-lite/tests/labac/README.md (the FerrisKey
 fixture, the four table shapes, and \"Both modes give the same rows\" with the
 ERROR/FATAL divergence). PLAN.md's source table does not list ytproxy/ at all
 - worth adding there, since this chapter and chapters 13-14 cannot be written

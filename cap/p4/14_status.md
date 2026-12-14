@@ -25,7 +25,7 @@ in full except `calls.rs` (1-60, 100-191); `yt-core/src/main.rs` 1-40,
 created 2026-12-05 04:04:40 UTC, both `success`. crates.io API
 (2026-12-04): `yt-core`, `yt-core-proto` 1.21.0, owner `vkrinitsyn`; their
 `repository` metadata reads `DBinvent/yt-cluster-light.git`; `yt-sqlite`
-does not exist there. `yt-cluster-tests`: headers of `hier/85_lite.sh`,
+does not exist there. `yt-cluster-lite/tests`: headers of `hier/85_lite.sh`,
 `86_mixed.sh`, `87_load.sh`, `88_converge.sh`; `hier/run_all.sh`;
 `nightly/logs/{20261204-175924,20261204-133615,20261204-080407,
 20261204-050027}/suites.tsv`; `nightly/logs/20261204-133615/hier.log`
@@ -120,7 +120,7 @@ hier log read. The e2e and coverage runs use the published
 | `tests/link.rs` 4 passed | **tested** - `coverage` run `47476676017` (four `ok` lines, "4 passed") |
 | `85_lite.sh` L1-L9, `86_mixed.sh` M1-M4 (`YT-E077` in M3), `87_load.sh` P1-P6 (pg/turso/sqlite, 7 schemas, 1 M rows), `88_converge.sh` | **shipped** - script headers; in no run read |
 | hier `run_all.sh` ends at `80_skv_link_tls.sh`; hier log "hier: 111 passed, 0 failed" | **tested** (as a fact about the run) - `hier/run_all.sh` 78-80; `nightly/logs/20261204-133615/hier.log` 540 |
-| SQLite leaf "98 checks, as the pg and Turso leaves" | **asserted** - `yt-cluster-tests/release-notes/1.21.8.md` 11-13; no log read |
+| SQLite leaf "98 checks, as the pg and Turso leaves" | **asserted** - `yt-cluster-lite/tests/release-notes/1.21.8.md` 11-13; no log read |
 | Nothing on the lite path measured; no scale figure | **derived** - no recorded run; `yt-lite.md` section 9 (internal) "not measured" |
 | Per-row check on arrival | **not built** - `link/store.rs` checks per table only (internal, mechanism); `yt-lite.md` section 9 (internal); `87_load.sh` gives each leaf its own schema |
 | Retention above for a leaf's cursor; fate of a long-offline leaf | **derived** (absence) - no source states it |

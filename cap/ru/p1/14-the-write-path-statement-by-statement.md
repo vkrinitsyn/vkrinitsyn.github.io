@@ -417,13 +417,13 @@ PostgreSQL делает ту же работу по долговечности �
 
 ## Источники
 
-- `yt-cluster-tests/cluster-test1.md` §Why: round-trip count, not any single
+- `yt-cluster-lite/tests/cluster-test1.md` §Why: round-trip count, not any single
   slow component - постадийная разбивка ожиданий и работы на транзакцию для
   обеих конфигураций, разрыв в 34%, шесть круговых обходов, масштабирование по
   операторам, сравнение с одним круговым обходом PostgreSQL при одной и двух
   репликах, а также §The local (non-network) share - четыре вызова по
   unix-сокету и то, куда уходит их время.
-- `yt-cluster-tests/cluster-test3.md` §Where the time goes - стадийная таблица
+- `yt-cluster-lite/tests/cluster-test3.md` §Where the time goes - стадийная таблица
   при локальном лидере, три цены checkin и четыре оставшихся круговых обхода;
   §Findings and fixes - неисправность порядка, её арифметика и исправление с
   верхней отметкой, а также недействующее поле WAL.

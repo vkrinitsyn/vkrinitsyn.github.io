@@ -3,7 +3,7 @@
 **Class: Verified** - two extracts from one nightly run of the test
 repository, run `20261204-050027` (2026-12-04, started 05:00 UTC, a forced
 run on build 1.21.11). The first is the log of
-`yt-cluster-tests/topology/85_alert.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/85_alert.sh`, a public script (PolyForm
 Noncommercial) in the first part of the nightly's regular topology group
 (`topology/run_a.sh`, `PART_1`), from the suite `topology-1`, which passed
 308 checks with none failed; the script passed 16 with none failed. The
@@ -14,7 +14,7 @@ among them. Both logs are trimmed where marked, names the chapter keeps in
 words are cut and marked `[name cut]`, and an error code is cut and marked
 `[code cut]`. Nothing was run on the authoring machine. The run passed these
 two suites and did not publish, because other suites failed.
-**Requires:** to read: nothing. To run the script: the `yt-cluster-tests`
+**Requires:** to read: nothing. To run the script: the `yt-cluster-lite/tests`
 repository, a Docker host able to bring up the seven-node topology fixture,
 and the cluster's package built for it. The unit tests are in the cluster's
 own workspace, which is not public.
@@ -105,7 +105,7 @@ back: class, source, subject, row key and detail.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`:
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`:
 
 ```sh
 YX_GROUP=regular YX_PART=1 ./run_a.sh
@@ -142,7 +142,7 @@ script among the others of `PART_1`, each from a restarted cluster.
 
 ## Source
 
-`yt-cluster-tests/topology/85_alert.sh` and `topology/run_a.sh`, `PART_1`;
+`yt-cluster-lite/tests/topology/85_alert.sh` and `topology/run_a.sh`, `PART_1`;
 the nightly's record of run `20261204-050027`, `nightly/results.yaml`
 (`topology-1` 308 passed, `unit` 2715 passed) and its logs `topology-1.log`
 and `unit.log`, as chapter 3.19 reads them. What each unit test checks is read

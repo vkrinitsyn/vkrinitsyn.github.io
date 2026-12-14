@@ -60,7 +60,7 @@ the part of an access-control system easiest to mistake for its enforcement.
   in its schema. Those halves are chapters 11 to 14, each with its own release
   and its own evidence.
 
-A public test environment in `yt-cluster-tests` drives the whole path, from
+A public test environment in `yt-cluster-lite/tests` drives the whole path, from
 groups at an identity provider through `signon`'s rules to the rows a person
 reads through `ytproxy`. It is run by hand and no run of it is recorded, so
 what its checks show is **asserted**. Section 13 uses its fixture to make the
@@ -627,7 +627,7 @@ public fixture, described with no output, because no run of either was read.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests` (PolyForm
+- the public suite for the leveled access path in `yt-cluster-lite/tests` (PolyForm
   Noncommercial), its README: the fixture's group tree, rules and entries, the
   six people, the four shapes of a table's declaration, and what the checks
   show. Run by hand, not in the nightly.

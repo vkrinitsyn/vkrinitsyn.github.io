@@ -75,7 +75,7 @@ The acknowledgement comes after the call, not after the delivery. With
 05). So a function that commits its own work commits before its message is
 deleted, which is the order chapter 07 asked of every consumer.
 
-The pipeline test in `yt-cluster-tests` uses the path as one link of a chain. A
+The pipeline test in `yt-cluster-lite/tests` uses the path as one link of a chain. A
 committed row fires `fn1` through `on_commit_python`; `fn1` puts
 `/q/analytics/producer/<id>`; the queue fires `fn2`, which writes to ClickHouse.
 Only the middle link is the path this chapter is about. `fn1` is fired by a
@@ -288,7 +288,7 @@ fired by a queue starts with no parent: `etcds`' key-value message carries no
 trace field, so `rppd` passes an empty one. **Shipped**, as `rd_etcd.rs` states
 it. The producer's span and the function's span cannot be joined by trace id.
 
-Against these instruments stands the record. `yt-cluster-tests/BENCH.md` opens
+Against these instruments stands the record. `yt-cluster-lite/tests/BENCH.md` opens
 with its own verdict: "A ToDo, not a result." None of its matrix has been run.
 No document in the repository times a put-to-call delivery. The nearest
 observation is coarse and comes from the nightly. In check D3 of
@@ -301,7 +301,7 @@ figure.
 
 ## What the pipeline test proves is losslessness, not latency
 
-`yt-cluster-tests/pipeline/README.md` records one run counted at every hop, on
+`yt-cluster-lite/tests/pipeline/README.md` records one run counted at every hop, on
 2026-09-15 with `ytserv` 0.14.0 on the three-node lab and `pgbench -c 2 -j 2 -t
 10`:
 
@@ -416,7 +416,7 @@ Public, quotable with attribution:
   (`pick_node`); `rppd/src/py.rs` (the call's globals, the `etcd3` client);
   `rppd/src/arg_config.rs` (`consume`, `db_tag`, `qkey`); `rppd/src/metrics.rs`;
   `rppd-common/protos/rppc.proto` (`DbAction`).
-- `yt-cluster-tests`: `cluster-test3.md` (Baseline, Results, Where the time
+- `yt-cluster-lite/tests`: `cluster-test3.md` (Baseline, Results, Where the time
   goes), 2026-09-14; `cluster-test1.md` (Is the waste network, protobuf, or Rust
   async?), 2026-09-13; `pipeline/README.md` (the chain, Direct route, Results,
   Verified lossless, Still open); `BENCH.md` (its opening);

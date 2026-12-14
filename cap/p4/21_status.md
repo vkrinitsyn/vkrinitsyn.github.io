@@ -10,7 +10,7 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-Sources read. Public: `yt-cluster-tests/nightly/logs/20261204-133615/llm.log`
+Sources read. Public: `yt-cluster-lite/tests/nightly/logs/20261204-133615/llm.log`
 240-440 (setup, model-service, cluster and question lines, totals) and
 `unit.log` 1344-1498 (`llm::` tests, all `ok`);
 `nightly/logs/20261204-050027/llm.log` (grep of `type`/`refused`/`plan`
@@ -18,7 +18,7 @@ lines and totals, 101 PASS, 0 FAIL); `nightly/results.yaml` (all `llm`
 entries parsed: 96, 95 at 101/0 in 7-22 min, `20261129-062042` 0/1 34 min,
 rerun `20261129-124450` 101/0, header and those two entries read in full);
 `nightly/coverage.yaml` in full (run `20261205-042014`); `nightly/nightly.sh`
-30-49 and 836-868; `yt-cluster-tests/llm/README.md`, `report.md`,
+30-49 and 836-868; `yt-cluster-lite/tests/llm/README.md`, `report.md`,
 `results.md`, `test.sh`, `probe.sh`, `data/grade.sql` in full; grep of
 `lib.sh`, `up.sh`, `node/entrypoint.sh`, `data/pg.sql`, `data/ch.sql`.
 Internal: `yt-cluster/llm/agent.md` 201-363, `yt-cluster/llm/llm2.md`

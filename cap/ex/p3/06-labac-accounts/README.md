@@ -1,7 +1,7 @@
 # 06-labac-accounts - the public suite makes accounts and never signs in to one
 
 **Class: Illustrative** - described from the text of the public leveled
-access suite in `yt-cluster-tests/labac/` (PolyForm Noncommercial): its
+access suite in `yt-cluster-lite/tests/labac/` (PolyForm Noncommercial): its
 `README.md`, `40_login.sh` and the host program `host/src/main.rs`. The suite
 is run by hand; it is not in the nightly, no result of it is committed, and
 no run of it was read for this book. So no output is shown.
@@ -40,7 +40,7 @@ refused.
 
 ## How to run it
 
-From the root of `yt-cluster-tests`, on a machine with what **Requires**
+From the root of `yt-cluster-lite/tests`, on a machine with what **Requires**
 lists:
 
 ```sh
@@ -67,5 +67,5 @@ labac/run_all.sh
 
 ## Source
 
-`yt-cluster-tests/labac/README.md`, `labac/40_login.sh` and
+`yt-cluster-lite/tests/labac/README.md`, `labac/40_login.sh` and
 `labac/host/src/main.rs`, public under PolyForm Noncommercial.

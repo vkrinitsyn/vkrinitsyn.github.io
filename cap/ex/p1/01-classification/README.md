@@ -61,5 +61,5 @@ Two things in `classify.sql` are worth copying even if the schema is not:
 The five classes and their two questions are chapter 01's table. The schema is
 invented for the book and is not any customer's. The configuration mechanics -
 module `A`, one row per table, an encoded value, the per-table information call -
-are the product's; `yt-cluster-tests/it_init.sql` shows the same row shape in the
+are the product's; `yt-cluster-lite/tests/it_init.sql` shows the same row shape in the
 repository's own initialisation.

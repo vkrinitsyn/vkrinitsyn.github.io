@@ -445,7 +445,7 @@ whole cluster.
   their signatures and why the second was only reachable after the first; and
   the write-driven-versus-time-driven defect with the two reasons behind its
   fix.
-- `yt-cluster-tests/jepsen/findings.md` - the published tally by severity;
+- `yt-cluster-lite/tests/jepsen/findings.md` - the published tally by severity;
   findings 28, 34, 38, 39 and 12 as the false-divergence family with their
   fixes; finding 47's 305 reports and 25 blocked rows; and finding 29, the row
   that drew further apart with the repair off.
@@ -454,7 +454,7 @@ whole cluster.
 - `yt-cluster/alerts.md` - the existing sink and its properties, the gaps
   (nothing leaves the node, no source for a node being down), and the designed
   delivery that is not built.
-- `yt-cluster-tests/topology/README.md` - the repair, alert, quiescent and
+- `yt-cluster-lite/tests/topology/README.md` - the repair, alert, quiescent and
   recovery checks and what each asserts.
 - *Where Rows Live*, Part 05 - the frame definition and the three decisions
   inside it, the skip rule with its third state and the settle-clock bug, the

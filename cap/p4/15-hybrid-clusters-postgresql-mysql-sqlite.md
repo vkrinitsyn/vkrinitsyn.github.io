@@ -398,15 +398,15 @@ need no server and ran in no log read. Its live test,
 `on_mysql_a_migration_syncs_up_and_down`, is `#[ignore]`d unless
 `YT_MYSQL_URL` names a server; no recorded run of it was found. No
 end-to-end leaf on MySQL exists in the repository's `e2e/run.sh` or in
-`yt-cluster-tests`. **Shipped**, every one of them, and no more.
+`yt-cluster-lite/tests`. **Shipped**, every one of them, and no more.
 
-**Run on demand.** `yt-cluster-tests` holds `hier/85_lite.sh`, which
+**Run on demand.** `yt-cluster-lite/tests` holds `hier/85_lite.sh`, which
 asserts L1 to L9 for a PostgreSQL leaf, and `hier/87_load.sh`, which joins
 pg, Turso or SQLite leaves to a cluster under `pgbench` and compares six
 dumps. Neither is in `hier/run_all.sh`, whose sequence ends at
 `80_skv_link_tls.sh`, so none of the nightly runs read for this chapter -
 `20261204-175924`, `20261204-133615`, `20261204-080407`, `20261204-050027` -
-runs them. The release note of `yt-cluster-tests` 1.21.8 records 98 checks
+runs them. The release note of `yt-cluster-lite/tests` 1.21.8 records 98 checks
 per leaf kind - **asserted**, with no log behind it here.
 
 **Not covered anywhere:** two leaves on different engines writing one
@@ -469,7 +469,7 @@ Public, quotable with attribution (`yt-cluster-lite`, MIT, at commit
 Public (`schema_guard_tokio`): `agent.md` - Features, MySQL, Source and
 mapping.
 
-Public (`yt-cluster-tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
+Public (`yt-cluster-lite/tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
 `87_load.sh` headers, `hier/run_all.sh`; nightly runs `20261204-175924`,
 `20261204-133615`, `20261204-080407`, `20261204-050027`, with the build log
 of the first; `release-notes/1.21.8.md`.

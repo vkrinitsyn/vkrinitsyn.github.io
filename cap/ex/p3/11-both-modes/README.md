@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - no run of this environment is recorded anywhere, so
 no output is shown. It is the public suite for the leveled access path in
-`yt-cluster-tests` (PolyForm Noncommercial), run by hand and not by the
+`yt-cluster-lite/tests` (PolyForm Noncommercial), run by hand and not by the
 nightly; chapter 19 sets out that no run of it is committed. What follows is
 described from its committed files - the query script, the rules, the schema
 and the rows - and from its README's own account of what the checks show.
@@ -77,7 +77,7 @@ Read against the chapter:
 
 ## Source
 
-`yt-cluster-tests/labac/README.md` (PolyForm Noncommercial), sections *The
+`yt-cluster-lite/tests/labac/README.md` (PolyForm Noncommercial), sections *The
 fixture* and *What the checks show*; the suite's `50_queries.sh`,
 `signon.json`, `schema.yaml` and `data.sql`. The rows in the table are the
 script's expected values, not output.

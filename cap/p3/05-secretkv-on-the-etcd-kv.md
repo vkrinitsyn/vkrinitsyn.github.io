@@ -618,7 +618,7 @@ clusters, in the nightly, is `ex/p3/03-enrolled-in-the-nightly/`.
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/34_skv_store.sh` - K3 (the rows genesis writes; a follower without

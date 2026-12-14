@@ -25,7 +25,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    at all until module `M` holds a row, when ytserv creates the history table
    and its trigger in every database on every node and `yt_info('E')` moves
    from `off` to `idle` - yt-cluster/sge_worker.md §5 "Starting one" and §2,
-   tested by yt-cluster-tests/topology/38_sge_worker.sh W1, W2, W3, W3g (a row
+   tested by yt-cluster-lite/tests/topology/38_sge_worker.sh W1, W2, W3, W3g (a row
    targeting no node of the cluster starts nothing).
 
 2. **Two workers: one watches the cluster, the other runs sge**
@@ -178,7 +178,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     nodes not yet migrated holding the table out of comparison until the roll
     is done - yt-cluster/sge_worker.md §2 "SchemaGuard options on a cluster"
     and §10 "Tested"; asserted in
-    yt-cluster-tests/topology/32_schema_change.sh S3, S5, S9, and connected
+    yt-cluster-lite/tests/topology/32_schema_change.sh S3, S5, S9, and connected
     back to Part 1 ch. 23's schema gate.
 
 14. **Where the argument fails**
@@ -288,11 +288,11 @@ topology/38_sge_worker.sh; `yt_migrate()` as the planner is **dropped**;
 `mutate()` is **removed** (ytserv 1.1.83); DML ordering, an HTTP entry point
 and archives/deltas/promotion are **not built**. Second source, and the one
 that carries most of the chapter's weight:
-yt-cluster-tests/topology/38_sge_worker.sh (979 lines, assertions W1-W27
+yt-cluster-lite/tests/topology/38_sge_worker.sh (979 lines, assertions W1-W27
 listed in its header; W3-W10 and W14-W17 are this chapter's, W11-W13 are
 chapter 10's and W18-W27 chapters 11 and 14's). It runs in the nightly and is
-summarised at line 74 of yt-cluster-tests/topology/README.md. Supporting:
-yt-cluster-tests/topology/32_schema_change.sh (header plus S3, S5, S9) for the
+summarised at line 74 of yt-cluster-lite/tests/topology/README.md. Supporting:
+yt-cluster-lite/tests/topology/32_schema_change.sh (header plus S3, S5, S9) for the
 schema gate during the mixed window; yt-cluster/rdbm.md (8.9 K) for the design
 the worker is a subset of; etcd/bridge.md for the queue's memory-only,
 at-least-once character; yt-cluster/alerts.md (lines 34, 182, 201) for the

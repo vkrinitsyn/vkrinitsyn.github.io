@@ -157,7 +157,7 @@ chapter needs.
     credential-leak primitive.
 
 13. **What the cluster's own run verifies, and what it does not**
-    `yt-cluster-tests/labac/README.md`, `40_login.sh` and `host/src/main.rs`:
+    `yt-cluster-lite/tests/labac/README.md`, `40_login.sh` and `host/src/main.rs`:
     a real OIDC provider (FerrisKey) in containers, and the smallest possible
     site mounting signon calls `signon::jwt::verify_id_token` against the
     provider's issuer, audience and JWKS, then refuses an unverified address
@@ -300,7 +300,7 @@ comment-in-NameID case), `src/c14n.rs` tests (5, one against libxml2).
 Cluster-side sources: `yt-cluster/arch1_22.md` (37.4 K) is the only yt-cluster
 document that mentions signon at all; its lines 174-215 carry the author's
 four-step architecture and the `[done]` status marks.
-`yt-cluster-tests/labac/` is the one place the cluster's own test suite signs
+`yt-cluster-lite/tests/labac/` is the one place the cluster's own test suite signs
 a person in at a real identity provider: `README.md`, `40_login.sh` and
 `host/src/main.rs` (which calls `signon::jwt::verify_id_token` with no nonce,
 and says in a dated review note why). `vkrinitsyn.github.io/yt/pillars.md` has

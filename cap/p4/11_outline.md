@@ -20,7 +20,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    over hyper), the etcd server's `ch:` queue, and `CH` in a Python function -
    and all three put the same thing on the wire, `INSERT INTO <db>.<table>
    FORMAT JSONEachRow` over ClickHouse's HTTP interface. Sources:
-   `yt-cluster-tests/topology/94_clickhouse.sh` header table (`who writes` /
+   `yt-cluster-lite/tests/topology/94_clickhouse.sh` header table (`who writes` /
    `needs`), `yt-cluster/ytserv/src/state/clickhouse.rs` module doc (hyper
    used directly because tonic already compiles it in; `serve_clickhouse`
    gates it as `serve_rppd` gates `on_commit_python`), `etcd/clickhouse.md`
@@ -37,7 +37,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    fields are columns, a missing column takes its default and an unknown field
    is skipped or refused per `input_format_skip_unknown_fields`. Sources:
    `etcd/clickhouse.md` §§In short, The queue name is the target;
-   `yt-cluster-tests/pipeline/README.md` §Direct route (200 of 200 produced
+   `yt-cluster-lite/tests/pipeline/README.md` §Direct route (200 of 200 produced
    messages landed, both spellings).
 
 3. **The node that inserts is the first producer's, until it goes away**
@@ -99,7 +99,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    no database is configured, with a per-database override; and the sink
    issues no DDL, so a missing or mismatched table is a 4xx. Sources:
    `yt-cluster/ytserv/src/state/clickhouse.rs` module doc plus `target()` and
-   `row_json()`, `yt-cluster-tests/topology/94_clickhouse.sh` §The sink does
+   `row_json()`, `yt-cluster-lite/tests/topology/94_clickhouse.sh` §The sink does
    not create the table, `yt-cluster/s3.md` (the same insert-only decision,
    stated as being as the ClickHouse sink's).
 
@@ -184,9 +184,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     work lists `clickhouse` among unit-only tests; the `clickhouse` cargo
     feature is off by default and `clickhouse_connect` is PyPI-only, so the
     deb cannot declare it. Sources:
-    `yt-cluster-tests/topology/94_clickhouse.sh`,
-    `yt-cluster-tests/topology/README.md`,
-    `yt-cluster-tests/pipeline/README.md`, `etcd/clickhouse.md` §Tests,
+    `yt-cluster-lite/tests/topology/94_clickhouse.sh`,
+    `yt-cluster-lite/tests/topology/README.md`,
+    `yt-cluster-lite/tests/pipeline/README.md`, `etcd/clickhouse.md` §Tests,
     `yt-cluster/combined-config.md` §Tests.
 
 14. **Where the argument fails**
@@ -241,7 +241,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   beyond the general 4xx-not-retried rule, and no source read puts ClickHouse
   under Schema Guard (Part 2), so the shadow has no migration story.
 - No recorded run output for topology 94.
-  `yt-cluster-tests/topology/README.md` lists the script and the nightly
+  `yt-cluster-lite/tests/topology/README.md` lists the script and the nightly
   suites, but no per-script result or nightly line for it was found, so the
   chapter can report what the test asserts and not when it last passed.
 - The whole chapter is the write path. No source covers reading the shadow
@@ -286,9 +286,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 
 Read in full: etcd/clickhouse.md (6.4K, the plan's primary source, all
 sections), yt-cluster/clickhouse-cluster.md (4.8K, all sections),
-yt-cluster-tests/topology/94_clickhouse.sh (the ClickHouse smoke test,
+yt-cluster-lite/tests/topology/94_clickhouse.sh (the ClickHouse smoke test,
 including its long header comment, which is itself the clearest statement of
-the two-mechanism split), yt-cluster-tests/pipeline/README.md and
+the two-mechanism split), yt-cluster-lite/tests/pipeline/README.md and
 etcd_ch_queue_test.py (the 200-of-200 result and the `get_or_create_queue`
 self-deadlock the direct route surfaced in etcds), etcd/queue.md (the queue
 contract the `ch:` queue inherits), cap/p4/00-part.md and

@@ -37,7 +37,7 @@ Key facts:
 - **No centralized entry point**: clients connect to any node
 - Supports PostgreSQL 13, 14, and newer
 
-Source: [github.com/DBinvent/yt-cluster-tests](https://github.com/DBinvent/yt-cluster-tests)  
+Source: [github.com/DBinvent/yt-cluster-lite/tree/main/tests](https://github.com/DBinvent/yt-cluster-lite/tree/main/tests)  
 Product page: [dbinvent.com/cluster](https://www.dbinvent.com/cluster/)
 
 ---
@@ -303,7 +303,7 @@ Suggested questions to prompt:
 ## Resources
 
 - Product: [dbinvent.com/cluster](https://www.dbinvent.com/cluster/)
-- Source: [github.com/DBinvent/yt-cluster-tests](https://github.com/DBinvent/yt-cluster-tests)
+- Source: [github.com/DBinvent/yt-cluster-lite/tree/main/tests](https://github.com/DBinvent/yt-cluster-lite/tree/main/tests)
 - Author's tools: [github.com/vkrinitsyn](https://github.com/vkrinitsyn)
 - Original article: [medium.com/@v.krinitsyn/solving-cap-1c8bf2081c23](https://medium.com/@v.krinitsyn/solving-cap-1c8bf2081c23)
 - Contact: v.krinitsyn@gmail.com

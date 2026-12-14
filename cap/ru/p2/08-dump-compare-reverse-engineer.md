@@ -553,7 +553,7 @@ is where a hand-made change on one node hides". Решение такое: се�
   владельца от 2026-11-19. `diff-data/README.md` - половина с данными.
 - `yt-cluster/sge_worker.md`, разделы 7 и 12, разбор от 2026-11-06, откуда
   взяты пробел 3, решение 3 и список "потом".
-  `yt-cluster-tests/topology/38_sge_worker.sh`, W19-W21 - проверка снимком,
+  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W19-W21 - проверка снимком,
   W25a-W25k - проверка дампом.
 - `cap/p4old/05-microservices-devops-and-monitoring.md` - выделенная база
   журнала и вычитывание версии по средам;

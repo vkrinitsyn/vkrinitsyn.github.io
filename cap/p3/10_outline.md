@@ -138,7 +138,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    description; `signon/src/labac_test.rs`
    `a_subject_is_made_of_the_claims_and_versioned_by_its_access` (the lowest
    ceiling, the next version); `signon/README.md` §LABAC the token ("403 for
-   an account no rule has mapped yet"); `yt-cluster-tests/labac/40_login.sh`
+   an account no rule has mapped yet"); `yt-cluster-lite/tests/labac/40_login.sh`
    and `60_regroup.sh` (`403 no_subject`).
 
 10. **The token carries an account, a version and the levels asked**
@@ -174,7 +174,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     `signon/src/labac.rs` `asked_levels`, `verify_levels`;
     `signon/src/labac_test.rs` `the_levels_a_call_asks`,
     `the_token_page_and_the_levels_asked`;
-    `yt-cluster-tests/labac/40_login.sh` (the asked-level checks and the two
+    `yt-cluster-lite/tests/labac/40_login.sh` (the asked-level checks and the two
     403s); `arch1_22.md` §6 (the per-session epoch, the token reaching the
     proxy by `SET` or as the password).
 
@@ -190,8 +190,8 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     its old access until the next sign-in, the new token carries the new
     access, and the earlier token is refused for being of an older subject -
     the same outcome under both enforcement modes. Source:
-    `yt-cluster-tests/labac/README.md` §The fixture and §What the checks show;
-    `yt-cluster-tests/labac/signon.json` (the four rules and the entries);
+    `yt-cluster-lite/tests/labac/README.md` §The fixture and §What the checks show;
+    `yt-cluster-lite/tests/labac/signon.json` (the four rules and the entries);
     `40_login.sh` and `60_regroup.sh` (the asserted answers, the 28000
     refusals, the two modes).
 
@@ -209,7 +209,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     `signon/schema_permissions.yaml` (read per request); `signon/README.md`
     §Using it; `etcd/agent.md` §Auth (the 5 s cache) and §Known gaps ("a
     revoked role or session works on for up to 5 s"); `arch1_22.md` §§4-5;
-    `yt-cluster-tests/labac/60_regroup.sh` (the sleep and the refusal).
+    `yt-cluster-lite/tests/labac/60_regroup.sh` (the sleep and the refusal).
 
 14. **Where the argument fails**
     Concedes, with status on each: the version-bump push is **not built** -
@@ -322,10 +322,10 @@ permissions_test.rs (11 tests, 6 of them pure logic on `permits`);
 signon/src/labac.rs with labac_test.rs (27 tests, named in a way that reads as
 a specification); etcd/agent.md §Auth, §Approvals, §"Auth - not adopted yet"
 and §Known gaps (the only account of the consumer of the key-range mapping,
-and the 5-second cache); and yt-cluster-tests/labac/ - README.md, signon.json,
+and the 5-second cache); and yt-cluster-lite/tests/labac/ - README.md, signon.json,
 40_login.sh, 60_regroup.sh - which is the only end-to-end evidence for the
 whole mapping path and the only place its outcomes are asserted literally.  R4
-handling. `yt-cluster-tests/**` and `etcd/` are public and quotable with
+handling. `yt-cluster-lite/tests/**` and `etcd/` are public and quotable with
 attribution, so the fixture's rules, people and asserted answers, and the etcd
 Auth contract, can be reproduced. `signon` and `yt-cluster/arch1_22.md` are
 internal. signon's identifiers are nevertheless safe to name: the crate is

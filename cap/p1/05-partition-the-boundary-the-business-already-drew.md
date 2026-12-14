@@ -407,7 +407,7 @@ needs a lab. `ex/README.md` defines the classes.
 - *Where Rows Live*, Part 02 - the public account of the same material.
 - PostgreSQL documentation, *Table Partitioning* - declarative partitioning,
   pruning and constraint exclusion, for the distinction drawn above.
-- `yt-cluster-tests/` topology material - the zone and tier cases that make
+- `yt-cluster-lite/tests/` topology material - the zone and tier cases that make
   that claim **tested** rather than **asserted**.
 
 <!-- nav -->

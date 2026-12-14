@@ -525,7 +525,7 @@ read by Qpid JMS 2.7. No log of these runs was read for this book:
 SDKs are named as readers of these shapes and have not been run.
 
 **In the cluster: one script, by hand.** `topology/36b_skv_bridge.sh` in
-`yt-cluster-tests` sends one node's queue to a Mosquitto broker that
+`yt-cluster-lite/tests` sends one node's queue to a Mosquitto broker that
 requires a login, its password a secret of the store. Its eight assertions
 cover the store and the broker set up, the bridge running on that node only
 with the password masked in its status, a message reaching a subscriber,
@@ -557,7 +557,7 @@ when nothing drains it.
 **Ordering costs throughput, and nobody has priced it.** One message at a
 time, one target URL, no batching, and no number for any of it: no
 throughput, no per-message latency, no comparison between the four targets.
-`yt-cluster-tests` publishes no bridge figure, so every sentence about cost
+`yt-cluster-lite/tests` publishes no bridge figure, so every sentence about cost
 in this chapter is qualitative.
 
 **Five wires is four and a peer.** There is no single prefix fanned out to
@@ -608,7 +608,7 @@ commit `9cffb8e`, published on crates.io with the `bridge` feature):
   `bridge_listener.rs`, `bridge_listener_outcomes.rs`, `bridge_mqtt.rs` and
   the `bridge::` unit tests passed; `bridge_live.rs` ignored.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `release-notes/1.20.8.md` - the bridge in `ytserv-all`, its settings, the

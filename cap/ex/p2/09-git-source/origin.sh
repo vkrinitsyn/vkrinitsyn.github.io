@@ -1,7 +1,7 @@
 #!/bin/sh
 # 09-git-source step 1 - the repository every node will clone.
 #
-# The shape is W13's, from yt-cluster-tests/topology/38_sge_worker.sh: a default
+# The shape is W13's, from yt-cluster-lite/tests/topology/38_sge_worker.sh: a default
 # branch holding no script at all, and the scripts on a branch called `rel`
 # which is not the default. That is deliberate. A node that cloned shallowly
 # would hold the remote's HEAD alone and would not have `rel` in it until it

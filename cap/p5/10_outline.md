@@ -148,7 +148,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
 
 13. **Where the argument fails**
     The real concessions: nothing here is covered by the public test estate -
-    the checks are yui's own unit tests and `yt-cluster-tests` has none for
+    the checks are yui's own unit tests and `yt-cluster-lite/tests` has none for
     the UI, so no claim in this chapter carries a tested tag; this is
     DPoP-shaped rather than RFC 9449 conformance, with no `cnf.jkt` binding,
     no `ath` (there is no bearer token to hash), no server nonce and no `DPoP`
@@ -157,7 +157,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     instance forgets what it has seen; and the thing proof of possession
     cannot do is protect the operator from the service they signed in to,
     because the enforcement point can always act as the person. Source: the
-    code cited above, the absence of UI checks in `yt-cluster-tests/`,
+    code cited above, the absence of UI checks in `yt-cluster-lite/tests/`,
     `yt-cluster/secrets.md` (the merged review's note that DPoP does not guard
     the person from the enforcement point).
 
@@ -177,7 +177,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   server-side verification, none for the added bytes per request. A chapter in
   this book's style wants one number here and there is none; it would have to
   be measured or declared absent.
-- No public test coverage. `yt-cluster-tests` contains no UI, auth or DPoP
+- No public test coverage. `yt-cluster-lite/tests` contains no UI, auth or DPoP
   check at all (grep over its markdown: none). The only evidence is yui's
   in-repo unit tests, so under R2 nothing in this chapter can be tagged
   tested, only shipped plus unit-tested.
@@ -261,7 +261,7 @@ Tests; `ytproxy/README.md` §security and §Subjects; `yt-cluster/arch1_22.md`
 (labac JWT, security modes) and `yt-cluster/ytctl/workflow.md` §W8;
 `yt-cluster/secrets.md` (the two DPoP mentions only);
 `vkrinitsyn.github.io/yt/pillars.md` (23, 24, 25). Checked for absence: `grep
--i dpop` over `signon` markdown and `src` - none; over `yt-cluster-tests`
+-i dpop` over `signon` markdown and `src` - none; over `yt-cluster-lite/tests`
 markdown - none, so the public test estate covers nothing in this chapter. Two
 R4 judgements the author should settle before this chapter is written. First,
 `secrets.md` §Findings and the G-table are "mechanisms only": the chapter's

@@ -419,7 +419,7 @@ defines the classes.
 
 ## Sources
 
-- `yt-cluster-tests/cluster-test3.md` - the 80/20 mix at one client, the
+- `yt-cluster-lite/tests/cluster-test3.md` - the 80/20 mix at one client, the
   write-only comparison, the per-stage breakdown, the time-mix arithmetic and
   the note on how far these figures may be from the pre-fix measurements.
 - `yt-cluster/ytserv/serializable.md` - the stated goal in its three parts,

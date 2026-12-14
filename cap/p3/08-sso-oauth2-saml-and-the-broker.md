@@ -654,7 +654,7 @@ libraries' tests, described with no output, because no run of them was read.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial): its README (the sign-in scripted with the password
   grant, the host checking the `id_token` against the provider's keys, issuer
   and audience), its sign-in script (the three refusals), and its host

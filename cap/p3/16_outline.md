@@ -146,7 +146,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     gaps); no number exists anywhere for a gated put, a vote's leader round
     trip or a waiting message's cost, so under the book's numbers rule this
     chapter carries none; the designed end-to-end suite does not exist in
-    yt-cluster-tests (no `nocode/` directory, checked 2026-11-30), so every
+    yt-cluster-lite/tests (no `nocode/` directory, checked 2026-11-30), so every
     claim past etcd's own tests is read from code and docs; a veto carries no
     reason, only `comment` takes text (etcd/approval.md); and whether a
     definition's count may be raised while messages wait is undocumented - the
@@ -171,7 +171,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
   kind of section Part 1 chapters lean on.
 - No cluster-level evidence. The designed `nocode/` end-to-end suite (a
   two-step approval process, two of three approving, a veto, an override,
-  self-approval refused) does not exist in yt-cluster-tests - verified
+  self-approval refused) does not exist in yt-cluster-lite/tests - verified
   2026-11-30 - so outside etcd's own 12 named tests everything is derived from
   source and docs.
 - No reviewer-facing surface. ytcluster_ui's README names no flow, inbox or
@@ -245,7 +245,7 @@ SQLPage) belong to Part 5 ch. 07 and 08, and BPMN modelling to Part 5 ch. 11 -
 so this chapter publishes the gate's contract and forwards the drawing. The
 queue contract it inherits is already published in Part 4 ch. 07 from
 etcd/queue.md and is cited, not restated.  Not found, and said so rather than
-invented: no `nocode/` suite in yt-cluster-tests (the directory listing has
+invented: no `nocode/` suite in yt-cluster-lite/tests (the directory listing has
 labac, migrate, llm, security, jepsen and others, no nocode); no approval or
 resume template in signon/notify-templates.toml, only the generic `{link_url}`
 per channel; no BPMN file located - a recursive search of the UI repository

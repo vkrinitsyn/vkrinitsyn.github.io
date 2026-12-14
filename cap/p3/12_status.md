@@ -19,7 +19,7 @@ in the job: `tests/labac_rls.rs` 9 passed in each of its three jobs); `sge`'s
 job: `tests::migration_options_security` and
 `tests::a_schema_files_security_is_deployed` passed). The rows citing
 `tests/labac_rls.rs` and `sge/src/lib.rs` rest on the last two. No run of
-`yt-cluster-tests/labac/` is recorded anywhere (as `19_status.md`), so no row
+`yt-cluster-lite/tests/labac/` is recorded anywhere (as `19_status.md`), so no row
 resting on the fixture alone is **tested**.
 
 | Claim | Status |
@@ -36,7 +36,7 @@ resting on the fixture alone is **tested**.
 | Through sge a table declared above its entity takes the entity's alias | **tested** - `sge/src/lib.rs` `a_schema_files_security_is_deployed` |
 | `schemaPath` as a map: `dml` the attribute path, every other name a level; the list the short form of `dml` alone; `dml` may be left out, then no `alias` or `softDelete` | **tested** - `schema_guard/README.md` §Row access; `schema_guard/release-notes/2.5.0.md` §New; `schema_guard/src/labac_test.rs` `levels_are_read_and_checked` |
 | A level's path is the row's own column or hops to one | **shipped** - `schema_guard/README.md` §Row access |
-| The fixture's four shapes (projects, docs, tasks, notices) | **shipped** - read from the committed `yt-cluster-tests/labac/schema.yaml`; `yt-cluster-tests/labac/README.md` §What the checks show (the fixture has no recorded run) |
+| The fixture's four shapes (projects, docs, tasks, notices) | **shipped** - read from the committed `yt-cluster-lite/tests/labac/schema.yaml`; `yt-cluster-lite/tests/labac/README.md` §What the checks show (the fixture has no recorded run) |
 | A level's name is letters, digits, underscores; every step a plain name | **tested** - `schema_guard/src/labac_test.rs` `levels_are_read_and_checked` ("a level's name is letters", "plain names") |
 | Level ANDed with dml; every declared level applies (no review level, no document); level 0 reaches nothing; NULL counts as 0; a row whose level path reaches no row is reached by nobody, the every-department reader included | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level`; `schema_guard/README.md` §Row access |
 | INSERT above the writer's level or into another department refused; UPDATE may not raise above, nor lower a row above, the writer's level | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level` |
@@ -47,13 +47,13 @@ resting on the fixture alone is **tested**.
 | Member at 2 sees the task of a project at 2, not at 3; no level, no task | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level` |
 | The every-resource choice sits inside the path's existence check | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level` (comment on the hidden parent) |
 | PostgreSQL applies a table's policies to a policy reading it | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level` (tasks), `ci` run `46926610278`; `schema_guard/README.md` §Row access |
-| The rewrite reproduces it; end to end in both modes | **asserted** - `yt-cluster-tests/labac/README.md` §What the checks show, with no recorded run; the rewrite's own tests are chapter 11's |
+| The rewrite reproduces it; end to end in both modes | **asserted** - `yt-cluster-lite/tests/labac/README.md` §What the checks show, with no recorded run; the rewrite's own tests are chapter 11's |
 | Leaving a level off a child does not make its rows more visible than the parent's | **derived** - from the hidden-parent rule |
 | No table key for the mode; three modes per deploy: off default, rewrite registers with no policy and takes earlier policies off, RLS enables and forces with a policy per action | **tested** - `schema_guard/README.md` §Row access ("The deploy's mode"); `schema_guard/tests/labac_rls.rs` `the_deploys_options_decide`; `schema_guard/src/labac_test.rs` `the_deploys_mode_over_the_declaration` |
 | A mode read from text: two words, any case; anything else off | **tested** - `schema_guard/src/labac_test.rs` `the_deploys_mode_over_the_declaration` |
 | sge takes the mode from its migration options `security=lsr`/`security=rls`, any case; not said or `off` deploys nothing; a non-mode word is off | **tested** - `sge/src/lib.rs` `migration_options_security`, `a_schema_files_security_is_deployed`, `deps` run `20261204-050027` and `e2e` run `47284153669` |
 | On a YT cluster the options are one row of `yt_config`; a non-mode word is said in the log | **shipped** - `sge/README.md` §YT Cluster; `sge/release-notes/2.5.0.md` §New (the test hands the word back for the log; the log line itself is not asserted) |
-| One file deployed twice: 4 registered with 0 policies under the rewrite; 4 registered with RLS forced on each under RLS | **asserted** - `yt-cluster-tests/labac/30_setup.sh` (the two `check` lines after the deploys), with no recorded run |
+| One file deployed twice: 4 registered with 0 policies under the rewrite; 4 registered with RLS forced on each under RLS | **asserted** - `yt-cluster-lite/tests/labac/30_setup.sh` (the two `check` lines after the deploys), with no recorded run |
 | A table's `data` rows go in with FORCE lifted wherever RLS is forced, also when this deploy takes it off, which it does after the rows | **tested** - `schema_guard/README.md` §Row access; `schema_guard/tests/labac_rls.rs` `data_rows_when_rls_is_taken_off` |
 | sge's test: deployed in the file's transaction and table by table; lsr registers only; off/non-word nothing | **tested** - `sge/src/lib.rs` `a_schema_files_security_is_deployed` |
 | Under RLS the database tests a path; under the rewrite nothing in the database does | **shipped** - `schema_guard/README.md` §Row access (`Lsr(traversal)`, `Rls` bullets) |
@@ -72,8 +72,8 @@ resting on the fixture alone is **tested**.
 | Policies made again only when the declaration changed | **tested** - `schema_guard/tests/labac_rls.rs` `rows_by_the_users_level` ("the same policies, not new ones") |
 | The loader reads declarations from the registry; written as read (list for dml alone, map with levels); the mode never written; a snapshot writes declarations back | **tested** - `schema_guard/src/labac_test.rs` `a_declaration_is_written_as_it_is_read`; `schema_guard/release-notes/2.5.0.md` §New; `sge/release-notes/2.5.0.md` |
 | A database an earlier Schema Guard deployed is read as it is | **tested** - `schema_guard/README.md` §Row access; `schema_guard/tests/labac_rls.rs` `a_registry_of_an_older_version` |
-| ytserv keeps the schema map in etcd with each table's structure, PK, grants and `security`; ytproxy reads covered tables and join keys from it | **shipped** - `yt-cluster-tests/labac/README.md` §Notes; `ytproxy/release-notes/0.2.0.md` (schema map, per `11_status.md`) |
-| The fixture puts the map itself and asserts docs' `schemaPath` is the map of named paths | **asserted** - `yt-cluster-tests/labac/30_setup.sh` ("docs in the map" check), with no recorded run; `README.md` §Notes |
+| ytserv keeps the schema map in etcd with each table's structure, PK, grants and `security`; ytproxy reads covered tables and join keys from it | **shipped** - `yt-cluster-lite/tests/labac/README.md` §Notes; `ytproxy/release-notes/0.2.0.md` (schema map, per `11_status.md`) |
+| The fixture puts the map itself and asserts docs' `schemaPath` is the map of named paths | **asserted** - `yt-cluster-lite/tests/labac/30_setup.sh` ("docs in the map" check), with no recorded run; `README.md` §Notes |
 | One statement of where values are, with no second copy maintained by hand | **derived** - from the registry, the loader and the schema map |
 | Templates: `template: true` never created; `template: [name]` carries columns, triggers, grants | **shipped** - `sge/README.md` §Schema files |
 | A template's declaration is each child's own; a step naming the template's table names the child's; children count as one definition; a path to a template said as that | **tested** - `schema_guard/README.md` §Row access; `schema_guard/src/labac_test.rs` `a_templates_children_are_one_definition`, `a_templates_path_naming_its_table`, `levels_are_read_and_checked` (a template's level) |
@@ -89,7 +89,7 @@ resting on the fixture alone is **tested**.
 | No check compares declared level names with signon's; a name nobody holds is level 0 for all, the table shows no row | **derived** - `schema_guard/README.md` §Row access ("A user with no level of a name (0) reaches no row"); absence of a check in the sources |
 | PostgreSQL only: sge's SQLite and MySQL builds carry none of the mode's helpers; the cross-vendor mapping doc does not list `security` | **shipped** - `sge/release-notes/2.5.1.md` §Fixed; `schema_guard/yaml.md` §Its source |
 | A declaration rolls with its file; during a roll nodes differ; the backward-compatibility rule applies | **derived** - `sge/README.md` §YT Cluster (the warning); Part 2 chapters 11, 13 |
-| Two test estates: the fixture deploys with its own host program on schema_guard_tokio 2.5, not sge | **shipped** - read from the scripts' text, the fixture having no recorded run: `yt-cluster-tests/labac/30_setup.sh` (`hx deploy ... lsr|rls`); `yt-cluster-tests/labac/README.md` (host builds on schema_guard_tokio 2.5) |
+| Two test estates: the fixture deploys with its own host program on schema_guard_tokio 2.5, not sge | **shipped** - read from the scripts' text, the fixture having no recorded run: `yt-cluster-lite/tests/labac/30_setup.sh` (`hx deploy ... lsr|rls`); `yt-cluster-lite/tests/labac/README.md` (host builds on schema_guard_tokio 2.5) |
 | 219 tests, 15 on a real PostgreSQL, 9 of the policies (2.5.0) | **shipped** - `schema_guard/release-notes/2.5.0.md` §Tested |
 
 Outline points changed. Section 10's heading names the registry in words, not

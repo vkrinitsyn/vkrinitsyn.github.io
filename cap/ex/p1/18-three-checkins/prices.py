@@ -15,7 +15,7 @@
 #   Run: python3 prices.py
 
 # --- session A: three leader placements, one rig, one session ---------------
-# yt-cluster-tests/cluster-test2.md appendix, via chapter 18's table.
+# yt-cluster-lite/tests/cluster-test2.md appendix, via chapter 18's table.
 # Three nodes 0.75 ms apart, commit level half, statement cache of ten at
 # 98.4%, load generated on node1 - the node that originates every write.
 

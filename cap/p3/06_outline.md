@@ -215,7 +215,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     forwarded-address rule. Signing fixtures and keys are generated on first
     run and never checked in. So the honest tag for this chapter is
     **Shipped**, not **Tested** in this book's sense: no check in
-    `yt-cluster-tests/` exercises an account path. Sources: `signon/README.md`
+    `yt-cluster-lite/tests/` exercises an account path. Sources: `signon/README.md`
     §Tests; `src/flow_tests.rs`, `src/fixture_keys.rs`.
 
 14. **Where the argument fails**
@@ -236,7 +236,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     right call and also means no chapter can print them. (7) No number in this
     chapter is measured. Sources: `src/ratelimit.rs` module documentation;
     `DESIGN.md` §4; `schema.yaml` `users`; absence of any signon figure in
-    `yt-cluster-tests/`.
+    `yt-cluster-lite/tests/`.
 
 15. **What follows**
     Hands off the three threads this chapter opened and deliberately did not
@@ -257,7 +257,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
   with no price list at all - unlike every Part 1 chapter, which had one.
 - No public test artifact. The 41-check smoke script is the site's and not in
   the repository; `src/flow_tests.rs` needs a scratch Postgres and is skipped
-  without one; nothing in `yt-cluster-tests/` covers an account path. The
+  without one; nothing in `yt-cluster-lite/tests/` covers an account path. The
   chapter can say **Shipped** and must not say **Tested**.
 - Nothing says how signon's tables behave inside a YT cluster: no commit level
   is documented for `users` or `sessions`, nothing states what a partition

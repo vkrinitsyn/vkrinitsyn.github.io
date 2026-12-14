@@ -1,6 +1,6 @@
 -- One node's schema for ec_orders, as one digest and as text.
 --
--- Lifted from yt-cluster-tests/topology/32_schema_change.sh, whose SCHEMA_SQL
+-- Lifted from yt-cluster-lite/tests/topology/32_schema_change.sh, whose SCHEMA_SQL
 -- this is with its table name changed. "The same schema" here is what an
 -- application and `to_jsonb(t.*)` see: every column with its type,
 -- nullability, default and position, the constraints, and the indexes with

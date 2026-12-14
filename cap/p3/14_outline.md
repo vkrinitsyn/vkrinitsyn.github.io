@@ -186,8 +186,8 @@ chapter needs.
     where an rls one is an ERROR, 42501 either way. Built but not published
     and not in any end-to-end check: column encryption - ytproxy 0.3.0,
     feature colenc, roughly 31 unit tests across its nine modules, nothing in
-    yt-cluster-tests/labac mentioning it. Design only: deterministic equality
-    (AES-SIV). Sources: yt-cluster-tests/labac/README.md;
+    yt-cluster-lite/tests/labac mentioning it. Design only: deterministic equality
+    (AES-SIV). Sources: yt-cluster-lite/tests/labac/README.md;
     ytproxy/release-notes/0.3.0.md; ytproxy/src/colenc/*_test.rs;
     yt-cluster/secrets.md §Implementation plan.
 
@@ -222,10 +222,10 @@ chapter needs.
 
 - No number anywhere. No source read gives the cost of the parse-and-plan
   pass, of a seal or of an open - per statement, per row or per column - and
-  no benchmark in yt-cluster-tests measures ytproxy at all. Under R3 the
+  no benchmark in yt-cluster-lite/tests measures ytproxy at all. Under R3 the
   chapter cannot say the filter is cheap or expensive, which is the first
   question a working engineer asks of a proxy that parses every statement.
-- No end-to-end check for the output path. yt-cluster-tests/labac exercises
+- No end-to-end check for the output path. yt-cluster-lite/tests/labac exercises
   lsr and rls row filtering only; no script seals a column and reads it back,
   so every colenc claim in this chapter rests on module-level unit tests and
   on the implementation note in secrets.md.
@@ -307,14 +307,14 @@ with P7 as-built, Reviews of P3b/P4/P5/P7 (G1-G34), the nightly of 2026-11-27
 (N1-N7), Dependencies this work added; yt-cluster/arch1_22.md §6 Security
 modes, persons and the schema map (the 2026-11-21 and 2026-11-22 review items
 are the best record of the input filter's defects);
-yt-cluster-tests/labac/README.md (the public end-to-end environment - and the
+yt-cluster-lite/tests/labac/README.md (the public end-to-end environment - and the
 confirmation, by a search of the whole directory, that it says nothing about
 colenc). Licensing under R4: yt-cluster/secrets.md and arch1_22.md are
 internal, so the chapter uses mechanisms and public identifiers only and
 reproduces no decision log, owner attribution or dated deliberation;
 secrets.md §Findings is mechanisms-only, and the two items still open there
 (G23, K rows have no integrity, and W1, the app key's derivation) must not be
-published as weaknesses - the chapter touches neither. yt-cluster-tests is
+published as weaknesses - the chapter touches neither. yt-cluster-lite/tests is
 PolyForm Noncommercial and public, so the labac environment can be quoted and
 cited. ytproxy declares MIT in its LICENSE and Cargo.toml and secrets.md
 §Dependencies states "ytproxy is open source: it takes nothing of the

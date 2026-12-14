@@ -1295,7 +1295,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   point. The whole commit on the row - tested,
   `a_row_names_a_whole_commit_of_git` in the nightly. The timing of the move
   and both verdicts - tested, W13, W13b and W13c in
-  `yt-cluster-tests/topology/38_sge_worker.sh`, which waits for the origin's
+  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, which waits for the origin's
   `yt:done`, commits, re-ships the repository to every node, and only then
   waits for the rest. A node finding a commit on a non-default branch - tested,
   `a_commit_of_another_branch_is_found`.
@@ -1556,7 +1556,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   one plan), W24b and W24c (every node's text distinct, one group of all
   nodes), W24d (a node whose database makes the script do otherwise is named)
   and W20 (a table on one node alone) in
-  yt-cluster-tests/topology/38_sge_worker.sh (tested). The include line that
+  yt-cluster-lite/tests/topology/38_sge_worker.sh (tested). The include line that
   broke the first definition is sge/src/dbm_log.rs `dry_write` (shipped and
   tested). No body of a cluster check is recorded in any source, so the texts
   in the drawing must be schematic (asserted, as an absence).
@@ -1680,7 +1680,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
 - **rests on:** The rule, the refusal texts (party short, no response from any
   nodes), the asymmetry and the DEFAULT filling are shipped, sge_worker.md
   section 6, decided 2026-10-12 strict, restated in
-  yt-cluster-tests/release-notes/1.18.86.md Changed. That a failed write leaves
+  yt-cluster-lite/tests/release-notes/1.18.86.md Changed. That a failed write leaves
   nothing behind and nothing fails once every node has the change is tested by
   topology/32_schema_change.sh, which is held out of the automated group run
   (owner's call, 2026-10-12) and run by hand. The step chart and the one-half
@@ -2072,7 +2072,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   call sites in ytserv/src/state/sge_worker.rs, and ytserv/locales/en.yml line
   320 for the rolling string. The two operator arrows are shipped, section 8,
   and tested - W4d, W16c and W15b of
-  yt-cluster-tests/topology/38_sge_worker.sh. The `checking` value is an
+  yt-cluster-lite/tests/topology/38_sge_worker.sh. The `checking` value is an
   addition to the chapter's four, read off the source and flagged as such in
   ex/p2/14-node-answers/README.md. MSG_HALTED's own source comment gives the
   reason it has no target.
@@ -2306,7 +2306,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   carrying `and code = $2` and `for update skip locked`
   (rppd/rppd/src/rd_test.rs); shipped: RPPD-E149 (rppd/locales/en.yml,
   py.test_code); tested: T1 to T5 of
-  yt-cluster-tests/topology/92e_rppd_test.sh, run in the nightly's PY_SCRIPTS
+  yt-cluster-lite/tests/topology/92e_rppd_test.sh, run in the nightly's PY_SCRIPTS
   group - and its header for the two pickup timings. The join to leave honest:
   no test asserts a stamp after a failing test, and nothing fails a test on a
   schema mismatch.

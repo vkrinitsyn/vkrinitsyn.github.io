@@ -2,7 +2,7 @@
 -- registered for reconciliation with repair on, because a gate asserted
 -- against a table reconciliation was never going to touch proves nothing.
 --
--- Lifted from yt-cluster-tests/topology/86_schema_block.sh, which creates
+-- Lifted from yt-cluster-lite/tests/topology/86_schema_block.sh, which creates
 -- exactly this pair and registers both with `recon=repair; recon_rows=1`.
 -- Run on every node.
 
@@ -18,7 +18,7 @@ create table sb_ok (id bigint primary key, v text);
 --
 --   CFG=$(ytctl --encode-table-cfg 'recon=repair; recon_rows=1' | tail -1)
 --
--- yt-cluster-tests/it_init.sql is the reference for the rows a fresh node
+-- yt-cluster-lite/tests/it_init.sql is the reference for the rows a fresh node
 -- needs before any of this.
 
 -- The seed. A table with no rows also reports "nothing to compare", and the

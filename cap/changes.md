@@ -22,6 +22,17 @@ contents as coming.
 |---|---|---|
 | en | 1, 2, 3, 4, 5 | |
 
+## 2026-12-14
+
+- en: Part 1, 25 chapters
+- en: Part 2, 9 chapters
+- en: Part 3, 19 chapters
+- en: Part 4, 20 chapters
+- ru: Part 1, 25 chapters
+- ru: Part 2, 9 chapters
+- ru: Part 3, 19 chapters
+- ru: Part 4, 20 chapters
+
 ## 2026-12-09
 
 - en 3.09 LABAC defined

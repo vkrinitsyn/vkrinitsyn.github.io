@@ -359,7 +359,7 @@ export CFG_HALF=... CFG_HALF_LEASE=...
 
 The three placements with their transaction totals, throughputs and check-in
 costs, the +43% and +29%, and the 18%-to-26% share are chapter 18's §Three
-prices for one check-in, from `yt-cluster-tests/cluster-test2.md`'s appendix.
+prices for one check-in, from `yt-cluster-lite/tests/cluster-test2.md`'s appendix.
 The 18.257 ms at `half`, the four remote round trips and their 13.6 ms, and
 the 2.577 ms at `nodes=0` are the same chapter's second session, from
 `cluster-test3.md`. The stage table's check-in column - 0.12, 0.27 and 2.50 ms

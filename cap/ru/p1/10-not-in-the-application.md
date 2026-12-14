@@ -357,8 +357,8 @@ Outbox - единственный в списке, кто действитель
 - `yt-cluster/arch1_22.md` - кластерные блокировки и последовательности из SQL
   как форма «объявлено один раз рядом с данными», а не согласовано в
   приложении. Приводится на уровне механизма.
-- `yt-cluster-tests/cluster-test3.md` - цены, приведённые из главы 08.
-- `yt-cluster-tests/jepsen/findings.md` - правило блокировки для строки, копии
+- `yt-cluster-lite/tests/cluster-test3.md` - цены, приведённые из главы 08.
+- `yt-cluster-lite/tests/jepsen/findings.md` - правило блокировки для строки, копии
   которой расходятся, и её SQLSTATE. Опубликовано проектом.
 - Документация PostgreSQL, *Two-Phase Transactions* - `PREPARE TRANSACTION` и
   его гарантии, для контраста с двойной записью.

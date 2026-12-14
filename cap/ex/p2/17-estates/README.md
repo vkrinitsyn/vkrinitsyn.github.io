@@ -6,7 +6,7 @@ itself, every row of `gates.csv` cited to the file and the line it was read
 from, plus one excerpt of a log the repository already holds. The excerpt is a
 **citation of a committed file**, not a transcript of anything run here, and its
 header says which file and which lines it is.
-**Requires:** `gates.sh` needs `sh`, `grep`, checkouts of `yt-cluster-tests` and
+**Requires:** `gates.sh` needs `sh`, `grep`, checkouts of `yt-cluster-lite/tests` and
 `sge` side by side, and nothing else - no database, no container runtime, no
 cluster, no network. It reads text and starts nothing. Set `GIT_ROOT` to the
 directory holding both checkouts.
@@ -114,7 +114,7 @@ which is exactly what a derived table is for.
 ## How to run it
 
 ```sh
-export GIT_ROOT=/path/to/the/checkouts      # holding yt-cluster-tests and sge
+export GIT_ROOT=/path/to/the/checkouts      # holding yt-cluster-lite/tests and sge
 sh gates.sh
 ```
 
@@ -142,21 +142,21 @@ the presence of an unknown one.
 
 ## Source
 
-`yt-cluster-tests/nightly/nightly.sh` - line 164 `TOPOLOGY_PARTS`, line 165
+`yt-cluster-lite/tests/nightly/nightly.sh` - line 164 `TOPOLOGY_PARTS`, line 165
 `JEPSEN_PARTS`, line 229 `ALL_SUITES`, line 232 `SHORT_SUITES`, line 240
 `COV_EXEMPT` with the comment above it, lines 646 to 664 `s_deps`, lines 673 to
 692 `s_topology` and `s_topology_py`, lines 704 and 739 `s_lxc` and `s_migrate`,
 and lines 53 to 60 for the publish condition.
-`yt-cluster-tests/topology/run_a.sh` - line 35 `PY_SCRIPTS`, lines 47 to 53
+`yt-cluster-lite/tests/topology/run_a.sh` - line 35 `PY_SCRIPTS`, lines 47 to 53
 `TOPOLOGY_PARTS` and `PART_1` to `PART_4`, lines 12 to 24 for the seven-node
 fixture and the TCP-attached spare.
-`yt-cluster-tests/nightly/results.yaml` - the `20261130-040041` and
+`yt-cluster-lite/tests/nightly/results.yaml` - the `20261130-040041` and
 `20261201-040103` entries. The log
-`yt-cluster-tests/nightly/logs/20261201-040103/deps.log` lines 918 and 1209 to
+`yt-cluster-lite/tests/nightly/logs/20261201-040103/deps.log` lines 918 and 1209 to
 1267, from which `deps-20261201-sge.txt` is excerpted.
-`yt-cluster-tests/nightly/coverage.md` lines 5, 8, 9 and 18 for the measurement
-and what it leaves out. `yt-cluster-tests/migrate/README.md` and
-`yt-cluster-tests/lxc/README.md` for what the two package suites do.
+`yt-cluster-lite/tests/nightly/coverage.md` lines 5, 8, 9 and 18 for the measurement
+and what it leaves out. `yt-cluster-lite/tests/migrate/README.md` and
+`yt-cluster-lite/tests/lxc/README.md` for what the two package suites do.
 `sge/.github/workflows/` - all seven files; `coverage.yml` lines 3 to 8 and 30,
 `e2e.yml` lines 1 to 18 and 46 to 58. `sge/e2e/run.sh` lines 1 to 20 for what it
 asserts and lines 63 to 70 for the examples. `sge/test-all.sh` and `sge/test.sh`

@@ -6,7 +6,7 @@ are theirs, read out of `sge/src/dbm_zip.rs`, `sge/src/dbm_git.rs` and
 `yt-cluster/ytserv/src/state/sge_worker_test.rs`. The sge half runs in that
 repository's own public workflow on every push, `cargo test` under
 `sge/.github/workflows/coverage.yml`; the cluster half runs in the nightly,
-`yt-cluster-tests/nightly/nightly.sh` stage `s_unit`, which is `cargo test
+`yt-cluster-lite/tests/nightly/nightly.sh` stage `s_unit`, which is `cargo test
 --workspace` in `yt-cluster`. `run.sh` is the same four runs from outside the
 test suite, against a real database, and it **was not run**: no output of it
 is shown anywhere below.
@@ -82,7 +82,7 @@ version of the same point. W11's roll is configured
 it rolls from the archive. `example.invalid` is reserved and resolves nowhere
 (RFC 2606, **external**), so a run that consulted git at all would hang rather
 than fail: the roll finishing is the evidence that git was never reached.
-**Tested**, `yt-cluster-tests/topology/38_sge_worker.sh` line 463.
+**Tested**, `yt-cluster-lite/tests/topology/38_sge_worker.sh` line 463.
 
 **What the row records, and what it must not.** The three successful runs
 differ in one column and must agree in another:
@@ -211,13 +211,13 @@ precedence, quoted above; `sge_zip_ready` for `source_git` being emptied on a
 zip roll; `sge_note_archive` for the roll row's hex checksum and byte size -
 all **shipped**. `yt-cluster/ytserv/src/state/sge_worker_test.rs`
 `a_rolls_source_is_zip_then_git_then_a_folder` - **tested**, in the nightly
-(`yt-cluster-tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
+(`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
 `yt-cluster`), not in a per-push workflow. `yt-cluster/sge_worker.md`
 section 3 for the precedence in prose - "One source, first found wins" - and
 for the sentence that this directory is the test of: a zip beside git is the
 zip because the worker leaves git out.
 
-`yt-cluster-tests/topology/38_sge_worker.sh` line 463 for the roll configured
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` line 463 for the roll configured
 with an archive beside an unreachable URL, and W11 for its outcome -
 **tested**, on the six-node fixture `env.sh` defines, PolyForm Noncommercial
 and public. RFC 2606 for `example.invalid` resolving nowhere - **external**.

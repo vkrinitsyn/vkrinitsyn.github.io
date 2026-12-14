@@ -140,7 +140,7 @@ a cadence message `pp` is the cadence row's id, not the function's:
 {"pp": 3, "queue": "/q/orders", "fn_id": 7, "state": "ok", "was": "deadline", "down_sec": 960, "last_seen": "..."}
 ```
 
-`yt-cluster-tests/topology/92c_rppd_cadence.sh` drives the walk from outside,
+`yt-cluster-lite/tests/topology/92c_rppd_cadence.sh` drives the walk from outside,
 putting messages with a third-party etcd client and recording what reaches the
 watch and deadline queues. In the nightly run `20261204-175924`, with
 `* * * * *` and a message every 40 s, the row stayed `ok` for three minutes.
@@ -230,7 +230,7 @@ On a restart the node reads its rows of `rppd_function_state` back: a breaker
 that was open stays open until its back-off ends, and one that was half-open,
 whose probe died with the process, probes again at once. **Shipped**.
 
-`yt-cluster-tests/topology/92b_rppd_breaker.sh` runs it on the seven-node
+`yt-cluster-lite/tests/topology/92b_rppd_breaker.sh` runs it on the seven-node
 fixture with `breaker_fails = 3` and `breaker_open_sec = 20`, against a function
 that raises while a flag table says its downstream is down. Four messages opened
 the breaker: an `open` notice reached the notify queue a second later, carrying
@@ -351,7 +351,7 @@ a Python context, and when the node has none to give, the call returns its slot
 and goes back to its queue. `max_parallel` lowers the ceiling for one function;
 it never raises the node's.
 
-`yt-cluster-tests/topology/92d_rppd_shaper.sh` checks the fixed limits. With
+`yt-cluster-lite/tests/topology/92d_rppd_shaper.sh` checks the fixed limits. With
 `max_parallel = 2` and calls of one second, eight messages all ran and never
 more than two at once on a node. With `rate_per_sec = 2`, ten messages all ran
 and consecutive starts on a node were at least 500 ms apart. While that function
@@ -562,7 +562,7 @@ Public, quotable with attribution (the `rppd` repository, version 0.2.23, commit
   `rppd/e2e/run.sh`, which exercises none of the three.
 - crates.io lists `rppd` 0.2.23.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/92b_rppd_breaker.sh` - the header and B1-B5, including what it
   leaves out; nightly run `20261204-175924`, suite `topology-py`, 22 passed, 0

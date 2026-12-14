@@ -441,11 +441,11 @@ cannot observe.
 
 ## Sources
 
-- `yt-cluster-tests/cluster-test2.md` §Appendix - the three leader placements
+- `yt-cluster-lite/tests/cluster-test2.md` §Appendix - the three leader placements
   with their check-in costs and throughputs, the tri-state consistency level,
   the handover command and its force flag, the split-brain defect and its fix,
   and the twelve-second settling.
-- `yt-cluster-tests/cluster-test3.md` - the local-leader run at the same commit
+- `yt-cluster-lite/tests/cluster-test3.md` - the local-leader run at the same commit
   level, the four remote round trips and their share of the total, and the
   `nodes=0` comparison.
 - `yt-cluster/pre-checkin.md` - the heuristic's conditions and thresholds, what

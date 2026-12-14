@@ -38,7 +38,7 @@ The repository solves it with a per-node stream: each node owns a disjoint slice
 of the branch, teller and account ranges, so the only cross-node work is
 replication. That file is lifted here unchanged, with its own header intact:
 
-- `stream.sql` - from `yt-cluster-tests/bench/stream.sql`. **Verified** in the
+- `stream.sql` - from `yt-cluster-lite/tests/bench/stream.sql`. **Verified** in the
   sense that matters: it is the repository's own benchmark input, not written for
   this book.
 - `hot.sql` - written for the book, the contended twin: every node writes the
@@ -71,9 +71,9 @@ does not verify the level it measured is a matrix that cannot be trusted.
 
 ## Source
 
-`stream.sql` is `yt-cluster-tests/bench/stream.sql`, unchanged. The matrix
+`stream.sql` is `yt-cluster-lite/tests/bench/stream.sql`, unchanged. The matrix
 procedure - wipe to an equal starting state, restart, wait for a leader, verify
 convergence, then measure - follows the repository's own configuration matrix
-script, `yt-cluster-tests/cluster-test3-matrix.sh`, reduced to what this example
+script, `yt-cluster-lite/tests/cluster-test3-matrix.sh`, reduced to what this example
 needs and rewritten so that it needs no lab-specific access. The measured curves
 it is compared against are chapter 02's, with their conditions stated there.

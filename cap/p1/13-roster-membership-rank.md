@@ -374,7 +374,7 @@ with their output in their `README.md`. `ex/README.md` defines the classes.
 - `yt-cluster/az.md` - the audit of what reads `min_cluster_size`: the
   cold-start election, a refused pause, a zone split, single-node mode, and
   not the write path.
-- `yt-cluster-tests/jepsen/` summary of findings - 46, 11, 24 and 8 with their
+- `yt-cluster-lite/tests/jepsen/` summary of findings - 46, 11, 24 and 8 with their
   severities and fixes. Public, and fixed before publication.
 - `yt-cluster/rmc/` - the membership-change notes behind the designed party
   count, cited only for the fact that it is specified and unwritten.

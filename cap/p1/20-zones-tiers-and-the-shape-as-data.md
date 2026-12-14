@@ -358,7 +358,7 @@ wire format, where a standard-library convenience is a genuine bug, and where
 - `yt-cluster/topo-jobs.md` §1 and the owner's rules - zone create and delete
   as jobs, the delete gap and its precondition, and the ruling that separate
   leadership means a neighbour cluster.
-- `yt-cluster-tests/topology/README.md` - the zone, tier and write-origin
+- `yt-cluster-lite/tests/topology/README.md` - the zone, tier and write-origin
   checks, and the fixture they run on.
 
 <!-- nav -->

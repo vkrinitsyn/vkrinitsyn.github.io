@@ -2,11 +2,11 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are cases R2 to R4 of
-`yt-cluster-tests/topology/36_skv_rppd.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/36_skv_rppd.sh`, a public script (PolyForm
 Noncommercial), read from its text. The script is **not in the nightly** - the
 suite's own index lists it as not yet run there - so no recorded run of it was
 read for this book.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host with the topology fixture up on the build that carries the Python
 server functions, and a build with the secret store.
 
@@ -38,7 +38,7 @@ reached no table, including the log a failed function would have written to.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 fixture up on the build that carries the server functions:
 
 ```sh
@@ -66,5 +66,5 @@ fixture up on the build that carries the server functions:
 
 ## Source
 
-`yt-cluster-tests/topology/36_skv_rppd.sh`, cases R1 to R4 as its header lists
+`yt-cluster-lite/tests/topology/36_skv_rppd.sh`, cases R1 to R4 as its header lists
 them; `topology/README.md` for "not in the nightly yet".

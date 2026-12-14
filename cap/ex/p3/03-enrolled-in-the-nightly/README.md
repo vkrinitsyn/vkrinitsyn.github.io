@@ -1,14 +1,14 @@
 # 03-enrolled-in-the-nightly - members of a formed cluster enroll, are approved, and hold the key
 
 **Class: Verified** - the lines quoted below are assertion S1 of
-`yt-cluster-tests/hier/15_store.sh`, a public script (PolyForm Noncommercial)
+`yt-cluster-lite/tests/hier/15_store.sh`, a public script (PolyForm Noncommercial)
 that the nightly's `hier` suite runs right after bringing its fixture up
 (`hier/run_all.sh`), with the approval loop of `topology/skv_lib.sh` that it
 calls. The output shown is the nightly's own log of the run
 `20261204-080407`, suite `hier`, build 1.21.11, trimmed where marked. Nothing
 was run on the authoring machine.
 **Requires:** to read: nothing. To run: the same as
-`ex/p3/02-app-key-per-node/` - the `yt-cluster-tests` repository, a Docker
+`ex/p3/02-app-key-per-node/` - the `yt-cluster-lite/tests` repository, a Docker
 host able to bring up the hierarchical fixture of eleven nodes in three
 clusters, and the cluster's package built for it.
 
@@ -73,7 +73,7 @@ no `approved` line because genesis wrapped for it.
 ## How to run it
 
 As `ex/p3/02-app-key-per-node/`, from `hier/` in a clone of
-`yt-cluster-tests`, with `YT_CLUSTER_DEB` naming the package to test:
+`yt-cluster-lite/tests`, with `YT_CLUSTER_DEB` naming the package to test:
 
 ```sh
 ./00_build.sh && ./run_all.sh
@@ -108,7 +108,7 @@ As `ex/p3/02-app-key-per-node/`, from `hier/` in a clone of
 
 ## Source
 
-`yt-cluster-tests/hier/15_store.sh`, case S1 as its header lists it;
+`yt-cluster-lite/tests/hier/15_store.sh`, case S1 as its header lists it;
 `topology/skv_lib.sh` for the store's setup, genesis and the approval loop;
 `hier/run_all.sh` for its place right after the fixture comes up. The log is
 the nightly's record of run `20261204-080407`, suite `hier` (111 passed, 0

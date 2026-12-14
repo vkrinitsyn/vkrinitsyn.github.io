@@ -448,7 +448,7 @@ permalink: /cap/ru/1/04-availability-is-a-service-level-not-a-letter/
 
 Материалы проекта:
 
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - измеренные задержки и
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - измеренные задержки и
   пропускные способности, база синхронной репликации с её настройками и
   находка 3.
 - `resilience.md` - каденция, предохранитель и формирователь трафика:

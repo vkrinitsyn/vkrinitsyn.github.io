@@ -162,9 +162,9 @@ chapter needs.
     signon 1.2.0 and schema_guard_tokio 2.6.0 all say "not published yet",
     while the labac end-to-end rig still builds on signon 1.1 and schema_guard
     2.5 and therefore exercises none of this. Backed by ytproxy/src/colenc/*,
-    yt-cluster-tests/topology/34d_colenc.sh,
-    yt-cluster-tests/demo/labac/{prepare.sh,director.sh,fixture.sh,schema.yaml},
-    yt-cluster-tests/labac/README.md, and the three release-notes files.
+    yt-cluster-lite/tests/topology/34d_colenc.sh,
+    yt-cluster-lite/tests/demo/labac/{prepare.sh,director.sh,fixture.sh,schema.yaml},
+    yt-cluster-lite/tests/labac/README.md, and the three release-notes files.
 
 13. **Where the argument fails**
     Real concessions: the `recovery` flag is parsed by signon and carried
@@ -181,7 +181,7 @@ chapter needs.
     source.rs (`recovery` carried, unused), yt-cluster/ytserv/skv-secrets.md
     §D12, secrets.md R15/G15 and the DPoP note in §"Review against security
     best practice", and the absence of any colenc entry in
-    yt-cluster-tests/BENCH.md.
+    yt-cluster-lite/tests/BENCH.md.
 
 14. **What follows**
     Hands off the three threads this chapter deliberately keeps short: ch 14
@@ -198,12 +198,12 @@ chapter needs.
 - No measurement of any kind. There is no latency or throughput figure for a
   sealed read or write, no cost for the apply job over a table of known size,
   no key-cache hit rate, and no cost for the cluster-wide use counter in etcd.
-  yt-cluster-tests/BENCH.md has no colenc entry. R3 therefore has nothing to
+  yt-cluster-lite/tests/BENCH.md has no colenc entry. R3 therefore has nothing to
   print, and the chapter cannot price column encryption at all - which is
   awkward for a book whose Part 1 priced every commit level.
 - No end-to-end automated check of the engine. topology/34d_colenc.sh covers
   the cluster's audit table and the leader's job approval only, and says so in
-  its own header; the labac integration rig (yt-cluster-tests/labac/) still
+  its own header; the labac integration rig (yt-cluster-lite/tests/labac/) still
   builds host/ on signon 1.1 and schema_guard_tokio 2.5, so it exercises none
   of this; demo 3 is a scripted demonstration with no assertions. The chapter
   can claim Tested for the proxy's unit-level behaviours and for the cluster's
@@ -309,9 +309,9 @@ made when undeclared, and the REVOKE-then-GRANT of column-level UPDATE each
 run. MIT.  - yt-cluster/ytserv/src/state/colenc_job.rs (372 lines) - the
 leader's side of apply/revert/rotate, with BATCH=500, FRESH=3600 and the
 compaction pass.  Evidence of exercise, with its limits:
-yt-cluster-tests/topology/34d_colenc.sh (104 lines, C1-C5) is in run_a.sh's
+yt-cluster-lite/tests/topology/34d_colenc.sh (104 lines, C1-C5) is in run_a.sh's
 PART_3 list, and its own header says ytproxy's sealing and opening are left to
-unit tests. yt-cluster-tests/demo/labac/ is a complete worked path -
+unit tests. yt-cluster-lite/tests/demo/labac/ is a complete worked path -
 fixture.sh gives people `enc/2` and `enc/3` groups, prepare.sh builds ytproxy
 `--features colenc` and enrolls it in the store with the operator approving on
 the leader, schema.yaml declares `docs.file` as the column the group `staff`

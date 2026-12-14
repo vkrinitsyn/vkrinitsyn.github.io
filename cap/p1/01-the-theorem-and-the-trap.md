@@ -667,16 +667,16 @@ Project material:
 
 - `cap.md` - *Solving CAP: How YT Cluster Navigates the Impossible Triangle*, the
   article this book grows from; §1 and §3.3 in particular.
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
   main AND yt leader*. Every number in this chapter, including the baseline, the
   80/20 mix and the `wal=half` finding.
-- `yt-cluster-tests/BENCH.md` §0a and `yt-cluster-tests/bench/tps_calc.py`,
+- `yt-cluster-lite/tests/BENCH.md` §0a and `yt-cluster-lite/tests/bench/tps_calc.py`,
   with `bench/calibration.json` - the capacity index, the fitted
   tps-per-TFLOP model with `A = 13,389 tps/TFLOP` and `c0 = 5.5` clients, the
   three single-node anchors on the Core i5-4670 at 5,327 / 8,485 / 9,751
   tps/TFLOP, and
   the rule this book follows: report the normalised figure beside the raw one.
-- `yt-cluster-tests/cluster-test1.md`, 2026-09-13 - the same measurements with
+- `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - the same measurements with
   the leader remote, and §*Why: round-trip count, not any single slow component*,
   which is the whole source of the round-trip accounting above: the isolated hop,
   its three components, the hop counts, the statement-scaling measurement and the
@@ -685,7 +685,7 @@ Project material:
 - *Where Rows Live*, ytserv 0.16 / ytpgc 0.5, six-node lab, 2026-09-20 - the 100
   live checks, 11 scenario tests, 231 unit tests and nine defects referred to
   above; Part 1's Chapters 20 to 25 draw on it throughout.
-- `yt-cluster-tests/jepsen/findings.md` - the 51 findings, reproduced in full in
+- `yt-cluster-lite/tests/jepsen/findings.md` - the 51 findings, reproduced in full in
   Appendix E.
 
 Literature:

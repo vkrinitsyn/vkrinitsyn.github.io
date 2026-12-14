@@ -34,7 +34,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    `--config-trigger`, `yt_job` sync - and that nothing after them is required
    of the operator (combined-config.md §ytctl today, §Phase 6; ytctl/README.md
    §Modes, §Batch setup). Tested in the nightly estate:
-   yt-cluster-tests/lxc/50_negative.sh L5 (missing database and stopped
+   yt-cluster-lite/tests/lxc/50_negative.sh L5 (missing database and stopped
    PostgreSQL each exit non-zero, never hang, leave no unit; a re-run on a
    configured node exits 0 and changes nothing unless `--force`) and L3 (the
    self N row carries `:7421`).
@@ -174,7 +174,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     (ytctl/src/tui/config_table.rs `edit_warning`); most of the config surface
     is unit-tested only, with the phase-7 end-to-end checks written and not
     run at the document's own date (combined-config.md §Phase 3, §Phase 7); no
-    check in yt-cluster-tests/lxc names `yt.node` or
+    check in yt-cluster-lite/tests/lxc names `yt.node` or
     `max_prepared_transactions`, so the file ytctl generates is not asserted
     anywhere; and the README's opening key concept (an RSA `.pem` per webapp)
     disagrees with its own later 32-byte key-file format and with the code.
@@ -238,7 +238,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   in ytserv/src/yt_config.rs and were never built; the only built refusals are
   the two exit-14 paths (no config table, unset GUC).
 - Any assertion in the test estate that the generated `yt.conf` is correct.
-  yt-cluster-tests/lxc has no check naming `yt.node` or
+  yt-cluster-lite/tests/lxc has no check naming `yt.node` or
   `max_prepared_transactions`; the installer negatives that are tested are L3,
   L5 and L6 (roster port, missing database, stopped PostgreSQL, repeat
   install, users databases).
@@ -271,7 +271,7 @@ ytctl/src/actions/copy_action.rs (the max_prepared_transactions of 0 note),
 ytctl/src/cli.rs (the 100 default), ytctl/src/tui/config_table.rs
 (`row_problem`, `row_scope_problem`, `edit_warning`),
 ytcluster_ui/src/main.rs, src/ytc/config.rs, src/ytc/db.rs (yui's own
-defaults, exit codes, `yt_cfg`), yt-cluster-tests/lxc/50_negative.sh (L3, L5,
+defaults, exit codes, `yt_cfg`), yt-cluster-lite/tests/lxc/50_negative.sh (L3, L5,
 L6 headers). Checked and not found: `yt_help_with_defaults` has no definition
 in the main yt-cluster tree - see gaps. R4 treatment: yt-cluster/** and the
 ytcluster_ui design docs are internal, so the sections describe shipped

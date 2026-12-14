@@ -66,7 +66,7 @@ per-chapter length.
   cluster-agnostic by design. No measurement of any kind (the first Part 3
   chapter with no price list where every Part 1 chapter had one), no public
   test artifact (the 41-check script is not in the repository, flow_tests.rs
-  skips without a scratch Postgres, nothing in yt-cluster-tests touches an
+  skips without a scratch Postgres, nothing in yt-cluster-lite/tests touches an
   account), argon2 parameters unrecorded, session lifetimes unjustified
   constants, and no statement of how its tables behave inside a YT cluster.
   Absorb 3.07 into it so one chapter carries people and machines.

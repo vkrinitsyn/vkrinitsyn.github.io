@@ -588,13 +588,13 @@ describe is an absence.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial): its README (the path, the fixture, what the
   checks show, the notes), the run-all script, the environment's settings,
   the provider, setup, sign-in, query and regroup scripts, the rules file,
   the schema and the rows, and the host program's module comment. Run by
   hand; no run recorded.
-- `yt-cluster-tests/nightly/results.yaml`: the runs of 2026-11-27, 2026-11-29
+- `yt-cluster-lite/tests/nightly/results.yaml`: the runs of 2026-11-27, 2026-11-29
   and 2026-11-30 (the gate passed, 1.21.7 to 1.21.9 published; on 2026-11-30
   `topology-3` 473 passed, 0 failed), and of 2026-12-04 05:00 and 08:04 UTC
   (`topology-1` 308, `hier` 111, `topology-3` 473, `deps` 1677, none failed).
@@ -603,12 +603,12 @@ Public, quotable with attribution:
   public column-encryption job script, the alert script and the hierarchy's
   link TLS script; the `deps` log with each crate's test counts; and the
   file list and SBOMs of the package the run of 08:04 built.
-- `yt-cluster-tests/nightly/nightly.sh` (the suites, the `deps` suite, the
+- `yt-cluster-lite/tests/nightly/nightly.sh` (the suites, the `deps` suite, the
   SBOM step of the build, the order of release, gate and publish),
   `nightly/security.sh` (the gate's three checks) and `nightly/safety_badge.py`
   (its module comment); `topology/run_a.sh` for the four parts of the
   topology suite.
-- `yt-cluster-tests/.github/workflows/trivy.yml` (the daily scan of the
+- `yt-cluster-lite/tests/.github/workflows/trivy.yml` (the daily scan of the
   published image).
 - `yt-cluster-lite/SBOM.md`, `yt-cluster-lite/SECURITY.md`, its
   `.github/workflows/sbom.yml`, `audit.yml` and `trivy.yml`, and the module

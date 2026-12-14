@@ -1,12 +1,12 @@
 # 01-doors - a database role reads, and changes nothing that admits a node
 
 **Class: Verified** - the three assertions below are
-`yt-cluster-tests/topology/34b_doors.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/34b_doors.sh`, a public script (PolyForm
 Noncommercial) in the third part of the nightly's regular topology group
 (`topology/run_a.sh`, `PART_3`). The output shown is the nightly's own log of
 the run `20261204-080407`, suite `topology-3`, build 1.21.11, unchanged but
 for one cut marked in it. Nothing was run on the authoring machine.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository and
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository and
 a Docker host able to bring up the topology fixture. The script itself needs a
 superuser connection to one node, to create and drop its probe role.
 
@@ -63,7 +63,7 @@ From the log of run `20261204-080407`, suite `topology-3`:
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`:
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`:
 
 ```sh
 YX_GROUP=regular YX_PART=3 ./run_a.sh
@@ -90,7 +90,7 @@ The script drops its probe role on exit, whether it passed or not.
 
 ## Source
 
-`yt-cluster-tests/topology/34b_doors.sh`, D1 to D3 as its header lists them;
+`yt-cluster-lite/tests/topology/34b_doors.sh`, D1 to D3 as its header lists them;
 `topology/run_a.sh`, `PART_3`. The log is the nightly's record of run
 `20261204-080407`, suite `topology-3` (473 passed, 0 failed; this script 6
 passed, 0 failed), as chapter 3.19 reads it.

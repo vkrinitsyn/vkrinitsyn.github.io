@@ -521,7 +521,7 @@ hand and no run of it was read. `ex/README.md` defines the classes.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial), its README: built on `signon` 1.1 from the public
   registry, accounts made from a tool, no account route exercised.
 - `etcd/agent.md` (the `etcds` repository, MIT), sections Auth and "Auth - not

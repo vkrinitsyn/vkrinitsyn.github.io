@@ -433,7 +433,7 @@ Project material:
   verdict's five values and `permits_compare` are read from, with
   `only_a_differs_verdict_stops_the_compare` in `schema_test.rs` naming all
   five.
-- `yt-cluster-tests/topology/32_schema_change.sh`, whose header states the
+- `yt-cluster-lite/tests/topology/32_schema_change.sh`, whose header states the
   mixed-window write rule in full, with assertions S1 to S9; `38_sge_worker.sh`,
   twenty-seven assertion groups on the roll; `86_schema_block.sh`, five numbered
   assertions, and a header that still calls the verdict three-valued where

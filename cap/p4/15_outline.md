@@ -150,9 +150,9 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     in `hier/run_all.sh`'s sequence, so no nightly runs them. The MySQL form
     has unit tests of its type mapping and SQL plus one live run by hand
     against a throwaway MySQL 8.0; it has no end-to-end leaf in the suite.
-    yt-cluster-tests/hier/87_load.sh header, yt-cluster-tests/hier/85_lite.sh
-    header, yt-cluster-tests/hier/run_all.sh,
-    yt-cluster-tests/release-notes/1.21.8.md;
+    yt-cluster-lite/tests/hier/87_load.sh header, yt-cluster-lite/tests/hier/85_lite.sh
+    header, yt-cluster-lite/tests/hier/run_all.sh,
+    yt-cluster-lite/tests/release-notes/1.21.8.md;
     yt-cluster-lite/yt-core/src/mysql_test.rs header; yt-cluster/TODO.md item
     16.
 
@@ -254,7 +254,7 @@ The link, Tests), yt-sqlite/README.md (7.2K), agent.md, and
 yt-core/src/mysql_test.rs. I used these as the primary ground truth for every
 \"shipped\" claim and the design docs for intent and for the gap lists, and
 the chapter's Sources block should name them. Status evidence:
-yt-cluster-tests/hier/85_lite.sh and 87_load.sh headers, hier/run_all.sh
+yt-cluster-lite/tests/hier/85_lite.sh and 87_load.sh headers, hier/run_all.sh
 (85/86/87 are not in its sequence), release-notes/1.21.8.md. Also read for the
 schema boundary: sge/README.md, sge/agent.md, sge/TODO.md,
 schema_guard/README.md and agent.md.  Nothing named by the plan was missing.

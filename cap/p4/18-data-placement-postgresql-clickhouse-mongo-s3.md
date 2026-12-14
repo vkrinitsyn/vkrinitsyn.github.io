@@ -41,7 +41,7 @@ Cluster 1.20.11, with `sync`, `copy`, `move` and `quick`; `ignore` is **not
 built**, because the sync trigger sends the whole row and leaving a column
 out needs its own change in the extension. The store is any S3 endpoint the
 settings name, with the cluster only its client. The public topology test
-`39_s3_blob.sh` in `yt-cluster-tests` runs 29 cases, S1 to S29, against
+`39_s3_blob.sh` in `yt-cluster-lite/tests` runs 29 cases, S1 to S29, against
 RustFS (`rustfs/rustfs:1.0.2`) on a multi-node cluster. In nightly run
 `20261204-133615`, suite `topology-2`, build 1.21.11, it passed with 192
 checks and none failed; the same run's `unit` suite passed all 79 of the
@@ -445,7 +445,7 @@ running cluster.
 
 Public, quotable with attribution:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): `topology/39_s3_blob.sh`
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): `topology/39_s3_blob.sh`
   (header and cases S1 to S29); nightly run `20261204-133615`, suites
   `topology-2` (`39_s3_blob.sh: PASS`, 192 passed, 0 failed) and `unit`
   (`state::s3::tests`, 79 passed); nightly run `20261204-175924`, suite

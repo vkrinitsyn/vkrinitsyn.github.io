@@ -498,7 +498,7 @@ pid-файлом, с теми же проверками при распаков�
   без присмотра, - `e2e.yml` вместе с `e2e/run.sh`, - входит в `sge` 2.6.0 и
   отработал на его выпускном push, прогон `46928947673`, а этим двум бинарникам
   он так и так отдаёт каталог.
-- `yt-cluster-tests/topology/38_sge_worker.sh`, PolyForm Noncommercial и
+- `yt-cluster-lite/tests/topology/38_sge_worker.sh`, PolyForm Noncommercial и
   публичный, - группы W11, W12 и W13 на стенде из шести узлов, который задаёт
   `env.sh`; это все кластерные утверждения, на которые здесь сослались.
 - `yt-cluster/rdbm.md`, 8,9 K, 2026-09-19, с заголовком "Analysis only -

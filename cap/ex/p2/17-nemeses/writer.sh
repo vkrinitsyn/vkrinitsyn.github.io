@@ -12,7 +12,7 @@
 #
 # ## Why the outcome has three values and not two
 #
-# Taken from yt-cluster-tests/topology/38_sge_worker.sh, its `cw_ack`. A write
+# Taken from yt-cluster-lite/tests/topology/38_sge_worker.sh, its `cw_ack`. A write
 # counts as ACKNOWLEDGED only when psql printed no error AND the command ended
 # with status 0. The second half is not belt and braces: on the nightly of
 # 2026-11-18 a `docker exec` killed along with its container ended 137 having

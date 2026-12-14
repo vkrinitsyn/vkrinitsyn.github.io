@@ -1,7 +1,7 @@
 # 13-a-pdf-sealed-and-read-back - a file stored through the proxy, read back by another person, and an envelope on the node
 
 **Class: Illustrative** - the public suite's LABAC demonstration,
-`yt-cluster-tests/demo/labac/`, is a scripted screen with no assertions, and
+`yt-cluster-lite/tests/demo/labac/`, is a scripted screen with no assertions, and
 no run of it is recorded in the nightly or anywhere else read for the book.
 So no output is shown. What follows is what its scripts do, read from them.
 **Requires:** the test repository's hierarchy fixture with its store (two
@@ -50,7 +50,7 @@ The fifth scene of `director.sh` is the column encryption:
 
 ## How to run it
 
-From a checkout of `yt-cluster-tests`, with the proxy and the LABAC host
+From a checkout of `yt-cluster-lite/tests`, with the proxy and the LABAC host
 program built as `prepare.sh`'s header says, and the hierarchy fixture up:
 
 ```sh
@@ -75,12 +75,12 @@ demo/labac/run.sh
 - **The refusals.** No scene reads the column without the group or the
   level, or tampers with a stored value. Those are the proxy's unit tests,
   `ex/p3/13-the-proxys-own-tests/`, not in a run read.
-- **The public LABAC environment.** `yt-cluster-tests/labac/`, chapters 09 to
+- **The public LABAC environment.** `yt-cluster-lite/tests/labac/`, chapters 09 to
   12's, builds on the published `signon` 1.1 and seals no column.
 
 ## Source
 
-`yt-cluster-tests/demo/labac/` (PolyForm Noncommercial): the headers of
+`yt-cluster-lite/tests/demo/labac/` (PolyForm Noncommercial): the headers of
 `prepare.sh`, `run.sh`, `director.sh` and `show.sh`, the table in
 `schema.yaml`, the rules in `signon.json`. The group's row, the secret's name
 and the proxy's settings are described in words, as the chapter describes

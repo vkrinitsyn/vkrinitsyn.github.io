@@ -17,7 +17,7 @@ inventory and the tree having parted company, which is the only reason this
 directory exists.
 
 No database, no cluster, no container runtime, no network - it reads text files.
-GIT_ROOT is the directory holding the checkouts (yt-cluster, yt-cluster-tests,
+GIT_ROOT is the directory holding the checkouts (yt-cluster, yt-cluster-lite/tests,
 sge, schema_guard, rppd); it defaults to five directories above this one, where
 they sit in the author's tree, and can be given as the one argument or in the
 GIT_ROOT environment variable.

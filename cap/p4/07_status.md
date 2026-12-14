@@ -16,7 +16,7 @@ Sources read at `etcd` commit `9cffb8e` (`etcds` 0.25.2; crates.io lists
 --all-features`, every queue, route and `tests/queue.rs` test named below
 `ok`, then `e2e/run.sh` with C1 "9 passed" and "24 passed, 0 failed");
 nightly `20261204-080407`, suite `topology-3`
-(`yt-cluster-tests/nightly/logs/20261204-080407/topology-3.log`,
+(`yt-cluster-lite/tests/nightly/logs/20261204-080407/topology-3.log`,
 93b_etcd_upsert.sh, 32 passed, 0 failed). Where the outline disagrees with
 the source, the source was followed: `tests/queue.rs` has 6 tests (not 8),
 `src/route.rs` 16 (not 11 or 17), and a reaper exists (`reap_idle_queues`,
@@ -64,7 +64,7 @@ the source, the source was followed: `tests/queue.rs` has 6 tests (not 8),
 | ytserv's upsert route: every node registers an in-process consumer; upsert in a cluster-committed transaction, acked on commit; retry 1 s doubling to 60 s | **shipped** - `etcd/agent.md` §In YT Cluster (etcd into Postgres) |
 | A value refused as it is (not JSON, class 22/23) is rolled back, logged, counted rejected and acknowledged | **shipped** - `etcd/agent.md` §In YT Cluster ("Today one case breaks the rule"); the rejection and the next message landing **tested** by `93b_etcd_upsert.sh` U4, nightly `20261204-080407` suite `topology-3`; the acknowledgement itself not shown by the log |
 | Failures to a dead-letter queue, nothing failed acked by default | **design** - `etcd/agent.md` §In YT Cluster ("Planned, not built yet") |
-| 93b through a non-leader node with a third-party client: message lands on every node, array lands, not-JSON rejected and the next lands; 32/0 | **tested** - `yt-cluster-tests/nightly/logs/20261204-080407/topology-3.log` (`== etcd upsert`, leader=n2 producer=n1, "32 passed, 0 failed") |
+| 93b through a non-leader node with a third-party client: message lands on every node, array lands, not-JSON rejected and the next lands; 32/0 | **tested** - `yt-cluster-lite/tests/nightly/logs/20261204-080407/topology-3.log` (`== etcd upsert`, leader=n2 producer=n1, "32 passed, 0 failed") |
 | rppd with `max_attempts` and `dlq` NULL acknowledges the last failure | **shipped** - per ch. 05 status (rppd dispatcher); cited, not re-read |
 | A forwarded message reaches a consumer on the dispatcher's node under `/q/{name}/p/{key}`; the delete removes nothing; not redelivered, stays in memory; a remote consumer is unaffected | **shipped** - `etcd/agent.md` §Known gaps; `etcd/queue.md` §Using a queue; `Queue::put` (`from_peer` branch of `key`), `Queue::delete` (`request.idx` None) |
 | That is the common case for the upsert route | **asserted** - `etcd/agent.md` §In YT Cluster ("The forwarded-message gap below is the common case here") |

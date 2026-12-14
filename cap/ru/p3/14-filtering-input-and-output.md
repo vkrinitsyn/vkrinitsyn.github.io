@@ -636,7 +636,7 @@ LABAC, и в ней указано, какие механизмы из этой 
 - Модульные тесты `ytproxy` (MIT) для плана, wire, envelope и простых форм.
 - `ytproxy/Cargo.toml`: парсер и его версия.
 - Код таблиц `schema_guard` (MIT): CHECK для зашифрованного столбца.
-- Общедоступная среда LABAC в `yt-cluster-tests` (PolyForm Noncommercial), её
+- Общедоступная среда LABAC в `yt-cluster-lite/tests` (PolyForm Noncommercial), её
   README: оба режима выдают одинаковые строки.
 
 Примечания к выпуску: `ytproxy/release-notes/0.3.0.md` (не опубликовано) и

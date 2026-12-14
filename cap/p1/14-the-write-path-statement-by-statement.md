@@ -415,13 +415,13 @@ defines the classes.
 
 ## Sources
 
-- `yt-cluster-tests/cluster-test1.md` §Why: round-trip count, not any single
+- `yt-cluster-lite/tests/cluster-test1.md` §Why: round-trip count, not any single
   slow component - the per-transaction wait-and-work breakdown for both
   configurations, the 34% gap, the six round trips, the per-statement scaling,
   the PostgreSQL one-round-trip comparison with one and two standbys, and
   §The local (non-network) share for the four unix-socket calls and where
   their time goes.
-- `yt-cluster-tests/cluster-test3.md` §Where the time goes - the per-stage
+- `yt-cluster-lite/tests/cluster-test3.md` §Where the time goes - the per-stage
   table with a local leader, the three checkin prices, and the four remaining
   round trips; §Findings and fixes for the ordering defect, its arithmetic and
   the high-water-mark fix, and for the inert WAL field.

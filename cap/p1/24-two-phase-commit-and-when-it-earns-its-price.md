@@ -317,13 +317,13 @@ tests was not evidence of anything the last three chapters needed.
 
 ## Sources
 
-- `yt-cluster-tests/cluster-test1.md` - the September 2026 cost profile: the
+- `yt-cluster-lite/tests/cluster-test1.md` - the September 2026 cost profile: the
   headline comparison against PostgreSQL's own synchronous replication, the
   per-stage breakdown of the two phases, the round-trip count and transport
   split, the statements-not-transactions scaling, the completion-skip fix with
   its three design details and its A/B numbers, and the recorded list of what is
   left.
-- `yt-cluster-tests/jepsen/findings.md` - the severe findings in the prepared-
+- `yt-cluster-lite/tests/jepsen/findings.md` - the severe findings in the prepared-
   transaction family with their fixes; the optional-participant finding and its
   rollback rule; the first finding's veto of a party that lost every member; the
   bounded wait that broke the catch-up deadlock; and the held row locks of party

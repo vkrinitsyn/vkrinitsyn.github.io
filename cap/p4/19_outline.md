@@ -85,8 +85,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    cluster's names. The finding was made by reading the code rather than by a
    run, and the exclusion now sits in the refresh. Sources:
    yt-cluster/ytserv/src/state/dns.rs (the `[tpl2]` `external` filter);
-   yt-cluster-tests/rmc/results.md §Smaller findings and the 0.20.10 fix row;
-   yt-cluster-tests/release-notes/0.18.81.md.
+   yt-cluster-lite/tests/rmc/results.md §Smaller findings and the 0.20.10 fix row;
+   yt-cluster-lite/tests/release-notes/0.18.81.md.
 
 7. **The address list is sorted on purpose, which is not round-robin**
    Settles a contradiction between the article and the code: the refresh sorts
@@ -133,8 +133,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     addresses or names that some other resolver already answers. The
     dependency did not disappear; it moved to bootstrap. Sources:
     yt-cluster/ytserv/src/rmc.rs (the `[roster]` comment);
-    yt-cluster-tests/rmc/results.md §Smaller findings ("The harness writes
-    addresses"); yt-cluster-tests/release-notes/0.18.81.md.
+    yt-cluster-lite/tests/rmc/results.md §Smaller findings ("The harness writes
+    addresses"); yt-cluster-lite/tests/release-notes/0.18.81.md.
 
 11. **Discovery as a step before connecting: CNAME for writes, addresses plus
     a probe for reads**
@@ -176,8 +176,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     the records change roughly every 1.23 s behind a fixed 60 s TTL, which any
     caching resolver in the path will hold; and "improved failure detection
     latency" is asserted with no before-and-after anywhere. Sources:
-    yt-cluster-tests/topology/PLAN.md Group 7 and the directory listing of
-    yt-cluster-tests/topology; vkrinitsyn.github.io/yt/dns.md against
+    yt-cluster-lite/tests/topology/PLAN.md Group 7 and the directory listing of
+    yt-cluster-lite/tests/topology; vkrinitsyn.github.io/yt/dns.md against
     yt-cluster/ytserv/src/state/dns.rs; yt-cluster/dns.md closing paragraph.
 
 14. **What follows**
@@ -191,7 +191,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 
 - No automated test. `32_dns.sh` ("records refresh on the ping tick; a leader
   change is reflected; the `dns_port` collision with avahi is avoided by
-  configuration, not luck") is listed in yt-cluster-tests/topology/PLAN.md
+  configuration, not luck") is listed in yt-cluster-lite/tests/topology/PLAN.md
   Group 7, and there is no such script among the 73 in that directory. So the
   three timing claims in yt-cluster/dns.md - a stopped node gone from every
   answer in ~4 s, back within 3 s, a forced handover re-pointing the CNAME on
@@ -227,7 +227,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   them.
 - The command `yt_info('e:<node>')`, used in yt-cluster/dns.md as the
   forced-handover step for its CNAME measurement, appears in no other source I
-  could find in yt-cluster or yt-cluster-tests, so the exact form is
+  could find in yt-cluster or yt-cluster-lite/tests, so the exact form is
   uncorroborated and should not be printed as a recipe without checking it
   against the current build.
 
@@ -290,11 +290,11 @@ comments), ytserv/Cargo.toml (`dns` is a default feature), ytserv/features.md
 (the `dns` capability row and "Started and stopped at once"), ytserv/README.md
 §DNS Server, ytserv/locales/en.yml (`YT-E1812`, `YT-E1813`),
 ytctl/src/tui/features.rs, and combined-config.md (one line, the Node module
-row).  From the public test repo: yt-cluster-tests/topology/PLAN.md Group 7
+row).  From the public test repo: yt-cluster-lite/tests/topology/PLAN.md Group 7
 (the planned `32_dns.sh`, absent from the directory's 73 scripts),
-yt-cluster-tests/rmc/results.md (the 0.20.10 fix row and "Found reading the
+yt-cluster-lite/tests/rmc/results.md (the 0.20.10 fix row and "Found reading the
 code, not by a run" in §Smaller findings),
-yt-cluster-tests/release-notes/0.18.81.md.  Internal material used for
+yt-cluster-lite/tests/release-notes/0.18.81.md.  Internal material used for
 mechanism only, per R4: yt-cluster/ytctl/test-report-2026-11-09.md finding F1
 (the severe freeze). I would state the mechanism, the fix and the named unit
 test, and not reproduce the lab's node labels or dated deliberation.  Checked

@@ -160,12 +160,12 @@ chapter needs.
     `pg_service.rs` and `yt_lite_bin.rs` against a throwaway PostgreSQL, and
     `.github/workflows/sqlite.yml` runs the extension test on every push and
     builds five platforms on a tag, against a coverage target of 80%. End to
-    end, `yt-cluster-tests/hier/85_lite.sh`, `86_mixed.sh`, `87_load.sh` with
+    end, `yt-cluster-lite/tests/hier/85_lite.sh`, `86_mixed.sh`, `87_load.sh` with
     `YX_LOAD_LEAF` set to `pg`, `turso` or `sqlite` - three leaves joining a
     three-node cluster under pgbench load, then every table dumped and
     compared - and `88_converge.sh` running `diff_data` over the result. From
     `yt-core/README.md` §Tests, `yt-sqlite/README.md` §Tests,
-    `yt-cluster-tests/hier/87_load.sh` header, and `yt-cluster/ytlt.md` for
+    `yt-cluster-lite/tests/hier/87_load.sh` header, and `yt-cluster/ytlt.md` for
     the phases those tests implement.
 
 14. **Where the argument fails**
@@ -198,7 +198,7 @@ chapter needs.
 
 - No measured numbers exist for any embedded form. `hier/87_load.sh` runs
   three leaves under pgbench load but no recorded run sits in
-  `yt-cluster-tests` - there is no `lite-test*.md` counterpart to
+  `yt-cluster-lite/tests` - there is no `lite-test*.md` counterpart to
   `cluster-test3.md` - so R3 cannot be satisfied and the chapter must stay
   entirely qualitative. A reader choosing an engine wants exactly the number
   nobody recorded.
@@ -277,7 +277,7 @@ features, `yt-core/src/` listing, `yt-turso-load/src/main.rs` header. Read in
 part: `yt-cluster/yt-lite.md` §§6, 8, 15, 16, Applied (2026-11-13) - decisive,
 because §15 is the only place that says which of `sqlite.md` is replaced and
 which is wrong; `yt-cluster/ytlt.md` (778 bytes, the test phases);
-`yt-cluster-tests/hier/85_lite.sh`, `87_load.sh`, `88_converge.sh` headers;
+`yt-cluster-lite/tests/hier/85_lite.sh`, `87_load.sh`, `88_converge.sh` headers;
 `cap/p1/16-consistency-as-configuration.md` and `cap/ru/p1/{11,16}` section
 titles for house style and Russian register. Verified first-hand in the Turso
 clone at `turso`, rather than taken from `sqlite.md`: the
@@ -295,7 +295,7 @@ library-embedded node can and cannot do, so ch. 13 must cite them; ch. 14
 keeps the topology role, the no-az decision, sign-in and CA approval, the
 proto split and the public repository. R4: `yt-cluster/sqlite.md` and
 `yt-lite.md` are internal, so the chapter describes behaviour and cites the
-public repositories (`yt-cluster-lite`, MIT; `yt-cluster-tests`, PolyForm
+public repositories (`yt-cluster-lite`, MIT; `yt-cluster-lite/tests`, PolyForm
 Noncommercial) for anything quoted; `sqlite.md` §4's rough percentage split of
 ytserv's line count is used only as an argument about coupling, not reproduced
 as a decision log. Turso's maturity statements come from Turso's own public

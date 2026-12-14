@@ -1,12 +1,12 @@
 # 05-etcd-kv-surface - the key-value API a consumer already speaks, outside `/secret/`
 
 **Class: Verified** - the lines quoted below are the assertions of
-`yt-cluster-tests/topology/93_etcd.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/93_etcd.sh`, a public script (PolyForm
 Noncommercial) that the nightly runs in the third part of its topology suite
 (`topology/run_a.sh`, `PART_3`). The output shown is the nightly's own log of
 the run `20261204-080407`, suite `topology-3`, build 1.21.11, trimmed where
 marked. Nothing was run on the authoring machine.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host able to bring up the topology fixture of seven nodes, the
 cluster's package, and the small etcd client the script stages into the
 nodes (its header says how it is built).
@@ -79,7 +79,7 @@ The suite's total for that run is 473 passed, 0 failed.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 fixture up:
 
 ```sh
@@ -115,6 +115,6 @@ fixture up:
 
 ## Source
 
-`yt-cluster-tests/topology/93_etcd.sh`, its five numbered assertions as its
+`yt-cluster-lite/tests/topology/93_etcd.sh`, its five numbered assertions as its
 header lists them; `topology/run_a.sh` for `PART_3`; the nightly's log
 `logs/20261204-080407/topology-3.log` for the run.

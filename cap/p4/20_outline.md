@@ -37,7 +37,7 @@ chapter needs.
    Backed by `llm2.md` §1.5 (the list table), §3.1 (the two
    `system.tables`/`system.columns` queries and the hide rule), §9
    (`llm/catalog.rs`), and the `list` table in
-   `yt-cluster-tests/llm/report.md` §How a node answers a question.
+   `yt-cluster-lite/tests/llm/report.md` §How a node answers a question.
 
 3. **The catalog goes to the model, never a row**
    Settles the prompt's exact contents and its hard exclusion: tables on the
@@ -194,7 +194,7 @@ chapter needs.
     Hands the measurement over: chapter 21 takes the graded run (101 of 101
     checks on three nodes, the per-question engine and timing table, the route
     model's 2-of-6 flip between identical calls, the three runs of the day)
-    from `yt-cluster-tests/llm/results.md`, and the LABAC guardrail for
+    from `yt-cluster-lite/tests/llm/results.md`, and the LABAC guardrail for
     ClickHouse and DataFusion that `yt-cluster/arch1_22.md` records as
     described in signon's README and built later - Design, not code. Also
     points back to chapter 11 for ClickHouse as a shadow cluster and chapter
@@ -286,14 +286,14 @@ All four named sources exist and were read in full. Paths, corrected against
 the plan's shorthand: `llm/agent.md` is yt-cluster/llm/agent.md (35,068 bytes,
 read whole) and `llm/llm2.md` is yt-cluster/llm/llm2.md (40,879 bytes, read
 whole) - both under yt-cluster, not in a repo of their own.
-`yt-cluster-tests/llm/report.md` is yt-cluster-tests/llm/report.md (13,387
+`yt-cluster-lite/tests/llm/report.md` is yt-cluster-lite/tests/llm/report.md (13,387
 bytes, read whole). `yt/llm.md` is vkrinitsyn.github.io/yt/llm.md (13,780
 bytes, read whole) and is the published variant of report.md - near-identical,
 differing only in renaming yaxaha/yt-pgxt to "YT Cluster" and cutting the
 references to internal design notes from the two refusal quotes; it adds
 nothing report.md lacks, so citations should go to report.md with yt/llm.md as
 the public link.  Also read, as context rather than as sources:
-yt-cluster-tests/llm/results.md and yt-cluster-tests/llm/README.md, to fix the
+yt-cluster-lite/tests/llm/results.md and yt-cluster-lite/tests/llm/README.md, to fix the
 boundary with chapter 21 - results.md owns the per-question grading table, the
 three runs of 2026-09-30 and the anatomy of the shadowing bug, so this chapter
 should quote the two refusal texts and the 9-19 s range and leave the

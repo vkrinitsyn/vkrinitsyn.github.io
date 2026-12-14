@@ -104,7 +104,7 @@ Two bindings fail the other way. `psycopg2` and `etcd3` are imported without a
 fallback, so a node missing either package builds no context at all and runs
 no function. **Derived** from the code. The YT Cluster package declares those
 two. It cannot declare `clickhouse_connect` or `ballista`: both come from PyPI
-only, which `94_clickhouse.sh` in `yt-cluster-tests` gives as the reason the
+only, which `94_clickhouse.sh` in `yt-cluster-lite/tests` gives as the reason the
 product documents `CH` as optional. A node that lacks one has no `CH` or `DF`
 however it is configured, and a function runs on whichever node `rppd`
 dispatches it to, so the package belongs on every node that may run it.
@@ -272,7 +272,7 @@ should open a value when it is about to use it.
 
 ## What the secret binding was actually measured to do
 
-`yt-cluster-tests/topology/36_skv_rppd.sh` drives `SECRET` end to end on a
+`yt-cluster-lite/tests/topology/36_skv_rppd.sh` drives `SECRET` end to end on a
 cluster: a committed row on an `on_commit_python` table runs a function that
 reads the name it lists, and the sink holds the value's SHA-256; a name it does
 not list is refused with `PermissionError`; the plaintext is in no table on any
@@ -457,7 +457,7 @@ Public, quotable with attribution (the `rppd` repository):
 - `rppd`'s `ci` workflow, run of 2026-12-02 - the unit tests of `secret.rs`,
   `py.rs` and `trace.rs`.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/98_mpp_df.sh` - the header's three failures, the checks;
   `topology/98_mpp_df.py` - the bound check, the layout, the partials;

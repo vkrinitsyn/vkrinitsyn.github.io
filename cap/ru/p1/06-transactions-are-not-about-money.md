@@ -374,12 +374,12 @@ permalink: /cap/ru/1/06-transactions-are-not-about-money/
 
 ## Источники
 
-- `yt-cluster-tests/jepsen/findings.md` и `findings.html` - опубликованная
+- `yt-cluster-lite/tests/jepsen/findings.md` и `findings.html` - опубликованная
   запись: 51 находка по степени серьёзности, каждая в своей сессии, с
   названным исправлением. Находки 20, 22, 25 и 26 - это доказательство этой
   главы. Материал Jepsen цитируется здесь намеренно: он публичен, дефекты
   исправлены, и проект опубликовал их сам.
-- `yt-cluster-tests/jepsen/README.md` - стенд: нагрузки `append` и `rw`,
+- `yt-cluster-lite/tests/jepsen/README.md` - стенд: нагрузки `append` и `rw`,
   расписания неисправностей и вердикт проверяющего по изоляции.
 - Jepsen, *jepsen.io* - инструмент и его метод.
 - документация PostgreSQL, *Transaction Isolation* и *Explicit Locking* - для

@@ -581,7 +581,7 @@ commit `9cffb8e`; crates.io lists 0.25.2):
   -R vkrinitsyn/etcd --log`): `cargo test --all-features`, then the
   end-to-end script, 24 passed, 0 failed.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/93b_etcd_upsert.sh` - header and checks U1-U9; nightly run

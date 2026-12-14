@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT = os.path.join(
-    HERE, "..", "..", "..", "..", "..", "yt-cluster-tests", "topology", "38_sge_worker.sh"
+    HERE, "..", "..", "..", "..", "..", "yt-cluster-lite/tests", "topology", "38_sge_worker.sh"
 )
 
 HEADER = re.compile(r"^#\s+(W\d+)\s")          # a group's line in the "What is asserted" block

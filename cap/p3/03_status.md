@@ -84,7 +84,7 @@ corrected together, in both editions.
 | A retired box keeps its app key and no command of the store reaches it | **asserted** - `skv-secrets.md` §Why an MK..., first bullet |
 | On a retired box the app key opens its `node.key`, whose fingerprint is revoked, and through it no wrap written after the retirement | **derived** - from §The rules ("No chain") and the retirement transaction (§Built, P5) |
 | `skv_secrets` is off by default and needs the join gate on and a synced configuration table | **shipped** - `skv-secrets.md` §Operator surface, Config table; `release-notes/1.19.0.md` |
-| `34_skv_store.sh` is not yet in the nightly | **shipped** (as a fact about the suite) - `yt-cluster-tests/topology/README.md` |
+| `34_skv_store.sh` is not yet in the nightly | **shipped** (as a fact about the suite) - `yt-cluster-lite/tests/topology/README.md` |
 | An uncompared approval is trust on first use | **asserted** - `skv-secrets.md` §What an approval protects against (as chapter 01) |
 | The design documents disagree on the key directory | **derived** - `skv-secrets.md` §What a node holds and §Module K and the marg app key against `skv.md` §The node key and §Approval and H7 |
 | No source times a handoff or a wrap; the public script polls with a timeout | **derived** from absence - `34_skv_store.sh` waits in `skv_wait` and `seq` loops |

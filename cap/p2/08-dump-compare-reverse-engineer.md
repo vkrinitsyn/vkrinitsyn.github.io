@@ -530,7 +530,7 @@ Project material:
   owner's note of 2026-11-19. `diff-data/README.md` for the data half.
 - `yt-cluster/sge_worker.md` sections 7 and 12, analysis of 2026-11-06 - gap 3,
   decided 3 and the "later" list.
-  `yt-cluster-tests/topology/38_sge_worker.sh`, W19 to W21 for the snapshot
+  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W19 to W21 for the snapshot
   check and W25a to W25k for the dump check.
 - `cap/p4old/05-microservices-devops-and-monitoring.md`, the dedicated log
   database and the version read-out across environments;

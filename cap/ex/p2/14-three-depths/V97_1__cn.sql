@@ -6,6 +6,6 @@
 -- plans no longer match. The statements are identical on every node; what
 -- differs is what they would DO.
 --
--- This is yt-cluster-tests/topology/38_sge_worker.sh W24d's own script, and the
+-- This is yt-cluster-lite/tests/topology/38_sge_worker.sh W24d's own script, and the
 -- only difference from the test is the table's name, which is a variable there.
 alter table sw_t add column if not exists cn int;

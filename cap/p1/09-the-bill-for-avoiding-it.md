@@ -442,15 +442,15 @@ example here costs it instead. `ex/README.md` defines the classes.
 
 ## Sources
 
-- `yt-cluster-tests/jepsen/findings.md` and the project's published findings
+- `yt-cluster-lite/tests/jepsen/findings.md` and the project's published findings
   page - the severity ledger and its definitions, the before-and-after
   statement, the checker target, and findings 1, 2, 5 and 13 with their fixes.
   Published by the project, already fixed and retested.
-- `yt-cluster-tests/cluster-test1.md` - the replication cost profile: the
+- `yt-cluster-lite/tests/cluster-test1.md` - the replication cost profile: the
   zero-row apply, the 298 of 300 count, the sequential statement chain, the
   two-second-gap check on three nodes, the ordered-apply fix and its throughput
   effect, and the convergence results at 4 and 8 clients.
-- `yt-cluster-tests/cluster-test3.md` - the prices quoted from chapter 08, for
+- `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted from chapter 08, for
   the reminder that refusing these failures is itself a bill.
 - `alerts.md` - the alert sink as it exists and the delivery design as it is
   drawn. Cited at mechanism level: what is built, what is not, and which gaps the

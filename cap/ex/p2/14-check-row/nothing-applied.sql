@@ -2,7 +2,7 @@
 --
 -- Run on EVERY node after a yt:plan check of a version whose script adds a
 -- column. The repository's test makes exactly these three (W18d and W18e of
--- yt-cluster-tests/topology/38_sge_worker.sh); this file is them by hand.
+-- yt-cluster-lite/tests/topology/38_sge_worker.sh); this file is them by hand.
 --
 --   psql -X -v id=42 -v ver=90.0 -v col=pc -v tbl=sw_t -f nothing-applied.sql
 --

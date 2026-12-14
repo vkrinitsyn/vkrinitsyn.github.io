@@ -540,7 +540,7 @@ openssl pkey -pubin -in <public key PEM> -outform DER \
 
 ## Источники
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/34_skv_store.sh` - K2 to K4 (генезис на лидере, один раз), K10

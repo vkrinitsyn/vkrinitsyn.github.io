@@ -4,7 +4,7 @@
 that runs unattended, with the test named. The unit half is
 `ytserv/src/state/sge_worker_test.rs`, run by `cargo test --workspace` in the
 nightly's `unit` suite; the cluster half is
-`yt-cluster-tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
 the nightly's second topology group (`topology/run_a.sh`, `PART_2`), of which
 W1, W2 and W3 are the ones used here. `node.sql` and `every-node.sh` are the
 same reads from the command line and **were not run**: the authoring machine has
@@ -197,7 +197,7 @@ counted on a cluster, and the program says so itself.
 
 The quoted half needs nothing: it is read out of
 `ytserv/src/state/sge_worker_test.rs` and
-`yt-cluster-tests/topology/38_sge_worker.sh`. To run the unit half:
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`. To run the unit half:
 
 ```sh
 cargo test -p ytserv state::sge_worker      # from the yt-cluster tree
@@ -206,7 +206,7 @@ cargo test -p ytserv state::sge_worker      # from the yt-cluster tree
 and the cluster half, on a running fixture:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The arithmetic, which **was** run here:
@@ -284,11 +284,11 @@ going with its history row.
 `ytserv/locales/en.yml` line 320 for the `rolling` format string.
 `ytserv/src/state/sge_worker_test.rs` - `what_a_nodes_answer_says` and
 `where_the_history_lives` for every assertion quoted above.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W1 and W1b for the table, the
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W1 and W1b for the table, the
 trigger and `idle`; W2c for `off`; W3f for `idle` again; W3g for a row naming no
 node of the cluster; W8g for a halt no longer said. Its `differing()` and
 `same_schema()` helpers are the shape `every-node.sh` follows.
-`yt-cluster-tests/topology/env.sh` lines 168 to 172 for the deterministic node
+`yt-cluster-lite/tests/topology/env.sh` lines 168 to 172 for the deterministic node
 uuid, which is why `target` cannot be written by hand.
 `ex/p2/14-check-row/` is the other way to check state, `ex/p2/14-halt-recovery/`
 is what a `yt:failed` row leads to, and `ex/README.md` defines the four classes.

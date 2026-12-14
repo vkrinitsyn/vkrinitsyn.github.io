@@ -7,7 +7,7 @@
 # its README.
 #
 # It is the smallest honest reduction of W10 of
-# yt-cluster-tests/topology/38_sge_worker.sh, which does the same thing with
+# yt-cluster-lite/tests/topology/38_sge_worker.sh, which does the same thing with
 # four nemeses on a seven-node fixture. One nemesis is kept, because the
 # argument does not need four and a three-node lab cannot afford four.
 #
@@ -69,7 +69,7 @@ if [ "${REGISTERED:-0}" != 1 ]; then
 	done
 	say "nem_t and nem_load created on all three."
 	say "Register public.$LOAD as a synced table with the operator tool, then"
-	say "re-run with REGISTERED=1. yt-cluster-tests/it_init.sql is the reference"
+	say "re-run with REGISTERED=1. yt-cluster-lite/tests/it_init.sql is the reference"
 	say "for what a fresh node needs; registering a table is not this script's"
 	say "job to guess."
 	exit 0

@@ -91,8 +91,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    rppd_event trigger at all, so a deploy is a restart or that minute.
    Sources: rppd/rppd/src/rd_test.rs (test_tick, test_still_due, STAMP_TEST,
    TEST_STILL_DUE and their comments), rppd/README.md §Test a function table
-   and its closing paragraph, yt-cluster-tests/topology/92e_rppd_test.sh
-   header, yt-cluster-tests/topology/92_rppd.sh header ("the trigger form is
+   and its closing paragraph, yt-cluster-lite/tests/topology/92e_rppd_test.sh
+   header, yt-cluster-lite/tests/topology/92_rppd.sh header ("the trigger form is
    pgrx-era", on_commit_python instead).
 
 8. **A test on a schedule: the cron row that checks instead of calling**
@@ -104,7 +104,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    the other nodes keep their schedules moving. Sources: rppd/rppd/rppd.yaml
    (rppd_cron.test_level), rppd/rppd/src/rd_test.rs (test_cron, CRON_STARTED,
    CRON_FINISHED), rppd/README.md §Test a function table and §Overall
-   architecture, yt-cluster-tests/topology/92e_rppd_test.sh assertion T6.
+   architecture, yt-cluster-lite/tests/topology/92e_rppd_test.sh assertion T6.
 
 9. **A test is not a call: no breaker, no shaper, nothing acknowledged**
    Settles the isolation and its price: no event, nothing acknowledged, no
@@ -131,7 +131,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     throwaway PostgreSQL per test, the master tick taking only due tests, a
     slow test waited for) and a CI matrix of seven feature sets with a
     line-coverage gate of 36% measured 2026-10-29. Sources:
-    yt-cluster-tests/topology/92e_rppd_test.sh,
+    yt-cluster-lite/tests/topology/92e_rppd_test.sh,
     rppd/rppd/src/rd_test_cov_test.rs, rppd/.github/workflows/ci.yml.
 
 11. **The three things a run teaches that no check can**
@@ -178,11 +178,11 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     drifts from the deployed one; nothing in rd_test.rs gates a function on
     its test, so a failed check records a row and the function still runs; in
     YT Cluster rppd_function is each node's own, so a verdict and a stamp are
-    per node; and the nightly list in yt-cluster-tests/topology/README.md does
+    per node; and the nightly list in yt-cluster-lite/tests/topology/README.md does
     not name 92e although run_a.sh runs it, so no recorded pass accompanies
     the assertions. Sources: rppd/rppd/src/py.rs (PyContext::test rollback),
     rppd/rppd/src/rd_test.rs (SLOW, test_still_due), rppd/test_health_fn.py,
-    yt-cluster-tests/topology/92e_rppd_test.sh and topology/README.md,
+    yt-cluster-lite/tests/topology/92e_rppd_test.sh and topology/README.md,
     rppd/test.py.
 
 14. **What follows**
@@ -259,7 +259,7 @@ The plan names one source for 04 - rppd/README.md §Test a function - and it
 exists: rppd/README.md lines 237-282 (the full 20.6K README, not the abridged
 site copy). It is dense but short, roughly 4.5 K characters, so it alone would
 support a 10-12 K chapter. The rest of the projection comes from ground truth
-in the same repo and in yt-cluster-tests, all read for this skeleton:
+in the same repo and in yt-cluster-lite/tests, all read for this skeleton:
 rppd/test_health_fn.py (the worked example the README links, with the level
 ladder and failure codes in its header), rppd/test.py, test_fn.py,
 test_etcd.py (the hand-made harness and the body it copies),
@@ -276,7 +276,7 @@ matrix, the 36% gate measured 2026-10-29, its own coverage badge),
 rppd/examples/README.md (the three lessons and the two executor defects),
 rppd/monty.md and TODO.md (test(level) for the sandbox: to rewrite),
 rppd/problems.md (R1, fixed - not a test-path problem), and
-yt-cluster-tests/topology/92e_rppd_test.sh (163 lines, assertions T1-T7 on the
+yt-cluster-lite/tests/topology/92e_rppd_test.sh (163 lines, assertions T1-T7 on the
 seven-node docker fixture) with 92_rppd.sh's header for the YT Cluster
 dispatch path and topology/README.md plus run_a.sh for where 92e sits in the
 suites. Worth flagging for the author: grep finds no mention of test_level in

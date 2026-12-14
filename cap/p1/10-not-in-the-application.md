@@ -362,8 +362,8 @@ classes.
 - `yt-cluster/arch1_22.md` - cluster-wide locks and sequences from SQL, as the
   shape of "declared once beside the data" rather than coordinated in the
   application. Cited at mechanism level.
-- `yt-cluster-tests/cluster-test3.md` - the prices quoted from chapter 08.
-- `yt-cluster-tests/jepsen/findings.md` - the blocking rule for a row whose
+- `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted from chapter 08.
+- `yt-cluster-lite/tests/jepsen/findings.md` - the blocking rule for a row whose
   copies differ, and its SQLSTATEs. Published by the project.
 - PostgreSQL documentation, *Two-Phase Transactions* - `PREPARE TRANSACTION`
   and its guarantees, for the dual write's contrast.

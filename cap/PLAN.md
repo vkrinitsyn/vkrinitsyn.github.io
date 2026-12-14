@@ -49,12 +49,12 @@ asset: a public test estate and a habit of publishing defects.
 
 | Evidence | What it is | Where |
 |---|---|---|
-| Jepsen, 51 findings | 24 severe, 21 warning, 6 low; every one fixed and retested; none critical from the first run | `yt-cluster-tests/jepsen/findings.md`, public |
-| 100 live checks, 11 scenario tests | setup, flat replication, AZ placement, tiering, sharding, write-AZ restriction, reshape, reconciliation, alerting, quiescent healing, partition predicates, live PG18 migration | `yt-cluster-tests/topology/`, *Where Rows Live* |
+| Jepsen, 51 findings | 24 severe, 21 warning, 6 low; every one fixed and retested; none critical from the first run | `yt-cluster-lite/tests/jepsen/findings.md`, public |
+| 100 live checks, 11 scenario tests | setup, flat replication, AZ placement, tiering, sharding, write-AZ restriction, reshape, reconciliation, alerting, quiescent healing, partition predicates, live PG18 migration | `yt-cluster-lite/tests/topology/`, *Where Rows Live* |
 | 231 unit tests (173 + 58) | and the honest note that **none of them caught the nine topology defects** | *Where Rows Live*, Part 10 |
-| Three replication-cost tests | stage-by-stage microsecond accounting, with the four fixes each run produced | `yt-cluster-tests/cluster-test1/2/3.md` |
-| RMC | resilience and membership under change, three linked clusters | `yt-cluster-tests/rmc/results.md` |
-| Nightly end-to-end | public badge and `results.yaml` | `yt-cluster-tests/nightly/` |
+| Three replication-cost tests | stage-by-stage microsecond accounting, with the four fixes each run produced | `yt-cluster-lite/tests/cluster-test1/2/3.md` |
+| RMC | resilience and membership under change, three linked clusters | `yt-cluster-lite/tests/rmc/results.md` |
+| Nightly end-to-end | public badge and `results.yaml` | `yt-cluster-lite/tests/nightly/` |
 
 A book that cites its own bug list is worth more than one that does not, and
 the house style of *Where Rows Live* - defect first, mechanism second - is the
@@ -81,7 +81,7 @@ very easy to write something untrue.
 ("Yet Another XA HA": XA for X/Open's distributed two-phase commit, HA for high
 availability) in **October 2026**; the package `yaxaha` became `yt-cluster`, the
 tool `yxctl` became `ytctl`, and the public repository `DBinvent/yaxaha` became
-[`DBinvent/yt-cluster-tests`](https://github.com/DBinvent/yt-cluster-tests). The
+[`DBinvent/yt-cluster-lite`](https://github.com/DBinvent/yt-cluster-lite/tree/main/tests). The
 rename is explained once, in Part 1, and the old name is never used afterwards
 except in that paragraph. Components: `ytserv` (the Rust daemon on every node),
 `ytpgc` (the PostgreSQL extension, C), `ytctl` (install and operate, console UI),
@@ -174,9 +174,9 @@ uniformly public, and this book will be published on a public site.
 
 | Source | Treatment |
 |---|---|
-| `yt-cluster-tests/**` (PolyForm Noncommercial), `sge` (MIT), `rppd`, `etcd`, `marg`, `shim`, `diff-doc-rs`, `yt-cluster-lite` (MIT) | public; quote freely with attribution |
+| `yt-cluster-lite/tests/**` (PolyForm Noncommercial), `sge` (MIT), `rppd`, `etcd`, `marg`, `shim`, `diff-doc-rs`, `yt-cluster-lite` (MIT) | public; quote freely with attribution |
 | `yt-cluster/**`, `signon`, `ytcluster_ui` design docs | **internal**; use for understanding, describe shipped behaviour, do not reproduce decision logs, owner names, dated internal deliberations or TODO lists verbatim |
-| `yt-cluster/secrets.md` §Findings, `yt-cluster-tests/security/trivy-*.md`, any `problems.md` | **mechanisms only.** The security chapters explain how protection works. They do not publish an unpatched weakness, a scanner finding, or an attack path. Jepsen findings are an exception: already public, already fixed, and published by the project itself. |
+| `yt-cluster/secrets.md` §Findings, `yt-cluster-lite/tests/security/trivy-*.md`, any `problems.md` | **mechanisms only.** The security chapters explain how protection works. They do not publish an unpatched weakness, a scanner finding, or an attack path. Jepsen findings are an exception: already public, already fixed, and published by the project itself. |
 | `signon/priv.key` and any key, certificate or credential in the tree | never read into the book, never quoted, never referenced by content |
 
 One item needs the author's confirmation before Part 3 is written: whether the
@@ -197,7 +197,7 @@ Tables for anything with more than three parallel facts.
 
 **R7 - One source of truth per fact.** The configuration reference is
 `combined-config.md`; the error codes are `docs.dbinvent.com/errors?p=yt`; the
-test inventory is `yt-cluster-tests/README.md`. Chapters cite, they do not
+test inventory is `yt-cluster-lite/tests/README.md`. Chapters cite, they do not
 restate - except in Appendix B, which is the restatement.
 
 **R8 - Two editions, one book.** The book exists in English (`cap/`) and in
@@ -717,7 +717,7 @@ of getting it wrong is the seven-fold spread in chapter 03's table.
 | 26 | Hierarchy: the key to limitless | subclusters, nesting, cross-cluster links; analytics up, dictionaries down; regions as neighbours with their own quorum - flat growth inside boundaries, vertical growth by aggregation, and the sense in which "limitless" is a claim rather than a slogan | hierarchical, 14 | `topology.md`, `topology-long.md`, `rmc/results.md`, pillars 5, 21 |
 | 27 | Infinite DML: writing rows this node does not hold | views, `INSTEAD OF` triggers, `yt_pullshard()`, copy tables on the fly | hierarchical | `infinite-dml.md` |
 | 28 | Data flow: sources and destinations | commit as an event; server functions, ClickHouse sidecar, etcd KV surface, S3, DataFusion MPP against the declared topology | data flow | *Where Rows Live* Parts 07-08, `clickhouse-cluster.md`, `s3.md`, `df-todo.md` |
-| 29 | Operating it with SQL, and proving it | `yt_config`, `yt_info`, jobs as rows, `ytctl`; then the whole test estate, and what it does not cover | - | `yt-cluster-tests/README.md`, `combined-config.md` §`yt_info`, pillars 22, 25, 26 |
+| 29 | Operating it with SQL, and proving it | `yt_config`, `yt_info`, jobs as rows, `ytctl`; then the whole test estate, and what it does not cover | - | `yt-cluster-lite/tests/README.md`, `combined-config.md` §`yt_info`, pillars 22, 25, 26 |
 | 30 | Conclusions, and the parts that follow | what the part settled and at what price; every number in one table with its conditions; what is shipped separated from what is designed; and the handover - what each of Parts 2 to 5 builds on this vocabulary. Written last, after 05-29 | all nineteen | the chapters of Part 1 only; a conclusion that introduces evidence is not a conclusion |
 
 30 chapters. The ten argument chapters (02-11) run ~20-25 K characters each -
@@ -805,7 +805,7 @@ listed and the repository does not have.
 | 14 | Checking state, and recovering a halted roll | plan, snapshot and dump compared across every node | `sge_worker.md` §§7, 8 |
 | 15 | Server functions and schema version requirements | how `rppd` functions declare what schema they need, and what refuses a mismatch | `rppd/README.md` §What a function requires, `sge_worker.md` |
 | 16 | One schema, several engines | PostgreSQL, MySQL, SQLite from one declaration, and the honest limits of that | `sqlite.md`, `yt-lite.md` |
-| 17 | Verified, and not built | the migration test against live PostgreSQL 18; the per-node execution loop and the secret store that are **not** wired yet | `yt-cluster-tests/migrate/`, `sge_worker.md` §10 |
+| 17 | Verified, and not built | the migration test against live PostgreSQL 18; the per-node execution loop and the secret store that are **not** wired yet | `yt-cluster-lite/tests/migrate/`, `sge_worker.md` §10 |
 
 17 chapters. Examples: ~85 (the 16 example directories plus CI workflows). Figures: ~12.
 
@@ -851,8 +851,8 @@ paragraph, chapter by chapter. R4 applies throughout.
 | 15 | Key rotation, revocation, recovery | rotation online, revocation with a retired node, and the recovery key the operator keeps | `secrets.md`, pillar 23 |
 | 16 | Approvals as a flow | BPMN over approval steps; a request, a reviewer, an audit record | `etcd/approval.md`, `ytcluster_ui` |
 | 17 | Notifications | channels, templates, limits, and who watches the watcher | `alerts.md`, `signon/README.md` §Notifications |
-| 18 | Audit, and being audit-ready | the audit record; and source open to review under either license | pillar 24, `yt-cluster-tests/labac/README.md` |
-| 19 | Verified | the `labac` end-to-end check: sign in at an identity provider, read through `ytproxy`; plus supply chain - SBOM, scanning in CI | `yt-cluster-tests/labac/`, `sge/SECURITY.md`, `yt-cluster-lite/SBOM.md` |
+| 18 | Audit, and being audit-ready | the audit record; and source open to review under either license | pillar 24, `yt-cluster-lite/tests/labac/README.md` |
+| 19 | Verified | the `labac` end-to-end check: sign in at an identity provider, read through `ytproxy`; plus supply chain - SBOM, scanning in CI | `yt-cluster-lite/tests/labac/`, `sge/SECURITY.md`, `yt-cluster-lite/SBOM.md` |
 
 19 chapters. Examples: ~45. Figures: ~16.
 
@@ -893,8 +893,8 @@ paragraph, chapter by chapter. R4 applies throughout.
 | 17 | Documents: MongoDB API, `jsonb`, and commuting patches | two writers on different paths of one document, both landing, neither waiting; same-path refused - the surface built on chapter 16's theory | `mongo-document.md`, `diff-doc-rs`, pillar 28 |
 | 18 | Data placement: PostgreSQL, ClickHouse, Mongo, S3 | a decision method, with the watermark and lifecycle rules | `s3.md`, `s3_dm.md`, `osi_watermark.md`, `bson.md` |
 | 19 | Service discovery: DNS | what the cluster expects of the network | `dns.md`, `yt/dns.md` |
-| 20 | LLM as glue | `yt_llm()`: plain language to PostgreSQL SQL, ClickHouse SQL or a DataFusion script, chosen by where the data lives; the catalog goes to the model, never a row | `llm/agent.md`, `llm/llm2.md`, `yt/llm.md`, `yt-cluster-tests/llm/report.md` |
-| 21 | Measured model quality, and the guardrail | what the test suite actually got right, and the refusals that are still **Design** | `yt-cluster-tests/llm/results.md`, `arch1_22.md` |
+| 20 | LLM as glue | `yt_llm()`: plain language to PostgreSQL SQL, ClickHouse SQL or a DataFusion script, chosen by where the data lives; the catalog goes to the model, never a row | `llm/agent.md`, `llm/llm2.md`, `yt/llm.md`, `yt-cluster-lite/tests/llm/report.md` |
+| 21 | Measured model quality, and the guardrail | what the test suite actually got right, and the refusals that are still **Design** | `yt-cluster-lite/tests/llm/results.md`, `arch1_22.md` |
 
 21 chapters, the last of them added 2026-11-29. Examples: ~70 (this part is the most code-dense). Figures: ~20.
 

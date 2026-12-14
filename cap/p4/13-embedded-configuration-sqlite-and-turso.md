@@ -410,7 +410,7 @@ the `sqlite` workflow sets, so its pass counts there and nowhere else. The
 end-to-end run also reports line coverage of the unit and end-to-end tests
 together, 84.26%, against the workflow's gate of 80%.
 
-The larger rig is in the nightly's public repository, `yt-cluster-tests`.
+The larger rig is in the nightly's public repository, `yt-cluster-lite/tests`.
 `hier/85_lite.sh` puts a service-form node on a cluster and walks it through
 approval, TLS, rows both ways, a restart and the A rows; `86_mixed.sh` runs it
 beside a cluster mid-upgrade; `87_load.sh` joins three leaves, one by one, to
@@ -420,7 +420,7 @@ runs `diff_data` across the cluster nodes afterwards. These scripts are
 **shipped** and in no nightly log read for this chapter: the `hier` suite's
 `run_all.sh` stops at `80_skv_link_tls.sh`, and the hier log of run
 `20261204-133615` ends with "111 passed, 0 failed" over those scripts alone.
-The release note of `yt-cluster-tests` 1.21.8 records the SQLite leaf at "98
+The release note of `yt-cluster-lite/tests` 1.21.8 records the SQLite leaf at "98
 checks, as the pg and Turso leaves" - **asserted**, with no log behind it
 here.
 
@@ -500,7 +500,7 @@ Public, quotable with attribution (`yt-cluster-lite`, MIT, at commit
 - `.github/workflows/sqlite.yml`, `coverage.yml`, `e2e.yml`, and their runs
   `47476675969`, `47476676017` and `47476676050`; `yt-core/tests/sqlite_ext.rs`.
 
-Public (`yt-cluster-tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
+Public (`yt-cluster-lite/tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
 `86_mixed.sh`, `87_load.sh`, `88_converge.sh` headers, `hier/run_all.sh`,
 `hier/yt-sqlite-load` header; `nightly/logs/20261204-133615/hier.log`;
 `release-notes/1.21.8.md`.

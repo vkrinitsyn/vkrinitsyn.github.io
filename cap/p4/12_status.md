@@ -18,9 +18,9 @@ Sources read: internal, for mechanism only (`yt-cluster` at `bf4978a`, deb
 290-303, 740-747, 940-950, 1060, 1365, 2290-2320, `ytserv/src/llm/df.rs`
 1-420, `ytserv/Cargo.toml` features, `Cargo.lock` (grep for `datafusion`,
 `ballista`, `arrow`: none), `ytcluster-types/protos/cluster.proto` (grep),
-`df-todo.md` in full. Public: `yt-cluster-tests/topology/95_partition.sh`,
+`df-todo.md` in full. Public: `yt-cluster-lite/tests/topology/95_partition.sh`,
 `97_mpp.sh`, `98_mpp_df.sh`, `98_mpp_df.py` in full;
-`yt-cluster-tests/nightly/logs/20261204-175924/suites.tsv`, `topology-3.log`
+`yt-cluster-lite/tests/nightly/logs/20261204-175924/suites.tsv`, `topology-3.log`
 323-357, `topology-py.log` 316-347; `nightly/logs/20261204-133615/topology-1.log`
 573-595, `unit.log` (grep `placement::tests`, `partition::tests`),
 `llm.log` (grep); `rppd/README.md` §DataFusion / Ballista client;

@@ -2,12 +2,12 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are case K15 of
-`yt-cluster-tests/topology/34_skv_store.sh` and cases R5 to R10 of
-`yt-cluster-tests/topology/36_skv_rppd.sh`, two public scripts (PolyForm
+`yt-cluster-lite/tests/topology/34_skv_store.sh` and cases R5 to R10 of
+`yt-cluster-lite/tests/topology/36_skv_rppd.sh`, two public scripts (PolyForm
 Noncommercial), read from their text. Neither is in the nightly: no group of
 `topology/run_a.sh` names them, and the suite's own index says so. So no
 recorded run of either was read for this book.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host with the topology fixture up, a build with the secret store, and,
 for the second script, the build that carries the Python server functions.
 Every node of the fixture runs with the app key, which the store needs.
@@ -47,7 +47,7 @@ new value as a stand-in for a client presenting them:
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 fixture up on a build that carries the store (and, for the second, the
 server functions):
 
@@ -86,7 +86,7 @@ Both scripts change the fixture's store as they go.
 
 ## Source
 
-`yt-cluster-tests/topology/34_skv_store.sh`, case K15 as its header lists it;
-`yt-cluster-tests/topology/36_skv_rppd.sh`, cases R5 to R10 as its header
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, case K15 as its header lists it;
+`yt-cluster-lite/tests/topology/36_skv_rppd.sh`, cases R5 to R10 as its header
 lists them; `topology/README.md` and `topology/run_a.sh` for "not in the
 nightly". R1 to R4 of the second script are `ex/p3/01-function-secrets/`.

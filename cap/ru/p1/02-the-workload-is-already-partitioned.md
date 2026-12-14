@@ -397,15 +397,15 @@ tps/ТФЛОП - это измеренная пропускная способн
 
 Материалы проекта:
 
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
   main AND yt leader*. Все измеренные числа этой главы: таблица 80/20, база
   только на запись, матрица параллельности, постадийная разбивка, находка 3
   (три пишущих узла против одного) и находка 4 (соотношение времени).
-- `yt-cluster-tests/BENCH.md` §0a и `yt-cluster-tests/bench/tps_calc.py` вместе
+- `yt-cluster-lite/tests/BENCH.md` §0a и `yt-cluster-lite/tests/bench/tps_calc.py` вместе
   с `bench/calibration.json` - индекс ёмкости, подогнанная модель tps на TFLOP,
   три одноузловые опорные точки на Core i5-4670 и то правило, которому следует
   эта книга: печатать нормированную величину рядом с исходной.
-- `yt-cluster-tests/cluster-test1.md`, 2026-09-13 - те же измерения с удалённым
+- `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - те же измерения с удалённым
   лидером, откуда берётся стадия checkin в 2,50 мс; контраст - предмет главы 18.
 - `yt-cluster/shard.md` - проект шардов и виртуального разделения. Сценарий 1,
   разделение по `user_id` для набора узлов, - собственный первый пример границы

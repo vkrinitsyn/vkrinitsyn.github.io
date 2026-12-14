@@ -395,11 +395,11 @@ cluster and say so. `ex/README.md` defines the classes.
 
 ## Sources
 
-- `yt-cluster-tests/cluster-test3.md` - the write-only and 80/20 results, the
+- `yt-cluster-lite/tests/cluster-test3.md` - the write-only and 80/20 results, the
   read and write latency columns, the concurrency sweep, and the 14 of 14
   convergence runs after the ordering fix. The source of every figure in this
   chapter.
-- `yt-cluster-tests/BENCH.md` - the measurement discipline, including reporting
+- `yt-cluster-lite/tests/BENCH.md` - the measurement discipline, including reporting
   a normalised figure beside raw throughput, and the rig's capacity index.
 - `combined-config.md` - the per-table configuration surface and read-time
   resolution against a sparse store. Cited as a **design** document for the

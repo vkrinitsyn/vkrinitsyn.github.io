@@ -10,7 +10,7 @@
 #   export YX_DB=app                       # the database the table lives in
 #   sh lab.sh
 #
-# It derives its method from yt-cluster-tests/topology/32_schema_change.sh:
+# It derives its method from yt-cluster-lite/tests/topology/32_schema_change.sh:
 # the cluster write is `begin; <stmt>; select yt_complete(true); commit;`, a
 # plain `psql` DDL is this node's own and is never replicated, and a failed
 # write is judged by whether any node holds its row. It asserts the two
@@ -49,7 +49,7 @@ rows_of() { q "$1" "select count(*) from $T where id = $2"; }
 
 # ---- setup: the same table on every node, registered for the cluster -------
 # `register_table` is the repository's helper; on a hand-built lab use the
-# operator tool, and see yt-cluster-tests/it_init.sql for what a fresh node
+# operator tool, and see yt-cluster-lite/tests/it_init.sql for what a fresh node
 # needs. This script assumes mw_t is already a synced table.
 for n in $ALL; do
 	ddl "$n" "drop table if exists $T;

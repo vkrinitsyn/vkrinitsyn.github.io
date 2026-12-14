@@ -2,7 +2,7 @@
 
 **Class: Verified** - everything quoted below is an assertion of a test that
 runs unattended, with the assertion group named.
-`yt-cluster-tests/topology/38_sge_worker.sh` carries twenty-seven assertion
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` carries twenty-seven assertion
 groups on the roll and runs in the nightly's second topology group
 (`topology/run_a.sh`, `PART_2`); W3 and W4 are the two this directory is built
 from, and `V1_0__a.sql` and `V2_0__block.sql` are that test's own two scripts
@@ -191,11 +191,11 @@ roll halts. **Shipped**, section 7, and it is in `history.sql`.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh`, W3 and W4. To run that test
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, W3 and W4. To run that test
 itself, the repository's fixture and its nightly driver do it:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -262,10 +262,10 @@ where scripts come from, section 5 for starting a roll, the order, the move, the
 30 s wait and the all-at-once setting, section 7 for the message table and the
 reading surfaces, section 8 for recovery, section 9 for the agent's invariants,
 section 10 for the absent HTTP way in.
-`yt-cluster-tests/topology/38_sge_worker.sh` - its header lists all twenty-seven
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - its header lists all twenty-seven
 assertion groups; W1 to W4 are the ones used here, and `V1_0__a.sql` and
-`V2_0__block.sql` are its own scripts. `yt-cluster-tests/topology/run_a.sh`
-`PART_2` for its nightly membership. `yt-cluster-tests/topology/env.sh` lines 169
+`V2_0__block.sql` are its own scripts. `yt-cluster-lite/tests/topology/run_a.sh`
+`PART_2` for its nightly membership. `yt-cluster-lite/tests/topology/env.sh` lines 169
 to 172 for the deterministic node uuid, and `ytserv/src/state/stat.rs`, the
 `DetailInfo` arm, for the `self` row that reports it.
 `sge/README.md` for the tool, its `psql` dependency and the rollback limit.

@@ -27,7 +27,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 
 2. **The evidence comes from four estates, and the nightly gates two of them**
    REVISED - the correction the new material's logdb row forced, generalised.
-   yt-cluster-tests/nightly/nightly.sh says in its own build() comment that
+   yt-cluster-lite/tests/nightly/nightly.sh says in its own build() comment that
    sge, rppd, schema_guard and signon are repositories "the nightly does not
    use" - it clears their build output and nothing more. So: sge's own cargo
    tests are gated by sge's own CI (sge/.github/workflows/coverage.yml - cargo
@@ -39,10 +39,10 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    none of the six workflows under sge/.github/workflows/ (apt, audit,
    coverage, sbom, scout, trivy) invokes either; the cluster's topology
    scripts and the package suites lxc/ and migrate/ are the two estates the
-   nightly does gate (yt-cluster-tests/README.md, nightly/nightly.sh).
+   nightly does gate (yt-cluster-lite/tests/README.md, nightly/nightly.sh).
 
 3. **W1 to W27: the roll taken apart assertion by assertion**
-   Unchanged. What yt-cluster-tests/topology/38_sge_worker.sh actually
+   Unchanged. What yt-cluster-lite/tests/topology/38_sge_worker.sh actually
    asserts, grouped rather than listed: order and origin (W3, W7), a halt and
    its recovery (W4, W15, W16, W17, W27), a worker that dies mid-roll (W5,
    W14), a node away and returned to (W6, W21), all at once by cluster and by
@@ -52,30 +52,30 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    narrow rights (W23, W24, W26).
 
 4. **One check argues correctness; the rest catch regressions**
-   Unchanged. W10 of yt-cluster-tests/topology/38_sge_worker.sh is the only
+   Unchanged. W10 of yt-cluster-lite/tests/topology/38_sge_worker.sh is the only
    assertion of the set that is an argument rather than a smoke test - nodes
    killed, paused, cut off and two down together during one roll with writes
    going on, ending with every node on one schema, every acknowledged write on
    every node and no row on some nodes only; beside it
-   yt-cluster-tests/topology/32_schema_change.sh compares each column's type,
+   yt-cluster-lite/tests/topology/32_schema_change.sh compares each column's type,
    nullability, default and position, the constraints and the named indexes
    before, during and after a roll, and states why triggers are left out of
    that comparison (installed per node by register_table).
 
 5. **The migration in: 145 checks, 31 minutes, on the real package**
-   Figures refreshed, argument unchanged. yt-cluster-tests/migrate/README.md -
+   Figures refreshed, argument unchanged. yt-cluster-lite/tests/migrate/README.md -
    Ubuntu 24.04 LXC containers, PostgreSQL 18 from apt.postgresql.org, the
    real .deb, ytctl --batch, systemd and one genuine PostgreSQL restart
    (max_prepared_transactions 0 to 100, shared_preload_libraries); four nodes
    joined one at a time, each from a dump of the one before, while every node
    already in the cluster keeps writing; a new term forced at the end by
    restarting the leader's ytserv (40_term.sh).
-   yt-cluster-tests/nightly/results.yaml records the suite at 145 passed, 0
+   yt-cluster-lite/tests/nightly/results.yaml records the suite at 145 passed, 0
    failed, 31 to 33 minutes, green in every entry through run 20261130-040041,
    whose totals were 8903 passed / 0 failed and which published 1.21.9.
 
 6. **The writers' own logs are the oracle: lost, phantom, foreign**
-   Unchanged. yt-cluster-tests/migrate/writer.sh sends one plain
+   Unchanged. yt-cluster-lite/tests/migrate/writer.sh sends one plain
    BEGIN/INSERT/COMMIT a second over TCP with a password and records what it
    was told - OK, ERR (clean error, nothing committed), NOC (nothing sent) or
    UNK (connection broke mid-transaction) - and migrate/verify.py judges the
@@ -86,7 +86,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    cluster, which reaches a new node in the dump alone.
 
 7. **A physical copy must catch what committed while it was being taken**
-   Unchanged. yt-cluster-tests/migrate/35_copy.sh and the migrate README's
+   Unchanged. yt-cluster-lite/tests/migrate/35_copy.sh and the migrate README's
    copy row: node 5 added by ytctl --copy - PostgreSQL stopped through
    systemd, the data directory moved aside, pg_basebackup, the request undone,
    identity rows cleared, the backup's end written beside the copy row - while
@@ -119,7 +119,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    authoritative change request, dates itself 2026-12-01 and says "nothing is
    built yet"; sge/TODO.md item 00 records sge's own half as built at 2.6.0
    and unpublished (sge diff, the snapshot's indexes and mark) with YT
-   Cluster's half open, and nothing in yt-cluster/ or yt-cluster-tests/
+   Cluster's half open, and nothing in yt-cluster/ or yt-cluster-lite/tests/
    references diff_before or diff_after. The compatibility rules, the trial
    node, the refusal and the forced all-at-once roll are the two reserved
    chapters' subject (PLAN's author note of 2026-11-30, cap/p2/00_rollout.md):
@@ -200,8 +200,8 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     REVISED - six concessions, two of them new. Every green figure here comes
     from one lab, one network, four to six nodes and one PostgreSQL major. The
     migrate suite is exempt from the coverage measurement, so its 145 checks
-    are a pass and not a coverage number (yt-cluster-tests/nightly/nightly.sh
-    COV_EXEMPT, yt-cluster-tests/README.md). NEW: sge's 16 example directories
+    are a pass and not a coverage number (yt-cluster-lite/tests/nightly/nightly.sh
+    COV_EXEMPT, yt-cluster-lite/tests/README.md). NEW: sge's 16 example directories
     each diff against a committed fixture and no CI runs any of them, so
     "tested" there means a human ran sge/test-all.sh against a Docker
     postgres:14. A green roll still says nothing about whether the change was
@@ -252,7 +252,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   cluster by anyone else, nor a failure report from one.
 - No defect history for the schema path. Part 1 chapter 25 could name nine
   topology defects and Jepsen's 51 findings; nothing in sge_worker.md, sge/ or
-  yt-cluster-tests collects the schema path's own historical defects in that
+  yt-cluster-lite/tests collects the schema path's own historical defects in that
   form, so this chapter cannot do defect-first what the house style prefers.
 - Almost no evidence for engines other than PostgreSQL. MySQL rests on one
   live MySQL 8.0 trial with no suite behind it, SQLite on the embedded use in
@@ -311,7 +311,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   chapter must not present the view as a near-term cluster feature.
 - NEW: that a compatibility verdict now closes Part 2's central gap. sge diff
   exists at 2.6.0 and TODO.md marks it unpublished; nothing in yt-cluster/ or
-  yt-cluster-tests/ reads diff_before or diff_after; rollout.md dates itself
+  yt-cluster-lite/tests/ reads diff_before or diff_after; rollout.md dates itself
   2026-12-01 and says "nothing is built yet". The cluster half is design, and
   it is the reserved chapters' subject, not this one's.
 - NEW, against the baseline outline itself: its line that the snapshot keeps

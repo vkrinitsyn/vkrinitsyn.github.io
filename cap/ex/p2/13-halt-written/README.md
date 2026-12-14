@@ -1,7 +1,7 @@
 # 13-halt-written - the halt is a row on every node, not a fact in one memory
 
 **Class: Verified** - everything quoted below is an assertion of a test in the
-repository, named. `yt-cluster-tests/topology/38_sge_worker.sh` W4 stages a
+repository, named. `yt-cluster-lite/tests/topology/38_sge_worker.sh` W4 stages a
 script that fails on one follower and then **stops that node with its failed row
 inside it**; W16 takes the history table away from a node mid-roll so it cannot
 record anything at all. The test runs unattended in the nightly's second
@@ -139,11 +139,11 @@ holds that node's part only. Report it as "3 of 6 nodes migrated, halted on
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh`, W4 and W16. To run that test
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, W4 and W16. To run that test
 itself:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -218,7 +218,7 @@ the two reasons for the duplication, the serial roll's known count and the
 refusal list; section 7 for the `msg` vocabulary, the halt's own `halt` row and
 the 60 s answer of a node that cannot write its row; section 8 for retry,
 abandon and the three rules. Status header: 2026-11-04, `sge` 2.3.0 and `ytserv`
-1.20. `yt-cluster-tests/topology/38_sge_worker.sh` - W4, W4b, W4c, W4d, W4e,
+1.20. `yt-cluster-lite/tests/topology/38_sge_worker.sh` - W4, W4b, W4c, W4d, W4e,
 W4f, W4g, W4h, W15, W16, W16a, W16b and W16c, and `V2_0__block.sql` and
 `V80_0__cw.sql` are its own scripts; `topology/run_a.sh` line 50 for its nightly
 membership. `ytserv/src/state/sge_worker.rs` - `MSG_HALTED` and `UNRUN_SHOWN`,

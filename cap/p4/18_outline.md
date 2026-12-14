@@ -21,7 +21,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    operating rules and the method. Status comes straight off the source:
    `yt-cluster/s3.md` line 3 says built (`ytserv/src/state/s3.rs`,
    `yt_s3_blob` in `ytpgc`), tested on RustFS by
-   `yt-cluster-tests/topology/39_s3_blob.sh` (29 asserted cases, 44.8 K).
+   `yt-cluster-lite/tests/topology/39_s3_blob.sh` (29 asserted cases, 44.8 K).
 
 2. **Four stores, four different questions, asked in four different places**
    The granularity of the decision differs per store and that is the chapter's
@@ -131,7 +131,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     `yt-cluster/mongo-document.md` states plainly that every design in it is a
     proposal and nothing is built. `yt-cluster/bson.md`;
     `yt-cluster/mongo-document.md` items 1-4;
-    `yt-cluster-tests/topology/29j_bson.sh`.
+    `yt-cluster-lite/tests/topology/29j_bson.sh`.
 
 12. **The decision method, in one table**
     **Derived**, and labelled as derived: four rows - a row that must be
@@ -245,10 +245,10 @@ protocol, the four size ceilings, the ticket contract, and the derived
 decision table. Figure 1.28.3 already carries the mode matrix, so this chapter
 should not redraw it.  Status of the material, per the book's R2 vocabulary:
 S3 is **shipped and tested** (s3.md line 3, and
-`yt-cluster-tests/topology/39_s3_blob.sh` asserts 29 cases S1-S29, listed in
-its header and summarised in `yt-cluster-tests/topology/README.md` line 75),
+`yt-cluster-lite/tests/topology/39_s3_blob.sh` asserts 29 cases S1-S29, listed in
+its header and summarised in `yt-cluster-lite/tests/topology/README.md` line 75),
 with `ignore` mode, mount-s3 and `ytctl`-installed RustFS all **not built**.
-BSON apply is **shipped and tested** (`yt-cluster-tests/topology/29j_bson.sh`,
+BSON apply is **shipped and tested** (`yt-cluster-lite/tests/topology/29j_bson.sh`,
 written 2026-10-29 without a run, first run the next nightly;
 `ytpgc/test_bson.sql` 20 assertions, diff-doc-rs C side 45 checks ASan/UBSan
 clean and fuzzed) with one **measured** number (RSS 25.4 to 25.6 MB over

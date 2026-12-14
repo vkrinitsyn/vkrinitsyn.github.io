@@ -617,7 +617,7 @@ AMQP, MQTT, HTTP и CloudEvents, где долговечный журнал мо
   47381468400 -R vkrinitsyn/etcd --log`): `cargo test --all-features`, затем
   сквозной скрипт, 24 пройдено, 0 не пройдено.
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/93b_etcd_upsert.sh` - заголовок и проверки U1 - U9; ночной запуск

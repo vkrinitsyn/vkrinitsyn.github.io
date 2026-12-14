@@ -71,7 +71,7 @@ The behaviour is per table, in the table's module-`A` row, encoded by
 prints what a node actually loaded; the cluster's merge test asserts it in
 band, before any other check, on every node, because every later assertion
 would also pass on a lucky arrival order with the feature off
-(`yt-cluster-tests`, `topology/96_jsonb_merge.sh`).
+(`yt-cluster-lite/tests`, `topology/96_jsonb_merge.sh`).
 
 Without `merge`, a replicated UPDATE of a document is a compare-and-set of
 the whole column: the receiver sets the writer's new document where it still
@@ -355,7 +355,7 @@ timeout.
 ## One document, every node writing it: three commit levels measured
 
 The project has one load built for the document surface:
-`yt-cluster-tests/mongodb/`. One collection, one document; each node's
+`yt-cluster-lite/tests/mongodb/`. One collection, one document; each node's
 pymongo writer increments a counter at a path of its own (`$inc` on
 `<path>.n`), four threads per writer, for 120 seconds, against its own node's
 gateway, with `retryWrites=false` and its own retry of any refused increment.
@@ -552,7 +552,7 @@ thing this chapter could not price - how often real concurrent writes intersect
 
 Public, quotable with attribution:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): `topology/96_jsonb_merge.sh`,
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): `topology/96_jsonb_merge.sh`,
   `topology/96b_merge_more.sh`, `topology/29j_bson.sh`; nightly runs
   `20261204-133615` (`topology-1`, `topology-4`, `unit`) and
   `20261204-050027` (`topology-1`, `topology-4`); `mongodb/README.md`,

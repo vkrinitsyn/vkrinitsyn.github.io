@@ -5,7 +5,7 @@
 #
 # NOT RUN for the book. The authoring machine has no PostgreSQL, no container
 # runtime and no cluster, so this file and its README show no output at all.
-# The method is yt-cluster-tests/topology/32_schema_change.sh - its schema
+# The method is yt-cluster-lite/tests/topology/32_schema_change.sh - its schema
 # digest, its cluster-write form, and its S8, which rolls an index and a NOT
 # NULL column with a default and then the contract step, and asserts the three
 # statement shapes afterwards. That script is held out of the nightly group run
@@ -86,7 +86,7 @@ for n in $NODES; do
 done
 say "   Register public.$T as a synced table before going on, then re-run with"
 say "   REGISTERED=1 set. The encoded configuration value comes from the"
-say "   operator tool, never by hand; yt-cluster-tests/it_init.sql is the"
+say "   operator tool, never by hand; yt-cluster-lite/tests/it_init.sql is the"
 say "   reference for what a fresh node needs."
 [ "${REGISTERED:-0}" = 1 ] || exit 0
 

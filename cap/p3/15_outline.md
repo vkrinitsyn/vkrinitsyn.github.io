@@ -51,7 +51,7 @@ chapter needs.
 
 4. **Measured: not one read failed across a rotation**
    The chapter's evidence, with its conditions: K12 of
-   yt-cluster-tests/topology/34_skv_store.sh loops readers on every node of a
+   yt-cluster-lite/tests/topology/34_skv_store.sh loops readers on every node of a
    4-node fixture through a rotation and asserts zero failures of the counted
    total, a second `--skv-rotate` refused while one runs, the envelope
    re-sealed under v2, v1's canary and every wrap but the recovery one
@@ -297,11 +297,11 @@ D16); yt-cluster/secrets.md (64.2 K - §The rule, §Roots, §YT Cluster,
 §Findings, F1, §Subproject: transparent DB column encryption with §Main config
 and §Apply, revert and rotation, §Review against security best practice
 R1-R19, §Implementation plan P1-P7); vkrinitsyn.github.io/yt/pillars.md
-(pillar 23); yt-cluster-tests/topology/34_skv_store.sh (393 lines, assertions
+(pillar 23); yt-cluster-lite/tests/topology/34_skv_store.sh (393 lines, assertions
 K12 rotate, K13 retire, K14 recovery, K15 value rotation);
 topology/35_skv_mtls.sh (M8 rotation under load, M10 a joiner through a pinned
 CA); topology/34d_colenc.sh (the `colenc_rotate` job row);
-yt-cluster-tests/release-notes/1.19.0.md and 1.20.8.md (the shipped-version
+yt-cluster-lite/tests/release-notes/1.19.0.md and 1.20.8.md (the shipped-version
 anchors); signon/README.md §Service accounts (read, then deliberately left out
 of the skeleton). Skimmed for orientation: cap/p3/00-part.md,
 cap/p3/15-key-rotation-revocation-recovery.md and 15_status.md (both still the

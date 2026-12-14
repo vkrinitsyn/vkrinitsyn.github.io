@@ -7,7 +7,7 @@
 # this is it.
 #
 # It is the same helper the repository's test uses to show a difference -
-# `group_diff()` in yt-cluster-tests/topology/38_sge_worker.sh, whose assertion
+# `group_diff()` in yt-cluster-lite/tests/topology/38_sge_worker.sh, whose assertion
 # W25h is that the diff carries `+CREATE INDEX sw_one_ix`.
 #
 #   export ORIGIN=n1 YX_DB=app

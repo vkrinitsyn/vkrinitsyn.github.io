@@ -1,7 +1,7 @@
 -- Version 10.0. The control for version 9.0: the same setting, an UNNAMED
 -- roll.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W9c, rolled with
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W9c, rolled with
 -- the ordinary source:
 --
 --   insert into public.sge_history (source, source_type, version, msg)

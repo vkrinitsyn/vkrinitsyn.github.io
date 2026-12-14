@@ -1,12 +1,12 @@
 # 02-app-key-per-node - a store and its certificates, with no two nodes sharing an app key
 
 **Class: Verified** - the lines quoted below are assertions S1 and S2 of
-`yt-cluster-tests/hier/15_store.sh`, a public script (PolyForm Noncommercial)
+`yt-cluster-lite/tests/hier/15_store.sh`, a public script (PolyForm Noncommercial)
 that the nightly's `hier` suite runs right after bringing its fixture up
 (`hier/run_all.sh`). The output shown is the nightly's own log of the run
 `20261204-080407`, suite `hier`, build 1.21.11, trimmed where marked. Nothing
 was run on the authoring machine.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host able to bring up the hierarchical fixture - eleven nodes in three
 clusters - and the cluster's package built for it.
 
@@ -74,7 +74,7 @@ cluster of four. The leader itself was wrapped for at genesis.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `hier/`, with
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `hier/`, with
 `YT_CLUSTER_DEB` naming the package to test:
 
 ```sh
@@ -111,7 +111,7 @@ a link, and a link needs the store.
 
 ## Source
 
-`yt-cluster-tests/hier/15_store.sh`, cases S1 and S2 as its header lists them;
+`yt-cluster-lite/tests/hier/15_store.sh`, cases S1 and S2 as its header lists them;
 `hier/10_up.sh` and `hier/env.sh` for the app key each node starts with;
 `hier/run_all.sh` for the order. The log is the nightly's record of run
 `20261204-080407`, suite `hier` (111 passed, 0 failed; this script 30 passed,

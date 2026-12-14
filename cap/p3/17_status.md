@@ -28,7 +28,7 @@ search of `ytserv/src` found no `alert_out.rs`, `http_out.rs` or
 | ytserv files every operational problem through one function into an alert table on the node | **shipped** - `yt-cluster/ytserv/src/state/alert.rs` module doc, `alert()` |
 | The table is beside the config table, same schema; the extension creates both | **shipped** - `alert.rs` `alert_table` doc comment |
 | 1.21.6 release notes name the table as where the split-brain check files | **shipped** - `yt-cluster/release-notes/1.21.6.md` (`yt_alert` source `split`; error code not reproduced) |
-| A public topology script drives a row into the table and checks it | **tested** - `yt-cluster-tests/topology/85_alert.sh`; nightly run `20261204-050027` `topology-1.log` 16/0 |
+| A public topology script drives a row into the table and checks it | **tested** - `yt-cluster-lite/tests/topology/85_alert.sh`; nightly run `20261204-050027` `topology-1.log` 16/0 |
 | The delivery design states nothing in it is built; its modules are not in the tree | **design** - `yt-cluster/alerts.md` line 3; §Modules; search of `ytserv/src` for `alert_out`, `http_out`, `notified` (only unrelated hits in `ping.rs`, `sge_worker.rs`, `ycoord.rs`) |
 | signon `notify` ships in 1.0.0, five channels | **shipped** - `signon/release-notes/1.0.0.md` §New |
 | signon `notify-templates` ships in 1.0.1 | **shipped** - `signon/release-notes/1.0.1.md` §New |

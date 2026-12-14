@@ -619,7 +619,7 @@ nightly в `ex/p3/02-linked-clusters/`; повторное принятие уч
 
 ## Источники
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/34_skv_store.sh` - K12 (ротация с читателями на каждом узле, вторая

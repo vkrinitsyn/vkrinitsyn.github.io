@@ -98,7 +98,7 @@ assert!(!path.exists(), "only the latest is kept");
 ```
 
 So the claim is **tested**, in the nightly
-(`yt-cluster-tests/nightly/nightly.sh`, stage `s_unit`: `cargo test
+(`yt-cluster-lite/tests/nightly/nightly.sh`, stage `s_unit`: `cargo test
 --workspace` in `yt-cluster`) rather than in a per-push workflow. Its fixture
 folder is the folder `foldertag.py` builds - `V1_0__a.sql`,
 `sub/V2_0__b.sql`, `.git/config` - because that is where the folder came from.
@@ -237,7 +237,7 @@ cd yt-cluster && cargo test -p ytserv a_folder_that_cannot_go_is_refused
 The cluster-side roll of a folder is W12, which needs the six-node fixture:
 
 ```sh
-cd yt-cluster-tests/topology && ./38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./38_sge_worker.sh
 ```
 
 ## What to look for
@@ -310,7 +310,7 @@ arm for the origin running from the archive it built; `ZIP_STORE` and
 `yt-cluster/ytserv/src/state/sge_worker_test.rs`
 `a_folder_becomes_one_archive_by_its_contents` and
 `a_folder_that_cannot_go_is_refused` - **tested**, in the nightly
-(`yt-cluster-tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
+(`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
 `yt-cluster`), quoted above; `an_archives_tag_cannot_climb_out_of_the_store`
 for the eleven tag forms a peer may not name.
 
@@ -322,7 +322,7 @@ name>.zip`, and the origin runs from it too" - and for the three columns on
 the row. `sge/src/dbm_zip.rs` for the symlink refused inside an archive, which
 is the rule this one matches.
 
-`yt-cluster-tests/topology/38_sge_worker.sh` W12, lines 513 to 529, for the
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` W12, lines 513 to 529, for the
 cluster side: refused from a node without the folder, zipped and carried to
 every node (W12b), the column present (W12c), and one archive tag beginning
 `zip:sge_w.zip@` on every node's row, `sort -u` giving exactly one line

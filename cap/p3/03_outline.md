@@ -125,7 +125,7 @@ chapter needs.
    so enroll and be approved again; a K row with the `@keyver` wrap missing
    holds older versions only and fails newer reads by name ("X row
    @wrap/4/<uuid> is missing here") until the leader's backlog rewrites it.
-   Cross-checked by `yt-cluster-tests/topology/34_skv_store.sh` K10 (the
+   Cross-checked by `yt-cluster-lite/tests/topology/34_skv_store.sh` K10 (the
    leader restarted holds v1 again, by the canary, at boot).
 
 10. **Paused keeps its key; retired loses the next one, not the last one**
@@ -162,11 +162,11 @@ chapter needs.
     P0-P7 and link TLS built on branch `skv`, merged into the main trees
     2026-10-13, all sixteen decisions D1-D16 taken by the owner on 2026-10-11;
     57 unit tests (`cargo test skv`); e2e
-    `yt-cluster-tests/topology/34_skv_store.sh`, `35_skv_mtls.sh`,
+    `yt-cluster-lite/tests/topology/34_skv_store.sh`, `35_skv_mtls.sh`,
     `36_skv_rppd.sh` green on a 4-node fixture 2026-10-13 at 63/0, 32/0 and
     8/0, and `hier/80_skv_link_tls.sh` at 30/0. Against that: no SKV suite is
-    in the nightly (checked - `yt-cluster-tests/nightly/` names none of these
-    scripts), the proposed `yt-cluster-tests/skv/` fixture B `yxskv` was never
+    in the nightly (checked - `yt-cluster-lite/tests/nightly/` names none of these
+    scripts), the proposed `yt-cluster-lite/tests/skv/` fixture B `yxskv` was never
     created and the scripts live in `topology/` instead, and D3's `--batch
     --bootstrap --skv` is **not built**, so nodes are approved one by one.
 
@@ -284,14 +284,14 @@ recovery", Operator surface, "Found on the way", Tests, Phases, Built,
 "Hierarchy and the app key" H1-H13, Open decisions D1-D3),
 yt-cluster/ytserv/skv.md (18 K - "The node key", Approval, "Module K: the
 approved keys", "Phase 1 vs Phase 2", "Known gaps"),
-yt-cluster-tests/topology/34_skv_store.sh (header K1-K15 plus the K1-K3
+yt-cluster-lite/tests/topology/34_skv_store.sh (header K1-K15 plus the K1-K3
 assertion code), vkrinitsyn.github.io/yt/pillars.md pillar 23. Style models
 read: cap/p1/16-consistency-as-configuration.md (and its Russian mirror, which
 fixes «Где довод не работает» and «Что дальше») and
 cap/p4/01-the-glue-moved-into-the-database.md (15.8 K, 10 content H2s - the
 "publish each subsystem's real contract" shape this chapter follows). Checked,
-not assumed: `yt-cluster-tests/skv/` does not exist (the proposed fixture B
-home; the scripts are in `topology/`), and `yt-cluster-tests/nightly/*.sh`
+not assumed: `yt-cluster-lite/tests/skv/` does not exist (the proposed fixture B
+home; the scripts are in `topology/`), and `yt-cluster-lite/tests/nightly/*.sh`
 references no skv script, which confirms the design doc's own "not in the
 nightly, as no SKV suite is". Two sources named in the plan row for other
 chapters were not needed here. One unresolved conflict between sources is

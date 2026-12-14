@@ -179,7 +179,7 @@ node's part only.
   shows is that it is never a rename: there is no roll in which the column has
   one name on one node and another on another.
 - **Any of this gated by a build.** The public test of this chapter's subject,
-  `yt-cluster-tests/topology/32_schema_change.sh`, does run the expand roll
+  `yt-cluster-lite/tests/topology/32_schema_change.sh`, does run the expand roll
   under writes, the gate reporting and clearing, a second roll, and the
   contract step - but it is **held out of the automated group run** on the
   owner's call of 2026-10-12, until a TCP-attached spare node stops missing
@@ -213,15 +213,15 @@ or `constraint` on an existing declaration produces no `ALTER TABLE` - and for
 explicit `V` script, and its *Built in sge* section for a foreign key given to a
 column there before being incompatible.
 
-`yt-cluster-tests/release-notes/1.18.86.md`, published 2026-10-13, *Fixed*, for
+`yt-cluster-lite/tests/release-notes/1.18.86.md`, published 2026-10-13, *Fixed*, for
 the dropped column still counted in the rows the extension sent, and
 `yt-cluster-lite/ytpgc/src/yt_cluster.c` for the code and the comment recording
 the failure mode, the placeholder name and the attribute-number keying that
 keeps every remaining column addressed as it was.
-`yt-cluster-tests/topology/32_schema_change.sh` for the same sequence as an
+`yt-cluster-lite/tests/topology/32_schema_change.sh` for the same sequence as an
 assertion suite, S1 to S9, including its own contract step and the three
 statement kinds of phase 4; `topology/run_a.sh` for the hold of 2026-10-12 and
-the by-hand instruction. `yt-cluster-tests/it_init.sql` for the configuration
+the by-hand instruction. `yt-cluster-lite/tests/it_init.sql` for the configuration
 rows a fresh node needs.
 
 `sge/e2e/run.sh` steps Y1 and Y2 with `sge/e2e/compose.yml` and

@@ -115,7 +115,7 @@ chapter needs.
    after the host refused, and the URL logged only as `https://host/...`
    because its path can be the secret; `etcd/bridge.md` §HTTP and HTTPS, with
    the HTTP target's arrival dated in
-   `yt-cluster-tests/release-notes/1.20.10.md`.
+   `yt-cluster-lite/tests/release-notes/1.20.10.md`.
 
 10. **TLS trust is the `?ca=` file, and there is no mTLS**
     Settles the thesis's TLS-and-logins half: `amqps://`, `mqtts://`,
@@ -152,7 +152,7 @@ chapter needs.
     a `yt_info('E')` `bridge` row reading `off`, `running #N`, `waiting:` or
     `refused:` with the password masked; `etcd/agent.md` §In YT Cluster,
     `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge in ytserv-all, and
-    `yt-cluster-tests/release-notes/1.20.8.md`.
+    `yt-cluster-lite/tests/release-notes/1.20.8.md`.
 
 13. **What has been run against a real broker, and what has only been read**
     States the evidence with R2 tags instead of implying coverage: the
@@ -165,7 +165,7 @@ chapter needs.
     Spring's listeners and the CloudEvents SDKs are named as readers of these
     shapes and were never run - and in the cluster a single end-to-end test,
     MQTT only, by hand on ytserv-all:
-    `yt-cluster-tests/topology/36b_skv_bridge.sh` assertions B1 to B8;
+    `yt-cluster-lite/tests/topology/36b_skv_bridge.sh` assertions B1 to B8;
     `etcd/bridge.md` §Tests and that script's header.
 
 14. **Where the argument fails**
@@ -178,7 +178,7 @@ chapter needs.
     and no batching; there is no mTLS anywhere and no TLS on the listener; and
     not one number exists for any of it - `etcd/bridge.md` §Built, and not,
     §Delivery, `etcd/agent.md` §Known gaps, and the absence of any bridge
-    figure in `yt-cluster-tests/BENCH.md` and `cluster-test1..3.md`.
+    figure in `yt-cluster-lite/tests/BENCH.md` and `cluster-test1..3.md`.
 
 15. **What follows**
     Hands over: chapter 11 is the one target that is not a wire out but a sink
@@ -191,7 +191,7 @@ chapter needs.
 
 - No number exists for the bridge anywhere: no throughput, no per-message
   latency, no comparison between the four targets, and nothing on what strict
-  one-at-a-time ordering costs. `yt-cluster-tests/BENCH.md` and
+  one-at-a-time ordering costs. `yt-cluster-lite/tests/BENCH.md` and
   `cluster-test1..3.md` do not touch it, so under R3 the chapter may describe
   the ceiling and may not price it - every performance sentence has to be
   qualitative.
@@ -208,7 +208,7 @@ chapter needs.
   `topology/36b_skv_bridge.sh` tests MQTT only, by hand, on ytserv-all, and is
   not in the nightly; there is no cluster test of the AMQP, Kafka or HTTP
   targets, and none of the sge-notify-queue-to-CI path that
-  `yt-cluster-tests/release-notes/1.20.10.md` advertises.
+  `yt-cluster-lite/tests/release-notes/1.20.10.md` advertises.
 - No third-party application has been run but one. Spring `@JmsListener`,
   Spring Integration MQTT, Spring Kafka, `python-qpid-proton`, `paho-mqtt`,
   `confluent-kafka` and the CloudEvents SDKs are named as readers of these
@@ -255,7 +255,7 @@ chapter needs.
   has.
 - Whether the HTTP target is in a published etcds release is not stated by
   etcds itself: no `etcd/release-notes/*.md` mentions it, and only
-  `yt-cluster-tests/release-notes/1.20.10.md` dates it, as etcds 0.24.0
+  `yt-cluster-lite/tests/release-notes/1.20.10.md` dates it, as etcds 0.24.0
   bundled on 2026-11-04. The chapter's status sentence has to rest on the
   cluster's note, not the crate's.
 
@@ -278,7 +278,7 @@ environment, a secret on the command line warned of, ETCD-E227);
 `etcd/release-notes/0.22.1.md` (bridges arrive 2026-10-29, the crate having
 been etcd2jms until that day), `0.23.0.md` (credentials and certificates from
 files, a CA file of two during a rotation), `0.24.0.md`, `0.25.0.md`,
-`0.25.1.md`.  Cluster side: `yt-cluster-tests/release-notes/1.20.8.md`
+`0.25.1.md`.  Cluster side: `yt-cluster-lite/tests/release-notes/1.20.8.md`
 (published 2026-11-02: the bridge in ytserv-all, 16 node-level `bridge_*`
 settings, passwords from the secret store by name, the four `yt_info('E')`
 states, the `/secret/` refusal, the regular ytserv's warning, and the 0.23.0
@@ -286,9 +286,9 @@ bridge fixes including `amqps://` starting TLS and a local queue not being
 bridged out) and `1.20.10.md` (published 2026-11-04: the HTTP/HTTPS target via
 etcds 0.24.0, bridge messages in six languages, and the sge roll's outcome
 going to `sge_notify_queue` for a bridge to forward). These two are public
-(R4: `yt-cluster-tests` is PolyForm Noncommercial, quotable with attribution)
+(R4: `yt-cluster-lite/tests` is PolyForm Noncommercial, quotable with attribution)
 and are the chapter's dating evidence.
-`yt-cluster-tests/topology/36b_skv_bridge.sh` read for its header's assertions
+`yt-cluster-lite/tests/topology/36b_skv_bridge.sh` read for its header's assertions
 B1-B8 and its tail (the rebuild on a secret put, the password absent from
 every config row and log, the `/secret/` prefix refused) - the only end-to-end
 cluster test, MQTT only, explicitly "by hand" and skipped unless the nodes run
@@ -303,7 +303,7 @@ the one "Not built" item: the broker's CA comes from a PEM file, not from skv.
 Nothing dated, owner-attributed or deliberative from that file will be
 reproduced.  Checked and empty: `vkrinitsyn.github.io/yt/pillars.md` contains
 no bridge, Kafka, JMS, MQTT or CloudEvents mention;
-`yt-cluster-tests/BENCH.md` mentions "bridge" only about Pushgateway;
+`yt-cluster-lite/tests/BENCH.md` mentions "bridge" only about Pushgateway;
 `topology/` has exactly one file matching bridge. House style and section
 shape taken from `cap/p1/16-consistency-as-configuration.md` (29.9 K, 13 H2
 sections, closing with "Where the argument fails" and "What follows") and the

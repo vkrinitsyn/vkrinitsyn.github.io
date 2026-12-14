@@ -343,7 +343,7 @@ The handover call, its three forms of node identifier, the force flag and the
 two gates it bypasses, the verification from a third node, the twelve seconds of
 agreement and stability, and the step-down defect with its explanation are
 chapter 18's §The cheapest one is an operator command, from
-`yt-cluster-tests/cluster-test2.md`'s appendix. The convention of printing the
+`yt-cluster-lite/tests/cluster-test2.md`'s appendix. The convention of printing the
 `yt_info('E')` payload rather than parsing it, and the roster digest, are
 `ex/p1/13-roster-rows`'. The "how far behind" fields are chapter 15's and
 `ex/p1/15-how-far-behind`'s. That nothing is lost while an election runs is

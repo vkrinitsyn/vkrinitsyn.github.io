@@ -357,7 +357,7 @@ sentences changed because of what the first one found.
   written and what replicates it.
 - `yt-cluster/az.md` - the placement guardrail that narrows the options, and
   the alert that stands until an operator acts.
-- `yt-cluster-tests/cluster-test3.md` - the prices quoted here, and the
+- `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted here, and the
   single-source caveat.
 - Chapters 03, 08, 15 and 16 of this part for the rules the questions encode;
   this chapter adds no new mechanism.

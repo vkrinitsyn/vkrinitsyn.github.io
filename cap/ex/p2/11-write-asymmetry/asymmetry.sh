@@ -36,7 +36,7 @@
 # Requires: a three-node lab - three PostgreSQL 18 instances with the cluster
 # extension installed and the service running, reachable from one another,
 # max_prepared_transactions raised, and the table registered for synchronisation
-# (yt-cluster-tests/it_init.sql is the reference for the rows a fresh node
+# (yt-cluster-lite/tests/it_init.sql is the reference for the rows a fresh node
 # needs). `psql` on this host reaching every node. A user who may create and
 # drop a table in the target schema and write the registration row.
 #

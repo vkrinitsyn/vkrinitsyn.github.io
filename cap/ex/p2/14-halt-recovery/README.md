@@ -2,7 +2,7 @@
 
 **Class: Verified** - every row, refusal and recovery statement quoted below is
 an assertion of a test that runs unattended, with the assertion named. The
-cluster half is `yt-cluster-tests/topology/38_sge_worker.sh`, twenty-seven
+cluster half is `yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven
 assertion groups in the nightly's second topology group (`topology/run_a.sh`,
 `PART_2`): W4 for the halt and the retry, W15 for the abandon, W16 for a node
 that cannot write its row, W17 for one never told the roll finished, and W27g to
@@ -294,13 +294,13 @@ a rehearsal having been run**.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh` and
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` and
 `ytserv/src/state/sge_worker_test.rs`. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker
 cargo test -p sge dbm_log                                     # the one edit
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -390,7 +390,7 @@ it; `LEAD_CHECK` = 15 s and `UNRUN_SHOWN` = 60 s for the two timings.
 `a_newer_row_of_a_halted_or_done_version_is_held`,
 `a_node_heard_of_a_halt_by_its_rows`, `a_version_rolls_at_what_it_is_deployed_at`
 and `a_halt_is_over_when_the_end_of_the_roll_is_newer_than_it`.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W4 to W4h for the halt and the
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W4 to W4h for the halt and the
 retry, W8c to W8g for the same under all-at-once, W15 to W15c for the abandon,
 W16 to W16c for a node that cannot write its row, W17 and W17b for one never
 told, W27g to W27k for a row of another commit beside a halt. `V2_0__block.sql`

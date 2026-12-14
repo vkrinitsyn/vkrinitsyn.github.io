@@ -387,7 +387,7 @@ PostgreSQL, нет общего расположения файлов, нет к
 
 ## Источники
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/95_partition.sh` - начальное зерно, выполненные предикаты, сумма и

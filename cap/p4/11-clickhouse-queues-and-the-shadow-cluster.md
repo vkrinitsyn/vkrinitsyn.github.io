@@ -254,7 +254,7 @@ again. **Tested**: `empty_db_mirrors_the_postgres_schema` and
 The sink issues no DDL. ClickHouse must already hold a table whose columns
 match, and a missing or mismatched table is a 4xx, which the previous
 section counts as lost. The topology test `94_clickhouse.sh` in
-`yt-cluster-tests` states it as a heading - the sink does not create the
+`yt-cluster-lite/tests` states it as a heading - the sink does not create the
 table - and creates `ch_t` in ClickHouse before it points the cluster at it.
 
 The nightly shows insert-only from outside. The test commits three rows and
@@ -542,7 +542,7 @@ commit `9cffb8e`; crates.io lists 0.25.2 with the `clickhouse` feature):
   (`gh run view 47381468400 -R vkrinitsyn/etcd --log`) - the 15
   `clickhouse::` tests passed.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/94_clickhouse.sh` - the header's table, The sink does not create

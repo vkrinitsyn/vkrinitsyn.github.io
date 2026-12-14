@@ -314,7 +314,7 @@ there - nothing named for Part 5 is under `yt-cluster/`. The plan already
 cites `ytcluster_ui/TODO.txt` for chapter 04, so the repository is known; the
 location table just needs the row. `combined-config.md` (chapter 06's source)
 was not looked for in this task.  NOT FOUND: no `yui`-related material in
-`yt-cluster-tests/` (a recursive grep there was abandoned after it exceeded
+`yt-cluster-lite/tests/` (a recursive grep there was abandoned after it exceeded
 two minutes on the network drive, so this is "not found within the time
 taken", not "confirmed absent"). The yui suites live in
 `ytcluster_ui/tests/` instead (SUITES.md).

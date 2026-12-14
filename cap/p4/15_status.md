@@ -23,7 +23,7 @@ DBinvent/yt-cluster-lite --log`): `coverage` `47476676017`, `e2e`
 occurs in none of the three logs. crates.io API (2026-12-04): `yt-core`
 max 1.21.0, created 2026-11-14, features `default`, `lite`, `service`,
 `tls`, `turso` - no `mysql`. `schema_guard` (public, GitHub):
-`agent.md` 1-200. `yt-cluster-tests`: `hier/run_all.sh` (sequence 10 to
+`agent.md` 1-200. `yt-cluster-lite/tests`: `hier/run_all.sh` (sequence 10 to
 80); `nightly/logs/20261204-175924/build.log` and
 `20261204-133615/build.log` (grep: deb of 8 binaries, `yt-lite` and no
 `yt-lite-mysql`); no lite or mysql test in any of the four nightly runs'
@@ -162,9 +162,9 @@ node". External: MySQL 8.0 Reference Manual pages `create-trigger.html`,
 | Service, Turso, SQLite tests green on `90679c2` | **tested** - `coverage` `47476676017`, `sqlite` `47476675969`, `e2e` `47476676050` (54 passed, 0 failed; `S1`, `T1`) |
 | MySQL tests compiled only with `mysql`; CI never enables it; `mysql` absent from all three logs | **shipped** (tests exist, in no run) - `lib.rs` gate; workflows `coverage.yml`, `e2e.yml` (`cargo test --workspace`); logs grep |
 | Live MySQL test `#[ignore]`d without `YT_MYSQL_URL`; no recorded run found | **shipped** - `mysql_test.rs` |
-| No MySQL leaf in `e2e/run.sh` or `yt-cluster-tests` | **derived** - logs and grep |
+| No MySQL leaf in `e2e/run.sh` or `yt-cluster-lite/tests` | **derived** - logs and grep |
 | `85_lite.sh` L1-L9, `87_load.sh` pg/Turso/SQLite leaves, six dumps; not in `run_all.sh`; in none of the four nightly runs | **shipped** - script headers; `hier/run_all.sh`; nightly logs grep |
-| 98 checks per leaf kind | **asserted** - `yt-cluster-tests/release-notes/1.21.8.md` |
+| 98 checks per leaf kind | **asserted** - `yt-cluster-lite/tests/release-notes/1.21.8.md` |
 | No measurement for any non-PostgreSQL form | **derived** - no source found |
 
 ## Outline points changed or dropped

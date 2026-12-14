@@ -451,7 +451,7 @@ permalink: /cap/ru/1/19-virtual-dynamic-partitioning/
 - `yt-cluster/az.md`, раздел про ограждение режима фиксации - множество узлов
   как знаменатель участников, прочитанное против кода, и что значат `half` и
   `all` на размещённой таблице.
-- `yt-cluster-tests/topology/README.md` - живые проверки за поверхностью
+- `yt-cluster-lite/tests/topology/README.md` - живые проверки за поверхностью
   раскладки и правилами размещения.
 
 <!-- nav -->

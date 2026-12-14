@@ -146,7 +146,7 @@ chapter needs.
     and adopting auth needs one `peer_token` from the cluster's secret store
     and signon's tables in the cluster's database first. Exercised by
     `topology/93_etcd.sh`, `93b_etcd_upsert.sh`, `36b_skv_bridge.sh`,
-    `92_rppd.sh` and `pipeline/` in `yt-cluster-tests`, nightly. Source:
+    `92_rppd.sh` and `pipeline/` in `yt-cluster-lite/tests`, nightly. Source:
     `etcd/agent.md` §In YT Cluster, §Approvals - not adopted yet, §Auth - not
     adopted yet; `rppd/README.md` §End-to-end tests.
 

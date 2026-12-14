@@ -12,7 +12,7 @@ corrected together, in both editions.
 
 Sources read at `rppd` commit `6f4e781` (0.2.23, clean working tree for
 `rppd/src`, `README.md`, `rppd.yaml`). Runs read: nightly `20261204-175924`
-(`yt-cluster-tests/nightly/results.yaml`,
+(`yt-cluster-lite/tests/nightly/results.yaml`,
 `nightly/logs/20261204-175924/topology-py.log`) and `rppd` CI run
 46928313824 (`gh run view 46928313824 -R vkrinitsyn/rppd --log`).
 

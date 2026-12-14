@@ -498,7 +498,7 @@ examples and are not repeated here.
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/34_skv_store.sh` - K1 and K3 (a node without the key says so; the
   canary `ok` after genesis), K2 and K4 (genesis on the leader only, once), K5

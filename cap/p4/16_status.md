@@ -27,7 +27,7 @@ schedule, `COMMUTE_SEED: 4`, `COMMUTE_ROUNDS: 50000`; `e2e: 147 passed, 0
 failed (24 cases)`; TOTAL lines 93.67%; C plain and sanitizer runs `17
 passed` / `45 passed`). crates.io API (2026-12-04): `diff_doc` max 1.2.0,
 created 2026-12-02, features `bson`, `default`, `i18n`, `patch`, `proto`,
-`verbose`. `yt-cluster-tests`: `topology/96_jsonb_merge.sh` 1-240, 380-470;
+`verbose`. `yt-cluster-lite/tests`: `topology/96_jsonb_merge.sh` 1-240, 380-470;
 `topology/86_schema_block.sh` 1-40; `nightly/logs/20261204-133615/topology-1.log`
 590-705; `nightly/logs/20261204-050027/topology-1.log` (grep: 96 and 96b
 PASS); `nightly/logs/20261204-175924/topology-3.log` 80-108; `suites.tsv` of

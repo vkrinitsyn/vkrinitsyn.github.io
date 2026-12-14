@@ -63,7 +63,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    node deploys that commit and holds it in its own row's `script_tag`, and a
    node fetches it by hash, then by every branch, so a commit on a non-default
    branch is still found. sge_worker.md §3 "One revision per roll"; tested by
-   `yt-cluster-tests/topology/38_sge_worker.sh` W13 (branch moves during the
+   `yt-cluster-lite/tests/topology/38_sge_worker.sh` W13 (branch moves during the
    roll), W13b (the next commit's column is absent on every node) and W13c
    (one commit on every row).
 
@@ -269,7 +269,7 @@ and S3 storage, YT Cluster); yt-cluster/rdbm.md (§§1-6); sge/src/dbm_git.rs
 (module doc, `redact`, `without_userinfo`, `userinfo`, `cache_name`,
 `ssh_command`, `materialize`, 21 `#[test]` names); sge/src/dbm_zip.rs (module
 doc incl. §Safety and §\"Next: blob and S3 storage\", 7 `#[test]` names);
-yt-cluster-tests/topology/38_sge_worker.sh (the W1-W27 assertion header and
+yt-cluster-lite/tests/topology/38_sge_worker.sh (the W1-W27 assertion header and
 the W11/W12/W13 bodies, lines 460-560). Skimmed: yt-cluster/secrets.md §§The
 rule, Roots, YT Cluster; yt-cluster/s3.md §Requirements (module B's `secret`);
 sge/examples/ (16 directories; `tag/` is the `script_tag`-override example
@@ -278,7 +278,7 @@ this chapter can cite).  Versions to date the status tags with: sge 2.5.1
 header is dated 2026-11-04 against sge 2.3.0 / ytserv 1.20, so every \"works\"
 row in it is two minor versions behind the tree and the chapter should date
 its claims from the file, not from today.  Disclosure (R4): `sge/**` is MIT
-and `yt-cluster-tests/**` is PolyForm Noncommercial and public - quote both
+and `yt-cluster-lite/tests/**` is PolyForm Noncommercial and public - quote both
 freely with attribution, and the unit-test and W-check names are quotable
 verbatim as assertions, which is where most of this chapter's **tested** tags
 come from. `yt-cluster/sge_worker.md`, `rdbm.md`, `secrets.md` and `s3.md` are

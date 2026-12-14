@@ -6,7 +6,7 @@
 #
 #   GIT_ROOT=/path/to/the/checkouts sh gates.sh
 #
-# GIT_ROOT holds yt-cluster-tests/ and sge/ side by side. Each line printed is
+# GIT_ROOT holds yt-cluster-lite/tests/ and sge/ side by side. Each line printed is
 # <file>:<line>  <the text that was read>. A cell that cannot be found prints
 # MISSING and the script exits 1: that is the signal that gates.csv and the tree
 # have parted company, which is the only thing this script is for.
@@ -16,7 +16,7 @@
 # front of a reader who will then look at the table.
 set -u
 GIT_ROOT="${GIT_ROOT:-$(cd "$(dirname "$0")/../../../../.." && pwd)}"
-T="$GIT_ROOT/yt-cluster-tests"
+T="$GIT_ROOT/yt-cluster-lite/tests"
 S="$GIT_ROOT/sge"
 rc=0
 

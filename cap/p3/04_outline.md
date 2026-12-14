@@ -253,7 +253,7 @@ in full); vkrinitsyn.github.io/yt/pillars.md (pillar 23, and 26/29 for
 context); yt-cluster/release-notes/1.21.7.md; yt-cluster/TODO.md (the link-TLS
 warning block at lines 95-130); yt-cluster/yt-lite.md (§Its CA, §No az);
 yt-cluster/ytserv/locales/en.yml (smcfg-peer_tls, YT-E1549, YT-E1550 - the
-knob is shipped and localised); yt-cluster-tests/topology/35_skv_mtls.sh (245
+knob is shipped and localised); yt-cluster-lite/tests/topology/35_skv_mtls.sh (245
 lines, in full), 98_skv_join.sh (header and section list), 34b_doors.sh (in
 full), run_a.sh (the suite sequence). Skimmed: yt-cluster/combined-config.md
 (module X/K/J scope), arch1_22.md (nothing on admission or mTLS). House style

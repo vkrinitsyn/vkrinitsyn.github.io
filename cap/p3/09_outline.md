@@ -138,7 +138,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
     with sal 3, dave two departments and sal 1, erin mapped by no rule and so
     no token at all, frank a department and no level, therefore no row of a
     table that declares one; and the four shapes a table's `security` can take
-    (yt-cluster-tests/labac/README.md §The fixture, with signon.json and
+    (yt-cluster-lite/tests/labac/README.md §The fixture, with signon.json and
     schema.yaml beside it). The end-to-end verification claim itself is
     chapter 19's.
 
@@ -188,7 +188,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
 - Dated status is inconsistent across sources and no source restates it at one
   date: arch1_22.md's 2026-11-21 part-5 note lists 'a person's subject through
   ytproxy (a JWT login)' as not built, while the 2026-11-22 fixture in
-  yt-cluster-tests/labac runs a person's token through ytproxy in both modes;
+  yt-cluster-lite/tests/labac runs a person's token through ytproxy in both modes;
   signon 1.2.0 is 'not published yet'. The chapter must date each claim to the
   file it came from and say which it could not resolve.
 - No audit evidence for the level path. signon 1.2.0 adds audit of label and
@@ -232,7 +232,7 @@ security access level, sal' plus '[done] The mode'; yt-cluster/secrets.md
 (greps for labac/level: the encryption level table, R1/R3/R5/R7, P3a/P7 status
 rows, V1); schema_guard/src/security.rs header and its `SQL` constant, and the
 asserted policy text in schema_guard/src/labac_test.rs;
-yt-cluster-tests/labac/README.md (8.1 K, the fixture and what the checks
+yt-cluster-lite/tests/labac/README.md (8.1 K, the fixture and what the checks
 show); vkrinitsyn.github.io/yt/pillars.md (9.0 K, no LABAC mention). House
 style absorbed from cap/p1/16-consistency-as-configuration.md (29.9 K, 13 H2)
 and cap/p4/01-the-glue-moved-into-the-database.md (15.8 K, 10 H2);
@@ -241,7 +241,7 @@ plan's named sources: both exist and are substantial. signon/DESIGN.md (17.7
 K) contains no LABAC, level or ABAC material at all - greps return nothing -
 so it is useful to chapters 06 and 08 and not to this one; the plan does not
 name it here, correctly. The plan does not name signon/src/labac.rs,
-src/labac_test.rs, schema_guard/src/security.rs or yt-cluster-tests/labac/,
+src/labac_test.rs, schema_guard/src/security.rs or yt-cluster-lite/tests/labac/,
 which are where status is actually settled; I treated them as evidence for
 shipped/tested wording, and left the end-to-end verification claim to chapter
 19 and the enforcement detail to 11-14. One source I did not read: ytproxy's

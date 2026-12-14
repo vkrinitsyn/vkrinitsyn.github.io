@@ -18,7 +18,7 @@ in the row.*
 | Claim | Status |
 |---|---|
 | On one node a source needs no name: `source_dir=./sql` is the whole contract, and the history row carries each script's version and content checksum and no path | **shipped** - `sge/README.md` *Usage*; the row's columns are chapter 03's, `sge/src/hl_table.yaml` |
-| The rule is a place rather than a path - put it on the node you start from - and a `yt:roll` row written on a node that has neither the file nor the folder is refused with the reason on the row | **shipped** - `yt-cluster/sge_worker.md` section 3; **tested** on the six-node topology fixture, W11 for a missing archive and W12 for a missing folder in `yt-cluster-tests/topology/38_sge_worker.sh` |
+| The rule is a place rather than a path - put it on the node you start from - and a `yt:roll` row written on a node that has neither the file nor the folder is refused with the reason on the row | **shipped** - `yt-cluster/sge_worker.md` section 3; **tested** on the six-node topology fixture, W11 for a missing archive and W12 for a missing folder in `yt-cluster-lite/tests/topology/38_sge_worker.sh` |
 | Another file sitting at that path on another node is not used: the origin's is what rolls | **tested** - W11f and W11g, a decoy archive planted at the operator's path on a peer and the peer running the origin's scripts instead |
 | Three sources, exactly one per run, the order fixed and the first found winning: `source_zip`, then `source_git`, then `source_dir` | **shipped** - `source_of` and the `Source` enum in `yt-cluster/ytserv/src/state/sge_worker.rs`, whose arms are in that order; `yt-cluster/sge_worker.md` section 3's precedence table. **tested** - `a_rolls_source_is_zip_then_git_then_a_folder` and `a_rolls_source_is_taken_from_the_rows_in_order_and_an_empty_row_is_none` in `sge_worker_test.rs` |
 | What makes each the same everywhere: the archive's md5 checked by the receiver, the commit the origin resolved, the folder's md5 | **shipped** - `yt-cluster/sge_worker.md` section 3 |
@@ -34,7 +34,7 @@ in the row.*
 | With no explicit `script_tag` the resolved commit, twelve hex digits of it, is written into `sge_history.script_tag`; an explicit one replaces it | **shipped** - `sge/README.md`, `sge/src/dbm_log.rs` falling back to `dbm_git::revision()`; the override shown on one node by `sge/examples/tag/` |
 | The ref is resolved once, on the origin, before the roll starts, and every node deploys and records that whole commit | **shipped** - `sge_source_tag`'s git arm calling `resolve_git` in `yt-cluster/ytserv/src/state/sge_worker.rs`, with `sge/src/dbm_yt.rs` behind it; **tested** - `a_row_names_a_whole_commit_of_git` and `only_a_commit_is_a_ref` |
 | A node finds the commit by fetching the hash and failing that every branch, so a commit on a non-default branch is found; a fork's pull-request head is not | **tested** for the first - `a_commit_of_another_branch_is_found`; the second is **derived** from the same fetch path, no test covers it |
-| W13 end to end: a roll from a non-default branch, a second script committed onto it mid-roll and the repository re-shipped to every node, the first commit's column present and the second's absent (W13b), every node's row naming the same whole commit (W13c) | **tested** - `yt-cluster-tests/topology/38_sge_worker.sh`, re-read 2026-12-02, which waits for the origin's `yt:done`, commits, re-ships and only then waits for the rest |
+| W13 end to end: a roll from a non-default branch, a second script committed onto it mid-roll and the repository re-shipped to every node, the first commit's column present and the second's absent (W13b), every node's row naming the same whole commit (W13c) | **tested** - `yt-cluster-lite/tests/topology/38_sge_worker.sh`, re-read 2026-12-02, which waits for the origin's `yt:done`, commits, re-ships and only then waits for the rest |
 | A zip is unpacked into `<tmp>/<archive name>/` and the directory removed when the run ends, completed or failed; three more keys, `source_zip_max_mb` defaulting to 1024; the tag `zip:<name>@<md5>` at twelve hex digits | **shipped** - `sge/README.md` *A zip archive as a script source*; the unpack-and-remove cycle **tested** - `a_zip_is_unpacked_for_the_run_and_removed_after` |
 | An entry that would land outside the directory, and one that inflates past the cap counted as bytes are written, each fail the run and take the half-unpacked directory | **tested** - `an_entry_outside_the_directory_refuses_the_archive` and `an_archive_past_the_cap_is_refused` |
 | A symlink entry is refused too, without a check of its own among the module's seven | **shipped** - re-counted 2026-12-02: `sge/src/dbm_zip.rs` carries exactly seven named checks and none of them names a symlink |
@@ -82,7 +82,7 @@ way only: its S1 and M1 cases are the only unattended exercise of `sge-sqlite`
 and `sge-mysql` anywhere, and each hands its binary a directory, so it does not
 exercise a zip or a git source through them. No row here rests on it.
 
-The cluster side is `yt-cluster-tests/topology/38_sge_worker.sh`, the nightly
+The cluster side is `yt-cluster-lite/tests/topology/38_sge_worker.sh`, the nightly
 on the six-node fixture `env.sh` defines; W11, W12 and W13 are this chapter's
 groups, and every W tag cited in the chapter was re-read in that file on
 2026-12-02. The ytserv checks named above -

@@ -404,7 +404,7 @@ the language model of chapter 20 is its consumer.
 
 Public, quotable with attribution:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): nightly runs
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): nightly runs
   `20261204-050027` and `20261204-133615`, suite `unit` (the five
   `state::dns` tests, `a_round_of_a_node_that_serves_dns_refreshes_its_records`,
   `a_dns_row_committed_at_run_time_does_not_freeze_the_node`, all `ok`);

@@ -595,7 +595,7 @@ INSERT ... VALUES и UPDATE по ключу. Запрос, который фил
 - `signon/README.md` (MIT), раздел Groups that encrypt columns.
 - зашифрованный столбец и администратор меток `schema_guard` (MIT): его схема
   формата и SQL-таблицы.
-- `yt-cluster-tests` (PolyForm Noncommercial): скрипт топологии для таблицы
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): скрипт топологии для таблицы
   аудита шифрования столбцов и утверждения заданий; демонстрация LABAC.
 
 Примечания к выпуску: `ytproxy/release-notes/0.3.0.md` (не опубликовано) и

@@ -7,7 +7,7 @@ Simulated case has to be stated, because it cuts both ways: the program is not a
 model of the oracle, it is the migration suite's own `verify.py`, copied byte for
 byte - `sha256
 bdaf64cddce3b5ec20303460ed43c865957e01222c7f4f5468ff4b6be7bd35f5`, the same for
-`yt-cluster-tests/migrate/verify.py` and for the copy here. What that buys is
+`yt-cluster-lite/tests/migrate/verify.py` and for the copy here. What that buys is
 that the judgement shown is the product's judgement and not an imitation of it.
 What it does **not** buy is any evidence about a migration: the rows and the logs
 below were written by hand for this directory, no cluster produced them, and the
@@ -45,7 +45,7 @@ that each failing line is unambiguous:
 | `5555...` | no writer at all | 2 rows | **foreign** - rows of an origin no writer has |
 
 The three names are the suite's own, from `verify.py`'s docstring: **lost**,
-**phantom**, **foreign**. **Shipped**, `yt-cluster-tests/migrate/verify.py`
+**phantom**, **foreign**. **Shipped**, `yt-cluster-lite/tests/migrate/verify.py`
 lines 9 to 12.
 
 ### The point a digest would miss
@@ -125,7 +125,7 @@ absent in this one, which is what correct looks like for a refused write.
 ## The fourth outcome, which is not judged
 
 `writer.sh` records four outcomes, and only three of them can be judged.
-**Shipped**, `yt-cluster-tests/migrate/writer.sh` lines 11 to 22:
+**Shipped**, `yt-cluster-lite/tests/migrate/writer.sh` lines 11 to 22:
 
 - `OK` - the commit returned success. Must be on every node.
 - `ERR` - a clean SQL error: nothing committed. Must be nowhere.
@@ -197,7 +197,7 @@ backup end holding at least one of those writes, keeps its divergence count at
 0, loses its copy rows once it holds records of its own, and ends on the same
 hot table as everybody else. None of that passes through `verify.py`, and none
 of it can be shown without the lab. **Shipped** and **tested**,
-`yt-cluster-tests/migrate/35_copy.sh` with `hot.sh`.
+`yt-cluster-lite/tests/migrate/35_copy.sh` with `hot.sh`.
 
 **Four writers and twelve writes is not 1500 a node.** The real suite sends
 `MIG_LOOP` rows, 1500 by default, one a second, from every node, through a
@@ -212,18 +212,18 @@ the install that needs no restart because the setting is already high enough is
 
 ## Source
 
-`yt-cluster-tests/migrate/verify.py` - copied verbatim; its docstring lines 9 to
+`yt-cluster-lite/tests/migrate/verify.py` - copied verbatim; its docstring lines 9 to
 12 name lost, phantom and foreign, and its exit code is the number of failed
-checks. `yt-cluster-tests/migrate/writer.sh` lines 1 to 22 for the four outcomes
+checks. `yt-cluster-lite/tests/migrate/writer.sh` lines 1 to 22 for the four outcomes
 and lines 44 to 51 for the classification order and its stated reason.
-`yt-cluster-tests/migrate/50_compare.sh` for the order of the checks - the
+`yt-cluster-lite/tests/migrate/50_compare.sh` for the order of the checks - the
 cross-node digests of `mig_seq`, `mig_hot` and `mig_local`, the rosters, the one
 term, and only then `verify.py` - and for the shape of the arguments it is
-called with. `yt-cluster-tests/migrate/README.md` for the procedure, the
+called with. `yt-cluster-lite/tests/migrate/README.md` for the procedure, the
 conditions, the load and the settings table; `35_copy.sh` and `hot.sh` for the
-physical copy's own checks. `yt-cluster-tests/nightly/results.yaml` for the
+physical copy's own checks. `yt-cluster-lite/tests/nightly/results.yaml` for the
 `migrate` suite at 145 checks, 0 failed, 31 minutes on the runs of 2026-11-30
-and 2026-12-01; `yt-cluster-tests/nightly/nightly.sh` line 240 for `migrate`
+and 2026-12-01; `yt-cluster-lite/tests/nightly/nightly.sh` line 240 for `migrate`
 being named in `COV_EXEMPT`, with the reason in the comment above it.
 `yt-cluster/migration.md` for the paths the suite does not cover.
 `ex/README.md` defines the four classes.

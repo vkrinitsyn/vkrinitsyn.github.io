@@ -145,7 +145,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     against SQL and not tamper-evident. Backed by
     `yt-cluster-lite/yt-core-proto/src/config_test.rs` line 95,
     `yt-cluster/combined-config.md` §Terms and D6,
-    `yt-cluster-tests/labac/README.md` (no audit material), and the absence of
+    `yt-cluster-lite/tests/labac/README.md` (no audit material), and the absence of
     matches for `yt_audit` outside the files named above.
 
 15. **What follows**
@@ -200,7 +200,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   plan's promise.
 - Part 3 chapter 18 as a source. It is a stub, and its own named sources carry
   no audit-record material: pillar 24 is about source-code auditability, and
-  `yt-cluster-tests/labac/README.md` does not contain the word audit at all.
+  `yt-cluster-lite/tests/labac/README.md` does not contain the word audit at all.
 - An audit of access-control decisions. R9's wording includes a role switch,
   and the chapter cannot support it: `yt_audit`'s `action` set covers the
   column encryption only, `auth_events` covers authentication only, and no
@@ -226,7 +226,7 @@ Read for this chapter. PLAN.md §4 Part 5 row 13 gives the title "Audit in the
 interface", the thesis "the record, and reading it back", and one source,
 "Part 3 ch. 18". That chapter (`cap/p3/18-audit-and-being-audit-ready.md`, 964
 bytes) is a stub, and its own plan row names pillar 24 and
-`yt-cluster-tests/labac/README.md`. I read both: pillar 24 is about the source
+`yt-cluster-lite/tests/labac/README.md`. I read both: pillar 24 is about the source
 being open to review, and the labac README has no audit content. The named
 source chain is therefore insufficient on its own, and I went to the
 repositories.  What I found, with licence treatment per R4. Public and

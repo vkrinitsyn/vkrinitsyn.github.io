@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # 17-writer-oracle: run the migration suite's own judge over this directory's
 # fixtures. `verify.py` is a byte-for-byte copy of
-# yt-cluster-tests/migrate/verify.py; the fixtures are this directory's.
+# yt-cluster-lite/tests/migrate/verify.py; the fixtures are this directory's.
 #
 # No database, no cluster, no container runtime, no network. python3 and these
 # files, and it is deterministic.

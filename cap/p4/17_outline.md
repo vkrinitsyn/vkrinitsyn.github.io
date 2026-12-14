@@ -24,7 +24,7 @@ chapter needs.
    `yt-cluster/mongo-document.md` §What works today (a document written
    through any node's gateway reaches every node and changes to different
    paths merge). Status in the sentence: jsonb merge shipped and tested
-   (release notes `yt-cluster-tests/release-notes/0.18.81.md`), BSON columns
+   (release notes `yt-cluster-lite/tests/release-notes/0.18.81.md`), BSON columns
    shipped in 1.20.6 (`release-notes/1.20.6.md`), the MongoDB catalog and DDL
    surface not built.
 
@@ -68,7 +68,7 @@ chapter needs.
    element's identity is its index, so a concurrent middle insert is caught
    only when the value now at that index differs from what the writer read.
    From `merge.md` §§2.1 and 5; e2e cases in
-   `yt-cluster-tests/topology/96b_merge_more.sh` (c) with c4 and c5 marked not
+   `yt-cluster-lite/tests/topology/96b_merge_more.sh` (c) with c4 and c5 marked not
    yet run in the script's own header.
 
 5. **The one same-path write that does not refuse: a number**
@@ -118,7 +118,7 @@ chapter needs.
    patch-plus-round-trip-plus-two-refusals iterations in one backend left RSS
    at 25.4 to 25.6 MB, about 26,000 patched documents a second. All from
    `yt-cluster/bson.md` §§1-5; the on-node check is
-   `yt-cluster-tests/topology/29j_bson.sh`, whose header records it as written
+   `yt-cluster-lite/tests/topology/29j_bson.sh`, whose header records it as written
    2026-10-29 without a run.
 
 8. **An intersecting write is refused with 55409, never with class 40**
@@ -156,7 +156,7 @@ chapter needs.
 
 10. **One document, every node writing it: three commit levels measured**
     Settles the price of the document surface with the project's own numbers,
-    on the one load built for it: `yt-cluster-tests/mongodb/`, one collection,
+    on the one load built for it: `yt-cluster-lite/tests/mongodb/`, one collection,
     one document, each node's pymongo writer incrementing a path of its own, 4
     threads each, 120 s, 2 CPUs and 2 GB per node, two docker hosts.
     Authoritative runs `20261029-132954` (4 nodes) and `20261029-130933` (6
@@ -168,7 +168,7 @@ chapter needs.
     set in the same harness at `w=majority, j=true`: 1870.1 ops/s on 4 nodes
     and 1748.3 on 6, through the single primary. Run `20261130-003001` repeats
     2PC at 31.7 and `merge_async` at 799.0 on ytserv 1.21.8. From
-    `yt-cluster-tests/mongodb/results.yaml` and `README.md`, with R3's
+    `yt-cluster-lite/tests/mongodb/results.yaml` and `README.md`, with R3's
     conditions carried in the table.
 
 11. **`merge_async` buys an order of magnitude and asks one writer per path**
@@ -363,10 +363,10 @@ only statement of §2.4 DocumentDB documents, §2.5 `merge_async`, §3 the
 statements, §4 the refusals, §4.5 `[wait-die]`, §5 keyed arrays;
 `yt-cluster/bson.md` (5,996 bytes) - the three SQL functions, the
 extended-JSON mapping, the test files and the memory measurement;
-`yt-cluster-tests/mongodb/README.md` (4,619) and `results.yaml` (57,715, 22
+`yt-cluster-lite/tests/mongodb/README.md` (4,619) and `results.yaml` (57,715, 22
 runs) - the only measured numbers for this chapter, including a run dated
 20261130-003001 on ytserv 1.21.8, i.e. today, so the figures should be re-read
-when the chapter is written; `yt-cluster-tests/topology/96_jsonb_merge.sh` and
+when the chapter is written; `yt-cluster-lite/tests/topology/96_jsonb_merge.sh` and
 `96b_merge_more.sh` - the e2e proof and its defect history, with unusually
 long explanatory headers; `29j_bson.sh`; `topology/README.md` and
 `topology/PLAN.md` (F3 and T3-T5, the "declared, surfaced, read by nothing"

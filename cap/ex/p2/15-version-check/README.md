@@ -98,7 +98,7 @@ code.
 
 **Step 3 also arms the one check that does fire.** `test_level` set with
 `test_timestamp` nulled makes the master run the code's `test(level)` on this
-deploy (**shipped** and **tested**, `yt-cluster-tests/topology/92e_rppd_test.sh`
+deploy (**shipped** and **tested**, `yt-cluster-lite/tests/topology/92e_rppd_test.sh`
 T1 and T3). What it does not do is refuse: rppd writes the stamp after updating
 the log row with no reference to the outcome (**shipped**,
 `rppd/rppd/src/rd_test.rs`), so step 3b reads the log row and the deploy decides.
@@ -355,7 +355,7 @@ kinds and its `yt:same` / `yt:differs` outcome, for the 30-second no-answer
 rule, and for checks being refused with `yt:failed` while a roll runs, is
 halted or is left pending. Section 8 for a `yt:failed` row blocking the next
 migration by design.
-`yt-cluster-tests/topology/92e_rppd_test.sh` for the deploy-triggered test
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` for the deploy-triggered test
 (T1, T3) and for `required_version` arriving one character wide and NULL unless
 set (T7); `92_rppd.sh` and `92e_rppd_test.sh` both for the statement that
 `rppd_function` is a plain local table on the cluster.

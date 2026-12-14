@@ -1,6 +1,6 @@
 -- Version 5.0. One nullable column, rolled while one node is stopped.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W6, which writes
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W6, which writes
 -- it into the script source directory on every node - including the stopped
 -- one, whose copy is put there when it is back - and then stops a follower
 -- BEFORE the roll row is written. The table is the test's own sw_t.

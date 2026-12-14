@@ -103,7 +103,7 @@ bookkeeping out of a comparison of the application's schema.
 What that check then does with the texts is chapter 14's: one row per node in
 `<history>_check`, grouped by md5 in `<history>_check_groups`, the row ending
 `yt:same` or naming the nodes that differ, **tested** in the public topology
-suite at `yt-cluster-tests/topology/38_sge_worker.sh` W19 to W21.
+suite at `yt-cluster-lite/tests/topology/38_sge_worker.sh` W19 to W21.
 
 ## How to run it
 
@@ -238,7 +238,7 @@ history table, `_check`, `_check_groups`, `yt_s3_blob`.
 and a dump*, for the same list in prose, and for the sentence that is now
 stale: it says a snapshot "covers what `sge snapshot` shows: tables and
 columns, their defaults, keys and owners", written before 2.6.0 added the
-indexes. `yt-cluster-tests/topology/38_sge_worker.sh` W19 to W21 for the
+indexes. `yt-cluster-lite/tests/topology/38_sge_worker.sh` W19 to W21 for the
 snapshot check across nodes, **tested**: one text from every node, the
 application's table in it, the cluster's own tables not, a table on one node
 alone naming that node, a node that does not answer never the same.

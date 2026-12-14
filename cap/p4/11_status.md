@@ -13,7 +13,7 @@ corrected together, in both editions.
 Sources read at `etcd` commit `9cffb8e` (`etcds` 0.25.2; crates.io lists
 0.25.2 with the `clickhouse` feature, checked 2026-12-04): `etcd/clickhouse.md`
 in full, `etcd/src/clickhouse.rs` in full, `etcd/Cargo.toml` `[features]`.
-Cluster side, public: `yt-cluster-tests/topology/94_clickhouse.sh` in full,
+Cluster side, public: `yt-cluster-lite/tests/topology/94_clickhouse.sh` in full,
 `topology/env.sh` `wait_writable`, `pipeline/README.md` in full,
 `vkrinitsyn.github.io/yt/pillars.md` pillar 17. Internal, for mechanism
 only (`yt-cluster` at deb version 1.21.11): `ytserv/src/state/clickhouse.rs`
@@ -37,7 +37,7 @@ Runs read:
   (`gh run view 47381468400 -R vkrinitsyn/etcd --log`, lines 1576-1594):
   `clickhouse::tests::*` 9 and `clickhouse::queue_tests::*` 6, each `ok`.
 - Nightly `20261204-175924`, `20261204-080407`, `20261204-050027`, suite
-  `topology-py` (`yt-cluster-tests/nightly/logs/<run>/topology-py.log`,
+  `topology-py` (`yt-cluster-lite/tests/nightly/logs/<run>/topology-py.log`,
   lines 294-314, 294-314, 464-484): `94_clickhouse.sh` "11 passed, 0
   failed", PASS; "all 3 committed rows reached ClickHouse (4)" in each;
   ClickHouse 24.8.14.39.

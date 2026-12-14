@@ -517,21 +517,21 @@ diff` в 2.6.0, а его использование кластером - **пр
 
 Материалы проекта:
 
-- `yt-cluster-tests/nightly/nightly.sh` вместе с `nightly/results.yaml` - какие
+- `yt-cluster-lite/tests/nightly/nightly.sh` вместе с `nightly/results.yaml` - какие
   наборы идут, какие выведены из измерения покрытия, и счёт по каждому набору.
   Процитированные прогоны: 2026-11-30 (8903 пройдено, 0 упало, опубликовано
   1.21.9) и 2026-12-01 (9474 пройдено, 1 упало, не опубликовано ничего), в чьём
   журнале `deps` лежат юнит-тесты генератора внутри ночного прогона.
-- `yt-cluster-tests/README.md` и `nightly/coverage.md`, из `coverage.yaml` для
+- `yt-cluster-lite/tests/README.md` и `nightly/coverage.md`, из `coverage.yaml` для
   прогона от 2026-11-28 при `ytserv` 1.21.7 - перечень наборов, политика
   покрытия и таблицы по крейтам и по наборам.
-- `yt-cluster-tests/topology/`: `38_sge_worker.sh`, его двадцать семь групп и
+- `yt-cluster-lite/tests/topology/`: `38_sge_worker.sh`, его двадцать семь групп и
   155 помеченных утверждений; `32_schema_change.sh`, девять утверждений и охват
   сравнения схемы; `86_schema_block.sh`, пять утверждений и десять вызовов
   утверждений; `run_a.sh` - состав групп, раздел каждого скрипта и вывод от
   2026-10-12; `env.sh` - присоединённый по TCP резерв; `PLAN.md` - запись 10/10
   для скрипта ворот.
-- `yt-cluster-tests/migrate/README.md` вместе с `writer.sh`, `verify.py`,
+- `yt-cluster-lite/tests/migrate/README.md` вместе с `writer.sh`, `verify.py`,
   `35_copy.sh`, `hot.sh`, `40_term.sh` и `50_compare.sh` - миграция внутрь и её
   условия, журнал писателей как оракул и собственные проверки копии.
 - `yt-cluster/sge_worker.md`, 52 K, заголовок статуса от 2026-11-04 при `sge`

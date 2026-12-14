@@ -19,12 +19,12 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    a complete seven-step suite that a person runs by hand (or under
    `nightly/locked.sh`), it is absent from `nightly/nightly.sh` and from
    `nightly/results.yaml` (grep: zero hits), absent from the suite table in
-   `yt-cluster-tests/README.md` §Other tests and reports, and absent from
+   `yt-cluster-lite/tests/README.md` §Other tests and reports, and absent from
    `nightly/coverage.yaml` §suites - so unlike llm/, rmc/, mongodb/ and
    jepsen/ it has no committed run document; sources:
-   yt-cluster-tests/labac/run_all.sh, yt-cluster-tests/nightly/nightly.sh,
-   yt-cluster-tests/nightly/results.yaml,
-   yt-cluster-tests/nightly/coverage.yaml, yt-cluster-tests/README.md
+   yt-cluster-lite/tests/labac/run_all.sh, yt-cluster-lite/tests/nightly/nightly.sh,
+   yt-cluster-lite/tests/nightly/results.yaml,
+   yt-cluster-lite/tests/nightly/coverage.yaml, yt-cluster-lite/tests/README.md
 
 2. **Six containers and one path**
    The environment as a path rather than a diagram: labac-pg (the databases
@@ -32,7 +32,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    OIDC), labac-etcd (the schema map), labac-host, and ytproxy twice -
    `[security] mode = "lsr"` over `app_lsr`, `mode = "rls"` over `app_rls`,
    both with `enforce = true`, `refresh_sec = 2` and the run's
-   `token_key_file`; sources: yt-cluster-tests/labac/env.sh (header, image
+   `token_key_file`; sources: yt-cluster-lite/tests/labac/env.sh (header, image
    pins, ports), labac/README.md (the ASCII path), labac/10_up.sh,
    labac/30_setup.sh (the generated ytproxy.toml)
 
@@ -44,7 +44,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    `groups`; answer signon's labac token - plus the four setup commands
    (`seed`, `deploy <db> <yaml> lsr|rls`, `key`, `schema-map`) that keep SQL
    out of the scripts; built on signon 1.1 and schema_guard_tokio 2.5 from
-   crates.io; sources: yt-cluster-tests/labac/host/src/main.rs (module doc),
+   crates.io; sources: yt-cluster-lite/tests/labac/host/src/main.rs (module doc),
    labac/README.md §Notes, §Run it
 
 4. **The fixture is the specification**
@@ -70,7 +70,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    three rejections of what is not this realm's id_token - a text that is not
    a token, a good token of another realm, and alice's own with one signature
    character changed, all `401 id_token`; source:
-   yt-cluster-tests/labac/40_login.sh
+   yt-cluster-lite/tests/labac/40_login.sh
 
 6. **Department, action and level decide; no level decides nothing**
    The read expectations per person per table, worked from data.sql by hand
@@ -79,7 +79,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    level -> nothing), plus the two rules they isolate: a level declared on a
    table is reached at that level or higher, a row whose level is NULL counts
    as 0 (`notices` 5, `projects` 6), and a person with no level reaches no row
-   of such a table; sources: yt-cluster-tests/labac/50_queries.sh (header
+   of such a table; sources: yt-cluster-lite/tests/labac/50_queries.sh (header
    comment and the `rows` lines), labac/data.sql
 
 7. **A hidden parent denies**
@@ -88,7 +88,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    and task 105 from carol because the path runs through `projects`, whose row
    is above their level - so a level reaches a table that never mentions one,
    by ytproxy's rewrite under lsr and by PostgreSQL's own policies under rls;
-   sources: yt-cluster-tests/labac/50_queries.sh (the `tasks` rows and the
+   sources: yt-cluster-lite/tests/labac/50_queries.sh (the `tasks` rows and the
    comment above carol's), labac/schema.yaml, labac/README.md §What the checks
    show
 
@@ -102,7 +102,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    on `UPDATE`, soft-deletes with the soft-delete level, and cannot
    hard-delete where dave (hr, level 5) can; carol, level 1, reads everything
    and changes nothing; every permitted write is rolled back so both modes and
-   every run see the same rows; source: yt-cluster-tests/labac/50_queries.sh
+   every run see the same rows; source: yt-cluster-lite/tests/labac/50_queries.sh
 
 9. **The level a session works at, and the ceiling it cannot raise**
    Least privilege as a session setting, with the two ceilings that bound it:
@@ -111,7 +111,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    level 1 caps the session below the person's own, and asking above either
    ceiling is refused with the previous level still standing - shown through
    `notices` (a level alone) and through `tasks` (the hidden parent moving
-   with the level); sources: yt-cluster-tests/labac/50_queries.sh §the level a
+   with the level); sources: yt-cluster-lite/tests/labac/50_queries.sh §the level a
    session works at, labac/40_login.sh §a token for a level
 
 10. **Both modes give the same rows, and the one place they answer
@@ -123,7 +123,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     own refusal ends the session (FATAL) - with SQLSTATE 42501 in both; and
     with no token entered at all the application's login reads nothing
     (42501), while a text that is no token is refused and nothing is read
-    after it; source: yt-cluster-tests/labac/50_queries.sh (the `for mode`
+    after it; source: yt-cluster-lite/tests/labac/50_queries.sh (the `for mode`
     loop, the transaction comment, §no person, no row)
 
 11. **Groups change at the provider, and the token from before dies**
@@ -134,7 +134,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     refused as an older subject (28000) with nothing read; dave loses hr and
     loses hr's tasks; carol, removed from every group, cannot sign in at all
     (`403 no_subject`) and her earlier token is refused - all nine checks in
-    both modes; source: yt-cluster-tests/labac/60_regroup.sh
+    both modes; source: yt-cluster-lite/tests/labac/60_regroup.sh
 
 12. **An SBOM is a build artifact, and a crate without a license stops the
     run**
@@ -164,10 +164,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     Trivy workflow on the published image with its findings uploaded as SARIF
     to code scanning, and actions pinned to a commit digest because
     trivy-action's tags were force-pushed to malicious code in March 2026;
-    sources: yt-cluster-tests/nightly/security.sh (`security_gate`,
+    sources: yt-cluster-lite/tests/nightly/security.sh (`security_gate`,
     `security_report`), nightly/safety_badge.py (module doc),
-    yt-cluster-tests/.github/workflows/trivy.yml,
-    yt-cluster-tests/.trivyignore, sge/.github/workflows/audit.yml,
+    yt-cluster-lite/tests/.github/workflows/trivy.yml,
+    yt-cluster-lite/tests/.trivyignore, sge/.github/workflows/audit.yml,
     yt-cluster-lite/.github/workflows/audit.yml,
     sge/.github/workflows/scout.yml
 
@@ -184,7 +184,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     evidence; the suite is not in the nightly and has no committed results
     file, so this chapter's verb is weaker than the part's other evidence
     chapters; Docker Scout is off for YT Cluster's image for want of account
-    access (yt-cluster-tests/.github/workflows/scout.yml), and the scanner
+    access (yt-cluster-lite/tests/.github/workflows/scout.yml), and the scanner
     reports themselves are withheld by R4 - the chapter publishes the gate's
     rule, not its findings; and no SBOM is published for ytproxy or signon,
     the two components this chapter's own test depends on
@@ -197,7 +197,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     it up - schema as the artifact that carries a security level across a
     cluster, rolled out node by node; and the gate described above is the same
     nightly that Part 2 chapter 17 cites for the migration check; sources:
-    yt-cluster-tests/labac/schema.yaml, labac/host/src/main.rs (`deploy`),
+    yt-cluster-lite/tests/labac/schema.yaml, labac/host/src/main.rs (`deploy`),
     cap/PLAN.md §4 Part 2
 
 ## What no source provides
@@ -261,7 +261,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 - Two independent image scanners on YT Cluster's image. scout.yml is disabled
   for want of Scout access to dbinvent/yt; only Trivy runs daily.
 - Any figure from the scanner reports. R4 classes
-  yt-cluster-tests/security/trivy-*.md as mechanisms only, so the counts and
+  yt-cluster-lite/tests/security/trivy-*.md as mechanisms only, so the counts and
   CVE ids in that file - and the unfixed findings carried by the base image -
   cannot appear. The chapter can state the gate's rule (HIGH or CRITICAL with
   a fix available, --ignore-unfixed, accepted ids with a reason) and not its
@@ -279,28 +279,28 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full: yt-cluster-tests/labac/README.md, run_all.sh, 00_build.sh,
+Read in full: yt-cluster-lite/tests/labac/README.md, run_all.sh, 00_build.sh,
 30_setup.sh, 40_login.sh, 50_queries.sh, 60_regroup.sh, signon.json, data.sql,
 env.sh (header and helpers), host/src/main.rs (module doc), 20_ferriskey.sh
 (head); sge/SECURITY.md; yt-cluster-lite/SBOM.md. Also read, because the two
-named supply-chain files point at them: yt-cluster-tests/nightly/security.sh,
+named supply-chain files point at them: yt-cluster-lite/tests/nightly/security.sh,
 nightly/safety_badge.py (module doc), .trivyignore,
 .github/workflows/trivy.yml and scout.yml;
 sge/.github/workflows/{audit,sbom,scout}.yml, sge/lib-licenses.txt;
 yt-cluster-lite/.github/workflows/{audit,sbom}.yml and tools/sbom.py. Checked
 for a run record: nightly/results.yaml and nightly/coverage.yaml contain no
 'labac' string, nightly/nightly.sh does not mention labac, and
-yt-cluster-tests/README.md §Other tests and reports omits it - so the suite is
+yt-cluster-lite/tests/README.md §Other tests and reports omits it - so the suite is
 complete but unrecorded and outside the nightly. git history was not consulted
-(the M: drive needs the per-command safe.directory flag and yt-cluster-tests
+(the M: drive needs the per-command safe.directory flag and yt-cluster-lite/tests
 is not the site repo the memory note covers); nothing in the skeleton depends
 on it. Check counts, from the scripts: 6 in 30_setup.sh, 13 in 40_login.sh, 9
 in 60_regroup.sh (several inside a two-mode loop), 2 in 20_ferriskey.sh, and
 45 assertions in 50_queries.sh that each run twice, once per mode - the
 chapter should recount these against the scripts at writing time rather than
 quote this note. Disclosure: all labac and nightly material is in
-yt-cluster-tests (public, PolyForm Noncommercial) and may be quoted;
-yt-cluster-tests/security/trivy-yt-cluster.md was read only to confirm what
+yt-cluster-lite/tests (public, PolyForm Noncommercial) and may be quoted;
+yt-cluster-lite/tests/security/trivy-yt-cluster.md was read only to confirm what
 the gate produces and is withheld under R4, as is anything from signon's
 internal tree. Two source files in the plan row resolve to small documents -
 sge/SECURITY.md is 1.0 K and yt-cluster-lite/SBOM.md is 2.9 K - which is why

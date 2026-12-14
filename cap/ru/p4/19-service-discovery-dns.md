@@ -403,7 +403,7 @@ Rust и Python, а кластер не поставляет клиентскую
 
 Публичные, цитируемые с указанием авторства:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): ночные запуски `20261204-050027` и
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): ночные запуски `20261204-050027` и
   `20261204-133615`, набор `unit` (пять тестов `state::dns`,
   `a_round_of_a_node_that_serves_dns_refreshes_its_records`,
   `a_dns_row_committed_at_run_time_does_not_freeze_the_node`, все `ok`);

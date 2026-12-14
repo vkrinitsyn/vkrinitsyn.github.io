@@ -427,8 +427,8 @@ Two public suites run server functions, one per dispatch path.
 | what | where | run read |
 |---|---|---|
 | the extension, `rppd.yaml` applied at start, the master taken; an `INSERT` and an `UPDATE` running a CPython function through the trigger; a sandboxed function; a cron job firing the function and recording its start and end; a second node joining and taking over when the master stops | `rppd`'s `e2e/run.sh`, checks R1-R5 | the crate's `e2e` workflow, 2026-12-04: 13 passed, 0 failed |
-| the five tables from `rppd.yaml` on every node; the roster `ytserv` wrote, without the spare; exactly one master; a committed row on an `on_commit_python` table running the function on the leader; a log row with no error; a Python 3.12 standard library beside the vendored `libpython3.12` | `yt-cluster-tests/topology/92_rppd.sh`, in the nightly's `topology-py` suite | nightly of 2026-12-04, YT Cluster 1.21.11 for PostgreSQL 18, seven-node docker fixture: 11 passed, 0 failed |
-| `rppd`'s tables in a users database; one instance per database, its function run once on the leader and nowhere else | `yt-cluster-tests/topology/25_cross_db.sh`, checks 4 and 13 | same run: 185 passed, 0 failed |
+| the five tables from `rppd.yaml` on every node; the roster `ytserv` wrote, without the spare; exactly one master; a committed row on an `on_commit_python` table running the function on the leader; a log row with no error; a Python 3.12 standard library beside the vendored `libpython3.12` | `yt-cluster-lite/tests/topology/92_rppd.sh`, in the nightly's `topology-py` suite | nightly of 2026-12-04, YT Cluster 1.21.11 for PostgreSQL 18, seven-node docker fixture: 11 passed, 0 failed |
+| `rppd`'s tables in a users database; one instance per database, its function run once on the leader and nowhere else | `yt-cluster-lite/tests/topology/25_cross_db.sh`, checks 4 and 13 | same run: 185 passed, 0 failed |
 
 The last check of the second row is there because a shared library is not an
 interpreter. `ytserv-all` links `libpython3.12`, which the package vendors;
@@ -543,7 +543,7 @@ Public, quotable with attribution (the `rppd` repository):
 - `rppd/e2e/run.sh` - R1 to R5; the `e2e` workflow's run of 2026-12-04, 13
   passed, 0 failed.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/92_rppd.sh` - the header (which dispatch path, `serve_rppd` off by
   default, the tables created by `ytserv`), R0, the roster, the spare, one

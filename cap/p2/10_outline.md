@@ -130,7 +130,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
    and the CI therefore names one node's host rather than the DNS alias.
    Sources: yt-cluster/sge_worker.md §5 ('A CI's plan, review and roll', from
    line 383) and §7; status: works per that file's status table, tested by
-   yt-cluster-tests/topology/38_sge_worker.sh W18 and W26e.
+   yt-cluster-lite/tests/topology/38_sge_worker.sh W18 and W26e.
 
 9. **The commit on the row is what ties a plan to its roll**
    How the cluster replaces the double check: a `yt:plan` and a `yt:roll` row

@@ -35,7 +35,7 @@ replication is stricter than reading: a nullable column the application never
 sets still changes what a statement from that node names.
 
 The three invariants the program checks are the ones a real cluster is asserted
-against. **Tested** - `yt-cluster-tests/topology/32_schema_change.sh`, its S2:
+against. **Tested** - `yt-cluster-lite/tests/topology/32_schema_change.sh`, its S2:
 it records the id of every write that failed during a roll, asserts that no node
 holds a row for any of them, and asserts that none failed more than thirty
 seconds after the roll ended. That script is **held out of the nightly group
@@ -162,7 +162,7 @@ REGISTERED=1 sh lab.sh
 
 It stops after creating the table on all three nodes, because registering a
 table is the operator tool's job and not this script's to guess;
-`yt-cluster-tests/it_init.sql` is the reference for what a fresh node needs. It
+`yt-cluster-lite/tests/it_init.sql` is the reference for what a fresh node needs. It
 drops `mw_t` on all three at the end, changes no configuration row and restarts
 nothing.
 
@@ -209,11 +209,11 @@ implemented". A model of column shape cannot speak to it.
 
 `yt-cluster/sge_worker.md` section 0, section 5 and section 6 - the one rule, the
 roll order, the strictness decision of 2026-10-12, the two things that hold, and
-the operator's obligation. `yt-cluster-tests/topology/32_schema_change.sh` - its
+the operator's obligation. `yt-cluster-lite/tests/topology/32_schema_change.sh` - its
 header states the mixed-window write rule in full, and its S2 is the assertion
 this program's I1 and I2 model; `topology/run_a.sh` lines 145 to 147 for the hold
 of 2026-10-12. `ytserv/locales/en.yml` lines 1226 to 1228 for the refusal's
 format strings. `sge/rollout.md`, *Today* and answers 7 and 8, for the design
 that would relax the rule and the forced roll with writes paused, both dated
-2026-12-01 and unbuilt. `yt-cluster-tests/it_init.sql` for what a fresh node
+2026-12-01 and unbuilt. `yt-cluster-lite/tests/it_init.sql` for what a fresh node
 needs. `ex/README.md` defines the four classes.

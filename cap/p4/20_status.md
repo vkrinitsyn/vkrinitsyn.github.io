@@ -30,8 +30,8 @@ copyright line per file), `release-notes/1.21.7.md` header (published
 `yt_cluster--1.21.sql` 425-522, `src/grpc_client.c` 200-230 and 398-431,
 `src/yt_cluster.h` 46; `git diff v1.21 --` of `llm.c` and `grpc_client.c`
 (copyright line; an unrelated `ycoord` call timeout in `grpc_client.c`);
-`yt-cluster-tests/llm/report.md` in full, `README.md` 1-60;
-`yt-cluster-tests/nightly/logs/20261204-133615/llm.log` in full,
+`yt-cluster-lite/tests/llm/report.md` in full, `README.md` 1-60;
+`yt-cluster-lite/tests/nightly/logs/20261204-133615/llm.log` in full,
 `unit.log` 1344-1498 (grep `llm::`, 69 `ok`, none failed),
 `20261204-050027/llm.log` (header, totals), `suites.tsv` of `20261204-175924`,
 `20261204-133615`, `20261204-080407`, `20261204-050027`; `signon/README.md`
@@ -131,7 +131,7 @@ cancel; end-to-end cancel results exist only in `agent.md` and `llm2.md`.
 | Model name must match `[A-Za-z0-9._-]`, refused before the call | **shipped** - `llm.rs` `selector`; `en.yml` 342 |
 | `sql`: temperature 0.1, top_p 0.8, 1024 tokens, open SQL fence; `ch`/`df`: `{"sql"}` schema | **shipped** - `llm.rs` `body`, `prompt`; `route.rs` `SQL_SCHEMA`, `target_prompt` |
 | The service enforces the JSON schema | **asserted** - `llm.rs` `body` doc comment; `llm2.md` §2.4; llama.cpp docs not read |
-| Three models on the CPU, by purpose | **asserted** - `yt-cluster-tests/llm/README.md` §The model service, `report.md` §The test setup |
+| Three models on the CPU, by purpose | **asserted** - `yt-cluster-lite/tests/llm/README.md` §The model service, `report.md` §The test setup |
 | Qwen3-4B-Instruct-2507: 4.0B, non-thinking only, Apache-2.0 | **asserted** (publisher) - Hugging Face card |
 | XiYanSQL-QwenCoder-7B-2504: text-to-SQL; SQLite, PostgreSQL, MySQL; M-Schema; Apache-2.0 | **asserted** (publisher) - Hugging Face card |
 | Qwen2.5-Coder-7B-Instruct: code-specific, 7.61B, Apache-2.0 | **asserted** (publisher) - Hugging Face card |

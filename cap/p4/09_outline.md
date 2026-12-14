@@ -37,7 +37,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    once however often the stall is seen, and "writes never wait on it".
    Settled: no replay, no backpressure, so a missed event is unrecoverable by
    construction. The happy path is checked from outside with a third-party
-   client - `yt-cluster-tests/topology/93_etcd.sh`, assertions 4 and 5 (a
+   client - `yt-cluster-lite/tests/topology/93_etcd.sh`, assertions 4 and 5 (a
    change streams as it happens; a node late for one put gets the next ones).
 
 3. **A stored message waits - in one node's memory**
@@ -123,7 +123,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    lets a restart send what was not sent - at least once, "a repeat beats a
    loss" - with old rows counting as sent so an upgrade sends no flood
    (`ytpgc/yt_cluster--1.21.sql`). The floor itself is tested:
-   `yt-cluster-tests/topology/85_alert.sh` files a critical from a split-vote
+   `yt-cluster-lite/tests/topology/85_alert.sh` files a critical from a split-vote
    row.
 
 10. **The message is a summary of the row, and that is the design**
@@ -229,7 +229,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   calls it "ephemeral" in four words and stops. One paragraph of the
   PostgreSQL manual is needed, and it is outside the named sources.
 - No check exercises the notification contract's failure modes: nothing in
-  yt-cluster-tests covers a slow key watcher cancelled with ETCD-E085, a
+  yt-cluster-lite/tests covers a slow key watcher cancelled with ETCD-E085, a
   prefix-watch put lost during a change of leader, or a delete event the feed
   route does not apply. 93_etcd.sh covers the happy stream and peer catch-up.
   Those claims are therefore Shipped (read from src 0.21.4) and not Tested.
@@ -288,7 +288,7 @@ queue\" / \"topic notify\" line, and the trigger-notify architecture line) and
 §§Circuit breaker, Traffic shaper (notify_q and dlq as a notice-and-record
 pair; the 20.6 K real file, not the 4.2 K site copy). Live checks found and
 read for status tags, not listed in the plan row:
-yt-cluster-tests/topology/93_etcd.sh (watch streams a change as it happens; a
+yt-cluster-lite/tests/topology/93_etcd.sh (watch streams a change as it happens; a
 node late for one put gets the next ones - asserted from outside with the
 third-party etcd-client, via etcd/examples/yxetcd.rs), 92b_rppd_breaker.sh (B2
 a transition notice reaches notify_q; B4 no event dropped while the breaker

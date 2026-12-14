@@ -11,7 +11,7 @@ from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
 Opened by the figures pass of 2026-12-02, which re-verified the chapter's claims
-about tests and continuous integration against `yt-cluster-tests`, `sge` and
+about tests and continuous integration against `yt-cluster-lite/tests`, `sge` and
 `yt-cluster` as they stand. The table below is that pass's own scope: the test
 and CI claims, the five figures, and the claims the figures draw. *The rest of
 the chapter's per-claim tags are still to be written.* Rows marked CORRECTION
@@ -20,13 +20,13 @@ the chapter's *To verify before publication* trailer used to carry.
 
 | Claim | Status |
 |---|---|
-| The evidence comes from four estates, gated four different ways | **shipped** - `yt-cluster-tests/nightly/nightly.sh` with `nightly/results.yaml` and `nightly/coverage.md` for the first three, `sge/.github/workflows/` for the fourth. Figure 2.17.2 draws exactly these |
+| The evidence comes from four estates, gated four different ways | **shipped** - `yt-cluster-lite/tests/nightly/nightly.sh` with `nightly/results.yaml` and `nightly/coverage.md` for the first three, `sge/.github/workflows/` for the fourth. Figure 2.17.2 draws exactly these |
 | The five topology suites at 308, 368, 473, 408 and 347 checks; `lxc` at 99; `migrate` at 145 | **shipped** - `results.yaml`, run `20261130-040041`, read again by this pass and unchanged. These are the column widths of Figure 2.17.2 |
 | `migrate` is exempt from the coverage measurement by name | **shipped**, and `deps` with it - `COV_EXEMPT="migrate deps $JEPSEN_PARTS pgbench-m2m"`, `nightly.sh:240`. `lxc` is not in the list, so it is counted; the figure's badges follow the line, not the prose |
 | `coverage.yml` sets no `--fail-under-lines` and says so in its own comment | **shipped** - `sge/.github/workflows/coverage.yml` lines 7 and 8: no gate yet, to be set once it has measured its figure. It measures; nothing is gated on what it measures |
 | sge's own end-to-end gate - `e2e.yml` and `e2e/run.sh`, the built `sge`, `sge-sqlite` and `sge-mysql` on real databases in Docker, every example as step E1, a three-node cluster, `sge diff`, and a gate at 85% of the lines | **shipped** in `sge` 2.6.0 and passed on the release push, run `46928947673`. **Updated for 2.6.0**: the chapter now says the estate is gated by it; the figure keeps the box dashed and its label reads in 2.6.0, runs in CI |
 | The sixteen example directories are run by `e2e.yml` as step E1 | **tested** - `e2e/run.sh` step E1, run `46928947673`; the other six workflows - apt, audit, coverage, sbom, scout, trivy - invoke neither `test.sh` nor `test-all.sh`. **Updated for 2.6.0** |
-| `38_sge_worker.sh` carries 155 labelled assertions | CORRECTION. 155 is the count of *distinct* labels; the file has 157 `ok` and `check` call sites, because `W27c` and `W27e` each appear twice. **derived** here, counted over every call site in `yt-cluster-tests/topology/38_sge_worker.sh`. Figure 2.17.3's footer is this sentence |
+| `38_sge_worker.sh` carries 155 labelled assertions | CORRECTION. 155 is the count of *distinct* labels; the file has 157 `ok` and `check` call sites, because `W27c` and `W27e` each appear twice. **derived** here, counted over every call site in `yt-cluster-lite/tests/topology/38_sge_worker.sh`. Figure 2.17.3's footer is this sentence |
 | The twenty-seven per-group label counts Figure 2.17.3 draws | **derived** - 2, 4, 7, 8, 3, 4, 2, 7, 4, 4, 11, 4, 3, 7, 3, 4, 2, 9, 7, 4, 3, 3, 10, 4, 11, 13, 12, counted here from the same file. They sum to 155 and match the figure plan's list entry for entry |
 | W10 is the only group that argues rather than guards | **shipped** as the file's own header, `38_sge_worker.sh` line 29: the nemeses during one roll with writes going on, and the four assertions at the end. The ten spines of Figure 2.17.3 are the chapter's own grouping, **asserted** |
 | `86_schema_block.sh`: five numbered header assertions, ten checks in a run - seven `ok` and three `check` - and 10/10 PASS in the suite's plan | **shipped**, recounted by this pass: header lines 28 to 33, and seven `ok` plus three `check` call sites exactly. **derived** addition for Figure 2.17.4: its part is `PART_3`, which is the nightly's `topology-3` and holds sixteen scripts, so its published figure is 473 |

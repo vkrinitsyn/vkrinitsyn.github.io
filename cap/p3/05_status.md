@@ -14,7 +14,7 @@ corrected together, in both editions.
 |---|---|
 | The truth is config-table rows (module X), written only by the leader as cluster transactions, replicated by the cluster's commit; etcd holds a per-node mirror each node writes from its own rows; nothing in etcd is authoritative | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §The rules ("One authority"), §Where the data lives; `release-notes/1.19.0.md` ("secrets kept as encrypted X rows") |
 | etcds: any node writes, a put applied locally then sent to every peer, last write received wins, memory only, a stopped cluster starts empty, a starting node loads the first answering peer's keys | **shipped** - `etcd/agent.md` §What it is (public) |
-| A key put on one node reads on another; a node late for one put gets the next (an ordinary etcd client, the store off) | **tested** - `yt-cluster-tests/topology/93_etcd.sh` assertions 3 and 5, in `topology/run_a.sh` `PART_3`; `logs/20261204-080407/topology-3.log`, 14 passed, 0 failed |
+| A key put on one node reads on another; a node late for one put gets the next (an ordinary etcd client, the store off) | **tested** - `yt-cluster-lite/tests/topology/93_etcd.sh` assertions 3 and 5, in `topology/run_a.sh` `PART_3`; `logs/20261204-080407/topology-3.log`, 14 passed, 0 failed |
 | The config table: single writer, quorum commit, durability across a full restart, repair of a diverged copy, never sent across a link | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Where the data lives (why the config table); `release-notes/1.19.0.md` (automatic recovery against the majority); never relayed per §Today in the tree, `state/relay.rs` row (not named in prose) |
 | A broadcast store cannot make two requests publish one version; the store adds no protocol of its own | **asserted** - `yt-cluster/ytserv/skv-secrets.md` §Where I had to choose, second row (decision letter withheld) |
 | A memory-only store loses everything in a restart of the whole cluster | **derived** - from `etcd/agent.md` §What it is ("a cluster that stops entirely starts empty") |
@@ -24,8 +24,8 @@ corrected together, in both editions.
 | Row kinds: a secret's envelope; the current version committed with its wraps; a canary per version; a kept public key per approved node from the approved request; a wrap per version per holder; recovery wrap and recovery public key; the genesis record (leader, term, time) for the split-brain check | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Where the data lives, table; §Rotation step 3 (version and wraps in one transaction) |
 | With `peer_tls`, the CA certificate and sealed key per version, a certificate per node and revoked keys are store rows | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Built, P5 (key listed as revoked) and P7 (CA rows, certificate rows) |
 | Every row but the genesis record is mirrored, secrets under one branch, store rows under another; approval records are in another module and not mirrored | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Where the data lives (mirrored-key column: `-` for the genesis row and the K row) |
-| Genesis writes version, canary, genesis record, the leader's wrap and approval record; every node holds the same rows | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K3; not in the nightly per `topology/README.md` |
-| The leader mirrors one key per row but the genesis record | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K9 ("every row but @genesis") |
+| Genesis writes version, canary, genesis record, the leader's wrap and approval record; every node holds the same rows | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K3; not in the nightly per `topology/README.md` |
+| The leader mirrors one key per row but the genesis record | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K9 ("every row but @genesis") |
 | Envelope: format byte, key version as four bytes, 12-byte random nonce, ciphertext, tag; base64 in the row; AES-256-GCM under the named version | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Crypto suite, envelope row; §Where the data lives (value base64) |
 | The version is in clear so a node picks the key and a rotation finds what to re-seal | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Key versions; as chapter 02 |
 | AAD: domain label, cluster uuid, name, version, term and sequence | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Crypto suite, envelope row |
@@ -37,8 +37,8 @@ corrected together, in both editions.
 | A master key rotation re-seals with a new nonce and new position | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Rotation step 4 |
 | Readability on a node is a wrap its own key opens; a wrap only for an approved key, bytes from the leader's record | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §The rules; as chapter 03 (`03_status.md`) |
 | Every node's mirror holds the same ciphertext a backup holds | **derived** - §Encryption at rest rows for the config table and the etcds vault, against chapter 01's backup row |
-| A member without a wrap says it does not hold the version and why | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K3 |
-| A read on a follower without the key is refused while the leader reads | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K5 |
+| A member without a wrap says it does not hold the version and why | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K3 |
+| A read on a follower without the key is refused while the leader reads | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K5 |
 | The mirror is an interface to ciphertext; the proxy is its one consumer that opens envelopes | **derived** - from `yt-cluster/ytserv/skv-secrets.md` §Who may read (every listed consumer opens in ytserv) and `ytproxy/README.md` `[skv]`; no source names another mirror reader |
 | `/secret/` is local, local-only and read-only at once; ytserv alone writes it through embedder calls | **shipped** - `etcd/agent.md` §In YT Cluster, "The secret mirror"; `yt-cluster/ytserv/skv-secrets.md` §The policy ytserv gives etcds and §Built, P0 (readonly prefix) |
 | Remote callers cannot range, watch, snapshot or hash it; clients cannot write it | **shipped** - `release-notes/1.19.0.md` §Bundled (etcds 0.21) |
@@ -48,8 +48,8 @@ corrected together, in both editions.
 | A key not written is logged and written again at the next tick | **shipped** - `yt-cluster/release-notes/1.21.10.md` §Fixed (stated as current behaviour; the defect history not reproduced) |
 | A full restart needs nothing from the network | **shipped** - as chapter 02 (`02_status.md`) |
 | A node serving etcd listens on the loopback too, at the same port | **shipped** - `yt-cluster/release-notes/1.21.10.md` §Changed |
-| A remote get refused; a remote range returns no `/secret/` key | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K9 |
-| In the fixture "local" is in-process and the mirror is counted from ytserv's side | **asserted** - `yt-cluster-tests/topology/34_skv_store.sh` header, K9 note |
+| A remote get refused; a remote range returns no `/secret/` key | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K9 |
+| In the fixture "local" is in-process and the mirror is counted from ytserv's side | **asserted** - `yt-cluster-lite/tests/topology/34_skv_store.sh` header, K9 note |
 | Watch, snapshot, hash and client-write refusals have no public script aimed at them | **shipped** - `release-notes/1.19.0.md`; unit regressions per `yt-cluster/ytserv/skv-secrets.md` §Tests, Unit (etcds), closed tree |
 | At-rest table: config table, cluster WAL, mirror hold envelopes, wraps, public keys, canaries, names; names plain | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Encryption at rest |
 | A backup or physical copy holds the rows, plaintext names only | **shipped** - as chapter 01 (`01_status.md`); `yt-cluster/ytserv/skv-secrets.md` §Where the data lives |
@@ -58,9 +58,9 @@ corrected together, in both editions.
 | The operator's get writes one value to a 0600 file, or prints when asked | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Who may read and §Operator surface, ytctl table |
 | A name should say nothing a reader of the table should not learn | **derived** - from the rule's third branch (`yt-cluster/secrets.md` §The rule) |
 | Zeroed buffer; non-dumpable with an app key | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Crypto suite, memory row, §Built P0/P1; `release-notes/1.19.0.md` §Changed |
-| No plaintext in any config row on any node; the follower's row is ciphertext | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K6 |
-| The function path leaves the value in no table: not the sink, not the function log, not the config table | **tested** - `yt-cluster-tests/topology/36_skv_rppd.sh` R4; not in the nightly per `topology/README.md` |
-| The broker password in no config row and no node's log, plain or URL-encoded | **tested** - `yt-cluster-tests/topology/36b_skv_bridge.sh` B5; run by hand on ytserv-all (script header); no run cited; not listed in `topology/README.md` |
+| No plaintext in any config row on any node; the follower's row is ciphertext | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K6 |
+| The function path leaves the value in no table: not the sink, not the function log, not the config table | **tested** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` R4; not in the nightly per `topology/README.md` |
+| The broker password in no config row and no node's log, plain or URL-encoded | **tested** - `yt-cluster-lite/tests/topology/36b_skv_bridge.sh` B5; run by hand on ytserv-all (script header); no run cited; not listed in `topology/README.md` |
 | A byte-level search of the cluster WAL and an etcd snapshot | **design** - `yt-cluster/ytserv/skv-secrets.md` §Tests, fixture B `01_genesis.sh` (a proposed script); as chapter 01 |
 | A loopback connection carries no caller identity | **asserted** - `yt-cluster/ytserv/skv-secrets.md` §Who may read ("loopback is not identity", quoting etcd `prefix.rs`) |
 | etcds can check users and roles against signon's accounts; the cluster does not turn it on | **shipped** (etcds feature) / **not built** (adoption) - `etcd/agent.md` §Auth and §Auth - not adopted yet |
@@ -78,7 +78,7 @@ corrected together, in both editions.
 | Whoever may write the function table decides; it replicates, so its GRANTs are the boundary | **asserted** - `rppd/README.md` §Secrets `SECRET` (the project's own statement) |
 | Code and list in one row, so changing either is reading the listed secrets | **derived** - `yt-cluster/ytserv/skv-secrets.md` §Who may read ("code and secret_names") |
 | A function's etcd client would find ciphertext; a plaintext view would give every local process the same reads | **derived** / **asserted** - `yt-cluster/ytserv/skv-secrets.md` §Who may read, last paragraph (the bind-address detail cut) |
-| A function reads the listed name, is refused another, leaves the value in no table | **tested** - `yt-cluster-tests/topology/36_skv_rppd.sh` R2-R4; not in the nightly |
+| A function reads the listed name, is refused another, leaves the value in no table | **tested** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` R2-R4; not in the nightly |
 | The proxy's membership: own P-256 key sealed with the cluster's secret, `yt_approve`, a wrap of every version, retirement | **shipped** - as chapter 02 (`02_status.md`); `ytproxy/README.md` `[skv]` |
 | Enrollment through keys outside `/secret/` in the shared KV: request with public key and MAC, leader's challenge beside it, the proxy's proof | **shipped** - `ytproxy/README.md` `[skv]`; `yt-cluster/release-notes/1.21.7.md` §ytproxy a member; key paths not named in prose |
 | A request under a node's uuid refused; one without the MAC deleted unanswered | **shipped** - `yt-cluster/release-notes/1.21.7.md` (error codes withheld) |
@@ -86,7 +86,7 @@ corrected together, in both editions.
 | The proxy reads wrap and envelopes from the mirror on its node, opens them itself; nothing opened travels; calls nothing of ytserv, shares no code | **shipped** - `ytproxy/README.md` `[skv]`; `ytproxy/release-notes/0.3.0.md` |
 | The proxy runs on the node's host, reading the loopback port of a node that serves etcd | **shipped** - `ytproxy/release-notes/0.3.1.md`; `yt-cluster/release-notes/1.21.10.md` §Changed |
 | The proxy opens what its configuration lists; trusted as a node it could open every one | **shipped** - `ytproxy/README.md` `[skv]` (`secrets` list); as chapter 02 for the second half |
-| No public test is aimed at the proxy's enrollment | **derived** from absence in `yt-cluster-tests/topology` (as chapter 02) |
+| No public test is aimed at the proxy's enrollment | **derived** from absence in `yt-cluster-lite/tests/topology` (as chapter 02) |
 | The bridge's two passwords are named by settings holding store secret names; opened in process when the bridge's configuration is built; etcds cannot open the envelope; replicated rows hold names only | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge in ytserv-all; `etcd/agent.md` §In YT Cluster, "The bridge"; `release-notes/1.20.8.md` |
 | ClickHouse password and object store keys follow the same rule | **shipped** - `yt-cluster/release-notes/1.21.7.md`; `release-notes/1.20.11.md` |
 | A password in the broker, ClickHouse, DataFusion or meter-report URL, userinfo or parameter, refused at use with an alert, alone or beside the name | **shipped** - `yt-cluster/release-notes/1.21.7.md` §No password in a setting; `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge ("alone or with"); error code withheld |
@@ -96,7 +96,7 @@ corrected together, in both editions.
 | A put or rotation of the secret rebuilds the bridge | **shipped** - `release-notes/1.20.8.md`; `etcd/agent.md` §The bridge |
 | During a rotation the outgoing login takes the new value and counts as use; the listener checks against the old until the end | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge ("A change of the secret builds the bridge again") |
 | Bridge and its secrets 1.20.8; URL refusal 1.21.7 | **shipped** - the two release notes |
-| Login with the secret, password in no row or log, wrong value refused with no message lost, `/secret/` prefix refused, changed value taken up | **tested** - `yt-cluster-tests/topology/36b_skv_bridge.sh` B3-B8; run by hand, no run cited |
+| Login with the secret, password in no row or log, wrong value refused with no message lost, `/secret/` prefix refused, changed value taken up | **tested** - `yt-cluster-lite/tests/topology/36b_skv_bridge.sh` B3-B8; run by hand, no run cited |
 | Value rotation is distinct from master key rotation (chapter 15's) | **derived** - `yt-cluster/ytserv/skv-secrets.md` §Rotating a secret's value, first paragraph |
 | Both accepted from the start; get hands out the new; check accepts both; check, do not compare with get | **shipped** - `release-notes/1.20.8.md`; `rppd/README.md` §Secrets; `rppd/release-notes/0.2.17.md` |
 | A use is a value taken in process or a presented value matched; the operator's get is not; members report in pings; the leader writes the time into the secret, so a leader change keeps it | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Rotating a secret's value, Discard; `release-notes/1.20.8.md` |
@@ -106,9 +106,9 @@ corrected together, in both editions.
 | State sealed whole as format 2 (old, new, start, first use, timers); one row; non-UTF-8 values not rotated | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Rotating a secret's value |
 | A member that cannot open format 2 says so in pings; refused until every member can; one not heard since the leader started counts as not | **shipped** - `release-notes/1.20.8.md` §Changed; `yt-cluster/ytserv/skv-secrets.md` §Rotating a secret's value ("Every member must open it"; the unpublished-version history not reproduced) |
 | Value rotation 1.20.8, check call rppd 0.2.17 | **shipped** - those release notes |
-| Operator side of rotation: created with a 43-char value printed once, new value on the leader and one follower, view says rotating without a value, second rotation and put refused, replaced before use, hard discard, no value in any row | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K15 (it reads the new value on the leader and one follower, not on every node) |
-| Use-driven side with a function as consumer | **tested** - `yt-cluster-tests/topology/36_skv_rppd.sh` R5-R10 |
-| A member's use reported through pings is a unit test in the closed tree | **shipped** - `yt-cluster-tests/topology/36_skv_rppd.sh` header (unit-tested in ytserv) |
+| Operator side of rotation: created with a 43-char value printed once, new value on the leader and one follower, view says rotating without a value, second rotation and put refused, replaced before use, hard discard, no value in any row | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K15 (it reads the new value on the leader and one follower, not on every node) |
+| Use-driven side with a function as consumer | **tested** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` R5-R10 |
+| A member's use reported through pings is a unit test in the closed tree | **shipped** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` header (unit-tested in ytserv) |
 | The store's view: per secret key version, writer, size, rotation state; by name; a line counting keys under `/secret/`; never value nor ciphertext | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §`yt_info`, X; §Rotating a secret's value ("Where it stands"); K9 for the mirror line |
 | The key view: versions held or none and why, current version, canary, node key fingerprint and sealed or plain, leader's wrap coverage, rotation progress, backlog | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §`yt_info`, J |
 | Put from stdin without echo or a file, never argv; get 0600 unless print; list, remove; status prints both views | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Operator surface, ytctl table |
@@ -116,10 +116,10 @@ corrected together, in both editions.
 | Every changing or value-returning call over a unix-socket-only service, MACed under the app key | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Built, P0; `34_skv_store.sh` header |
 | ytctl and ytserv from the same release for store admin calls | **shipped** - `release-notes/1.19.0.md` §Upgrade |
 | SQL returns no value, so none lands in client logs, statement log or statistics views | **asserted** - `yt-cluster/ytserv/skv-secrets.md` §Who may read (SQL row) and the SQL-access decision's reasoning (letter withheld) |
-| Name and version, never value; removal everywhere | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K7 |
-| The command-line tool run without the app key refuses a put before it sends anything | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K8 (it asserts the tool's refusal "before anything is sent", not the service's) |
+| Name and version, never value; removal everywhere | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K7 |
+| The command-line tool run without the app key refuses a put before it sends anything | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K8 (it asserts the tool's refusal "before anything is sent", not the service's) |
 | The service refuses a call without the app key's MAC | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Built, P0; no public case sends one |
-| The canary `ok`; the mirror's count | **tested** - `yt-cluster-tests/topology/34_skv_store.sh` K3, K9 |
+| The canary `ok`; the mirror's count | **tested** - `yt-cluster-lite/tests/topology/34_skv_store.sh` K3, K9 |
 | `skv_secrets` defaults to `false`; off, no key generated and no row written | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §The rules, §Config; `release-notes/1.19.0.md` |
 | Requires the join gate on and a synced config table; refuses to turn on without the sync trigger | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Config and §Where the data lives, "Prerequisite" |
 | No app key, no master key | **shipped** - `yt-cluster/ytserv/skv-secrets.md` §Built, P1-P3; as chapter 02 |

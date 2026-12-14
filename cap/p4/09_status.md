@@ -15,7 +15,7 @@ Sources read at `etcd` commit `9cffb8e` (`etcds` 0.25.2), `rppd/README.md`
 etcd_peers,labac_sync}.rs`. Runs read: `etcds` CI run 47381468400,
 2026-12-04 (`gh run view 47381468400 -R vkrinitsyn/etcd --log`, grepped for
 the test names below, each `ok`); nightly `20261204-080407` suite `topology-3`
-(`yt-cluster-tests/nightly/logs/20261204-080407/topology-3.log`, 93_etcd.sh
+(`yt-cluster-lite/tests/nightly/logs/20261204-080407/topology-3.log`, 93_etcd.sh
 lines 259-282, 14 passed, 0 failed); nightly `20261204-175924` suite
 `topology-py` (`.../20261204-175924/topology-py.log`, 92b_rppd_breaker.sh,
 22 passed, 0 failed); nightly `20261204-050027` suite `topology-1`
@@ -46,7 +46,7 @@ asserts; `etcd_upsert.rs` adds the prefix mode's 100,000-put backlog drop
 | A key watcher not taking a notification within 2 s is cancelled, `canceled` frame, `ETCD-E085`; writes never wait | **tested** - `etcd/src/srv/watch.rs` `NOTIFY_TIMEOUT`; `etcd/queue.md` §Using a queue; `queue::node_tests::a_key_watcher_that_does_not_read_is_cancelled` (14 puts complete, watch gone, reason starts `ETCD-E085`), run 47381468400 |
 | A watcher whose stream nobody reads is forgotten at the next change | **tested** - `srv::watch::tests::a_watcher_no_one_reads_is_forgotten_at_the_next_change`, run 47381468400; `etcd/agent.md` §Supported API [watch-gone] |
 | The cancel names no key or count; recovery is reading current values | **derived** - from the `canceled` frame (cancel reason only) and the absence of revisions |
-| 93_etcd check 4: a watch streams a put made while it waits | **tested** - `yt-cluster-tests/topology/93_etcd.sh` check 4; run `20261204-080407`, `topology-3`, "the watch streamed the change as it happened (1 event(s))" |
+| 93_etcd check 4: a watch streams a put made while it waits | **tested** - `yt-cluster-lite/tests/topology/93_etcd.sh` check 4; run `20261204-080407`, `topology-3`, "the watch streamed the change as it happened (1 event(s))" |
 | PostgreSQL `NOTIFY`: to sessions that executed `LISTEN`; delivered on sender commit and between listener transactions; payload < 8000 bytes default; queue 8 GB standard; full queue fails `NOTIFY` transactions at commit; advice to store in a table and send the key | **asserted** - PostgreSQL documentation, SQL command `NOTIFY` (current); not exercised by any run |
 | A message put before any consumer waits for the first one | **tested** - by reference to ch. 07 (`messages_wait_for_a_consumer_and_arrive_oldest_first`, run 47381468400); `etcd/queue.md` §Using a queue |
 | A slow consumer: 5 s local, 2 s remote, drained with `ETCD-E052`; message to the next consumer or waits | **tested** - by reference to ch. 07 (`a_stalled_consumer_is_dropped_after_the_dispatch_timeout`, `a_remote_consumer_that_stalls_is_drained_on_its_node`, run 47381468400); `etcd/queue.md` §Using a queue |

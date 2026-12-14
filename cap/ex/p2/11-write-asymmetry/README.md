@@ -196,7 +196,7 @@ everywhere is the way out.
   and `window.py` prints the word `REFUSED` of its own model, not of a cluster.
 - **That a failed write leaves nothing behind.** That is a product guarantee
   and a model cannot evidence it. It is **tested** by
-  `yt-cluster-tests/topology/32_schema_change.sh`, whose `failed_cleanly`
+  `yt-cluster-lite/tests/topology/32_schema_change.sh`, whose `failed_cleanly`
   collects the id of every write that failed during the roll and asserts no
   node holds a row for any of them - but that script is **held out of the
   automated group run** on the owner's call of 2026-10-12, until a TCP-attached
@@ -209,7 +209,7 @@ everywhere is the way out.
 - **The schema gate.** It is easily mistaken for protection here and is not:
   it stops the comparison of a table whose nodes disagree, not the writes to
   it. Its mechanics are chapter 14's, and
-  `yt-cluster-tests/topology/32_schema_change.sh` S3 and S5 are the gate
+  `yt-cluster-lite/tests/topology/32_schema_change.sh` S3 and S5 are the gate
   reporting the window and clearing.
 - **Anything about a table nobody writes to.** A roll of one is unaffected, and
   this directory is entirely about the case where that is untrue.
@@ -235,16 +235,16 @@ dropping a new column only while the row holds its default or NULL, a write
 setting anything else refused until the roll ends, expand then use. Nothing of
 it is built.
 
-`yt-cluster-tests/release-notes/1.18.86.md`, published 2026-10-13, *Changed*,
+`yt-cluster-lite/tests/release-notes/1.18.86.md`, published 2026-10-13, *Changed*,
 for the decision as the release states it - writes to a table whose columns
 differ keep failing until the nodes agree, and column drops go through explicit
-scripts. `yt-cluster-tests/topology/32_schema_change.sh` for the assertions this
+scripts. `yt-cluster-lite/tests/topology/32_schema_change.sh` for the assertions this
 directory's script is a reduction of: its header states the write rule in full,
 S2 covers writes from both sides of the window and `failed_cleanly` the two
 things that hold; `topology/run_a.sh` for the hold of 2026-10-12 and the
 by-hand instruction; `topology/env.sh` for what registering a table consists of
 - the row trigger on every node and the configuration row - and
-`yt-cluster-tests/it_init.sql` for the rows a fresh node needs.
+`yt-cluster-lite/tests/it_init.sql` for the rows a fresh node needs.
 
 Chapter 2.11 for the argument, chapter 2.13 for the roll's order and its
 all-at-once mode, chapter 2.14 for the schema gate.

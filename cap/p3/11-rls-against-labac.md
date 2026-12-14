@@ -653,11 +653,11 @@ defines the classes.
 
 Public, quotable with attribution:
 
-- the public suite for the leveled access path in `yt-cluster-tests`
+- the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial), its README: the two modes side by side, the hidden
   parent, the same rows in both, and the one divergence inside a transaction.
   Built on `signon` 1.1 and Schema Guard 2.5; run by hand, not in the nightly.
-- the cluster's integration suite in `yt-cluster-tests`, its session-lock
+- the cluster's integration suite in `yt-cluster-lite/tests`, its session-lock
   script: what the lock sets, refuses and restores on a node.
 - `ytproxy/README.md` (MIT), sections Rewriting the SQL and its security
   part: the two modes, the entry for a person, subjects, a person's node user,

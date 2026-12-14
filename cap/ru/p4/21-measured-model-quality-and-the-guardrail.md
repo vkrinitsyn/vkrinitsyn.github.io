@@ -27,7 +27,7 @@ permalink: /cap/ru/4/21-measured-model-quality-and-the-guardrail/
 
 ## Что утверждают 101 проверка и чего они не могут
 
-Набор `llm` в `yt-cluster-tests` - единственное измерение `yt_llm()`, за которым
+Набор `llm` в `yt-cluster-lite/tests` - единственное измерение `yt_llm()`, за которым
 стоит журнал запуска. Его 101 проверка разделена на три части.
 
 | часть | проверки | что утверждает каждая |
@@ -411,13 +411,13 @@ GPU, так и на CPU: зарезервированное слово в кач
 
 Публичные, цитируемые с указанием авторства:
 
-- `yt-cluster-tests` (PolyForm Noncommercial): ночной запуск `20261204-133615`,
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): ночной запуск `20261204-133615`,
   `llm.log` (101 прошло, 0 не прошло; вопросы S1 к R4 на трёх узлах, тайминги,
   планы) и `unit.log` (тесты `llm::`); ночной запуск `20261204-050027`, `llm.log`
   (101 прошло, 0 не прошло); `nightly/results.yaml` (96 записей `llm`);
   `nightly/coverage.yaml` (запуск `20261205-042014`); `nightly/nightly.sh`
   (пропустить, перезапустить проверку, опубликовать шлюз).
-- `yt-cluster-tests/llm`: `README.md`, `report.md` (его уроки), `results.md`,
+- `yt-cluster-lite/tests/llm`: `README.md`, `report.md` (его уроки), `results.md`,
   `test.sh`, `probe.sh`, `lib.sh`, `up.sh`, `data/grade.sql`, `data/pg.sql`,
   `data/ch.sql`.
 

@@ -28,7 +28,7 @@ only, so the gate is not in it. No run of the demo was read.
 | ytserv embeds etcds 0.25 for leader, leases, locks, sequences | **shipped** - `etcd/agent.md` §In YT Cluster "Leader, leases, locks and sequences - adopted" |
 | ytserv does not build etcds with `approvals`; needs auth first and signon's LABAC tables in the cluster database | **design** - `etcd/agent.md` §"Approvals - not adopted yet"; `ytcluster_ui/nocode.md` §1 etcds approvals row |
 | rppd has a build feature turning the gate on; a queue function takes a message once approved | **shipped** - `rppd/rppd/Cargo.toml` feature `approvals`; crates.io lists the feature in `rppd` 0.2.22 (2026-12-01) and 0.2.23; no mention in any `rppd/release-notes/*.md` (searched for "approv"); no test of it read. Corrected at step 3 from **design** |
-| A public demo: a requester's payment waits for two approvals; mock IdP; signon rules give groups levels; second approval hands it to a Python function | listed, no run result read - `yt-cluster-tests/demo/approvals/` `Cargo.toml` (description; `signon = 1.2`), `prepare.sh`, `run.sh`, `director.sh`, `pay_release.py` |
+| A public demo: a requester's payment waits for two approvals; mock IdP; signon rules give groups levels; second approval hands it to a Python function | listed, no run result read - `yt-cluster-lite/tests/demo/approvals/` `Cargo.toml` (description; `signon = 1.2`), `prepare.sh`, `run.sh`, `director.sh`, `pay_release.py` |
 | signon 1.2 is written and not published | **shipped** - crates.io lists `signon` 1.2.0, published 2026-11-29; the CI run above downloaded it. `signon/release-notes/1.2.0.md` still says "Not published yet". Corrected at step 3 from **design**; chapters 09 and 10 carry the old tag |
 | etcds can be run standalone with both features and driven by any etcd v3 client | **derived** - `etcd/agent.md` §What it is, §Running it standalone; the integration tests do so |
 | A queue: keys under `/q/` or `/queue/`; producer puts `/q/{queue}/p/{key}`; consumer watches its key; delete acknowledges | **shipped** - `etcd/agent.md` §What it is, §Keys |
@@ -100,7 +100,7 @@ only, so the gate is not in it. No run of the demo was read.
 | No reviewer surface; the only shipped vote is an etcd client's put | **derived** - `ytcluster_ui/nocode.md` §1 yui row; `etcd/approval.md` |
 | No limit on how many messages wait, each a system record; a message waits until approved or withdrawn | **shipped** - `etcd/approval.md` §What to know last bullet; `etcd/agent.md` §Known gaps `[approve]` second entry; **derived** (no deadline) |
 | A veto carries no text; only a comment does | **shipped** - `etcd/approval.md` §Who may what table; `approve.rs` `Action::parse` |
-| No YT Cluster suite drives the gate | **derived** - search of `yt-cluster-tests` (excluding `security/`) for `/approval/`: only the demo and the node-admission scripts, which are a different approval |
+| No YT Cluster suite drives the gate | **derived** - search of `yt-cluster-lite/tests` (excluding `security/`) for `/approval/`: only the demo and the node-admission scripts, which are a different approval |
 | Nothing measured | **derived** - absence in every source read |
 | No source argues which operations deserve a gate | **derived** - absence in every source read |
 

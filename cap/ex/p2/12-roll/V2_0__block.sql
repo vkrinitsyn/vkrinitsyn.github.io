@@ -1,6 +1,6 @@
 -- Version 2.0. The deliberate failure.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W4. The test
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W4. The test
 -- creates sw_block by hand on ONE node first, so this statement succeeds
 -- everywhere except there, and the roll halts on that node with a real
 -- PostgreSQL error rather than an injected one.

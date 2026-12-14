@@ -87,7 +87,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    login in `rls` mode (`rls_login` entered per person with
    `yt_session_enter(role, claims)`) or one of the person's PostgreSQL group
    roles in `lsr` - `ytproxy/README.md` §[security], `signon/README.md`
-   §LABAC, `yt-cluster-tests/labac/README.md`; settles that the database's
+   §LABAC, `yt-cluster-lite/tests/labac/README.md`; settles that the database's
    native logs identify the proxy or a group, so `yt_audit` is the only place
    the person appears, and a client that bypasses ytproxy produces no row at
    all.
@@ -105,7 +105,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
 
 10. **What leaves no record**
     Row-access decisions are enforced and refused with SQLSTATE 42501 in both
-    modes but written nowhere - `yt-cluster-tests/labac/README.md`,
+    modes but written nowhere - `yt-cluster-lite/tests/labac/README.md`,
     `labac/50_queries.sh`; an approval's state key, with its votes and
     comments, is deleted when the message is released or withdrawn -
     `etcd/approval.md` §The state; `yt_config` has no author and no timestamp
@@ -121,7 +121,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
     public `yt-cluster-lite` - plus the repositories a reviewer reads with no
     agreement at all (`yt-cluster-lite`, `sge`, `rppd`, `etcd`, `diff-doc-rs`,
     each with its LICENSE) and the test estate under PolyForm Noncommercial
-    (`yt-cluster-tests/LICENSE`).
+    (`yt-cluster-lite/tests/LICENSE`).
 
 12. **What a reviewer gets today, and what is still a plan**
     Status, stated: for `ytserv` and `ytctl` the review path is
@@ -134,7 +134,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
     policy and supported-version table (`yt-cluster-lite/SECURITY.md`,
     `sge/SECURITY.md`), the published Jepsen findings, and the scan results
     and SBOMs published after each green nightly
-    (`yt-cluster-tests/README.md`), which chapter 19 prices.
+    (`yt-cluster-lite/tests/README.md`), which chapter 19 prices.
 
 13. **Where the argument fails**
     Concedes: the trail covers encrypted columns, not row access, so a LABAC
@@ -142,7 +142,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
     signs the rows, so the table's owner and any superuser can still rewrite
     history and privileges are the whole defence; `ts` is each node's own
     `now()` and no source says how an auditor orders rows from different
-    nodes; no public check anywhere in `yt-cluster-tests` asserts a `yt_audit`
+    nodes; no public check anywhere in `yt-cluster-lite/tests` asserts a `yt_audit`
     row, so the mechanism is shipped and untested in public; no retention,
     export or purge rule exists for an append-only table that
     `pg_extension_config_dump` puts into every dump; and pillar 24's "at any
@@ -152,7 +152,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
 14. **What follows**
     Hands over: chapter 19 runs the `labac` end-to-end check and takes the
     supply chain - SBOM, `cargo audit`, Trivy, the nightly's security gate
-    (`yt-cluster-tests/labac/`, `sge/SECURITY.md`, `yt-cluster-lite/SBOM.md`);
+    (`yt-cluster-lite/tests/labac/`, `sge/SECURITY.md`, `yt-cluster-lite/SBOM.md`);
     Part 2 chapter 13 is the other operator trail, `sg_history` per node; Part
     5 chapter 13 reads this record back in the interface.
 
@@ -165,7 +165,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
 - No measurement of any kind: no cost of the audit insert on a decrypt path,
   no row volume from any run, no figure the book can print. Part 1's habit of
   pairing a claim with a number cannot be met here.
-- No public check: nothing in `yt-cluster-tests` (the `labac/` scripts
+- No public check: nothing in `yt-cluster-lite/tests` (the `labac/` scripts
   included) asserts that a `yt_audit` row was written, so the whole mechanism
   is shipped-and-unverified in public terms; the chapter needs either a check
   or an explicit status tag.
@@ -203,7 +203,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
   allow or deny; `ytproxy`'s audit is the column-encryption engine's, and the
   `labac` checks only observe SQLSTATE 42501 at the client. A reader of Part 3
   will expect this from a chapter called Audit and the sources cannot give it.
-- `yt-cluster-tests/labac/README.md`, one of the plan's two named sources,
+- `yt-cluster-lite/tests/labac/README.md`, one of the plan's two named sources,
   supports no audit claim at all: it never mentions `yt_audit` or an audit
   row. It is usable here only for the identity path through ytproxy and for
   the negative statement above.
@@ -225,7 +225,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
 
 The plan's two named sources for this chapter are not where the material is.
 Pillar 24 (`vkrinitsyn.github.io/yt/pillars.md`) is one sentence, and
-`yt-cluster-tests/labac/README.md` (8.1 K, read in full) never mentions audit
+`yt-cluster-lite/tests/labac/README.md` (8.1 K, read in full) never mentions audit
 - together they would support perhaps 6 K. The chapter's substance is in
 sources the plan's row does not name, all read for this outline:
 `yt-cluster-lite/ytpgc/yt_cluster--1.21.sql` (the `yt_audit`, `yt_job`,
@@ -241,7 +241,7 @@ Subproject, R9/G7/G10, P7, `yt-cluster/alerts.md`, `yt-cluster/ytctl/LICENSE`
 (the dual-licence text), `yt-cluster/osi_watermark.md`,
 `signon/{README.md,DESIGN.md,schema.yaml,release-notes/1.2.0.md,src/db.rs}`,
 `etcd/approval.md`, `yt-cluster-lite/SECURITY.md`, `sge/SECURITY.md`,
-`yt-cluster-tests/README.md`. Recommend the PLAN.md row for 3.18 be corrected
+`yt-cluster-lite/tests/README.md`. Recommend the PLAN.md row for 3.18 be corrected
 to that list. R4 constraints observed in the skeleton: `secrets.md`'s review
 tables are an internal dated decision log and mechanisms-only material, so
 sections 1, 3 and 6 take the mechanism and the fixed outcome and the chapter

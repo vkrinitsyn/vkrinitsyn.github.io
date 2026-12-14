@@ -19,7 +19,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    "Design of 2026-11-05, with the owner's decisions. Nothing here is built",
    so every channel, rule and route in it is проект; the sink beneath it is
    shipped (`yt-cluster/ytserv/src/state/alert.rs`) and проверено by a named
-   public check (`yt-cluster-tests/topology/85_alert.sh`); and a third,
+   public check (`yt-cluster-lite/tests/topology/85_alert.sh`); and a third,
    separate implementation of the same five channels is shipped and tested
    Rust in `signon/src/notify.rs`. The chapter is about all three and says
    which is which in every sentence.
@@ -330,7 +330,7 @@ mock receiver), signon/src/notify/template.rs, signon/notify-templates.toml
 (220 lines, sixteen templates), signon/Cargo.toml (`notify =
 [\"dep:reqwest\"]`), yt-cluster/ytserv/Cargo.toml (hyper via tonic, no
 reqwest, no signon dependency). Read for the named check:
-yt-cluster-tests/topology/85_alert.sh (204 lines - it exists and is public
+yt-cluster-lite/tests/topology/85_alert.sh (204 lines - it exists and is public
 under PolyForm Noncommercial, so the sink is \"tested\"; it asserts the filed
 row, class 3, unresolved, `yt_info('E')` showing `alert.N`, and the 55000
 SQLSTATE, and it does NOT test any delivery). Read for cross-links:

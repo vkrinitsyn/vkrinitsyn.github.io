@@ -292,7 +292,7 @@ PostgreSQL, которые они запускают.
 
 ## Что доказывает запуск на семи узлах, утверждение за утверждением
 
-`yt-cluster-tests/topology/92e_rppd_test.sh` запускает `test(level)` на
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` запускает `test(level)` на
 семиузловом docker-стенде YT Cluster. Он регистрирует две функции на каждом узле,
 обе с установленным `test_level` и никогда не тестированные, перезапускает
 кластер и проверяет:
@@ -492,7 +492,7 @@ circuit breaker и traffic shaper. Здесь представлена поло�
 - `rppd/.github/workflows/ci.yml` - матрица функций, задание `monty`, ворота
   покрытия; его запуск 46928313824 от 2026-12-02. `rppd/e2e/` - нет `test_level`.
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/92e_rppd_test.sh` - заголовок, T1 до T7, две ветви T6; ночной запуск

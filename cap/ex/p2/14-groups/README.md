@@ -3,7 +3,7 @@
 **Class: Verified** - every column, rule and verdict quoted below is either the
 view's own SQL as `ytserv` creates it or an assertion of a test that runs
 unattended, with the assertion named. The cluster half is
-`yt-cluster-tests/topology/38_sge_worker.sh`, in the nightly's second topology
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, in the nightly's second topology
 group (`topology/run_a.sh`, `PART_2`): W24c for one group over differing texts,
 W25g for two groups with the outlier's text, W25h for the `diff -u` between
 them, and W26d for a CI reading the groups through its own role. The unit half
@@ -153,11 +153,11 @@ columns and the view's columns between them have nowhere to put one.
 
 The quoted half needs nothing: it is read out of
 `ytserv/src/state/sge_worker.rs`, `ytserv/src/state/sge_worker_test.rs` and
-`yt-cluster-tests/topology/38_sge_worker.sh`. To run them:
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 `view.sql` is not run from here at all, by choice: `ytserv` owns that view and a
@@ -232,7 +232,7 @@ majority md5 and, on a tie, the origin's.
 `a_dump_is_a_check_with_its_groups` for every property of the view's SQL,
 `a_check_compares_what_nodes_answered` for the reference and the tie, and
 `the_ci_role_adds_an_operators_row_and_reads` for the two grants.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W24b and W24c for one group over
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W24b and W24c for one group over
 differing texts, W25g for two groups and the outlier's own text, W25h and its
 `group_diff()` helper for the `diff -u`, W26b and W26d for what the CI's role
 may read.

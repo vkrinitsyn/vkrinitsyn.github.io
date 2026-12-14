@@ -269,7 +269,7 @@ problem chapter 15 handed forward.
   durability, and what the consume policy does not narrow.
 - `yt-cluster/topo-jobs.md` - stale holders after a move, automatic detach,
   manual purge, and the rule that no data is deleted without being asked.
-- `yt-cluster-tests/topology/README.md` - the placement check and the fixture.
+- `yt-cluster-lite/tests/topology/README.md` - the placement check and the fixture.
 
 <!-- nav -->
 *[&larr; 1.20 Zones, tiers and the shape as data](20-zones-tiers-and-the-shape-as-data.md) &middot; [up: Part 1](00-part.md) &middot; [1.22 Changing the shape under load &rarr;](22-changing-the-shape-under-load.md)*

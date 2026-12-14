@@ -242,7 +242,7 @@ chapter needs.
 - Continuing test evidence is missing. The design document states that no
   store suite is in the nightly, and the green results it cites are a dated
   run on a four-node fixture (unit 57; three e2e scripts, 63/0, 32/0, 8/0).
-  `yt-cluster-tests/nightly/results.yaml` was not read to confirm which suites
+  `yt-cluster-lite/tests/nightly/results.yaml` was not read to confirm which suites
   the badge covers, so every "tested" claim in this chapter rests on a dated
   run rather than a standing check. One reading of that file settles it.
 - The mirror's refresh cadence is never stated in one place. The sources say
@@ -348,19 +348,19 @@ public per R4 and may be quoted; skv-secrets.md, skv.md and secrets.md are
 internal, so the skeleton above uses them for mechanism and shipped behaviour
 and reproduces no decision log, no owner attribution and no date-stamped
 deliberation.  Test evidence, read as headers rather than inferred:
-yt-cluster-tests/topology/34_skv_store.sh (27 K; its header enumerates K1-K15,
+yt-cluster-lite/tests/topology/34_skv_store.sh (27 K; its header enumerates K1-K15,
 including K6 no plaintext in any config row, K7 names and versions never
 values, K8 no MAC no call, K9 the mirror with a remote get refused and a
 remote range returning no /secret/ key, K12 rotation with no failing read, K15
 the value rotation); 36_skv_rppd.sh (R1-R10, the SECRET consumer and the
 use-driven discard); 36b_skv_bridge.sh; 35_skv_mtls.sh; 98_skv_join.sh;
-skv_lib.sh. yt-cluster-tests/skv/ does not exist: the fixture-B scripts
+skv_lib.sh. yt-cluster-lite/tests/skv/ does not exist: the fixture-B scripts
 01_genesis through 05_tls named in skv-secrets.md §Tests, and the 97/99/93/94
-scripts in yt-cluster-tests/topology/PLAN.md, are proposals, and the built
+scripts in yt-cluster-lite/tests/topology/PLAN.md, are proposals, and the built
 coverage is the topology scripts above. Nothing in this skeleton cites a
 proposed script as evidence.  Two things I did not verify and have listed as
 gaps rather than asserted: which suites the nightly badge actually runs
-(yt-cluster-tests/nightly/results.yaml not read), and whether
+(yt-cluster-lite/tests/nightly/results.yaml not read), and whether
 yt-cluster/combined-config.md still lists any removed store setting. A
 recursive find under yt-cluster timed out and was not needed; every file above
 was reached by direct path.

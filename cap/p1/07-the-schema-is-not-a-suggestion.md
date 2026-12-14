@@ -384,7 +384,7 @@ defines the classes.
 - PostgreSQL documentation, *Constraints*, *Index Uniqueness Checks* and
   *Concurrency Control* - for what each constraint guarantees and for the
   check-then-act window.
-- `yt-cluster-tests/jepsen/findings.md` - finding 1 and its three-part fix;
+- `yt-cluster-lite/tests/jepsen/findings.md` - finding 1 and its three-part fix;
   finding 29 and the change that made blocking a property of divergence; the
   blocking, repair and reporting behaviour for a row whose copies differ,
   including the SQLSTATEs a caller sees. Also the project's own statement that

@@ -22,7 +22,7 @@ chapter needs.
    absence meaning unchanged and no DROP and no hand-written CREATE or ALTER;
    backed by rppd/README.md §Schema, rppd/rppd/rppd.yaml (header comment plus
    the five table blocks), and asserted on every node by check R0 in
-   yt-cluster-tests/topology/92_rppd.sh, which uses the secret_names column as
+   yt-cluster-lite/tests/topology/92_rppd.sh, which uses the secret_names column as
    the witness that the yaml and not old DDL made the tables.
 
 2. **Two dispatch paths, and the cluster build has only one**
@@ -33,8 +33,8 @@ chapter needs.
    yt_complete, yt_info, yt_synchronize, yt_diff_apply and nothing else, the
    trigger form being pgrx-era and gone since 2026-10-16 - and dispatches
    instead from CfgTabl.on_commit_python after the cluster commit; source: the
-   header of yt-cluster-tests/topology/92_rppd.sh, rppd/README.md §Overall
-   architecture, yt-cluster-tests/pipeline/02_register.sh (the A-row
+   header of yt-cluster-lite/tests/topology/92_rppd.sh, rppd/README.md §Overall
+   architecture, yt-cluster-lite/tests/pipeline/02_register.sh (the A-row
    CgoSAhABGgIQAUAB and the yt_synchronize trigger, not an rppd one).
 
 3. **The row is visible, because the commit already happened**
@@ -44,7 +44,7 @@ chapter needs.
    on-commit path - "use this flag instead of RPPD trigger for every row, so
    data will be available" (quoted in 92_rppd.sh) - and that the race is only
    narrowed, not removed, because a non-origin node may not have materialised
-   the row yet, which is why yt-cluster-tests/pipeline/fn1_src_to_queue.py
+   the row yet, which is why yt-cluster-lite/tests/pipeline/fn1_src_to_queue.py
    still prints "no row for ID" rather than assuming one.
 
 4. **What a call is handed, and what it is not**
@@ -66,7 +66,7 @@ chapter needs.
    empty means per table, `.column` per value, any other name a shared global
    queue; queue = true runs consecutive events of one topic in order; priority
    orders the rest - with both forms side by side in
-   yt-cluster-tests/pipeline/02_register.sh ('public.bench_src' with topic
+   yt-cluster-lite/tests/pipeline/02_register.sh ('public.bench_src' with topic
    '.id', and '/q/analytics' with topic '').
 
 6. **Where it runs: one instance per database, and a master that is a row**
@@ -77,7 +77,7 @@ chapter needs.
    master runs scheduled jobs while the others keep their schedules moving;
    embedded, ytserv's sync_rppd_config mirrors the cluster roster into
    rppd_config each heartbeat and moves master to the elected leader within 15
-   s by set_master() without a restart (yt-cluster-tests/pipeline/README.md
+   s by set_master() without a restart (yt-cluster-lite/tests/pipeline/README.md
    trap 1, rppd/examples/README.md), a non-master hands the event to the
    master, and since 2026-10-16 every database with rppd tables runs its own
    instance with its own pool and master (yt-cluster/combined-config.md, D11;
@@ -115,7 +115,7 @@ chapter needs.
    id = 0 and refuses every event with RPPD-E122 not started - older builds
    said "not a master" - and a SELECT_LOG that omitted output made any log row
    break startup into the same misleading message
-   (yt-cluster-tests/pipeline/README.md traps 1-2, rppd/examples/README.md).
+   (yt-cluster-lite/tests/pipeline/README.md traps 1-2, rppd/examples/README.md).
 
 10. **The interpreter is the process: no sandbox yet**
     States plainly what runs the code today - full CPython via pyo3, no
@@ -139,20 +139,20 @@ chapter needs.
     event until the node stopped executing with work still queued, and a
     synchronous invoke() on an async task that blocked the only worker on a
     one-core node, starving the gRPC server and the cluster's ping and apply
-    loops (yt-cluster-tests/pipeline/README.md root cause 3, both fixed with
+    loops (yt-cluster-lite/tests/pipeline/README.md root cause 3, both fixed with
     respawn_drive() and block_in_place); plus the rule a reader will break
     first - a read-only function must still end its transaction or the reused
     connection sits idle in transaction holding ACCESS SHARE and blocks DDL
     and TRUNCATE.
 
 12. **What is tested, and what the tests had to fix first**
-    The evidence, with its conditions: yt-cluster-tests/topology/92_rppd.sh on
+    The evidence, with its conditions: yt-cluster-lite/tests/topology/92_rppd.sh on
     the seven-node docker cluster asserts the yaml-made tables on every node,
     the roster ytserv wrote, exactly one master, a committed row on the leader
     producing a sink row and a log row with no error, and - because a shared
     library is not an interpreter - that a python 3.12 standard library is
     present at all beside the vendored libpython3.12 the deb ships;
-    yt-cluster-tests/pipeline/README.md gives the end-to-end run of 2026-09-15
+    yt-cluster-lite/tests/pipeline/README.md gives the end-to-end run of 2026-09-15
     (ytserv 0.14.0, ClickHouse 26.8.4.11, three-node lab, cc=half, pgbench -c
     2 -j 2): 13 queue puts, 13 dispatched, 13 acknowledged, 13 executed, 13
     ClickHouse rows, after three fixed defects in the dispatcher, the
@@ -164,7 +164,7 @@ chapter needs.
     Concedes the real things: on_commit_python fired for only 13 of 20
     committed rows under two concurrent pgbench clients and serial inserts do
     not show it - still open, upstream of the queue, in ytserv's notify path,
-    not in rppd (yt-cluster-tests/pipeline/README.md §Still open); a reading
+    not in rppd (yt-cluster-lite/tests/pipeline/README.md §Still open); a reading
     of the code says on_commit_* may not fire at all when the commit party is
     every holder, since the event is sent from apply_all which returns early
     with no holder left to apply (yt-cluster/llm/llm2.md, finding 2, code
@@ -257,8 +257,8 @@ table definition and the richest single source for this chapter),
 rppd/monty.md, TODO.md, problems.md, examples/README.md, test_fn.py,
 test_health_fn.py, rppd-pg-c/README.md, and rppd/src/py.rs:240-300 plus the
 locals constants in monty_rt.rs. Test evidence:
-yt-cluster-tests/topology/92_rppd.sh (read whole - its header carries the
-dispatch-path correction) and yt-cluster-tests/pipeline/README.md,
+yt-cluster-lite/tests/topology/92_rppd.sh (read whole - its header carries the
+dispatch-path correction) and yt-cluster-lite/tests/pipeline/README.md,
 02_register.sh, fn1_src_to_queue.py. Also vkrinitsyn.github.io/yt/pillars.md
 (pillars 10-13), cap/p4/00-part.md,
 cap/p4/01-the-glue-moved-into-the-database.md, cap/p1/16 (English headings and

@@ -6,7 +6,7 @@
 -- worker is off; once it holds a row, every node creates the history table
 -- and its trigger in each of its databases, a node that joins later too
 -- (shipped, yt-cluster/sge_worker.md section 2). Tested: W1 of
--- yt-cluster-tests/topology/38_sge_worker.sh waits for the trigger on every
+-- yt-cluster-lite/tests/topology/38_sge_worker.sh waits for the trigger on every
 -- node, and W1b reads the worker as `idle` afterwards.
 --
 -- Run this on ONE node. The rows go through the cluster's own sync path, so

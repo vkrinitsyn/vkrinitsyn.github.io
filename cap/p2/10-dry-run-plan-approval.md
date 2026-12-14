@@ -489,7 +489,7 @@ Project material:
   plan and roll of one named commit, the CI's role and the refusals; 7 for what a
   check compares; 10 for what is not built; 12 for the gaps and the decisions
   behind the comparison basis and the role. With
-  `yt-cluster-tests/topology/38_sge_worker.sh`, W18 to W27 in the nightly.
+  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W18 to W27 in the nightly.
 - The author's own articles, design position and worked practice rather than
   measurement: `cap/p4old/04-from-pet-project-to-production.md` for the Omnitool
   production requirements and the deploy failures with their down-propagation

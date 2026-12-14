@@ -87,7 +87,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    envelopes and names only - and the check is a raw-byte search of the config
    table, the cluster WAL files and an etcd snapshot for the plaintext, with
    yt_info('X') asserted to list a secret's name and version and never its
-   value. Backed by yt-cluster-tests/topology/34_skv_store.sh (assertions K6,
+   value. Backed by yt-cluster-lite/tests/topology/34_skv_store.sh (assertions K6,
    K7) and the same assertion in the test plan of
    yt-cluster/ytserv/skv-secrets.md §Tests.
 
@@ -114,7 +114,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     first use and is to be called that in the prompt; the holder of the app
     key who can also reach the leader's unix socket; and a plaintext data
     plane. From yt-cluster/ytserv/skv-secrets.md §What an approval protects
-    against; exercised by yt-cluster-tests/topology/98_skv_join.sh and
+    against; exercised by yt-cluster-lite/tests/topology/98_skv_join.sh and
     34_skv_store.sh.
 
 11. **Possession is not identity: what mutual TLS closed, and what it left**
@@ -130,7 +130,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     still does not close an uncompared approval, a compromised node, or a
     leaked app key used on the leader's box. From
     yt-cluster/ytserv/skv-secrets.md §§The relay, What peer_tls closes, Built
-    (P7), Not built yet; tested by yt-cluster-tests/topology/35_skv_mtls.sh
+    (P7), Not built yet; tested by yt-cluster-lite/tests/topology/35_skv_mtls.sh
     (M1-M8, including a cold start with TLS required and a rotation under
     load).
 
@@ -140,7 +140,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     - signing a join's approval, arming it, moving the leadership, repairing a
     copy - require UPDATE on yt_config, while the read commands stay open; and
     ytserv's unix socket answers its own OS user and root only, by the peer's
-    credentials. Backed by yt-cluster-tests/topology/34b_doors.sh (D1-D3) with
+    credentials. Backed by yt-cluster-lite/tests/topology/34b_doors.sh (D1-D3) with
     ytserv's usd_proxy_test.rs named for the socket check, and the privilege
     rule in yt-cluster/secrets.md §Findings as the control it now is.
 
@@ -164,7 +164,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     is no cost figure anywhere for running with skv_secrets or peer_tls on, so
     R3 has nothing to print for this part and the rest of the book's habit of
     pricing a setting cannot be kept here; the dedicated store test suite the
-    design proposes (fixture B, yxskv) does not exist in yt-cluster-tests, so
+    design proposes (fixture B, yxskv) does not exist in yt-cluster-lite/tests, so
     the shipped coverage is what the topology fixture's 34*/35*/36* scripts
     assert; and a compromised approved node is named as not closed and then
     not analysed, which is the largest hole in a chapter about a cluster where
@@ -200,7 +200,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
   promise rest on the plan's chapter mapping rather than on a document that
   models that adversary.
 - The dedicated store test suite the design specifies (fixture B 'yxskv',
-  scripts 01_genesis through 05_tls, proposed home yt-cluster-tests/skv/) does
+  scripts 01_genesis through 05_tls, proposed home yt-cluster-lite/tests/skv/) does
   not exist. Coverage lives inside the topology fixture as 34_skv_store.sh,
   34b_doors.sh, 34c_session_lock.sh, 34d_colenc.sh, 35_skv_mtls.sh,
   36_skv_rppd.sh, 36b_skv_bridge.sh and 98_skv_join.sh, so every 'tested' tag
@@ -262,7 +262,7 @@ Built, Not built yet - and it is ~98 K. The chapter is therefore far less
 the row be corrected to "yt-cluster/ytserv/skv-secrets.md sections Threat
 model, The rules, Scope, Built; secrets.md sections The rule, Roots;
 arch1_22.md section 6; topology.md; pillars 23-24;
-yt-cluster-tests/topology/34*, 35_skv_mtls.sh, 98_skv_join.sh", in the same
+yt-cluster-lite/tests/topology/34*, 35_skv_mtls.sh, 98_skv_join.sh", in the same
 spirit as the plan's own 2026-11-30 correction of the Part 4 chapter 01
 contract.  R4 COMPLIANCE, DELIBERATE. Both secrets.md and skv-secrets.md are
 internal, and secrets.md section Findings (V1-V6, A1-A8, W1-W8) and section
@@ -274,14 +274,14 @@ project itself publishes as "Not built yet" (the TLS exporter in the proof
 transcript); section 12 states the privilege control as the control it is
 rather than the hole it closed; section 9 uses A3's mechanism (module K sits
 under a key that cannot be revoked) without the finding's framing. Not read,
-deliberately: yt-cluster-tests/security/trivy-yt-cluster.md and the two SBOMs
+deliberately: yt-cluster-lite/tests/security/trivy-yt-cluster.md and the two SBOMs
 (the SBOMs belong to chapter 19 anyway), and no key, certificate or credential
 file anywhere in the tree. One open question from PLAN.md R4 bears on this
 chapter and is still unanswered: whether the security chapters may name
 internal module and column identifiers. This skeleton assumes they may name
 public and structural ones (module X, module K, yt_config, yt_info, node.key,
 peer_tls, skv_secrets, labac) because the public test scripts in
-yt-cluster-tests already print them.  STATUS FACTS THE CHAPTER MUST CARRY
+yt-cluster-lite/tests already print them.  STATUS FACTS THE CHAPTER MUST CARRY
 (R2). skv phases P0-P7 and link TLS are BUILT, merged into the main trees
 2026-10-13; peer_tls is P7, built, with a cluster CA per master key version
 and an upper cluster countersigning a lower one. NOT BUILT, per the document's
@@ -293,7 +293,7 @@ requirement to come"), and transparent column encryption (its whole review is
 skv_secrets off means nothing runs and no key is generated; schema_guard's
 SecurityMode default is Off; and topology.md line 53 says no security means no
 app key at all, in which case node.key is plain on disk by design (not a
-defect).  PUBLIC, QUOTABLE EVIDENCE (yt-cluster-tests is PolyForm
+defect).  PUBLIC, QUOTABLE EVIDENCE (yt-cluster-lite/tests is PolyForm
 Noncommercial; quote with attribution): topology/34_skv_store.sh (genesis,
 put/get/rm, the app-key MAC on every changing call, K6 plaintext in no config
 row on any node, K7 yt_info('X') never returns a value,
@@ -303,7 +303,7 @@ usd_proxy_test.rs because the image has no second OS login),
 34c_session_lock.sh (L1-L10, the extension's session lock), 34d_colenc.sh,
 35_skv_mtls.sh (M1-M8, mutual TLS, cold start with TLS required, rotation
 under load), 36_skv_rppd.sh, 36b_skv_bridge.sh, 98_skv_join.sh. There is no
-yt-cluster-tests/skv/ directory.  CONSISTENCY WITH THE PUBLIC CLAIMS. Pillar
+yt-cluster-lite/tests/skv/ directory.  CONSISTENCY WITH THE PUBLIC CLAIMS. Pillar
 23 (vkrinitsyn.github.io/yt/pillars.md) is the sentence this chapter must not
 contradict: "A node joins only once an operator approves it, and nodes talk
 over mutual TLS with certificates from the cluster's own CA. The master key is

@@ -132,7 +132,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     creates or rotates one - signon's mounted endpoints are `/account`,
     `/news`, `/token` and `/labac/token`, so the path is a library call or
     SQL. Sources: signon/release-notes/1.1.0.md, signon/src/service_test.rs,
-    yt-cluster-tests/labac/README.md §Notes, signon/README.md endpoint tables.
+    yt-cluster-lite/tests/labac/README.md §Notes, signon/README.md endpoint tables.
 
 14. **Where the argument fails**
     Concedes, from the sources themselves: ytproxy never calls
@@ -163,7 +163,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   reach; the only documented path is a library call (`service::create`,
   `rotate_*`, `set_pg_password`) or hand-written SQL. A chapter for a working
   engineer wants the command, and there is none.
-- No end-to-end evidence. `yt-cluster-tests/labac/README.md` states plainly
+- No end-to-end evidence. `yt-cluster-lite/tests/labac/README.md` states plainly
   that the environment migrates the feature for the table's sake and that no
   service account is used, so none of the three ways has been exercised
   against a running cluster, only in signon's own tests.
@@ -228,7 +228,7 @@ decisions, §4 signon labac incl. the service-accounts answer and both
 2026-11-21 reviews, §6 security modes); ytproxy/README.md §[skv], §[security],
 §Subjects, §A person's node user, and the auth_file/SCRAM-passthrough
 paragraphs; ytproxy/src/rewrite_labac.rs (`read`);
-yt-cluster-tests/labac/README.md §Notes; yt-cluster/secrets.md (the
+yt-cluster-lite/tests/labac/README.md §Notes; yt-cluster/secrets.md (the
 repos-to-modify table and §P7 decisions, The job's login);
 vkrinitsyn.github.io/yt/pillars.md (checked: pillars 14, 23, 24 exist; none
 covers machine identity, so no pillar is cited in this chapter). House style

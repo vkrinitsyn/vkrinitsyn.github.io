@@ -1,7 +1,7 @@
 # 13-one-row - the whole write side of the operator interface
 
 **Class: Verified** - everything quoted below is an assertion of a test in the
-repository, named. `yt-cluster-tests/topology/38_sge_worker.sh` carries
+repository, named. `yt-cluster-lite/tests/topology/38_sge_worker.sh` carries
 twenty-seven assertion groups on the roll and runs unattended in the nightly's
 second topology group (`topology/run_a.sh`, `PART_2`, line 50); W1, W2c, W3 and
 W7 are the four this directory is built from, and `V1_0__a.sql` and
@@ -129,11 +129,11 @@ nothing has been proven on a follower before the leader takes its DDL locks.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh`, W1, W2c, W3 and W7. To run that
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, W1, W2c, W3 and W7. To run that
 test itself, the repository's fixture and its nightly driver do it:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -201,15 +201,15 @@ rule.
 section 5 for starting a roll, the origin, the trigger, the 5 s look, the move
 and the order, section 7 for the reading surfaces, section 10 for the absent
 HTTP way in. Status header: 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
-`yt-cluster-tests/topology/38_sge_worker.sh` - its header lists all twenty-seven
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - its header lists all twenty-seven
 assertion groups; W1, W2, W2b, W2c, W2d, W3 and W7 are the ones used here, and
 `V1_0__a.sql` and `V6_0__f.sql` are its own scripts.
-`yt-cluster-tests/topology/run_a.sh` line 50 for its nightly membership, and
+`yt-cluster-lite/tests/topology/run_a.sh` line 50 for its nightly membership, and
 `topology/env.sh` lines 169 to 172 for the deterministic node uuid.
 `ytserv/src/state/sge_worker.rs` - `trigger_sql()` for `trigger.sql`, and `TICK`
 for the 5 s look; `ytserv/src/state/sge_worker_test.rs` -
 `the_trigger_wakes_for_an_operators_row_alone` and `the_order_of_a_roll`, both
 `#[test]` functions in the product's own source, compiled and run by `cargo test`
 in `ytserv`. `ytserv/src/state/stat.rs`, the `DetailInfo` arm, for the `self` row
-the scripts read a node's uuid from. `yt-cluster-tests/it_init.sql` for what a
+the scripts read a node's uuid from. `yt-cluster-lite/tests/it_init.sql` for what a
 fresh node needs before any of this. `ex/README.md` defines the four classes.

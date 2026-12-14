@@ -482,7 +482,7 @@ further copies. A leaf's rows reach every node of the cluster it is linked
 to, which applies them outside the log leaves are fed from, so they never
 reach another leaf. `87_load.sh` compares its dumps on exactly that
 expectation. **Shipped** - `yt-core/README.md`, section Limits;
-`yt-cluster-tests/hier/87_load.sh` header.
+`yt-cluster-lite/tests/hier/87_load.sh` header.
 
 The rest of the cluster is absent by construction. `yt-core`'s features are
 `service`, `tls`, `turso`, `lite`, `lite-migrate` and `mysql`; none of them
@@ -506,7 +506,7 @@ on 2026-12-05 (UTC):
 **Tested**, each, in the run named. The cluster's side of these runs is the
 published image, not a build from the closed tree.
 
-The larger rig is in `yt-cluster-tests`. `hier/85_lite.sh` puts a
+The larger rig is in `yt-cluster-lite/tests`. `hier/85_lite.sh` puts a
 service-form leaf under the hierarchical fixture's upper cluster and asserts
 L1 to L9: no `Z` row names it, refusal until approval, approval by the
 logged fingerprint and refusal of another key, the countersigned CA and the
@@ -523,7 +523,7 @@ These scripts are **shipped** and in no run read for this chapter. The
 nightly's `hier` suite runs `hier/run_all.sh`, whose sequence ends at
 `80_skv_link_tls.sh`; the hier log of run `20261204-133615` ends "hier: 111
 passed, 0 failed" over the scripts from 10 to 80 alone. The release note of
-`yt-cluster-tests` 1.21.8 records the SQLite leaf of `87_load.sh` at "98
+`yt-cluster-lite/tests` 1.21.8 records the SQLite leaf of `87_load.sh` at "98
 checks, as the pg and Turso leaves" - **asserted**, with no log behind it
 here.
 
@@ -563,7 +563,7 @@ so an application can change a row it only receives, and the next row from
 above for that key overwrites it. The guard is **not built**.
 
 **The rig's checks are run on demand.** The lite scripts in
-`yt-cluster-tests` are outside the nightly's hier sequence. The CI of the
+`yt-cluster-lite/tests` are outside the nightly's hier sequence. The CI of the
 open repository is the evidence for the leaf; its cluster is three nodes of
 one image, with no zones beyond `top` and no lower clusters.
 
@@ -609,7 +609,7 @@ Public, quotable with attribution (`yt-cluster-lite`, MIT, at commit
   `47476676050` and `coverage` `47476676017`, 2026-12-05.
 - crates.io, `yt-core` and `yt-core-proto` (read 2026-12-04).
 
-Public (`yt-cluster-tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
+Public (`yt-cluster-lite/tests`, PolyForm Noncommercial): `hier/85_lite.sh`,
 `86_mixed.sh`, `87_load.sh`, `88_converge.sh` headers, `hier/run_all.sh`;
 `nightly/logs/20261204-133615/hier.log`; `release-notes/1.21.8.md`.
 

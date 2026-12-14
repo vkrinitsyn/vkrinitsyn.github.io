@@ -96,5 +96,5 @@ replaced by the words the chapter uses for them.
 ## Source
 
 The run is the nightly's `logs/20261204-080407/topology-3.log`; what each case
-checks is read from `yt-cluster-tests/topology/34c_session_lock.sh` (PolyForm
+checks is read from `yt-cluster-lite/tests/topology/34c_session_lock.sh` (PolyForm
 Noncommercial), whose header and comments are not reproduced.

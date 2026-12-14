@@ -515,11 +515,11 @@ Project material:
   and its closing *Built in sge (2.6.0, 2026-12-01, published 2026-12-02)*: `sge
   diff`, its verdict rules and what a snapshot cannot hold, shipped in the tool.
   `sge/version.md` line 1 is `sge` 2.6.0.
-- `yt-cluster-tests/release-notes/1.18.86.md`, published 2026-10-13 - the strict
+- `yt-cluster-lite/tests/release-notes/1.18.86.md`, published 2026-10-13 - the strict
   no-drop decision of 2026-10-12 under *Changed* and the dropped-column defect
   under *Fixed*, whose code and record of the failure mode are in
   `yt-cluster-lite/ytpgc/src/yt_cluster.c`.
-- `yt-cluster-tests/topology/32_schema_change.sh`, whose header states the write
+- `yt-cluster-lite/tests/topology/32_schema_change.sh`, whose header states the write
   rule in full, with assertions S1 to S9; `38_sge_worker.sh` for the end-to-end
   roll; `run_a.sh` for the hold of 2026-10-12; `topology/README.md`.
 - `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed as analysis with nothing

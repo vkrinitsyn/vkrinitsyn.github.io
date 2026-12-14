@@ -1,6 +1,6 @@
 -- Version 7.0. A script that takes a measurable, equal time on every node.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W8.
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W8.
 --
 -- The pg_sleep is the instrument. Six nodes each sleeping 6 s take about 36 s
 -- in turn and about 6 s together, so the spread between the nodes'

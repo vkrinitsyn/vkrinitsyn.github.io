@@ -44,7 +44,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    `term.seq`, so a row copied to another name, another cluster or another
    position fails to open; the wrap's binds cluster, node uuid, fingerprint
    and version. Verified in part by
-   `yt-cluster-tests/topology/34_skv_store.sh` K6: the plaintext is in no
+   `yt-cluster-lite/tests/topology/34_skv_store.sh` K6: the plaintext is in no
    config row on any node.
 
 4. **No chain: `MK_(n+1)` is never sealed under `MK_n`**
@@ -130,7 +130,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     §Crypto suite: each version has an X row `@canary/<n>`, an envelope of the
     fixed text `yt-cluster-skv-canary` under `MK_n` with the canary's own name
     as AAD, so a node holding the wrong key says so at startup rather than at
-    the first `get`. Tested: `yt-cluster-tests/topology/34_skv_store.sh` K10 -
+    the first `get`. Tested: `yt-cluster-lite/tests/topology/34_skv_store.sh` K10 -
     the leader restarted holds v1 again, by the canary, at boot; and K1/K3,
     where a node without the key says truthfully that it does not hold it and
     why.
@@ -266,8 +266,8 @@ Hierarchy and the app key H1-H13, Open decisions D1-D2);
 `yt-cluster/ytserv/skv.md` headings; `vkrinitsyn.github.io/yt/pillars.md`
 (pillar 23 and 14); `yt-cluster/ytserv/features.md` (the `link` and `s3`
 gates); `yt-cluster/release-notes/1.21.7.md` (grep);
-`yt-cluster-tests/topology/34_skv_store.sh` header and asserted list K1-K12;
-file listing of `yt-cluster-tests/topology/` confirming `34_skv_store.sh`,
+`yt-cluster-lite/tests/topology/34_skv_store.sh` header and asserted list K1-K12;
+file listing of `yt-cluster-lite/tests/topology/` confirming `34_skv_store.sh`,
 `34b_doors.sh`, `34c_session_lock.sh`, `35_skv_mtls.sh`, `36_skv_rppd.sh`,
 `98_skv_join.sh`. House style from `cap/p1/16-consistency-as-configuration.md`
 (29.9 K, 13 prose H2s) and its Russian mirror `cap/ru/p1/16-...` (Russian

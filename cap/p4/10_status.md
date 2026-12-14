@@ -16,7 +16,7 @@ Sources read at `etcd` commit `9cffb8e` (`etcds` 0.25.2; crates.io lists
 `etcd/bridge.md` in full, `etcd/agent.md` (§Running it standalone `bridge_*`
 row, §In YT Cluster, §Known gaps), `etcd/Cargo.toml` `[features]`,
 `etcd/.github/workflows/ci.yml` and `e2e.yml`. Cluster side:
-`yt-cluster-tests/release-notes/1.20.8.md`, `1.20.10.md`, `1.21.7.md`
+`yt-cluster-lite/tests/release-notes/1.20.8.md`, `1.20.10.md`, `1.21.7.md`
 (nothing on the bridge), `topology/36b_skv_bridge.sh` lines 1-80; internal,
 for mechanism only: `yt-cluster/ytserv/src/state/bridge.rs` lines 1-330.
 `yt-cluster/ytserv/skv-secrets.md` was not opened (its name holds "secret");
@@ -38,7 +38,7 @@ Runs read:
   the log cannot show which happened. The GitHub Ubuntu runner ships
   `openssl`; tagged tested on that ground.
 - Nightly `20261204-050027`, suite `unit`
-  (`yt-cluster-tests/nightly/logs/20261204-050027/unit.log` lines
+  (`yt-cluster-lite/tests/nightly/logs/20261204-050027/unit.log` lines
   62595-62640): "ytserv-all: its own 23 test(s)", 23 passed, 0 failed, 20 of
   them `state::bridge::tests::*`; line 19016: the regular `ytserv`'s
   "bridge_to is set, but this is the regular ytserv, with no bridge" warning.
@@ -70,7 +70,7 @@ Where the outline disagreed with the source, or was changed:
   the chapter cites `bridge.md` §Tests (the live MQTT run with a CA file of
   two) and does not date it.
 - Outline 12: "refusal of a password written into `bridge_to` since 1.21.7"
-  - `yt-cluster-tests/release-notes/1.21.7.md` is tests-only and says
+  - `yt-cluster-lite/tests/release-notes/1.21.7.md` is tests-only and says
   nothing of it; the chapter states the refusal undated, from `bridge.rs`
   `plan` and its nightly unit test.
 - Outline 13: "Qpid JMS 2.7 as the only JVM client actually run" kept; but
@@ -163,7 +163,7 @@ Where the outline disagreed with the source, or was changed:
 | Answer body read to 64 KiB / 1 s, dropped, not logged; a slow body never resends a taken message | **tested** - `bridge.md`; `bridge_http.rs` `an_answer_is_taken_whatever_its_body_does`, `a_stalled_body_within_a_short_send_timeout_is_not_sent_again`, run 47381468400 |
 | One kept-alive connection; a closed idle one remade with no wait | **tested** - `bridge_http.rs` `a_connection_the_endpoint_closed_costs_no_retry`, run 47381468400 |
 | Not built for HTTP: custom headers, HMAC, `Retry-After`, HTTP/2, mTLS | **not built** - `bridge.md` §HTTP and HTTPS, §Built, and not |
-| YT Cluster 1.20.10 bundles `etcds` 0.24.0 with the HTTP(S) target | **shipped** - `yt-cluster-tests/release-notes/1.20.10.md` §Bundled |
+| YT Cluster 1.20.10 bundles `etcds` 0.24.0 with the HTTP(S) target | **shipped** - `yt-cluster-lite/tests/release-notes/1.20.10.md` §Bundled |
 | TLS checks certificate and name against public roots or only the `?ca=` file's CAs | **tested** - `bridge.md` §TLS and logins; `bridge::broker::kafka::tests::tls_trusts_the_given_ca_or_the_public_roots`, `bridge_http.rs` `over_tls_with_a_private_ca` (see caveat), run 47381468400; AMQP/MQTT over TLS against real brokers **asserted** (`live/security/run.sh`, recorded in `bridge.md`) |
 | Roots: webpki on AMQP and Kafka, system store on MQTT; `?ca=` excludes the system store | **shipped** - `bridge.md` §TLS and logins, §Tests; the system-store exclusion is in `live/security` (**asserted**) |
 | A CA file of two certificates works for a rotation | **asserted** - `bridge.md` §Tests (live security, MQTT); no run read |
@@ -205,6 +205,6 @@ Where the outline disagreed with the source, or was changed:
 | A schema roll's outcome goes to `sge_notify_queue` for a bridge to forward | **shipped** - `release-notes/1.20.10.md`; `agent.md` §In YT Cluster |
 | One way: nothing ingests from a broker into etcd; listener producers refused | **tested** for the producer refusal (`bridge_listener.rs` `a_producer_link_is_refused`, run 47381468400); absence of ingestion **shipped** (no source describes it) |
 | The dead-letter queue has no stated bound | **shipped** (absence) - `bridge.md`, `agent.md` state none |
-| No number exists for the bridge | **shipped** (absence) - no bridge figure in `yt-cluster-tests` benchmark documents (outline's check of `BENCH.md`, `cluster-test1..3.md`; not re-read) |
+| No number exists for the bridge | **shipped** (absence) - no bridge figure in `yt-cluster-lite/tests` benchmark documents (outline's check of `BENCH.md`, `cluster-test1..3.md`; not re-read) |
 | One bridge per process and URL; two queues need two `bridge::run` calls, undocumented | **derived** - `bridge.md` settings and §Embedding |
 | Chapter 01: the bridge is an interface to a durable log, not a replacement; earned only once taken | **derived** |

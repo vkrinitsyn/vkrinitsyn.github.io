@@ -488,7 +488,7 @@ while the work is open.
   back by its `runtime` and one for a test returning other than zero - so the
   text a refusal would write is as unspecified as the refusal. The only public
   assertion touching the three columns, the last in
-  yt-cluster-tests/topology/92e_rppd_test.sh, checks that `required_version`
+  yt-cluster-lite/tests/topology/92e_rppd_test.sh, checks that `required_version`
   exists, is one character wide and is NULL; there is no comparison to
   exercise. Reserving a code with its message, and adding a check that
   compares a declaration against a node's deployed version, are the two pieces
@@ -534,7 +534,7 @@ while the work is open.
   worker's own source file, so no number says what share of the roll's code
   any suite exercises. Either add a per-file line for it to
   nightly/coverage.md from coverage.yaml, or state in the coverage policy in
-  yt-cluster-tests/README.md that per-file figures are not published. Chapter
+  yt-cluster-lite/tests/README.md that per-file figures are not published. Chapter
   2.17 cites the workspace figure and cannot narrow it to the worker.
 - [ ] **Nothing in CI runs the sixteen sge example directories.** All sixteen
   sge/examples/ directories carry a test.sh that asserts by diff against a

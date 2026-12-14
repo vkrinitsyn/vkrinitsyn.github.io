@@ -524,7 +524,7 @@ Project material:
   `yt-cluster/topology-todo.md` section 1.4 for the same gate as shipped code in
   `ytserv/src/state/schema.rs`; `yt-cluster/df-todo.md`, *Found while verifying*,
   for `yt_info`'s invalid JSON and the escaper that fixes it.
-- `yt-cluster-tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
+- `yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
   the nightly - the halt and its exits (W4, W15 to W17), the checks and their
   refusals (W18 to W22), the row-count groups and the named outlier (W24), the
   dump finding an index and a changed function on one node (W25), the refusals

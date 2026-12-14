@@ -600,7 +600,7 @@ Public, quotable with attribution:
 - `signon/README.md` (MIT), section Groups that encrypt columns.
 - `schema_guard`'s encrypted column and label admin (MIT): its schema of the
   format and its table SQL.
-- `yt-cluster-tests` (PolyForm Noncommercial): the topology script for the
+- `yt-cluster-lite/tests` (PolyForm Noncommercial): the topology script for the
   column encryption's audit table and job approval; the LABAC demonstration.
 
 Release notes: `ytproxy/release-notes/0.3.0.md` (not published) and

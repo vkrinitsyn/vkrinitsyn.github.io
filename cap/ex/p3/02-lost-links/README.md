@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are cases K3, K5 and K11 of
-`yt-cluster-tests/topology/34_skv_store.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, a public script (PolyForm
 Noncommercial), read from its text; K14 of the same script is described in
 `ex/p3/01-backup-is-ciphertext/` and only placed here. The script is **not in
 the nightly** - the suite's own index lists it as not yet run there - so no
@@ -77,6 +77,6 @@ the key, moves the leadership before asserting anything.
 
 ## Source
 
-`yt-cluster-tests/topology/34_skv_store.sh`, cases K3, K5, K11 and K14 as its
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, cases K3, K5, K11 and K14 as its
 header lists them, and K11's own comments on the forced election;
 `topology/README.md` for "not in the nightly yet".

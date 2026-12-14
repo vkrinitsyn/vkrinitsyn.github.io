@@ -18,7 +18,7 @@ in `live/security/*`, not read). `cargo search etcds` -> 0.25.2. Runs read:
 --all-features` with a PostgreSQL service and `SIGNON_TEST_DB`, then
 `e2e/run.sh`, "24 passed, 0 failed"; no "auth tests skipped" line); `etcds` CI
 `proto` run 46927785499, 2026-12-02; nightly `20261204-080407`
-(`yt-cluster-tests/nightly/logs/20261204-080407/topology-3.log`, 93_etcd.sh)
+(`yt-cluster-lite/tests/nightly/logs/20261204-080407/topology-3.log`, 93_etcd.sh)
 and nightly `20261204-050027` (`nightly/logs/20261204-050027/topology-4.log`,
 29l_cluster_lock.sh); both nightly runs list `etcd: 9cffb8e` in
 `nightly/results.yaml`.
@@ -26,7 +26,7 @@ and nightly `20261204-050027` (`nightly/logs/20261204-050027/topology-4.log`,
 | Claim | Status |
 |---|---|
 | Inside YT the etcd services join ytserv's gRPC server via `add_all_services` on the node port, 7421 by default; no 2379, no HTTP gateway | **shipped** - `etcd/agent.md` §In YT Cluster ("One port"); `yt-cluster/ytserv/src/state/iputil.rs` `Host::serve_etcd` (internal); `etcd/examples/yxetcd.rs` header |
-| A client must speak gRPC; `curl` cannot stand in | **derived** - from the row above; `yt-cluster-tests/topology/93_etcd.sh` header |
+| A client must speak gRPC; `curl` cannot stand in | **derived** - from the row above; `yt-cluster-lite/tests/topology/93_etcd.sh` header |
 | Mounted only where node-level `serve_etcd` is on; default off | **shipped** - `yt-cluster/ytserv/src/rmc.rs` (`serve_etcd: false`, `("serve_etcd", Node)`), `iputil.rs` (`if serve`), internal; `93_etcd.sh` §6 comment; `yt-cluster/combined-config.md` node row (internal). The off case is asserted by no check |
 | Standalone binds `listen_client_urls`, default `localhost:2379`; peers on the same port | **shipped** - `etcd/agent.md` §Running it standalone (settings table) |
 | `status` is a reachability probe open to any caller, names the leader | **shipped** - `etcd/agent.md` §Supported API (Maintenance); **tested** - `93_etcd.sh` check 1, run `20261204-080407`; `e2e/run.sh` K1 `endpoint status` one leader, run 47381468400 |

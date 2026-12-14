@@ -471,10 +471,10 @@ Project material:
   open item leaving the embedded master's choice by runtime to YT Cluster, and
   the sentence asserting that an unmet `min_schema_version` holds a row back
   today, which the README and the loader contradict.
-- `yt-cluster-tests/topology/92e_rppd_test.sh` - seven assertion groups on
+- `yt-cluster-lite/tests/topology/92e_rppd_test.sh` - seven assertion groups on
   `test(level)`, the last on `required_version`; `92_rppd.sh` for functions
   fired by a cluster commit; both scripts' statement that `rppd_function` is a
-  plain local table there. `yt-cluster-tests/release-notes/1.20.10.md` for the
+  plain local table there. `yt-cluster-lite/tests/release-notes/1.20.10.md` for the
   column's arrival on the cluster side. `topology/38_sge_worker.sh` is the roll's
   end-to-end check named above: its W18 to W25 are the cross-node comparisons and
   its W22 is the refusal while a roll runs.

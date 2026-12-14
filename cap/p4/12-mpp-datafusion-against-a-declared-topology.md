@@ -370,7 +370,7 @@ reads placement and routes each partition to a node that holds it.
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/95_partition.sh` - the gappy seed, executed predicates, sum and

@@ -389,15 +389,15 @@ for the book, so none carries output. `ex/README.md` defines the classes.
 
 Project material:
 
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
   main AND yt leader*. Every measured number in this chapter: the 80/20 table,
   the write-only baseline, the concurrency matrix, the per-stage breakdown,
   finding 3 (three writable nodes against one) and finding 4 (the time mix).
-- `yt-cluster-tests/BENCH.md` §0a and `yt-cluster-tests/bench/tps_calc.py`,
+- `yt-cluster-lite/tests/BENCH.md` §0a and `yt-cluster-lite/tests/bench/tps_calc.py`,
   with `bench/calibration.json` - the capacity index, the fitted
   tps-per-TFLOP model, the three single-node anchors on the Core i5-4670, and
   the rule this book follows: report the normalised figure beside the raw one.
-- `yt-cluster-tests/cluster-test1.md`, 2026-09-13 - the same measurements with a
+- `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - the same measurements with a
   remote leader, which is where the 2.50 ms checkin stage comes from; the
   contrast is Chapter 18's subject.
 - `yt-cluster/shard.md` - shard and virtual partition design. Use case 1,

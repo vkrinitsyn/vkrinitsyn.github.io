@@ -10,7 +10,7 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-Sources read. Public: `yt-cluster-tests/topology/39_s3_blob.sh` 1-60 (header
+Sources read. Public: `yt-cluster-lite/tests/topology/39_s3_blob.sh` 1-60 (header
 S1-S29, image `rustfs/rustfs:1.0.2`) and grep of S7h, S21, S28;
 `nightly/logs/20261204-133615/topology-2.log` 599-834 (`39_s3_blob.sh: PASS
 (904 s)`, `192 passed, 0 failed`), `unit.log` (`state::s3::tests`, 79 lines,

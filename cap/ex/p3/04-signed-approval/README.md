@@ -1,13 +1,13 @@
 # 04-signed-approval - the leader signs, the row records, and a new leader asks again
 
 **Class: Verified** - the lines quoted below are cases 9 and 12 of
-`yt-cluster-tests/topology/98_skv_join.sh`, the public join test (PolyForm
+`yt-cluster-lite/tests/topology/98_skv_join.sh`, the public join test (PolyForm
 Noncommercial), in the third part of the nightly's regular topology group
 (`topology/run_a.sh`, `PART_3`). The output shown is the nightly's own log of
 the run `20261204-080407`, suite `topology-3`, build 1.21.11, trimmed where
 marked. Nothing was run on the authoring machine.
 **Requires:** to read: nothing. To run: the same as `ex/p3/01-admission/` -
-the `yt-cluster-tests` repository, a Docker host able to bring up the
+the `yt-cluster-lite/tests` repository, a Docker host able to bring up the
 seven-node topology fixture, and the cluster's package built for it.
 
 **Chapter:** 3.04, *Admission, mutual TLS and the cluster's own CA*
@@ -101,7 +101,7 @@ of one call's answer; nothing else is changed.
 
 ## How to run it
 
-As `ex/p3/01-admission/`, in a clone of `yt-cluster-tests`, on a Docker
+As `ex/p3/01-admission/`, in a clone of `yt-cluster-lite/tests`, on a Docker
 host, from `topology/`:
 
 ```sh
@@ -136,7 +136,7 @@ YX_GROUP=regular YX_PART=3 ./run_a.sh
 
 ## Source
 
-`yt-cluster-tests/topology/98_skv_join.sh`, cases 9 and 12 as its header lists
+`yt-cluster-lite/tests/topology/98_skv_join.sh`, cases 9 and 12 as its header lists
 them, and the comments under case 12 on the key id; `topology/run_a.sh`,
 `PART_3`, for its place in the nightly. The log is the nightly's record of run
 `20261204-080407`, suite `topology-3` (473 passed, 0 failed; this script 41

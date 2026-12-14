@@ -1,6 +1,6 @@
 -- Version 80.0. The harder case: a node that cannot even write its row.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W16, which rolls
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W16, which rolls
 -- it and then takes the history table away from one follower while the roll
 -- is in flight:
 --

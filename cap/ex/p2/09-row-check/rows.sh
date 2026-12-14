@@ -2,7 +2,7 @@
 # 09-row-check - row_check.sql in a loop, and the one sentence it answers.
 #
 # This is the fixture's `row_note` and `each_row_says` as an operator's tool.
-# Theirs, verbatim, from yt-cluster-tests/topology/38_sge_worker.sh:
+# Theirs, verbatim, from yt-cluster-lite/tests/topology/38_sge_worker.sh:
 #
 #   row_note() { q "$1" "select coalesce(script_tag,'') || ' ' ||
 #       coalesce(checksum,'') || ' ' || size from $HIST

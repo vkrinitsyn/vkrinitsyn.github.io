@@ -2,7 +2,7 @@
 
 **Class: Illustrative** - no run of this environment is recorded anywhere, so
 no output is shown. It is the public suite for the leveled access path in
-`yt-cluster-tests` (PolyForm Noncommercial), run by hand and not by the
+`yt-cluster-lite/tests` (PolyForm Noncommercial), run by hand and not by the
 nightly: it is absent from the nightly's suite list, its results file and
 its coverage file, and no run of it is committed. What follows is described
 from its committed files - its README, the run-all script and the header of
@@ -90,6 +90,6 @@ here.
 ## Source
 
 The suite's README, its run-all script and the header of its environment
-settings, in `yt-cluster-tests` (PolyForm Noncommercial); the check counts
+settings, in `yt-cluster-lite/tests` (PolyForm Noncommercial); the check counts
 from its provider, setup, sign-in, query and regroup scripts as chapter 19's
 status table counts them.

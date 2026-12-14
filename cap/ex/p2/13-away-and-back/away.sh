@@ -5,7 +5,7 @@
 #
 # NOT RUN for the book. The authoring machine has no PostgreSQL, no container
 # runtime and no cluster, so this file and its README show NO OUTPUT at all.
-# What it does is W6 of yt-cluster-tests/topology/38_sge_worker.sh, which does
+# What it does is W6 of yt-cluster-lite/tests/topology/38_sge_worker.sh, which does
 # run, unattended, in the nightly's second topology group
 # (topology/run_a.sh, PART_2). Here the same sequence is driven by psql, and
 # the node is stopped by a command you supply rather than by the test's

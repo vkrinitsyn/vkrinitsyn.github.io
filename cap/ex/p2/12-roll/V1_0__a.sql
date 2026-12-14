@@ -1,6 +1,6 @@
 -- Version 1.0. The compatible roll: one nullable column added to one table.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W3, where it is
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W3, where it is
 -- written to the script source directory on every node as V1_0__a.sql. The
 -- table there is sw_t (id int primary key, v text).
 --

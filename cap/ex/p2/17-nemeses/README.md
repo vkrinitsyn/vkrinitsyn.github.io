@@ -21,7 +21,7 @@ can fail*, for the proposition the assertions falsify.
 
 ## What it shows
 
-W10 of `yt-cluster-tests/topology/38_sge_worker.sh`, reduced to the smallest
+W10 of `yt-cluster-lite/tests/topology/38_sge_worker.sh`, reduced to the smallest
 thing that still argues. The original kills one node, pauses one, cuts one off
 the network and takes two down together, during a single roll, on a seven-node
 container fixture, with a writer going throughout. This keeps one nemesis and
@@ -118,7 +118,7 @@ picks the victim, `NODE3` by default - the last follower, so the kill lands
 while the roll still has work to do. `NEM_WORK` is where the writer's log goes,
 `/tmp/nemesis` by default; it is kept after the run on purpose, because it is
 the oracle. The script drops its two tables and restarts nothing but the victim.
-`yt-cluster-tests/it_init.sql` is the reference for what a fresh node needs
+`yt-cluster-lite/tests/it_init.sql` is the reference for what a fresh node needs
 before any of this.
 
 ## What to look for when it is run
@@ -163,19 +163,19 @@ second being a file whose own third line says nothing in it is implemented.
 
 ## Source
 
-`yt-cluster-tests/topology/38_sge_worker.sh` - the header's W10 at lines 24 to
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - the header's W10 at lines 24 to
 27; the group's body at lines 358 to 420, from which the roll order, the nemesis
 sequence, the writer and the four assertions are taken; and the `cw_ack` comment
 at lines 85 to 90 for the third outcome and the lost write of 2026-11-18.
-`yt-cluster-tests/topology/run_a.sh` line 50, which puts the script in the
-nightly's `topology-2`, and `yt-cluster-tests/nightly/results.yaml` entry
+`yt-cluster-lite/tests/topology/run_a.sh` line 50, which puts the script in the
+nightly's `topology-2`, and `yt-cluster-lite/tests/nightly/results.yaml` entry
 `20261130-040041` for that suite's 368 checks.
-`yt-cluster-tests/topology/32_schema_change.sh` - its header, for what "the same
+`yt-cluster-lite/tests/topology/32_schema_change.sh` - its header, for what "the same
 schema" is taken to mean here and why triggers are left out of the comparison.
 `yt-cluster/sge_worker.md` sections 1, 5, 6 and 10 - DDL off the replication
 path, the roll order, the operator's obligation during a roll, and the four
 unbuilt items. `yt-cluster/rdbm.md` section 3 for the ordering problem.
-`yt-cluster-tests/it_init.sql` for what a fresh node needs.
+`yt-cluster-lite/tests/it_init.sql` for what a fresh node needs.
 `ex/p2/12-mixed-window/` for the asymmetry by origin, and
 `ex/p2/17-writer-oracle/` for the three-way judgement. `ex/README.md` defines
 the four classes.

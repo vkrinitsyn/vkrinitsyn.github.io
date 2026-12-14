@@ -2,7 +2,7 @@
 # 14-check-row: a check row end to end - ask, wait, read, prove nothing moved,
 # then roll the version that was planned.
 #
-# It follows W18 of yt-cluster-tests/topology/38_sge_worker.sh, in the order
+# It follows W18 of yt-cluster-lite/tests/topology/38_sge_worker.sh, in the order
 # that test makes its assertions, but drives everything by psql instead of the
 # repository's fixture helpers.
 #

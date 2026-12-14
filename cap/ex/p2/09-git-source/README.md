@@ -2,13 +2,13 @@
 
 **Class: Verified** - the repository `origin.sh` builds is W13's, and the
 assertions quoted below are read out of
-`yt-cluster-tests/topology/38_sge_worker.sh` (the W13 group, lines 531 to
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` (the W13 group, lines 531 to
 559) and out of eleven named unit tests in `sge/src/dbm_git.rs`. The sge half
 runs in that repository's own public workflow on every push, `cargo test`
 under `sge/.github/workflows/coverage.yml`, and needs no network: its fixture
 builds a repository in a scratch directory and reaches it over `file://`, as
 `origin.sh` does. The fixture half runs in the cluster's nightly,
-`yt-cluster-tests/nightly/nightly.sh` stage `s_topology`, on the six-node
+`yt-cluster-lite/tests/nightly/nightly.sh` stage `s_topology`, on the six-node
 topology `topology/env.sh` defines. The three files here - `origin.sh`,
 `roll.sql`, `move.sh` - are that sequence written out for an operator and
 **were not run**: no output of theirs is shown below.
@@ -164,7 +164,7 @@ The quoted half needs only the two suites, and no database:
 ```sh
 cd sge && cargo test dbm_git
 cd yt-cluster && cargo test -p ytserv a_row_names_a_whole_commit_of_git
-cd yt-cluster-tests/topology && ./38_sge_worker.sh      # needs the fixture
+cd yt-cluster-lite/tests/topology && ./38_sge_worker.sh      # needs the fixture
 ```
 
 The three files, on a running cluster, in this order:
@@ -275,18 +275,18 @@ fetched and checked at the same point rather than at the first node's run;
 `yt_sge_rows()` in `ci_sql` for the history being read on the node it runs on
 - **shipped**. `yt-cluster/ytserv/src/state/sge_worker_test.rs`
 `a_row_names_a_whole_commit_of_git` and `only_a_commit_is_a_ref` -
-**tested**, in the nightly (`yt-cluster-tests/nightly/nightly.sh`, `s_unit`:
+**tested**, in the nightly (`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`:
 `cargo test --workspace` in `yt-cluster`). `yt-cluster/sge_worker.md`
 section 3, *From git*, for "One revision per roll" and the two cache
 behaviours in prose; section 7 for each node's history holding that node's
 part only; section 2 for the credential rules.
 
-`yt-cluster-tests/topology/38_sge_worker.sh`, lines 531 to 559, for the W13
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, lines 531 to 559, for the W13
 group: the repository's shape, `ship_repo`'s `.new`-then-`mv`, the commit
 taken before the branch moves, and W13b and W13c as quoted - **tested**, on
 the six-node fixture `topology/env.sh` defines, PolyForm Noncommercial and
 public, run by `nightly/nightly.sh` stage `s_topology`.
-`yt-cluster-tests/it_init.sql` is the reference for the configuration rows a
+`yt-cluster-lite/tests/it_init.sql` is the reference for the configuration rows a
 fresh node needs before any of this.
 
 Chapter 2.09 for the argument; chapter 11 for a CI's commit, the plan and the

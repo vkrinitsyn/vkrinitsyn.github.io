@@ -570,7 +570,7 @@ PostgreSQL защиты на уровне строк, сгенерированн
 
 ## Источники
 
-Публичные, цитируемые с указанием авторства (`yt-cluster-tests`, PolyForm
+Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/34_skv_store.sh` - K6 и K7 (нет открытого текста в любой строке

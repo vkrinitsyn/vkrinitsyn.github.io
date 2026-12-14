@@ -17,7 +17,7 @@ Part 1 of five is written - 30 chapters.
 **Every node accepts writes. On the Postgres you already run.**
 Vanilla PostgreSQL plus an extension and a server process - no forked engine, no proxy in front, no managed-cloud lock-in - [dbinvent.com](https://dbinvent.com/)
 
-Released - tested and ready: [![nightly end-to-end](https://apt.dbinvent.com/paks/nightly/badge.svg)](https://github.com/DBinvent/yt-cluster-tests/blob/main/nightly/results.yaml)
+Released - tested and ready: [![nightly end-to-end](https://apt.dbinvent.com/paks/nightly/badge.svg)](https://github.com/DBinvent/yt-cluster-lite/blob/main/tests/nightly/results.yaml)
 
 **News, 2026-10-25 - under Jepsen,** the industry standard for data consistency testing, very picky and very aggressive by design: 51 findings, every one fixed and retested,
 none critical from the first run on - [the findings](https://claude.ai/artifact/Dtu2vx8WUyNm19J8NBjRFH) by severity &middot; [the news](https://www.dbinvent.com/news/yt-cluster-under-jepsen)

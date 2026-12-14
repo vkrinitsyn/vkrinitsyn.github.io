@@ -2,12 +2,12 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are cases B1 to B8 of
-`yt-cluster-tests/topology/36b_skv_bridge.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/36b_skv_bridge.sh`, a public script (PolyForm
 Noncommercial), read from its text. Its header says it is run by hand, on the
 build of `ytserv` that carries the message bridge; no group of
 `topology/run_a.sh` names it, and the suite's index does not list it. No run
 of it was read for this book.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host with the topology fixture up on the build that carries the
 bridge and the secret store, and the Eclipse Mosquitto image the script
 starts as the broker. Every node of the fixture runs with the app key.
@@ -42,7 +42,7 @@ search covers every password the earlier cases used.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 fixture up on the build that carries the bridge, as the script's header gives
 it:
 
@@ -81,6 +81,6 @@ On a build without the bridge the script says so and skips.
 
 ## Source
 
-`yt-cluster-tests/topology/36b_skv_bridge.sh`, cases B1 to B8 as its header
+`yt-cluster-lite/tests/topology/36b_skv_bridge.sh`, cases B1 to B8 as its header
 lists them and in the order its body runs them; `topology/run_a.sh` for the
 parts that do not name it.

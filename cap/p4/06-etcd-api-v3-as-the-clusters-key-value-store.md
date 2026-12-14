@@ -75,7 +75,7 @@ A crate's tests that start a node in-process and call it prove the
 implementation. They cannot prove what a stranger's tooling sees. Two public
 harnesses do that, and neither uses any code of `etcds` on the client side.
 
-**On a YT cluster.** `topology/93_etcd.sh` in `yt-cluster-tests` stages
+**On a YT cluster.** `topology/93_etcd.sh` in `yt-cluster-lite/tests` stages
 `yxetcd` into a seven-node docker cluster. `yxetcd` is a small example program
 in the `etcds` repository built against the third-party Rust `etcd-client`
 crate; its header puts the reasoning plainly - if it needed anything from the
@@ -524,7 +524,7 @@ commit `9cffb8e`; crates.io lists 0.25.2):
   `kv.rs` (txn compares), `srv/parking.rs` (Election and Cluster),
   `srv/maintenance.rs`, `main.rs` (exit codes); `etcd/examples/yxetcd.rs`.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm
 Noncommercial):
 
 - `topology/93_etcd.sh` - header and checks 1-6; nightly run

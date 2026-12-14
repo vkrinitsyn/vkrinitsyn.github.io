@@ -141,7 +141,7 @@ chapter needs.
 
 13. **Checked: a leaf on a cluster, three engines, and a cluster mid-upgrade**
     The named public checks and exactly what they assert:
-    `yt-cluster-tests/hier/85_lite.sh` L1-L9 (approval refused until the
+    `yt-cluster-lite/tests/hier/85_lite.sh` L1-L9 (approval refused until the
     fingerprint matches, plaintext refused, rows both ways, a restart keeping
     the CA, the A row gate), `87_load.sh` P1-P6 with pg, Turso and SQLite
     leaves - 98 checks each, 3 nodes under pgbench, 1 M rows, 10,000 accounts,
@@ -180,10 +180,10 @@ chapter needs.
   `87_load.sh` and `88_converge.sh` are not in `hier/run_all.sh`'s default
   sequence, which is what `nightly/nightly.sh`'s `s_hier` runs; the newest
   `nightly/results.yaml` entry reads `hier: 111 passed, 0 failed`, and those
-  111 are the nine scripts before 85. No results file in `yt-cluster-tests`
+  111 are the nine scripts before 85. No results file in `yt-cluster-lite/tests`
   records a run of the lite scripts, so the strongest honest tag is "a named
   public check exists" plus the 98-checks-per-leaf count from
-  `yt-cluster-tests/release-notes/1.21.8.md`, not "running in the nightly".
+  `yt-cluster-lite/tests/release-notes/1.21.8.md`, not "running in the nightly".
 - Nothing states what a leaf does when its cursor falls off the end of what
   the cluster above still holds. The relay is cursor-driven and a re-send is
   free, but no source gives a retention bound above, or the behaviour of a
@@ -255,7 +255,7 @@ shipped behaviour only: yt-cluster/ytserv/src/state/link/mod.rs (the `core`
 symlink, the table of what ytserv takes from each shared file, and that it
 compiles none of the lite versions), state/register.rs `handle_lite_signin`,
 state/az.rs `LITE_ADMITTED` = 300 s. Tests read:
-yt-cluster-tests/hier/85_lite.sh (L1-L9), 86_mixed.sh (M1-M4), 87_load.sh
+yt-cluster-lite/tests/hier/85_lite.sh (L1-L9), 86_mixed.sh (M1-M4), 87_load.sh
 (P1-P6 and its fixture: 3 upper nodes, 3 leaves, 7 schemas, 1 M rows, 10,000
 accounts, 600 s, 100 transactions per leaf, three leaf kinds by YX_LOAD_LEAF),
 hier/run_all.sh (the default nine-script sequence), nightly/nightly.sh

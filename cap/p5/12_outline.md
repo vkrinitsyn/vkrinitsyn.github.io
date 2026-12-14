@@ -45,7 +45,7 @@ Projected 21 K characters across 14 sections; the sources carry the chapter.
    takes effect at once (signon/README.md §LABAC); ytproxy adds
    coalesce(level,0) <= n per covered table, a NULL level counts as 0 and a
    person with no level reaches no row of such a table (ytproxy/README.md
-   §Levels; yt-cluster-tests/labac/README.md, frank).
+   §Levels; yt-cluster-lite/tests/labac/README.md, frank).
 
 5. **The action scale and the approval scale are the same six numbers**
    labac::ACTIONS: select 1, insert 2, update 3, soft_delete 4, delete 5, ddl
@@ -60,7 +60,7 @@ Projected 21 K characters across 14 sections; the sources carry the chapter.
    inside the EXISTS, so a task of a project above the subject's level is
    hidden although tasks declares no level - by the rewrite under lsr, by
    PostgreSQL under rls (ytproxy/README.md §The lsr rewrite;
-   yt-cluster-tests/labac/README.md §What the checks show). Reachability is
+   yt-cluster-lite/tests/labac/README.md §What the checks show). Reachability is
    not a per-table property a client can evaluate.
 
 7. **What the interface may do: hide, grey out, and re-check at submit**
@@ -119,7 +119,7 @@ Projected 21 K characters across 14 sections; the sources carry the chapter.
 
 13. **Where the argument fails**
     Concedes: the whole path is tested without a browser
-    (yt-cluster-tests/labac uses the OIDC password grant and psql, the
+    (yt-cluster-lite/tests/labac uses the OIDC password grant and psql, the
     fixture's own note); signon has no column-level rule (nocode.md R4), so
     field hiding has no enforcement behind it yet; yui's five groups guard
     console actions - install a node, edit yt_config - and no source maps
@@ -197,7 +197,7 @@ what the tables keep"; signon/DESIGN.md §4 security invariants and §7
 labac_subjects, labac_resources, labac_entries, labac_actions);
 ytproxy/README.md §§"Rewriting the SQL", "[security]", "Subjects", "Levels",
 "The schema map", "The lsr rewrite"; yt-cluster/arch1_22.md §4 "signon labac
-feature" (the dated status lines); yt-cluster-tests/labac/README.md (the whole
+feature" (the dated status lines); yt-cluster-lite/tests/labac/README.md (the whole
 fixture: FerrisKey, the six people, the four table shapes, what the checks
 show); ytcluster_ui/README.md, TODO.txt, nocode.md §§1, 5 (R4, R8/5.1),
 6.2-6.4, 8; ytcluster_ui/src/ytc/config.rs (UserClusterGroup, check_acc,
@@ -212,7 +212,7 @@ watch"; yt-cluster/arch1_22.md §4, dated 2026-11-21, says that key is not
 built on either side and ytproxy re-reads signon on its timer. (2) The same
 arch1_22.md line says "Not built: a person's subject through ytproxy (a JWT
 login)", but ytproxy/README.md (0.3.0) documents the person's labac token as a
-login password or SET labac.token, and yt-cluster-tests/labac exercises
+login password or SET labac.token, and yt-cluster-lite/tests/labac exercises
 exactly that against both modes - so that half is superseded by the later
 sources and should be reported as built and tested, with the earlier line's
 date given.  Not read, deliberately: etcd/approval.md (chapter 11's),

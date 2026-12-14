@@ -7,7 +7,7 @@
 # NOT RUN for the book. The authoring machine has no PostgreSQL, no container
 # runtime and no cluster, so this file and its README show NO OUTPUT at all.
 # What it does is W1, W2c, W3 and W7 of
-# yt-cluster-tests/topology/38_sge_worker.sh, which do run, unattended, in the
+# yt-cluster-lite/tests/topology/38_sge_worker.sh, which do run, unattended, in the
 # nightly's second topology group (topology/run_a.sh, PART_2). Here the same
 # sequence is driven by psql instead of the repository's fixture helpers.
 #
@@ -35,7 +35,7 @@ q() { psql -X -tAq -v ON_ERROR_STOP=1 -h "$1" -d "$DB" -c "$2" 2>&1; }
 
 # A node is named by its own uuid and the service refuses any other name. The
 # uuid is deterministic - uuid5 of the cluster namespace and the host, so none
-# is ever written into a config file (yt-cluster-tests/topology/env.sh, lines
+# is ever written into a config file (yt-cluster-lite/tests/topology/env.sh, lines
 # 169 to 172) - and it is reported back as the `self` row of yt_info('E')
 # (ytserv state/stat.rs, the DetailInfo arm). These statements read it from
 # the node rather than taking it as an argument, which is also why a node

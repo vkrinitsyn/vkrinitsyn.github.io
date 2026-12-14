@@ -22,7 +22,7 @@ chapter needs.
    column of that table. Backed by `schema_guard/README.md` §"Row access:
    security (2.5.0)", `schema_guard/src/schema.yaml` (the `security` and
    `encrypted` entries of the validated schema), and the four shapes in
-   `yt-cluster-tests/labac/schema.yaml`.
+   `yt-cluster-lite/tests/labac/schema.yaml`.
 
 2. **`schemaPath` is a path of joins, not a predicate**
    Settles what a path is and what bounds it: `schema.table.column` steps,
@@ -54,7 +54,7 @@ chapter needs.
    omitted entirely, in which case the table carries no alias and no
    `softDelete`. From `schema_guard/release-notes/2.5.0.md` §New,
    `schema_guard/README.md` §Row access, and the four worked shapes of
-   `yt-cluster-tests/labac/schema.yaml` (`projects`, `docs`, `tasks`,
+   `yt-cluster-lite/tests/labac/schema.yaml` (`projects`, `docs`, `tasks`,
    `notices`).
 
 5. **A level is ANDed with the department, 0 reaches nothing, and no row goes
@@ -82,7 +82,7 @@ chapter needs.
    that reads it; ytproxy's lsr rewrite reproduces it. From
    `schema_guard/README.md` §Row access,
    `schema_guard/release-notes/2.5.0.md`, `schema_guard/tests/labac_rls.rs`
-   `rows_by_the_users_level`, and `yt-cluster-tests/labac/README.md` §What the
+   `rows_by_the_users_level`, and `yt-cluster-lite/tests/labac/README.md` §What the
    checks show.
 
 7. **The mode belongs to the deploy, not to the table**
@@ -93,11 +93,11 @@ chapter needs.
    `Rls`) decides for every table of the deploy. sge exposes it as
    `security=lsr|rls` in the cluster's `C sg_migration` row, off unless said,
    a word that is no mode logged as off. Proof that it is the deploy's:
-   `yt-cluster-tests/labac/schema.yaml` is one file deployed twice, into
+   `yt-cluster-lite/tests/labac/schema.yaml` is one file deployed twice, into
    `app_lsr` under lsr and `app_rls` under rls, and `30_setup.sh` asserts 4
    registered tables with 0 policies in one and 4 forced tables in the other.
    From `schema_guard/README.md`, `sge/README.md` §YT Cluster,
-   `sge/release-notes/2.5.0.md`, `yt-cluster-tests/labac/30_setup.sh`.
+   `sge/release-notes/2.5.0.md`, `yt-cluster-lite/tests/labac/30_setup.sh`.
 
 8. **What the file is checked for before any DDL runs**
    Settles why there are two lsr variants: nothing in the database tests an
@@ -138,7 +138,7 @@ chapter needs.
     by an older version is still read. From `schema_guard/README.md` §Row
     access, `schema_guard/agent.md` §security,
     `schema_guard/tests/labac_rls.rs` `a_registry_of_an_older_version`,
-    `yt-cluster-tests/labac/README.md` §Notes and `30_setup.sh` (the
+    `yt-cluster-lite/tests/labac/README.md` §Notes and `30_setup.sh` (the
     `security.schemaPath` assertion on the etcd key).
 
 11. **A template's declaration is each child's own**
@@ -194,7 +194,7 @@ chapter needs.
     Hands chapter 13 the encrypted column and the `labac_groups` row that keys
     it (`signon/schema_labac.yaml`, `signon/README.md` §Groups that encrypt
     columns), chapter 14 the filtering ytproxy does over the same registry,
-    chapter 19 the `yt-cluster-tests/labac/` end-to-end check that runs the
+    chapter 19 the `yt-cluster-lite/tests/labac/` end-to-end check that runs the
     file in both modes, and Part 2 the versioning, dump and rolling machinery
     this chapter borrowed and the backward-compatibility rule that governs it
     (`sge/README.md` §YT Cluster warning).
@@ -255,7 +255,7 @@ chapter needs.
   and semantics. The plan row needs `schema_guard/README.md` §Row access
   added.
 - Nothing supports a claim that the end-to-end LABAC check exercises sge.
-  `yt-cluster-tests/labac/30_setup.sh` deploys through its own `labac-host
+  `yt-cluster-lite/tests/labac/30_setup.sh` deploys through its own `labac-host
   deploy ... lsr|rls`, built on `schema_guard_tokio` 2.5 directly. sge's own
   path is covered separately, by `a_schema_files_security_is_deployed` in
   `sge/src/lib.rs` against a throwaway server. The chapter must not merge the
@@ -279,7 +279,7 @@ schema_guard/yaml.md, schema_guard/version.md; sge/README.md (full, esp.
 §§Schema files, YT Cluster, GitHub Actions), sge/release-notes/2.5.0.md and
 2.5.1.md, sge/agent.md, sge/src/lib.rs (a_schema_files_security_is_deployed),
 sge/version.md; signon/schema_labac.yaml (full), signon/README.md §§LABAC,
-Groups that encrypt columns; yt-cluster-tests/labac/README.md (full),
+Groups that encrypt columns; yt-cluster-lite/tests/labac/README.md (full),
 schema.yaml (full), 30_setup.sh; yt-cluster/arch1_22.md §6 and the Levels/Mode
 records; yt-cluster/secrets.md (targeted); vkrinitsyn.github.io/yt/pillars.md
 (18, 19, 20); house style from cap/p1/16-consistency-as-configuration.md
@@ -300,7 +300,7 @@ the registry, the policies, the alias carry, the refusals; 219 tests pass, 15
 on a real PostgreSQL, 9 of the policies. Tested through sge:
 `security=lsr|rls` in `sg_migration`, including `schema_transaction=table`, by
 `a_schema_files_security_is_deployed`. Tested end to end against an identity
-provider: `yt-cluster-tests/labac/run_all.sh`, one file in both modes,
+provider: `yt-cluster-lite/tests/labac/run_all.sh`, one file in both modes,
 FerrisKey 0.10.0, built on signon 1.1 and schema_guard_tokio 2.5 from
 crates.io. Built but not in a release (schema_guard_tokio 2.6.0, "Not
 published yet"): declared encrypted columns, `labelAdmin`, and the keyless

@@ -108,7 +108,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    still counted the dropped column in the rows it sent, and inserts, updates
    and deletes now skip it - so the contract step was the dangerous one in the
    cluster's own code as well as the application's
-   (yt-cluster-tests/release-notes/1.18.86.md §Fixed, published 2026-10-13,
+   (yt-cluster-lite/tests/release-notes/1.18.86.md §Fixed, published 2026-10-13,
    beside §Changed's decision of 2026-10-12).
 
 9. **The deploy order has four slots, not two**

@@ -147,7 +147,7 @@ chapter this size.
     `rppd/monty.md`:75 says a row is held back 'as an unmet
     `min_schema_version` is today', which `rppd/README.md` and the loader's
     own column list contradict, and the book cannot settle which document is
-    current without the author; a now-completed search of `yt-cluster-tests/`
+    current without the author; a now-completed search of `yt-cluster-lite/tests/`
     finds the three names in no test; no error code is reserved for an unmet
     schema requirement; `source_git*` is stored only as well; article 06
     states the requirement and names no mechanism, no version grammar and no
@@ -168,7 +168,7 @@ chapter this size.
 ## What no source provides
 
 - No check anywhere, and this is now settled rather than untested: the
-  baseline's grep of `yt-cluster-tests/` had timed out; re-run to completion,
+  baseline's grep of `yt-cluster-lite/tests/` had timed out; re-run to completion,
   the only hit for `min_schema_version`/`required_version`/`schema_git_tag` in
   that tree is `.cocoindex_code/target_sqlite.db`, a code-index artifact, so
   no test exercises the columns.
@@ -253,7 +253,7 @@ changed little else: 14 sections still, with the baseline's §§7-8 merged (the
 mixed window stays with 12-14, node-against-node handed to the reserved
 compatibility chapter) to make room, pillar 19 dropped under `00_outline.md`'s
 ruling, and the 'no test covers these columns' gap upgraded from untested to
-settled by a completed search of `yt-cluster-tests/`. I refused four things:
+settled by a completed search of `yt-cluster-lite/tests/`. I refused four things:
 the article is undated and pre-cluster, so I did not call it a dated position
 and tagged it asserted/design naming РБ mapped forward to sge; I did not take
 its four-stage deploy gate, whose owner `00_rollout.md` ruling 2 leaves open;

@@ -692,15 +692,15 @@ YugabyteDB, Citus или Spanner, потому что ни одна из них 
 
 - `cap.md` - *Solving CAP: How YT Cluster Navigates the Impossible Triangle*,
   статья, из которой выросла эта книга; в особенности §1 и §3.3.
-- `yt-cluster-tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
+- `yt-cluster-lite/tests/cluster-test3.md`, 2026-09-14 - *forced leader: node1 as PG
   main AND yt leader*. Каждое число в этой главе, включая базу, профиль нагрузки 80/20 и
   находку про `wal=half`.
-- `yt-cluster-tests/BENCH.md` §0a и `yt-cluster-tests/bench/tps_calc.py` вместе
+- `yt-cluster-lite/tests/BENCH.md` §0a и `yt-cluster-lite/tests/bench/tps_calc.py` вместе
   с `bench/calibration.json` - индекс ёмкости, подогнанная модель tps на ТФЛОП
   с `A = 13 389 tps/ТФЛОП` и `c0 = 5,5` клиента, три одноузловые опорные точки
   на Core i5-4670 при 5327 / 8485 / 9751 tps/ТФЛОП и то правило, которому
   следует эта книга: печатать нормированную величину рядом с исходной.
-- `yt-cluster-tests/cluster-test1.md`, 2026-09-13 - те же измерения с удалённым
+- `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - те же измерения с удалённым
   лидером, и §*Почему: число круговых обходов, а не какая-то одна медленная
   составляющая* - целиком источник учёта круговых обходов выше: вычлененный
   переход, три его составляющие, числа переходов, измерение масштабирования по
@@ -710,7 +710,7 @@ YugabyteDB, Citus или Spanner, потому что ни одна из них 
   2026-09-20 - те самые 100 живых проверок, 11 сценарных тестов, 231 модульный
   тест и девять дефектов, упомянутых выше; главы 20-25 части 1 опираются на него
   повсюду.
-- `yt-cluster-tests/jepsen/findings.md` - 51 находка, полностью воспроизведены в
+- `yt-cluster-lite/tests/jepsen/findings.md` - 51 находка, полностью воспроизведены в
   приложении E.
 
 Литература:

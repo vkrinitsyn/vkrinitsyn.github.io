@@ -1,7 +1,7 @@
 -- Version 6.0, rolled from the LEADER. The same shape of script as 1.0,
 -- for the one case the order rule has to be read the other way round.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W7, which rolls
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W7, which rolls
 -- it from the leader and then asserts (W7b) that the leader's own
 -- executed_on is at or before every other node's.
 --

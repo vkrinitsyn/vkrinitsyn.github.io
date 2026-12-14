@@ -359,7 +359,7 @@ readable*, and it is narrower than it sounds.
   need for damping, and the open items with the thresholds named as guesses.
 - `yt-cluster/topology-long.md` - the per-surface derivation, the square-root
   argument in full, and the socket and liveness totals flat against two tiers.
-- `yt-cluster-tests/rmc/results.md` - the three-cluster estate: the run table,
+- `yt-cluster-lite/tests/rmc/results.md` - the three-cluster estate: the run table,
   the four boundary faults, the five dial-rule faults, the final run's phases and
   timings, the write and refusal counts, the regression runs, the unit-test count
   and the open roster-row defect.

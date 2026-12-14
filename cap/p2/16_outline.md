@@ -188,7 +188,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   no schema size, no comparison of a migration's cost on the three engines. R3
   cannot be satisfied because there is no number to carry conditions, so the
   whole chapter is mechanism and status with no figures.
-- No public test document in yt-cluster-tests/ covers a cross-vendor deploy.
+- No public test document in yt-cluster-lite/tests/ covers a cross-vendor deploy.
   The only evidence is crate-level tests in schema_guard and yt-cluster-lite,
   two of which the CI matrix does not enable; the book's usual 'covered by a
   named public check' tag is therefore unavailable for most of this chapter.

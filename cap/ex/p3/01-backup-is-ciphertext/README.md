@@ -2,12 +2,12 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are those of
-`yt-cluster-tests/topology/34_skv_store.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, a public script (PolyForm
 Noncommercial), read from its text. The script is **not in the nightly**: the
 suite's own index lists it as not yet run there, and no group of
 `topology/run_a.sh` names it. So no recorded run of it was read for this book,
 and the class says so rather than borrowing the nightly's word.
-**Requires:** to read: nothing. To run: the `yt-cluster-tests` repository, a
+**Requires:** to read: nothing. To run: the `yt-cluster-lite/tests` repository, a
 Docker host able to bring up the topology fixture, and a build with the secret
 store. Every node of the fixture runs with the app key, which the store needs.
 
@@ -38,7 +38,7 @@ which is why that key is kept offline.
 
 ## How to run it
 
-In a clone of `yt-cluster-tests`, on a Docker host, from `topology/`, with the
+In a clone of `yt-cluster-lite/tests`, on a Docker host, from `topology/`, with the
 fixture up and a build that carries the store:
 
 ```sh
@@ -76,6 +76,6 @@ fixture's master key as it goes; it is not a read-only check.
 
 ## Source
 
-`yt-cluster-tests/topology/34_skv_store.sh`, cases K6, K7, K9 and K14 as its
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, cases K6, K7, K9 and K14 as its
 header lists them; `topology/README.md` for "not in the nightly yet";
 `topology/run_a.sh`, whose four parts do not list it.

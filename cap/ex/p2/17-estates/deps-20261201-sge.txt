@@ -1,6 +1,6 @@
 Excerpt, quoted verbatim from a log the repository already holds.
 
-  source : yt-cluster-tests/nightly/logs/20261201-040103/deps.log
+  source : yt-cluster-lite/tests/nightly/logs/20261201-040103/deps.log
   lines  : 918, then 1211 to 1215, then 1217 to 1267
   run    : nightly 20261201-040103, started 2026-12-01T04:01:03Z
   record : nightly/results.yaml, entry "20261201-040103" -

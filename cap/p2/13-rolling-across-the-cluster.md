@@ -481,7 +481,7 @@ Project material:
   `C sg_migration` gate setting, section 7 for the `msg` vocabulary and the 60 s
   answer, section 8 for the 15 s a leader takes, sections 10 to 12 for the
   concessions.
-- `yt-cluster-tests/topology/38_sge_worker.sh`, 979 lines, assertion groups W1
+- `yt-cluster-lite/tests/topology/38_sge_worker.sh`, 979 lines, assertion groups W1
   to W27, in the nightly - the evidence for nearly every claim above: W1, W3 and
   W7 the entry point and the order, W4 and W16 the halt, W5 the leader taking a
   dead worker over, W6 the away node, W8 and W9 all at once, W14 the

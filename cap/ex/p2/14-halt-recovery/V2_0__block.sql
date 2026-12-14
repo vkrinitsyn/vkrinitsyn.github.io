@@ -6,5 +6,5 @@
 -- ordinary shape of the failure a roll has to survive - a migration that is
 -- fine on five nodes and wrong on the sixth.
 --
--- yt-cluster-tests/topology/38_sge_worker.sh W4's own script, verbatim.
+-- yt-cluster-lite/tests/topology/38_sge_worker.sh W4's own script, verbatim.
 create table sw_block (x int);

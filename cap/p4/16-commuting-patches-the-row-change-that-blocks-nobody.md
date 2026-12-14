@@ -65,7 +65,7 @@ party, so the party's row locks serialise two writers of one row and the
 second reads the first's value. The test calls that a better outcome than
 detecting the conflict, and declines it anyway, because it would test the
 row lock rather than the merge, and because `half` is what a real table runs
-(`yt-cluster-tests`, `topology/96_jsonb_merge.sh`).
+(`yt-cluster-lite/tests`, `topology/96_jsonb_merge.sh`).
 
 A commuting patch removes the reason to serialise. If A's patch and B's patch
 touch disjoint parts of the document, the order in which they land does not
@@ -456,7 +456,7 @@ Public, quotable with attribution (`diff-doc-rs`, MIT, `diff_doc` 1.2.0):
   (2026-12-02) and `e2e` `47387410075` (2026-12-04).
 - crates.io, `diff_doc` versions and features (read 2026-12-04).
 
-Public (`yt-cluster-tests`, PolyForm Noncommercial):
+Public (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 `topology/96_jsonb_merge.sh`, `topology/86_schema_block.sh`; nightly runs
 `20261204-133615` (`topology-1`), `20261204-050027` (`topology-1`),
 `20261204-175924` (`topology-3`); release notes 1.19.0, 1.20.6.

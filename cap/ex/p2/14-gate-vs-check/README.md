@@ -3,11 +3,11 @@
 **Class: Illustrative** - this directory's own scenario, both signals read on
 one staged drift, is in **no test anywhere**, so it was not run and **no output
 of any kind is shown below**. The two halves are each tested separately and are
-cited that way: the gate by `yt-cluster-tests/topology/86_schema_block.sh`, five
+cited that way: the gate by `yt-cluster-lite/tests/topology/86_schema_block.sh`, five
 numbered assertions in the nightly's third topology group (`topology/run_a.sh`,
 `PART_3`), and by `ytserv/src/state/schema_test.rs`, run by `cargo test
 --workspace` in the nightly's `unit` suite; the check row by W20, W21 and W25 of
-`yt-cluster-tests/topology/38_sge_worker.sh`. **What no test joins is the join**
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`. **What no test joins is the join**
 - there is no assertion anywhere that reads `yt_info('W')` and a check row
 against the same difference, which is this chapter's claim and the reason the
 class is Illustrative rather than Verified. The authoring machine has no
@@ -260,8 +260,8 @@ scenario:
 ```sh
 cargo test -p ytserv state::schema                            # the gate
 cargo test -p ytserv state::sge_worker                        # the check row
-cd yt-cluster-tests/topology && ./run_a.sh 86_schema_block.sh # the gate, lab
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh   # the check, lab
+cd yt-cluster-lite/tests/topology && ./run_a.sh 86_schema_block.sh # the gate, lab
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh   # the check, lab
 ```
 
 This directory, which was not run:
@@ -355,12 +355,12 @@ and `<table>.diff` rows and for the comment explaining why they are rows.
 `a_block_is_asked_again_soon_a_clear_verdict_is_kept` and
 `the_gate_lists_its_blocks_and_forgets_a_table`.
 `ytserv/locales/en.yml` lines 1131 and 1132 for the two format strings.
-`yt-cluster-tests/topology/86_schema_block.sh` for the five assertions, for why
+`yt-cluster-lite/tests/topology/86_schema_block.sh` for the five assertions, for why
 the drift has to be on a follower and for the control table.
-`yt-cluster-tests/topology/32_schema_change.sh` S3 and S9 for the gate across a
+`yt-cluster-lite/tests/topology/32_schema_change.sh` S3 and S9 for the gate across a
 roll and for the widening in the other direction, and `topology/run_a.sh` for
 the hold of 2026-10-12.
-`yt-cluster-tests/topology/38_sge_worker.sh` W20, W21 and W25 for the check-row
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` W20, W21 and W25 for the check-row
 half: a difference named, a node that did not answer, and the whole schema by
 `pg_dump`.
 `yt-cluster/sge_worker.md` section 7 for the check row, its refusal while a roll

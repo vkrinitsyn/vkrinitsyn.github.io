@@ -68,7 +68,7 @@ chapter this size.
 
 6. **The cost that is not paid, and that one is measured**
    The counterfactual, with real numbers from
-   `yt-cluster-tests/cluster-test3.md` §Where the time goes, carried with
+   `yt-cluster-lite/tests/cluster-test3.md` §Where the time goes, carried with
    their R3 conditions (3 nodes, c=1, 0.75 ms RTT, local leader, `wal=half`
    inert): per write statement `cluster_save` 0.16 ms at `nodes=0` against
    3.26 ms at `nodes=half`, `cluster_prepare` 3.62, `cluster_complete` 2.10;
@@ -105,7 +105,7 @@ chapter this size.
    again on its own 1 s after a wake and up to 30 s apart after that. That is
    the published upper bound on this path's latency, and it is three orders of
    magnitude above the hop model. The history behind it is in
-   `yt-cluster-tests/pipeline/README.md`: the dispatcher once dropped every
+   `yt-cluster-lite/tests/pipeline/README.md`: the dispatcher once dropped every
    wake but the first (`if x.idx > 0 && r != x.idx { continue }`, front-push
    against back-read), so the second producer put stalled the queue for good -
    fixed, and the reason the loop no longer trusts a notification.
@@ -117,13 +117,13 @@ chapter this size.
     the traffic shaper steering by `target_ms` with its `throttled` notice
     carrying `took_ms_p50` - a learned target of twice the 10th percentile of
     the last 100 calls when `target_ms` is 0, and `max_parallel` 0 meaning no
-    shaping at all out of the box. Against that: `yt-cluster-tests/BENCH.md`
+    shaping at all out of the box. Against that: `yt-cluster-lite/tests/BENCH.md`
     opens "A ToDo, not a result. None of §1's matrix has been run", and no
-    document in `yt-cluster-tests/` times a key-to-queue-to-Python delivery.
+    document in `yt-cluster-lite/tests/` times a key-to-queue-to-Python delivery.
     The chapter states that plainly instead of deriving a figure.
 
 11. **What the pipeline test proves is losslessness, not latency**
-    `yt-cluster-tests/pipeline/README.md` (2026-09-15, ytserv 0.14.0, 3-node
+    `yt-cluster-lite/tests/pipeline/README.md` (2026-09-15, ytserv 0.14.0, 3-node
     lab) counted at every hop: 20 inserted, 13 queue puts, 13 dispatched, 13
     acknowledged, 13 executed, 13 ClickHouse rows - "every message that enters
     the queue now comes out the far end" - and 200 of 200 on the no-Python
@@ -141,7 +141,7 @@ chapter this size.
     in, not the trip out. Two operational edges from the sources: a read-only
     function must still end its transaction or psycopg2 leaves the backend
     `idle in transaction` holding ACCESS SHARE and blocking DDL
-    (`yt-cluster-tests/pipeline/README.md`, trap 3), and `SECRET` deliberately
+    (`yt-cluster-lite/tests/pipeline/README.md`, trap 3), and `SECRET` deliberately
     reaches neither a table nor etcd (`rppd/README.md` §Secrets).
 
 13. **Where the argument fails**
@@ -168,7 +168,7 @@ chapter this size.
 ## What no source provides
 
 - No end-to-end latency measurement of the key-to-queue-to-Python path exists
-  in any source. Nothing in `yt-cluster-tests/` times a put-to-invocation
+  in any source. Nothing in `yt-cluster-lite/tests/` times a put-to-invocation
   delivery; `BENCH.md` states in its first line that none of its matrix has
   been run. The chapter's central number does not exist.
 - No percentile distribution of anything on this path - no p50, p95 or p99 for
@@ -240,12 +240,12 @@ the real one: §etcd test example with the `/q/test` `schema_table` row,
 §Secrets, §Circuit breaker, §Traffic shaper, §Tracing, §End-to-end tests) plus
 `rppd/test_fn_etcd.py`, `rppd/test_etcd.py`, `rppd/problems.md` (R1, the
 cancelled-watch re-watch, fixed in 0.2.17 - none open), `rppd/TODO.md`;
-`etcd/problems.md` (none open); `yt-cluster-tests/pipeline/README.md` (the
+`etcd/problems.md` (none open); `yt-cluster-lite/tests/pipeline/README.md` (the
 on-commit chain, the stage-by-stage lossless counts, the direct `ch:` route
 200/200, the three fixed bugs, the open `on_commit_python` shortfall, the
-three traps); `yt-cluster-tests/cluster-test3.md` (§Results, §Where the time
+three traps); `yt-cluster-lite/tests/cluster-test3.md` (§Results, §Where the time
 goes - the per-stage microsecond accounting and the three check-in prices);
-`yt-cluster-tests/BENCH.md` (the negative evidence: nothing in its matrix has
+`yt-cluster-lite/tests/BENCH.md` (the negative evidence: nothing in its matrix has
 been run). Style and continuity: `cap/p1/16-consistency-as-configuration.md`,
 `cap/p1/14-the-write-path-statement-by-statement.md` and `cap/p1/18-...hpc.md`
 section lists; `cap/p4/00-part.md`;
@@ -255,8 +255,8 @@ contains the promise this chapter cannot fully keep. Russian closers taken
 from the existing mirrored edition (`cap/ru/p1/16-...md`): «Где довод не
 работает», «Что дальше». Every source the plan row names exists; the plan row
 simply names two of the eight files the chapter needs, and
-`etcd/queue-p2p-route.md`, `yt-cluster-tests/pipeline/README.md`,
-`yt-cluster-tests/cluster-test3.md`, `yt-cluster-tests/BENCH.md` and
+`etcd/queue-p2p-route.md`, `yt-cluster-lite/tests/pipeline/README.md`,
+`yt-cluster-lite/tests/cluster-test3.md`, `yt-cluster-lite/tests/BENCH.md` and
 `rppd/README.md` should be added to it. Nothing was read from `yt-cluster/`
 internals for this chapter, so R4's internal-source constraint does not bite
 here; all five main sources are in the public-or-quotable column.

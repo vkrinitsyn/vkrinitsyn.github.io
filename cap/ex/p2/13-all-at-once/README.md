@@ -1,7 +1,7 @@
 # 13-all-at-once - a shorter mixed window, bought with both of the payoffs
 
 **Class: Verified** - everything quoted below is an assertion of a test in the
-repository, named. `yt-cluster-tests/topology/38_sge_worker.sh` W8 sets the mode
+repository, named. `yt-cluster-lite/tests/topology/38_sge_worker.sh` W8 sets the mode
 for every roll and compares the nodes' completion times; W8c stages a failure in
 that mode; W9 sets it for one table and rolls twice, once naming the table and
 once not, so the two spreads answer each other. The test runs unattended in the
@@ -122,11 +122,11 @@ has not. Shortening that interval is the whole purchase.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh`, W8 and W9. To run that test
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, W8 and W9. To run that test
 itself:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -204,7 +204,7 @@ not told, section 5 for the all-at-once mode, the match by the row's `source`, a
 failure stopping nothing, and the three sentences on what the mode does not
 change; section 5's serial paragraph for the two payoffs it gives up. Status
 header: 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W8, W8b, W8c, W8d, W8e, W8f, W8g,
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W8, W8b, W8c, W8d, W8e, W8f, W8g,
 W9, W9b, W9c and W9d, and the four scripts are its own; `topology/env.sh` line 60
 for the six-node fixture; `topology/run_a.sh` line 50 for its nightly
 membership. `ytserv/src/state/sge_worker_test.rs` -

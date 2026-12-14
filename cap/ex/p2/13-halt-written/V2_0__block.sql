@@ -1,6 +1,6 @@
 -- Version 2.0. The deliberate failure, staged with no fault injection.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W4. The test
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W4. The test
 -- creates sw_block by hand on ONE follower first:
 --
 --   psql -h "$NODE_FAIL" -c 'create table sw_block (x int)'

@@ -268,7 +268,7 @@ chapter needs.
     nothing re-measures the decision. The per-node mechanics - the request
     row, the groups view, the no-answer rule - are chapter 14's. Sources:
     yt-cluster/sge_worker.md §7 and §12 (gap 3, Design 6, Decided 3, Later);
-    yt-cluster-tests/topology/38_sge_worker.sh cases W19-W21 and W25a-W25k;
+    yt-cluster-lite/tests/topology/38_sge_worker.sh cases W19-W21 and W25a-W25k;
     sge/src/dbm_log.rs:800-823; sge/rollout.md §Built in sge. Status: the
     pg_dump decision shipped and tested; the deeper snapshot now shipped; the
     decision not revisited in any source.

@@ -531,7 +531,7 @@ has no cluster and no container runtime. `ex/README.md` defines the classes.
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/34_skv_store.sh` - K6 and K7 (no plaintext in any configuration row
   on any node; `yt_info('X')` names and versions, never values), K9 (the etcd

@@ -281,7 +281,7 @@ nothing about how its events will run. **Derived**.
 
 ## What the seven-node run proves, assertion by assertion
 
-`yt-cluster-tests/topology/92e_rppd_test.sh` runs `test(level)` on YT Cluster's
+`yt-cluster-lite/tests/topology/92e_rppd_test.sh` runs `test(level)` on YT Cluster's
 seven-node docker fixture. It registers two functions on every node, both with
 `test_level` set and never tested, restarts the cluster, and checks:
 
@@ -473,7 +473,7 @@ Public, quotable with attribution (the `rppd` repository):
   coverage gate; its run 46928313824 of 2026-12-02. `rppd/e2e/` - no
   `test_level`.
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/92e_rppd_test.sh` - the header, T1 to T7, the two branches of T6;
   nightly run `20261204-175924`, suite `topology-py`, 17 passed, 0 failed.

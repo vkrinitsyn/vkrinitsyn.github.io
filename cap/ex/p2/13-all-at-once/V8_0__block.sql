@@ -1,6 +1,6 @@
 -- Version 8.0. A failure in the all-at-once mode.
 --
--- Verbatim from yt-cluster-tests/topology/38_sge_worker.sh, W8c, which again
+-- Verbatim from yt-cluster-lite/tests/topology/38_sge_worker.sh, W8c, which again
 -- creates sw_block by hand on one follower first so that this statement
 -- fails there and nowhere else:
 --

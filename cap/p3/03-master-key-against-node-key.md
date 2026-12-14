@@ -512,7 +512,7 @@ chapter 01's examples: genesis and the canary at boot in
 
 ## Sources
 
-Public, quotable with attribution (`yt-cluster-tests`, PolyForm Noncommercial):
+Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 
 - `topology/34_skv_store.sh` - K2 to K4 (genesis on the leader, once), K10 (the
   canary at boot after a restart), K11 (enrollment, approval, the wrap reaching

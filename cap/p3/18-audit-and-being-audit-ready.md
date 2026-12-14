@@ -336,7 +336,7 @@ what decide how much of that a reviewer has without asking.
   cap on nodes or features.
 - **The components around them are MIT and public**: `ytproxy`, `signon`,
   `etcds`, `rppd`, `sge` and `diff-doc-rs`, each with its own licence file.
-- **The test estate**, `yt-cluster-tests`, is dual-licensed as the package it
+- **The test estate**, `yt-cluster-lite/tests`, is dual-licensed as the package it
   tests, PolyForm Noncommercial or commercial, and its scripts are public.
 
 So every piece this part has described a mechanism of - the proxy that seals
@@ -465,9 +465,9 @@ Public, quotable with attribution:
   address); `signon`'s audit insert and its comment.
 - `signon/release-notes/1.2.0.md` (published on crates.io 2026-11-29, though
   the note says it is not): the audit of label and grant changes.
-- `yt-cluster-tests` (PolyForm Noncommercial), the topology script for the
+- `yt-cluster-lite/tests` (PolyForm Noncommercial), the topology script for the
   column encryption's audit table and job approval. Listed; no run cited.
-- Licence files: `yt-cluster/ytctl/LICENSE`, `yt-cluster-tests/LICENSE`, and
+- Licence files: `yt-cluster/ytctl/LICENSE`, `yt-cluster-lite/tests/LICENSE`, and
   the MIT licences of `yt-cluster-lite`, `ytproxy`, `signon`, `etcd`, `rppd`,
   `sge` and `diff-doc-rs`.
 - `yt-cluster-lite/SECURITY.md` and `sge/SECURITY.md`: reporting a

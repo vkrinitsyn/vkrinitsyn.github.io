@@ -2,12 +2,12 @@
 
 **Class: Illustrative** - not run for the book, so no output is shown. The
 assertions described below are case K13 of
-`yt-cluster-tests/topology/34_skv_store.sh`, a public script (PolyForm
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, a public script (PolyForm
 Noncommercial), read from its text. The script is **not in the nightly** - the
 suite's own index lists it as not yet run there - so no recorded run of it was
 read for this book.
 **Requires:** to read: nothing. To run: the same as
-`ex/p3/01-backup-is-ciphertext/` - the `yt-cluster-tests` repository, a Docker
+`ex/p3/01-backup-is-ciphertext/` - the `yt-cluster-lite/tests` repository, a Docker
 host with the topology fixture up, a build with the secret store - and the
 script's earlier cases, because K13 retires a node from a store that K3 to K12
 made and filled.
@@ -74,6 +74,6 @@ the rotation of K12, so the version it publishes is the third.
 
 ## Source
 
-`yt-cluster-tests/topology/34_skv_store.sh`, case K13 as its header lists it;
+`yt-cluster-lite/tests/topology/34_skv_store.sh`, case K13 as its header lists it;
 `topology/README.md` for "not in the nightly yet". The public sentence
 qualified is `yt/pillars.md` pillar 23.

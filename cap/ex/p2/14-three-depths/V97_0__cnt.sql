@@ -7,5 +7,5 @@
 -- because the counts are not in the md5. A count is a property of the moment,
 -- not of the schema.
 --
--- This is yt-cluster-tests/topology/38_sge_worker.sh W24's own script verbatim.
+-- This is yt-cluster-lite/tests/topology/38_sge_worker.sh W24's own script verbatim.
 update sw_cnt set v = v + 1;

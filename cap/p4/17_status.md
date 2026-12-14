@@ -10,7 +10,7 @@ tags that are not settled evidence; these tables are what it is extracted
 from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
-Sources read. Public: `yt-cluster-tests/topology/96_jsonb_merge.sh` 1-240,
+Sources read. Public: `yt-cluster-lite/tests/topology/96_jsonb_merge.sh` 1-240,
 353-400; `96b_merge_more.sh` 1-60; `29j_bson.sh` in full;
 `nightly/logs/20261204-133615/topology-1.log` 595-701 (96 PASS 28, 96b PASS
 50), `topology-4.log` 668-676 (29j PASS 4, "19 of them"), `unit.log`

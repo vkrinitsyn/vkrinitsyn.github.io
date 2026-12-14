@@ -2,7 +2,7 @@
 
 **Class: Verified** - every difference staged here and every verdict quoted is
 an assertion of a test that runs unattended, with the assertion named. The
-cluster half is `yt-cluster-tests/topology/38_sge_worker.sh`, in the nightly's
+cluster half is `yt-cluster-lite/tests/topology/38_sge_worker.sh`, in the nightly's
 second topology group (`topology/run_a.sh`, `PART_2`): W19 and W20 for the
 snapshot, W24 and W24d for the plan, W25 to W25k for the dump. `V97_0__cnt.sql`
 and `V97_1__cn.sql` are that test's own two scripts, and every `create`,
@@ -192,12 +192,12 @@ and the failure is the answer.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh` and
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` and
 `ytserv/src/state/sge_worker_test.rs`. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -281,7 +281,7 @@ transaction with `lock_timeout = '10s'` and `statement_timeout = '60s'`.
 `a_snapshot_leaves_out_the_extensions_tables_and_the_history`,
 `a_dump_asks_the_database_what_to_leave_out_and_reports_pg_dump_failing`, and the
 `Lex` assertions for the masking lexer.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W19 to W19e for the snapshot, W20
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W19 to W19e for the snapshot, W20
 to W20d for a table on one node, W24 to W24d for the counts and the named
 outlier, W25 to W25k for the dump, the index and the function body. Its
 `group_diff()` helper is the `diff -u` W25h asserts. `ex/p2/14-check-row/` for

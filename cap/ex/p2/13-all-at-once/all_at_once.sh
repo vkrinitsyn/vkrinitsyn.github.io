@@ -5,7 +5,7 @@
 #
 # NOT RUN for the book. The authoring machine has no PostgreSQL, no container
 # runtime and no cluster, so this file and its README show NO OUTPUT at all.
-# What it does is W8 and W9 of yt-cluster-tests/topology/38_sge_worker.sh,
+# What it does is W8 and W9 of yt-cluster-lite/tests/topology/38_sge_worker.sh,
 # which do run, unattended, in the nightly's second topology group
 # (topology/run_a.sh, PART_2). Here the same sequence is driven by psql, and
 # the spread is computed by awk rather than by the test's python one-liner.

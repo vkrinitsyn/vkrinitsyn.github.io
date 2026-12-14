@@ -1,7 +1,7 @@
 # 13-away-and-back - every node you can reach has it, and the roll is not over
 
 **Class: Verified** - everything quoted below is an assertion of a test in the
-repository, named. `yt-cluster-tests/topology/38_sge_worker.sh` W6 stops a
+repository, named. `yt-cluster-lite/tests/topology/38_sge_worker.sh` W6 stops a
 follower, rolls a version, asserts the others finish, asserts the request row is
 still open at that moment, brings the node back and asserts the row closes; the
 test runs unattended in the nightly's second topology group
@@ -104,10 +104,10 @@ fail in that window is chapter 12's, and `ex/p2/12-mixed-window/` models it.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`yt-cluster-tests/topology/38_sge_worker.sh`, W6. To run that test itself:
+`yt-cluster-lite/tests/topology/38_sge_worker.sh`, W6. To run that test itself:
 
 ```sh
-cd yt-cluster-tests/topology && ./run_a.sh 38_sge_worker.sh
+cd yt-cluster-lite/tests/topology && ./run_a.sh 38_sge_worker.sh
 ```
 
 The lab half, which was not run:
@@ -178,7 +178,7 @@ is not finished until the away node has it, the serial choice, and nodes that
 disagree being a roll to finish; section 7 for the reading surfaces, the `<n> of
 <m>` line and the absence of a deadline; section 8 for the 15 s a leader takes.
 Status header: 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
-`yt-cluster-tests/topology/38_sge_worker.sh` - W6, W6b, W6c and W6d, and
+`yt-cluster-lite/tests/topology/38_sge_worker.sh` - W6, W6b, W6c and W6d, and
 `V5_0__e.sql` is its own script; `topology/run_a.sh` line 50 for its nightly
 membership. `ytserv/src/state/sge_worker.rs` - `TICK`, `AWAY_WAIT`, `ZIP_STALL`,
 `UNRUN_SHOWN`, `LEAD_CHECK`, `CHECK_LIMIT`, `POLL` and `RPC_MS`, with their doc

@@ -17,8 +17,8 @@ A9,mutate() RPC declared and removed,removed,-,yt-cluster/ytcluster-types/protos
 A9b,mutate() RPC: the record of its removal,removed,-,yt-cluster/ytcluster-types/protos/rg.proto,mutate`.*was never built and nothing called,present,a comment stands where the RPC was
 A9c,mutate() RPC: the version it went in,removed,-,yt-cluster/sge_worker.md,removed \(ytserv 1\.1\.83\),present,the worker's list gives the version
 A10,Ordering a migration against in-flight DML,not built,the reserved chapters,yt-cluster/sge_worker.md,No ordering against in-flight DML,present,the second item of the worker's Not built list
-A10b,Ordering a migration against in-flight DML: no assertion anywhere,not built,the reserved chapters,yt-cluster-tests/topology/*.sh,in.flight DML,absent,"no topology script names it, because nothing orders it and so there is nothing to assert"
-C1,"The cluster does not read sge's diff file",design,the reserved chapters,yt-cluster-tests/topology/*.sh,diff_before|dbm_rollout|Rollout::parse,absent,the test suite names neither diff option nor the library entry point
+A10b,Ordering a migration against in-flight DML: no assertion anywhere,not built,the reserved chapters,yt-cluster-lite/tests/topology/*.sh,in.flight DML,absent,"no topology script names it, because nothing orders it and so there is nothing to assert"
+C1,"The cluster does not read sge's diff file",design,the reserved chapters,yt-cluster-lite/tests/topology/*.sh,diff_before|dbm_rollout|Rollout::parse,absent,the test suite names neither diff option nor the library entry point
 C1b,The cluster does not call sge's library entry point,design,the reserved chapters,yt-cluster/ytserv/src/state/*.rs,dbm_rollout|diff_before,absent,the worker's own source names neither
 C1c,The cluster's documents do not mention the diff,design,the reserved chapters,yt-cluster/*.md,diff_before|dbm_rollout,absent,"not in sge_worker.md, rdbm.md or any other document of the cluster"
 C2,sge's version file opens at 2.6.0,shipped and unpublished,here,sge/version.md,^2\.6\.0 ,present,the tool's half of the compatibility verdict is built at this version

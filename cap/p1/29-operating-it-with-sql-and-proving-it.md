@@ -308,7 +308,7 @@ that introduces evidence is not a conclusion.
   whose tests are specified rather than run.
 - `yt-cluster/.../ytserv/README.md` - the six reasons configuration is a table,
   including that the node returns runtime parameters in the table's own format.
-- `yt-cluster-tests/README.md` - the whole estate suite by suite with its node
+- `yt-cluster-lite/tests/README.md` - the whole estate suite by suite with its node
   counts, the nightly's sequence and its no-change rule, the known-gap policy, the
   security gate, the coverage method and its stated delay, the platform scope, and
   the suites that run by hand.

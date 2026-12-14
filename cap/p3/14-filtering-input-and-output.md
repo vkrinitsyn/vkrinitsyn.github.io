@@ -617,7 +617,7 @@ Public, quotable with attribution:
   plain forms.
 - `ytproxy/Cargo.toml`: the parser and its version.
 - `schema_guard`'s table code (MIT): the encrypted column's CHECK.
-- the public LABAC environment in `yt-cluster-tests` (PolyForm
+- the public LABAC environment in `yt-cluster-lite/tests` (PolyForm
   Noncommercial), its README: both modes give the same rows.
 
 Release notes: `ytproxy/release-notes/0.3.0.md` (not published) and
