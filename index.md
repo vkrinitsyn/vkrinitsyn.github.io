@@ -8,12 +8,18 @@ title: "Articles"
 **CAP: Consistency, Availability and Partition tolerance as per-table configuration - and what it costs.**
 The theorem stands; what the book disputes is the habit of resolving the trade-off once, for a whole cluster, at design time, 
 and then living inside that decision for the life of the system. 
-Part 1 of five is written - 30 chapters.
+All five parts are written - 101 chapters.
+
+Earlier articles here now live in the book:
+- **Schema Guard** - schema migration for PostgreSQL: [Part 2. SGE: schema in a cluster](/cap/2/)
+- **RPPD** - Rust-Python-Postgres-Discovery, Python server functions next to the data: [4.02](/cap/4/02-server-functions-python-next-to-the-data/) - [4.05](/cap/4/05-cadence-circuit-breaker-traffic-shaper/)
+- **ETCD** - etcd API v3 key-value store, queue with order and delivery guarantee: [4.06](/cap/4/06-etcd-api-v3-as-the-clusters-key-value-store/) - [4.08](/cap/4/08-key-to-queue-to-python-with-no-sql-on-the-way/)
+- **Concurrent document modification** - commuting patches: [4.16](/cap/4/16-commuting-patches-the-row-change-that-blocks-nobody/) - [4.17](/cap/4/17-documents-mongodb-api-jsonb-and-commuting-patches/) ([first on Medium](https://medium.com/@v.krinitsyn/concurrent-document-modification-ea1b6e628e2d))
 
 # [Articles](https://vkrinitsyn.github.io)
 
 ## YT Cluster
-[link](/yt#yt-cluster)
+[link](/yt/#yt-cluster)
 **Every node accepts writes. On the Postgres you already run.**
 Vanilla PostgreSQL plus an extension and a server process - no forked engine, no proxy in front, no managed-cloud lock-in - [dbinvent.com](https://dbinvent.com/)
 
@@ -32,7 +38,7 @@ none critical from the first run on - [the findings](https://claude.ai/artifact/
 - **MPP analytics** - Apache DataFusion planned against the declared topology, ClickHouse for columnar workloads; neither needs a copy of the data
 - **Asking in plain language** - `yt_llm('...')` on a local model returns PostgreSQL SQL, ClickHouse SQL or a DataFusion script, chosen by where the data lives; the model sees the catalog, never a row ([how it works](/yt/llm.md))
 - **A node is one container** - [`dbinvent/yt`](https://hub.docker.com/r/dbinvent/yt): PostgreSQL 18 with the extension and ytserv, set up from its environment; three writable nodes with Docker Compose in [Running in Docker](https://www.dbinvent.com/cluster/guide/docker)
-- **One package, not a suite** - server functions ([RPPD](/rppd#rppd---rust-python-postgres-discovery)), etcd key-value, streaming and queue ([etcd](/etcd#etcd)) ship with the cluster, and it applies schema migrations with [Schema Guard](/sg1#schema-guard)'s library - the `sge` tool itself is an open-source package of its own
+- **One package, not a suite** - server functions ([RPPD](/rppd#rppd---rust-python-postgres-discovery)), etcd key-value, streaming and queue ([etcd](/etcd#etcd)) ship with the cluster, and it applies schema migrations with [Schema Guard](/cap/2/)'s library - the `sge` tool itself is an open-source package of its own
 
 From 30 years of personal IT experience into **[30 pillars of the solution](/yt/pillars.md)** - what it solves, one line each.
 
@@ -40,63 +46,23 @@ Measured, not asserted: **1.7x the throughput (171%)** of PostgreSQL synchronous
 [What replication actually costs](https://dbinvent.github.io/yt-cluster-performance.html) &middot; [Where Rows Live](https://dbinvent.github.io/where-rows-live.html) &middot; [CAP](/cap.md) &middot; [Asking in plain language](/yt/llm.md) &middot; [All about YT Cluster](/yt/)
 
 
-## Schema Guard
-[link](/sg1#schema-guard) &middot; [dbinvent.com/sge](https://www.dbinvent.com/sge/)
-Open-source schema migration for PostgreSQL - MIT licensed and free for any use, commercial included: [DBinvent/sge](https://github.com/DBinvent/sge).
-- **A Flyway replacement with no JVM** - its files run as they are: `V1_2__init.sql` versioned scripts and `R__view.sql` repeatables
-- **Declarative and imperative, mixed** - a whole schema in one YAML file, turned into SQL for you, alongside plain SQL scripts
-- **History in the target database** - every environment knows which versions it applied and with which checksum, a `select` away (`sge_history`)
-- **One binary, `sge`** - `apt install schema-guard` (the same repository as YT Cluster), the image [`dbinvent/sge`](https://hub.docker.com/r/dbinvent/sge) (`sge` and `psql`, about 12 MB), a static binary for any Linux, or `cargo install schema_guard`
-- **A Rust library too** - [`schema_guard`](https://crates.io/crates/schema_guard) runs migrations from your own code; it is built on [`schema_guard_tokio`](https://crates.io/crates/schema_guard_tokio) ([source](https://github.com/vkrinitsyn/schema_guard)), the declarative YAML schema library, which embeds a schema in Rust code and needs no history table
-- **Cluster-ready** - YT Cluster applies schema with its library, each migration ordered against ordinary writes on every node
-
-## RPPD Rust-Python-Postgres-Discovery
-Now with etcd queueing:
-
-![kdpw](arch.jpg)
-
-[link](/rppd#rppd---rust-python-postgres-discovery) 
-Rust-Python-Postgres-Discovery.
-Serverless platform for run Python code with Postgres:
-- Postgres extension with a trigger to notify backend service about a insert or update or delete event
-- Rust based opensource project with languages support (i18n)
-
-
-## Concurrent document modification
-[link](https://medium.com/@v.krinitsyn/concurrent-document-modification-ea1b6e628e2d)
-When two or more users intend to modify the same JSON document in same row, they will face a delay or data corruption, but actually it’s possible to perform with a patching model.
-
-
-
-## ETCD 
-[link](/etcd#etcd)
-Etcd server PoC for messaging queue   
-- etcd API v3 compatible client using protobuf
-- Lightweight [queue](https://github.com/vkrinitsyn/etcd/blob/main/queue.md) with order and delivery guarantee
-- Rust based opensource project
- 
-##  Decentralized Skills Exchange and Mutual Credit Network
-[link](/qw/abstract.md#decentralized-skills-exchange-and-mutual-credit-network)
-A search-aware framework for discovering and appreciating developers across open source,
-startup, and IT projects - without requiring money to change hands.
-Participants find each other through verified skill reputation, commit to work via
-signed contracts, and compensate contributions with personal credit tokens denominated
-in time.
+## Decentralized Skills Exchange and Mutual Credit Network
+[abstract](/qw/abstract.md#decentralized-skills-exchange-and-mutual-credit-network) &middot; [design](/qw/qw-design-faq.md) &middot; [knownby.work](https://knownby.work/)
+**Skills confirmed by the people you worked with - found through friends of friends.**
+A search-aware framework for discovering and appreciating developers across open source, startup and IT projects - without requiring money to change hands:
+- **Verified skill reputation** - participants find each other through it
+- **Signed contracts** - commitment to work, on record
+- **Personal credit tokens** - contributions are compensated with them, denominated in time
 
 ## Tools
 
-### Marg - MetaArgs for console rust apps
-[link](https://github.com/vkrinitsyn/marg) 
-Fewer application configuration to connection to database and store everything else in DB.
-- Available as cargo dependency in Rust:
-  ``` marg = "0.4.0" ```
+### Marg - MetaArgs for console Rust apps
+[link](https://github.com/vkrinitsyn/marg) &middot; Rust: `marg = "0.4.0"`
+Less application configuration: the connection to the database, and everything else stored in the database.
 
-### Shims
-[link](https://github.com/vkrinitsyn/shim/) - Calculate sliding average
-Percentile and bucket size configuration support for histogram calculation.
-- Available as cargo dependency in Rust:
-  ``` shims = "0.1.0" ```
-
+### Shims - sliding average
+[link](https://github.com/vkrinitsyn/shim/) &middot; Rust: `shims = "0.1.0"`
+Percentile and bucket size configuration for histogram calculation.
 
 ---
 Other links [DBinvent](https://DBinvent.github.io)
