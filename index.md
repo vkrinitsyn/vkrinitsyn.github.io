@@ -15,6 +15,7 @@ Earlier articles here now live in the book:
 - **RPPD** - Rust-Python-Postgres-Discovery, Python server functions next to the data: [4.02](/cap/4/02-server-functions-python-next-to-the-data/) - [4.05](/cap/4/05-cadence-circuit-breaker-traffic-shaper/)
 - **ETCD** - etcd API v3 key-value store, queue with order and delivery guarantee: [4.06](/cap/4/06-etcd-api-v3-as-the-clusters-key-value-store/) - [4.08](/cap/4/08-key-to-queue-to-python-with-no-sql-on-the-way/)
 - **Concurrent document modification** - commuting patches: [4.16](/cap/4/16-commuting-patches-the-row-change-that-blocks-nobody/) - [4.17](/cap/4/17-documents-mongodb-api-jsonb-and-commuting-patches/) ([first on Medium](https://medium.com/@v.krinitsyn/concurrent-document-modification-ea1b6e628e2d))
+- **NoSQL document DB and SQL - Postgres DB** - a document is a column in a PostgreSQL table: `jsonb`, or DocumentDB's BSON reached by a MongoDB driver through its gateway: [4.17](/cap/4/17-documents-mongodb-api-jsonb-and-commuting-patches/) - [4.18](/cap/4/18-data-placement-postgresql-clickhouse-mongo-s3/)
 
 # [Articles](https://vkrinitsyn.github.io)
 
