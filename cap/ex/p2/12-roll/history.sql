@@ -1,4 +1,4 @@
--- Reading a roll from SQL. Every statement here is from sge_worker.md section
+-- Reading a roll from SQL. Every statement here is from an internal note section
 -- 7, and each is run on ONE node: a node's sge_history holds that node's part
 -- only, and a node reads just the rows naming itself.
 

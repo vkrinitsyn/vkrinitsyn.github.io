@@ -25,8 +25,8 @@ chapter needs.
    Sources: `etcd/agent.md` §In YT Cluster ("One port"), §Supported API
    (Maintenance), `etcd/agent.md` §Embedding it (`serve`, `add_all_services`);
    `yt-cluster-lite/tests/topology/93_etcd.sh` (header "it has to be a gRPC
-   client", check 1, §6 on the default); `yt-cluster/combined-config.md` (the
-   node-level `serve_etcd` row); `yt-cluster/tpl2.md` §7 for the logged defect
+   client", check 1, §6 on the default); an internal note (the
+   node-level `serve_etcd` row); an internal note for the logged defect
    where `serve_etcd=false` still ran the etcd peer retry.
 
 2. **The interface is not ours to change: etcd's protos, byte for byte,
@@ -148,7 +148,7 @@ chapter needs.
     embedder's `CoordStore` or `set_sys_keep` is what makes any of it survive
     a full stop. Sources: `etcd/agent.md` §Leader, leases and locks, §System
     records and sequences, §Embedding it, `etcd/release-notes/0.25.0.md`,
-    `yt-cluster/arch1_22.md` §1 with its `[done]` markers (records kept in
+    an internal note with its `[done]` markers (records kept in
     each node's `yt_config`, module `Q`; leases and lock holders end with
     PostgreSQL), `etcd/tests/lease_lock.rs`, `etcd/tests/sys.rs`.
 
@@ -165,7 +165,7 @@ chapter needs.
     Sources: `etcd/agent.md` §System records and sequences ("Sequences, by a
     queue pair", "Any etcd client", "The sequences' own queues are no
     client's"), `etcd/README.md` §Supported APIs (Sequences),
-    `etcd/release-notes/0.25.0.md`, `yt-cluster/arch1_22.md` ("Sequences for
+    `etcd/release-notes/0.25.0.md`, an internal note ("Sequences for
     etcd clients: the queue request/reply pair, not a gRPC service of etcds'
     own", and the SQL face `yt_nextval`/`yt_create_sequence`).
 
@@ -249,7 +249,7 @@ chapter needs.
   field-by-field table itself from agent.md §Supported API plus
   tests/services.rs.
 - `serve_etcd`'s default (false) is asserted only in a test's comment in
-  93_etcd.sh; combined-config.md lists the row without a default, so the fact
+  93_etcd.sh; an internal note lists the row without a default, so the fact
   is carried by a comment rather than by product documentation.
 - Nothing describes what an operator does after a full-cluster restart leaves
   the store empty - who rewrites the discovery and configuration keys, and in
@@ -266,7 +266,7 @@ chapter needs.
   Leader/leases/locks, System records and sequences, Auth, Language, Known
   gaps; `etcd/README.md`; `etcd/release-notes/*`;
   `etcd/.github/proto-compare.sh`; `yt-cluster-lite/tests/topology/93_etcd.sh`;
-  `yt-cluster/arch1_22.md`.
+  an internal note.
 - Pillar 12's "any language with an etcd client is already a client" is
   asserted, not demonstrated. One Rust client is tested from outside; the
   chapter can say the protos are etcd's byte for byte and that one stranger's
@@ -301,9 +301,9 @@ Changing the crate), `etcd/problems.md`, `etcd/version.md`,
 `.github/workflows/proto.yml`, the test inventory `etcd/tests/` with the
 headers of `services.rs` and `namespace.rs`, `etcd/tests/README.md`, and
 `yt-cluster-lite/tests/topology/93_etcd.sh` (9,843 b, read whole). Also
-`yt-cluster/arch1_22.md` §1 (cluster lock and sequence, `[done]` markers),
-`yt-cluster/combined-config.md` (the node-level `serve_etcd` row),
-`yt-cluster/tpl2.md` §7 (the `serve_etcd=false` peer-retry defect),
+an internal note (cluster lock and sequence, `[done]` markers),
+an internal note (the node-level `serve_etcd` row),
+an internal note (the `serve_etcd=false` peer-retry defect),
 `vkrinitsyn.github.io/yt/pillars.md` (11, 12, 14, 30). House style absorbed
 from `cap/p4/01-the-glue-moved-into-the-database.md` (written) and
 `cap/p1/16-consistency-as-configuration.md` (29,938 b, 13 H2 sections);
@@ -318,7 +318,7 @@ chapter will carry: the proto gate and the KV/Watch/Lease/Lock/Maintenance
 surface are **shipped** and **tested** (crate tests plus 93_etcd.sh); leases,
 locks, sequences, auth, approvals and alarms shipped in etcds 0.25.0
 (2026-11-22); leases/locks/sequences are **adopted** by ytserv per
-arch1_22.md; `auth` and `approvals` are **not adopted**; `Election`, `Cluster`
+an internal note; `auth` and `approvals` are **not adopted**; `Election`, `Cluster`
 beyond `member_add`, and storage are **won't do**; every latency or capacity
 statement would be **not measured** and is therefore absent from the skeleton.
 One caution for the writer: agent.md's own header says its statements were

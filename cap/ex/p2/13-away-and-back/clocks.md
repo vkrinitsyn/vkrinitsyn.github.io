@@ -1,8 +1,8 @@
 # The six clocks of a roll, and where each one is
 
 No document collects them. The collection is **derived**: each interval is
-stated in `yt-cluster/sge_worker.md` where it matters, and the worker's own
-constants in `ytserv/src/state/sge_worker.rs` carry the same six values. The
+stated in an internal note where it matters, and the worker's own
+constants in internal code carry the same six values. The
 constant names and their doc comments are the authority for this table; the
 right-hand column is what to watch when one of them is the reason nothing seems
 to be happening.
@@ -26,8 +26,7 @@ the roll, which is why the chapter's six do not include them. They are
 ## The one that is not a clock
 
 **A roll has no deadline.** A migration can take hours, so a script that never
-ends keeps the roll `rolling` indefinitely. **Shipped**, `sge_worker.md`
-section 7, which also gives the only way to end one, on the node running it:
+ends keeps the roll `rolling` indefinitely. **Shipped**, an internal note also gives the only way to end one, on the node running it:
 
 ```sql
 select pg_terminate_backend(pid)

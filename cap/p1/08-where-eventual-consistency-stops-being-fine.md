@@ -401,10 +401,6 @@ cluster and say so. `ex/README.md` defines the classes.
   chapter.
 - `yt-cluster-lite/tests/BENCH.md` - the measurement discipline, including reporting
   a normalised figure beside raw throughput, and the rig's capacity index.
-- `combined-config.md` - the per-table configuration surface and read-time
-  resolution against a sparse store. Cited as a **design** document for the
-  combined cross-database layout; the per-table consistency fields themselves
-  are shipped.
 - `cap.md` §3.3 - the project's own framing of per-table synchronisation rules
   as a data-classification problem. Cited for the framing; its illustrative SQL
   is not the shipped configuration surface.

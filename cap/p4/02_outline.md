@@ -53,7 +53,7 @@ chapter needs.
    from rppd/README.md §variables - kwargs, plus VALUE and TRACE which that
    list omits and which rppd/rppd/src/py.rs:252-295 shows bound beside them
    (VALUE from the event's value, TRACE only when the committing transaction
-   carried a traceparent - yt-cluster/resilience.md §Pipeline trace, built in
+   carried a traceparent - an internal note trace, built in
    part 2026-10-13); CH, DF and SECRET are named here and handed to chapter
    03, and print reaches rppd_function_log.output only with fn_logging on
    (py.rs stdout capture).
@@ -80,7 +80,7 @@ chapter needs.
    s by set_master() without a restart (yt-cluster-lite/tests/pipeline/README.md
    trap 1, rppd/examples/README.md), a non-master hands the event to the
    master, and since 2026-10-16 every database with rppd tables runs its own
-   instance with its own pool and master (yt-cluster/combined-config.md, D11;
+   instance with its own pool and master (an internal note, D11;
    serve_rppd is node scope, rppd_schema cluster scope, yt_info('U') shows
    each).
 
@@ -167,7 +167,7 @@ chapter needs.
     not in rppd (yt-cluster-lite/tests/pipeline/README.md §Still open); a reading
     of the code says on_commit_* may not fire at all when the commit party is
     every holder, since the event is sent from apply_all which returns early
-    with no holder left to apply (yt-cluster/llm/llm2.md, finding 2, code
+    with no holder left to apply (an internal note, finding 2, code
     reading not a run); a function dispatched to a forever spare was lost
     because a spare writes nothing, which is why the roster excludes it
     (ytserv P18, 2026-10-29, 92_rppd.sh); mastership by row leaves a handover
@@ -263,15 +263,15 @@ dispatch-path correction) and yt-cluster-lite/tests/pipeline/README.md,
 (pillars 10-13), cap/p4/00-part.md,
 cap/p4/01-the-glue-moved-into-the-database.md, cap/p1/16 (English headings and
 opening) and cap/ru/p1/16 (RU heading register, including the fixed «Где довод
-не работает» and «Что дальше»). Three notes. (1) yt-cluster/rppd/ is a second
+не работает» and «Что дальше»). Three notes. (1) internal code is a second
 checkout of the rppd repository; everything above is cited from rppd/ per the
 plan's source table. (2) Internal sources under R4 -
-yt-cluster/combined-config.md (D11, one rppd per database, serve_rppd and
-rppd_schema scopes, yt_info('U')), yt-cluster/resilience.md (the
+an internal note (D11, one rppd per database, serve_rppd and
+rppd_schema scopes, yt_info('U')), an internal note (the
 on_commit_python trace route, built in part 2026-10-13) and
-yt-cluster/llm/llm2.md (the apply_all early-return finding) - are used for
+an internal note (the apply_all early-return finding) - are used for
 shipped behaviour and for one named gap only; no decision log, owner name or
-TODO list from them is reproduced, and the llm2.md item is a code reading and
+TODO list from them is reproduced, and the an internal note item is a code reading and
 would be tagged as one. (3) One tension to resolve with the author rather than
 paper over: pipeline/README.md says in its results table that on_commit_python
 \"fires for every row\" (30/0, 26/0, 20/0 across runs) and then, in §Still

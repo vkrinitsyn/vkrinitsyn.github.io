@@ -438,21 +438,6 @@ asking.*
 
 ## Sources
 
-- `yt-cluster/topology-todo.md` §1 and §2.0 - the shipped zone, tier and
-  placement enforcement points; the commit-threshold-versus-scope defect with
-  its arithmetic; the single node-set definition and the shared threshold
-  function; the pinned transaction set, the minimum across tables, the capped
-  absolute mode and the no-peer subtlety.
-- `yt-cluster/topology-todo.md` §2.6e - the partition layout surface, its four
-  decisions, its refusals and its cost.
-- `yt-cluster/topology.md` - the three default-off switches, the design rule
-  that the unconfigured path is the same code, the invariants the later
-  chapters spend, and the thousand-node mesh arithmetic.
-- `yt-cluster/shard.md` - the three distinct meanings of "shard" in the
-  codebase, the placement strategies and the redundancy model as designed.
-- `yt-cluster/az.md` §Commit-mode guardrail - the node set as the party's
-  denominator, read against the code, and what `half` and `all` mean on a
-  placed table.
 - `yt-cluster-lite/tests/topology/README.md` - the live checks behind the layout
   surface and the placement rules.
 

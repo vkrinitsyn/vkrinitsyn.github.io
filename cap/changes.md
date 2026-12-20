@@ -22,6 +22,21 @@ contents as coming.
 |---|---|---|
 | en | 1, 2, 3, 4, 5 | |
 
+## 2026-12-20
+
+- en: Part 1, 24 chapters
+- en: Part 2, 16 chapters
+- en: Part 3, 16 chapters
+- en: Part 4, 6 chapters
+- ru: Part 1, 24 chapters
+- ru: Part 2, 16 chapters
+- ru: Part 3, 16 chapters
+- ru 4.02 Серверные функции: Python рядом с данными
+- ru 4.05 Каденция, предохранитель, формирователь трафика
+- ru 4.08 Ключ, очередь, Python - и ни одного SQL по дороге
+- ru 4.17 Документы: API MongoDB, `jsonb` и коммутирующие патчи
+- ru 4.19 Обнаружение сервисов: DNS
+
 ## 2026-12-14
 
 - en: Part 1, 25 chapters

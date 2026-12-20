@@ -105,4 +105,4 @@ The test names and the run are the nightly's `deps` log of the run
 `20261204-050027`; what each test checks is read from the proxy's source,
 which is internal and is not reproduced. The SCRAM vector: RFC 7677
 section 3. The verifier and user-list forms the proxy reads are described in
-`ytproxy/README.md` (MIT), sections Usage and PgBouncer configuration.
+an internal note (MIT), sections Usage and PgBouncer configuration.

@@ -1,7 +1,7 @@
 -- 15-version-check, step 1 of 4: read every node's version and revision,
 -- BEFORE the roll.
 --
--- Two instruments, and both are the cluster's own (yt-cluster/sge_worker.md
+-- Two instruments, and both are the cluster's own (an internal note
 -- section 7):
 --
 --   A. a check row, which polls every node and answers same or different.

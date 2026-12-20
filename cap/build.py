@@ -485,6 +485,26 @@ def build_book(lang, chain):
 
 # ---------------------------------------------------------------- checks
 
+# A path into a repository that is not public, or a link to one: the book and this repository are
+# public, so --check refuses either anywhere under cap/. Repository-prefixed only (`ytserv/src/...`),
+# as a bare file name names no repository. More names: BOOK_PRIVATE_REPOS, space-separated.
+PRIVATE_REPOS = ["yt-cluster", "ytserv", "ytctl", "ytproxy", "ytcluster_ui"]
+PRIVATE_SCAN = (".md", ".py", ".sh", ".sql", ".yml", ".yaml", ".txt")
+
+
+def private_re(extra=None):
+    names = PRIVATE_REPOS + (extra if extra is not None else os.environ.get("BOOK_PRIVATE_REPOS", "").split())
+    alt = "|".join(re.escape(n) for n in names)
+    return re.compile(r"(?<![A-Za-z0-9_.@/-])(?:%s)/[^\s`'\"),;\]]*"
+                      r"|github\.com/[A-Za-z0-9_.-]+/(?:%s)(?![A-Za-z0-9_.-])" % (alt, alt), re.I)
+
+
+def private_paths(text, rx=None):
+    """(line number, the path) of each private repository's path or link in text"""
+    rx = rx or private_re()
+    return [(n, m.group(0)) for n, line in enumerate(text.split("\n"), 1) for m in rx.finditer(line)]
+
+
 class Checker(object):
     def __init__(self):
         self.problems = 0
@@ -532,6 +552,21 @@ class Checker(object):
                     if not os.path.exists(os.path.join(here, "README.md")):
                         self.note("%s: no README.md - step 3 requires one, "
                                   "saying how it was run and on what" % rel)
+
+    def private(self):
+        """No file under cap/ names a private repository's path or links to one"""
+        rx = private_re()
+        for d, dirs, files in os.walk(ROOT):
+            dirs[:] = sorted(x for x in dirs if not x.startswith((".", "__")))
+            for f in sorted(files):
+                if not f.endswith(PRIVATE_SCAN):
+                    continue
+                path = os.path.join(d, f)
+                rel = os.path.relpath(path, ROOT).replace("\\", "/")
+                if rel in ("build.py", "test_build.py"):
+                    continue  # the rule's own names
+                for n, hit in private_paths(read(path), rx):
+                    self.note("%s:%d: a private repository's path - %s" % (rel, n, hit))
 
     def chapter(self, c, lang):
         rel = os.path.relpath(c.path, ROOT).replace("\\", "/")
@@ -687,6 +722,7 @@ def main(argv):
     if check:
         print("")
         ck.orphans()
+        ck.private()
         if ck.ex_pending:
             print("%d example reference(s) pending (step 3)" % ck.ex_pending)
         if ck.ex_untested:

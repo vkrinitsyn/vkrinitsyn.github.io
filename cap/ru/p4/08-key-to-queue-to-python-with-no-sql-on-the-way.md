@@ -425,15 +425,6 @@ Python (глава 11). **Заявлено**, как зафиксировано;
   `route::tests::the_cost_model_holds` и тесты очереди, перечисленные в главе 7,
   запуск CI 47381468400 от 2026-12-04 (`gh run view 47381468400 -R
   vkrinitsyn/etcd --log`, `cargo test --all-features`).
-- `rppd` 0.2.23, коммит `6f4e781`: `rppd/README.md` (пример теста etcd,
-  Формировщик трафика, Трассировка, Сквозные тесты); `test_fn_etcd.py`;
-  `rppd/src/rd_etcd.rs` (`watch_merge`, `consume`, `aks`); `rppd/src/rd_rpc.rs`
-  (`message`); `rppd/src/rd_config.rs` (`prepare`, исполнитель, `queueing`);
-  `rppd/src/cadence.rs` (`cadence_seen`, `PERSIST_SEEN_SEC`);
-  `rppd/src/rd_breaker.rs` (`breaker_done`, `ack`); `rppd/src/rd_monitor.rs`
-  (`pick_node`); `rppd/src/py.rs` (глобальные переменные вызова, клиент `etcd3`);
-  `rppd/src/arg_config.rs` (`consume`, `db_tag`, `qkey`); `rppd/src/metrics.rs`;
-  `rppd-common/protos/rppc.proto` (`DbAction`).
 - `yt-cluster-lite/tests`: `cluster-test3.md` (Базовые показатели, Результаты, Куда
   уходит время), 2026-09-14; `cluster-test1.md` (Является ли сеть отходов,
   protobuf или асинхронность Rust?), 2026-09-13; `pipeline/README.md` (цепочка,

@@ -15,30 +15,29 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 ## The sections
 
 1. **What a failing pipeline cost before any of this**
-   The defect-first opening, and it is a quoted one: `resilience.md` §Today in
+   The defect-first opening, and it is a quoted one: an internal note in
    rppd states that `aks()` deletes the etcd message after `invoke` whatever
    the result, "so a failing pp loses every message it is handed"; there is no
    retry, and the next event of that pp runs as if nothing happened; per-pp
    limits are "none: no rate, no parallel cap beyond `queue`, no backlog
    bound. A slow pp can hold every context of the node". Capacity was one
    global bound, `max_db_connections` Python contexts per node. Settles what
-   the three mechanisms exist to undo, from `resilience.md` §Today in rppd and
+   the three mechanisms exist to undo, from an internal note in rppd and
    `rppd/README.md` §Overall architecture.
 
 2. **Cadence watches the producer, the breaker the consumer, the shaper the
    node**
    The division, stated once so the rest of the chapter can use it:
-   `resilience.md` §Scope - "Cadence (rppd 0.2.8) notices a pp whose producer
+   an internal note - "Cadence (rppd 0.2.8) notices a pp whose producer
    has gone quiet; the breaker notices a pp whose consumer keeps failing" -
    plus the shaper as how many calls of a function run at once on a node. All
-   three live in rppd only; `resilience.md` §Scope (D1) is explicit that
+   three live in rppd only; an internal note (D1) is explicit that
    "ytserv and etcds get neither", which is why the ClickHouse sink's own
    missing timeout (F4) had to be fixed separately. Status from
    `rppd/release-notes/0.2.16.md`: all three listed as new, 2026-10-19.
 
 3. **No event is dropped, and one pipeline never stalls another**
-   The invariants the three mechanisms are built to keep, from `resilience.md`
-   §The rules: a trigger fires after its commit and cannot be refused, so
+   The invariants the three mechanisms are built to keep, from an internal note rules: a trigger fires after its commit and cannot be refused, so
    shaping and breaking only delay an event; a pp that is open, at its limit
    or out of tokens is skipped and the next pp runs; state lives in the
    database, in each node's own row, readable with SQL and picked up after a
@@ -70,18 +69,18 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    open - state in the row is what lets a new master continue.
 
 6. **The breaker holds events, it does not drop them**
-   The state machine from `resilience.md` §Circuit breaker and the columns
+   The state machine from an internal note breaker and the columns
    from `rppd/README.md` §Circuit breaker: `breaker_fails` failures in a row
    (a Python exception, or `took_ms > breaker_slow_ms` when set) open it;
    `breaker_open_sec` then one probe, doubling per re-open to
    `breaker_open_max_sec` (30 / 900 by default); a probe that succeeds closes
    it and drains the held events. What holding means concretely: the etcd
    message stays unacknowledged, a trigger event keeps its log row with
-   `took_ms` null - and `resilience.md` concedes that needs `fn_logging`,
+   `took_ms` null - and an internal note concedes that needs `fn_logging`,
    without which a held trigger event lives in memory only, as before.
 
 7. **Retry, dead letter, and the idempotence the function author owes**
-   From `rppd/README.md` §Circuit breaker and `resilience.md` D3: with
+   From `rppd/README.md` §Circuit breaker and an internal note D3: with
    `max_attempts` a failed event goes back to the head of its line and is
    retried when the breaker lets events through; after the last attempt it
    goes to `dlq` and only then is its message acknowledged. The README states
@@ -93,7 +92,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    its last error, with the good messages around it flowing.
 
 8. **One breaker per node, because that is where the failures are seen**
-   `resilience.md` §Circuit breaker (D2): evaluated on the node that runs the
+   an internal note breaker (D2): evaluated on the node that runs the
    pp, because that node sees the failures without a round trip "and it keeps
    working when the master is unreachable, which is exactly when failures
    cluster". Each node's state is its own row of `rppd_function_state`,
@@ -105,7 +104,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 9. **The shaper steers by the function's own latency, and the hard caps sit on
    top**
-   `resilience.md` §Traffic shaper gives the law and the reasoning: an
+   an internal note shaper gives the law and the reasoning: an
    adaptive concurrency limit `L` per pp per node, halved on a failure, cut
    10% by a call past target, raised by `1/L` by a call inside it with `L` in
    flight, each decrease at most once per round, where a round is `ceil(L)`
@@ -120,7 +119,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 10. **Where a held call waits, and in what order**
     The place the built thing differs from the design, which R2 requires
-    stating. `resilience.md` §Phases sketched a readiness predicate inside
+    stating. an internal note sketched a readiness predicate inside
     `pick_one`; phase 2's build note records the change: a call that may not
     start waits in its function's own shaper, in order, like the breaker's
     held events, "so a function's own events never overtake each other and the
@@ -134,7 +133,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 11. **Transitions are messages; the state is a row**
     The common surface, from `rppd/README.md` §§Cadence, Circuit breaker,
-    Traffic shaper and `resilience.md` D6: all five kinds - cadence
+    Traffic shaper and an internal note D6: all five kinds - cadence
     `watch`/`deadline`/`ok`, breaker `open`/`closed`, `dead`,
     `throttled`/`recovered`, `backlog` - are JSON on etcd producer keys
     `<q>/producer/<pp id>-<epoch ms>`, sent on transitions only and never per
@@ -146,7 +145,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     ch. 01 claimed for the whole stack.
 
 12. **What the breaker work uncovered in the queue**
-    `resilience.md`'s phase 1 build note records three queue defects fixed on
+    an internal note's phase 1 build note records three queue defects fixed on
     the way, each of which had been losing or serialising work before any
     breaker existed: a `queue` line kept the in-progress mark of a finished
     event and so ran one event only; a busy line made `pick_one` skip every
@@ -175,7 +174,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 14. **Where the argument fails**
     Real concessions, each traceable. The default is still the old behaviour -
-    `resilience.md` §The rules says off unless configured, so the message loss
+    an internal note rules says off unless configured, so the message loss
     of the first section is what an unconfigured function still gets, and the
     two statements of the ack rule (ack only on success or dead letter,
     against a function at 0 behaving exactly as before) are not reconciled by
@@ -198,7 +197,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     idempotence requirement is the function author's and not the runtime's;
     the `notify_q` messages are chapter 09's
     notification-against-stored-message distinction in a concrete case; and
-    the ClickHouse sink whose missing timeout `resilience.md` F4 fixed outside
+    the ClickHouse sink whose missing timeout an internal note F4 fixed outside
     the breaker's scope belongs to chapter 11. Closes the runtime block
     (02-05) that ch. 01's "What follows" opened.
 
@@ -216,14 +215,14 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   as a failure, and a call that hangs rather than raising is not covered by
   any mechanism in the chapter. rppd/README.md's 60 s note is explicitly about
   test(level) runs, not calls, and says such a run is logged and not stopped.
-- No guidance on choosing values. Nothing in resilience.md or rppd/README.md
+- No guidance on choosing values. Nothing in an internal note or rppd/README.md
   says what breaker_fails, breaker_open_sec, max_parallel or max_backlog
   should be for a given downstream, so the chapter can define every column and
   recommend none. Part 1 ch. 17 ("Choosing a level per table") has no
   counterpart here, and a reader wanting one will not get it from these
   sources.
 - Whether an unconfigured function still acknowledges a queue message whatever
-  the result is not settled. resilience.md §The rules states a message is
+  the result is not settled. an internal note rules states a message is
   acknowledged only once its function succeeded or was dead-lettered; §The
   rules also states that a pp with the columns at 0 or null behaves exactly as
   before, and before meant aks() deleting the message after invoke regardless.
@@ -242,9 +241,9 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 - No worked escalation. Both sources deliberately stop at the queue - "a wait,
   an email, a self-healing API call, an escalation" is up to whatever consumes
   it - so the chapter cannot show one end-to-end path from a deadline message
-  to a human. alerts.md, which might carry it, is ch. 09's source and is not
+  to a human. an internal note, which might carry it, is ch. 09's source and is not
   named for this chapter.
-- No cadence instrument confirmed. rppd.cadence.state is in resilience.md's
+- No cadence instrument confirmed. rppd.cadence.state is in an internal note's
   instrument table, absent from every "Built" list in its phase log, and named
   in no release note, so whether it exists is an open question rather than a
   stated status.
@@ -253,7 +252,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 - "The adaptive limits" as measured behaviour. The plan's thesis asks for the
   adaptive limits around a failing pipeline; the adaptation law is specified
-  in resilience.md and unit-tested (shaper.rs, 9 tests over scripted latency
+  in an internal note and unit-tested (shaper.rs, 9 tests over scripted latency
   series - converges down, climbs back, one outlier does not halve L), but
   92d_rppd_shaper.sh excludes it on purpose and no source measures it against
   a live downstream. The chapter can present it as a stated and unit-tested
@@ -262,14 +261,14 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   sets; neither named source gives a single suggested value, a sizing method,
   or a worked configuration for any downstream, so a "how to configure this"
   section would have to be invented and is not proposed.
-- Cadence's source list. The plan names only resilience.md and rppd/README.md
-  for a chapter whose title leads with cadence, and resilience.md covers
+- Cadence's source list. The plan names only an internal note and rppd/README.md
+  for a chapter whose title leads with cadence, and an internal note covers
   cadence only in passing (one paragraph in §Scope, one row in §Today). The
   specification lives in rppd/README.md §Cadence and in 92c_rppd_cadence.sh,
   which the plan does not name - the plan entry's source list is incomplete
   for its own title and should be corrected rather than quietly widened.
 - Publishable provenance for roughly half the chapter's status facts.
-  resilience.md is a yt-cluster internal document (R4), and the build dates,
+  an internal note is a yt-cluster internal document (R4), and the build dates,
   the D1-D10 decision table and the phase log are exactly what R4 forbids
   reproducing verbatim. The mechanisms and the shipped behaviour are usable;
   where a status claim rests only on that file and not on rppd's public
@@ -280,7 +279,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 Read in full: rppd/README.md (20,624 bytes - the real one, with §§Cadence,
 Circuit breaker, Traffic shaper, Tracing, Schema; the site copy was not used);
-yt-cluster/resilience.md (title "Circuit breaker, traffic shaper,
+an internal note (title "Circuit breaker, traffic shaper,
 OpenTelemetry - design", ~20 K, of which §§Scope, The rules, Today in rppd,
 Circuit breaker, Traffic shaper, Configuration, Phases 1-2, Tests and D1-D6
 are this chapter's half and the OpenTelemetry material is not);
@@ -296,11 +295,11 @@ yt-cluster-lite/tests/nightly/results.yaml (latest run 20261130-040041: topology
 and the chapter cites the suite); rppd/release-notes/0.2.16.md, TODO.md,
 version.md (0.2.21); vkrinitsyn.github.io/yt/pillars.md.  Four discrepancies
 the chapter has to resolve or declare rather than smooth over. (1) Version:
-resilience.md dates cadence to "rppd 0.2.8", but rppd's own public release
+an internal note dates cadence to "rppd 0.2.8", but rppd's own public release
 notes have no 0.2.8 - they run 0.2.7 then 0.2.16, which is labelled "The first
 version in the repository after 0.2.7" and lists cadence, the breaker and the
 shaper together as new on 2026-10-19. The publishable number is 0.2.16. (2)
-resilience.md's own status header says "phases 0-2 built, phase 3 in part
+an internal note's own status header says "phases 0-2 built, phase 3 in part
 (2026-10-13)", while its phase log carries further "Built 2026-10-16" entries,
 so the header is stale against the file it heads. (3) The code-change reset
 and the embedded reload conflict described in gaps. (4) The ack rule for an
@@ -315,7 +314,7 @@ terminology is already fixed by the existing stub at cap/ru/p4/05-...:
 каденция, предохранитель, формирователь трафика, конвейер for a pipeline
 process; the standard closers in the Russian tree are «Где довод не работает»
 (19 of 30 Part 1 chapters) and «Что дальше» (20), and both section titles
-above use them.  Note on scope kept out: resilience.md's OpenTelemetry half
+above use them.  Note on scope kept out: an internal note's OpenTelemetry half
 (D7-D10, the yt.tx root span, the instrument table, the F1-F4 ytserv findings)
 is the larger part of the file and belongs to Part 1 ch. 14 and 29 and to Part
 2 ch. 11, not here. Only the six instruments that make these three mechanisms

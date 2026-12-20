@@ -35,13 +35,13 @@ q() { psql -X -tAq -v ON_ERROR_STOP=1 -h "$1" -d "$DB" -c "$2" 2>&1; }
 
 # This node's own row for a version. A node reads only rows naming itself, so
 # the rows a physical copy brings from the node it was cloned from are not its
-# own (sge_worker.md section 5).
+# own (an internal note).
 #
 # `target` is the node's uuid. A node is named by its own uuid and the service
 # refuses any other name; the uuid is deterministic - uuid5 of the cluster's
 # namespace and the host, so none is ever written into a config file
 # (yt-cluster-lite/tests/topology/env.sh). It is also reported: the `self` row of
-# yt_info('E') is this node's uuid (ytserv state/stat.rs, the DetailInfo arm),
+# yt_info('E') is this node's uuid (ytserv internal code, the DetailInfo arm),
 # which is why these statements read it back rather than taking it as an
 # argument.
 msg_of() {
@@ -84,7 +84,7 @@ say ""
 
 # -- the scripts, on every node ----------------------------------------------
 # A folder or a zip on the origin alone is carried to the others over gRPC
-# (sge_worker.md section 3, and 38_sge_worker.sh W11 and W12). This script puts
+# (an internal note 38_sge_worker.sh W11 and W12). This script puts
 # the files on every node itself, which keeps it to psql and one copy command,
 # and leaves the carrying to the tests that assert it.
 say "-- the scripts into $SRC on every node"
@@ -204,7 +204,7 @@ say "   only move is a new forward version."
 say ""
 say "   Never mark a row yt:done that did not actually apply. The history is"
 say "   the only record of which nodes carry which schema, and a false entry"
-say "   is worse than the failure it hides (sge_worker.md section 9, item 1)."
+say "   is worse than the failure it hides (an internal note 1)."
 say ""
 
 say "-- afterwards"

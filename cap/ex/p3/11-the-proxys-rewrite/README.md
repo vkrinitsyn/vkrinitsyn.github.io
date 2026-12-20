@@ -102,5 +102,5 @@ when it finishes.
 
 The test names and the run are the nightly's `deps` log of the run
 `20261204-050027`; what each test checks is read from `ytproxy`'s
-`src/rewrite_test.rs` (MIT), and which modules its `labac` feature switches on
+internal code (MIT), and which modules its `labac` feature switches on
 from `src/lib.rs` and its manifest.

@@ -71,7 +71,7 @@ chapter needs.
    service's, not the committing client's, and the honest limit is the one the
    secret design states for its own file boundary: that OS user is the
    database superuser. Sources: `yt-cluster-lite/tests/topology/README.md`
-   (`25_cross_db.sh`), `yt-cluster/ytserv/skv-secrets.md` §"Who may read" (the
+   (`25_cross_db.sh`), an internal note §"Who may read" (the
    0600 boundary and its limit), `rppd/rppd/src/py.rs`.
 
 6. **`ETCD` is the whole key space, and only convention narrows it**
@@ -93,7 +93,7 @@ chapter needs.
    value either: `yt_info('X')` lists names, versions and writers. `SECRET` is
    the only path from a function to a value, by construction rather than by
    rule. Sources: `etcd/agent.md` §In YT Cluster ("The secret mirror"),
-   `yt-cluster/ytserv/skv-secrets.md` §"Who may read" (and why the `ETCD`
+   an internal note §"Who may read" (and why the `ETCD`
    client is not the path).
 
 8. **`SECRET`: four methods, one column, three refusals**
@@ -106,7 +106,7 @@ chapter needs.
    `rppd_function` decides which function reads which secret, and that table
    replicates. Sources: `rppd/rppd/src/secret.rs` (policy and its tests),
    `rppd/rppd/src/py.rs` (the `Secrets` class), `rppd/rppd/rppd.yaml`
-   (`secret_names`), `rppd/README.md` §Secrets, `yt-cluster/secrets.md` §The
+   (`secret_names`), `rppd/README.md` §Secrets, an internal note
    rule.
 
 9. **Rotation: check a presented value, never compare it**
@@ -117,7 +117,7 @@ chapter needs.
    is also the signal: the member reports the use in its pings, the leader
    records it, and `--force_new` is refused from that moment; the operator's
    own `--skv get` is not a use. Sources: `rppd/README.md` §Secrets,
-   `yt-cluster/ytserv/skv-secrets.md` §"Rotating a secret's value",
+   an internal note §"Rotating a secret's value",
    `rppd/release-notes/0.2.17.md`.
 
 10. **What the secret binding was actually measured to do**
@@ -130,8 +130,7 @@ chapter needs.
     `log_statement=all`, no value in the PostgreSQL log, `pg_stat_statements`,
     journald or `~/.psql_history`. Status, stated: both are tested and **not
     in the nightly yet**. Sources: `yt-cluster-lite/tests/topology/36_skv_rppd.sh`,
-    `yt-cluster-lite/tests/topology/README.md`, `yt-cluster/ytserv/skv-secrets.md`
-    §Built.
+    `yt-cluster-lite/tests/topology/README.md`, an internal note
 
 11. **`CH`: rows configure it, and the password is not in the URL**
     `ch_url` - or, in a cluster, node-level `serve_clickhouse` with
@@ -145,8 +144,8 @@ chapter needs.
     different mechanisms share the name: ytserv's own `on_commit_clickhouse`
     sink in Rust, and `CH` in a function. Sources: `rppd/README.md`
     §ClickHouse, `rppd/rppd/src/arg_config.rs` (`ch_url`),
-    `yt-cluster/ytserv/src/state/url_secret.rs`,
-    `yt-cluster/ytserv/src/rmc.rs` (the handoff),
+    internal code,
+    internal code (the handoff),
     `yt-cluster-lite/tests/topology/94_clickhouse.sh` header,
     `rppd/examples/fn2_queue_to_clickhouse.py`.
 
@@ -162,8 +161,8 @@ chapter needs.
     that may run the function, and a scheduler answering `df_url`; a URL with
     a password is refused like ClickHouse's. Sources: `rppd/README.md`
     §DataFusion / Ballista client, `yt-cluster-lite/tests/topology/98_mpp_df.sh`,
-    `yt-cluster-lite/tests/topology/98_mpp_df.py`, `yt-cluster/ytserv/src/rmc.rs`,
-    `yt-cluster/df-todo.md` §0.
+    `yt-cluster-lite/tests/topology/98_mpp_df.py`, internal code,
+    an internal note
 
 13. **`TRACE`, `RPPD_RUNTIME`, and two columns that reach nothing**
     The small print, stated rather than implied: `TRACE` is the call's W3C
@@ -252,7 +251,7 @@ chapter needs.
   two enforcements, not as a permission system.
 - Pillar 16's "up to 4x faster than Spark" for the DataFusion path. No source
   read here measures DataFusion against Spark, or against anything;
-  `98_mpp_df.sh` checks that partials sum correctly and `df-todo.md` is
+  `98_mpp_df.sh` checks that partials sum correctly and an internal note is
   analysis. The claim cannot appear in this chapter in any form.
 - Pillar 17's "ClickHouse in one click". The sources describe configuration
   rows (`serve_clickhouse`, `clickhouse_url`, `clickhouse_db`), an optional
@@ -287,16 +286,16 @@ was dated by `git log -S` on py.rs: commit 0ce6ba3, 2026-11-02, shipped in
 yt-cluster-lite/tests (public, PolyForm Noncommercial - quoted with attribution per
 R4): topology/36_skv_rppd.sh, 98_mpp_df.sh, 98_mpp_df.py, 94_clickhouse.sh
 headers, topology/README.md, topology/PLAN.md (92_rppd 9/9 PASS). Internal
-sources handled under R4: yt-cluster/ytserv/skv-secrets.md (97K, internal) was
+sources handled under R4: an internal note (97K, internal) was
 used for shipped mechanism only - §\"Who may read\", §\"Rotating a secret's
 value\", §Built - and no decision log, owner name or dated deliberation is
-carried into the skeleton; yt-cluster/secrets.md was read for §The rule and
+carried into the skeleton; an internal note was read for §The rule and
 the roots table only, and its §Findings (V-numbered weaknesses and their
 severities) are deliberately excluded, as are the app-key-in-environment items
 under its P0 list, which the chapter must not publish even though the fix is
 recorded as merged - the mechanism (a password is never a URL setting; a URL
 with one is refused; `*_secret` names the store value instead) is described
-from yt-cluster/ytserv/src/state/url_secret.rs and rmc.rs, which is what R4
+from internal code and internal code, which is what R4
 permits. etcd/agent.md was read for §Supported API, §\"Auth - not adopted
 yet\" and the §In YT Cluster secret-mirror and ClickHouse-queue notes. Every
 source named in the plan's row for this chapter exists; nothing was missing.

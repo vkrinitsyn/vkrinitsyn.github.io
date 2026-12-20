@@ -31,7 +31,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   the author's own reading - track script execution, to stop a script running
   twice - so the reader sees the first block alone against all four.
 - **rests on:** The four properties and the per-environment checksum history
-  are the product page, dbinvent/scripts/content/sge.mjs - asserted. The
+  are the product page, internal code - asserted. The
   history table's target column, and the run reading only the rows naming its
   own target, are sge/src/hl_table.yaml, sge/examples/baseline/test_result.sql
   and StatementLog::load_all in sge/src/dbm_log.rs - shipped. Promotion as
@@ -64,7 +64,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
 - **rests on:** No changeset as a predefined linked list, no unique version or
   order required on a schema file, one file easy to handle with diff and merge:
   the declarative feature list on the product page,
-  dbinvent/scripts/content/sge.mjs - asserted. The key mapping, including id
+  internal code - asserted. The key mapping, including id
   and author unused, is the author's article Migrating from Flyway and
   Liquibase - asserted - re-checked against schema_guard/src/schema.yaml and
   derived as still exact. The missing ALTER COLUMN ... IF EXISTS, the guard in
@@ -100,7 +100,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   of the file's MD5 is the same file's
   a_script_checksum_is_the_base64_md5_of_its_bytes - tested, and reproduced in
   ex/p2/01-checksum-clear. Enforced immutability and the unconditional hard
-  stop are the product page, dbinvent/scripts/content/sge.mjs - asserted. That
+  stop are the product page, internal code - asserted. That
   the newer per-engine path has no such setting is sge/src/xdb.rs - shipped.
 
 ### Figure 2.01.4 - `img/p2-01-transparent-pipeline.svg`
@@ -576,11 +576,10 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   src/dbm_yt.rs - shipped, with
   migration_options_follow_the_clusters_sg_migration and
   migration_options_security asserting both halves in CI. The field names the
-  row accepts and the contract-step instruction, yt-cluster/sge_worker.md
-  section 2 - shipped. The gate's verdict table, its single sg_flag(...,
+  row accepts and the contract-step instruction, an internal note - shipped. The gate's verdict table, its single sg_flag(...,
   "with_size_cut") call and its own copies of the NOT NULL and primary-key
-  rules, yt-cluster/ytserv/src/state/schema.rs - shipped. That no background
-  path may set a destructive option, yt-cluster/rdbm.md section 6 - design,
+  rules, internal code - shipped. That no background
+  path may set a destructive option, an internal note - design,
   headed analysis with nothing implemented. No example directory covers this
   section, which is why it needs a figure.
 
@@ -673,7 +672,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   DROP NOT NULL, never for a PK column; database nullable with YAML nullable:
   false gives nothing: schema_guard/agent.md, What it generates, with trap 2
   marked verified in the code - shipped. The cluster restating the first under
-  its defaults: yt-cluster/sge_worker.md, status 2026-11-04 - shipped. A schema
+  its defaults: an internal note, status 2026-11-04 - shipped. A schema
   file drops nothing it leaves out: sge/man/en.h2m section 13 - shipped. The
   second hazard and its one-line remedy in the author's own words:
   cap/p4old/02, Final mix - design position. A recorded V does not run again:
@@ -1261,7 +1260,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   asymmetry: a small badge on the zip-beside-git path reading SGE-E601 on one
   node and `Source::Zip` in a cluster.
 - **rests on:** The precedence table and `source_of`'s four answers - shipped
-  (`yt-cluster/sge_worker.md` section 3, `sge_worker.rs`), tested by
+  (an internal note, internal code), tested by
   `a_rolls_source_is_zip_then_git_then_a_folder` in the nightly. The
   substitution and the line below it - shipped, both module headers plus
   `point` and `materialize`, tested by
@@ -1290,7 +1289,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   suggest a per-node resolve: the only resolve arrow is the one before the
   first bar.
 - **rests on:** `sge_source_tag`'s git arm calling `resolve_git` before the
-  roll starts, with its own doc comment - shipped (`sge_worker.rs`,
+  roll starts, with its own doc comment - shipped (internal code,
   `sge/src/dbm_yt.rs`); `sge_row_tag` for a CI's commit checked at the same
   point. The whole commit on the row - tested,
   `a_row_names_a_whole_commit_of_git` in the nightly. The timing of the move
@@ -1322,9 +1321,9 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   note that no figure for the transfer's cost appears because no document
   measures it.
 - **rests on:** The whole of the transfer paragraph - shipped
-  (`yt-cluster/sge_worker.md` section 3; `sge_zip_ready`, `sge_zip_fetch`,
+  (an internal note; `sge_zip_ready`, `sge_zip_fetch`,
   `zip_mkdir`, and the constants `ZIP_CHUNK` = 1 MiB and `ZIP_STALL` = 30 s in
-  `sge_worker.rs`). The struck-through operator path - tested, W11e. The second
+  internal code). The struck-through operator path - tested, W11e. The second
   generation of arrows - tested, W11i and W11j: the origin killed mid-roll
   while holding the archive, the remaining nodes completing from a copy, and
   W11k asserting those nodes report the same three values. The absence of any
@@ -1353,9 +1352,9 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   its own copy of the upper row, with the read drawn as the same query asked
   six times rather than one query asked once.
 - **rests on:** The three columns and the sentence under them - shipped
-  (`yt-cluster/sge_worker.md` section 3). The one `update` and its doc comment,
+  (an internal note). The one `update` and its doc comment,
   and the path it measures being the node's own copy - shipped,
-  `sge_note_archive` and `sge_zip_ready` in `sge_worker.rs`. The script row's
+  `sge_note_archive` and `sge_zip_ready` in internal code. The script row's
   base64 encoding and its `size` being the file's length - shipped, `hash_md5`
   and `StatementLog::instance` in `sge/src/dbm_log.rs`; the table's columns -
   shipped, `sge/src/hl_table.yaml`. The six-times read rather than one -
@@ -1390,14 +1389,14 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
 - **rests on:** The distribution's three signatures - shipped, `sge/README.md`
   *Packages*. Nothing signing a script archive, and md5 as a tag rather than a
   trust boundary - asserted in the chapter, and supported by the absence of any
-  signing path in `dbm_zip.rs` or `sge_worker.rs`. The object-store source -
+  signing path in `dbm_zip.rs` or internal code. The object-store source -
   design, `sge/README.md` *Next: blob and S3 storage* and the `dbm_zip.rs`
   module header, both ending "Nothing of that is built yet", plus
-  `yt-cluster/sge_worker.md` section 10's not-built list. The content-addressed
+  an internal note's not-built list. The content-addressed
   store and the gap list recording archives as unsigned - design,
-  `yt-cluster/rdbm.md`, whose first line reads "Analysis only - nothing here is
+  an internal note, whose first line reads "Analysis only - nothing here is
   implemented"; node keys and zone signatures already present - the same file,
-  with `yt-cluster/secrets.md` for the node key's mode. Nothing in this figure
+  with an internal note for the node key's mode. Nothing in this figure
   may be drawn as shipped.
 
 ## 2.10
@@ -1489,7 +1488,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   (tested); the seven keys in sge/locales/digest.yml, each in six languages
   (shipped); that neither file contains "compatible" or "verdict" (shipped,
   both grep to 0). That marks on the digest are intended is
-  yt-cluster/sge_worker.md section 12, Later (design). The whole page as drawn
+  an internal note (design). The whole page as drawn
   is this book's rendering of those assertions, since no full plan page from a
   real schema exists in any source (derived).
 
@@ -1523,8 +1522,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   cmp verdicts computed and run in ex/p2/10-double-check (derived, from the
   composition rule plus a real cmp). The image pinned at dbinvent/sge:2.3.0
   against a crate at 2.6.0 (shipped, both). The rejected alternative, a roll
-  naming plan:<id> with a per-node double check, is yt-cluster/sge_worker.md
-  section 12, Decided row 1 (design).
+  naming plan:<id> with a per-node double check, is an internal note row 1 (design).
 
 ### Figure 2.10.5 - `img/p2-10-cluster-md5.svg`
 
@@ -1547,7 +1545,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   under writes. On the right, what a reviewer gets: one group per distinct md5
   with its nodes, a texts count greater than one shown explicitly, and a diff
   -u against the reference.
-- **rests on:** yt-cluster/sge_worker.md section 7, the plan bullet, for what
+- **rests on:** an internal note plan bullet, for what
   is compared and the three exclusions, and for the groups view's columns
   including `texts` (shipped); section 12, Design point 3, for the two earlier
   bases with their review dates of 2026-11-07 (shipped, as decision history),
@@ -1585,7 +1583,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   drawing; the three bands must not be three equal stripes, since the first
   should look like the overwhelming majority.
 - **rests on:** Both lists and the five shapes are shipped, in the same words,
-  in yt-cluster/sge_worker.md section 6 and sge/README.md's rolled-migration
+  in an internal note's rolled-migration
   notice. The questions in the gutter are derived from those lists and are the
   asserted human obligation of section 9 - never assume a migration is backward
   compatible, state the classification in the report. The two of the five that
@@ -1615,7 +1613,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   works, and that is the contract step). The strip is what keeps the figure
   honest: the symmetry is absolute for two of the five, not all five.
 - **rests on:** The mixed window and the both-halves symmetry are shipped,
-  sge_worker.md sections 0 and 6 and sge/README.md. The single-database
+  an internal note The single-database
   mitigation is a design position, cap/p4old/04 and 06, written under the
   product's older name for one database. The three-row order strip is derived,
   and it is the real printed output of ex/p2/11-classify/classify.py part 2,
@@ -1646,7 +1644,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   rename. The empty backfill box is the point of the drawing.
 - **rests on:** The three steps, the contract step always being an explicit V
   script and never a YAML schema, and the schema gate holding the column out of
-  comparison are shipped, sge_worker.md section 6 Expand / contract, with the
+  comparison are shipped, an internal note Expand / contract, with the
   declarative half's limits shipped in sge/README.md's deploy-by-definition
   restriction notice. That the generated statement is only the ADD COLUMN is
   shipped behaviour (absence means unchanged,
@@ -1678,8 +1676,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   cent labelled as the mean across the window, and a caption-level warning that
   it is a share of origins and not a measurement of writes.
 - **rests on:** The rule, the refusal texts (party short, no response from any
-  nodes), the asymmetry and the DEFAULT filling are shipped, sge_worker.md
-  section 6, decided 2026-10-12 strict, restated in
+  nodes), the asymmetry and the DEFAULT filling are shipped, an internal note 2026-10-12 strict, restated in
   yt-cluster-lite/tests/release-notes/1.18.86.md Changed. That a failed write leaves
   nothing behind and nothing fails once every node has the change is tested by
   topology/32_schema_change.sh, which is held out of the automated group run
@@ -1710,13 +1707,13 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   visible rather than argued. One callout on the bottom track at the approval
   point: the classification lives here and nowhere else, because nothing on the
   plan path carries it.
-- **rests on:** The cluster's four are shipped, sge_worker.md section 5 From an
+- **rests on:** The cluster's four are shipped, an internal note From an
   outside CI and A CI's plan, review and roll, with its sample db.yml. The
   author's four and their three benefits, and the named phase-one failures, are
   a design position from cap/p4old/06 and 04, written under the product's older
   name for one database with no cluster - nothing shows that sequence executed
   against a rolled cluster. That nothing on the plan path carries the
-  compatibility verdict is a recorded gap, sge_worker.md section 12 gap 7, and
+  compatibility verdict is a recorded gap, an internal note gap 7, and
   marking the statements in the plan digest is listed as later work and is not
   built. The missing cluster definition of verify is the chapter's own
   statement that no source supplies it.
@@ -1742,8 +1739,8 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   drawing must make the middle frame the widest of the three, and must carry no
   duration figure, because none is published.
 - **rests on:** The mixed window and the node-3-of-6 statement: shipped,
-  sge_worker.md section 0 and section 6. The roll being serial and the 30 s
-  wait for a node that is away: shipped, sge_worker.md section 5; the lower
+  an internal note 6. The roll being serial and the 30 s
+  wait for a node that is away: shipped, an internal note; the lower
   bound drawn from them is derived, not measured. A roll having no deadline:
   shipped, section 7. That no source gives the window's length: asserted by
   this chapter and on its own to-verify list, so the bracket must be labelled
@@ -1767,12 +1764,11 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   fact that nothing undoes an applied version. The drawing must make the halt
   look like a stopping place rather than damage.
 - **rests on:** The insert as the whole interface, the order, the serial choice
-  and the leader last: shipped, sge_worker.md section 5. The order as two
+  and the leader last: shipped, an internal note The order as two
   separate assertions over executed_on: tested, 38_sge_worker.sh W3c and W3d.
   The leader not reached at a halt, the halt on the operator's row, and a
   second roll refused: tested, W4b, W4e and W4c, in the nightly (run_a.sh
-  PART_2). Retry and abandon, and no down migration: shipped, sge_worker.md
-  section 8 and sge/README.md. No timing goes on this figure.
+  PART_2). Retry and abandon, and no down migration: shipped, an internal note No timing goes on this figure.
 
 ### Figure 2.12.3 - `img/p2-12-write-asymmetry.svg`
 
@@ -1793,7 +1789,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   migrated side, and the leader's column, migrated last, is clean all the way
   down.
 - **rests on:** A member never drops a column it does not have, decided
-  2026-10-12 and strict: shipped, sge_worker.md section 6 and the Today section
+  2026-10-12 and strict: shipped, an internal note Today section
   of sge/rollout.md. The two invariants: tested, 32_schema_change.sh S2 - but
   that script is held out of the nightly group run since 2026-10-12 and is run
   by hand, so the figure must not imply a gating check. The grid's own pattern
@@ -1822,7 +1818,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   band showing rename-in-place breaking both halves of the cluster at once.
 - **rests on:** The three steps, the contract step having to be an explicit
   versioned script, SchemaGuard YAML only adding and amending, and the gate
-  holding a column until the drop has rolled: shipped, sge_worker.md section 6.
+  holding a column until the drop has rolled: shipped, an internal note
   The two safe categories and the list of what breaks, including rename in
   place: shipped, same section. The dropped-column descriptor defect and its
   fix in yt_cluster.c deb 1.18.84: shipped fix, sourced from the contract-step
@@ -1855,10 +1851,9 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   views, sequences, grants, policies - because that is where a hand-made change
   hides.
 - **rests on:** The Verdict enum's five values and permits_compare being a
-  single match on Differs: shipped, ytserv/src/state/schema.rs; tested,
+  single match on Differs: shipped, internal code; tested,
   only_a_differs_verdict_stops_the_compare, in the nightly's unit suite. The
-  gate as S0 and what it compares: shipped, schema.rs and topology-todo.md
-  section 1.4. The suggestion naming the column: tested,
+  gate as S0 and what it compares: shipped, schema.rs and an internal note The suggestion naming the column: tested,
   a_missing_column_is_named_in_the_diff and the three fragment tests. Writes
   not refused: tested, 32_schema_change.sh S5 and S7, a script held out of the
   nightly group run since 2026-10-12. Note for the author: the chapter's prose
@@ -1890,9 +1885,9 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   A greyed-out crossed arrow between two databases labelled 'not replication of
   DDL' is worth including, since chapter 01 hands that argument forward.
 - **rests on:** The insert as the whole entry point and the origin being the
-  node the row was committed on: shipped, sge_worker.md section 5; tested, W3
+  node the row was committed on: shipped, an internal note; tested, W3
   (the statement run on a follower). The trigger's name, form and single
-  condition: shipped, ytserv/src/state/sge_worker.rs trigger_sql(); tested, the
+  condition: shipped, internal code trigger_sql(); tested, the
   unit test the_trigger_wakes_for_an_operators_row_alone. The 5 s look:
   shipped, the TICK constant and its doc comment. The move over gRPC and the
   local worker creating its own yt:pending row with target naming itself:
@@ -1924,7 +1919,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   is chosen at each move, so a leader change mid-roll puts the new leader last
   if it has not applied yet.
 - **rests on:** Origin first, followers, leader last, and the next node chosen
-  at each move: shipped, sge_worker.md section 5. The two timestamp comparisons
+  at each move: shipped, an internal note The two timestamp comparisons
   as two assertions: tested, W3c and W3d, which read each node's executed_on
   out of its own row. A roll written on the leader starting there: shipped,
   section 5; tested, W7b. The three cases of the deciding function, including
@@ -1958,7 +1953,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   history table is gone, answering with a failure for 60 s, and the database's
   own words ('does not exist') arriving on the request row.
 - **rests on:** The three places the halt is written and both reasons for the
-  duplication: shipped, sge_worker.md section 5. The failed node's reason on
+  duplication: shipped, an internal note The failed node's reason on
   its own row: tested, W4. The leader not reached: tested, W4b, and again after
   the node is stopped, W4f. The request row and the leader's copy saying
   halted: tested, W4e and W4g. A second roll refused while one is halted:
@@ -1991,7 +1986,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   small note that what is shortened is the interval during which writes fail
   once the first node has a new column, pointing at chapter 12.
 - **rests on:** The mode, its setting as '*' or a table list, and a roll naming
-  its table in its row's source: shipped, sge_worker.md section 5. Serial on
+  its table in its row's source: shipped, an internal note Serial on
   purpose, with both payoffs named - every node not migrating is up and
   serving, and a failure halts with a known number of nodes migrated: shipped,
   section 5. A failure in all at once stopping nothing: shipped, section 5;
@@ -2028,11 +2023,11 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   optional. Step 3: deploy, with the failed outcome drawn as the stop. A note
   that the worker sends the message itself because sge_history is node-local
   and an on-commit hook fires only for a synced table.
-- **rests on:** The three steps in that order: shipped, sge_worker.md section
+- **rests on:** The three steps in that order: shipped, an internal note section
   5. The message, its shape, outcome finished or failed, and commit holding a
   whole commit or an archive's tag: shipped, section 5; the field list and the
   queue key /q/<queue>/p/<db>-<version>-<outcome>: shipped, sge_notify() in
-  sge_worker.rs. Said once at the sender, keyed db/version/outcome: tested, the
+  internal code. Said once at the sender, keyed db/version/outcome: tested, the
   unit test
   what_a_roll_ends_in_is_said_once_and_a_finished_roll_is_told_to_every_member.
   At-least-once delivery and the memory-only queue: shipped, etcd/queue.md
@@ -2068,8 +2063,8 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   state has no target and so survives the node that caused it, and only two
   arrows in the whole graph are an operator's.
 - **rests on:** The six msg values and the five sge values are shipped -
-  yt-cluster/sge_worker.md section 7, the MSG_* constants and the six show(...)
-  call sites in ytserv/src/state/sge_worker.rs, and ytserv/locales/en.yml line
+  an internal note MSG_* constants and the six show(...)
+  call sites in internal code, and internal code line
   320 for the rolling string. The two operator arrows are shipped, section 8,
   and tested - W4d, W16c and W15b of
   yt-cluster-lite/tests/topology/38_sge_worker.sh. The `checking` value is an
@@ -2095,12 +2090,12 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   showing the one overlap. Three exclusions marked on the dump's own boundary -
   a masked secret option, pg_dump's comments and session settings, and the
   \restrict key - so the outer region is visibly not the whole schema either.
-- **rests on:** All shipped, yt-cluster/sge_worker.md section 7, with the
+- **rests on:** All shipped, an internal note the
   snapshot's floor also in sge/README.md's Schema snapshot restriction notice.
   The dump's keep/drop lists are tested in
   a_dump_is_compared_without_what_each_run_makes_its_own and the plan's in
   a_plan_is_compared_without_the_rows_it_counts
-  (ytserv/src/state/sge_worker_test.rs). On a cluster: W20 for the snapshot
+  (internal code). On a cluster: W20 for the snapshot
   finding a table, W25e to W25j for the dump finding an index and a function
   body, W24d for the plan naming a node whose database makes a script behave
   differently. The 2.6.0 snapshot's indexes are built, not published
@@ -2126,7 +2121,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   the reader's, outside the product's boundary, since nothing in the product
   does it.
 - **rests on:** The view's eight columns, its group key and its WHERE md5 IS
-  NOT NULL are shipped, check_view_sql in ytserv/src/state/sge_worker.rs; the
+  NOT NULL are shipped, check_view_sql in internal code; the
   NULL md5 for a textless node is the nullif($5, '') in sge_check_finish. The
   reference and the tie rule are shipped in check_outcome and tested in
   a_check_compares_what_nodes_answered. The view's properties are tested in
@@ -2154,8 +2149,8 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   out and gone, and both the empty leader row and the halted rows unchanged. A
   third, smaller state for the retry: the one row set back to yt:pending, a
   15-second arrow from the leader, and every halted row closing as yt:done.
-- **rests on:** Shipped - sge_worker.md sections 5, 7 and 8, and MSG_HALTED's
-  source comment in ytserv/src/state/sge_worker.rs. Tested on a cluster: W4
+- **rests on:** Shipped - an internal note MSG_HALTED's
+  source comment in internal code Tested on a cluster: W4
   (the reason in the database's words), W4b (the leader not reached), W4e (the
   operator's row halted), W4c (a second roll refused), W4f and W4g (the failed
   node stopped, the halt still standing), W4d and W4h (set back, it finishes).
@@ -2183,12 +2178,12 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   visible: an arrow from the gate into `row comparison, this table` and no
   arrow at all from the check into anything.
 - **rests on:** The gate's scope, cache and effect are shipped,
-  ytserv/src/state/schema.rs (the Verdict enum, permits_compare, VERDICT_TTL,
-  DIFFERS_RECHECK, schema_report, schema_check_all) and frames.md section S0;
-  tested in schema_test.rs - only_a_differs_verdict_stops_the_compare and
+  internal code (the Verdict enum, permits_compare, VERDICT_TTL,
+  DIFFERS_RECHECK, schema_report, schema_check_all) and an internal note;
+  tested in internal code - only_a_differs_verdict_stops_the_compare and
   the_gate_passes_what_schemaguard_would_amend_and_nothing_else - and on a
   cluster by the five assertions of 86_schema_block.sh. The check row's refusal
-  while a roll runs is shipped, sge_worker.md section 7, tested by
+  while a roll runs is shipped, an internal note by
   a_check_is_refused_when_nodes_differ_by_design and by W22 and W22a. The
   middle panel's disagreement is derived: no test joins the two signals on one
   difference, which is why ex/p2/14-gate-vs-check is Illustrative, and the
@@ -2333,11 +2328,11 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   artefact that would carry both facts on one line: sge 2.6.0's snapshot mark,
   built and not published, read into rppd_function by nothing.
 - **rests on:** shipped: each node's sge_history holds that node's part only
-  (sge/src/dbm_log.rs, yt-cluster/sge_worker.md section 7); shipped:
+  (sge/src/dbm_log.rs, an internal note); shipped:
   yt_info('E')'s sge row with off, idle, rolling n of m, halted, and the check
   row's yt:same / yt:differs outcome, its 30-second no-answer rule, and its
   refusal with yt:failed while a roll runs, is halted or is left pending
-  (sge_worker.md section 7); derived: the lowest version across nodes is
+  (an internal note); derived: the lowest version across nodes is
   computed by nothing; shipped and not published: the snapshot's mark holding
   the last V version and the R tag (sge/rollout.md, sge/README.md,
   sge/version.md line 1 = 2.6.0, 2026-12-01). The five node versions are
@@ -2534,7 +2529,7 @@ and the drawing itself 720 wide with a title, a desc and the dark-mode palette o
   unpublished); the cluster naming neither diff option nor the library entry
   point is verified by absence over 73 topology scripts, 101 worker source
   files and 42 cluster documents (derived, ex/p2/17-not-built). R3:
-  sge_worker.md section 10 and rdbm.md line 3 (shipped, design).
+  an internal note line 3 (shipped, design).
 
 ### Figure 2.17.2 - `img/p2-17-four-estates.svg`
 

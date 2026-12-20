@@ -91,7 +91,7 @@ match &skip {
 }
 ```
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`, `text_on_own_thread` - on a thread
+internal code, `text_on_own_thread` - on a thread
 and a runtime of its own, because sge runs `psql` and `git` with a blocking
 call. The skip list is built in `sge_check_skip` in the same file: every table,
 view, partitioned table and materialised view that belongs to the `yt_cluster`
@@ -230,11 +230,11 @@ and the note that a library user takes it with `default-features = false`.
 `sge/src/dbm_compare.rs` for the comparer with no subcommand, and
 `diff-data/README.md` for the data half it feeds.
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`: `text_on_own_thread` for the one
+internal code: `text_on_own_thread` for the one
 call site of `snapshot_text` and `plan_text`, and `sge_check_skip` for the skip
 list a running cluster builds - `pg_depend` on the `yt_cluster` extension, the
 history table, `_check`, `_check_groups`, `yt_s3_blob`.
-`yt-cluster/sge_worker.md` section 7, *Comparing every node: a plan, a snapshot
+an internal note, *Comparing every node: a plan, a snapshot
 and a dump*, for the same list in prose, and for the sentence that is now
 stale: it says a snapshot "covers what `sge snapshot` shows: tables and
 columns, their defaults, keys and owners", written before 2.6.0 added the

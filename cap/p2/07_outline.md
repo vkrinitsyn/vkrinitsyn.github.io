@@ -246,7 +246,7 @@ Projected 30 K characters across 15 sections; the sources carry the chapter.
     what a dictionary load means while a cluster's nodes are mixed - is NOT
     kept here: it goes to 2.13 and, if the reserved
     node-and-version-compatibility chapter wants it, to that chapter, since
-    nothing in sge_worker.md or src/dbm_yt.rs addresses it and this chapter
+    nothing in an internal note or src/dbm_yt.rs addresses it and this chapter
     would be inventing the answer.
 
 ## What no source provides
@@ -275,7 +275,7 @@ Projected 30 K characters across 15 sections; the sources carry the chapter.
   V-file or an external loader. The ETL article argues for the mechanism
   throughout but never draws that line, so the mechanism's limits still have
   to bound the advice and the recommendation itself would be the book's.
-- Nothing documents ETL in a rolling, node-by-node migration. sge_worker.md
+- Nothing documents ETL in a rolling, node-by-node migration. an internal note
   has zero hits for etl, csv or dictionary, src/dbm_yt.rs has none, and the
   README's rolling-migration warning is about DDL compatibility only. The
   consequence of a D row being keyed by file name is readable in dbm_log.rs

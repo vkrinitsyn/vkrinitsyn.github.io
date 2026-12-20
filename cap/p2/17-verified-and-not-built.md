@@ -500,14 +500,6 @@ Project material:
 - `yt-cluster-lite/tests/migrate/README.md` with `writer.sh`, `verify.py`,
   `35_copy.sh`, `hot.sh`, `40_term.sh` and `50_compare.sh` - the migration in and
   its conditions, the writers' log as the oracle, and the copy's own checks.
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - the refused-key list with `logdb*` and the environment-variable
-  warning, the three cross-node compares, `sge info`, the four unbuilt items, the
-  boundary against ordering writes, and the gap list.
-- `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed as analysis only with nothing
-  in it implemented - the ordering argument, and the archives, deltas and
-  promotion that do not exist. `yt-cluster/migration.md` - the operator's
-  procedure and the three paths it says it does not cover.
 - `sge/version.md`, line 1 at 2.6.0; `sge/rollout.md` of 2026-12-01, whose
   closing section *Built in sge (2.6.0, 2026-12-01, published 2026-12-02)* is the
   tool's half of it; `sge/src/dbm_rollout_test.rs` and `sge/src/main.rs` for the

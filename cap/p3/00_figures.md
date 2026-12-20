@@ -960,7 +960,7 @@ chapter's own tag for that claim, from its status table.
   against its own verifiers - tested, `ytproxy`'s `auth` and `pgbouncer` unit
   tests, `deps` run `20261204-050027` (see `ex/p3/07-proxy-login/`). The user
   name as the account, the timed read, the dropped ids and the RLS mode -
-  shipped, `ytproxy/README.md` and its LABAC reader. The argon2 check not
+  shipped, an internal note and its LABAC reader. The argon2 check not
   called - derived, a search of the proxy's source. The jobs' account -
   shipped, `signon` 1.2.0 on crates.io and its release notes.
 
@@ -1509,7 +1509,7 @@ chapter's own tag for that claim, from its status table.
   `yt-cluster-lite/tests/topology/34c_session_lock.sh` 20/0 in `logs/20261204-080407/topology-3.log`
   (`ex/p3/11-the-session-lock/`); how a role is changed in L4 and L8 is not
   drawn. The grant revoked from `PUBLIC` and `SET SESSION AUTHORIZATION` -
-  shipped, `yt-cluster/release-notes/1.21.7.md` and `ytproxy/README.md`. The
+  shipped, YT Cluster 1.21.7 and an internal note. The
   releases and `signon` 1.2.0 - shipped, as in the status table.
 
 ### Figure 3.11.3 - `img/p3-11-mirror-limits.svg`
@@ -1554,7 +1554,7 @@ chapter's own tag for that claim, from its status table.
   `the_role_is_the_first_granted_what_the_tables_need` and
   `a_person_runs_as_the_role_its_tables_need` (`ex/p3/11-the-proxys-entry/`).
   The refusal in a transaction - asserted, the fixture with no run recorded
-  (`ex/p3/11-both-modes/`), and shipped, `ytproxy/release-notes/0.2.0.md`.
+  (`ex/p3/11-both-modes/`), and shipped, ytproxy 0.2.0.
   The direct login - derived, as in the status table; the same contrast is
   the simulated model's section 5 (`ex/p3/11-three-places/`).
 
@@ -1725,7 +1725,7 @@ chapter's own tag for that claim, from its status table.
   `a_registry_of_an_older_version`, `rows_by_the_users_level` in Schema
   Guard's `ci` run `46926610278` (`ex/p3/12-against-a-real-server/`).
   `sge`'s snapshot - shipped, `sge/release-notes/2.5.0.md`. The schema map -
-  shipped, `ytproxy/release-notes/0.2.0.md` and the fixture's README; its
+  shipped, ytproxy 0.2.0 and the fixture's README; its
   check asserted, `yt-cluster-lite/tests/labac/30_setup.sh` with no run recorded.
 
 ## 3.13
@@ -1771,8 +1771,8 @@ chapter's own tag for that claim, from its status table.
   crates.io, `signon/README.md` §"Groups that encrypt columns" and
   `signon/release-notes/1.2.0.md`. The store membership, the loopback
   mirror, the key's lifetime and the use count - shipped,
-  `ytproxy/README.md` §Column encryption, `ytproxy/release-notes/0.3.0.md`
-  and `0.3.1.md`. The column's storage - tested,
+  an internal note encryption, ytproxy 0.3.0
+  and an internal note. The column's storage - tested,
   `security::tests::an_encrypted_column_and_the_label_admin` in the `deps`
   run `20261204-050027` (`ex/p3/13-the-column-in-the-schema/`). The band -
   derived from the key's location and chapter 01's adversary table.
@@ -1812,8 +1812,8 @@ chapter's own tag for that claim, from its status table.
   of *The right to decrypt is a second named level, beside the clearance*,
   after its signpost.
 - **rests on:** The two gates, the scale, read 2 and write 3, the working
-  level - shipped, `ytproxy/src/colenc/access.rs`, `src/server/colenc.rs`
-  `colenc_check`, `ytproxy/README.md` "Who"; the unit test
+  level - shipped, internal code, internal code
+  `colenc_check`, an internal note "Who"; the unit test
   `levels_are_cumulative_and_a_group_is_needed` not compiled in any run read
   (`ex/p3/13-the-proxys-own-tests/`). The level's setting - shipped,
   `signon` 1.2.0 on crates.io, `signon/release-notes/1.2.0.md`. Level 6's
@@ -1856,11 +1856,11 @@ chapter's own tag for that claim, from its status table.
   envelope binds a value to its column, its key and its row*, after its
   signpost.
 - **rests on:** The layout, the AAD and the four refusals - shipped,
-  `ytproxy/src/colenc/envelope.rs` module header, `seal` and `aad`; the unit
+  internal code module header, `seal` and `aad`; the unit
   tests `a_value_opens_at_its_place_only`, `each_seal_takes_a_fresh_nonce`
   and `a_key_left_to_the_table_is_taken_first` not compiled in any run read
   (`ex/p3/13-the-proxys-own-tests/`). The losses - asserted,
-  `yt-cluster/secrets.md` (read for mechanism), derived from a random-nonce
+  an internal note (read for mechanism), derived from a random-nonce
   AEAD; no deterministic mode - shipped as an absence. The store's
   envelope - chapter 05, simulated in `ex/p3/05-envelope-binding/`.
 
@@ -1904,15 +1904,15 @@ chapter's own tag for that claim, from its status table.
   BATCHES OR ITS COMPACTION; SHIPPED, the job's login as a signon service
   account, `signon` 1.2.0. Placed at the end of *A column is not encrypted
   until the older plaintext is gone*, after its signpost.
-- **rests on:** The request - shipped, `ytproxy/src/colenc/job.rs` module
-  header and `Kind::need`, `ytproxy/README.md` "Jobs". The approval -
-  shipped, `yt-cluster/release-notes/1.21.7.md`; its refusals and the audit
+- **rests on:** The request - shipped, internal code module
+  header and `Kind::need`, an internal note "Jobs". The approval -
+  shipped, YT Cluster 1.21.7; its refusals and the audit
   table tested, `yt-cluster-lite/tests/topology/34d_colenc.sh` C1-C5, 9/0 in the
   `topology-3` run `20261204-080407`
   (`ex/p3/13-the-audit-and-the-approval/`). The hour - shipped,
-  `ytproxy/README.md`. The batches, the re-read, the compaction and its
-  confirmation, the report - shipped, `yt-cluster/release-notes/1.21.7.md`,
-  `ytproxy/README.md` "Jobs", the leader's side in `ytserv` (read for
+  an internal note. The batches, the re-read, the compaction and its
+  confirmation, the report - shipped, YT Cluster 1.21.7,
+  an internal note "Jobs", the leader's side in `ytserv` (read for
   mechanism). No public check of an apply - derived, `34d_colenc.sh`'s
   header. The service account - shipped, `signon` 1.2.0 on crates.io,
   `signon/release-notes/1.2.0.md`.
@@ -1958,16 +1958,16 @@ chapter's own tag for that claim, from its status table.
   the placement, by the design. Placed at the end of *The way in is
   rewritten; the way out is forwarded, but for one case*.
 - **rests on:** The tree and the renames by a query and a Parse - shipped,
-  `ytproxy/README.md` §Rewriting the SQL; tested,
+  an internal note the SQL; tested,
   `server::tests::statements_reach_the_node_rewritten` in the `deps` run
   `20261204-050027` (`ex/p3/14-the-pool-and-the-admin-rows/`). The row
   conditions - tested, `rewrite::tests` in the same run
   (`ex/p3/11-the-proxys-rewrite/`). The sealing, the description and the
-  packs - shipped, `ytproxy/src/colenc/plan.rs` and `wire.rs` module
+  packs - shipped, internal code and internal code module
   headers, the unit tests not compiled in any run read
   (`ex/p3/13-the-proxys-own-tests/`). No masking - shipped as an absence.
   The node's side - derived from the node never receiving a plain value.
-  The placement - asserted, `yt-cluster/secrets.md` (read for mechanism).
+  The placement - asserted, an internal note (read for mechanism).
 
 ### Figure 3.14.2 - `img/p3-14-refusal-categories.svg`
 
@@ -2004,12 +2004,11 @@ chapter's own tag for that claim, from its status table.
   SHIPPED, the encrypted column's refusals, `ytproxy` 0.3.x, their unit
   tests not in a run read. Placed at the end of *Failing closed is a list
   of refusals, and the list is the design*, after its signpost.
-- **rests on:** The row-access categories - shipped, `ytproxy/README.md`
-  §The lsr rewrite; tested, `rewrite::tests` in the `deps` run
+- **rests on:** The row-access categories - shipped, an internal note lsr rewrite; tested, `rewrite::tests` in the `deps` run
   `20261204-050027`, all but the procedure and the rule
   (`ex/p3/11-the-proxys-rewrite/`); the ids dropped - shipped,
-  `ytproxy/src/rewrite_labac.rs`, behind the `labac` feature. The encrypted
-  column's categories - shipped, `ytproxy/src/colenc/plan.rs` module
+  internal code, behind the `labac` feature. The encrypted
+  column's categories - shipped, internal code module
   header, the unit tests not compiled in any run read
   (`ex/p3/13-the-proxys-own-tests/`). The categories as categories -
   simulated in `ex/p3/14-a-tree-not-a-text/`. The band - asserted,
@@ -2049,10 +2048,10 @@ chapter's own tag for that claim, from its status table.
   TESTED, the token and login answers and the admin rows, the nightly run
   of 2026-12-04. Placed at the end of *A refusal is three texts: the
   client's, the log's and the audit's*, after its signpost.
-- **rests on:** The client's text - shipped, `ytproxy/src/server/colenc.rs`
-  refusal helper, `src/colenc/access.rs` `Who::may` (its test not in a run
-  read), `src/server/session.rs` refusal message. The log and the audit -
-  shipped, `ytproxy/README.md` §Column encryption "Audit". A token that
+- **rests on:** The client's text - shipped, internal code
+  refusal helper, internal code `Who::may` (its test not in a run
+  read), internal code refusal message. The log and the audit -
+  shipped, an internal note encryption "Audit". A token that
   does not hold and a token under another name - tested,
   `server::tests::a_token_is_a_persons_password_over_tls` in the `deps` run
   `20261204-050027` (`ex/p3/10-the-proxys-levels/`). An unknown user asked
@@ -2096,10 +2095,10 @@ chapter's own tag for that claim, from its status table.
   person's*.
 - **rests on:** One rule for any statement - derived, this chapter's
   sections on the parse tree and the refusal list; the rewrite - shipped,
-  `ytproxy/README.md`; tested, `rewrite::tests` in the `deps` run
+  an internal note; tested, `rewrite::tests` in the `deps` run
   `20261204-050027` (`ex/p3/11-the-proxys-rewrite/`). The model's path -
   design, `signon/README.md` architecture point 4 and
-  `yt-cluster/arch1_22.md` point 4; no example.
+  an internal note point 4; no example.
 
 ## 3.15
 
@@ -2142,7 +2141,7 @@ chapter's own tag for that claim, from its status table.
 - **rests on:** The four rotations - shipped, the store design's sections
   on rotation and on a value's rotation (read for mechanism),
   `release-notes/1.19.0.md`, `release-notes/1.20.8.md`,
-  `yt-cluster/release-notes/1.21.7.md`, `ytproxy/README.md` Column
+  YT Cluster 1.21.7, an internal note Column
   encryption; the tool's own words in the `lxc` run `20261204-050027`
   (`ex/p3/15-the-tools-own-words/`). None implies another - derived, as
   the chapter's status table. The app key - derived from the key hierarchy
@@ -2490,7 +2489,7 @@ chapter's own tag for that claim, from its status table.
   shipped, `ytserv`'s alert module and `yt_info` (read for mechanism);
   tested, nightly run `20261204-050027`, the topology script and the sink's
   unit test of the classes (`ex/p3/17-the-sink-in-the-nightly/`).
-  `ytproxy` - shipped, `ytproxy/README.md` §Column encryption. The four
+  `ytproxy` - shipped, an internal note encryption. The four
   added sources and the node that is down - design, the cluster's
   alert-delivery design.
 
@@ -2599,7 +2598,7 @@ chapter's own tag for that claim, from its status table.
 - **rests on:** The triggers, the function and the grants - shipped,
   `yt_cluster--1.21.sql` (trigger names and error code described in words)
   and its comment above the table. `ytctl` - shipped,
-  `ytctl/src/actions/server_config.rs` and `job_table.rs` (read for
+  internal code and internal code (read for
   mechanism). The topology script - listed, no run result read,
   `yt-cluster-lite/tests/topology/34d_colenc.sh`, as the status table. Modelled
   in `ex/p3/18-an-append-only-record-model/`.
@@ -2668,10 +2667,10 @@ chapter's own tag for that claim, from its status table.
   DESIGN, the copy per customer, the comparison tool and the rebuild, all
   three. Placed at the end of *What a reviewer gets today, and what is still
   a plan*.
-- **rests on:** The licences - shipped, `yt-cluster/ytctl/LICENSE`,
+- **rests on:** The licences - shipped, internal code,
   `yt-cluster-lite/tests/LICENSE` and each component's MIT licence. Disclosure -
   shipped, `yt-cluster-lite/SECURITY.md`, `sge/SECURITY.md`. Pillar 24 -
-  `yt/pillars.md`. The review path - design, `yt-cluster/osi_watermark.md`
+  `yt/pillars.md`. The review path - design, an internal note
   (marking mechanics and layout not reproduced).
 
 ## 3.19
@@ -2723,7 +2722,7 @@ chapter's own tag for that claim, from its status table.
   `ex/p3/11-the-session-lock/`, `ex/p3/13-the-audit-and-the-approval/`,
   `ex/p3/17-the-sink-in-the-nightly/`, `ex/p3/02-linked-clusters/`). The
   release-note figures - shipped, `signon/release-notes/1.1.0.md`,
-  `ytproxy/release-notes/0.2.0.md`, `schema_guard/release-notes/2.5.0.md`.
+  ytproxy 0.2.0, `schema_guard/release-notes/2.5.0.md`.
   The store's record - derived, carried from `15_status.md`. The
   leveled-access suite - asserted, its scripts; its absence from the
   nightly - derived, as the status table

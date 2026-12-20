@@ -2,7 +2,7 @@
 --
 -- Run on: every node, one at a time, and compare the answers. There is no
 -- node that can answer for the others: each node's sge_history holds that
--- node's part only (yt-cluster/sge_worker.md section 7), and the CI function
+-- node's part only (an internal note), and the CI function
 -- yt_sge_rows() reads the table on the node it runs on. rows.sh is this file
 -- in a loop.
 --

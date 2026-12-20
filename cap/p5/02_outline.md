@@ -20,21 +20,21 @@ chapter needs.
    (`--batch`, `--purge`), setup wizard (`--setup`), control TUI (no flags,
    SECRET from `--secret`/env/`--pk`) - and that the wizard deliberately does
    not continue into the control TUI; the mode table and that sentence are
-   verbatim design in yt-cluster/ytctl/README.md §Modes, repeated in the Modes
-   block of the generated man page (yt-cluster/ytctl/ytctl.1.gz) and in
-   yt-cluster/ytctl/tui-todo.md's opening paragraph.
+   verbatim design in an internal note in the Modes
+   block of the generated man page (internal code) and in
+   an internal note's opening paragraph.
 
 2. **What it checks before it changes anything: GLIBC, PostgreSQL 14 to 19,
    and a binary that matches both**
    Settles the dependency half of the chapter's contract: `SUPPORTED_VERSIONS
-   = 14..20` in yt-cluster/ytctl/src/consts.rs (so 14 through 19, with a unit
+   = 14..20` in internal code (so 14 through 19, with a unit
    test asserting it matches the built set), the hard exit on anything else
-   via `EC_PG_VERSION = 22` in yt-cluster/ytctl/src/actions/utils.rs
+   via `EC_PG_VERSION = 22` in internal code
    `pg_version()`, and the per-libc binary search - `action-check-file` /
    `action-check-postgres` / `err-action-check-so-found` in
-   yt-cluster/ytctl/locales/en.yml - against the `ytserv-glibc2_35` / `2_34` /
+   internal code - against the `ytserv-glibc2_35` / `2_34` /
    `musl` and `yt_cluster1_21-pgN-<libc>.so` variants named in
-   yt-cluster/ytctl/PACKAGE.md.
+   an internal note
 
 3. **The eight steps of `--batch`, in the order it runs them**
    The chapter's spine: the numbered eight-step install - version and GLIBC
@@ -43,46 +43,46 @@ chapter needs.
    and the `yt_join_gate`, the ytserv link and the `ytserver` unit, start plus
    a PostgreSQL restart when its config changed, then the job table, the
    optional extras and a test of the node - printed verbatim as the OVERVIEW
-   section of yt-cluster/ytctl/examples.1 and of yt-cluster/ytctl/ytctl.1.gz.
+   section of internal code and of internal code
 
 4. **`--batch` is the primary mode because the primary caller is a script**
    Settles why the unattended path, not the wizard, is the one that is
-   engineered: yt-cluster/ytctl/tui-todo.md opens with `--batch` as "the
+   engineered: an internal note opens with `--batch` as "the
    priority: scripts, packages and tests set nodes up with it", `--purge
    default` is the package's own pre-uninstall script
-   (yt-cluster/ytctl/README.md §Purge), and the fan-out flags are built for
+   (an internal note), and the fan-out flags are built for
    callers - `--bootstrap <file>` plus `--deb` (scp then `apt install` then a
    remote `ytctl --batch` with this invocation's flags, keys from
    `YTCTL_SSH_KEY`/`YTCTL_SSH_PWD`), `--peers`, `--docker_bootstrap`,
-   `--silent`, `--failfast`, `--safe` - all from yt-cluster/ytctl/ytctl.1.gz
+   `--silent`, `--failfast`, `--safe` - all from internal code
    OPTIONS.
 
 5. **"Shows every command it runs" means `-v`, `-n` and `--nosudo`, not the
    default**
    Settles the second clause of the contract against what the sources actually
    hold: the echo is three paired string families in
-   yt-cluster/ytctl/locales/en.yml - `dry-run-sql` / `dry-run-service` /
+   internal code - `dry-run-sql` / `dry-run-service` /
    `dry-run-copy` under its own comment "fake the command" and `verbose-sql` /
    `verbose-service` / `verbose-copy` under "verbose the command" - plus
    `sudo-cmd`, `err-sudo-hint` and `err-sudo-example` for the `--nosudo` path,
-   whose help line in yt-cluster/ytctl/ytctl.1.gz is "show root commands for
+   whose help line in internal code is "show root commands for
    manual execution instead"; no source states a default-on transcript, which
    is the gap pillar 25's wording hides (yt/pillars.md).
 
 6. **The exit code is the whole interface for an unattended run**
    Settles how a script learns what happened: the 30-odd constants of
-   yt-cluster/ytctl/src/exit_codes.rs, with the ones the newer subsystems
+   internal code, with the ones the newer subsystems
    added carrying their meaning in a doc comment - 32 `--skv-approve` refused,
    33 a `--users-db` database missing, 34 `--config-lint` found rows that do
    nothing, 35 `--db-remove` did not read detached in time, 36 sequences not
    switched, 100 unspecified - and that this namespace is not the `YT-Ennn`
    one that `docs.dbinvent.com/errors/<code>` documents
-   (yt-cluster/ytctl/examples.1 §error codes).
+   (internal code codes).
 
 7. **The wizard is thirteen checks with a fix behind each, and the fifth is
    five checks of its own**
    Settles what `--setup` actually is: the thirteen named rows built in
-   yt-cluster/ytctl/src/tui/setup_wizard/mod.rs (GLIBC, PostgreSQL installed,
+   internal code (GLIBC, PostgreSQL installed,
    extension binaries, extension in DB, YtServer service, tables with
    triggers, ClickHouse, users databases, ytserv build, DocumentDB, new
    cluster, zone, shard policy), the five statuses `[ ] [~] [+] [!] [X]`, the
@@ -97,11 +97,11 @@ chapter needs.
    table (default `public.ytctl`, not `yt_config`), one configuration per
    PostgreSQL instance, encrypted under the SECRET, connecting by default as
    the OS user over the local socket - the OVERVIEW paragraph of
-   yt-cluster/ytctl/ytctl.1.gz - and the same table layout, AES-256 and
+   internal code - and the same table layout, AES-256 and
    32-byte base64 key format are read and written by yui, each side keeping
-   the other's fields untouched, per ytcluster_ui/README.md §"One config with
+   the other's fields untouched, per an internal note §"One config with
    ytctl's TUI"; the cipher details and the honest cons of one shared key are
-   in yt-cluster/ytctl/workflow.md §Encryption and ytcluster_ui/README.md's
+   in an internal note's
    own "cons" list.
 
 9. **Uninstall is a mode of its own, and `--dry_run` does not reach it**
@@ -111,8 +111,8 @@ chapter needs.
    touches a database, prints `DROP EXTENSION ... CASCADE` for every database
    it replicates (`--drop-extension` runs them), needs neither the library nor
    ytserv so it works after itself, and is followed by a clean `--batch` -
-   yt-cluster/ytctl/README.md §Purge and the `--purge` help in
-   yt-cluster/ytctl/ytctl.1.gz, which also carries the warning that dry run
+   an internal note `--purge` help in
+   internal code, which also carries the warning that dry run
    does not affect purge.
 
 10. **`--copy`: a node cloned with `pg_basebackup`, in ten steps that each say
@@ -125,14 +125,14 @@ chapter needs.
     request, start PostgreSQL, clear the identity rows the snapshot carried
     over (`leader_uuid`, `term`, `data_version_dump`), write the backup's end
     - the `copy-step-1` through `copy-step-10` and `err-copy-step-*` strings
-    of yt-cluster/ytctl/locales/en.yml, with the `sudo su - postgres` /
+    of internal code, with the `sudo su - postgres` /
     `--copy_pgp_env` / `--nosudo` variant worked in
-    yt-cluster/ytctl/examples.1 §1.1-1.2.
+    internal code-1.2.
 
 11. **Six locales, and an audit that proves only that the keys exist**
     Settles that every user-facing string is a key, not a literal:
-    yt-cluster/ytctl/locales/ holds en, ru, de, fr, ja and zh at 473-476 lines
-    each, and yt-cluster/ytctl/tests/audit_locale.sh compares the `t!("...")`
+    internal code holds en, ru, de, fr, ja and zh at 473-476 lines
+    each, and internal code compares the `t!("...")`
     keys in src against en.yml - a key used but undefined is an ERROR because
     the raw key would reach the user, a key defined but unreferenced only a
     WARNING - which is exactly as far as the check goes.
@@ -156,11 +156,11 @@ chapter needs.
 
 13. **The agentic walk: how the terminal interface got its first real test**
     Settles how something interactive is tested when CI cannot see it: the
-    design in yt-cluster/ytctl/test.md - a tmux driver (`tests/tui_drive.sh`),
+    design in an internal note - a tmux driver (`tests/tui_drive.sh`),
     every screen snapped at 160x48 and 100x30, a fixture of two linked
     clusters and a bare node (`tests/tui_lab.sh`), five fixed questions per
     feature answered yes/partly/no with the snap that shows it - and its first
-    result in yt-cluster/ytctl/test-report-2026-11-09.md: 4 severe, 10 warning
+    result in an internal note 4 severe, 10 warning
     and 1 low found and fixed during the run each with a named test, 16 more
     fixed the same morning, 2 low left open (O17, O18), and a "Not reached,
     and why" list naming the lab's limits (no systemd in a container, so the
@@ -169,7 +169,7 @@ chapter needs.
 14. **Where the argument fails**
     Concedes, from the sources themselves: pillar 25's "showing every command
     it runs" is wider than the `-v`/`-n`/`--nosudo` strings support
-    (yt/pillars.md against yt-cluster/ytctl/locales/en.yml); the wizard that
+    (yt/pillars.md against internal code); the wizard that
     pillar advertises had a fresh-node path that made `public.yt_config`
     before the extension and so never installed it, found by the walk and
     fixed as F2 (test-report-2026-11-09.md), and its join-an-existing-cluster
@@ -179,14 +179,14 @@ chapter needs.
     no rpm or EL9 install is asserted anywhere; `--dry_run` does not cover
     `--purge`, leaving the destructive mode the one with no rehearsal;
     `--batch` on a configured node is idempotent by refusal rather than
-    convergence (50_negative.sh L5); and yt-cluster/ytctl/workflow.md
+    convergence (50_negative.sh L5); and an internal note
     contradicts itself - its W1-W6 tables still read "not implemented" for SQL
     terminal, SSH and provision while its own key tables above them list them
     as implemented - so that document cannot be read as a status report.
 
 15. **What follows**
     Hands over: chapter 03 takes the Vue application built into the yui binary
-    that `ytctl --ui` installs as a service (ytcluster_ui/README.md §Run as a
+    that `ytctl --ui` installs as a service (an internal note as a
     service), 04 the dashboard this chapter only names, 05 the typed editor
     over one cell of `yt_config`; and points back to Part 1 chapter 29 for
     operating the cluster in SQL and chapter 11 for `--purge` as the way back
@@ -200,7 +200,7 @@ chapter needs.
   its own, on a real host or at a given PostgreSQL size.
 - No stated behaviour on a host without systemd beyond the wizard's `[3/5] no
   systemd unit`, and no non-Linux story for ytctl at all;
-  ytcluster_ui/README.md says the web UI runs on Windows and manages Linux
+  an internal note says the web UI runs on Windows and manages Linux
   nodes, and there is no equivalent sentence for ytctl.
 - No install check outside one image: yt-cluster-lite/tests/lxc/env.sh defaults to
   `ubuntu:24.04`, so the rpm, the EL9 glibc 2.34 build and the musl tarball
@@ -209,16 +209,16 @@ chapter needs.
   step 5 of the eight fails, whether the steps already run are left behind, or
   whether `--purge` is safe at that point.
 - No operator-facing table of process exit codes: they exist only as constants
-  in yt-cluster/ytctl/src/exit_codes.rs, while the published error
+  in internal code, while the published error
   documentation (docs.dbinvent.com/errors) covers the `YT-Ennn` namespace
   instead.
 - No interaction rules for `--silent`, `--yes`, `--force`, `--safe` and
   `--failfast` together; the only hint is a combined condition in
-  yt-cluster/ytctl/src/actions/config.rs, which is code, not a contract.
+  internal code, which is code, not a contract.
 - No evidence that the de, fr, ja and zh strings were reviewed by a speaker;
   audit_locale.sh checks key presence against en.yml only, so a wrong
   translation is invisible to it.
-- No screens the book can reproduce: yt-cluster/ytctl/test-snaps/ is excluded
+- No screens the book can reproduce: internal code is excluded
   from git, so any figure of the wizard or dashboard has to be rebuilt from
   the code's own strings rather than cited.
 - No coverage figure for the TUI alone, and none for the installer alone: 78.1
@@ -247,11 +247,11 @@ chapter needs.
   source on repeat installs says the opposite: an existing `ytserver` unit
   cancels the setup unless `--force` (yt-cluster-lite/tests/lxc/50_negative.sh,
   case L5).
-- The plan's named source `ytcluster_ui/README.md` §ytctl TUI does not exist
+- The plan's named source an internal note TUI does not exist
   under that heading. The section is "One config with ytctl's TUI" and it
   covers only the shared encrypted config row, not ytctl's modes, checks or
   batch install; the chapter's real sources are the ytctl subtree in
-  yt-cluster/, which the plan's Part 5 source list does not name.
+  internal code, which the plan's Part 5 source list does not name.
 - Any claim that the control TUI's monitoring, health or alert views are this
   chapter's content. workflow.md documents them view by view, but the plan
   gives the dashboard to chapter 04 and configuration editing to chapter 05,
@@ -259,7 +259,7 @@ chapter needs.
 
 ## On the sources
 
-Read in full: yt-cluster/ytctl/README.md (10.3 K, the mode table, batch, users
+Read in full: an internal note (10.3 K, the mode table, batch, users
 databases, purge, join approval, cluster linking), workflow.md (16.5 K),
 tui-todo.md (11 K), test.md (7.2 K), test-report-2026-11-09.md (15.3 K),
 PACKAGE.md (5.5 K), examples.1 (6 K), man-examples.md, and the generated man
@@ -274,13 +274,13 @@ lxc/50_negative.sh, lxc/20_batch.sh, nightly/results.yaml (newest run
 20261130-040041: lxc 99 passed, 0 failed, 2 minutes, deb 1.21.9 published),
 nightly/coverage.md (run 20261128-040032: ytctl 27,170 lines, 78.1 % covered,
 75.5 % unit, 9.4 % end-to-end), README.md lines 47 and 54. Plus
-ytcluster_ui/README.md (7.8 K) and vkrinitsyn.github.io/yt/pillars.md pillar
+an internal note (7.8 K) and vkrinitsyn.github.io/yt/pillars.md pillar
 25. Style model: cap/p1/16-consistency-as-configuration.md (29.9 K, 14 H2 plus
 Examples and Sources) and cap/p4/01-the-glue-moved-into-the-database.md (15.8
 K); Russian fixed titles taken from cap/ru/p1/16: «Где довод не работает»,
 «Что дальше». Three notes on the plan. (1) Part 5's source-volume estimate
 (~95 K, \"thinnest\") counts ytcluster_ui, nocode and vue-plan only and omits
-the yt-cluster/ytctl subtree, which alone supplies over 90 K of specific
+the internal code subtree, which alone supplies over 90 K of specific
 material for this chapter; hence adequacy abundant, and a 30 K projection
 rather than the part's low baseline. (2) The plan's source name for this row
 is wrong, see unsupported item 4. (3) R4: yt-cluster is an internal

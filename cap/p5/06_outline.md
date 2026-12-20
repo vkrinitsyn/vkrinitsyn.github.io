@@ -17,12 +17,12 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 1. **Without these a node does not start: one generated file and four rows**
    Assembles the actual required set, which no source states as a list:
    `yt.conf` with `max_prepared_transactions`, `yt.node = '<uuid>'` and
-   `shared_preload_libraries` (ytctl/src/actions/utils.rs
+   `shared_preload_libraries` (internal code
    `create_extension_config`, extension_install.rs - the file is fully
    machine-generated and always rewritten, because a stale `yt.node` left a
    node unable to find itself in the roster); the config table, whose absence
    exits 14 after printing the `CREATE` statement, and an unset `yt.node`
-   (SQLSTATE 42704) which exits 14 too (ytserv/src/yt_config.rs
+   (SQLSTATE 42704) which exits 14 too (internal code
    `YtConfig::new`); the C `cluster` row, the node's own N row, and the
    `schema.table` plus database URL carried by the unit (combined-config.md
    §ytctl today).
@@ -32,8 +32,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    EXTENSION`, the self N row and `--peers` N rows, C `cluster`, C
    `min_cluster_size`, the `yt_join_gate` trigger, the unit, restart, opt-in
    `--config-trigger`, `yt_job` sync - and that nothing after them is required
-   of the operator (combined-config.md §ytctl today, §Phase 6; ytctl/README.md
-   §Modes, §Batch setup). Tested in the nightly estate:
+   of the operator (combined-config.md §ytctl today, §Phase 6; an internal note setup). Tested in the nightly estate:
    yt-cluster-lite/tests/lxc/50_negative.sh L5 (missing database and stopped
    PostgreSQL each exit non-zero, never hang, leave no unit; a re-run on a
    configured node exits 0 and changes nothing unless `--force`) and L3 (the
@@ -44,15 +43,15 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    `--batch` writes the given uuid or generates and prints one; present and
    different from `--cluster`, setup refuses (`EC_PARAM_ASC`); present and
    unparseable, it refuses with the row named. The write itself fills only an
-   absent or empty row (ytctl/src/actions/server_config.rs `cluster_step`,
+   absent or empty row (internal code `cluster_step`,
    `cluster_write_sql`, `ensure_cluster_uuid`).
 
 4. **`min_cluster_size`: compiled as 3, installed as a majority of the
    roster**
-   The compiled default is 3 (ytserv/src/rmc.rs `impl Default for SmCfg`), but
+   The compiled default is 3 (internal code `impl Default for SmCfg`), but
    `--batch` with `--peers` seeds `peers/2 + 1` and only when no row exists,
    so a three-node install carries 2 and a five-node install 3
-   (ytctl/src/actions/server_config.rs, the comment naming the cold-start
+   (internal code, the comment naming the cold-start
    election, a pause and a split as what needs that many). What the field
    governs is Part 1 chapter 13's; this section settles only that the
    installed value is not the documented default and why.
@@ -62,21 +61,21 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    `is_single_master` claims the socket only when the database URL is a unix
    socket; over TCP the node takes no events from PostgreSQL and runs as a
    follower rather than a master, with nothing in the configuration marking
-   the difference (ytserv/src/yt_config.rs `is_single_master`,
+   the difference (internal code `is_single_master`,
    `is_unix_socket`, `claim_socket`; the unit ytctl writes passes
-   `host=/var/run/postgresql`, ytcluster_ui/README.md §Run as a service and
-   ytctl/README.md).
+   `host=/var/run/postgresql`, an internal note as a service and
+   an internal note).
 
 6. **`max_prepared_transactions` is a ceiling shared with `max_connections`**
    PostgreSQL's own default of 0 refuses to start with any prepared
-   transaction at all (ytctl/src/actions/copy_action.rs `[copy-start]`); ytctl
-   writes 100 (ytctl/src/cli.rs, `unwrap_or(100)`); each in-flight subterm
+   transaction at all (internal code `[copy-start]`); ytctl
+   writes 100 (internal code, `unwrap_or(100)`); each in-flight subterm
    pins a connection, so the pool was sized to it - and the bench of
    2026-11-09, six synced databases on one node at 100 against
    `max_connections` 100, took every slot including the superuser's reserve
    and the node refused all connections. The fix is the budget formula
    `pool_size` (a fifth or at least 15 reserved, split per database, floor 10,
-   never above `max(max_prepared_transactions, 32)`), ytserv/src/yt_config.rs.
+   never above `max(max_prepared_transactions, 32)`), internal code
    The commented intent to exit when `max_prepared_transactions < 60` was
    never built.
 
@@ -84,12 +83,12 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    carries it**
    The scope table assigns one of Cluster, Node, Database, Runtime to every C
    name: 172 names, 104 Cluster, 55 Node, 5 Database, 8 Runtime, with the unit
-   test `every_config_name_has_one_scope` (ytserv/src/rmc.rs `SCOPE`,
+   test `every_config_name_has_one_scope` (internal code `SCOPE`,
    `scope_of`, `SCOPE_RUNTIME_PREFIX`). A Node setting takes a per-node form
    `C <name>@<uuid>` written on the leader (`per_node_row`, combined-config.md
    D5); the five Database names are `def_sql_timeout_sec`,
    `def_cluster_commit`, `clickhouse_db`, `sg_ignore`, `ignore_sg`
-   (combined-config.md §Phase 3, ytctl/README.md §Users databases); Runtime
+   (combined-config.md §Phase 3, an internal note databases); Runtime
    rows are ytserv's own and are not typed by hand.
 
 8. **Three ways to write a row that does nothing, and the three things that
@@ -98,8 +97,8 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    written into a users database - the third of which used to reconfigure the
    whole cluster from a users database (combined-config.md B4, closed in phase
    3/4). The answers: `ytctl --config-lint`, exit 34 (combined-config.md
-   §Phase 6, ytctl/README.md); `yt_info('c')` marking a name `unknown`; and
-   the editor's own refusals before the write (ytctl/src/tui/config_table.rs
+   §Phase 6, an internal note); `yt_info('c')` marking a name `unknown`; and
+   the editor's own refusals before the write (internal code
    `row_scope_problem`, `row_problem` - one-character module, a name at most
    80 characters with no space, an empty value being a delete, and the A/M/Z
    confirm warnings).
@@ -109,17 +108,17 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    tells you what was written and not what is in effect; they are answered at
    runtime by the `D` letter with i18n descriptions under `H`, both
    runtime-only and not combinable with other letters
-   (ytcluster-types/src/lib.rs `ConfigModule::Defaults`, `::Help`). nocode.md
+   (internal code `ConfigModule::Defaults`, `::Help`). nocode.md
    §1 records `yt_help_with_defaults`, `yt_info('D')`, `('H')`, `('h')` and
    `yt_config_effective` as built, and the UI's own query list is `select *
-   from yt_help_with_defaults` (ytcluster_ui/README.md §TODO). Status, stated:
+   from yt_help_with_defaults` (an internal note). Status, stated:
    the `yt_config_effective` view parses but had not been run, and a 0.5
    install made before it has no such view and no upgrade script
    (combined-config.md §Phase 3).
 
 10. **The defaults that are load-bearing**
     The table of values whose change moves behaviour rather than tuning it,
-    each with its compiled value from ytserv/src/rmc.rs: `def_sql_timeout_sec
+    each with its compiled value from internal code `def_sql_timeout_sec
     = 1`, `tcp_timeout_ms = 100`, `def_cluster_commit = half`, `cluster_wal =
     2` (full, on disk), `parallel_save = 1` (strictly serial), `one_pc = 0`
     (marked experimental, off), `ping_tick_sleep_ms = 1230`, `ping_err_cnt_off
@@ -134,9 +133,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     false`, `colenc_proxy` empty, `open_telemetry = false`,
     `health_proactive_failover = false`, `def_cluster_sequence = false`, every
     `serve_*` false, and `meter_report_url` empty so nothing is sent
-    (ytserv/src/rmc.rs defaults). The operator paths that flip them are
+    (internal code defaults). The operator paths that flip them are
     `--batch --ca-root`, `--link-lower` / `--link-upper` / `--link-neighbor`,
-    `--skv-approve` and the join gate (ytctl/README.md). Said plainly: this
+    `--skv-approve` and the join gate (an internal note). Said plainly: this
     cluster is secure by configuration, not by default.
 
 12. **The console's own configuration, and the two tables both called config**
@@ -144,7 +143,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     systemd nobody answers its questions, so the first start takes
     127.0.0.1:8083 and HTTPS, makes a self-signed certificate and writes a
     `setup-token` the first-run routes require in `X-Setup-Token`
-    (ytcluster_ui/README.md §Run as a service; src/ytc/config.rs
+    (an internal note as a service; src/ytc/config.rs
     `DEFAULT_HOST`, `DEFAULT_BIND`, `DEFAULT_PORT`). Its own row lives in
     `public.ytcc_cfg` (src/main.rs `DEFAULT_SCHEMA_NAME`,
     `DEFAULT_TABLE_NAME`), while the cluster's config table is not configured
@@ -164,14 +163,14 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     stated as such in nocode.md §1; runtime parameters are read-only and only
     for the node itself; and config editing in yui is still TODO, with a
     read-only grid in `ClusterView.vue`, so the only editor shipped is ytctl's
-    TUI (ytcluster_ui/README.md §done, §TODO; nocode.md §1; combined-config.md
+    TUI (an internal note; nocode.md §1; combined-config.md
     §Phase 6 Control TUI).
 
 14. **Where the argument fails**
     Concedes: no source marks any default as dangerous, so the ranking in this
     chapter is derived from what each value feeds rather than documented - the
     only edit warnings that ship are for modules A, M and Z, not for C
-    (ytctl/src/tui/config_table.rs `edit_warning`); most of the config surface
+    (internal code `edit_warning`); most of the config surface
     is unit-tested only, with the phase-7 end-to-end checks written and not
     run at the document's own date (combined-config.md §Phase 3, §Phase 7); no
     check in yt-cluster-lite/tests/lxc names `yt.node` or
@@ -235,7 +234,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   has no source at all.
 - A refusal when a required value is missing. `yt.node` of the wrong length
   and `max_prepared_transactions` below a floor appear as a commented intent
-  in ytserv/src/yt_config.rs and were never built; the only built refusals are
+  in internal code and were never built; the only built refusals are
   the two exit-14 paths (no config table, unset GUC).
 - Any assertion in the test estate that the generated `yt.conf` is correct.
   yt-cluster-lite/tests/lxc has no check naming `yt.node` or
@@ -245,7 +244,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full or in the relevant part: yt-cluster/combined-config.md (89,214
+Read in full or in the relevant part: an internal note (89,214
 bytes, the real one; the plan's 95 K estimate for Part 5's whole corpus is
 separate) - §Terms, §The design in ten lines, §Today (where config is read
 from, module letters, how a write travels, 25_cross_db, ytctl today, the
@@ -255,28 +254,28 @@ twelve B findings), §Every config path, §Target layout, §The combination rule
 first line is "design", and its own status block says phases 0-8 were built
 2026-10-13..16 with the phase-7 e2e checks written and not run - I carried
 that distinction into the sections rather than smoothing it.
-ytcluster_ui/README.md (7,800 bytes) in full, plus sso.sample.toml, TODO.txt,
+an internal note (7,800 bytes) in full, plus sso.sample.toml, TODO.txt,
 nocode.md §1 and version.md. Note on the path: ytcluster_ui is a sibling
 repository at ytcluster_ui, not a directory under yt-cluster, which the plan's
-bare `ytcluster_ui/README.md` could be read as. Supporting code, read because
+bare an internal note could be read as. Supporting code, read because
 the two named sources describe the mechanism but not the values:
-ytserv/src/rmc.rs (the `SCOPE` table, counted by hand - 172 names, 104/55/5/8;
-`impl Default for SmCfg`; `per_node_row`), ytserv/src/yt_config.rs (startup
+internal code (the `SCOPE` table, counted by hand - 172 names, 104/55/5/8;
+`impl Default for SmCfg`; `per_node_row`), internal code (startup
 order, exit 14, `pool_size`, `PG_MAX_PREPARED`, `is_single_master`),
-ytcluster-types/src/lib.rs (`ConfigModule` letters, `Defaults`, `Help`),
-ytctl/README.md (10,294 bytes), ytctl/src/actions/server_config.rs
+internal code (`ConfigModule` letters, `Defaults`, `Help`),
+an internal note (10,294 bytes), internal code
 (`cluster_step`, `ensure_cluster_uuid`, `discovery_sql`, the min_cluster_size
-seed), ytctl/src/actions/utils.rs and extension_install.rs (yt.conf),
-ytctl/src/actions/copy_action.rs (the max_prepared_transactions of 0 note),
-ytctl/src/cli.rs (the 100 default), ytctl/src/tui/config_table.rs
+seed), internal code and extension_install.rs (yt.conf),
+internal code (the max_prepared_transactions of 0 note),
+internal code (the 100 default), internal code
 (`row_problem`, `row_scope_problem`, `edit_warning`),
-ytcluster_ui/src/main.rs, src/ytc/config.rs, src/ytc/db.rs (yui's own
+internal code, src/ytc/config.rs, src/ytc/db.rs (yui's own
 defaults, exit codes, `yt_cfg`), yt-cluster-lite/tests/lxc/50_negative.sh (L3, L5,
 L6 headers). Checked and not found: `yt_help_with_defaults` has no definition
-in the main yt-cluster tree - see gaps. R4 treatment: yt-cluster/** and the
+in the main yt-cluster tree - see gaps. R4 treatment: internal code and the
 ytcluster_ui design docs are internal, so the sections describe shipped
 behaviour and name public identifiers (config keys, exit codes, `yt_info`
-letters, CLI flags, all of which ytctl/README.md and the extension publish)
+letters, CLI flags, all of which an internal note and the extension publish)
 and reproduce no decision log, owner name or dated deliberation; nocode.md and
 TODO.txt are used for status only, not quoted. House style taken from
 cap/p1/16-consistency-as-configuration.md (29,938 bytes), which already owns

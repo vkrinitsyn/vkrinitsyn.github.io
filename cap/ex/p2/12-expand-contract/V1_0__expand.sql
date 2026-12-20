@@ -1,6 +1,6 @@
 -- Roll 1 of 3: EXPAND. Add the new column alongside the old one.
 --
--- Category (1) of sge_worker.md section 6, backward compatible: old code runs
+-- Category (1) of an internal note compatible: old code runs
 -- unchanged against the new schema. Nullable, no default, no constraint, no
 -- backfill. State that classification before the roll starts - it is the
 -- invariant for an agent working unattended (section 9, item 4), and nothing

@@ -41,7 +41,7 @@ WORK="${NEM_WORK:-/tmp/nemesis}"
 LEADER="$NODE1"
 VICTIM="${NEM_VICTIM:-$NODE3}"
 # the origin first, then the other follower, the leader last - the worker's own
-# order (sge_worker.md section 5), imitated here by hand
+# order (an internal note), imitated here by hand
 ORIGIN="$NODE2"
 ROLL="$NODE2 $NODE3 $NODE1"
 ALL="$NODE1 $NODE2 $NODE3"
@@ -88,7 +88,7 @@ say "writer started (pid $WRITER), log $LOG"
 sleep 3
 
 # ---- the roll, by hand, with one node killed in the middle of it ------------
-# Each node's own DDL: it does not replicate (sge_worker.md section 1). The real
+# Each node's own DDL: it does not replicate (an internal note). The real
 # worker applies it through a row and moves node by node; this script does the
 # same by hand, so that a three-node lab needs no worker to show the case.
 say "-- the roll: add a nullable column to $T, one node at a time, $ROLL"

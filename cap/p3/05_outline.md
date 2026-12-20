@@ -24,7 +24,7 @@ chapter needs.
    etcds has no consensus, no persistence, no leases, while the config table
    already has a single writer, quorum, durability across a full restart,
    recon that keeps X rows in, and never crosses a relay.
-   `ytserv/skv-secrets.md` §§"Where I had to choose" (D4), "The `/secret/`
+   an internal note §§"Where I had to choose" (D4), "The `/secret/`
    namespace in etcds" → Where the data lives; read against Part 4 ch. 01's
    four-contract table
 
@@ -36,7 +36,7 @@ chapter needs.
    `[A-Za-z0-9_.:/-]{1,200}` never starting with `@`; and the scope rule that
    X, K and J are the catalog's alone, an X row in a users database refused on
    the origin (`dbreg::scope_refusal`), written-not-applied where it arrives,
-   counted ignored at load. `ytserv/skv-secrets.md` §§Where the data lives,
+   counted ignored at load. an internal note the data lives,
    Scope
 
 3. **The envelope, and the four substitutions its AAD refuses**
@@ -45,7 +45,7 @@ chapter needs.
    a row copied to another name, another cluster, another version or another
    position does not open; a truncated envelope and an unknown format version
    are rejected structurally, before any decryption; format 2 holds a
-   rotation's payload sealed whole. `ytserv/skv-secrets.md` §§Crypto suite,
+   rotation's payload sealed whole. an internal note suite,
    Tests (unit: envelope round trip, wrong name/cluster/version/position),
    Rotating a secret's value
 
@@ -57,8 +57,7 @@ chapter needs.
    operator approved - never from the KV plane, because a key read from a
    plaintext spoofable plane was the predecessor design's own exposure (D3,
    and the relay's third step). A follower holds nothing until it enrolls and
-   is approved, and says so truthfully meanwhile. `ytserv/skv-secrets.md`
-   §§The rules, Where I had to choose (D3), The relay;
+   is approved, and says so truthfully meanwhile. an internal note rules, Where I had to choose (D3), The relay;
    `topology/34_skv_store.sh` K3, K11
 
 5. **`/secret/` is local, read-only, and never broadcast**
@@ -71,7 +70,7 @@ chapter needs.
    means consumers of it see nothing while values are unaffected, refreshed
    from the rows on the next config tick, and after a full restart each node
    opens its own wraps from its own database with nothing needed from the
-   network. `ytserv/skv-secrets.md` §§The policy ytserv gives etcds, Failure
+   network. an internal note policy ytserv gives etcds, Failure
    and recovery; `etcd/agent.md` §The secret mirror; enforcement across range,
    watch and snapshot regression-checked by `topology/34_skv_store.sh` K9 (a
    remote get refused, a remote range over everything returning no `/secret/`
@@ -85,8 +84,8 @@ chapter needs.
    the app key when there is one; a value handed to an external process goes
    by a pipe or a `memfd`, never a file; plaintext exists in ytserv's memory
    alone - the live master-key versions and a value during use, in a zeroized
-   buffer with `PR_SET_DUMPABLE` cleared. `ytserv/skv-secrets.md` §§Encryption
-   at rest, Crypto suite (memory); `secrets.md` R18; tested by
+   buffer with `PR_SET_DUMPABLE` cleared. an internal note
+   at rest, Crypto suite (memory); an internal note R18; tested by
    `topology/34_skv_store.sh` K6 (no plaintext in any config row on any node)
    and `36_skv_rppd.sh` R4 (not in the sink, not `rppd_function_log`, not the
    config table)
@@ -99,8 +98,7 @@ chapter needs.
    standing in for the ACL as the cited design intended. The four admitted
    paths and who each really admits - ytserv's in-process `skv::open(name)`,
    rppd's `SECRET`, a pipe to an external process, `ytctl --skv get --to
-   <path>` - and the fifth that returns nothing: SQL. `ytserv/skv-secrets.md`
-   §Who may read
+   <path>` - and the fifth that returns nothing: SQL. an internal note may read
 
 8. **A function's list of secret names is its grant**
    rppd's `SECRET.get`, `get_bytes`, `check` and `names`, open only for the
@@ -113,7 +111,7 @@ chapter needs.
    `ETCD` client is not the path: it dials `bind:port`, so a LAN bind is not
    loopback and `local_only` refuses it, and if it worked every local process
    would read the same values. `rppd/README.md` §Secrets `SECRET`;
-   `ytserv/skv-secrets.md` §Who may read and Y2; `topology/36_skv_rppd.sh`
+   an internal note may read and Y2; `topology/36_skv_rppd.sh`
    R2-R4
 
 9. **A consumer that is not a node: ytproxy enrolls through the KV**
@@ -129,7 +127,7 @@ chapter needs.
    because the MAC sits in etcd for its readers, and a random `SECRET` of 32
    characters or more, or a key file, is still the way. It must run on the
    node's own host, since the mirror answers loopback callers only, and it is
-   retired as a node is. `ytproxy/README.md` §`[skv]`; `secrets.md` §R2 in
+   retired as a node is. an internal note §`[skv]`; an internal note in
    detail and §Dependencies this work added (the rework to an etcd client
    only, sharing no cluster code)
 
@@ -145,8 +143,8 @@ chapter needs.
     the node's own `served_out` check before the bridge starts and again at
     every change it sends, because the bridge reads in-process and would
     otherwise send the `@meta` wraps and public keys to a broker.
-    `ytserv/skv-secrets.md` §The etcds bridge in ytserv-all; `etcd/agent.md`
-    §The bridge; `secrets.md` V2; end to end `topology/36b_skv_bridge.sh`
+    an internal note etcds bridge in ytserv-all; `etcd/agent.md`
+    §The bridge; an internal note V2; end to end `topology/36b_skv_bridge.sh`
 
 11. **Rotating a value while both of them are accepted**
     The part of rotation a consumer sees, as against chapter 15's rotation of
@@ -159,7 +157,7 @@ chapter needs.
     payload so the old value and the timers are as protected as the values;
     and the refusal that keeps a mixed cluster safe - a member that cannot
     open format 2 says so in its pings and the rotation is refused until every
-    member has. `ytserv/skv-secrets.md` §Rotating a secret's value;
+    member has. an internal note a secret's value;
     `rppd/README.md` §Secrets `SECRET`; tested `topology/34_skv_store.sh` K15
     (hard discard, no value in any config row) and `36_skv_rppd.sh` R5-R10
     (the use-driven discard with a server function as the consumer)
@@ -174,7 +172,7 @@ chapter needs.
     and the backlog. `ytctl --skv put` reads from stdin without echo and never
     from argv, `--skv get` writes a 0600 file unless `--print` is asked for,
     and every changing call travels a unix-socket-only admin service MACed
-    under the app key. `ytserv/skv-secrets.md` §§Operator surface, `yt_info`;
+    under the app key. an internal note surface, `yt_info`;
     tested `topology/34_skv_store.sh` K7 (names and versions, never a value)
     and K8 (a call without the MAC refused)
 
@@ -188,8 +186,8 @@ chapter needs.
     mandatory for a hierarchy - an upper, lower or neighbour relation is
     refused unless the store and peer TLS are on in both clusters, a decision
     that also made the topology, resilience-under-change and hierarchy
-    fixtures run on the store. `ytserv/skv-secrets.md` §§The rules, Config
-    (module C), Hierarchy and the app key (H1, H2); `ytserv/skv.md` §The
+    fixtures run on the store. an internal note rules, Config
+    (module C), Hierarchy and the app key (H1, H2); an internal note
     contract
 
 14. **Where the argument fails**
@@ -209,9 +207,9 @@ chapter needs.
     is why names are plaintext and the mirror is a convenience rather than an
     API. Plus the test status said plainly: the store suites were green on a
     four-node fixture on a named date, and no dedicated store suite is in the
-    nightly. `ytserv/skv-secrets.md` §§Threat model (Adversaries, Out of scope
+    nightly. an internal note model (Adversaries, Out of scope
     stated), Module K and the marg app key, Found on the way (E5, E6), Built;
-    `secrets.md` A3, W1
+    an internal note A3, W1
 
 15. **What follows**
     Hands over: identity and sessions next (chapter 06), the levels and groups
@@ -260,14 +258,14 @@ chapter needs.
   source is a diagram.
 - Whether any published configuration reference still carries settings this
   design removed (the predecessor's storage-mode knob, since durability is no
-  longer a choice) was not checked: `combined-config.md` is the book's single
+  longer a choice) was not checked: an internal note is the book's single
   source of truth for configuration under R7 and was not read for this
   chapter.
 - A disclosure decision is needed before this chapter is written, and it is
   narrower than PLAN.md R4's open item about internal identifiers. The policy
   defects found in the embedded KV while this was built are all fixed and
   shipped, and the house style says a fixed defect is content; but they are
-  written down in an internal file, and R4 holds `secrets.md` §Findings to
+  written down in an internal file, and R4 holds an internal note to
   mechanisms only. The chapter as skeletoned describes the shipped policy and
   the checks that hold it, and names no attack path - the author should
   confirm that is the right line, or allow the Jepsen treatment (named, fixed,
@@ -275,13 +273,13 @@ chapter needs.
 
 ## In the contract, in no source read
 
-- The plan's named sources do not support this chapter. `secrets.md` §etcds is
+- The plan's named sources do not support this chapter. an internal note is
   a six-row table about etcds' own secrets - the peer token, bridge passwords,
   its client TLS key, its accounts - and says exactly one thing about this
   chapter's subject: that `/secret/` holds ytserv's envelopes, is served to a
   local caller only, and is encrypted under the store's chain. Pillar 14 is
-  one sentence. The chapter above is written from `ytserv/skv-secrets.md` and
-  `ytserv/skv.md`, which the plan names for no Part 3 chapter at all. That is
+  one sentence. The chapter above is written from an internal note and
+  an internal note, which the plan names for no Part 3 chapter at all. That is
   a plan correction to make in the table, not a licence taken.
 - "No separate vault" is a pillar's phrasing and the sources support only the
   deployment half of it: no second process, no second lifecycle. They
@@ -326,25 +324,25 @@ contract-publishing pattern this chapter inherits, and its four-contract
 table); cap/ru/p1/16-consistency-as-configuration.md for the two standing
 Russian closers, which I have used verbatim.  Named sources:
 vkrinitsyn.github.io/yt/pillars.md pillar 14 exists, one sentence.
-yt-cluster/secrets.md exists, 64 K; its §etcds is a six-row table whose single
+an internal note exists, 64 K; its §etcds is a six-row table whose single
 relevant row is the `/secret/` line. Both named sources together are under 1 K
 of material about this chapter's subject, which is why adequacy is reported
 against the sources actually used rather than the ones named.  Sources
-actually used, all present: yt-cluster/ytserv/skv-secrets.md (97.6 K, status
+actually used, all present: an internal note (97.6 K, status
 "built", the authoritative document - §§Where this comes from, Where I had to
 choose, Scope, The rules, Today in the tree, Threat model, Key hierarchy,
 Crypto suite, The /secret/ namespace in etcds with its four subsections and
 the bridge subsection, Rotation, Rotating a secret's value, Module K and the
 marg app key, Failure and recovery, Operator surface, Config, Found on the
 way, Tests, Phases, Built, Hierarchy and the app key H1-H13);
-yt-cluster/ytserv/skv.md (18.3 K, the join gate and the SQL approval, read for
+an internal note (18.3 K, the join gate and the SQL approval, read for
 the two sentences chapter 05 needs and otherwise left to chapters 03 and 04);
-yt-cluster/secrets.md §§The rule, Roots, YT Cluster, etcds, R2 in detail,
+an internal note rule, Roots, YT Cluster, etcds, R2 in detail,
 Repos to modify, Implementation plan P3b, Dependencies this work added, Review
 of the etcd-only rework, Release notes; etcd/agent.md §§The secret mirror, The
 bridge, Auth - not adopted yet (and its `peer_token` row); rppd/README.md
-§Secrets `SECRET`; ytproxy/README.md §`[skv]`. The etcd repo and rppd are
-public per R4 and may be quoted; skv-secrets.md, skv.md and secrets.md are
+§Secrets `SECRET`; an internal note §`[skv]`. The etcd repo and rppd are
+public per R4 and may be quoted; an internal note, an internal note and an internal note are
 internal, so the skeleton above uses them for mechanism and shipped behaviour
 and reproduces no decision log, no owner attribution and no date-stamped
 deliberation.  Test evidence, read as headers rather than inferred:
@@ -355,13 +353,13 @@ remote range returning no /secret/ key, K12 rotation with no failing read, K15
 the value rotation); 36_skv_rppd.sh (R1-R10, the SECRET consumer and the
 use-driven discard); 36b_skv_bridge.sh; 35_skv_mtls.sh; 98_skv_join.sh;
 skv_lib.sh. yt-cluster-lite/tests/skv/ does not exist: the fixture-B scripts
-01_genesis through 05_tls named in skv-secrets.md §Tests, and the 97/99/93/94
+01_genesis through 05_tls named in an internal note the 97/99/93/94
 scripts in yt-cluster-lite/tests/topology/PLAN.md, are proposals, and the built
 coverage is the topology scripts above. Nothing in this skeleton cites a
 proposed script as evidence.  Two things I did not verify and have listed as
 gaps rather than asserted: which suites the nightly badge actually runs
 (yt-cluster-lite/tests/nightly/results.yaml not read), and whether
-yt-cluster/combined-config.md still lists any removed store setting. A
+an internal note still lists any removed store setting. A
 recursive find under yt-cluster timed out and was not needed; every file above
 was reached by direct path.
 

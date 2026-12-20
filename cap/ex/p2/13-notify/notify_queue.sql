@@ -1,6 +1,6 @@
 -- Wiring the notification, and reading the three-step contract from SQL.
 --
--- All of it shipped, yt-cluster/sge_worker.md sections 2 and 5. Run on one
+-- All of it shipped, an internal note Run on one
 -- node, through the sync path, so it reaches every node.
 
 -- 1. the queue a roll's finish or failure goes on. A `C` row: the cluster's

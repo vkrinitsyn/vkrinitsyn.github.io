@@ -220,7 +220,7 @@ late is actually in.
   succeeded and was wrong is the reserved compatibility material's question.
 - **No cluster.** The contract step on a cluster - the gate holding a column one
   node still has out of comparison until the drop has rolled everywhere - is
-  `yt-cluster/sge_worker.md`'s and chapter 14's, and nothing in this directory
+  an internal note's and chapter 14's, and nothing in this directory
   touches it.
 - **No measurement.** How often a contract step is done with one edit, and what
   it costs when it is, is not counted anywhere in this book or in the sources.
@@ -234,7 +234,7 @@ later SQL script will be created again on the next run while the `V` script will
 not run again, and the one-line fix: remove the entity from the YAML file.
 Design position, undated, carrying no measurement; article 06, on migrating from
 Flyway and Liquibase, for `IF NOT EXISTS` and `UNDO` as perpendicular concerns.
-`yt-cluster/sge_worker.md`
+an internal note
 §*Expand / contract* for the operating instruction that a contract step is
 always an explicit `V...sql` script and never a YAML schema, "because
 SchemaGuard YAML only adds and amends, it never drops a column". `sge/src/lib.rs`

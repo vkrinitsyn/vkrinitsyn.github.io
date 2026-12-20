@@ -18,17 +18,17 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    Unchanged from step 1: while node 3 of 6 migrates three nodes have the new
    schema and three the old and both serve traffic, there is no window in
    which this is untrue, and it is structural because DDL deliberately does
-   not travel the row-replication path (yt-cluster/sge_worker.md §0, §1 'Is
+   not travel the row-replication path (an internal note 'Is
    not: replication of DDL', §6 opening) - with the all-at-once mode
    compressed to one sentence here and handed to 2.13 as 00_outline directs,
    since it shortens the interval and leaves the mixed schema intact
-   (yt-cluster/sge_worker.md §5 'All at once', release note 1.20.10).
+   (an internal note 'All at once', release note 1.20.10).
 
 2. **Two ways to be safe, and there is no third**
    The two categories as before - (1) backward compatible: nullable column,
    new table/index/view, widened type, optional function parameter, and this
    should be the overwhelming majority; (2) schema-adaptive code deployed
-   before the migration, never with it (yt-cluster/sge_worker.md §6 (1) and
+   before the migration, never with it (an internal note (1) and
    (2); sge/README.md §YT Cluster) - now opening with the provenance clause
    the new material supplies: the same rule, in the same words, with 'widening
    a string or a number is quite OK', is the author's position for a single
@@ -44,8 +44,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    renaming a column or table in place, NOT NULL without a default, narrowing
    a type or tightening a constraint, changing a function signature in place)
    with the symmetry that makes it a rule - such a change breaks the
-   un-migrated nodes and equally the migrated ones (yt-cluster/sge_worker.md
-   §6 'What breaks'; sge/README.md; the mechanical mirror of the widening rule
+   un-migrated nodes and equally the migrated ones (an internal note 'What breaks'; sge/README.md; the mechanical mirror of the widening rule
    is schema_guard/agent.md's 'type narrowed or incompatible - refused unless
    with_size_cut') - plus one new paragraph the list did not contain: changing
    a column's nullability silently changes what an already-shipped CSV means,
@@ -65,7 +64,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    read is a fact about application code, the unattended-operator invariant is
    to refuse rather than assume and to state the classification in the report
    before the roll, and marking the non-compatible statements in the plan
-   digest is listed as later work, not built (yt-cluster/sge_worker.md §6, §9
+   digest is listed as later work, not built (an internal note
    invariant 4 and 'Before a roll', §12 gap 7 and 'Later').
 
 5. **Expand and contract: three rolls, each one safe alone**
@@ -73,13 +72,13 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    deploy code (write both, read new with fallback to old, backfill), contract
    (drop the old once nothing reads it - compatible because by then it is
    genuinely unused), and a rename is expand/contract with a copy in the
-   middle, never a rename (yt-cluster/sge_worker.md §6 'Expand / contract').
+   middle, never a rename (an internal note 'Expand / contract').
 
 6. **The contract step is an explicit script, never a declaration**
    Unchanged: the drop is always a versioned V…sql and never a YAML schema
    because SchemaGuard's YAML only adds and amends, and the schema gate holds
    a column one node still has out of comparison until the drop has rolled
-   everywhere (yt-cluster/sge_worker.md §6 item 3; sge/README.md §Schema files
+   everywhere (an internal note item 3; sge/README.md §Schema files
    and the deploy-by-definition restriction notice, which also fixes what YAML
    will not express - constraints on existing columns, FKs only as SQL; the
    no-DROP rule itself is 2.04's and is cited).
@@ -91,7 +90,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    the column as a statement naming an unknown column and fails (`party short`
    / `no response from any nodes`), writes on un-migrated nodes commit, a
    failed write leaves nothing behind anywhere and nothing fails once every
-   node has the change (yt-cluster/sge_worker.md §6 'Writes to the changing
+   node has the change (an internal note 'Writes to the changing
    table, while it rolls'; release note 1.18.86 §Changed;
    topology/32_schema_change.sh header S2) - with two additions: the
    operator's third option from the new material, a read-only maintenance mode
@@ -124,8 +123,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    before the application release, schema-adaptive code goes before its
    migration and never with it, the contract step is its own roll after the
    application is out, and a failed roll's message stops the release rather
-   than letting it proceed on a half-rolled schema (yt-cluster/sge_worker.md
-   §5 'From an outside CI' steps 1-3 and its closing paragraph, §6 (2)).
+   than letting it proceed on a half-rolled schema (an internal note 'From an outside CI' steps 1-3 and its closing paragraph, §6 (2)).
    Design position; the article's checks are single-database.
 
 10. **Code that ships with the schema: the case where 'before, never with it'
@@ -179,7 +177,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     default, and the contract step - and it is held out of the automated run
     by the owner's call of 2026-10-12 until a TCP spare stops missing rows
     committed during a roll, run by hand on a running fixture meanwhile
-    (yt-cluster/sge_worker.md §10 'Tested'; topology/32_schema_change.sh
+    (an internal note 'Tested'; topology/32_schema_change.sh
     header; topology/run_a.sh lines 145-147; topology/README.md line 76).
     Nothing in the new material is a test, and no article's screenshot is
     cited as one.
@@ -191,7 +189,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     wrong side of a subterm corrupts the meaning of rows on some nodes and not
     others, and the advice is not to roll under heavy write load on the tables
     touched (vkrinitsyn.github.io/yt/pillars.md pillar 19 against
-    yt-cluster/sge_worker.md §10 'Not built' and §11; yt-cluster/rdbm.md §3,
+    an internal note 'Not built' and §11; an internal note,
     design only) - stated once here as the rule's limit, with 2.17 owning it
     as status.
 
@@ -207,7 +205,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     design positions, worked on a single database under the product's older
     name, with nothing in any source showing
     database-verify-application-verify executed against a rolled cluster
-    (yt-cluster/rdbm.md §3, §6; yt-cluster/sge_worker.md §10, §12 gap 7;
+    (an internal note; an internal note gap 7;
     topology/run_a.sh; cap/p4old/03, 04, 06).
 
 15. **What follows**
@@ -224,7 +222,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     the Flyway and Liquibase UNDO comparison; 2.17 for the
     verified-and-not-built ledger; and Part 1 chapter 22 for the same shape on
     data (cap/PLAN.md §4 Part 2 and its author's notes of 2026-11-30;
-    yt-cluster/sge_worker.md §§5, 7, 8).
+    an internal note).
 
 ## What no source provides
 
@@ -290,7 +288,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 ## In the contract, in no source read
 
 - That a rolled migration is ordered against concurrent writes. Pillar 19
-  claims it publicly; sge_worker.md §10 and rdbm.md §3 say it is not built and
+  claims it publicly; an internal note §3 say it is not built and
   name it the real correctness problem. The chapter carries the discrepancy,
   not the pillar.
 - That the breakage list is observed. The five shapes come from the project's
@@ -325,7 +323,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 - That two-phase or blue-green deploy is part of the cluster's roll.
   cap/p4old/04's phases and its blue-green sequence are written for one
   database and one application server; the cluster's slots come from
-  sge_worker.md §5, and the two must not be printed as one mechanism.
+  an internal note the two must not be printed as one mechanism.
 
 ## On the sources
 
@@ -364,7 +362,7 @@ its three-valued verdict and the with_size_cut asymmetry, which is exactly
 incompatible' - are handed to the two chapters being specified in the separate
 session, with one clause kept here. One stale-comment warning from step 1
 stands and should go to the author with this chapter: 32_schema_change.sh's
-header credits the node order to yt_migrate(), which sge_worker.md's status
+header credits the node order to yt_migrate(), which an internal note's status
 table records as dropped, and PLAN.md's row 13 still says 'the leader expands,
 the scheduler executes', which no source supports - chapter 12's leader-last
 reasoning about DDL locks depends on it. PLAN.md's note also names

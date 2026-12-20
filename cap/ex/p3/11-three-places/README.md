@@ -132,4 +132,4 @@ It opens no socket, reads no file and writes nothing.
 ## Source
 
 The mechanism is the chapter's, read from `schema_guard/README.md` section Row
-access and `ytproxy/README.md` section Rewriting the SQL (MIT).
+access and an internal note the SQL (MIT).

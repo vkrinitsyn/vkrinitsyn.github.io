@@ -6,7 +6,7 @@ of a test that runs unattended, with the assertion named. The cluster half is
 the nightly's second topology group (`topology/run_a.sh`, `PART_2`); W18 to W22
 are the groups this directory is built from, with W25 for the dump kind and W26
 for the CI's way in. The unit half is
-`ytserv/src/state/sge_worker_test.rs`, run by `cargo test --workspace` in the
+internal code, run by `cargo test --workspace` in the
 nightly's `unit` suite. `check.sql`, `nothing-applied.sql` and `check.sh` here
 are the same sequence driven by `psql` instead of the repository's fixture
 helpers, and they **were not run**: the authoring machine has no PostgreSQL, no
@@ -35,7 +35,7 @@ the three `select`s are allowed to say.
 
 ### The interface is a row, and the row is the whole interface
 
-**Shipped**, `yt-cluster/sge_worker.md` section 7. Three kinds, one trigger:
+**Shipped**, an internal note Three kinds, one trigger:
 
 ```sql
 insert into public.sge_history (source, source_type, version, msg)
@@ -57,7 +57,7 @@ as an interface.
 
 ### The verdict is a sentence with up to three clauses
 
-**Shipped**, `CheckOutcome::msg()` in `ytserv/src/state/sge_worker.rs`:
+**Shipped**, `CheckOutcome::msg()` in internal code:
 
 ```text
 yt:same
@@ -155,7 +155,7 @@ disturbed.
 
 ### Three limits, and they are limits rather than measurements
 
-**Shipped** constants in `ytserv/src/state/sge_worker.rs`:
+**Shipped** constants in internal code:
 
 | constant | value | what it bounds |
 |---|---|---|
@@ -174,8 +174,8 @@ its check rows. `ex/p2/14-node-answers/` has the arithmetic for why 20.
 
 ### A CI reaches this without rights on the history table
 
-**Shipped**, `yt-cluster/sge_worker.md` section 12 gap 6 and
-`ytserv/src/state/sge_worker.rs` - two functions and `SELECT` on the check
+**Shipped**, an internal note gap 6 and
+internal code - two functions and `SELECT` on the check
 tables, granted to the role named in `C sge_role`. `CI_ROWS` is the whitelist,
 and it is exactly four words: `yt:roll`, `yt:plan`, `yt:snapshot`, `yt:dump`.
 **W26** asserts the whole boundary on a cluster:
@@ -204,7 +204,7 @@ queue is configured.
 
 The quoted half needs nothing: it is read out of
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` (W18 to W22, W25, W26) and
-`ytserv/src/state/sge_worker_test.rs`. To run them:
+internal code. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker                   # the unit half
@@ -258,7 +258,7 @@ them is about rows that only that node holds.
 
 - **Nothing here was run**, so no verdict, md5, size or timing in this README
   came from a cluster. Every statement quoted is quoted from the test, from the
-  source, or from `sge_worker.md`.
+  source, or from an internal note.
 - **The cost of a check.** No source gives it at any cluster size, and this
   directory measures nothing: not the wall time of a plan, a snapshot or a dump,
   not the bytes each node's text runs to, not what a dump's `pg_dump` costs a
@@ -280,18 +280,18 @@ them is about rows that only that node holds.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 7, *Comparing every node: a plan, a snapshot
+an internal note, *Comparing every node: a plan, a snapshot
 and a dump*, for the three inserts, the verdict grammar, the 30 s and 10 minute
 limits, the last 20 checks, the groups view, the refusals, that it stops nothing
 and the queue message. Section 12's table of what the design builds on, and gap
 6 for the CI having no access of its own.
-`ytserv/src/state/sge_worker.rs` - `check_kind` for the three words;
+internal code - `check_kind` for the three words;
 `CheckOutcome::msg()` and `check_outcome` for the verdict and the reference;
 `sge_check_finish` for the per-node rows, the `nullif($5, '')`, the `refused`
 row, `ok = false` and the retention statement; `sge_notify_check` for the queue
 message; `CI_ROWS`, `AWAY_WAIT`, `CHECK_LIMIT`, `CHECK_KEEP`, `CHECKS_KEPT` and
 `CHECK_MAX` for the constants; `check_table_sql` for the check table's columns.
-`ytserv/src/state/sge_worker_test.rs` - `a_check_compares_what_nodes_answered`,
+internal code - `a_check_compares_what_nodes_answered`,
 `a_check_is_refused_when_nodes_differ_by_design`, `a_checks_tag_names_its_
 database`, `a_dump_is_a_check_with_its_groups`,
 `a_checks_report_is_kept_per_node_and_its_row_marked`,

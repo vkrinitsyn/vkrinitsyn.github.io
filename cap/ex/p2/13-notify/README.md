@@ -8,7 +8,7 @@ code. `ci_wait.sh`, the polling path on a real cluster, and `notify_queue.sql`,
 the wiring, **were not run**: the authoring machine has no PostgreSQL, no
 container runtime and no cluster, so **no output is shown for either of them
 anywhere**. `message.json` is the message's shape with placeholder values; the
-`failed` object in it is quoted from `yt-cluster/sge_worker.md` section 5.
+`failed` object in it is quoted from an internal note
 **Requires:** for `receiver.py`, `python3` and nothing else - no arguments, no
 environment, no network, and it is deterministic. For `ci_wait.sh`: a cluster
 with module `M` holding a row, `psql` on the machine the CI step runs on, and
@@ -33,8 +33,7 @@ One message, and the three things a receiver must do because of how it travels.
 ### The message, and why the worker sends it itself
 
 On finish or failure the cluster worker puts **one** JSON message on the etcd
-queue the `C sge_notify_queue` row names. **Shipped**, `sge_worker.md`
-section 5; `message.json` carries the shape with every value as a placeholder.
+queue the `C sge_notify_queue` row names. **Shipped**, an internal note; `message.json` carries the shape with every value as a placeholder.
 `outcome` is `finished` or `failed`, and `commit` holds what the roll deployed -
 a whole commit, or an archive's tag `zip:<name>@<12 hex md5>`.
 
@@ -263,26 +262,26 @@ at least once, memory only - are quoted from that document and from
 `etcd/queue.md`, not demonstrated.
 
 **There is no alert sink.** `sge` results reach none, and adding them is the
-fourth item in the order of work of `yt-cluster/alerts.md`, a file headed
+fourth item in the order of work of an internal note, a file headed
 "Nothing here is built". A reader wiring this up should expect to build the
 receiving end, which is what `receiver.py` is a sketch of.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 2 for the `C sge_notify_queue` row and the
+an internal note - section 2 for the `C sge_notify_queue` row and the
 logged-only default, section 5 for the message and its JSON, `outcome`,
 `commit`, the worker sending it itself because the history is local, the bridge
 settings, the at-least-once and memory-only warning, the three-step contract,
 and a refused row putting nothing on the queue; section 7 for the `msg`
 vocabulary the rows are read by and for a check's own message. Status header:
 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
-`ytserv/src/state/sge_worker.rs`, `sge_notify()` - the field list, the queue
+internal code, `sge_notify()` - the field list, the queue
 key, and the `notified` set keyed `db/version/outcome`;
-`ytserv/src/state/sge_worker_test.rs`,
+internal code,
 `what_a_roll_ends_in_is_said_once_and_a_finished_roll_is_told_to_every_member`,
 a `#[test]` function in the product's own source, compiled and run by
 `cargo test` in `ytserv`. `etcd/queue.md` lines 73 and 85 for at-least-once
 delivery and the memory-only queue; `etcd/bridge.md` line 109 for at least once
 on the bridge and line 108 for the dead-letter queue being memory only too.
-`yt-cluster/alerts.md`, 2026-11-05, headed "Nothing here is built", for `sge`
+an internal note, 2026-11-05, headed "Nothing here is built", for `sge`
 results reaching no alert sink. `ex/README.md` defines the four classes.

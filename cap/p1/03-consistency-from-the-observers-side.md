@@ -588,8 +588,6 @@ Project material:
   and finding 3, whose wording this chapter quotes rather than paraphrases.
 - `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - the remote-leader
   measurements, source of the 2.50 ms `checkin`.
-- `combined-config.md` - `nodes`, `half`, `at_least`, `sc`, `wal` as per-table
-  settings; the reference chapter is 16.
 - `cap.md` §3.3 - per-table consistency as the article states it.
 - `yt-cluster-lite/tests/jepsen/findings.md` - the 51 findings. The ones bearing on
   ordering, conflict refusal and 2PC are cited in the chapters that cover those

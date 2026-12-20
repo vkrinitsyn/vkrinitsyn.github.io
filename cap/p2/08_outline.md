@@ -92,7 +92,7 @@ chapter needs.
    (`pg_trigger`), :493, :665 (`pg_constraint`), :741 (`table_privileges`),
    :39-61 (`PgTable`); sge/src/dbm_log.rs:715-737 (the zeroed fields);
    sge/rollout.md §Built in sge, "Not judged"; sge/src/i18n/en_clc.yaml:85;
-   yt-cluster/sge_worker.md §12 gap 3. Status: shipped; derived from source,
+   an internal note gap 3. Status: shipped; derived from source,
    no document states it.
 
 5. **A snapshot compares by its text**
@@ -267,7 +267,7 @@ chapter needs.
     redefined function) still is, the topology suite still uses `pg_dump`, and
     nothing re-measures the decision. The per-node mechanics - the request
     row, the groups view, the no-answer rule - are chapter 14's. Sources:
-    yt-cluster/sge_worker.md §7 and §12 (gap 3, Design 6, Decided 3, Later);
+    an internal note (gap 3, Design 6, Decided 3, Later);
     yt-cluster-lite/tests/topology/38_sge_worker.sh cases W19-W21 and W25a-W25k;
     sge/src/dbm_log.rs:800-823; sge/rollout.md §Built in sge. Status: the
     pg_dump decision shipped and tested; the deeper snapshot now shipped; the
@@ -295,8 +295,7 @@ chapter needs.
     catalog. Sources: sge/README.md §Schema snapshot restriction notice;
     sge/src/dbm_compare.rs; sge/src/dbm_log.rs:715-737, 800-823;
     sge/src/dbm_etl.rs:430, 481; sge/tests/test_scen/case2/dump.yaml:102,124;
-    sge/rollout.md; sge/TODO.md; sge/release-notes/; yt-cluster/sge_worker.md
-    §12 Later.
+    sge/rollout.md; sge/TODO.md; sge/release-notes/; an internal note Later.
 
 15. **What follows**
     Hand-offs, including two this pass has to make. Chapter 10 for where the
@@ -320,7 +319,7 @@ chapter needs.
 
 - No measurement anywhere of what a snapshot costs: no timing, no output size,
   no lock behaviour on a large or production catalog. The cluster's dump
-  states a 10 s lock wait (sge_worker.md §7); the standalone snapshot states
+  states a 10 s lock wait (an internal note); the standalone snapshot states
   nothing, so the chapter still cannot tell a reader whether `sge snapshot` is
   safe against a busy primary.
 - Still no worked cross-environment comparison.
@@ -365,7 +364,7 @@ chapter needs.
 - PLAN.md's row 09 is still wrong in one place and short in another: its
   second citation, sge/README.md §Checks, is `cargo audit` / `cargo geiger`
   and contributes nothing to dump, compare or reverse engineering (correct it
-  to §"Schema snapshot restriction notice" plus sge_worker.md §12 gap 3); and
+  to §"Schema snapshot restriction notice" plus an internal note gap 3); and
   diff-data, load-bearing for the compare half, is named in no PLAN.md source
   row. sge/rollout.md and the author's p4old articles should be added to the
   row as well.
@@ -391,11 +390,11 @@ chapter needs.
   Nothing supports a claim that a database can be rebuilt from its snapshot.
 - "The catalog limits that bound it" as traceable to sge/README.md §Checks.
   The cited section is cargo-audit / cargo-geiger. The bound is documented in
-  §"Schema snapshot restriction notice" (itself stale), sge_worker.md §12 gap
+  §"Schema snapshot restriction notice" (itself stale), an internal note gap
   3, sge/rollout.md §"Not judged", and otherwise only in
   schema_guard/src/loader.rs and sge/src/dbm_log.rs.
 - Any claim that the snapshot compare is sufficient for detecting node drift.
-  The project's own record says the opposite (sge_worker.md §12 gap 3) and
+  The project's own record says the opposite (an internal note gap 3) and
   replaced it with `pg_dump` for that job. The deepened 2.6.0 snapshot closes
   part of the recorded gap (an index on one node would now show), but no
   source states that the snapshot is now sufficient, the topology suite still

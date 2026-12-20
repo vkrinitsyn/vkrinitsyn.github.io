@@ -1,6 +1,6 @@
 -- The groups view, exactly as ytserv creates it.
 --
--- Quoted from ytserv/src/state/sge_worker.rs, `check_view_sql`, with {schema}
+-- Quoted from internal code, `check_view_sql`, with {schema}
 -- and {table} filled in for the default history table. ytserv creates it with
 -- CREATE OR REPLACE on every pass, and drops and recreates it when its columns
 -- cannot be replaced in place. It is NOT run from this file: ytserv owns it,

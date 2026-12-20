@@ -452,9 +452,6 @@ example here costs it instead. `ex/README.md` defines the classes.
   effect, and the convergence results at 4 and 8 clients.
 - `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted from chapter 08, for
   the reminder that refusing these failures is itself a bill.
-- `alerts.md` - the alert sink as it exists and the delivery design as it is
-  drawn. Cited at mechanism level: what is built, what is not, and which gaps the
-  design itself records.
 - PostgreSQL documentation, *Constraints* - the exclusion constraint and the
   unique index, which are the first three shapes' refusals.
 

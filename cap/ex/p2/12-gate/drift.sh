@@ -31,7 +31,7 @@ q() { psql -X -tAq -v ON_ERROR_STOP=1 -h "$1" -d "$DB" -c "$2" 2>&1; }
 # The gate's own report. `yt_info('W')` runs the gate over every synced table
 # before answering, so it answers even though no round has run yet: the gate is
 # otherwise lazy, and an operator asking before any round would have been told
-# "no discrepancy" about a cluster nothing had looked at (ytserv state/stat.rs,
+# "no discrepancy" about a cluster nothing had looked at (ytserv internal code,
 # the SchemaVersion arm).
 W_SQL="select name || ' = ' || value
          from json_to_recordset(yt_info('W'))
@@ -98,7 +98,7 @@ say "   Then on $NODE_DRIFT, in its log, expect the gate's own line:"
 say "     [recon] <table> SCHEMA GATE: schemas differ, compare skipped."
 say "     Converge through SchemaGuard, or set ignore_col to [drift]."
 say "     yt_info('W') has the fragment."
-say "   (ytserv state/recon.rs, the Differs arm.) A peer of the other shape"
+say "   (ytserv internal code, the Differs arm.) A peer of the other shape"
 say "   answers shape_differs rather than checksums, and is left out of the"
 say "   round with 'has another shape ... - left out of the comparison'."
 say "   The counters must also show the table was not checked: a gate that"
@@ -127,7 +127,7 @@ sleep 8
 gate_of "$NODE_DRIFT" sb_t
 say "   expect NO row. A verdict still there would mean it is cached and"
 say "   nothing invalidated it; each entry is keyed on this node's own column"
-say "   list, so a DDL here voids it at once (ytserv state/schema.rs, F4)."
+say "   list, so a DDL here voids it at once (ytserv internal code, F4)."
 say ""
 say "   And a Differs verdict is re-asked after its own shorter interval, so a"
 say "   block clears even when what changed was the LEADER's shape and nothing"

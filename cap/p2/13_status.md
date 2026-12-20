@@ -20,7 +20,7 @@ chapter carried as open is answered here, and one source is new.
 |---|---|---|
 | `sge/version.md` line 1 is `sge` 2.6.0, **unpublished** | `sge` 2.6.0 **shipped** on 2026-12-02 | `sge/release-notes/2.6.0.md`; `sge/Cargo.toml` `version = "2.6.0"`; `sge/version.md` line 1 |
 | The *Built in sge (2.6.0, 2026-12-01, published 2026-12-02)* section | the section is quoted as the document now heads it | `sge/rollout.md` closing section; the release above |
-| To verify: whether `sge` 2.6.0 has published | answered; what is left is whether `sge_worker.md`, whose status header still reads `sge` 2.3.0 and `ytserv` 1.20, has been re-read against the released tool | `yt-cluster/sge_worker.md` status header, 2026-11-04 |
+| To verify: whether `sge` 2.6.0 has published | answered; what is left is whether an internal note, whose status header still reads `sge` 2.3.0 and `ytserv` 1.20, has been re-read against the released tool | an internal note status header, 2026-11-04 |
 | no source named a second end-to-end cluster harness | `sge/e2e/run.sh` with `sge/e2e/compose.yml` stands up three nodes of the published `dbinvent/yt` image and `.github/workflows/e2e.yml` runs it - part of `sge` 2.6.0, run `46928947673` on the release push, and it drives `sge` directly, not the worker | the two files in `sge` 2.6.0 |
 
 The nightly's container fixture therefore stays the chapter's **only**
@@ -38,16 +38,16 @@ matrix, and so nothing here needed correcting for them.
 
 | claim | tag | evidence |
 |---|---|---|
-| The entry point is an `insert` on any node, no leader required; the node it commits on is the origin, and the roll is of the database the row was written in | shipped | `sge_worker.md` section 5 |
+| The entry point is an `insert` on any node, no leader required; the node it commits on is the origin, and the roll is of the database the row was written in | shipped | an internal note |
 | The same statement run on a follower | tested | `38_sge_worker.sh` W3 |
-| The trigger `yt_sge_roll`, `AFTER INSERT` for each row, with one condition | shipped | `ytserv/src/state/sge_worker.rs`, `trigger_sql()` |
+| The trigger `yt_sge_roll`, `AFTER INSERT` for each row, with one condition | shipped | internal code, `trigger_sql()` |
 | The trigger wakes for an operator's row alone | tested | unit test `the_trigger_wakes_for_an_operators_row_alone` |
 | Each node also looks at its own rows every 5 s | shipped | the `TICK` constant and its doc comment |
 | Module `M` of `yt_config` as the gate; the table and trigger created in each database, a later joiner too; `yt_info('E')`'s `sge` row moving `off` to `idle`; `C sge_history` naming the table | tested | `38_sge_worker.sh`, the nightly |
 | Three kinds of row start nothing: a `sge.rolling` row, `sge`'s own script rows, a hand-written `yt:pending` naming a node outside the cluster | tested | `38_sge_worker.sh` W1, W2c |
-| The two-worker split, where each half runs and what it knows | shipped | `sge_worker.md` section 1 |
+| The two-worker split, where each half runs and what it knows | shipped | an internal note |
 | `sge::migrate` on its own thread; `psql` and `git` on every node; the connection `ytserv` already has, so no node holds another's credentials or sees another's rows | shipped | section 1 |
-| The gRPC surface in full - five things one node tells another, and what a reply carries | shipped | `ytcluster-types/protos/rg.proto`, `cluster.proto` |
+| The gRPC surface in full - five things one node tells another, and what a reply carries | shipped | internal code, internal code |
 | Not replication of DDL | shipped | section 1; chapter 01 carries the argument |
 | No HTTP way in | shipped | section 10 |
 | Origin first, followers, leader last, with the next node chosen at each move | shipped | section 5 |
@@ -61,7 +61,7 @@ matrix, and so nothing here needed correcting for them.
 | Serial on purpose, with both payoffs named | shipped | section 5 |
 | A roll's wall-clock cost is the sum of the per-node runs, not the maximum | derived | the chapter's own arithmetic; no document states it |
 | 30 s for an away node, then another is taken; the roll not finished until that node has it too | shipped, and tested | section 5; W6 asserts the request row still open while every other node's says `yt:done` |
-| The collection of six intervals as a table | derived | each interval is stated where it matters; `sge_worker.rs` carries the same six as constants |
+| The collection of six intervals as a table | derived | each interval is stated where it matters; internal code carries the same six as constants |
 | The halt written in three places, and both reasons for the duplication | shipped | section 5 |
 | The failed node's reason on its own row | tested | W4 |
 | The leader not reached, and still not reached after the failed node is stopped | tested | W4b, W4f |
@@ -80,15 +80,15 @@ matrix, and so nothing here needed correcting for them.
 | Every node taking the DDL locks together, a bad migration reaching every node, the schema mixed only for a shorter time | shipped | section 5 |
 | The six refusals, oldest first, a waiting row holding none behind it | shipped | section 5 |
 | A row naming another commit, written while a roll was halting, refused and not halted with it | tested | W22, W27 |
-| The message, its field list, `outcome` finished or failed, `commit` a whole commit or an archive's tag, and the queue key `/q/<queue>/p/<db>-<version>-<outcome>` | shipped | section 5; `sge_notify()` in `sge_worker.rs` |
+| The message, its field list, `outcome` finished or failed, `commit` a whole commit or an archive's tag, and the queue key `/q/<queue>/p/<db>-<version>-<outcome>` | shipped | section 5; `sge_notify()` in internal code |
 | Said once at the sender, keyed db/version/outcome | tested | unit test `what_a_roll_ends_in_is_said_once_and_a_finished_roll_is_told_to_every_member` |
 | At-least-once delivery and a memory-only queue | external | `etcd/queue.md` lines 73 and 85, `etcd/bridge.md` line 109 |
 | A refused row, or one marked done because nothing was left to run, putting nothing on the queue; a CI polling the row it wrote | shipped | section 5 |
 | The worker notifying itself because the history is local and on-commit fires only for a synced table | shipped | section 5 |
 | The three-step CI contract, in that order | shipped | section 5 |
 | The schema gate holding a mixed synced table out of comparison, judged by the same `C sg_migration` row, and reversed for a roll from the leader | tested | `32_schema_change.sh` S3, S5, S9 |
-| A roll is not ordered against in-flight DML | design | `yt-cluster/rdbm.md`, headed "Analysis only - nothing here is implemented" |
-| `sge` results reach no alert sink | design | `yt-cluster/alerts.md`, "Nothing here is built" |
+| A roll is not ordered against in-flight DML | design | an internal note, headed "Analysis only - nothing here is implemented" |
+| `sge` results reach no alert sink | design | an internal note, "Nothing here is built" |
 | What a roll costs is unknown - no per-node duration, handoff interval or scaling with node count | asserted | the chapter's own statement; no source publishes one |
 
 ## The figures

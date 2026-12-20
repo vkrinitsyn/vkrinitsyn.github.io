@@ -475,12 +475,6 @@ classes.
 
 Project material:
 
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - this chapter's spine. Section 5 carries the roll itself; with
-  it, section 1 for the two-worker split, section 2 for module `M` and the
-  `C sg_migration` gate setting, section 7 for the `msg` vocabulary and the 60 s
-  answer, section 8 for the 15 s a leader takes, sections 10 to 12 for the
-  concessions.
 - `yt-cluster-lite/tests/topology/38_sge_worker.sh`, 979 lines, assertion groups W1
   to W27, in the nightly - the evidence for nearly every claim above: W1, W3 and
   W7 the entry point and the order, W4 and W16 the halt, W5 the leader taking a
@@ -488,16 +482,6 @@ Project material:
   at-most-once window, W22 and W27 the refusals. Beside it `topology/env.sh` is
   the fixture, and `32_schema_change.sh` (S3, S5, S9) the gate in a mixed
   window.
-- `yt-cluster/ytserv/src/state/sge_worker.rs` - the trigger's name and form and
-  the six intervals, which the code carries as constants;
-  `ytcluster-types/protos/rg.proto` and `cluster.proto` - the two gRPC methods
-  and the five things one node tells another.
-- `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed "Analysis only - nothing here
-  is implemented" - the design the worker is a subset of.
-  `yt-cluster/alerts.md`, 2026-11-05, "Nothing here is built" - that `sge`
-  results reach no alert sink, and that adding them is the fourth item of its
-  order of work. `etcd/bridge.md` and `etcd/queue.md` - at-least-once delivery
-  and a memory-only queue.
 - `sge/rollout.md`, *Change request: a schema rollout across nodes*, 2026-12-01 -
   its *Today* section for what is shipped, its decision table for what is
   designed, and its closing *Built in sge (2.6.0, 2026-12-01, published

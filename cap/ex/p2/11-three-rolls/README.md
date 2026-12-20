@@ -59,7 +59,7 @@ tool.** The declarative half only adds and amends: nothing in a declaration
 drops a column, a constraint or `sql` added to an existing declaration produces
 no `ALTER TABLE`, and a foreign key is expressible only as SQL. All **shipped**,
 `sge/README.md`'s deploy-by-definition restriction notice and
-`yt-cluster/sge_worker.md` section 6, which says the contract step is *always*
+an internal note says the contract step is *always*
 an explicit `sge` script, never a YAML schema. The second reason is the
 record: a `V` script is applied once, by version, with its checksum stored, so
 there is one history row per node saying this exact text ran there. `history.sql`
@@ -167,7 +167,7 @@ node's part only.
 - **That the third roll is safe.** Nothing here can check it. The verdict is
   not on the plan path either: compatibility is left to the reviewer and a
   contract step reads like any other statement, a recorded gap
-  (`sge_worker.md` section 12, gap 7) that is **not built**. Marking the
+  (an internal note 7) that is **not built**. Marking the
   statements that are not backward compatible in the plan digest is listed as
   later work.
 - **How long the window lasts, or how many writes fail inside it.** No source
@@ -193,7 +193,7 @@ node's part only.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 6, *Expand / contract*, for the three steps
+an internal note, *Expand / contract*, for the three steps
 and for the contract step being always an explicit `V` script and never a YAML
 schema, with the two reasons - the declarative half never drops a column, and
 the schema gate holds the column out of comparison until the drop has rolled

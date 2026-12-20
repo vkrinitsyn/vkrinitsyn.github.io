@@ -8,7 +8,7 @@
 -- The origin always applies first and the leader applies last. When the
 -- origin IS the leader there is no contradiction to resolve: the roll starts
 -- on the leader, which is also the only ordering it can have. Shipped,
--- sge_worker.md section 5; the unit test the_order_of_a_roll asserts the two
+-- an internal note; the unit test the_order_of_a_roll asserts the two
 -- cases side by side - order("o", "l", ...) puts o first and l last,
 -- order("l", "l", ...) puts l first.
 --

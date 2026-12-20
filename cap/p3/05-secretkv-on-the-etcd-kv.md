@@ -646,30 +646,22 @@ Noncommercial):
   and its refusal of `/secret/`.
 - `release-notes/1.20.11.md` - the object store's access keys from the store.
 
-Published release notes: `yt-cluster/release-notes/1.21.7.md` (no password in
+Published release notes: YT Cluster 1.21.7 (no password in
 a URL setting; a function given the URL without it; the proxy as a store
 member, enrolling through etcd, the stretched derivation) and
-`yt-cluster/release-notes/1.21.10.md` (the mirror rewritten at the next tick;
-the loopback listener); `ytproxy/release-notes/0.3.0.md` and `0.3.1.md`;
+YT Cluster 1.21.10 (the mirror rewritten at the next tick;
+the loopback listener); ytproxy 0.3.0 and 0.3.1;
 `rppd/release-notes/0.2.16.md` and `0.2.17.md`.
 
 Public documentation: `etcd/agent.md` (the etcds repository) on what `etcds`
 is - memory only, a broadcast with the last write winning, a node loading the
 first peer's keys - and on the secret mirror, the bridge and its use of the
 store, and users and roles not adopted in the cluster; `rppd/README.md` on
-`SECRET` and the boundary its documentation states; `ytproxy/README.md` on the
-store member and on column keys as store secrets.
-
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/ytserv/skv-secrets.md` on the rules, the scope, where the data
-lives, the policy given to etcd, encryption at rest, who may read, the bridge,
-the crypto suite, the rotation of a value, the failure table, the operator
-surface, the configuration and what is built; `yt-cluster/secrets.md` on the
-store's secrets and the etcds row.
+`SECRET` and the boundary its documentation states.
 
 External: none.
 
-To verify before publication: that `combined-config.md` gains a row for
+To verify before publication: that the configuration reference gains a row for
 `skv_secrets`, as chapters 01 to 04 also ask.
 
 <!-- nav -->

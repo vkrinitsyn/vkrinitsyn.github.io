@@ -355,13 +355,6 @@ classes.
 - `cap.md` §§2 and 4 - the product's own statement that any node accepts
   writes and that clients connect to any node, which is the claim this chapter
   tests against the substitutes.
-- `yt-cluster/infinite-dml.md` - writing rows this node does not hold: the
-  view, the ephemeral copy tables, the pull call and the per-table settings.
-  Cited as **design**; its own first line says analysis and architecture, no
-  code yet. Chapter 27 carries it.
-- `yt-cluster/arch1_22.md` - cluster-wide locks and sequences from SQL, as the
-  shape of "declared once beside the data" rather than coordinated in the
-  application. Cited at mechanism level.
 - `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted from chapter 08.
 - `yt-cluster-lite/tests/jepsen/findings.md` - the blocking rule for a row whose
   copies differ, and its SQLSTATEs. Published by the project.

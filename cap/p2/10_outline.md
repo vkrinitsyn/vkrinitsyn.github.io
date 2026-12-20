@@ -103,7 +103,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
    (`diff_compares_two_snapshot_files`), sge/locales/rollout.yml; and
    designed, nothing built, for the roll that would carry it: sge/rollout.md
    Decided 3 ('a diff on the roll's row, from a CI, tested on staging') and
-   §The parts, with yt-cluster/sge_worker.md §12 Later. The verdict over that
+   §The parts, with an internal note Later. The verdict over that
    diff, the trial on a spare follower and what to do when a change is
    incompatible are the reserved compatibility chapters', not this one's.
 
@@ -128,7 +128,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
    `yt:same` or `yt:differs <nodes>`, nothing is applied and `ok` stays false,
    the texts stay on the node the row was written on (last 20 checks kept),
    and the CI therefore names one node's host rather than the DNS alias.
-   Sources: yt-cluster/sge_worker.md §5 ('A CI's plan, review and roll', from
+   Sources: an internal note ('A CI's plan, review and roll', from
    line 383) and §7; status: works per that file's status table, tested by
    yt-cluster-lite/tests/topology/38_sge_worker.sh W18 and W26e.
 
@@ -139,7 +139,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
    branch of module `M`'s git repository, so a fork's pull-request head is not
    found; a plan given none records the commit it resolved; a branch name is
    refused as 'not a whole commit' and a commit with a folder source as 'not
-   git'. Sources: yt-cluster/sge_worker.md §5 and §12 (gaps 1-2, Design 1,
+   git'. Sources: an internal note (gaps 1-2, Design 1,
    Decided 1-2); tested by 38_sge_worker.sh W23-W23j, including a branch that
    moves on between plan and roll.
 
@@ -149,7 +149,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     but a database changed in between is not detected - the roll applies to it
     as any roll does and halts at the first failure; the alternative, a roll
     of `plan:<id>` with a double check on each node at its turn, was
-    considered and not chosen. Source: yt-cluster/sge_worker.md §12 Design 2
+    considered and not chosen. Source: an internal note Design 2
     and Decided 1, §5 ('Nothing is tracked in between'); status: design
     decision, built as decided.
 
@@ -167,7 +167,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     2026-11-07); and the consequence for review - the run's page shows each
     distinct plan once with `diff -u` against the reference most nodes make,
     and a plan that differs is approved as it is, because each node applies
-    its own. Sources: yt-cluster/sge_worker.md §7 ('A plan', 'The groups'),
+    its own. Sources: an internal note ('A plan', 'The groups'),
     §12 gaps 4-5 and Design 3-5; tested by 38_sge_worker.sh W24, W24c, W25g-h.
 
 12. **Neither the application nor the CI holds the right to change a schema**
@@ -191,7 +191,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     failed every run, could stall its readers and let the CI set any column
     (four reviews, 2026-11-07); rights are revoked when the setting is emptied
     or renamed, found by the oid kept in the function's comment, re-checked
-    every 10 minutes. Sources: yt-cluster/sge_worker.md §5 ('Its role'), §12
+    every 10 minutes. Sources: an internal note ('Its role'), §12
     gap 6 and Design 7, Decided 4; tested by 38_sge_worker.sh W26-W26l. If the
     part adopts p2/00_outline.md's proposed security-and-privileges chapter,
     this section moves there whole.
@@ -208,7 +208,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     puts nothing on the notify queue, so the CI polls - a check within
     `CHECK_LIMIT`, 10 minutes, a roll with no deadline but the job's own - and
     GitHub cannot be woken by the bridge at all, since `repository_dispatch`
-    wants its own payload shape. Sources: yt-cluster/sge_worker.md §5
+    wants its own payload shape. Sources: an internal note
     ('Refused', 'One node for a run'), §12 gap 8 and Design 8; tested by
     38_sge_worker.sh W26h-k and W27-W27k.
 
@@ -231,7 +231,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     who approved is recorded in GitHub's environment and in no row of the
     cluster; the plan says nothing about ordering against in-flight DML, which
     §10 lists as not built; and the snapshot restriction notice bounds what a
-    YAML plan can see. Sources: yt-cluster/sge_worker.md §§6, 10, 12;
+    YAML plan can see. Sources: an internal note;
     sge/README.md §§Usage, GitHub Actions, Schema snapshot restriction notice;
     sge/src/dbm_rollout.rs.
 
@@ -240,7 +240,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     refusal and the forced all-at-once belong to the two chapters reserved by
     the author's note of 2026-11-30 (restricting a rollout to the cluster;
     node and version compatibility, and what to do when they are incompatible)
-    - sge/rollout.md and yt-cluster/sge_worker.md §12 Later are their sources,
+    - sge/rollout.md and an internal note Later are their sources,
     not this chapter's; chapter 12 is the backward-compatibility rule the
     reviewer is left holding (§6), with article 04's two-phase and blue-green
     deploy sequence and article 06's §'Правильный CI/CD' belonging to it and
@@ -268,7 +268,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
   than cited.
 - Nothing records who approved. GitHub's environment holds the approval; no
   row in `sge_history`, no field in the notify-queue message and nothing in
-  sge_worker.md §§5, 7 or 12 carries an approver, a timestamp or a link to the
+  an internal note carries an approver, a timestamp or a link to the
   run, so the chapter cannot close the audit loop it opens.
 - No account of a review that caught something - narrowed by the new material,
   not closed. cap/p4old/04-from-pet-project-to-production.md names the failure
@@ -285,7 +285,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
   sge/version.md (2.6.0), sge/src/dbm_rollout.rs, src/main.rs,
   sge/locales/rollout.yml and sge/rollout.md, and in no README section,
   example or man page example; its cluster half (a diff on the roll's row) is
-  Later in yt-cluster/sge_worker.md §12 and unbuilt.
+  Later in an internal note
 - No figure for what a down-propagated copy costs. The articles prescribe
   dump-restore-obfuscate-propagate with sampling 'to acceptable sizes' and a
   statistics comparison, and give no size, no duration and no obfuscation
@@ -310,20 +310,20 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
 ## In the contract, in no source read
 
 - The plan row's 'double check' exists only for a single database. On a
-  cluster it was explicitly decided against (yt-cluster/sge_worker.md §12
+  cluster it was explicitly decided against (an internal note
   Design 2, Decided 1: nothing is tracked between plan and apply), so the
   chapter states an absence rather than describing a cluster double check.
 - A plan that refuses a non-backward-compatible change - still unsupported,
   and the new code changes only where the verdict lives. sge/src/dbm_digest.rs
   and sge/locales/digest.yml contain no verdict at all (no `compatib` string),
-  and '§6 marks in sge's plan digest' remains under sge_worker.md §12 Later;
+  and '§6 marks in sge's plan digest' remains under an internal note Later;
   `sge diff` computes a verdict over two snapshots, outside the plan, and
   refuses nothing by itself, while the refusal it would feed is sge/rollout.md
   Decided 8, designed, unbuilt, and the reserved compatibility chapters'
   subject.
 - An approval the cluster itself enforces. Nothing in sge or ytserv checks
   that a roll was approved; the gate is GitHub's environment and branch rules,
-  and sge_worker.md §12 Decided 2 states deliberately that which commits reach
+  and an internal note Decided 2 states deliberately that which commits reach
   a row is the CI's business.
 - A plan tied to the schema it was planned against. The plan records its
   commit, not the database's state; the nearest shipped thing is a YAML
@@ -341,8 +341,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
   or checks it, no source shows an application role without DDL rights, and
   sge/README.md §Usage hands sge `db_user=app` and the password in the sample
   workflow's `DB_PASSWORD`.
-- Any HTTP or UI way to start a plan or record its approval - sge_worker.md
-  §10: YT Cluster has none, starting a roll takes a database connection. A UI
+- Any HTTP or UI way to start a plan or record its approval - an internal note: YT Cluster has none, starting a roll takes a database connection. A UI
   story would have to come from Part 5, which is unsettled.
 - Plan and approval for the non-PostgreSQL binaries. `sge-sqlite` and
   `sge-mysql` have `--plan` but no digest, no history-backed review surface

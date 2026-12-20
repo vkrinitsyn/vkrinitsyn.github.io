@@ -454,8 +454,6 @@ Public, quotable with attribution (the `rppd` repository):
 - `rppd/rppd-pg-c/pg_setup.sql` - `env` and `sign` reserved.
 - `rppd/release-notes/0.2.17.md` - `SECRET.check`; `0.2.23.md` - a connection
   URL's user and password.
-- `rppd`'s `ci` workflow, run of 2026-12-02 - the unit tests of `secret.rs`,
-  `py.rs` and `trace.rs`.
 
 Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):
 

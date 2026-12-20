@@ -105,7 +105,7 @@ chapter needs.
    held. Standalone, with no embedder's leader, a split has one leader each
    side and both lists stand after it heals. Source: `etcd/agent.md` §Leader,
    leases and locks, §System records and sequences, §In YT Cluster "Leader,
-   leases, locks and sequences - adopted" (arch1_22.md part 2), §Known gaps
+   leases, locks and sequences - adopted" (an internal note part 2), §Known gaps
    [coord].
 
 9. **In the runtime, mastership is a row, not an election**
@@ -236,10 +236,10 @@ tickets, `sge_notify_queue`, the schema map - plus `approvals` and `auth`
 being features the cluster does not build. These carry R2 status that no other
 chapter of Part 4 owns.\\n\\nMissing or not what the plan implies: pillar 27
 cites \"`agent.md` as the platform on one page\", but there is no
-`yt-cluster/agent.md` - only `etcd/agent.md`, `rppd/README.md` and
-`yt-cluster/llm/agent.md`, each per subsystem. The pillar can be cited as a
+an internal note - only `etcd/agent.md`, `rppd/README.md` and
+an internal note, each per subsystem. The pillar can be cited as a
 claim about the project's documentation practice, not as a platform-wide file
-this chapter read. `yt-cluster/arch1_22.md` (37 K) exists and is referenced by
+this chapter read. an internal note (37 K) exists and is referenced by
 agent.md's adoption section; it was not read for this outline and would be the
 place to verify the ballot-fencing claim before it is stated as
 **shipped**.\\n\\nSizing: 14 content H2s at Part 1's density (ch. 16 ran 13

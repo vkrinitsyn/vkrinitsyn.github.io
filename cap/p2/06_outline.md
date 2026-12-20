@@ -183,8 +183,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     `pg_partman` passes validation and nothing acts on it, and that undiffable
     custom SQL lets a schema be right in YAML and wrong in the database; adds
     what the article sharpens - the hatch is a subprocess by deliberate trade,
-    not by oversight, which is exactly why `yt-cluster/rdbm.md:62-66` says
-    ytserv must not inherit the dependency on a client binary and `rdbm.md` §6
+    not by oversight, which is exactly why internal code says
+    ytserv must not inherit the dependency on a client binary and an internal note
     lists 'no in-process executor for the imperative `V*.sql` half' as an open
     gap; and adds the opt-out's own soft edges: the marker is read for V files
     only though a `P` fixture carries it
@@ -203,7 +203,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     check are chapter 11; the YAML-side transaction switch and `CREATE INDEX
     CONCURRENTLY` belong to the no-downtime chapter `p2/00_outline.md` says
     nobody owns; and the per-node roll that runs this same `psql` on every
-    node is chapter 13 (`yt-cluster/sge_worker.md` §§1, 5, 11).
+    node is chapter 13 (an internal note).
 
 ## What no source provides
 
@@ -267,8 +267,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
 
 ## In the contract, in no source read
 
-- `tpl2.md`, the plan's first named source for row 07, supports nothing in
-  this chapter: `yt-cluster/tpl2.md` is an audit of `PeerAzLevel` and
+- an internal note, the plan's first named source for row 07, supports nothing in
+  this chapter: an internal note is an audit of `PeerAzLevel` and
   hierarchical topology and contains no occurrence of a table template or of
   schema SQL. The plan row's source cell is wrong and should be corrected to
   the schema_guard repository plus
@@ -277,8 +277,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   templates (§Schema files) that understate the feature: they name columns,
   triggers and grants and omit owner, description, `sql`, `constraint` and
   `security`, which the code also merges.
-- Nothing supports table templates in a cluster context: `sge_worker.md` and
-  `migration.md` contain no occurrence of 'template', and neither do any of
+- Nothing supports table templates in a cluster context: an internal note and
+  an internal note contain no occurrence of 'template', and neither do any of
   the seven new articles, so there is no node-by-node, roll-order or
   mixed-schema story to tell and the chapter stays single-node on this point.
   Nothing here belongs to the two reserved rollout chapters.
@@ -302,11 +302,11 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
 I read `cap/p4old/02-pre-and-post-scripts-and-versioning.md` in full and
 checked every claim of its §Full psql support against `sge/src/dbm_log.rs`,
 `src/xdb.rs`, `src/hl_table.yaml`, `src/i18n/en_clc.yaml`, `sge/README.md` and
-`yt-cluster/rdbm.md`; both claimed gains are genuinely there. The article
+an internal note; both claimed gains are genuinely there. The article
 changed two things: it turned the psql dependency from a README feature bullet
 into the author's own stated trade - the client binary accepted in exchange
 for complete psql syntax support - which earns a new section 11 and gives
-sections 11 and 14 the design position `rdbm.md`'s 'no in-process executor'
+sections 11 and 14 the design position an internal note's 'no in-process executor'
 gap was bought against; and it supplied the one written account of the
 `--single-transaction=false` opt-out's cost (a failed script restarts at the
 file's first line and may break earlier than before, so the marker needs

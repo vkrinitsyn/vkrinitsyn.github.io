@@ -353,10 +353,6 @@ sentences changed because of what the first one found.
 - `cap.md` §3.3 and §4 - the per-table classification argument and the
   behaviour table for each failure scenario, which this chapter turns into a
   procedure.
-- `yt-cluster/combined-config.md` - where a table's row lives, how a level is
-  written and what replicates it.
-- `yt-cluster/az.md` - the placement guardrail that narrows the options, and
-  the alert that stands until an operator acts.
 - `yt-cluster-lite/tests/cluster-test3.md` - the prices quoted here, and the
   single-source caveat.
 - Chapters 03, 08, 15 and 16 of this part for the rules the questions encode;

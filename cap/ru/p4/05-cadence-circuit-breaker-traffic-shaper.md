@@ -595,10 +595,6 @@ downstream, сколько событий накапливает удержан�
   мастера); `rd_queue.rs`; `rd_config.rs` `execute` (порядок ворот, отсутствие
   ограничения времени вызова) и `reload_stale`; `rd_monitor.rs` `pick_node`;
   `metrics.rs`.
-- `rppd`'s CI, запуск 46928313824 от 02.12.2026 (`gh run view 46928313824 -R
-  vkrinitsyn/rppd --log`): модульные тесты `breaker`, `shaper`, `cadence` и
-  `rd_queue`, девять заданий, без сбоев. `rppd/e2e/run.sh`, который не использует
-  ни один из трёх.
 - crates.io перечисляет `rppd` 0.2.23.
 
 Публичные, цитируемые с указанием авторства (`yt-cluster-lite/tests`, PolyForm

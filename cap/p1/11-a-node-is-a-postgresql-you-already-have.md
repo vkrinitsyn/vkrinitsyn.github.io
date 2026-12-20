@@ -370,18 +370,11 @@ defines the classes.
 
 ## Sources
 
-- `yt-cluster/migration.md` - the three settings and which of them restarts,
-  the initialisation property that makes a reload sufficient, the migration
-  procedure one node at a time, the nightly four-node suite, the way back to
-  plain PostgreSQL, and the historical cluster-of-one point. Cited at
-  mechanism level.
 - `yt-cluster-lite/ytpgc/README.md` - what the extension is: the row trigger,
   the transaction callback, the SQL functions, the client's own two-phase
   commit, the isolation levels, the conflicting-row codes and the delta
   setting, the cluster locks and sequences, and the savepoint limit with its
   SQLSTATE.
-- `yt-cluster/ytserv/README.md` - the daemon as a separate process with its
-  own lifecycle, for the division this chapter rests on.
 - `cap.md` §2 - the product's own statement that it is a PostgreSQL extension
   with no forked or patched engine, which is the claim this chapter makes
   checkable.

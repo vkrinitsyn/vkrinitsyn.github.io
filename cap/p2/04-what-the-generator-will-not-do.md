@@ -515,12 +515,6 @@ Project material:
   verdict are in 2.6.0 and whose YT Cluster part is written against it and in
   no release; `sge/version.md` line 1, 2.6.0, released as `v2.6.0` on
   2026-12-02.
-- `yt-cluster/sge_worker.md`, 2026-11-04, §2 - the field names the row accepts,
-  what the defaults do, the contract step as a versioned script.
-  `yt-cluster/ytserv/src/state/schema.rs` for the gate's contract, verdict
-  table, single consulted option and version-marked copy of the type rules.
-  `yt-cluster/rdbm.md`, 2026-09-19, headed analysis only with nothing
-  implemented, §6 - no background path may set a destructive option.
 - The author's article series in `cap/p4old/`, design position and worked
   practice, undated and carrying no measurement: 02 §*Final mix* for the
   never-remove rule and the two-edit contract; 04 §*Omnitool* for the condition

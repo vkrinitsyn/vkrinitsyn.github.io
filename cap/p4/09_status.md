@@ -11,7 +11,7 @@ from, and when an answer lands the row here and the prose it summarises are
 corrected together, in both editions.
 
 Sources read at `etcd` commit `9cffb8e` (`etcds` 0.25.2), `rppd/README.md`
-(0.2.23), `yt-cluster/alerts.md`, `ytserv/src/state/{alert,etcd_upsert,s3,
+(0.2.23), an internal note, internal code,etcd_upsert,s3,
 etcd_peers,labac_sync}.rs`. Runs read: `etcds` CI run 47381468400,
 2026-12-04 (`gh run view 47381468400 -R vkrinitsyn/etcd --log`, grepped for
 the test names below, each `ok`); nightly `20261204-080407` suite `topology-3`
@@ -24,7 +24,7 @@ lines 259-282, 14 passed, 0 failed); nightly `20261204-175924` suite
 version), fetched 2026-12-04.
 
 Where the outline disagreed with the source, the source was followed:
-`alerts.md` §What exists lists five alert sources, `alert.rs` has six
+an internal note exists lists five alert sources, internal code has six
 (`Split` too) - the chapter names none; the outline's "[approve] Nothing
 bounds how many messages wait" is about approval-gated messages, so the
 no-cap claim cites ch. 07 (the queue design note) instead; `rppd` does not
@@ -32,7 +32,7 @@ use PostgreSQL `NOTIFY` (its trigger sends over gRPC, ch. 02), so the
 outline's "same trigger-notify path" line was replaced by the gRPC
 comparison; `92b` B5 asserts the dead letter, attempts, key, error and log
 row, not the acknowledgement order, so the chapter claims only what it
-asserts; `etcd_upsert.rs` adds the prefix mode's 100,000-put backlog drop
+asserts; internal code adds the prefix mode's 100,000-put backlog drop
 (`MAX_BACKLOG`), not in the outline.
 
 | Claim | Status |
@@ -58,13 +58,13 @@ asserts; `etcd_upsert.rs` adds the prefix mode's 100,000-put backlog drop
 | 92b B5: poison message reached `dlq` with 3 attempts, key and last error | **tested** - 92b B5, same run |
 | Table column "key watch" cells (kept by nobody, gone with no reader, 2 s cancel, nothing kept on restart, last write wins) | **shipped** - `etcd/agent.md` §What it is, §Supported API, §Queues (last bullet) |
 | Table column "queue message" cells | **shipped** - `etcd/queue.md` §Using a queue; `etcd/agent.md` §Queues, §Known gaps |
-| Table column "alert row": node table, survives restart, 5-minute repeat hold, newest open in `yt_info('E')`, a down node files nothing | **shipped** - `ytserv/src/state/alert.rs` (module doc, `REPEAT_AFTER`); `yt-cluster/alerts.md` §What exists; by reference to Part 3 ch. 17 |
+| Table column "alert row": node table, survives restart, 5-minute repeat hold, newest open in `yt_info('E')`, a down node files nothing | **shipped** - internal code (module doc, `REPEAT_AFTER`); an internal note exists; by reference to Part 3 ch. 17 |
 | Watch duplication: no source describes it | **derived** - absence in the sources read |
-| Feed route `feed.<event>`: queue or prefix; queue: every node consumes, ack on cluster commit, retry 1 s doubling to 60 s | **shipped** - `etcd/agent.md` §In YT Cluster (etcd into Postgres); `ytserv/src/state/etcd_upsert.rs` module doc, `RETRY_FIRST`, `RETRY_MAX`; queue mode **tested** by reference to ch. 07 (`93b_etcd_upsert.sh`, run `20261204-080407`) |
-| Prefix mode: leader watches, puts in order, delete not applied, puts during a change of leader may be missed | **shipped** - `etcd/agent.md` §In YT Cluster; `etcd_upsert.rs` module doc and the event loop (`if !queue && e.r#type != 0 { continue }`); no run covers it |
-| Prefix mode: puts waiting for the database capped at 100,000, then dropped and counted; a queue's not dropped | **shipped** - `etcd_upsert.rs` `MAX_BACKLOG`, `DROPPED` |
-| Schema map: every 30 s, put only when changed; watcher sees differences | **shipped** - `etcd/agent.md` §In YT Cluster (schema map); `ytserv/src/state/labac_sync.rs` module doc |
-| A peer brought back: what it missed stays missed, a put is not sent twice | **shipped** - `etcd/agent.md` §In YT Cluster; `ytserv/src/state/etcd_peers.rs` module doc |
+| Feed route `feed.<event>`: queue or prefix; queue: every node consumes, ack on cluster commit, retry 1 s doubling to 60 s | **shipped** - `etcd/agent.md` §In YT Cluster (etcd into Postgres); internal code module doc, `RETRY_FIRST`, `RETRY_MAX`; queue mode **tested** by reference to ch. 07 (`93b_etcd_upsert.sh`, run `20261204-080407`) |
+| Prefix mode: leader watches, puts in order, delete not applied, puts during a change of leader may be missed | **shipped** - `etcd/agent.md` §In YT Cluster; internal code module doc and the event loop (`if !queue && e.r#type != 0 { continue }`); no run covers it |
+| Prefix mode: puts waiting for the database capped at 100,000, then dropped and counted; a queue's not dropped | **shipped** - internal code `MAX_BACKLOG`, `DROPPED` |
+| Schema map: every 30 s, put only when changed; watcher sees differences | **shipped** - `etcd/agent.md` §In YT Cluster (schema map); internal code module doc |
+| A peer brought back: what it missed stays missed, a put is not sent twice | **shipped** - `etcd/agent.md` §In YT Cluster; internal code module doc |
 | 93_etcd check 5: a node frozen for one put gets the next ones; the missed put is not checked | **tested** - `93_etcd.sh` check 5 (script lines 173-189); run `20261204-080407`, "a node late for one put gets the next: put 2 after it, on n2" |
 | Notice right when current state recovers, wrong when each event is work | **derived** |
 | No idle queue is reaped inside YT Cluster | **shipped** - by reference to ch. 07 (`reap_idle_queues` uncalled by ytserv and rppd) |
@@ -73,26 +73,26 @@ asserts; `etcd_upsert.rs` adds the prefix mode's 100,000-put backlog drop
 | `sge`'s check outcome goes on `sge_notify_queue` as well | **shipped** - `etcd/agent.md` §In YT Cluster (sge's checks) |
 | With no consumer, each `sge_notify_queue` outcome stays on its dispatcher's node | **derived** - from the queue contract |
 | No source exposes a queue's depth | **shipped** - by reference to ch. 07 |
-| S3 ticket: `tickets` = `on` in module `B`; JSON per blob on `/q/s3:<db.schema.table>/p/` on the uploading node; `received`, then `complete` with checksum or error; memory only, at least once, missing proves nothing | **shipped** - `etcd/agent.md` §In YT Cluster (S3 tickets); `ytserv/src/state/s3.rs` `s3_ticket` |
-| A ticket that cannot be put is a warning only; the upload neither waits nor fails | **shipped** - `s3.rs` `s3_ticket` (`warn!` on a failed `kv_put`, no return value) |
+| S3 ticket: `tickets` = `on` in module `B`; JSON per blob on `/q/s3:<db.schema.table>/p/` on the uploading node; `received`, then `complete` with checksum or error; memory only, at least once, missing proves nothing | **shipped** - `etcd/agent.md` §In YT Cluster (S3 tickets); internal code `s3_ticket` |
+| A ticket that cannot be put is a warning only; the upload neither waits nor fails | **shipped** - internal code `s3_ticket` (`warn!` on a failed `kv_put`, no return value) |
 | The queue is the wrong place to ask whether a blob is in the store | **derived** |
-| Alert sink: a table, not `NOTIFY` or the etcd queue, with the stated reasons | **shipped** - `ytserv/src/state/alert.rs` module doc; Part 3 ch. 17 |
-| In-memory send queue first; `notified` column; restart sends unsent; old rows count as sent; at least once | **design** - `yt-cluster/alerts.md` §Principles 3, §Modules (`yt_cluster--1.21.sql` row); first line "Nothing here is built" |
+| Alert sink: a table, not `NOTIFY` or the etcd queue, with the stated reasons | **shipped** - internal code module doc; Part 3 ch. 17 |
+| In-memory send queue first; `notified` column; restart sends unsent; old rows count as sent; at least once | **design** - an internal note 3, §Modules (`yt_cluster--1.21.sql` row); first line "Nothing here is built" |
 | `notified` as the join of the two contracts | **derived** |
 | 85_alert: split vote 3 vs 3, critical row filed, names the table, unresolved, open in `yt_info('E')` | **tested** - `topology/85_alert.sh`; run `20261204-050027`, `topology-1`, 16 passed, 0 failed |
-| Message carries class, source, subject, node, count; `pk`/`detail` only with `detail` on; 200 a minute one digest; per-channel limit, excess joins next digest | **design** - `yt-cluster/alerts.md` §Principles 5-6, §Channel limits |
+| Message carries class, source, subject, node, count; `pk`/`detail` only with `detail` on; 200 a minute one digest; per-channel limit, excess joins next digest | **design** - an internal note 5-6, §Channel limits |
 | Coalescing safe because the row keeps every instance; folding a queue's messages is loss | **derived** |
-| `NOTIFY` and the etcd queue set aside as the base: ephemeral, optional, either on top | **design** - `yt-cluster/alerts.md` §Libraries ("Not used, and why"); `alert.rs` module doc |
-| etcd is a build feature of `ytserv`, on by default; the ticket code compiles to nothing without it | **shipped** - `etcd/agent.md` §In YT Cluster (embeds with default features); `alerts.md` §The S3 feature ("etcd, which is on by default in both"); `s3.rs` `#[cfg(feature = "etcd")]` |
-| Core and channels in regular `ytserv`; etcd queue publishing a further step; bridge, Python, Apprise `ytserv-all` only; Python reason | **design** - `yt-cluster/alerts.md` §Where it goes |
+| `NOTIFY` and the etcd queue set aside as the base: ephemeral, optional, either on top | **design** - an internal note ("Not used, and why"); internal code module doc |
+| etcd is a build feature of `ytserv`, on by default; the ticket code compiles to nothing without it | **shipped** - `etcd/agent.md` §In YT Cluster (embeds with default features); an internal note S3 feature ("etcd, which is on by default in both"); internal code `#[cfg(feature = "etcd")]` |
+| Core and channels in regular `ytserv`; etcd queue publishing a further step; bridge, Python, Apprise `ytserv-all` only; Python reason | **design** - an internal note it goes |
 | `rppd`'s trigger sends over gRPC in the writing transaction and fails the statement if the master is unreachable | **shipped** - by reference to ch. 02 (`rppd` 0.2.23) |
 | The trigger-versus-alert comparison | **derived** |
-| Node down filed by leader from ping loop (new source); leader down by next leader; database down still logged and sent; outside monitor via DNS and `yt_info` over PostgreSQL; nothing goes out; needs DNS on (off by default), ports, role | **design** - `yt-cluster/alerts.md` §Who watches the watcher; Part 3 ch. 17 |
+| Node down filed by leader from ping loop (new source); leader down by next leader; database down still logged and sent; outside monitor via DNS and `yt_info` over PostgreSQL; nothing goes out; needs DNS on (off by default), ports, role | **design** - an internal note watches the watcher; Part 3 ch. 17 |
 | Only a pull from outside notices that pushes stopped | **derived** |
-| What `yt_info` answers while ytserv or the database is down is described nowhere | **design** - `yt-cluster/alerts.md` (open item, not reproduced) |
+| What `yt_info` answers while ytserv or the database is down is described nowhere | **design** - an internal note (open item, not reproduced) |
 | The five questions | **derived** |
 | No measured number on either path | **derived** - absence in every source read |
-| The alert table is node-local, not replicated; a peer's alerts invisible; a down node files no row | **shipped** - `yt-cluster/alerts.md` §What exists; `alert.rs` module doc |
+| The alert table is node-local, not replicated; a peer's alerts invisible; a down node files no row | **shipped** - an internal note exists; internal code module doc |
 | No nightly check exercises a prefix put lost at a leader change, an ignored delete, or the missed put | **derived** - `93_etcd.sh`, `93b_etcd_upsert.sh` read; nightly suite logs above |
 | Chapter 10's bridge carries a queue or prefix to a broker | **shipped** - by reference to ch. 10's subject (`etcd/agent.md` §In YT Cluster, the bridge) |
 | `notify_q` transition message beside `rppd_function_state`, read back on a restart | **shipped** - `rppd/README.md` §Circuit breaker; by reference to ch. 05 |

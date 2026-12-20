@@ -642,15 +642,6 @@ kind, the approval scale, the token for a lower level, OPA's levels for a kind;
 on crates.io 2026-11-29, though the note still says "Not published yet": the
 groups that encrypt columns and the encryption level).
 
-Internal, read for mechanism and not reproduced: `signon/README.md` on the
-architecture and on LABAC; the crate's LABAC schema, for every table's
-description; the crate's LABAC source, for the subject, the label cap, the two
-scales and the ceiling, named levels, the level asked, the evaluator and its
-reason, the entry for every resource, the list of ids and OPA; the crate's LABAC
-tests; `yt-cluster/arch1_22.md` on the signon feature and on levels,
-for the purpose of the level half; the nightly's `deps` log of the run
-`20261204-050027`, for which of these tests a run executed.
-
 Public, read for one negative: `yt/pillars.md`, which does not mention LABAC.
 
 External, named as background and not read here: NIST SP 800-162 (ABAC) and the

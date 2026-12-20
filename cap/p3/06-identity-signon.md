@@ -534,18 +534,6 @@ browser, the file fallback, 197 tests) and `signon/release-notes/1.2.0.md`
 yet": mailed codes kept under the host's data key, the PKCE verifier derived,
 a data key under 32 bytes refused).
 
-Internal, read for mechanism and not reproduced: `signon/README.md` on the
-architecture, the endpoints, the browser mark, sign-in without a browser,
-keys and what the tables keep, the environment, the schema, the tests and the
-languages and codes; `signon/DESIGN.md` on what the crate keeps and avoids,
-its decisions, what it adds, its security invariants, the origin guard's
-exemptions, the unsubscribe token and what is not built; `signon/schema.yaml`
-for every table's column descriptions; the crate's source for the password
-policy and the timing decoy, the limiter's stated scope, the keyed code and
-the once-a-minute write; `yt-cluster/secrets.md` on the rule and the
-unsubscribe token; `yt-cluster/arch1_22.md` for the tables staying in the
-database, with the file fallback.
-
 External, cited by the design and not read here: NIST SP 800-63B on
 composition rules, OWASP's guidance behind the argon2 defaults, and RFC 8058
 for one-click unsubscribe.

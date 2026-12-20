@@ -159,7 +159,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     The baseline's §5 kept, and the second hazard the baseline's gap list said
     flatly it did not have. Direction one, derived: schema_guard/agent.md
     records "database NOT NULL, YAML nullable -> ALTER COLUMN ... DROP NOT
-    NULL" and yt-cluster/sge_worker.md line 148 says the same of a cluster
+    NULL" and an internal note line 148 says the same of a cluster
     deploy under default options ("a NOT NULL the YAML does not have is
     dropped"), so a constraint a V script added is removed by the next S
     deploy of a file that declares the column without nullable: false.
@@ -242,7 +242,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
     with an S file, and neither hazard in §10 has an example or a test; the
     repository's own merge comparison has its intermediate state back
     (sge/docs, a column each, asserted by case E2); and
-    yt-cluster/sge_worker.md §2 lists
+    an internal note lists
     dry_run* and snapshot* as "not part of a roll", so every review artefact
     in this chapter is the single-node one.
 
@@ -341,7 +341,7 @@ Projected 29 K characters across 15 sections; the sources carry the chapter.
   separately (sge/agent.md), and nothing in the sources gives a mixed run a
   single boundary.
 - Any claim that the rolling deploy treats S and V differently.
-  yt-cluster/sge_worker.md §1 says each node runs an ordinary sge run; chapter
+  an internal note says each node runs an ordinary sge run; chapter
   13 and the two reserved rollout chapters own the roll.
 - Any hybrid-specific drop hazard beyond the two in §10. with_index_drop and
   with_trigger_drop apply to an index or trigger whose definition changed and

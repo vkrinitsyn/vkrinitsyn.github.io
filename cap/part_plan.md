@@ -265,7 +265,7 @@ chapters in [PLAN.md](PLAN.md) §4 Part 1.*
 
 - dashboard
 - cluster config using yui - sub cell editor
-- Nocode (in progress - see nocode.md doc)
+- Nocode (in progress - see an internal note doc)
 - basic configuration requirements
 - signon integration
 - JWT vs DPOP

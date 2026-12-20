@@ -397,12 +397,6 @@ the classes.
 
 ## Sources
 
-- `yt-cluster/arch1_22.md` - terms and subterms, the counter and where it runs,
-  the lease, the election path and the Backup/Reserve takeover, and the
-  per-scope design. Cited at mechanism level.
-- `yt-cluster/health.md` - the roster as the election denominator, the position
-  comparison on a vote, the ping cadence that carries `rank`, and the
-  configuration gates the live-rank work sits behind.
 - `yt-cluster-lite/tests/jepsen/` summary of findings - 42, 36, 13, 4, 44, 33, 46
   and 11 with their severities and fixes, and the 51/24/none-critical
   classification. Public, and fixed before publication.

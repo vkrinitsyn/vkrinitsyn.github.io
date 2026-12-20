@@ -143,7 +143,7 @@ chapter may call shipped.
   leader grants, refused below quorum unless forced. **The roll does not use
   it.** The trial node of decision 3 is the first thing that would.
 - **`logdb*` is on the worker's refuse list.**
-  `../../yt-cluster/sge_worker.md`, *What the worker runs sge with*, puts it
+  an internal note, *What the worker runs sge with*, puts it
   under *Not part of a roll* with `dry_run*`, `snapshot*`, `superset*`,
   `out_format`, `config_file` and `createdb*`; one of these, or a key `sge` does
   not know, is **refused at the statement** when written into `yt_config`
@@ -151,13 +151,13 @@ chapter may call shipped.
   external-ledger arrangement article 05 proposes is not available to one.
 - **One restriction fails silently instead of being refused**, and it is a
   different kind from the one above: `sge` reads a setting left unset from an
-  environment variable of the same name, which is why `sge_worker.md` tells
+  environment variable of the same name, which is why an internal note tells
   operators to keep `LOGDB_NAME` and its like out of `ytserv`'s environment.
   The `yt_config` route refuses the key; the environment route does not, and
   would redirect a node's history out of its own database with nothing saying
   so.
 - **There is no standing cluster-wide view of which version each node is at.**
-  `db_target` is in `sge_worker.md`'s *Set per node by ytserv* list, so an
+  `db_target` is in an internal note's *Set per node by ytserv* list, so an
   operator cannot label a node's history, and `sge info` answers for **one**
   node. What exists instead is an on-demand check: a `yt:plan`, `yt:snapshot`
   or `yt:dump` row inserted into `public.sge_history`, answered into

@@ -2,7 +2,7 @@
 
 **Class: Verified** - every rule and every verdict quoted below is an assertion
 of a test that runs unattended, with the test named. The unit half is
-`ytserv/src/state/schema_test.rs`, nineteen tests, run by `cargo test
+internal code, nineteen tests, run by `cargo test
 --workspace` in the nightly's `unit` suite; the cluster half is the five
 numbered assertions of `yt-cluster-lite/tests/topology/86_schema_block.sh`, in the
 nightly's third topology group (`topology/run_a.sh`, `PART_3`). `drift.sh` and
@@ -33,7 +33,7 @@ the column is dropped and the gate clears unaided.
 Why the scenario is two statements long: DDL does not travel on the replication
 path, so **one `ALTER TABLE` on one node is the divergence**. Nothing has to be
 staged. A row-level divergence needs trigger juggling; a schema one does not.
-**Shipped** - `yt-cluster/sge_worker.md` section 1, and `86_schema_block.sh` says
+**Shipped** - an internal note `86_schema_block.sh` says
 so where it stages the drift.
 
 ### What the gate compares, and what it does not
@@ -41,13 +41,13 @@ so where it stages the drift.
 The cross-node snapshot keeps column names, types and the primary key. **Not**
 in it: `NOT NULL` as such beyond what the document encodes, foreign keys,
 unique and check constraints, indexes, triggers, functions, views, sequences,
-grants and policies. **Shipped**, `ytserv/src/state/schema.rs`, listed as S0 in
-the topology status summary of `yt-cluster/topology-todo.md` section 1.4. A
+grants and policies. **Shipped**, internal code, listed as S0 in
+the topology status summary of an internal note A
 whole-schema compare by `pg_dump` exists on demand - `38_sge_worker.sh` W25 -
 so the gap has an answer; the live gate watches columns and the key only.
 
 Three properties of the document itself, each **tested** in
-`ytserv/src/state/schema_test.rs`:
+internal code:
 
 | test | what it settles |
 |---|---|
@@ -57,7 +57,7 @@ Three properties of the document itself, each **tested** in
 
 ### The verdict, and the one value that blocks
 
-**Shipped**, `ytserv/src/state/schema.rs`, the `Verdict` enum. Five values, and
+**Shipped**, internal code, the `Verdict` enum. Five values, and
 **only `Differs` stops the compare** - `permits_compare` is a single
 `!matches!(self, Verdict::Differs(_))`:
 
@@ -146,13 +146,13 @@ between a config value and an invisible overlay that can disagree with it.
 
 An operator reads it through `yt_info('W')`, which runs the gate over every
 synced table before answering rather than reporting what reconciliation has
-already cached - **shipped**, `ytserv/src/state/stat.rs`, the `SchemaVersion`
+already cached - **shipped**, internal code, the `SchemaVersion`
 arm, whose comment gives the reason: the gate is lazy, so an operator asking
 before any round had happened would otherwise be told "no discrepancy" about a
 cluster nothing had looked at. A blocked table contributes three rows: the
 summary, a `<table>.fragment` and a `<table>.diff`.
 
-The two strings are **shipped** format strings, `ytserv/locales/en.yml` lines
+The two strings are **shipped** format strings, internal code lines
 1131 and 1132, in six languages:
 
 ```text
@@ -217,7 +217,7 @@ round. Writes keep going. **Tested** - `32_schema_change.sh` S5 and S7 assert
 across a roll under writes that rounds did leave a node of the other shape out,
 that no table was left held afterwards, and that the per-node counters show no
 row blocked for writes at any point. The log lines those assertions grep for are
-**shipped**, `ytserv/src/state/recon.rs`:
+**shipped**, internal code:
 
 ```text
 [recon] <table> SCHEMA GATE: schemas differ, compare skipped. Converge through
@@ -232,7 +232,7 @@ wants to see it rather than read it.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`ytserv/src/state/schema_test.rs` and
+internal code and
 `yt-cluster-lite/tests/topology/86_schema_block.sh`. To run the unit half yourself,
 from the `yt-cluster` tree:
 
@@ -304,15 +304,15 @@ and S9b.
 
 ## Source
 
-`ytserv/src/state/schema.rs` - the module documentation for what the gate is
+internal code - the module documentation for what the gate is
 and why there is no leader-wins, the `Verdict` enum, `VERDICT_TTL` and
 `DIFFERS_RECHECK`, and `schema_report`.
-`ytserv/src/state/schema_test.rs` - every test named above.
-`ytserv/src/state/stat.rs`, the `SchemaVersion` arm, for `yt_info('W')` running
+internal code - every test named above.
+internal code, the `SchemaVersion` arm, for `yt_info('W')` running
 the gate before answering and for the fragment and diff rows.
-`ytserv/src/state/recon.rs` for the two log lines and for a peer of another
+internal code for the two log lines and for a peer of another
 shape being left out.
-`ytserv/locales/en.yml` lines 1131 and 1132 for the two format strings.
+internal code lines 1131 and 1132 for the two format strings.
 `yt-cluster-lite/tests/topology/86_schema_block.sh` - the five numbered assertions,
 the reason the drift has to be on a follower, and the control table;
 `topology/PLAN.md` for its ten checks in the run record; `topology/run_a.sh`
@@ -320,8 +320,8 @@ the reason the drift has to be on a follower, and the control table;
 `yt-cluster-lite/tests/topology/32_schema_change.sh` S3, S5, S7 and S9 for the gate
 across a roll, and `topology/run_a.sh` lines 145 to 147 for the hold of
 2026-10-12.
-`yt-cluster/topology-todo.md` section 1.4 and its summary row for the gate as S0.
-`yt-cluster/sge_worker.md` section 1 for DDL not being replicated, and section 2
+an internal note summary row for the gate as S0.
+an internal note for DDL not being replicated, and section 2
 for `C sg_migration`.
 `ex/p1/23-schema-gate/` is the same gate from the detector's side, and
 `ex/README.md` defines the four classes.

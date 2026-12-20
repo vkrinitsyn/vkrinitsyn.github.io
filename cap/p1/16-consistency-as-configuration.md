@@ -472,27 +472,10 @@ shows none. `ex/README.md` defines the classes.
 
 ## Sources
 
-- `yt-cluster/ytcluster-types/protos/cluster.proto` - the per-table message
-  with its fields and their documented meanings, the commit-level message with
-  its four modes and the count, the three-valued consistency field with its
-  note on why leases sit above it, and the reconciliation message's statement
-  of why reconciliation is needed at all.
-- `yt-cluster/combined-config.md` - the lettered modules, where each kind of
-  row lives, the read-time resolution chain, the natural key, and the three
-  kinds of row with what each survives.
-- `yt-cluster/ytserv/config.md` - the analysis behind the split, the
-  impossibility of centralising table configuration, the effective-versus-stored
-  problem, and the misfiled-name fault. Dated, and superseded where it
-  disagrees with the document above.
-- `yt-cluster/az.md` - the placement guardrail: the rule, what the code did
-  before it, what is refused and what is only warned, and how the warnings are
-  re-checked.
 - `yt-cluster-lite/tests/cluster-test3.md` - the inert `wal` field, the measured
   levels, and the single-source caveat on `nodes=0`.
 - `yt-cluster-lite/tests/jepsen/findings.md` - findings 29, 37 and 41 with their
   fixes. Public, and fixed before publication.
-- `yt-cluster/ytserv/serializable.md` - the author's rules for what `all` and
-  `half` count, and the quorum guard every write passes.
 
 <!-- nav -->
 *[&larr; 1.15 The read path, and what 'eventual on read' costs](15-the-read-path-and-what-eventual-on-read-costs.md) &middot; [up: Part 1](00-part.md) &middot; [1.17 Choosing a level per table &rarr;](17-choosing-a-level-per-table.md)*

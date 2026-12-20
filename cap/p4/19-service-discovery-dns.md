@@ -229,7 +229,7 @@ Four C rows configure the responder, and they split by scope.
 
 A per-node row is written as `serve_dns@<node uuid>` for one node, with the
 plain row as the default for the rest; the scope table in the server and
-`combined-config.md` say the same. The `ytctl` console lists all four under
+the configuration reference say the same. The `ytctl` console lists all four under
 one DNS capability.
 
 The default port is the first thing to change. UDP 5353 is the multicast

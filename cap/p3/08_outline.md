@@ -16,7 +16,7 @@ chapter needs.
 ## The sections
 
 1. **Authentication is step one of four, and it ends at a subject**
-   Fixes the chapter's boundary: `yt-cluster/arch1_22.md` (the author's
+   Fixes the chapter's boundary: an internal note (the author's
    four-point appendix, lines 199-213) says step 1 is "check user
    authentication in signon - oauth2, saml etc" and step 2 is authorization in
    ytproxy; `signon/README.md` §Architecture repeats it and adds that signon
@@ -177,7 +177,7 @@ chapter needs.
     residual risk; the brokered flow's session cap, SCIM gate and enforcement
     live in a separate SSO service, not in signon, so a site that mounts only
     `sso-broker` inherits none of them by itself; and nothing in
-    `yt-cluster/**` describes a cluster running such a service, so for a YT
+    internal code describes a cluster running such a service, so for a YT
     Cluster today this is a library with one test host, not an operated
     deployment. No figure or number in this chapter is measured - there is no
     sign-in latency, no JWKS cost, nothing R3 can price.
@@ -263,7 +263,7 @@ chapter needs.
 - The broker's deployment status cannot be stated for YT Cluster. SSO.md's own
   status line is "built, not yet deployed" and refers to another product's two
   sites and its own SSO service; `signon 1.2.0` is "not published yet".
-  Nothing in yt-cluster/** mentions an SSO service, a broker or a ticket. The
+  Nothing in internal code mentions an SSO service, a broker or a ticket. The
   chapter can say shipped-in-the-crate and tested; it cannot say deployed, and
   must not imply a cluster runs one.
 - MFA is absent from the thesis but cannot be absent from the chapter.
@@ -297,7 +297,7 @@ oauth_start), `src/flow_tests.rs` (94 K; 42 async tests, of which 6 cover the
 in-process provider path and 17 the brokered half in mod `brokered`),
 `src/saml/tests.rs` (11 tests, including a 12-case attack table and the
 comment-in-NameID case), `src/c14n.rs` tests (5, one against libxml2).
-Cluster-side sources: `yt-cluster/arch1_22.md` (37.4 K) is the only yt-cluster
+Cluster-side sources: an internal note (37.4 K) is the only yt-cluster
 document that mentions signon at all; its lines 174-215 carry the author's
 four-step architecture and the `[done]` status marks.
 `yt-cluster-lite/tests/labac/` is the one place the cluster's own test suite signs

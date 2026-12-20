@@ -22,7 +22,7 @@ chapter needs.
    and a YAML that still carries the old per-table `rls` key is refused by
    name - so a declared table enforces nothing until a deploy says so. Source:
    schema_guard/README.md §Row access: security (line 121, "The deploy's
-   mode"); yt-cluster/arch1_22.md §6 "The mode" (owner, 2026-11-22); sge
+   mode"); an internal note "The mode" (owner, 2026-11-22); sge
    carries `security=lsr|rls` in `sg_migration`.
 
 2. **The decision is one Rust function; the three places differ in who calls
@@ -33,7 +33,7 @@ chapter needs.
    own, 0 denies, ceiling caps), `allowed`, `reach` (the ids), `predicate`
    (`{column} = ANY($n)` with the ids, for ytproxy), and `Why` naming the
    entry that gave the level. Source: signon/README.md §LABAC "The evaluator"
-   (line 206ff); yt-cluster/arch1_22.md §4 "Evaluator".
+   (line 206ff); an internal note "Evaluator".
 
 3. **Place one: the application asks, and nothing in the database changes**
    Settles what the Rust place is good for and what it cannot do:
@@ -55,7 +55,7 @@ chapter needs.
    row-level security is enabled and forced and one policy per action is made,
    the path's joins as an EXISTS whose keys come from the catalog at deploy
    time, `labac.enter` granted to the table's grantees. Source:
-   schema_guard/README.md §Row access: security; yt-cluster/arch1_22.md §6
+   schema_guard/README.md §Row access: security; an internal note
    (schema_guard 2.5.0, `src/labac.rs`, `labac.enter_session` for pooled
    connections).
 
@@ -67,8 +67,8 @@ chapter needs.
    a path gets an EXISTS over its hops, a level adds `coalesce(level,0) <= n`,
    soft delete is an UPDATE of the declared column, and a statement prepared
    under one token, level or id set is rewritten again. Source:
-   ytproxy/README.md §§Rewriting the SQL, [security], The lsr rewrite;
-   yt-cluster/arch1_22.md §4 "Part 5" (`src/rewrite.rs`, `rewrite_labac.rs`,
+   an internal note the SQL, [security], The lsr rewrite;
+   an internal note "Part 5" (internal code, internal code,
    459 tests with `labac`).
 
 6. **What rls means here: ytproxy switches the role, the extension locks it**
@@ -80,8 +80,7 @@ chapter needs.
    so pooling survives and a code seen in a log is already spent; the login
    must be a member with SET of every role it enters and hold EXECUTE on the
    function, which is revoked from PUBLIC. Shipped: phase P3a done 2026-11-26.
-   Source: ytproxy/README.md §[security]; yt-cluster/secrets.md
-   §Implementation plan P3a and §Review: rls as a role switch (line 206).
+   Source: an internal note §[security]; an internal note plan P3a and §Review: rls as a role switch (line 206).
 
 7. **The hole that made the lock necessary**
    Settles why the lock exists, as a named finding with its status: a bare
@@ -93,8 +92,7 @@ chapter needs.
    function in `pg_temp`. Marked severe, "read from the code, not tested"; the
    interim workaround (no superuser, no membership in other persons' roles -
    which rules the switch out - or lsr) and the cost of the real fix
-   (1,500-2,500 lines across five repos). Source: yt-cluster/secrets.md
-   §Review: rls as a role switch, "The switch can be undone from inside the
+   (1,500-2,500 lines across five repos). Source: an internal note: rls as a role switch, "The switch can be undone from inside the
    session"; §Implementation plan.
 
 8. **No key in the database: why the token left the rls path**
@@ -104,8 +102,7 @@ chapter needs.
    holds instead, ytserv drops `labac.key` from every database (YT-E1938), and
    `labac_key_secret`'s copies, `key_db_url` and the token's signature all
    leave the rls path. Also settles that the installed SQL-part version
-   decides whether a key is there at all. Source: yt-cluster/secrets.md
-   §Findings V1 (line 100); signon/README.md §LABAC "The SQL half, optional";
+   decides whether a key is there at all. Source: an internal note V1 (line 100); signon/README.md §LABAC "The SQL half, optional";
    signon/release-notes/1.2.0.md.
 
 9. **Seven places a value shows in PostgreSQL**
@@ -117,8 +114,7 @@ chapter needs.
    pg_stat_activity, auto_explain and pgaudit, a custom setting read back by
    the session itself with `SHOW`/`current_setting`, and an error message's
    DETAIL. So a `SET` with the value fails the rule and a bind parameter holds
-   only while every log setting is pinned. Source: yt-cluster/secrets.md
-   §Where a secret shows in PostgreSQL (line 239, the table).
+   only while every log setting is pinned. Source: an internal note a secret shows in PostgreSQL (line 239, the table).
 
 10. **What the lsr rewrite cannot see**
     Settles lsr's structural blind spot and the refusals that fence it: a view
@@ -130,7 +126,7 @@ chapter needs.
     covered table, `TABLE t`, an INSERT that updates on conflict, a COPY of a
     covered table, a string of more than one statement, PREPARE and LOAD -
     while without `enforce` such a statement goes on as written. Source:
-    ytproxy/README.md §The lsr rewrite; yt-cluster/arch1_22.md §4 Review
+    an internal note lsr rewrite; an internal note Review
     2026-11-21 (8 findings) and §6 Review 2026-11-21 (10 findings).
 
 11. **What rls cannot do: a path back to its own table, and a role for every
@@ -144,8 +140,8 @@ chapter needs.
     transaction's first statement touches and fixed for the transaction (42501
     for a later statement its role may not use, the transaction with it), with
     a bare BEGIN held by ytproxy until a statement names a table. Source:
-    schema_guard/README.md §Row access: security; ytproxy/README.md §A
-    person's node user; yt-cluster/arch1_22.md §6.
+    schema_guard/README.md §Row access: security; an internal note
+    person's node user; an internal note
 
 12. **A hidden parent denies in both modes, and both return the same rows**
     Settles the one invariant both SQL-side places uphold with different
@@ -160,8 +156,8 @@ chapter needs.
     only: a refusal inside an open transaction is a database ERROR under rls
     (the session goes on) and ytproxy's own refusal under lsr, which ends the
     session (FATAL) - SQLSTATE 42501 in both. Source:
-    yt-cluster-lite/tests/labac/README.md §What the checks show; ytproxy/README.md;
-    schema_guard/README.md; yt-cluster/arch1_22.md §Levels (the hidden parent
+    yt-cluster-lite/tests/labac/README.md §What the checks show; an internal note;
+    schema_guard/README.md; an internal note (the hidden parent
     found by that environment).
 
 13. **Choosing: the table**
@@ -187,7 +183,7 @@ chapter needs.
     README still documents `labac.enter(token)` and a key table while signon
     1.2.0 takes the key out, so a reader must check which SQL-part version is
     installed. Source: the absence of measurements in all sources read;
-    yt-cluster/arch1_22.md §4 "Not built"; ytproxy/README.md §Subjects;
+    an internal note "Not built"; an internal note;
     signon/README.md §Without a browser "The file config, a functional
     backup".
 
@@ -258,14 +254,14 @@ chapter needs.
 - Part 3's part-level status warning in PLAN.md - "a substantial share of the
   LABAC enforcement story is Design as of 2026-11-21 and the chapters say so
   in their first paragraph" - is not supported for this chapter and should not
-  be written into it. secrets.md's implementation plan records every phase
+  be written into it. an internal note's implementation plan records every phase
   done as of 2026-11-26 (P3a the session lock, P3b ytproxy in skv, P7 the
   column encryption), the two modes are tested end to end in
   yt-cluster-lite/tests/labac, and unit counts are given (ytproxy 494, signon labac
   24, schema_guard labac 21). The honest tags here are shipped and tested,
   with "not published yet" on signon 1.2.0 and schema_guard_tokio 2.6.0 and
   "uncommitted" on the 2026-11-21 work.
-- The session-secret handle in secrets.md §What meets the proposal (`SELECT
+- The session-secret handle in an internal note meets the proposal (`SELECT
   yt_session_open('<handle>')`, redeemed by the extension with ytserv over
   gRPC, bound to the backend's pid) must not be presented as the design: the
   same file marks it "Superseded by the next review", and only the session
@@ -279,12 +275,12 @@ chapter needs.
 
 ## On the sources
 
-Read in full or in the relevant part: yt-cluster/secrets.md (64,179 bytes -
+Read in full or in the relevant part: an internal note (64,179 bytes -
 §Findings V1 at line 100, §F1 analysis at 149, §Review: rls as a role switch
 at 206, §Where a secret shows in PostgreSQL at 239, §What meets the proposal
 at 256, §Review against security best practice at 409 with R1-R19, §R2 in
 detail at 442, §Implementation plan at 504 with P1-P7 all marked done
-2026-11-26); yt-cluster/arch1_22.md (37,366 bytes - §4 signon labac feature at
+2026-11-26); an internal note (37,366 bytes - §4 signon labac feature at
 line 174, §6 Security modes, persons and the schema map at 253, including
 \"The mode\", \"The alias\", \"schemaPath\" and \"Levels - sal\"); cap/PLAN.md
 §4 Part 3 and §Where the source material is; cap/p3/00-part.md; the stub
@@ -295,7 +291,7 @@ bytes, 8 H2 + the two closers); Russian section wording taken from
 cap/ru/p1/16-consistency-as-configuration.md, where the two standing closers
 are «Где довод не работает» and «Что дальше».  The plan names only two sources
 for this chapter and they are not enough on their own: the mechanisms live in
-four more files, all present. Read as well: ytproxy/README.md (§Rewriting the
+four more files, all present. Read as well: an internal note (§Rewriting the
 SQL at line 126, §[skv], §[security] with `mode`, `rls_login`, `enforce`,
 `refresh_sec`, §Subjects, §A person's node user, §Levels, §The schema map,
 §The lsr rewrite, §Column encryption at 315); schema_guard/README.md §Row
@@ -305,7 +301,7 @@ signon/README.md (§Without a browser and key-range permissions at 169, §LABAC
 at 206, §Groups that encrypt columns at 279) and
 signon/release-notes/1.2.0.md; yt-cluster-lite/tests/labac/README.md (the FerrisKey
 fixture, the four table shapes, and \"Both modes give the same rows\" with the
-ERROR/FATAL divergence). PLAN.md's source table does not list ytproxy/ at all
+ERROR/FATAL divergence). PLAN.md's source table does not list internal code at all
 - worth adding there, since this chapter and chapters 13-14 cannot be written
 without it.  Two discrepancies a writer must handle, not smooth over. First,
 versions disagree across repos: schema_guard/README.md still documents
@@ -313,7 +309,7 @@ versions disagree across repos: schema_guard/README.md still documents
 with labac:sql:6 and schema_guard_tokio 2.6 removes the key and reads the
 claims `yt_session_enter` locked; signon 1.2.0 is marked \"Not published yet\"
 and both crates are patched to checkouts until they ship. Second, status
-drifted after PLAN.md's Part 3 warning was written (2026-11-21): secrets.md's
+drifted after PLAN.md's Part 3 warning was written (2026-11-21): an internal note's
 plan table records all seven phases done by 2026-11-26, so the design-heavy
 framing the part annotation promises is wrong for this chapter specifically.
 Nothing invented: every section's substance traces to one of the files above.

@@ -169,7 +169,7 @@ are copies of the committed expectations the run is diffed against.
   does and does not read back from the catalog is `sge/man/en.h2m` §11's own
   warning and chapter 09's subject; this directory reads one snapshot of one
   schema.
-- **The two records are not compared on a cluster.** `yt-cluster/sge_worker.md`
+- **The two records are not compared on a cluster.** an internal note
   §*Gaps* 3 says the cluster's snapshot compare keeps column names, types and
   the primary key, and that NOT NULL, foreign keys, unique and check
   constraints, indexes, triggers, functions, views, sequences, grants and

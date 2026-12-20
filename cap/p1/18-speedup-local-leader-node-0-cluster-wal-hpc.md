@@ -448,16 +448,6 @@ cannot observe.
 - `yt-cluster-lite/tests/cluster-test3.md` - the local-leader run at the same commit
   level, the four remote round trips and their share of the total, and the
   `nodes=0` comparison.
-- `yt-cluster/pre-checkin.md` - the heuristic's conditions and thresholds, what
-  is and is not leased by statement and key type, the lease's life from grant
-  to withdrawal, the amend rule and the decision behind the rollback, the two
-  lease levels, and the dated unit tests.
-- `yt-cluster/ytserv/REFACTOR-streaming.md` - the peer stream as shipped and
-  gated, its serial pass, its divergence under load, and the conclusion drawn
-  from it.
-- `yt-cluster/TODO.md` - the two flags left off pending a nightly A/B.
-- `yt-cluster/rdbm.md` - the cluster WAL as an ordering artifact, and the
-  whole-file RPC that was never built.
 
 <!-- nav -->
 *[&larr; 1.17 Choosing a level per table](17-choosing-a-level-per-table.md) &middot; [up: Part 1](00-part.md) &middot; [1.19 Virtual dynamic partitioning &rarr;](19-virtual-dynamic-partitioning.md)*

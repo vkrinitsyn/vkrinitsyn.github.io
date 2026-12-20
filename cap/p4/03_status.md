@@ -30,20 +30,20 @@ corrected together, in both editions.
 | README tests `TRACE` with `'TRACE' in dir()` | **shipped** - `rppd/README.md` §Tracing |
 | Testing for the name first and saying which was missing | **derived** - recommendation from the rows above |
 | `DB` connects with the URL's user and password | **shipped** - `rppd/release-notes/0.2.23.md` §Fixed ("A connection URL's user and password are the connection's"); `rppd/rppd/src/arg_config.rs` `url_userinfo` |
-| In YT Cluster ytserv hands rppd its own database connection URL, so `DB` is ytserv's role | **derived** - `yt-cluster/ytserv/src/rmc.rs` `impl From<SmCfg> for RppdConfig` (`url_userinfo(&val.cfg_db_url)`), internal, mechanism only |
+| In YT Cluster ytserv hands rppd its own database connection URL, so `DB` is ytserv's role | **derived** - internal code `impl From<SmCfg> for RppdConfig` (`url_userinfo(&val.cfg_db_url)`), internal, mechanism only |
 | Session state (`SET`, temp table, prepared statement, open transaction) left by one function's call is on the connection the next call of any function gets | **derived** - `engine.rs` `pop_context` (shared by runtime) with `py.rs` (no reset between calls). Not run |
 | A context idle over a second is retired when the executor finds its queue empty or the pool full; the next call builds new clients | **derived** - `rppd/rppd/src/rd_config.rs` `TIMEOUT_MS = 1000`, `PyContext::alive`, `reap_contexts` called from `execute` (empty queue) and at a full pool |
 | The sandbox's `DB` returns the connection reset after each call, uncommitted work rolled back | **shipped** - `rppd/monty.md` §The services in the sandbox (`DB`) |
 | `DB` reaches the one database its instance serves; one instance per database, cross-database isolation asserted | **tested** - by reference to ch. 02 (`25_cross_db.sh`, nightly `20261204-175924`, suite `topology-py`, 185 passed, 0 failed - `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log`) |
 | The event carries table, operation, columns and trace, not the committing role; a function cannot act as the writer | **derived** - ch. 02 status (`ytserv` `send_to_rppd`, `DbEventRequest` fields); `rd_rpc.rs` (no role in the request) |
 | Whether a function's SQL meets the cluster's access control is answered by no source read | **not built** as documentation - gap from `03_outline.md` §What no source provides; deferred to Part 3 |
-| `ETCD` is a plain etcd3 client on the node's etcd host and port, no account, no prefix | **shipped** - `py.rs` `new_py_context` (`client(host, port)`); `rmc.rs` (`bind: val.host`), internal |
+| `ETCD` is a plain etcd3 client on the node's etcd host and port, no account, no prefix | **shipped** - `py.rs` `new_py_context` (`client(host, port)`); internal code (`bind: val.host`), internal |
 | `etcds` Auth: feature `auth` with signon's accounts, otherwise `unimplemented`; the cluster build does not turn it on | **shipped** - `etcd/agent.md` §Supported API (Auth row), §Auth - not adopted yet |
 | A function can read, write and delete any key the node's etcd serves to a caller at its address | **derived** - from the two rows above |
 | `/q/<name>/producer/<n>` is delivered; a key not under `producer/` is not delivered | **shipped** - `rppd/examples/fn1_src_to_queue.py` comment |
 | Prefix-limited `ETCD` is the first open item; no prefix rule exists; the sandbox's `ETCD` reaches what CPython's does | **not built** - `rppd/TODO.md` item 1.1; `rppd/monty.md` §Open |
 | `/secret/` local, local-only, read-only; mirror holds ciphertext | **shipped** - by reference to `cap/p3/05-secretkv-on-the-etcd-kv.md` §"`/secret/` is local, read-only, and never broadcast" and its status; `etcd/agent.md` §In YT Cluster ("The secret mirror") |
-| `ETCD` dials the node's own address; where it is a LAN address the mirror refuses it; where it reaches the mirror it reads envelopes it cannot open | **derived** - `rmc.rs` (`bind: val.host`) and `yt-cluster/ytserv/skv-secrets.md` §Who may read (closing paragraph), internal, mechanism only; ciphertext per p3/05 |
+| `ETCD` dials the node's own address; where it is a LAN address the mirror refuses it; where it reaches the mirror it reads envelopes it cannot open | **derived** - internal code (`bind: val.host`) and an internal note may read (closing paragraph), internal, mechanism only; ciphertext per p3/05 |
 | SQL returns names and versions, never a value | **shipped** - by reference to p3/05 §What the operator sees |
 | `SECRET` only when `secret_names` lists a name; split on commas and whitespace; names not values | **shipped** - `py.rs` `invoke`; `rppd/rppd/src/secret.rs` `secret_names`; `rppd/README.md` §Secrets `SECRET` |
 | Four methods `get` (str), `get_bytes` (bytes), `check` (bool, str or bytes), `names` | **shipped** - `py.rs` `Secrets` pymethods; `rppd/README.md` §Secrets |
@@ -58,16 +58,16 @@ corrected together, in both editions.
 | `36_skv_rppd.sh` asserts R1-R10 as listed (read listed, refused unlisted, plaintext in no table on any node, rotation through `check`) | **shipped** - `yt-cluster-lite/tests/topology/36_skv_rppd.sh` header and checks; `yt-cluster-lite/tests/topology/README.md` ("Not in the nightly yet"); no log of it found under `yt-cluster-lite/tests/nightly/logs/` |
 | Standalone `ch_url` (argument or key), bare `host:port` becomes `http://` | **shipped** - `rppd/rppd/src/arg_config.rs` `ch_url()`, `try_parse_cfg(..., "http://", CH)`; unit test `ch_url_normalize_test` |
 | `ch_url_normalize_test`, `df_url_normalize_test` passed | **tested** - `rppd` `ci` run 46928313824, 2026-12-02 (log lines `arg_config::tests::ch_url_normalize_test ... ok`, `df_url_normalize_test ... ok`) |
-| In YT Cluster `CH` comes from node-level `serve_clickhouse` and `clickhouse_url`; the URL is handed over only with `serve_clickhouse` on | **shipped** - `rppd/README.md` §ClickHouse client; `rmc.rs` `From<SmCfg>` (`ch_url` only if `serve_clickhouse` and no password), internal; `rmc.rs` scope table (`serve_clickhouse` Node) |
+| In YT Cluster `CH` comes from node-level `serve_clickhouse` and `clickhouse_url`; the URL is handed over only with `serve_clickhouse` on | **shipped** - `rppd/README.md` §ClickHouse client; internal code `From<SmCfg>` (`ch_url` only if `serve_clickhouse` and no password), internal; internal code scope table (`serve_clickhouse` Node) |
 | A password in a URL setting is refused where used; the password is in the store under a name another setting holds | **shipped** - by reference to p3/05 §A secret named is not a secret set and its status |
-| A `clickhouse_url` with a password is not handed to rppd, so `CH` is not bound | **shipped** - `rmc.rs` `From<SmCfg>` (`!has_password(...)`), internal, mechanism only |
+| A `clickhouse_url` with a password is not handed to rppd, so `CH` is not bound | **shipped** - internal code `From<SmCfg>` (`!has_password(...)`), internal, mechanism only |
 | A URL with only a user binds a client that logs in as that user with no password | **derived** - from what is handed over |
-| A function needing the password lists the secret in its `secret_names` and makes its own client; no worked example | **shipped** as mechanism - `rmc.rs` comment at `ch_url` ("a function that needs the password names ... in its secret_names"), internal; no example in `rppd/examples/` or `yt-cluster-lite/tests` (gap from `03_outline.md`) |
+| A function needing the password lists the secret in its `secret_names` and makes its own client; no worked example | **shipped** as mechanism - internal code comment at `ch_url` ("a function that needs the password names ... in its secret_names"), internal; no example in `rppd/examples/` or `yt-cluster-lite/tests` (gap from `03_outline.md`) |
 | `on_commit_clickhouse` is ytserv posting `JSONEachRow` from Rust; `CH` is a Python client | **shipped** - `94_clickhouse.sh` header table |
 | 94: ClickHouse up, the sink checked, `clickhouse_connect` installed on the leader, a function writes through `CH` | **tested** - `94_clickhouse.sh`; nightly run `20261204-175924`, suite `topology-py`, `yt-cluster-lite/tests/nightly/logs/20261204-175924/topology-py.log`: `a python function wrote to ClickHouse through CH - rppd+ch is wired`, 11 passed, 0 failed |
 | `DF` is a `BallistaSessionContext`; DataFusion planning on the client | **shipped** - `py.rs` (`DATAFUSION_PY`, `BallistaSessionContext`); `rppd/monty.md` §DF ("DataFusion planning on the client") |
-| The YT Cluster build that carries rppd turns on `datafusion` (and `tracer`) | **shipped** - `yt-cluster/ytserv/Cargo.toml` feature `rppd = ["dep:rppd", "rppd/tracer", "rppd/datafusion", ...]`, internal |
-| `df_url` normalised to `df://`; YT Cluster sets it through `datafusion_url`, not handed over with a password | **shipped** - `arg_config.rs` `df_url()`; `rmc.rs` `From<SmCfg>` (`df_url` None if `has_password`), internal; `datafusion_url` named in public `98_mpp_df.sh` |
+| The YT Cluster build that carries rppd turns on `datafusion` (and `tracer`) | **shipped** - internal code feature `rppd = ["dep:rppd", "rppd/tracer", "rppd/datafusion", ...]`, internal |
+| `df_url` normalised to `df://`; YT Cluster sets it through `datafusion_url`, not handed over with a password | **shipped** - `arg_config.rs` `df_url()`; internal code `From<SmCfg>` (`df_url` None if `has_password`), internal; `datafusion_url` named in public `98_mpp_df.sh` |
 | 98: layout from `yt_info('p:<table>/<n>')`, partitions extracted to CSV and registered, partials in parallel on a thread pool, sum compared with PostgreSQL's whole-table aggregate | **shipped** - `98_mpp_df.py` |
 | In-memory table cannot be handed to Ballista executors | **shipped** - `98_mpp_df.py` comment ("NOT `ctx.from_pydict`...") |
 | In the fixture the scheduler and an executor run in each node's container beside the function | **shipped** - `98_mpp_df.sh` header §"Why this is possible after all"; log line `starting a Ballista scheduler + executor on 7 nodes` |
@@ -104,6 +104,6 @@ corrected together, in both editions.
   four-node fixture 2026-10-13" for `36_skv_rppd.sh` comes from an internal
   design document, not a run log, so it is not used; (7) the sandbox is built
   (`rppd` 0.2.22), so section 14 states it as shipped and refers to ch. 02.
-- `ytserv`'s `url_secret.rs` was not opened (file name rule); the URL rule is
-  taken from `rmc.rs` comments and Part 3 chapter 05.
+- `ytserv`'s internal code was not opened (file name rule); the URL rule is
+  taken from internal code comments and Part 3 chapter 05.
 - Upstream documentation defect: `rppd/README.md` §variables - kwargs.

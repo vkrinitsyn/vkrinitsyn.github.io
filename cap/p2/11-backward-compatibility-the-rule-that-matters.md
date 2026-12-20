@@ -499,12 +499,6 @@ run. `ex/README.md` defines the classes.
 
 Project material:
 
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - this chapter's spine. Section 6 has the one rule, both
-  categories, the five shapes, expand and contract, and writes while it rolls;
-  section 9 the agent's invariants, section 5 the cluster's deploy slots,
-  section 10 the ordering that is not built, section 12 the gap that nothing on
-  the plan path carries the classification.
 - `sge/README.md` - the same rule in the tool's own voice, the
   deploy-by-definition restriction notice, the rollback limit, and the execution
   order repeatable scripts sit in, with `sge/examples/sql-and-yaml/` as its
@@ -522,9 +516,6 @@ Project material:
 - `yt-cluster-lite/tests/topology/32_schema_change.sh`, whose header states the write
   rule in full, with assertions S1 to S9; `38_sge_worker.sh` for the end-to-end
   roll; `run_a.sh` for the hold of 2026-10-12; `topology/README.md`.
-- `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed as analysis with nothing
-  implemented - ordering against DML as the whole correctness problem.
-  `yt/pillars.md` pillar 19 is the claim side.
 - `cap/p4old/`, the author's article series: 04 for compatibility defined on a
   single database and the two-phase deploy, 06 for the four-slot gate and the
   case against a reverse script, 03 for versioned against editable repeatable

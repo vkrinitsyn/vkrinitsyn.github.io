@@ -39,7 +39,7 @@ Every rule below is transcribed from a source:
 | Database `NOT NULL`, YAML nullable: `ALTER COLUMN ... DROP NOT NULL`, never for a primary-key column | shipped | `schema_guard/agent.md`, *What it generates* |
 | Database nullable, YAML `nullable: false`: **nothing**. `NOT NULL` is never added to an existing column | shipped | the same table, and trap 2, marked verified in the code |
 | A schema file creates what is missing, alters what differs, and drops nothing it merely leaves out | shipped | `sge/man/en.h2m` §13 |
-| On a yt cluster under the defaults, a `NOT NULL` the YAML does not have is dropped | shipped | `yt-cluster/sge_worker.md` §*SchemaGuard options on a cluster* |
+| On a yt cluster under the defaults, a `NOT NULL` the YAML does not have is dropped | shipped | an internal note §*SchemaGuard options on a cluster* |
 
 **Hazard one, where the declaration wins.** `one/` is a directory with two
 prefixes in it. `S1_0__schema.yaml` declares `email` and says nothing about
@@ -166,7 +166,7 @@ The two documented halves of hazard one are `schema_guard/agent.md` (state of
 nullable with YAML `nullable: false` gives **nothing**, because `NOT NULL` is
 never added to an existing column - the second also being trap 2, marked
 verified in the code. That `nullable` defaults to true is the same trap. The
-cluster's restatement is `yt-cluster/sge_worker.md` (status of 2026-11-04)
+cluster's restatement is an internal note (status of 2026-11-04)
 §*SchemaGuard options on a cluster*. All **shipped**; the round trip between
 them is **derived** and exercised by nothing.
 

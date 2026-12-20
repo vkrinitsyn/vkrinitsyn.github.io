@@ -18,8 +18,8 @@ row, §In YT Cluster, §Known gaps), `etcd/Cargo.toml` `[features]`,
 `etcd/.github/workflows/ci.yml` and `e2e.yml`. Cluster side:
 `yt-cluster-lite/tests/release-notes/1.20.8.md`, `1.20.10.md`, `1.21.7.md`
 (nothing on the bridge), `topology/36b_skv_bridge.sh` lines 1-80; internal,
-for mechanism only: `yt-cluster/ytserv/src/state/bridge.rs` lines 1-330.
-`yt-cluster/ytserv/skv-secrets.md` was not opened (its name holds "secret");
+for mechanism only: internal code lines 1-330.
+an internal note was not opened (its name holds "secret");
 the cluster's secret-name rule is cited from `etcd/agent.md`, the 1.20.8
 note, `bridge.rs` and Part 3 chapter 05 instead.
 
@@ -60,7 +60,7 @@ against the mapping document.
 
 Where the outline disagreed with the source, or was changed:
 
-- Outline 6 cites `yt-cluster/ytserv/skv-secrets.md` for the `/secret/`
+- Outline 6 cites an internal note for the `/secret/`
   case; not opened (file name rule) - cited from `agent.md` §In YT Cluster
   and Part 3 ch. 05.
 - Outline 9 dates the HTTP target "in `1.20.10.md`"; the chapter states it

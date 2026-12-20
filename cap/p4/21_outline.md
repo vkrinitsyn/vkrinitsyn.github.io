@@ -23,7 +23,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    So 101/0 asserts that routing, checking and paging are right on every node
    - not that the model is good. Source: yt-cluster-lite/tests/llm/results.md
    §Results, yt-cluster-lite/tests/llm/README.md §The questions; the
-   counter-statement is yt-cluster/llm/agent.md §Model quality, "one sample,
+   counter-statement is an internal note quality, "one sample,
    not a benchmark".
 
 2. **Grade values, not text**
@@ -58,13 +58,13 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    At 14:23 (0.16.6, both shard kinds, three nodes) 89 PASS / 3 FAIL: R1
    failed on every node with "asked again for ch, the model's statement still
    reads tables ch does not have", although ClickHouse had shop.web_events and
-   the statement was right. Cause in ytserv/src/llm.rs route(): the node
+   the statement was right. Cause in internal code route(): the node
    re-checked a statement it had itself written for ClickHouse with
    route::decide(), which looks names up in the PostgreSQL lists first, where
    the pinned shard shadows ClickHouse's table of the same name. Fix
    route::decide_written, a unit test in route.rs, ytserv's 232 tests pass,
    shipped as yt-cluster 0.16.7. Source: yt-cluster-lite/tests/llm/results.md §The
-   bug this test found, yt-cluster/llm/llm2.md §9.1 ("That fallback never ran
+   bug this test found, an internal note ("That fallback never ran
    until ytserv 0.19.7"). The general lesson - designed, reviewed and
    documented is not covered - is report.md §Lessons, "Every path needs a
    case".
@@ -81,7 +81,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    and a further page of its rows 0.1-0.4 s, because the statement is kept and
    the model is not asked again. Without a ch model XiYanSQL named a
    ClickHouse table wrong twice and the node refused both statements. Source:
-   yt-cluster/llm/llm2.md §2.5 and §2.4, yt-cluster-lite/tests/llm/results.md
+   an internal note-cluster-lite/tests/llm/results.md
    (timings), agent.md §Configuration notes (LLM_NGL).
 
 7. **The same question does not give the same statement**
@@ -95,7 +95,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    lists' names, at most 8, max_tokens 128) and a kept answer for
    llm_cache_sec keyed on (db, role, search_path, question, cache version),
    invalidated when a table joins or leaves a list. Source:
-   yt-cluster/llm/llm2.md §9.1, §2.4, §2.3.
+   an internal note
 
 8. **The guardrail that ships is a statement check, engine by engine**
    What is built and exercised by the suite, before a row is read: PostgreSQL
@@ -109,7 +109,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    snapshot. One retry with the engine's error, then a refusal naming both
    statements. Cancel reaches the model, the ClickHouse read and the python
    subprocess. Source: yt-cluster-lite/tests/llm/report.md §How a node answers a
-   question step 5, yt-cluster/llm/llm2.md §3.4, §3.5, §9.1, agent.md §"Checks
+   question step 5, an internal note §"Checks
    on the generated statement".
 
 9. **No row leaves the database in a prompt - and nothing checks that**
@@ -121,18 +121,18 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    strongest privacy claim the subsystem makes and it is asserted, not tested:
    the suite's 4 model-service checks are three /health calls and one
    connection refused without a client certificate. Source:
-   yt-cluster/llm/agent.md §In the database: yt_llm() step 1 and §Test status;
+   an internal note the database: yt_llm() step 1 and §Test status;
    yt-cluster-lite/tests/llm/results.md §Results (the model-service row).
 
 10. **A refusal is the contract: never a partial number**
     Decision 4 of 2026-09-28: when the chosen target cannot answer exactly the
     node falls back to one that can and says so in notes; when none can it
     refuses, naming the tables and the reason. The two refusal texts are
-    quoted in full - R2 names llm/llm2.md P4 and P5 as not built, R4 names
-    df-todo.md §0.3 - so the refusal is both the tested behaviour and the
+    quoted in full - R2 names an internal note P4 and P5 as not built, R4 names
+    an internal note - so the refusal is both the tested behaviour and the
     published reason for it. A refused question is checked exactly as strictly
     as an answered one, and a partial number would have been the real failure.
-    Source: yt-cluster/llm/llm2.md §2.2 and §6 decision 4,
+    Source: an internal note decision 4,
     yt-cluster-lite/tests/llm/results.md R2/R4, report.md §Lessons ("A refusal is a
     correct answer").
 
@@ -148,7 +148,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     other question, because the table is on no list the model sees and the
     name it writes is a guess the node then refuses. Source:
     yt-cluster-lite/tests/llm/results.md §What the runs showed about shards,
-    README.md §What up.sh configures, yt-cluster/df-todo.md §0.3, llm2.md
+    README.md §What up.sh configures, an internal note
     §4.6.
 
 12. **The guardrail in the title is Design**
@@ -156,14 +156,14 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     and nothing else: the model's statement should run as the asking subject,
     with the same labac predicate added to what it reads and its tables
     limited to the ones that subject reaches. signon's README states it and
-    says "Described here, built later"; arch1_22.md - a document whose own
+    says "Described here, built later"; an internal note - a document whose own
     second line is "Design only, nothing implemented yet" - carries it as a
     decision line and as "[done, described] The LLM guardrail (point 4) ...
     built later". There is no schema, no test and no date. What ships today
     instead is the caller's own role and search_path on the PostgreSQL and
     DataFusion paths and a single read-only ClickHouse user shared by every
     asker. Source: signon/README.md §Architecture point 4,
-    yt-cluster/arch1_22.md (header; decisions list; §point 4 answer), agent.md
+    an internal note (header; decisions list; §point 4 answer), agent.md
     (ClickHouse llm_ro grant).
 
 13. **In the nightly: 101 of 101, 8.6 % of the lines, and the night it was
@@ -191,7 +191,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     crafted table comment or question is outside the evidence; the kept-answer
     cache is keyed on role but no test asks whether one role can be served
     another's kept answer; and the title's guardrail is a sentence. Source:
-    yt-cluster/llm/agent.md §Model quality, and the absence of the
+    an internal note quality, and the absence of the
     corresponding cases in yt-cluster-lite/tests/llm/README.md and results.md.
 
 15. **What follows**
@@ -201,8 +201,8 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     the subject, the labac predicate and ytproxy's rewrite of chapters 3.09 to
     3.11, which is where this chapter's one unbuilt guardrail is actually
     specified; P4 and P5, the refusals' stated causes, wait on the placement
-    and ring-epoch work of chapter 4.12 and df-todo.md §0.7. Source: PLAN.md
-    §4 Part 3 (ch. 09-11, 14), yt-cluster/df-todo.md §0.7, llm2.md §5.
+    and ring-epoch work of chapter 4.12 and an internal note Source: PLAN.md
+    §4 Part 3 (ch. 09-11, 14), an internal note §5.
 
 ## What no source provides
 
@@ -225,7 +225,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 - No adversarial testing of any kind. Nothing on a question or a table comment
   crafted to steer the model toward tables the asker should not read, and no
   threat model for a path where untrusted text becomes SQL.
-- No multi-tenant test of the kept answer. llm2.md says the cache key includes
+- No multi-tenant test of the kept answer. an internal note says the cache key includes
   db, role and search_path, but no run asks whether a second role gets the
   first role's kept statement or rows.
 - No measurement of cross-node statement agreement in the docker suite.
@@ -249,14 +249,14 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 - The thesis's phrase "the refusals that are still Design" is not what the
   sources show, and the chapter cannot deliver it as written. The refusals
   (R2, R4) are shipped, exercised and nightly-green; what is not built are the
-  capabilities they stand in for (llm2.md P4 df on another holder, P5 sharded
+  capabilities they stand in for (an internal note P4 df on another holder, P5 sharded
   tables via Ballista, the RING_HASH ring epoch), and what is Design is the
   access-control guardrail in signon/README.md. Three different statuses are
   being collapsed into one word. Recommend the contract be corrected to
   something like "what the suite actually asserts, which refusals are shipped
   behaviour standing in for unbuilt capability, and the one guardrail that is
   a paragraph of design".
-- arch1_22.md, named as one of the chapter's two main sources, contains two
+- an internal note, named as one of the chapter's two main sources, contains two
   lines about the LLM: a decision line and "[done, described] The LLM
   guardrail (point 4): described in signon's README architecture section now,
   built later." The guardrail's substance is in signon/README.md §Architecture
@@ -264,7 +264,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
   list needs that file added, or the chapter has no source for half its title.
 - Nothing supports a claim about model quality in general. agent.md's §Model
   quality says in as many words that its sample is not a benchmark, and the
-  only per-model figures are single calls made on one day (llm2.md §2.5). Any
+  only per-model figures are single calls made on one day (an internal note). Any
   sentence of the form "the models are good enough for X" would be invented.
 - Nothing supports a schedule, an owner or a priority for building the
   guardrail; "built later" is all there is.
@@ -277,15 +277,15 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 Read in full: yt-cluster-lite/tests/llm/results.md (9.7 K, the plan's named
 source), yt-cluster-lite/tests/llm/report.md (13.4 K),
 yt-cluster-lite/tests/llm/README.md (10.2 K). Read the LLM-relevant parts of
-yt-cluster/arch1_22.md (37.4 K, the plan's second named source) - it yields
+an internal note (37.4 K, the plan's second named source) - it yields
 exactly two lines on this subject, quoted in the unsupported list. Read
-yt-cluster/llm/llm2.md (40.9 K: §0, §2.2-2.5, §3.4-3.5, §4.6, §5, §6, §7, §8,
-§9-9.3) and yt-cluster/llm/agent.md (35.1 K: §In the database: yt_llm(),
+an internal note (40.9 K: §0, §2.2-2.5, §3.4-3.5, §4.6, §5, §6, §7, §8,
+§9-9.3) and an internal note (35.1 K: §In the database: yt_llm(),
 §Configuration notes, §Pitfalls, §Test status, §Model quality) - these are
 chapter 20's named sources, used here because the measurements, the status
 marks P1-P5 and the statement checks live there and nowhere else. Read
 signon/README.md §Architecture (the guardrail paragraph; the file is 42 K, the
-rest is Part 3's) and yt-cluster/df-todo.md §0.3, §0.7. Read
+rest is Part 3's) and an internal note Read
 yt-cluster-lite/tests/nightly/results.yaml (all 85 llm rows; the single fail is run
 20261129-062042 and its green rerun 20261129-124450) and nightly/coverage.yaml
 (run 20261128-040032, suites list, by.llm 8.6, lines 102 233 / 89.5 %). Not

@@ -270,9 +270,9 @@ for the three forms and their types and names; `yt-core/locales/en.yml`,
 `yt-cluster-lite/yt-sqlite/README.md` for `yt_migrate(dir)` in the function
 table, for the load line and for the version of SQLite it needs.
 
-`yt-cluster/yt-lite.md`, a plan of 2026-11-12 with an applied section of
+an internal note, a plan of 2026-11-12 with an applied section of
 2026-11-13, for the leaf with one writing az per table, no cluster-level sge,
-no DDL hook and no `TRUNCATE`. `yt-cluster/sqlite.md`, headed *Analysis only,
+no DDL hook and no `TRUNCATE`. an internal note, headed *Analysis only,
 2026-11-12. No code written*, for the proposal that schema changes would reach
 a lite node through the pull.
 

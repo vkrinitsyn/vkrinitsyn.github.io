@@ -446,14 +446,6 @@ builds. `ex/README.md` defines the classes.
 
 Project material:
 
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - section 3 is this chapter's spine: the precedence table, "put
-  it on the node you start from", the transfer and its two 30 s timeouts, the
-  landing path, what a node will send, the folder's deterministic zip and the
-  three columns on the row. Section 2 for the refused and node-set configuration
-  keys, the credential rules among them; section 5 for the notification
-  message's `commit` field; section 10 for what is not built. Its header is two
-  minor releases behind the tool's tree, so claims here are dated from the file.
 - `sge/README.md`, 24 K - *Git as a script source* and *A zip archive as a
   script source* for the two key tables, the recorded tag and the four refusals;
   *Next: blob and S3 storage* for the design and its closing sentence;
@@ -473,11 +465,6 @@ Project material:
 - `yt-cluster-lite/tests/topology/38_sge_worker.sh`, PolyForm Noncommercial and
   public - the W11, W12 and W13 groups on the six-node fixture `env.sh` defines,
   which are every cluster-side assertion cited here.
-- `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed "Analysis only - nothing here
-  is implemented" - the content-addressed archive, and the gap list recording
-  archives as unsigned and retention as unsolved. `yt-cluster/secrets.md` for
-  the rule that a secret's name is not a secret, and the node key's mode, which
-  is the comparison the credential files lack.
 - `sge/examples/tag/` - the `script_tag` override, the only one of the sixteen
   example directories this chapter can cite. `sge/version.md` line 1 is `sge`
   2.6.0, published 2026-12-02. Chapter 01 for the mixed window and the ordering

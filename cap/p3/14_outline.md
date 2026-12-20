@@ -23,7 +23,7 @@ chapter needs.
    pgaudit, a custom setting readable back by the session itself, and an error
    message's DETAIL - which is why the filter is in ytproxy and not in the
    extension; the cluster then stores and replicates ciphertext and every log
-   and the cluster WAL see only that. Source: yt-cluster/secrets.md §Review:
+   and the cluster WAL see only that. Source: an internal note:
    rls as a role switch (the 'Where a secret shows in PostgreSQL' table) and
    §Review: encryption in ytproxy ('Yes, ytproxy is the better place').
 
@@ -33,18 +33,18 @@ chapter needs.
    simple Query and a Parse are rewritten alike, and a statement Parsed again
    on another node is the rewritten one. Also names the parser - sqlparser
    0.52 with the visitor feature - so the reader knows the filter's reach is a
-   third-party grammar's reach. Sources: ytproxy/README.md §Rewriting the SQL;
-   ytproxy/src/rewrite.rs module doc; ytproxy/Cargo.toml.
+   third-party grammar's reach. Sources: an internal note the SQL;
+   internal code module doc; internal code
 
 3. **The way in was always rewritten; the way out was only forwarded**
    Settles the asymmetry the chapter exists to explain, in the source's own
-   words: 'ytproxy already rewrites what comes in (lsr, rewrite.rs); what goes
+   words: 'ytproxy already rewrites what comes in (lsr, internal code); what goes
    out it only forwards today' - row filtering needed no output path because
    the node returns only rows the rewritten statement selected, while column
    encryption needs one. Dates the change to ytproxy 0.3.0 (feature colenc),
    and states that 0.3.0 is written up as not yet published. Sources:
-   yt-cluster/secrets.md §Review: encryption in ytproxy;
-   ytproxy/release-notes/0.3.0.md.
+   an internal note: encryption in ytproxy;
+   an internal note
 
 4. **The filter reaches what the statement names, and nothing else**
    Settles the coverage rule for the input path: a read of a covered table in
@@ -54,8 +54,8 @@ chapter needs.
    covered table is invisible to a filter that works on the text's names, so
    the remedies are covering the view itself (`orders*` covers partitions and
    children), keeping direct grants, or the rls mode. Defers the mode choice
-   to chapter 11. Sources: ytproxy/README.md §The lsr rewrite;
-   ytproxy/src/colenc/plan.rs module doc (name resolution, `*` refused without
+   to chapter 11. Sources: an internal note lsr rewrite;
+   internal code module doc (name resolution, `*` refused without
    the map's columns).
 
 5. **Failing closed is a list of refusals, and the list is the design**
@@ -69,8 +69,8 @@ chapter needs.
    42501 - while without `enforce` such a statement goes on as written with
    whatever predicates could be added. Also: a string of more than one
    statement is refused and PREPARE and LOAD are off the safe list. Sources:
-   ytproxy/README.md §The lsr rewrite; yt-cluster/arch1_22.md §6 (Review
-   2026-11-21); yt-cluster/secrets.md R11.
+   an internal note lsr rewrite; an internal note (Review
+   2026-11-21); an internal note R11.
 
 6. **The statements ytproxy answers itself and never passes on**
    Settles that part of the input filter is terminating rather than rewriting:
@@ -81,8 +81,8 @@ chapter needs.
    refused and never sent, and SET ROLE, SET SESSION AUTHORIZATION and
    set_config of the role are refused for a person and in the rls mode. The
    admin endpoint's SHOW commands are answered as data from the proxy's own
-   state. Sources: ytproxy/README.md §[security] Levels and §the admin
-   endpoint; yt-cluster/arch1_22.md §6 (Review 2026-11-21 ytproxy items).
+   state. Sources: an internal note §[security] Levels and §the admin
+   endpoint; an internal note (Review 2026-11-21 ytproxy items).
 
 7. **Sealing on the way in: a literal, a Bind, and a key taken first**
    Settles the write path exactly as built: a value of INSERT ... VALUES or of
@@ -98,8 +98,8 @@ chapter needs.
    (text, varchar, char, name, json, xml), jsonb's version byte, or bytea's,
    anything else in binary refused; and a key column must be an integer, a
    uuid or text, because the proxy must write the key as PostgreSQL prints it.
-   Sources: ytproxy/src/colenc/plan.rs, wire.rs (parse_types, bind), plain.rs;
-   yt-cluster/secrets.md R4, G16.
+   Sources: internal code, internal code (parse_types, bind), internal code;
+   an internal note R4, G16.
 
 8. **Opening on the way out: a pack that carries the statement's own tag**
    Settles the output mechanism and corrects the design it replaced. The
@@ -116,8 +116,8 @@ chapter needs.
    statement that asked at the column it named - a plain column whose bytes
    look like a pack, or a pack from another statement, is not one; the
    client's types come from the node's RowDescription and
-   ParameterDescription. Sources: ytproxy/src/colenc/envelope.rs (Pack),
-   plan.rs, wire.rs; yt-cluster/secrets.md §Review: encryption in ytproxy (the
+   ParameterDescription. Sources: internal code (Pack),
+   plan.rs, internal code; an internal note: encryption in ytproxy (the
    design) against §Implementation plan P7 'as built'.
 
 9. **The envelope's AAD, and what the CHECK cannot prove**
@@ -132,7 +132,7 @@ chapter needs.
    column proves a shape, not authenticity: it was fixed from a 4-byte prefix
    test to the envelope's whole shape, and for an in-place column a row's
    state is decided by its version column, never by its bytes. Sources:
-   ytproxy/src/colenc/envelope.rs; yt-cluster/secrets.md R4, R15, G5, G15.
+   internal code; an internal note R4, R15, G5, G15.
 
 10. **What the column can no longer do - in the database, and in the cluster**
     Settles the price, in two registers. In PostgreSQL: no comparison, sort,
@@ -144,8 +144,8 @@ chapter needs.
     this book can say: a document table's path-by-path JSON merge is gone
     because an encrypted value merges whole, and the same value written on two
     nodes is two ciphertexts under random nonces - a conflict the plain copies
-    would not have had. Sources: yt-cluster/secrets.md §Review: encryption in
-    ytproxy; ytproxy/README.md §Column encryption; ytproxy/src/colenc/plan.rs.
+    would not have had. Sources: an internal note: encryption in
+    ytproxy; an internal note encryption; internal code
 
 11. **A refusal is three texts: the client's, the log's and the audit's**
     Settles the output filter nobody thinks of as one: what a refusal is
@@ -160,8 +160,8 @@ chapter needs.
     value that does not open going to `yt_alert` as well; and the admin
     endpoint leaves user, database and application names and client addresses
     out of its rows unless `admin_detail` is set. Sources:
-    yt-cluster/arch1_22.md §6; yt-cluster/secrets.md R9, R10, N4;
-    ytproxy/README.md §Column encryption, §the admin endpoint.
+    an internal note; an internal note R9, R10, N4;
+    an internal note encryption, §the admin endpoint.
 
 12. **Keys live in the session, not in the pool**
     Settles the hazard a filtering pooler creates and how it is bounded: keys
@@ -173,8 +173,8 @@ chapter needs.
     2^31 and sealing nothing near 2^32. The pooling rules behind it: a backend
     that was left state is reset with DISCARD ALL before another session takes
     it, and a statement planned before the column map changed is planned again
-    at its Bind or refused. Sources: ytproxy/README.md §Column encryption and
-    §Session state; yt-cluster/secrets.md R8, R14, R16, G14, G32,
+    at its Bind or refused. Sources: an internal note encryption and
+    §Session state; an internal note R8, R14, R16, G14, G32,
     §Dependencies this work added.
 
 13. **Status: built and unit-tested, absent from the end-to-end check**
@@ -188,8 +188,8 @@ chapter needs.
     feature colenc, roughly 31 unit tests across its nine modules, nothing in
     yt-cluster-lite/tests/labac mentioning it. Design only: deterministic equality
     (AES-SIV). Sources: yt-cluster-lite/tests/labac/README.md;
-    ytproxy/release-notes/0.3.0.md; ytproxy/src/colenc/*_test.rs;
-    yt-cluster/secrets.md §Implementation plan.
+    an internal note; internal code;
+    an internal note plan.
 
 14. **Where the argument fails**
     Concedes, each from a source: the filter's reach is its parser's reach, so
@@ -207,8 +207,8 @@ chapter needs.
     without a recovery copy is an operator procedure, not a feature (R12); and
     nothing in any source read gives a figure for what the parse, plan, seal
     and open cost per statement, so R3 forbids this chapter a performance
-    claim of any kind. Sources: yt-cluster/secrets.md G1, G12, G13, P7 'Left
-    as written', R12; yt-cluster/arch1_22.md §6.
+    claim of any kind. Sources: an internal note G1, G12, G13, P7 'Left
+    as written', R12; an internal note
 
 15. **What follows**
     Hands over: chapter 15 takes the key the pack names and the use counter
@@ -228,7 +228,7 @@ chapter needs.
 - No end-to-end check for the output path. yt-cluster-lite/tests/labac exercises
   lsr and rls row filtering only; no script seals a column and reads it back,
   so every colenc claim in this chapter rests on module-level unit tests and
-  on the implementation note in secrets.md.
+  on the implementation note in an internal note.
 - No captured protocol trace. The in and out paths are described in prose
   (Parse types, Bind, RowDescription, DataRow packs) but no source shows one
   statement's messages before and after the rewrite, which is the figure and
@@ -282,44 +282,40 @@ chapter needs.
 
 ## On the sources
 
-PLAN.md §4 Part 3 names exactly one source for chapter 14: `secrets.md`
-§Review: encryption in ytproxy. That section exists (yt-cluster/secrets.md,
+PLAN.md §4 Part 3 names exactly one source for chapter 14: an internal note: encryption in ytproxy. That section exists (an internal note,
 lines 280-322, ~45 lines) but it is a design review dated 2026-11-26 whose
 output path was superseded by what was built days later, so the plan's single
 named source is, on its own, the wrong description of the shipped mechanism.
 The real ground truth for this chapter is the ytproxy repository, which
 PLAN.md's "Where the source material is" table does not list at all - it
-routes "everything else" to yt-cluster/. Read and used: ytproxy/README.md
+routes "everything else" to internal code Read and used: an internal note
 (34.8 K; §§Rewriting the SQL, [security], The lsr rewrite, Column encryption
 (feature colenc), Session state, TLS, the admin endpoint),
-ytproxy/release-notes/0.3.0.md, ytproxy/Cargo.toml (the feature graph labac /
-skv / colenc / opa), and the module documentation of ytproxy/src/rewrite.rs,
-src/rewrite_labac.rs and src/colenc/{mod,plan,wire,envelope,plain,access}.rs,
+an internal note, internal code (the feature graph labac /
+skv / colenc / opa), and the module documentation of internal code,
+internal code and src/colenc/{mod,plan,wire,envelope,plain,access}.rs,
 which carry the envelope and pack byte layouts, the type and key-type limits,
 and the refusal list in the authors' own words. Recommend PLAN.md add a row
-for ytproxy (ytproxy/) and amend the chapter-14 row to "ytproxy/README.md
-§§Rewriting the SQL, Column encryption; ytproxy/src/colenc/; secrets.md
-§Review: encryption in ytproxy (design, superseded)". Also read:
-yt-cluster/secrets.md §§The rule, Roots, YT Cluster, Review: rls as a role
+for ytproxy (internal code) and amend the chapter-14 row to "an internal note the SQL, Column encryption; internal code; an internal note: encryption in ytproxy (design, superseded)". Also read:
+an internal note rule, Roots, YT Cluster, Review: rls as a role
 switch, Subproject: transparent DB column encryption, Review against security
 best practice (R1-R19), Repos to modify, P7 decisions, Implementation plan
 with P7 as-built, Reviews of P3b/P4/P5/P7 (G1-G34), the nightly of 2026-11-27
-(N1-N7), Dependencies this work added; yt-cluster/arch1_22.md §6 Security
+(N1-N7), Dependencies this work added; an internal note Security
 modes, persons and the schema map (the 2026-11-21 and 2026-11-22 review items
 are the best record of the input filter's defects);
 yt-cluster-lite/tests/labac/README.md (the public end-to-end environment - and the
 confirmation, by a search of the whole directory, that it says nothing about
-colenc). Licensing under R4: yt-cluster/secrets.md and arch1_22.md are
+colenc). Licensing under R4: an internal note and an internal note are
 internal, so the chapter uses mechanisms and public identifiers only and
 reproduces no decision log, owner attribution or dated deliberation;
-secrets.md §Findings is mechanisms-only, and the two items still open there
+an internal note is mechanisms-only, and the two items still open there
 (G23, K rows have no integrity, and W1, the app key's derivation) must not be
 published as weaknesses - the chapter touches neither. yt-cluster-lite/tests is
 PolyForm Noncommercial and public, so the labac environment can be quoted and
-cited. ytproxy declares MIT in its LICENSE and Cargo.toml and secrets.md
-§Dependencies states "ytproxy is open source: it takes nothing of the
+cited. ytproxy declares MIT in its LICENSE and Cargo.toml and an internal note states "ytproxy is open source: it takes nothing of the
 cluster's own code", so quoting its README and module docs appears permitted -
-but R4's table does not list it, and whether github.com/DBinvent/yt-proxy is
+but R4's table does not list it, and whether a private repository is
 already public should be confirmed with the author before the chapter quotes
 it in print. Scope boundaries honoured: chapter 11 owns the lsr-against-rls
 choice, chapter 12 the schema declaration, chapter 13 the labac_groups JSON

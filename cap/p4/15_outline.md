@@ -19,7 +19,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    node the C extension's transaction callback asks its ytserv to prepare,
    commit or roll back, so the cluster can refuse a commit; on every lite form
    there is no such callback - the local commit is the commit and nothing
-   above takes part. yt-cluster/yt-lite.md §8.1 table and §15 ("a commit the
+   above takes part. an internal note table and §15 ("a commit the
    cluster can refuse ... no longer fits"); yt-cluster-lite/yt-core/README.md
    §yt-lite "Commits".
 
@@ -38,7 +38,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    'local'` as the guard; MySQL and SQLite/Turso by three triggers per table
    writing the row as JSON into `yt_outbox`, with `@yt_apply` on the session
    (MySQL) or deleting its own outbox rows inside the apply transaction
-   (SQLite/Turso). yt-cluster/yt-lite.md §§8.1, 8.3;
+   (SQLite/Turso). an internal note;
    yt-cluster-lite/yt-core/README.md §§Beside MySQL, Inside an application;
    yt-cluster-lite/agent.md §The cluster OFF switch.
 
@@ -47,11 +47,11 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    the value goes up with that type's id, `yt_columns` keeps it, a
    `timestamptz` is a `datetime(6)` in UTC and a boolean a `tinyint(1)` on
    MySQL, a value that will not read as its column's type refuses the batch
-   (YT-E081) - and records that it replaced the four-type subset sqlite.md
+   (YT-E081) - and records that it replaced the four-type subset an internal note
    proposed. yt-cluster-lite/yt-core/README.md §§Beside MySQL "Types", Turso
    "Types", "Down"; yt-cluster-lite/yt-sqlite/README.md §Tables and names;
-   superseded design in yt-cluster/sqlite.md §8.6 and gap U2 in
-   yt-cluster/yt-lite.md §9.
+   superseded design in an internal note U2 in
+   an internal note
 
 5. **Below PostgreSQL there are no schemas, so the schema name joins the table
    name**
@@ -61,7 +61,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    by name - and two tables of the same name in different schemas above cannot
    both come down. yt-cluster-lite/yt-core/README.md §§Turso "Names", Beside
    MySQL "Names"; yt-cluster-lite/yt-sqlite/README.md §Tables and names;
-   yt-cluster/yt-lite.md §16.4.
+   an internal note
 
 6. **A table with no primary key does not cross**
    Settles the one schema requirement that is absolute in every form: every
@@ -69,7 +69,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    is applied by every column of the old row, one of equal rows; `migrate`
    says, and does not sync, a table the schemas name without one; and `INSERT
    OR REPLACE` of a present row is seen as an insert that the cluster then
-   refuses on the key. yt-cluster/yt-lite.md §8.3;
+   refuses on the key. an internal note;
    yt-cluster-lite/yt-core/README.md §§Migrate then sync, Turso "Down";
    yt-cluster-lite/yt-sqlite/README.md §Limits.
 
@@ -94,7 +94,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    `A.<db>.<schema>.<table>`, one service per instance at `.s.YT.<port>`, a
    SQLite trigger reaching only its own database, atomic commit of outbox,
    cursor and data) and the admission that it is held by a stub, not
-   protected. yt-cluster/yt-lite.md §§16.2-16.6;
+   protected. an internal note-16.6;
    yt-cluster-lite/yt-core/README.md §§yt-lite "Another database", Limits.
 
 9. **What the single writer costs, engine by engine**
@@ -106,7 +106,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    transaction's rows wait until its prepare and an end that never came is
    settled by `pg_xact_status`. yt-cluster-lite/yt-sqlite/README.md §Tables
    and names; yt-cluster-lite/yt-core/README.md §§yt-lite "Commits", Turso
-   "Down"; schema_guard/agent.md §MySQL; yt-cluster/sqlite.md §§8.7, 9.2.
+   "Down"; schema_guard/agent.md §MySQL; an internal note
 
 10. **What no engine boundary carries: conflicts, a second hop, a read-only
     guard**
@@ -117,7 +117,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     routed table of its az with nothing filtering at the source. And the
     read-only guard trigger that the design describes is not in the shipped
     SQLite and Turso forms - a local write to a table that comes down is not
-    refused. yt-cluster/yt-lite.md §§6.1, 6.3, 8.3; yt-cluster/TODO.md item
+    refused. an internal note; an internal note item
     16; yt-cluster-lite/yt-core/README.md §Limits;
     yt-cluster-lite/yt-sqlite/README.md §Limits.
 
@@ -131,7 +131,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     8.0 plugin API, with MariaDB apart, that binary shipped GPL-2.0 while
     everything else stays as it is, and a MySQL dialect and driver added to an
     apply path that writes PostgreSQL's SQL today. Status: design, owner-dated
-    2026-11-17/18, nothing built. yt-cluster/TODO.md "MySQL under a regular
+    2026-11-17/18, nothing built. an internal note "MySQL under a regular
     node".
 
 12. **The four contracts, side by side**
@@ -153,7 +153,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     yt-cluster-lite/tests/hier/87_load.sh header, yt-cluster-lite/tests/hier/85_lite.sh
     header, yt-cluster-lite/tests/hier/run_all.sh,
     yt-cluster-lite/tests/release-notes/1.21.8.md;
-    yt-cluster-lite/yt-core/src/mysql_test.rs header; yt-cluster/TODO.md item
+    yt-cluster-lite/yt-core/src/mysql_test.rs header; an internal note item
     16.
 
 14. **Where the argument fails**
@@ -165,8 +165,8 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     a deploy while the lite node's `migrate` is documented as mapping, which
     is a discrepancy the chapter must show rather than resolve; and an
     approved leaf that stays off holds back its cluster's CA rotation for
-    good. yt-cluster/TODO.md item 16; schema_guard/agent.md §Source and
-    mapping; yt-cluster/yt-lite.md §16.6.
+    good. an internal note item 16; schema_guard/agent.md §Source and
+    mapping; an internal note
 
 15. **What follows**
     Hands off: the commuting-patch theory of chapter 16 is what a boundary
@@ -187,7 +187,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   equivalent, so the up-and-down path on MySQL is asserted by its README and
   its unit tests only.
 - No test at all of two leaves on different engines writing the same table.
-  yt-lite.md states one writing az per table and no conflict handling across a
+  an internal note states one writing az per table and no conflict handling across a
   link, but nothing exercises the case, so the chapter can state the rule and
   not its behaviour under violation.
 - The schema-mapping path has a documentation discrepancy no source resolves:
@@ -221,23 +221,23 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   quorum, and its local commit is final.
 - Any claim that Part 1's per-table commit levels, SQL-state refusals or split
   behaviour reach a hybrid boundary. They stop at the full node.
-- sqlite.md's engine recommendation as a live decision. yt-lite.md §15 marks
-  sqlite.md §§3, 5, 6, 8.1, 8.4, 8.5, 9.3 as replaced or wrong, and both
-  SQLite and Turso shipped, so sqlite.md §9.2's "stock SQLite is the better
+- an internal note's engine recommendation as a live decision. an internal note marks
+  an internal note as replaced or wrong, and both
+  SQLite and Turso shipped, so an internal note's "stock SQLite is the better
   host" cannot be presented as the choice the system made. Only §§9.1 and
   9.2's comparison material survives, as background.
 - A read-only guard on tables that come down to a SQLite or Turso node.
-  Designed in yt-lite.md §8.3, explicitly absent in the shipped READMEs.
+  Designed in an internal note absent in the shipped READMEs.
 - Durability or recovery guarantees for a leaf's own store beyond "the outbox
   keeps rows until the cluster above has them".
 
 ## On the sources
 
 Read in full or in the relevant part: cap/PLAN.md §§3 \"Where the source
-material is\", 4 Part 4 and Part 2; yt-cluster/yt-lite.md (44.8K, all of §§2,
+material is\", 4 Part 4 and Part 2; an internal note (44.8K, all of §§2,
 6, 8, 9, 10, 15, 16 and the \"Applied (2026-11-13)\" block);
-yt-cluster/sqlite.md (44.7K, §§8.6, 8.7, 9.1-9.4); yt-cluster/TODO.md items
-\"MySQL under a regular node\" and 16; yt-cluster/ytlt.md; cap/p4/00-part.md
+an internal note (44.7K, §§8.6, 8.7, 9.1-9.4); an internal note items
+\"MySQL under a regular node\" and 16; an internal note; cap/p4/00-part.md
 and p4/01-the-glue-moved-into-the-database.md;
 cap/p1/16-consistency-as-configuration.md and its Russian twin for the house
 section titles.  Two notes on the plan's source line for this row. (1) It
@@ -245,7 +245,7 @@ names \"Part 2 ch. 15\", but Part 2 ch. 15 in the current table is \"Server
 functions and schema version requirements\"; the multi-engine schema chapter
 is Part 2 ch. 16, \"One schema, several engines\". The cross-reference is off
 by one and should be corrected in PLAN.md. (2) The two named design docs are
-2026-11-12/13 plans, and yt-lite.md's own §15 lists parts of sqlite.md as
+2026-11-12/13 plans, and an internal note's own §15 lists parts of an internal note as
 superseded or wrong. The shipped contract now lives in the public repo, which
 the plan names for ch. 14 but not for ch. 15: yt-cluster-lite/README.md,
 yt-core/README.md (16.3K - §§yt-lite, Settings, Tables, yt_info, Limits,

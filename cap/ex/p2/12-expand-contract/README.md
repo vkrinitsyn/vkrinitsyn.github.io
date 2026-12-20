@@ -32,7 +32,7 @@ observation that **only two of the three are migrations**.
 | 2 | *none* | deploy code that writes both, reads new with a fallback to old, and backfills | (2), schema-adaptive - and deployed **before** the migration it adapts to |
 | 3 | `V2_0__contract.sql` | drop `courier`, once nothing reads it | (1) by then, because the column is genuinely unused |
 
-**Shipped** as the documented way out, `yt-cluster/sge_worker.md` section 6. The
+**Shipped** as the documented way out, an internal note The
 two categories and the list of what breaks are the same section, and the chapter
 carries both lists at length.
 
@@ -52,10 +52,10 @@ Two reasons, both **shipped**:
   alone except for a size extension or a compatible promotion, and a NOT NULL
   the YAML does not have is dropped. There is no key in the format that drops a
   column, so deleting `courier` from `S1_1__orders.yaml` drops nothing - the
-  column stops being declared and the node keeps it. `sge_worker.md` section 2
+  column stops being declared and the node keeps it. an internal note
   and section 6.
 - **The schema gate holds a column one node still has out of comparison until
-  the drop has rolled everywhere.** `sge_worker.md` section 6 says so in that
+  the drop has rolled everywhere.** an internal note says so in that
   sentence, and it is the gate working as intended rather than something to
   route around. `ex/p2/12-gate/` is that half.
 
@@ -110,7 +110,7 @@ replicates, and a migration script runs once per node, so a backfill written as
 a `V` script would be applied by every node in turn and replicate from each.
 Whether that is idempotent in practice, whether it is refused, or whether it
 merely wastes the work, is not stated by any source read for this chapter -
-`sge_worker.md` says nothing about data migrations, and neither does `rdbm.md`.
+an internal note says nothing about data migrations, and neither does an internal note.
 So `three-rolls.sh` makes the backfill the application's, through the cluster
 write path, a batch at a time, and says in its own output that this is an open
 question rather than a settled pattern. **No plausible answer is asserted
@@ -122,7 +122,7 @@ Before roll 3 may start, two things must be true: every row has `courier_ref`
 set, and no deployed code path reads `courier`. The first is a query. The second
 is not, and `sge` says so in those words - whether a column is still read is a
 fact about application code, not about the database. **Shipped** statement,
-`sge_worker.md` section 6.
+an internal note
 
 Nothing on the plan-review-apply path carries that verdict today, which the
 chapter records as a gap: no history row, no plan digest and no config field
@@ -208,7 +208,7 @@ threaten no promotion; they are still missing rows on a copy.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 6 - the two categories, the list of what
+an internal note - the two categories, the list of what
 breaks, the three steps of expand and contract, the contract step having to be a
 versioned script, and the gate holding a column until the drop has rolled;
 section 2 for SchemaGuard's options on a cluster and what the defaults amend.

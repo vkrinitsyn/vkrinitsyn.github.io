@@ -16,7 +16,7 @@ Projected 20 K characters across 15 sections; the sources carry the chapter.
 
 1. **Nothing in this chapter is built**
    The status frame, stated once so the rest of the chapter can be read as a
-   plan: `ytcluster_ui/nocode.md` opens with "Analysis and plan, nothing
+   plan: an internal note opens with "Analysis and plan, nothing
    built", and the no-code UI is scoped to yui's web only - ytctl's TUI keeps
    its own screens and gets none of it. Everything after this section is R2
    **Design**; the chapter's job is to publish the shape of the plan and its
@@ -158,11 +158,11 @@ Projected 20 K characters across 15 sections; the sources carry the chapter.
 15. **What follows**
     Chapter 09 leaves the plan and returns to what is shipped - sign-in
     through `signon` and the `--sso` file, documented in
-    `ytcluster_ui/README.md`; chapter 10 takes the token question that sign-in
+    an internal note; chapter 10 takes the token question that sign-in
     raises; chapter 11 models an approval as a BPMN process against the gate
     this chapter costed; and chapter 14 collects the whole part's status,
     including where this plan sits beside the Vue port's own unfinished phases
-    2-8. Sources: `ytcluster_ui/README.md` §Sign-in, `vue-plan.md` §5, PLAN.md
+    2-8. Sources: an internal note-in, `vue-plan.md` §5, PLAN.md
     §4 Part 5.
 
 ## What no source provides
@@ -209,7 +209,7 @@ Projected 20 K characters across 15 sections; the sources carry the chapter.
   1, and must not imply a timeline.
 - Any claim that the plan has been reviewed, approved, resourced or scheduled.
   The sources show it written down and the bases chosen; nothing shows it
-  accepted into a release plan. `ytcluster_ui/TODO.txt` records only that the
+  accepted into a release plan. internal code records only that the
   bases are chosen and the estimates are in nocode.md.
 - Any description of what the no-code UI will look like, feel like, or be like
   to use. Six views and about 1,400 lines of Vue exist (clusters, runtime
@@ -231,15 +231,15 @@ Projected 20 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-Sources read in full: ytcluster_ui/nocode.md (34.5K, all eight sections - §6
+Sources read in full: an internal note (34.5K, all eight sections - §6
 is the chapter's assigned source and runs ~87 lines across 6.1 placement, 6.2
 the phase table, 6.3 four milestones, 6.4 decisions D1-D9, 6.5 the
 cross-project ledger; §7 holds Q1-Q4, the open licence questions, which belong
 here as decisions still open while §§2-4 and 8's comparison belong to chapter
-07); ytcluster_ui/TODO.txt (6.8K, `[nocode]`, `[apps]`, `[flows]`);
+07); internal code (6.8K, `[nocode]`, `[apps]`, `[flows]`);
 etcd/approval.md (4.7K, the shipped gate's whole contract); etcd/agent.md
 §§Approvals, "Approvals - not adopted yet", "Auth - not adopted yet", Known
-gaps; ytcluster_ui/README.md (7.8K); ytcluster_ui/vue-plan.md §5 (the phased
+gaps; an internal note (7.8K); an internal note (the phased
 plan table and its three gates). House style absorbed from
 cap/p1/16-consistency-as-configuration.md (29.9K, 14 H2 sections) and
 cap/p4/01-the-glue-moved-into-the-database.md (15.8K, 10 H2 sections); the

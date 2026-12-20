@@ -22,8 +22,8 @@ chapter needs.
    the column-encryption key (job kind `colenc_rotate`) are four different
    operations with four different costs - and the app key is the link with no
    rotation at all. Backed by the operator-surface table of
-   yt-cluster/ytserv/skv-secrets.md (§Operator surface, §Rotation, P7 in
-   §Built) and, for the fourth, yt-cluster/secrets.md §Subproject: transparent
+   an internal note (§Operator surface, §Rotation, P7 in
+   §Built) and, for the fourth, an internal note: transparent
    DB column encryption.
 
 2. **Rotation's two rules: no chain, and one transaction**
@@ -33,7 +33,7 @@ chapter needs.
    writes every `@wrap/<n+1>/<uuid>`, the recovery wrap, `@canary/<n+1>` and
    `@keyver = n+1` as one cluster transaction, so a node that applied the new
    version has already applied its own wrap and advancing the version strands
-   nobody. skv-secrets.md §The rules, §Rotation steps 1-3, §Key hierarchy.
+   nobody. an internal note rules, §Rotation steps 1-3, §Key hierarchy.
 
 3. **Re-sealing, and the confirmation without which the old version does not
    die**
@@ -46,8 +46,7 @@ chapter needs.
    re-sealed until every member the new version was wrapped for reported
    holding it (ping `skv_held`, and with `peer_tls` its certificate as
    `tls_ver`), and the old version is retired only once no envelope names it
-   and `skv_rotate_overlap_sec` (default 300) has passed. skv-secrets.md
-   §Rotation steps 4-5, P5 in §Built, §Config (module C).
+   and `skv_rotate_overlap_sec` (default 300) has passed. an internal note steps 4-5, P5 in §Built, §Config (module C).
 
 4. **Measured: not one read failed across a rotation**
    The chapter's evidence, with its conditions: K12 of
@@ -74,7 +73,7 @@ chapter needs.
    that ytctl prints once; the rotating state is itself one sealed format-2
    payload, refused until every member reports it can open format 2
    (`skv_rotate`); `yt_info('X')` says that it rotates and never a value.
-   release-notes/1.20.8.md, skv-secrets.md §Rotating a secret's value,
+   release-notes/1.20.8.md, an internal note a secret's value,
    assertions K15 of topology/34_skv_store.sh.
 
 6. **Retirement is a deletion and a rotation in one command**
@@ -84,7 +83,7 @@ chapter needs.
    deletion only marks a rotation due in `yt_info('J')`. K13 of
    topology/34_skv_store.sh asserts each of those rows gone, the `@crl` row
    present, the remaining nodes on the next version, and a value put after the
-   retirement unreadable on the retired node. skv-secrets.md §Paused, retired,
+   retirement unreadable on the retired node. an internal note,
    re-admitted, D13, P5 in §Built.
 
 7. **The honest converse: a retired node keeps what it already opened**
@@ -95,7 +94,7 @@ chapter needs.
    password, the API token. `--skv-retire` prints exactly that sentence, and
    K13 asserts the printed text ("can still open every envelope it already
    has"). Module K is the same shape and worse, since it sits under the app
-   key rather than a rotatable version. skv-secrets.md §Paused, retired,
+   key rather than a rotatable version. an internal note,
    re-admitted and §Module K and the marg app key; topology/34_skv_store.sh
    K13.
 
@@ -108,7 +107,7 @@ chapter needs.
    operator. Re-approval after a retirement is a fresh enroll, a fresh
    approval and a fresh K row, and it gets wraps of the live versions only -
    K13 also asserts that the node's `@crl` row goes with the new approval.
-   skv-secrets.md §Paused, retired, re-admitted, D6; topology/34_skv_store.sh
+   an internal note-admitted, D6; topology/34_skv_store.sh
    K13.
 
 9. **Certificates are where revocation actually bites**
@@ -124,7 +123,7 @@ chapter needs.
    countersigned again by continuity, `@cachain/<v>` is a row of its own so a
    node that misses it still speaks TLS inside its cluster, and an upper
    cluster retires its old version only once every approved lower presents a
-   CA countersigned by the new one. skv-secrets.md D16 and P7/P7-links in
+   CA countersigned by the new one. an internal note D16 and P7/P7-links in
    §Built; topology/35_skv_mtls.sh M8; hier/80_skv_link_tls.sh.
 
 10. **The recovery key: the one key the cluster never sees**
@@ -139,7 +138,7 @@ chapter needs.
     topology/34_skv_store.sh runs it end to end: a genesis with a recovery
     key, every `node.key` deleted, no node holding the master key, recovery on
     the leader, the others enrolled and approved, and the value sealed before
-    the loss read on every node. skv-secrets.md D12, §Key versions, §Failure
+    the loss read on every node. an internal note D12, §Key versions, §Failure
     and recovery, §Operator surface, §Fixture B.
 
 11. **What each failure costs, and why it fails at boot**
@@ -151,7 +150,7 @@ chapter needs.
     row names itself in the read error and the backlog rewrites it; a wrong
     `node.key` or a wrong app key is caught by the canary at startup, naming
     the version - "fail at boot, not at first read" - and the node then runs
-    as a member without secrets rather than failing later. skv-secrets.md §The
+    as a member without secrets rather than failing later. an internal note
     rules, §Restart, §Failure and recovery.
 
 12. **A key whose rotation rewrites the data**
@@ -168,7 +167,7 @@ chapter needs.
     key rotated well before 2^32 (R14). Compromise is a new key, a rotation
     job, revoked sessions and the audit read (R12); erasure is the key and
     every wrap deleted in one transaction when the group declared no recovery
-    copy. secrets.md §Main config, §Apply, revert and rotation, R3, R7, R12,
+    copy. an internal note config, §Apply, revert and rotation, R3, R7, R12,
     R14; a `colenc_rotate` job row in topology/34d_colenc.sh.
 
 13. **The app key is the link that does not rotate**
@@ -180,9 +179,9 @@ chapter needs.
     moving under the master key later, and that later is not built; the
     published workaround is to change the values themselves - a new LLM
     certificate, a new ClickHouse password - when a node leaves.
-    skv-secrets.md §Why an MK when every node already has the app key, §Module
+    an internal note an MK when every node already has the app key, §Module
     K and the marg app key, D8; the open status of the app key's own
-    derivation is recorded against P5 in secrets.md §Implementation plan.
+    derivation is recorded against P5 in an internal note plan.
 
 14. **Where the argument fails**
     Concedes, in the sources' own terms: rotation protects only what is
@@ -196,16 +195,16 @@ chapter needs.
     rotation (hier/80_skv_link_tls.sh) postdate the last run record found, and
     the column key's rotation job is enqueued by a test but its key change is
     not asserted anywhere; automatic or scheduled per-secret rotation is
-    explicitly out of scope in skv-secrets.md §Scope.
+    explicitly out of scope in an internal note
 
 15. **What follows**
     Points forward inside Part 3: chapter 16 turns the operator's single
     approving act - the one `--skv-retire` and `--skv-approve` depend on, and
-    which skv-secrets.md R19 leaves as one operator's - into a modelled flow
+    which an internal note R19 leaves as one operator's - into a modelled flow
     with a reviewer and a record; chapter 17 is the alert side of the
     rotations above (an envelope that does not open, skv away); chapter 18 is
     the `yt_audit` record that R9 asks of every key release and rotation;
-    chapter 19 is the end-to-end check. Sources: secrets.md R9, R10, R19; the
+    chapter 19 is the end-to-end check. Sources: an internal note R9, R10, R19; the
     part's chapter list in cap/PLAN.md §4 Part 3.
 
 ## What no source provides
@@ -220,7 +219,7 @@ chapter needs.
   how many secrets or envelopes a real store holds).
 - Nothing says what an operator does when a member stays down during a
   rotation. The built rule blocks the old version's retirement until every
-  member reports `skv_held`, and neither skv-secrets.md nor the e2e covers an
+  member reports `skv_held`, and neither an internal note nor the e2e covers an
   indefinite hold; the planned `03_rotate.sh` case 's4 down across a rotation'
   is in the design's test list but not in the shipped
   topology/34_skv_store.sh.
@@ -242,7 +241,7 @@ chapter needs.
   a column back across the previous and new secret or exercises the version
   column mid-job.
 - No run record found for the newest assertions. The last green recorded in
-  skv-secrets.md is 34_skv_store.sh 63/0, 35_skv_mtls.sh 32/0, 36_skv_rppd.sh
+  an internal note is 34_skv_store.sh 63/0, 35_skv_mtls.sh 32/0, 36_skv_rppd.sh
   8/0 on 2026-10-13, which predates K15 (added with the 1.20.8 value rotation,
   2026-11-01); hier/80_skv_link_tls.sh is marked rewritten 2026-10-16 and 'not
   run yet'. The chapter can call the master key rotation, retirement and
@@ -267,33 +266,33 @@ chapter needs.
 - Pillar 23's sentence itself ("rotated online, revoked with a retired node
   and recoverable with a key you keep") is an assertion on a marketing page,
   not evidence. Each of its three clauses is true only with a qualifier the
-  pillar omits, and the evidence is skv-secrets.md plus the two e2e scripts;
+  pillar omits, and the evidence is an internal note plus the two e2e scripts;
   the chapter should cite those and treat pillar 23 as the claim under test.
 - Any claim that revocation removes a retired node's access to data. The
   sources state the exact converse, and `--skv-retire` prints it. Revocation
   reaches the node's seat (K row, wraps, `@crl/`, certificates), never its
   copies.
-- Any claim that key rotation is automatic or scheduled. skv-secrets.md §Scope
+- Any claim that key rotation is automatic or scheduled. an internal note
   lists secret TTL and per-secret rotation as deferred and out of scope; every
   rotation in the sources is an operator command, and D13 deliberately
   rejected an automatic rotation on a K-row deletion.
 - A quantified cost or duration for any rotation. No source gives one, so no
   number can appear under R3.
 - The app key's derivation weakness as published content. The fact that it
-  cannot be revoked is in skv-secrets.md's own design rationale and is usable;
-  the derivation detail sits in secrets.md's unfixed weak-link list, which R4
+  cannot be revoked is in an internal note's own design rationale and is usable;
+  the derivation detail sits in an internal note's unfixed weak-link list, which R4
   restricts to mechanisms, so the chapter can say the migration is an open
   decision and must not publish the weakness or its exploitation.
 
 ## On the sources
 
-Read in full or in the relevant part: yt-cluster/ytserv/skv-secrets.md (97.6
+Read in full or in the relevant part: an internal note (97.6
 K, 1,196 lines - the chapter's real spine: §The rules, §Key hierarchy, §Key
 versions, §Crypto suite, Protocol A genesis, Protocol B
 §Paused/retired/re-admitted and §Restart, §Rotation, §Rotating a secret's
 value, §Module K and the marg app key, §Failure and recovery, §Operator
 surface, §Config, §Tests, §Phases/§Built, decisions D6, D7, D8, D12, D13, D14,
-D16); yt-cluster/secrets.md (64.2 K - §The rule, §Roots, §YT Cluster,
+D16); an internal note (64.2 K - §The rule, §Roots, §YT Cluster,
 §Findings, F1, §Subproject: transparent DB column encryption with §Main config
 and §Apply, revert and rotation, §Review against security best practice
 R1-R19, §Implementation plan P1-P7); vkrinitsyn.github.io/yt/pillars.md
@@ -311,16 +310,16 @@ the standing Russian titles «Где довод не работает» and «Ч
 this skeleton reuses); cap/p4/01-the-glue-moved-into-the-database.md (the
 part's contract-publishing stance, and the convention of quoting a subsystem's
 own doc in a blockquote before holding it to account). The plan's row names
-only `secrets.md` and pillar 23; secrets.md's own header points at
-ytserv/skv-secrets.md for the master key's chain, and that file - not
-secrets.md - is where rotation, retirement and recovery are actually
+only an internal note and pillar 23; an internal note's own header points at
+an internal note for the master key's chain, and that file - not
+an internal note - is where rotation, retirement and recovery are actually
 specified, so the chapter's main source should be corrected in PLAN.md to name
 it alongside the two e2e scripts. Nothing named in the plan was missing. Two
-source-boundary notes under R4: both skv-secrets.md and secrets.md are
+source-boundary notes under R4: both an internal note and an internal note are
 internal, so the skeleton describes mechanisms and shipped behaviour and does
 not reproduce decision logs, owner attributions or dated deliberations; and
-the app key's non-revocability is taken from skv-secrets.md's design rationale
-and its app-key/node-key/MK comparison table rather than from secrets.md's
+the app key's non-revocability is taken from an internal note's design rationale
+and its app-key/node-key/MK comparison table rather than from an internal note's
 unfixed weak-link list, so the chapter states the limit without publishing the
 weakness. The signon credential-revocation surface (`rotate_client_secret`,
 `rotate_api_key`, `set_pg_password`, `set_enabled(false)` closing every way at

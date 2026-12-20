@@ -393,8 +393,6 @@ defines the classes.
   and recorded in a history table, the plan phase, and the snapshot that writes
   a live schema back out for comparison. Public: crates.io, GitHub and a
   container image.
-- `combined-config.md` - the per-table configuration that the third row of the
-  isolation table is settled by.
 
 <!-- nav -->
 *[&larr; 1.06 Transactions are not about money](06-transactions-are-not-about-money.md) &middot; [up: Part 1](00-part.md) &middot; [1.08 Where eventual consistency stops being fine &rarr;](08-where-eventual-consistency-stops-being-fine.md)*

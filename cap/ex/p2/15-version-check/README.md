@@ -41,7 +41,7 @@ naming itself (**shipped**, `sge/src/dbm_log.rs`). There is no cluster-wide
 version to select, and the two instruments that do ask across nodes answer
 *same or different*, never *which version* - and are refused outright while a
 roll runs, is halted or has left a node pending (**shipped**,
-`yt-cluster/sge_worker.md` section 7). Step 1 therefore prints the sge state
+an internal note). Step 1 therefore prints the sge state
 first and says that a check written in that window comes back refused.
 
 **Then the ordering, which is where a deploy written in an afternoon goes
@@ -349,7 +349,7 @@ database's version read as the highest its history holds per target and catalog.
 snapshot restriction notice*, and `sge/rollout.md` section on 2.6.0 for the
 snapshot's mark and for 2.6.0, published 2026-12-02.
 
-`yt-cluster/sge_worker.md` section 7 for `yt_info('E')`'s `sge` row, for each
+an internal note for `yt_info('E')`'s `sge` row, for each
 node's `sge_history` holding that node's part only, for the check row's three
 kinds and its `yt:same` / `yt:differs` outcome, for the 30-second no-answer
 rule, and for checks being refused with `yt:failed` while a roll runs, is

@@ -214,7 +214,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   for its own Rust. Nothing measures or reports coverage, complexity or
   regression rate of the Python that runs in production.
 - Whether a failed check raises anything beyond a log row is unstated: no
-  source connects test_level to alerts.md, to yt-cluster/health.md's monitor,
+  source connects test_level to an internal note, to an internal note's monitor,
   or to notify_q the way the breaker and shaper connect to it.
 - No stated ceiling or registry for levels, and no per-level timeout: a
   deploy-time test has only the 60 s notice, a cron test its row's
@@ -280,7 +280,7 @@ yt-cluster-lite/tests/topology/92e_rppd_test.sh (163 lines, assertions T1-T7 on 
 seven-node docker fixture) with 92_rppd.sh's header for the YT Cluster
 dispatch path and topology/README.md plus run_a.sh for where 92e sits in the
 suites. Worth flagging for the author: grep finds no mention of test_level in
-any yt-cluster/*.md, so the feature has no cluster-side documentation at all -
+any an internal note, so the feature has no cluster-side documentation at all -
 its only YT Cluster description is the e2e script's header comment. Nothing in
 the plan's row is missing; the shortfall is on the process half of the thesis,
 which is why adequacy is sufficient rather than abundant. The Examples,

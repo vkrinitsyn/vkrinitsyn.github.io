@@ -258,17 +258,6 @@ problem chapter 15 handed forward.
 
 ## Sources
 
-- `yt-cluster/topology-todo.md` §1.3 - the two shipped strategies, the
-  hand-written hash and the reason for it, the policy-folding function, the
-  three enforcement points and the deliberate absence of an origin-side check.
-- `yt-cluster/shard.md` - the ring as a token space, the replication factor as
-  designed, the use cases behind declarative placement, and the three distinct
-  meanings of "shard" in the codebase.
-- `yt-cluster/az.md` §Commit-mode guardrail - the holders of a placed row read
-  against the code, the hard-coded redundancy, the live-ring consequence for
-  durability, and what the consume policy does not narrow.
-- `yt-cluster/topo-jobs.md` - stale holders after a move, automatic detach,
-  manual purge, and the rule that no data is deleted without being asked.
 - `yt-cluster-lite/tests/topology/README.md` - the placement check and the fixture.
 
 <!-- nav -->

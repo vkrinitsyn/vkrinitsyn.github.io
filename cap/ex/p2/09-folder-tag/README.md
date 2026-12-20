@@ -3,7 +3,7 @@
 **Class: Simulated** - `foldertag.py` is a self-contained program, standard
 library only, no database, no sge binary and no cluster, run on the authoring
 machine, and the output below is its real output. It is a model of
-`zip_folder` in `yt-cluster/ytserv/src/state/sge_worker.rs`, transcribed by
+`zip_folder` in internal code, transcribed by
 hand from that function - the sorted walk, hidden files left out, a symlink
 refused, deflate, and one fixed timestamp on every entry. The archives it
 writes are **not** claimed to be byte-for-byte the archives sge builds: a
@@ -35,7 +35,7 @@ let options = zip::write::SimpleFileOptions::default()
     .last_modified_time(zip::DateTime::default()).unix_permissions(0o644);
 ```
 
-`zip_folder` in `yt-cluster/ytserv/src/state/sge_worker.rs`, whose own doc
+`zip_folder` in internal code, whose own doc
 comment states the consequence: "The same files make the same archive, by
 their contents alone: no times." **Shipped.** Two more decisions sit beside
 it - `folder_files` sorts each directory's entries with
@@ -72,7 +72,7 @@ assert!(!store.join("sql.zip.part").exists());
 ```
 
 `a_folder_that_cannot_go_is_refused` in
-`yt-cluster/ytserv/src/state/sge_worker_test.rs`. The last line is the one
+internal code. The last line is the one
 that matters operationally: no `.part` file is left behind, so the next
 attempt does not meet a stranger's leftovers.
 
@@ -81,7 +81,7 @@ determinism itself is **shipped** as stated rather than tested - the fixture
 zips the folder once per roll, so no check compares two archives built from
 the same files at different times." That is true of the topology fixture and
 not true of the product: `a_folder_becomes_one_archive_by_its_contents` in
-`sge_worker_test.rs` does exactly that comparison, and sleeps to make it mean
+internal code does exactly that comparison, and sleeps to make it mean
 something.
 
 ```rust
@@ -300,21 +300,21 @@ cd yt-cluster-lite/tests/topology && ./38_sge_worker.sh
 
 ## Source
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`: `zip_folder` for the options
+internal code: `zip_folder` for the options
 quoted above, the `.part` file renamed under its md5, and `zip_keep_only` for
 only the latest being kept; `folder_files` for the sorted walk, the hidden
 entries skipped and the symlink refused; `zip_tag` and `zip_tag_parts` for the
 tag's form and for what a peer may name; `sge_source_tag`'s `Source::Folder`
 arm for the origin running from the archive it built; `ZIP_STORE` and
 `zip_mkdir` for `<fs_dir>/sge-zip` at mode 0700 - all **shipped**.
-`yt-cluster/ytserv/src/state/sge_worker_test.rs`
+internal code
 `a_folder_becomes_one_archive_by_its_contents` and
 `a_folder_that_cannot_go_is_refused` - **tested**, in the nightly
 (`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
 `yt-cluster`), quoted above; `an_archives_tag_cannot_climb_out_of_the_store`
 for the eleven tag forms a peer may not name.
 
-`yt-cluster/sge_worker.md` section 3 for the same rules in prose - "A folder
+an internal note for the same rules in prose - "A folder
 is zipped with its files sorted and no times, so the same files make the same
 archive and tag. Hidden files stay out (a checkout's `.git`), and a symlink is
 refused, as sge refuses one in an archive. The archive is `<folder

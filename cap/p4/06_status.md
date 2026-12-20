@@ -25,9 +25,9 @@ and nightly `20261204-050027` (`nightly/logs/20261204-050027/topology-4.log`,
 
 | Claim | Status |
 |---|---|
-| Inside YT the etcd services join ytserv's gRPC server via `add_all_services` on the node port, 7421 by default; no 2379, no HTTP gateway | **shipped** - `etcd/agent.md` §In YT Cluster ("One port"); `yt-cluster/ytserv/src/state/iputil.rs` `Host::serve_etcd` (internal); `etcd/examples/yxetcd.rs` header |
+| Inside YT the etcd services join ytserv's gRPC server via `add_all_services` on the node port, 7421 by default; no 2379, no HTTP gateway | **shipped** - `etcd/agent.md` §In YT Cluster ("One port"); internal code `Host::serve_etcd` (internal); `etcd/examples/yxetcd.rs` header |
 | A client must speak gRPC; `curl` cannot stand in | **derived** - from the row above; `yt-cluster-lite/tests/topology/93_etcd.sh` header |
-| Mounted only where node-level `serve_etcd` is on; default off | **shipped** - `yt-cluster/ytserv/src/rmc.rs` (`serve_etcd: false`, `("serve_etcd", Node)`), `iputil.rs` (`if serve`), internal; `93_etcd.sh` §6 comment; `yt-cluster/combined-config.md` node row (internal). The off case is asserted by no check |
+| Mounted only where node-level `serve_etcd` is on; default off | **shipped** - internal code (`serve_etcd: false`, `("serve_etcd", Node)`), internal code (`if serve`), internal; `93_etcd.sh` §6 comment; an internal note node row (internal). The off case is asserted by no check |
 | Standalone binds `listen_client_urls`, default `localhost:2379`; peers on the same port | **shipped** - `etcd/agent.md` §Running it standalone (settings table) |
 | `status` is a reachability probe open to any caller, names the leader | **shipped** - `etcd/agent.md` §Supported API (Maintenance); **tested** - `93_etcd.sh` check 1, run `20261204-080407`; `e2e/run.sh` K1 `endpoint status` one leader, run 47381468400 |
 | `status` version reads `rust etcds/0.25.2 registry/2` on the nightly cluster | **tested** - `topology-3.log` run `20261204-080407` ("version=rust etcds/0.25.2 registry/2 dbsize=7") |
@@ -98,11 +98,11 @@ and nightly `20261204-050027` (`nightly/logs/20261204-050027/topology-4.log`,
 | Auth mapping: signon accounts, Authenticate = signon sign-in, roles/permissions signon's, `root`; every KV/txn/watch/lease/lock call checked | **shipped** - `agent.md` §Auth; `release-notes/0.25.0.md` |
 | UserAdd/Delete/ChangePassword E186; `auth_db_url` without `peer_token` E173; 5 s cache | **shipped** - `agent.md` §Auth, §Running it standalone, §Known gaps; `locales/en.yml` E173, E186 |
 | Auth tests against scratch signon DB passed | **tested** - `auth.rs` (7 tests incl. `accounts_are_signon_s_and_a_wrong_password_is_refused`, `a_node_with_signon_needs_a_peer_token`), run 47381468400, no skip note |
-| ytserv builds etcds without `auth`; Auth answers `unimplemented` inside YT | **shipped** - `yt-cluster/ytserv/Cargo.toml` (`default-features = false`, features `etcd/tracer`, `etcd/clickhouse`, `etcd/bridge` only), internal; `agent.md` §Auth - not adopted yet |
+| ytserv builds etcds without `auth`; Auth answers `unimplemented` inside YT | **shipped** - internal code (`default-features = false`, features `etcd/tracer`, `etcd/clickhouse`, `etcd/bridge` only), internal; `agent.md` §Auth - not adopted yet |
 | Any caller reaching a node's port reaches every key the policy serves it | **derived** - from the row above; ch. 03 |
 | Adoption needs cluster `peer_token` from the secret store, signon tables in the cluster DB, ytserv's membership calls as a peer's | **design** - `agent.md` §Auth - not adopted yet |
 | Six languages, four unreviewed; process-wide: `set_lang`, logger `lang`, `LANG`, English | **shipped** - `agent.md` §Language; `etcd/locales/` (six files); **tested** - `i18n::tests::the_language_is_the_first_one_given`, `the_logger_carries_its_language`, run 47381468400 |
-| Inside YT: the cluster's `lang`, else the database's, else system locale, for every component | **shipped** - `yt-cluster/ytserv/src/main.rs` `apply_language` (internal). Differs from `agent.md` §In YT Cluster ("the system locale's") - source followed |
+| Inside YT: the cluster's `lang`, else the database's, else system locale, for every component | **shipped** - internal code `apply_language` (internal). Differs from `agent.md` §In YT Cluster ("the system locale's") - source followed |
 | Every error starts with `ETCD-Ennn`; match on code | **shipped** - `agent.md` §Language; `README.md` §Features |
 | i18n tests fail on missing message, differing placeholder, reused code | **tested** - `i18n::tests::every_message_is_in_every_language`, `every_language_has_its_file_with_the_keys_in_order`, `every_key_used_has_its_message_and_every_message_a_use`, run 47381468400; `agent.md` §Changing the crate |
 | Exit codes 11-16 | **shipped** - `etcd/src/main.rs` (`ExitCode::from(11..14)`, `exit_with_msg(.., 16)`); `agent.md` §Running it standalone (11, 14, 15, 16); 13 with too few peers per `e2e/run.sh` comment (E030) |
@@ -136,5 +136,5 @@ and nightly `20261204-050027` (`nightly/logs/20261204-050027/topology-4.log`,
 - §14: Spare promotion - registry sent whole on promotion (`problems.md`,
   §Known gaps); ordinary puts missed stay missed (§In YT Cluster). Full stop:
   system records survive inside YT.
-- `yt-cluster/arch1_22.md`, `tpl2.md`: not used; `agent.md`'s public adopted
+- an internal note, an internal note: not used; `agent.md`'s public adopted
   section and `29l_cluster_lock.sh` carry the same facts.

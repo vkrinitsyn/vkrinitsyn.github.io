@@ -233,7 +233,7 @@ rename.
 ## A table whose nodes disagree is held out of comparison
 
 Before any row checksum, the cluster's reconciliation runs a schema gate -
-**shipped**, `ytserv/src/state/schema.rs`, listed as S0 in the topology status
+**shipped**, listed as S0 in the topology status
 summary. It establishes that both sides describe the same columns and the same
 primary key before anything else, so a column skew reports as one schema
 difference rather than as every row of the table; Part 1 chapter 23 has that
@@ -419,25 +419,11 @@ three rolls, is **illustrative**. `ex/README.md` defines the classes.
 
 Project material:
 
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - this chapter's whole contract, read entire. Its header also
-  records the `yt_migrate()` planner and `sge` as a driver over `psql` as
-  dropped for the worker, so older text about either is stale.
-- `yt-cluster/rdbm.md`, 8.9 K, 2026-09-19, headed "Analysis only - nothing here
-  is implemented" - the history row's load-bearing columns, the rule against
-  shelling out to a client binary, and the ordering-against-DML argument. The
-  cross-environment promotion it reasons from is an idea in that file, not a
-  feature.
-- `yt-cluster/topology-todo.md` section 1.4 and its summary row - the schema
-  gate as shipped, in `ytserv/src/state/schema.rs`, which is also where the
-  verdict's five values and `permits_compare` are read from, with
-  `only_a_differs_verdict_stops_the_compare` in `schema_test.rs` naming all
-  five.
 - `yt-cluster-lite/tests/topology/32_schema_change.sh`, whose header states the
   mixed-window write rule in full, with assertions S1 to S9; `38_sge_worker.sh`,
   twenty-seven assertion groups on the roll; `86_schema_block.sh`, five numbered
   assertions, and a header that still calls the verdict three-valued where
-  `ytserv/src/state/schema.rs` carries five; `run_a.sh` for the nightly
+  the build carries five; `run_a.sh` for the nightly
   membership and the hold of 2026-10-12; `env.sh` for the TCP-attached spare's
   membership; and `PLAN.md` for the ten checks of `86`.
 - `sge/README.md` - the tool, the rollback limit and the `psql` dependency.

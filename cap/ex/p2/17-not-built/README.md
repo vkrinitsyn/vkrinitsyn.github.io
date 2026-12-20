@@ -132,15 +132,15 @@ Three are worth naming:
 
 - **A3's reason, not just its status.** `source_git_credentials` and
   `source_git_ssh_key` stay file paths *because the row replicates*, and
-  `db_password` is never in a row at all. **Shipped**, `sge_worker.md` lines 126
+  `db_password` is never in a row at all. **Shipped**, an internal note lines 126
   and 127. The chapter calls this a deliberate choice with a stated reason, and
   the stated reason is what the probe finds.
 - **A2's shape.** The `logdb*` keys sit under *Not part of a roll* in the
   refused-key list, so the external copy of the deploy history that the
   cross-environment view is designed over is unavailable to a roll **by
-  construction**, not by omission. **Shipped**, `sge_worker.md` lines 132 and
+  construction**, not by omission. **Shipped**, an internal note lines 132 and
   133.
-- **A8's own disclaimer.** `yt-cluster/rdbm.md` line 3 reads `Analysis only -
+- **A8's own disclaimer.** an internal note line 3 reads `Analysis only -
   nothing here is implemented. Written 2026-09-19.` A design document that dates
   and disclaims itself is the easiest row in the inventory to keep honest.
 
@@ -148,10 +148,10 @@ Three are worth naming:
 C1c are negative probes, each over a narrow path on purpose:
 
 - **A9**: no `rpc mutate` in the cluster's service definition. A9b then finds
-  the comment standing in its place at `rg.proto` line 83, which records the
+  the comment standing in its place at internal code line 83, which records the
   removal in the proto's own voice. Worth noting that the two records differ in
   emphasis: the proto says the RPC "was never built and nothing called it", and
-  `sge_worker.md` line 789 says it was declared but `todo!()` so that a peer
+  an internal note line 789 says it was declared but `todo!()` so that a peer
   calling it crashed the node. Both are the project's words, in two files, and
   the chapter follows the second.
 - **A10b**: no topology script of the seventy-three names in-flight DML. This is
@@ -198,7 +198,7 @@ narrow one, because it is far likelier to have looked in the wrong place.
 **It cannot distinguish design from intention.** A2 and A8 are **design** because
 their files say so. Nothing here could tell a design document that is actively
 being worked towards from one that has been abandoned, and the chapter's dates
-are the only handle on that: `rdbm.md` is dated 2026-09-19, `rollout.md`
+are the only handle on that: an internal note is dated 2026-09-19, `rollout.md`
 2026-12-01.
 
 **It cannot date the skew it reports.** C3 finds the worker's status header -
@@ -214,13 +214,13 @@ a judgement.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - line 11 (the status header), lines 126 and 127 (the
+an internal note - line 11 (the status header), lines 126 and 127 (the
 credentials and the password), lines 132 and 133 (the refused-key list and
 `logdb*`), lines 779 to 790 (section 10, *Not built*: the four items, the
 ordering instruction and the `mutate()` removal), and section 11 for the
-boundary against ordering writes. `yt-cluster/rdbm.md` line 3, the file's own
-disclaimer. `yt-cluster/ytcluster-types/protos/rg.proto` lines 81 to 85, the
-comment where the RPC was. `yt-cluster/ytserv/src/state/` and `yt-cluster/*.md`,
+boundary against ordering writes. an internal note line 3, the file's own
+disclaimer. internal code lines 81 to 85, the
+comment where the RPC was. internal code and an internal note,
 searched for the diff options and the library entry point.
 `yt-cluster-lite/tests/topology/*.sh`, seventy-three scripts, searched for the same
 and for in-flight DML. `schema_guard/src/schema.yaml` lines 29 to 49 - the

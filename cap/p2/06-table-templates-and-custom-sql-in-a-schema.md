@@ -530,9 +530,6 @@ Project material:
   fresh `postgres:14` for each of the sixteen directories, on every push, on
   every pull request and on a daily cron: run `46928947673` of 2026-12-02, 51
   assertions and none failed.
-- `yt-cluster/rdbm.md`, 2026-09-19, headed as analysis with nothing
-  implemented - the rule against a subprocess dependency on a client binary and
-  the recorded absence of an in-process executor.
 - `cap/p4old/02-pre-and-post-scripts-and-versioning.md` - the author's own
   article: the stated trade, the two ways to give up the per-file transaction,
   and the one written account of what that costs on a re-run. Its five-letter

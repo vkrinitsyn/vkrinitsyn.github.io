@@ -393,17 +393,6 @@ needs a lab. `ex/README.md` defines the classes.
 
 ## Sources
 
-- `shard.md` - partition groups, the four key strategies, virtual against
-  physical mode, redundancy and placement, and membership resolved on demand.
-  Read and cited as a **design document**: it states in its own text that the
-  two configuration fields are unwired and that no code path partitions rows
-  yet.
-- `az.md` - zones as groups of nodes against shards as groups of rows, the
-  three zone layouts, and write ownership for a downstream mirror. Also a
-  design document for the membership API; the zone and tier enforcement it
-  builds on is the shipped part.
-- `combined-config.md` - the per-table cluster configuration surface, which is
-  where all three table groups are actually settled.
 - *Where Rows Live*, Part 02 - the public account of the same material.
 - PostgreSQL documentation, *Table Partitioning* - declarative partitioning,
   pruning and constraint exclusion, for the distinction drawn above.

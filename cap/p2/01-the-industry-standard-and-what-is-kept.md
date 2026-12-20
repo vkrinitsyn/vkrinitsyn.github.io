@@ -578,10 +578,6 @@ Project material:
   Flyway and Liquibase* for what both competitors are for, the key mapping and
   the two folders. `cap/p4old/README.md` maps each article to the chapters it
   feeds and lists what in them has gone stale.
-- `dbinvent/scripts/content/sge.mjs` for the four properties, the declarative
-  feature list, the ten-row table, the enforced-immutability and hard-stop
-  statements and the system requirements; `yt/pillars.md` pillars 18 and 30;
-  chapter 01 of this part for the mixed window.
 
 External: none. Flyway's and Liquibase's documented behaviour - validate on
 migrate, undo as an edition feature, CRC32 checksums, `repair` and

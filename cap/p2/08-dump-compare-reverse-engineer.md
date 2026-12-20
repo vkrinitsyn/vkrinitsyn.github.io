@@ -528,10 +528,6 @@ Project material:
   `relkind IN ('r','v','m','p')` join; `README.md` for the Superset datasets;
   `yaml.md`, *Its source: one database vendor's schema written as another's*,
   owner's note of 2026-11-19. `diff-data/README.md` for the data half.
-- `yt-cluster/sge_worker.md` sections 7 and 12, analysis of 2026-11-06 - gap 3,
-  decided 3 and the "later" list.
-  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W19 to W21 for the snapshot
-  check and W25a to W25k for the dump check.
 - `cap/p4old/05-microservices-devops-and-monitoring.md`, the dedicated log
   database and the version read-out across environments;
   `cap/p4old/07-etl-extract-transform-load.md` sections 1, 2 and 5, the bare

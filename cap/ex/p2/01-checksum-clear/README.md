@@ -224,7 +224,7 @@ branch written out in part 2 is `StatementLog::deploy`, and the `where target =
 $1 and ok` read is `StatementLog::load_all`, both in `sge/src/dbm_log.rs` -
 **shipped**, with the per-type table **derived** from them. Immutability
 enforced and the hard stop are the product page,
-`dbinvent/scripts/content/sge.mjs` - **asserted**. The practice, and the margin
+internal code - **asserted**. The practice, and the margin
 about a schema file with no new number, are the author's article *Code in the
 database* - **asserted**. That clearing does not work on a versioned or
 pre-deploy row is **derived** here and stated nowhere in the sources.

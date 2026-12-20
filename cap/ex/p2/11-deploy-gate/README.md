@@ -83,7 +83,7 @@ job is named `approval_and_classification` because that is the only place in
 the whole workflow where the verdict can be made. Nothing on the plan path
 carries it: compatibility is left to the reviewer and a contract step reads
 like any other statement, a recorded gap in the integration's own analysis
-(`sge_worker.md` section 12, gap 7), and marking the statements that are not
+(an internal note 7), and marking the statements that are not
 backward compatible in the plan digest is listed as later work and is **not
 built**.
 
@@ -175,7 +175,7 @@ done
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 5, *From an outside CI*, for the cluster's
+an internal note, *From an outside CI*, for the cluster's
 own slots - the `yt:roll` row before the app, waiting on the message or the
 rows, then deploying the app, a `failed` message stopping the release, only a
 backward-compatible change before the app, and the contract step as its own

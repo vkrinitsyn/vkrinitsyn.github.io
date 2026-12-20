@@ -3,7 +3,7 @@
 **Class: Illustrative** - not run for the book, so no output is shown. The
 authoring machine has no cluster, no container runtime and no PostgreSQL. Every
 statement, column name, message string and refusal below is read out of
-`yt-cluster/sge_worker.md` and out of the assertions of
+an internal note and out of the assertions of
 `yt-cluster-lite/tests/topology/38_sge_worker.sh`, cited by section and by check
 number, and the four SQL files and `review.sh` are those readings written so
 that running them on a lab is a matter of having the lab rather than of writing
@@ -200,7 +200,7 @@ bash review.sh
 ```
 
 `review.sh` is the review half of the sample workflow in
-`yt-cluster/sge_worker.md` section 5, reduced to one script: it checks whether
+an internal note to one script: it checks whether
 the version is already done, makes the request, polls the row, prints what it
 planned, prints each distinct plan with its nodes and a `diff -u` against the
 reference, prints every node's own text where one group holds several, and then
@@ -261,7 +261,7 @@ itself, with nodes killed, paused and cut off during it.
 
 - **Nothing in this directory was run, here or anywhere, for the book.** Every
   statement, column, message and refusal is read out of
-  `yt-cluster/sge_worker.md` sections 5, 7, 10 and 12 and out of
+  an internal note of
   `yt-cluster-lite/tests/topology/38_sge_worker.sh`'s assertions, cited above by
   section and check number. No transcript, no row count, no timing and no
   cluster output appears below or above.
@@ -302,7 +302,7 @@ itself, with nodes killed, paused and cut off during it.
 
 ## Source
 
-`yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04, the sections this
+an internal note, 52 K, status header 2026-11-04, the sections this
 directory is made of:
 
 - **5**, *A CI's plan, review and roll*: the commit on the row and the four

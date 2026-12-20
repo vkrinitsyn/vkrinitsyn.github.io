@@ -429,11 +429,6 @@ service accounts, described with no output, because no run of them was read.
 
 Public, quotable with attribution:
 
-- `ytproxy/README.md` (MIT), the security configuration, Subjects, and the
-  PgBouncer configuration with its user list: a service account as the
-  session's database user, the refresh interval, the row-level security mode
-  entering a connection for a service account, and the proxy's own login
-  verifiers.
 - the public suite for the leveled access path in `yt-cluster-lite/tests`
   (PolyForm Noncommercial), its README, Notes: the feature migrated for the
   table's sake, no service account used.
@@ -443,15 +438,6 @@ three ways in, the token endpoint; the suite passing with every feature) and
 `signon/release-notes/1.2.0.md` (published on crates.io 2026-11-29, though
 the note still says "Not published yet": ES256 token keys, a service account
 for the column encryption's jobs).
-
-Internal, read for mechanism and not reproduced: `signon/README.md` on the
-architecture, service accounts, groups that encrypt columns, and keys; the
-crate's service-account schema for the table's columns; the crate's
-service-account source and its tests, for the checks, the token and its
-claims, rotation, the switch and the subject; `signon/DESIGN.md` on the
-security invariants; `ytproxy`'s source for its single read of the enabled
-accounts; `yt-cluster/arch1_22.md` for the place of service accounts in the
-crate's architecture; `yt-cluster/secrets.md` for the jobs' login.
 
 External, named and not read here: RFC 6749 (section 4.4, client
 credentials), RFC 6750 (bearer tokens), RFC 7523, RFC 7662, RFC 7009,

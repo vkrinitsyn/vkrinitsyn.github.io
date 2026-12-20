@@ -515,11 +515,6 @@ Project material:
   tests, with `Cargo.toml` and `.github/workflows/coverage.yml` for which
   features the unattended run builds; `yt-sqlite/README.md` for
   `yt_migrate(dir)`.
-- `yt-cluster/yt-lite.md`, a plan of 2026-11-12 with an applied section of
-  2026-11-13 - the leaf with one writing az per table, no cluster-level sge, no
-  DDL hook and no `TRUNCATE`. `yt-cluster/sqlite.md`, 44.7 K, headed *Analysis
-  only, 2026-11-12. No code written* - used for one thing: its proposal that
-  schema changes reach a lite node through the pull.
 - Chapters 04, 07, 08 and 03 for the declaration this chapter makes portable,
   the custom SQL it leaves behind, the dictionary rows and the history.
 

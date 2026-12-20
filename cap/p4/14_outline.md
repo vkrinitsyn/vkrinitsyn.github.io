@@ -22,8 +22,8 @@ chapter needs.
    `yt-cluster-lite/yt-core/README.md` §No az, the file header of
    `yt-cluster-lite/yt-core/src/core/store.rs` ("A lite node has no az",
    `my_az` answers with none, `ABOVE` is the empty string), and the owner's
-   2026-11-13 correction recorded in `yt-cluster/yt-lite.md` §2;
-   `yt-cluster/ytserv/src/state/link/mod.rs` states the other side of it - no
+   2026-11-13 correction recorded in an internal note;
+   internal code states the other side of it - no
    `Z` row, no roster entry, counted in nothing.
 
 2. **One database, one node, and nothing below it**
@@ -42,7 +42,7 @@ chapter needs.
    protos, `ytserv` and `ytctl` stay closed - `yt-cluster-lite/README.md`,
    `LICENSE`, `COPYRIGHT`, `SECURITY.md`, `SBOM.md` (CycloneDX per project,
    `cargo audit` and Trivy on every push), the public/private table of
-   `yt-cluster/yt-lite.md` §1, and the line counts of `yt-core-proto/proto/`
+   an internal note the line counts of `yt-core-proto/proto/`
    (base 170, db 161, link 160).
 
 4. **The proto split: one `Link` service, three calls**
@@ -52,7 +52,7 @@ chapter needs.
    and `skv` stayed private, and `skv_approve`, `DbCommitEntity` and
    `DbRollbackEntity` moved out of `db.proto` before it was published -
    `yt-core-proto/README.md` §What is in it, `yt-core-proto/proto/link.proto`
-   and `db.proto`, `yt-cluster/yt-lite.md` §3 with its "Applied" note.
+   and `db.proto`, an internal note with its "Applied" note.
 
 5. **The link code has one copy, and the cluster's server compiles it in
    place**
@@ -61,17 +61,16 @@ chapter needs.
    `yt-core/src/core/`; `ytserv` symlinks that directory, compiles the four
    shared files by `#[path]` and none of the lite versions, and its build is
    the only contract check there is - `yt-core/src/core/mod.rs`,
-   `yt-core/README.md` §The link, `yt-cluster/ytserv/src/state/link/mod.rs`
+   `yt-core/README.md` §The link, internal code
    (the table of what it takes from each file), and the
-   replaceable-files-against-a-trait comparison in `yt-cluster/yt-lite.md`
-   §5.2.
+   replaceable-files-against-a-trait comparison in an internal note
 
 6. **Checkin here is local: no party, no broadcast**
    The leaf is its own leader: each committed batch takes the next position,
    term and subterm locally, nothing above takes part in the commit, and a
    term holds at most 131,070 subterms before a new one starts -
    `yt-core/README.md` §yt-lite ("Commits"), `yt-core/src/core/store.rs`,
-   `yt-cluster/yt-lite.md` §2 - which is the sentence that refuses Part 1
+   an internal note - which is the sentence that refuses Part 1
    chapters 14 and 16 on this node: a committed row exists on the device alone
    until the relay passes it up (derived, no source measures the window).
 
@@ -82,7 +81,7 @@ chapter needs.
    guard is the apply deleting its own outbox rows inside its transaction, and
    `INSERT OR REPLACE` is the shape that goes up wrong - `yt-sqlite/README.md`
    §Use and §Limits, `yt-core/README.md` §§yt-lite, Inside an application,
-   Beside MySQL, `ytpgc/README.md` intro, `yt-cluster/yt-lite.md` §§8.1, 8.3.
+   Beside MySQL, `ytpgc/README.md` intro, an internal note
 
 8. **Self-healing is two cursors, and a batch sent twice costs only the
    transfer**
@@ -93,7 +92,7 @@ chapter needs.
    header, and the limits `BATCH_ROWS` 500, `MAX_EXAMINE` 5000, `MAX_ROUNDS`
    20, `CALL_TIMEOUT` 60 s), `yt-core/src/core/members.rs` (the leaf's
    `after_apply` does nothing), `yt-core/src/main.rs` (a turn a second),
-   `yt-cluster/yt-lite.md` §2.
+   an internal note
 
 9. **A table crosses only when both sides say so**
    Above: a table crosses only if it is routed and the az of the node the leaf
@@ -113,7 +112,7 @@ chapter needs.
     deliver are TLS 1.3 - `yt-core/README.md` §Linking it to a cluster,
     `yt-sqlite/README.md` §Linking, `yt-core/src/core/signin.rs` (the framed
     byte layouts both sides sign, `PROOF_DOMAIN`, `CONT_DOMAIN`), and the
-    upper side in `yt-cluster/ytserv/src/state/az.rs` - admission held in
+    upper side in internal code - admission held in
     memory for 300 s (`LITE_ADMITTED`), the leaf signing in every 60 s, in no
     roster.
 
@@ -126,7 +125,7 @@ chapter needs.
     cast to the local column's type, a value that does not read as its type
     refuses the batch (`YT-E081`) - `yt-core/README.md` §§Migrate then sync,
     Inside an application (Types, Down), Beside MySQL (Types),
-    `yt-sqlite/README.md` (`yt_migrate`), and `yt-cluster/yt-lite.md` §9 gap
+    `yt-sqlite/README.md` (`yt_migrate`), and an internal note gap
     U2, which this closed.
 
 12. **The limits, and which of them are deliberate**
@@ -135,7 +134,7 @@ chapter needs.
     the cluster itself received over a link are not passed on; a schema change
     is not followed by itself; and a local write to a table that comes down is
     not refused and has no read-only guard - `yt-core/README.md` §Limits,
-    `yt-sqlite/README.md` §Limits, `yt-cluster/yt-lite.md` §§6.1-6.3 and
+    `yt-sqlite/README.md` §Limits, an internal note-6.3 and
     §16.5, where the last two are the ones the source itself marks as not
     built rather than as design.
 
@@ -153,7 +152,7 @@ chapter needs.
 14. **Where the argument fails**
     Concedes what the sources concede: nothing about the leaf is measured - no
     relay-turn latency, no catch-up time, no scale figure for leaves per upper
-    node (`yt-cluster/yt-lite.md` §9 U5, "not measured"); two leaves writing
+    node (an internal note U5, "not measured"); two leaves writing
     one table is the case U3 was needed for and `87_load.sh` deliberately
     gives each leaf its own schema; routing across the link is per table, and
     nothing checks on arrival that a row belonged to the sender; the
@@ -172,7 +171,7 @@ chapter needs.
 - No measurement of anything on the lite path. There is no latency for a relay
   turn, no throughput for a leaf, no catch-up time for the 1 M-row
   `common.big` table that `87_load.sh` loads, and no figure for how many
-  leaves an upper node can hold (`yt-lite.md` §9 U5 says "not measured" and
+  leaves an upper node can hold (an internal note U5 says "not measured" and
   nothing since does). R3 therefore lets the chapter print no cost figure at
   all for the leaf, which is unusual for this book and has to be said out loud
   rather than filled with the cluster's numbers.
@@ -193,13 +192,12 @@ chapter needs.
   expiry a countersigned leaf CA has beyond the 300 s in-memory admission
   window.
 - Two leaves writing one routed table is undefined rather than refused.
-  `yt-core/README.md` lists no conflict handling across a link, `yt-lite.md`
-  §9 U3 says the per-row check on arrival is not built and is "needed before
+  `yt-core/README.md` lists no conflict handling across a link, an internal note U3 says the per-row check on arrival is not built and is "needed before
   several devices write one table", and `87_load.sh` gives every leaf its own
   schema, so no source says what actually happens.
 - No confirmation that the crates are published. `yt-core/Cargo.toml` carries
   a comment implying `yt-core-proto` is on crates.io from 1.21.0, and
-  `yt-lite.md` §12 phase 8 plans it, but no public document in the repository
+  an internal note phase 8 plans it, but no public document in the repository
   states that either crate is published; `yt-sqlite` is distributed by sqlpkg
   and release assets instead.
 - No independent description of the C extension's capture for a reader who has
@@ -221,14 +219,14 @@ chapter needs.
   where the limit is real and refused with SQLSTATE `0A000`; for the embedded
   forms there is nothing to limit (the application has one file), so the
   thesis's phrasing overstates a limit that only exists beside PostgreSQL -
-  `yt-lite.md` §16.2 says so itself.
-- The plan names `yt-lite.md` as a main source, but that file is a plan with
+  an internal note says so itself.
+- The plan names an internal note as a main source, but that file is a plan with
   phases, token budgets, a "Decisions for the owner" table and dated owner
-  directives, and it sits under the internal `yt-cluster/` tree. R4 allows its
+  directives, and it sits under the internal internal code tree. R4 allows its
   shipped behaviour (the "Applied" block, §§1-3, 5, 6, 8, 9, 16) and not its
   decision log, so roughly a third of the named source cannot be used as
   content.
-- `yt-lite.md` §6.2's limit list is partly out of date and cannot be quoted as
+- an internal note's limit list is partly out of date and cannot be quoted as
   the current contract: it says a lite node has no sge, while
   `yt-core/README.md` §Migrate then sync now applies sge's own file formats
   locally through `schema_guard_tokio`. What is still absent is the
@@ -240,7 +238,7 @@ chapter needs.
 
 ## On the sources
 
-Read in full: yt-cluster/yt-lite.md (44.8 K, internal, R4-restricted);
+Read in full: an internal note (44.8 K, internal, R4-restricted);
 yt-cluster-lite/README.md, agent.md, SBOM.md, SECURITY.md, COPYRIGHT, VERSION,
 version.md, release-notes/1.21.7.md, yt-core/README.md (16.3 K),
 yt-core-proto/README.md, yt-sqlite/README.md (7.2 K), and ytpgc/README.md
@@ -251,10 +249,10 @@ yt-core/src/core/{mod,store,members,relay,route,signin}.rs (1,109 lines;
 unit tests), yt-core/src/main.rs (a one-second turn, sign-in refreshed at 60
 s, a 10 s sweep), yt-core/Cargo.toml features, and the public protos (base
 170, db 161, link 160 lines). Upper side verified in the internal repo, as
-shipped behaviour only: yt-cluster/ytserv/src/state/link/mod.rs (the `core`
+shipped behaviour only: internal code (the `core`
 symlink, the table of what ytserv takes from each shared file, and that it
-compiles none of the lite versions), state/register.rs `handle_lite_signin`,
-state/az.rs `LITE_ADMITTED` = 300 s. Tests read:
+compiles none of the lite versions), internal code `handle_lite_signin`,
+internal code `LITE_ADMITTED` = 300 s. Tests read:
 yt-cluster-lite/tests/hier/85_lite.sh (L1-L9), 86_mixed.sh (M1-M4), 87_load.sh
 (P1-P6 and its fixture: 3 upper nodes, 3 leaves, 7 schemas, 1 M rows, 10,000
 accounts, 600 s, 100 transactions per leaf, three leaf kinds by YX_LOAD_LEAF),
@@ -270,8 +268,8 @@ vkrinitsyn.github.io/yt/pillars.md mentions a lite, leaf or embedded node, so
 this chapter has no pillar to hang on - unlike most of Part 4. The public
 repository has grown past the plan it was built from: yt-sqlite, the `mysql`
 feature, `migrate`, yt-turso-load and the SQLite leaf of 87_load all post-date
-yt-lite.md, which is why the public READMEs are the contract here and
-yt-lite.md is background. The repository is on GitHub under MIT with CI
+an internal note, which is why the public READMEs are the contract here and
+an internal note is background. The repository is on GitHub under MIT with CI
 (audit, trivy, coverage at an 80 % line target, sqlite release builds), so
 every quotation from it is R4-clear.
 

@@ -220,7 +220,7 @@ everywhere is the way out.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 6, *Writes to the changing table, while it
+an internal note, *Writes to the changing table, while it
 rolls*, for the sentence `window.py` models: the row carrying every column of
 the node it was written on, the member never dropping a column it does not
 have, the decision of 2026-10-12, the refusal's two texts, the un-migrated

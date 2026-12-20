@@ -247,7 +247,7 @@ chapter needs.
     binaries, reducing the baseline's own section 14 to a pointer; and the
     fact that this same table is the operator interface a cluster-wide roll is
     driven through - a request row, one child row per node, `yt:` in `msg` -
-    to 2.13 and 2.14, quoting nothing (yt-cluster/sge_worker.md §5,
+    to 2.13 and 2.14, quoting nothing (an internal note,
     internal-licensed under R4). The chapter now also names one `yt:` row
     itself, the operator's `yt:roll force`, as design, and still hands what a
     forced roll does to 2.13 and 2.14.

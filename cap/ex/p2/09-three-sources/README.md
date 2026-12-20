@@ -3,7 +3,7 @@
 **Class: Verified** - the four configurations in this directory are the four
 source shapes five named unit tests exercise, and the assertions quoted below
 are theirs, read out of `sge/src/dbm_zip.rs`, `sge/src/dbm_git.rs` and
-`yt-cluster/ytserv/src/state/sge_worker_test.rs`. The sge half runs in that
+internal code. The sge half runs in that
 repository's own public workflow on every push, `cargo test` under
 `sge/.github/workflows/coverage.yml`; the cluster half runs in the nightly,
 `yt-cluster-lite/tests/nightly/nightly.sh` stage `s_unit`, which is `cargo test
@@ -62,7 +62,7 @@ if let Some(z) = get("source_zip") {
 }
 ```
 
-`source_of` in `yt-cluster/ytserv/src/state/sge_worker.rs`, **shipped**, and
+`source_of` in internal code, **shipped**, and
 `a_rolls_source_is_zip_then_git_then_a_folder` asserts exactly those four
 answers, the zip-beside-git case among them - **tested**, in the nightly. So
 `both.cfg` has two different outcomes depending on where it is read, and that
@@ -105,7 +105,7 @@ whole of *nothing downstream can tell them apart*, visible as one column.
 are easy to confuse because both columns are called a checksum. A script row's
 is 24 base64 characters of the script's MD5. The archive's, which the cluster
 worker writes over a *roll* row's `checksum`, is 32 hex characters of the
-archive's MD5 - `sge_note_archive` in `sge_worker.rs`, `update <hist> set
+archive's MD5 - `sge_note_archive` in internal code, `update <hist> set
 checksum = $1, size = $2 where id = $3`, **shipped**. They are never compared
 with each other and never appear in the same row. `ex/p2/09-row-check/` is
 the roll row; this directory is the script row.
@@ -206,14 +206,13 @@ and `StatementLog::new` for `script_tag`'s precedence - **shipped**.
 source*, for the two key tables as the tool documents them; `sge/version.md`
 line 1 for 2.6.0. `sge/examples/tag/` for the explicit override.
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`: `source_of` for the cluster's
+internal code: `source_of` for the cluster's
 precedence, quoted above; `sge_zip_ready` for `source_git` being emptied on a
 zip roll; `sge_note_archive` for the roll row's hex checksum and byte size -
-all **shipped**. `yt-cluster/ytserv/src/state/sge_worker_test.rs`
+all **shipped**. internal code
 `a_rolls_source_is_zip_then_git_then_a_folder` - **tested**, in the nightly
 (`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`: `cargo test --workspace` in
-`yt-cluster`), not in a per-push workflow. `yt-cluster/sge_worker.md`
-section 3 for the precedence in prose - "One source, first found wins" - and
+`yt-cluster`), not in a per-push workflow. an internal note for the precedence in prose - "One source, first found wins" - and
 for the sentence that this directory is the test of: a zip beside git is the
 zip because the worker leaves git out.
 

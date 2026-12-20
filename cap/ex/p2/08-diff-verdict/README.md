@@ -225,7 +225,7 @@ In `roll/`, where there is:
   cluster's own `yt:` rows excluded (**shipped**,
   `sge/src/dbm_rollout.rs`), and the only rows ytserv writes are `'Y'` with a
   `yt:` message (**shipped**,
-  `yt-cluster/ytserv/src/state/sge_worker.rs`), which that filter drops. So a
+  internal code), which that filter drops. So a
   roll of `S` files alone would leave every snapshot unmarked and D1's
   `from:`/`to:` line could not hold. It holds because `sge/e2e/roll/` carries
   `V2_1__mark.sql` and `V3_1__mark.sql` beside S2 and S3 - two statements of
@@ -301,7 +301,7 @@ with its section on what 2.6.0 built. crates.io for the release itself:
 `schema_guard` 2.6.0, published 2026-12-02T16:53:17Z, the crate's newest
 version, with the release's Docker image three and a quarter hours behind it.
 `sge/man/en.h2m` for the absence of a `diff` section.
-`yt-cluster/ytserv/src/state/sge_worker.rs` for the `'Y'` rows the cluster
+internal code for the `'Y'` rows the cluster
 writes and for its own use of `snapshot_text`. Chapter 2.08 for the argument;
 `ex/p2/08-snapshot-and-mark/` for the mark the `from` and `to` keys carry, and
 `ex/p2/08-what-a-snapshot-keeps/` for the list the verdict cannot judge.

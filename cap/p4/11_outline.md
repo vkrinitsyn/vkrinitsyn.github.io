@@ -21,7 +21,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    and all three put the same thing on the wire, `INSERT INTO <db>.<table>
    FORMAT JSONEachRow` over ClickHouse's HTTP interface. Sources:
    `yt-cluster-lite/tests/topology/94_clickhouse.sh` header table (`who writes` /
-   `needs`), `yt-cluster/ytserv/src/state/clickhouse.rs` module doc (hyper
+   `needs`), internal code module doc (hyper
    used directly because tonic already compiles it in; `serve_clickhouse`
    gates it as `serve_rppd` gates `on_commit_python`), `etcd/clickhouse.md`
    §In short, `rppd/README.md` §ClickHouse client `CH`.
@@ -71,10 +71,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    10,000) are held, and past that the oldest row of the table a new row is
    for - else of the fullest table - is evicted and counted, because dropping
    analytics rows is the stated right trade against stalling the loop that
-   also drives elections. Sources: `yt-cluster/ytserv/src/state/clickhouse.rs`
+   also drives elections. Sources: internal code
    (`Held::push`, `send_to_clickhouse`, `CH_DROPPED_FULL`, `yt_info('E')`'s
-   `clickhouse` line), defaults in `yt-cluster/ytserv/src/rmc.rs` (1000 / 200
-   ms / 10,000, Cluster scope), and `yt-cluster/resilience.md` F4 for the
+   `clickhouse` line), defaults in internal code (1000 / 200
+   ms / 10,000, Cluster scope), and an internal note F4 for the
    version where the drop was silent and nothing counted it.
 
 6. **Retried, lost, dropped: the sink's three failures, and thirty seconds to
@@ -86,8 +86,8 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    lost; nothing is held across a config reload or a stop, since this is
    memory only; and one insert gets 30 s from connect to reply, the fix for a
    hung ClickHouse stalling the batcher. Sources:
-   `yt-cluster/ytserv/src/state/clickhouse.rs` (`retryable`, `Retry`,
-   `CH_POST_TIMEOUT`, the `[ch-retry]` doc block), `yt-cluster/resilience.md`
+   internal code (`retryable`, `Retry`,
+   `CH_POST_TIMEOUT`, the `[ch-retry]` doc block), an internal note
    F4.
 
 7. **Insert-only, and the table the sink will not create**
@@ -98,9 +98,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    `<clickhouse_db>.<table>` falling back to the PostgreSQL schema name when
    no database is configured, with a per-database override; and the sink
    issues no DDL, so a missing or mismatched table is a 4xx. Sources:
-   `yt-cluster/ytserv/src/state/clickhouse.rs` module doc plus `target()` and
+   internal code module doc plus `target()` and
    `row_json()`, `yt-cluster-lite/tests/topology/94_clickhouse.sh` §The sink does
-   not create the table, `yt-cluster/s3.md` (the same insert-only decision,
+   not create the table, an internal note (the same insert-only decision,
    stated as being as the ClickHouse sink's).
 
 8. **Batching is the only performance knob, and the real limit is fan-in**
@@ -112,9 +112,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    than fan-out - at 200 ms a node flushes at most about five times a second,
    so a thousand nodes is roughly 5000 inserts/s and, more importantly, a
    thousand independent part streams for the merge tree. Sources:
-   `yt-cluster/ytserv/src/state/clickhouse.rs` (`ChBatcher::start`),
-   `yt-cluster/ytserv/src/rmc.rs` (defaults and scopes),
-   `yt-cluster/topology-long.md` §ClickHouse (including the rejected proposal
+   internal code (`ChBatcher::start`),
+   internal code (defaults and scopes),
+   an internal note (including the rejected proposal
    to fold flushes at a relay).
 
 9. **The shadow cluster is a row: `cluster.xml` inside `yt_config`**
@@ -129,7 +129,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    behaviour one XML comment containing `--` paid for by stopping all three
    ClickHouse servers of the lab; the edit is leader-only, ClickHouse reloads
    `remote_servers` and `macros` itself, and keeper, zookeeper and listen stay
-   per-node files. Source: `yt-cluster/clickhouse-cluster.md` §§What is where,
+   per-node files. Source: an internal note is where,
    What a node does with the row, Editing it.
 
 10. **What it cost to make one configuration row arrive everywhere**
@@ -144,7 +144,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     ids had to be made identical everywhere with a per-node sequence range;
     and a mirrored table has no per-node rows, which quietly made one lab
     node's rppd registration cluster-wide. Source:
-    `yt-cluster/clickhouse-cluster.md` §yt_config synced: what it took.
+    an internal note synced: what it took.
 
 11. **What the lab actually runs, and what "one click" covers**
     Settles the gap between the pillar and the deployment: pillar 17 claims
@@ -156,9 +156,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     - so the sink, the etcd queue and rppd keep writing the names they already
     had, and llm2 reads it back through a read-only user. Sources:
     `vkrinitsyn.github.io/yt/pillars.md` pillar 17,
-    `yt-cluster/ytctl/src/actions/clickhouse.rs` (the install steps, and
+    internal code (the install steps, and
     `CLICKHOUSE_SKIP_USER_SETUP` because the postinst prompt hangs apt),
-    `yt-cluster/llm/agent.md` §ClickHouse on the lab.
+    an internal note on the lab.
 
 12. **Two secrets, and one of them used to replicate in plain text**
     Settles the credential story both halves depend on: the inter-server
@@ -169,8 +169,8 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     `clickhouse_url`'s userinfo as a replicated setting (V2) until 2026-11-26,
     when `clickhouse_password_secret` was made to name a store secret put into
     the URL in memory and a password in any URL setting became a refusal with
-    an alert. Sources: `yt-cluster/secrets.md` rows V2, A3, A8 and fix F2;
-    `yt-cluster/clickhouse-cluster.md` §What is where; `etcd/clickhouse.md`
+    an alert. Sources: an internal note rows V2, A3, A8 and fix F2;
+    an internal note is where; `etcd/clickhouse.md`
     §Configuration (userinfo sends HTTP Basic and the connection is plain
     HTTP).
 
@@ -187,7 +187,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     `yt-cluster-lite/tests/topology/94_clickhouse.sh`,
     `yt-cluster-lite/tests/topology/README.md`,
     `yt-cluster-lite/tests/pipeline/README.md`, `etcd/clickhouse.md` §Tests,
-    `yt-cluster/combined-config.md` §Tests.
+    an internal note
 
 14. **Where the argument fails**
     Concedes the real things: the two paths have opposite overflow contracts -
@@ -199,7 +199,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     documented only in code; and no measurement of sink throughput, latency or
     an actual queue-full event exists in any source read. Sources:
     `etcd/clickhouse.md` §Delivery against
-    `yt-cluster/ytserv/src/state/clickhouse.rs`; `yt-cluster/resilience.md`
+    internal code; an internal note
     F4; the absence noted in this chapter's gaps.
 
 15. **What follows**
@@ -209,18 +209,18 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     the language model writing ClickHouse SQL against the catalog this
     chapter's shadow holds - with Part 3 ch. 13 owning the column encryption
     the `K` row story opens. Sources: `cap/PLAN.md` §4 Part 4 rows 12, 18, 20,
-    21; `yt-cluster/llm/agent.md` §llm2.
+    21; an internal note
 
 ## What no source provides
 
 - No measured throughput or latency for the ytserv sink. Nothing says how many
   rows per second `on_commit_clickhouse` sustains, or what a batch costs end
   to end. The only quantity is derived arithmetic in
-  `yt-cluster/topology-long.md` (at `clickhouse_batch_ms`=200 a node flushes
+  an internal note (at `clickhouse_batch_ms`=200 a node flushes
   at most ~5 times a second), and topology `94_clickhouse.sh` declares itself
   a smoke test with three rows.
 - No source records `clickhouse_queue` actually filling. The drop path is read
-  from `yt-cluster/ytserv/src/state/clickhouse.rs` and from `resilience.md`
+  from internal code and from an internal note
   F4's description of the pre-fix behaviour; no test exercises eviction, so
   the chapter cannot say what a real overload looks like in `yt_info('E')`.
 - Nothing quantifies the `ch:` queue's unbounded hold. `etcd/clickhouse.md`
@@ -232,9 +232,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   publish three contracts but cannot give a choice rule on latency or cost.
 - The sink has no prose documentation. `serve_clickhouse`,
   `clickhouse_batch_rows`, `clickhouse_batch_ms` and `clickhouse_queue` appear
-  in no yt-cluster/*.md page; their names, defaults (1000 / 200 / 10,000) and
-  scopes come from `ytserv/src/rmc.rs` and the doc comments in
-  `ytserv/src/state/clickhouse.rs`, so the chapter's knob table cites code
+  in no an internal note page; their names, defaults (1000 / 200 / 10,000) and
+  scopes come from internal code and the doc comments in
+  internal code, so the chapter's knob table cites code
   where every other chapter cites a document.
 - Nothing on schema drift between the two sides. No source says what happens
   when a PostgreSQL column is added and the ClickHouse table is not changed,
@@ -256,28 +256,28 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   The batch is everything queued, however much", and with `clickhouse_url`
   empty a `ch:` queue "does not drop anything". The bound belongs to ytserv's
   sink (`clickhouse_queue`, default 10,000, oldest-row eviction) and is
-  documented only in `ytserv/src/state/clickhouse.rs` and `ytserv/src/rmc.rs`
+  documented only in internal code and internal code
   - neither of the plan's two named sources. The chapter must split the claim;
   written as one sentence about ClickHouse it would be untrue.
 - No source defines a shadow-cluster contract. The phrase comes from
   `vkrinitsyn.github.io/yt/pillars.md` pillar 17, not from
-  `clickhouse-cluster.md`, and nothing states what the shadow is guaranteed to
+  an internal note, and nothing states what the shadow is guaranteed to
   hold relative to the primary - no staleness bound, no completeness claim, no
   reconciliation. The mechanism is documented; the contract is not, so the
   chapter describes the first and declines the second.
 - "ClickHouse in one click" is not supported for a multi-node shadow.
-  `ytctl/src/actions/clickhouse.rs` installs the server and creates the
+  internal code installs the server and creates the
   `config.d` link, and `clickhouse_cluster` distributes `remote_servers`; but
-  `clickhouse-cluster.md` explicitly keeps `keeper.xml`, `zookeeper.xml` and
+  an internal note explicitly keeps `keeper.xml`, `zookeeper.xml` and
   `listen.xml` as per-node files, and the lab's three-shard `Distributed`
-  layout in `llm/agent.md` was assembled with exactly those drop-ins. No
+  layout in an internal note was assembled with exactly those drop-ins. No
   source shows one command producing a sharded, replicated cluster.
 - No durability, exactly-once or cross-node ordering claim can be made for
   either path. Both are memory only; `etcd/clickhouse.md` gives at least once
   while the dispatcher lives and order only as the dispatcher received it, and
   the sink holds rows in a process-local structure that is discarded on a
   config reload or a stop.
-- The plan also names `clickhouse-cluster.md` as covering queues; it does not.
+- The plan also names an internal note as covering queues; it does not.
   It is entirely about the `cluster.xml` row and the yt_config sync that
   carries it, so the queue and sink halves of the chapter rest on
   `etcd/clickhouse.md`, the sink's source, and the two tests.
@@ -285,7 +285,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 ## On the sources
 
 Read in full: etcd/clickhouse.md (6.4K, the plan's primary source, all
-sections), yt-cluster/clickhouse-cluster.md (4.8K, all sections),
+sections), an internal note (4.8K, all sections),
 yt-cluster-lite/tests/topology/94_clickhouse.sh (the ClickHouse smoke test,
 including its long header comment, which is itself the clearest statement of
 the two-mechanism split), yt-cluster-lite/tests/pipeline/README.md and
@@ -294,22 +294,22 @@ self-deadlock the direct route surfaced in etcds), etcd/queue.md (the queue
 contract the `ch:` queue inherits), cap/p4/00-part.md and
 p4/01-the-glue-moved-into-the-database.md (the part's job: publish each
 subsystem's contract), cap/p1/16-consistency-as-configuration.md (house
-style). Read in part: yt-cluster/resilience.md (F4 - the sink's untimed
+style). Read in part: an internal note (F4 - the sink's untimed
 `post()`, the queue filling and rows dropped silently, fixed 2026-10-13 with a
-30 s limit), yt-cluster/topology-long.md §ClickHouse (ChBatcher fan-in
-arithmetic, the rejected relay-folding proposal), yt-cluster/secrets.md (V2,
+30 s limit), an internal note (ChBatcher fan-in
+arithmetic, the rejected relay-folding proposal), an internal note (V2,
 A3, A8, F2 - the ClickHouse password in a URL setting and the `K` row),
-yt-cluster/combined-config.md (`clickhouse_db` as a database-scoped knob,
-unit-only tests), yt-cluster/s3.md (insert-only stated as being as the
-ClickHouse sink's), yt-cluster/llm/agent.md (the lab's three-shard Distributed
+an internal note (`clickhouse_db` as a database-scoped knob,
+unit-only tests), an internal note (insert-only stated as being as the
+ClickHouse sink's), an internal note (the lab's three-shard Distributed
 + Keeper layout, the read-only user), rppd/README.md §ClickHouse client `CH`,
 vkrinitsyn.github.io/yt/pillars.md pillar 17. Because neither named source
 documents the sink, I also read the implementation as evidence:
-yt-cluster/ytserv/src/state/clickhouse.rs (493 lines - module doc, `Held`,
+internal code (493 lines - module doc, `Held`,
 `Retry`, `ChBatcher::start`, `send_to_clickhouse`, `target`, `row_json`, the
-`yt_info('E')` line and the five counters), yt-cluster/ytserv/src/rmc.rs (the
+`yt_info('E')` line and the five counters), internal code (the
 three knob names, defaults 1000 / 200 ms / 10,000 and their Cluster scope) and
-yt-cluster/ytctl/src/actions/clickhouse.rs (the install steps). The chapter
+internal code (the install steps). The chapter
 will have to tag those claims as read from code rather than from a document.
 Not the sources, and not used: vkrinitsyn.github.io/etcd/README.md (610 bytes)
 and etcd-skv/ (a second copy of the queue docs). No results file for topology

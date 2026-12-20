@@ -155,7 +155,7 @@ while the work is open.
   prose's behalf. Sources: `cap/p4old/` 02 section *Final mix*,
   `schema_guard/src/`.
 - [ ] **The cluster schema gate carries a copy of the type rules marked
-  version 1.10.2.** `yt-cluster/ytserv/src/state/schema.rs` marks its
+  version 1.10.2.** internal code marks its
   compatibility rules as taken from engine version 1.10.2, while the engine
   now stands at 2.6.0, and nothing re-syncs the two. The drift is visible in
   the source; whether it has ever turned an amendable column difference into a
@@ -320,16 +320,16 @@ while the work is open.
 
 - [ ] **Script source provenance: three policies no document states (sge 2.3.0
   / yt-cluster).** Three things that ship under section 3 of
-  yt-cluster/sge_worker.md carry no stated policy. No source says whether md5
+  an internal note carry no stated policy. No source says whether md5
   is the deliberate choice for a script tag, or what the checksum comparison
   across node rows is and is not for, so a reader is free to take an agreeing
   md5 as a trust boundary; archive retention is named as a gap only for the
-  designed content-addressed store in rdbm.md, while the shipped zip source
+  designed content-addressed store in an internal note, while the shipped zip source
   keeps only the latest under <fs_dir>/sge-zip/<md5>/, so a history row can
   name an archive that exists nowhere in the cluster; and
   source_git_credentials / source_git_ssh_key are documented as "file paths,
   the file on every node" with no owner, no mode (compare the node key stated
-  at 0600 in secrets.md), no placement tool, no rotation, and nothing for a
+  at 0600 in an internal note), no placement tool, no rotation, and nothing for a
   node that joins the cluster later without the file. Each of the three needs
   a sentence of policy in the material before chapter 2.09 can cite rather
   than concede it.
@@ -350,7 +350,7 @@ while the work is open.
 - [ ] **Nothing records who approved a plan, on one database or on a
   cluster.** The approval in the shipped pipeline lives entirely in a CI
   environment's required reviewers. No history row, no field in the queue
-  message and nothing in yt-cluster/sge_worker.md carries an approver, a
+  message and nothing in an internal note carries an approver, a
   timestamp or a link to the run, so a cluster keeps no audit record of who
   let a roll proceed. Either the operator row needs an approver field written
   at request time, or the book has to say the audit record is the CI's and not
@@ -424,17 +424,17 @@ while the work is open.
   suite's OpenTelemetry check exports no `sge` metric. The alerting work that
   would add one puts `sge` outside the single sink that exists today, as the
   fourth item of its own order of work, and that work is itself a design with
-  nothing built (`yt-cluster/alerts.md`, "Nothing here is built"). An operator
+  nothing built (an internal note, "Nothing here is built"). An operator
   who polls nothing learns of a halt from the etcd bridge, or not at all, so
   either export one `sge` metric to the existing sink or state that the rows
   and the notify message are the only intended signal.
 - [ ] **No archives, no deltas and no promotion exist for a roll, and
   `mutate()` was withdrawn.** The deeper integration design
-  (`yt-cluster/rdbm.md`) specifies archives, deltas and promotion, and none of
+  (an internal note) specifies archives, deltas and promotion, and none of
   it exists; a roll carrying a script archive is not that. The in-process
   `mutate()` RPC was declared, never implemented, and removed after a peer
   calling it crashed the node. Decide whether that path is still intended work
-  or should be struck from the design document, so a reader of `rdbm.md` is
+  or should be struck from the design document, so a reader of an internal note is
   not left reading a surface that was withdrawn.
 - [ ] **Several databases of one cluster, and a roll beside other cluster
   jobs, have no stated policy.** A roll is of the database the row was written

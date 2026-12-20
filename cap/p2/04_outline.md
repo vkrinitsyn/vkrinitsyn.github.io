@@ -73,7 +73,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    disagreed about what absence means: schema_guard/src/table.rs:656-730 with
    commit 63721f9 of 2026-10-09 ('- if desired_pk != existing_pk' becoming '+
    if !desired_pk.is_empty() && desired_pk != existing_pk', +15/-1, no test
-   added), narrative in where-rows-live.md Part 09.
+   added), narrative in an internal note Part 09.
 
 7. **Why it surfaced as a build failure, and the one line that holds the
    regression**
@@ -84,7 +84,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    whole verification of this class is one line present in both dumps -
    sge/examples/schemas/test2_result.sql:63-69 ('ADD CONSTRAINT
    test_ref_table_pkey PRIMARY KEY (id);' after an S2 that restates only
-   `extra`), with where-rows-live.md Part 09's blast-radius sentence marked as
+   `extra`), with an internal note Part 09's blast-radius sentence marked as
    the article's assertion.
 
 8. **The NOT NULL that is dropped with no guard at all**
@@ -95,7 +95,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    "nullable", true)`), src/table.rs:584-593, the tested expectation in
    schema_guard/tests/plan.rs:24 ('one widened and its NOT NULL dropped'), and
    the same behaviour restated from the cluster's side in
-   yt-cluster/sge_worker.md §2.
+   an internal note
 
 9. **`--etl=clean` is the one generated statement that deletes rows**
    NEW, and the bound on the chapter's central claim:
@@ -121,7 +121,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 11. **Contract is two edits: the V script, and the declaration it has to
     leave**
     REVISED, and the one place the new material changes what the chapter tells
-    an operator to do: yt-cluster/sge_worker.md:578 gives only half the rule
+    an operator to do: internal code gives only half the rule
     ('Always an explicit sge script (V…sql), never a YAML schema'), and
     cap/p4old/02-pre-and-post-scripts-and-versioning.md §Final mix supplies
     the other half - the dropped entity must also be removed from the S file,
@@ -148,9 +148,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     mixed-window operation to 2.14: what the generator declines to change is
     what the cluster declines to compare, and a background check could not
     converge a difference without turning the destructive defaults off, which
-    it has no business doing - yt-cluster/ytserv/src/state/schema.rs:26-47
+    it has no business doing - internal code
     (module contract and verdict table), :663 (only with_size_cut consulted)
-    and :89-102 (Verdict), with yt-cluster/rdbm.md §6 ('a background path must
+    and :89-102 (Verdict), with an internal note ('a background path must
     never be able to set it').
 
 14. **Where the argument fails**
@@ -163,7 +163,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     before commit 63721f9, leaving 'the bug that made the rule explicit' as
     the defensible form; MigrationOptions has eight fields, not seven; the
     gate holds a version-pinned copy of the type rules
-    (ytserv/src/state/schema.rs:215-232 against
+    (internal code against
     schema_guard/src/table.rs:1372+ and version.md 2.6.0) and reads one option
     of the seven; `without_failfast` in one replicated row would let every
     node's roll succeed while changing nothing; no test in schema_guard
@@ -217,7 +217,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   sge/src/dbm_etl.rs's unit test asserts the key set a clean keeps ('the keys
   a clean keeps', the_databases_columns_shape_the_statements) but never the
   DELETE text at :890; sge/README.md documents no --etl at all; and
-  yt-cluster/sge_worker.md does not say whether a roll may carry etl=clean -
+  an internal note does not say whether a roll may carry etl=clean -
   cap/p2/00_rollout.md derives the consequence rather than citing a source for
   it.
 - No source establishes whether the ytserv copy of the type rules has ever
@@ -262,9 +262,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   holds apt, audit, coverage, sbom, scout and trivy; none runs the examples,
   and schema_guard's CI asserts the defaults but exercises no refusal. The
   guard is real; the red build is an argument about what a pipeline would do.
-- sge_worker.md §2's 'the cluster applies and checks by one setting'. One row,
+- an internal note's 'the cluster applies and checks by one setting'. One row,
   two readers: the gate consults only with_size_cut
-  (ytserv/src/state/schema.rs:663), hard-codes the PK and NOT NULL rules, and
+  (internal code), hard-codes the PK and NOT NULL rules, and
   holds a version-pinned copy of the type analysis.
 - cap/p4old/06-...md's IF NOT EXISTS framing as a description of this
   generator. The article's idempotency argument is about a developer

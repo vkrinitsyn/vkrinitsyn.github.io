@@ -499,9 +499,7 @@ Project material:
   here - E1 every example directory on a fresh PostgreSQL, E2 the documented
   merge, Y1 and Y2 the roll across three nodes.
 - `rppd/README.md` §Schema and `rppd/rppd/src/schema.rs` for the in-process apply
-  and its 2026-10-16 build note, with `92_rppd.sh` R0 in the nightly;
-  `yt-cluster/resilience.md` §Configuration (D4) for the cluster options row and
-  `rdbm.md`, 2026-09-19, headed as analysis with nothing implemented.
+  and its 2026-10-16 build note, with `92_rppd.sh` R0 in the nightly.
 - `cap/p4old/` articles 01, 02 and 03 - design position and worked practice,
   never measurement. The first supplies the closing rule and the merge argument,
   the second the script-type table this chapter corrects against the code, the

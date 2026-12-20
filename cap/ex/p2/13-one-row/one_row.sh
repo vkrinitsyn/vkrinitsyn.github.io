@@ -37,7 +37,7 @@ q() { psql -X -tAq -v ON_ERROR_STOP=1 -h "$1" -d "$DB" -c "$2" 2>&1; }
 # uuid is deterministic - uuid5 of the cluster namespace and the host, so none
 # is ever written into a config file (yt-cluster-lite/tests/topology/env.sh, lines
 # 169 to 172) - and it is reported back as the `self` row of yt_info('E')
-# (ytserv state/stat.rs, the DetailInfo arm). These statements read it from
+# (ytserv internal code, the DetailInfo arm). These statements read it from
 # the node rather than taking it as an argument, which is also why a node
 # cannot be asked about another node's rows by accident.
 self_uuid() {
@@ -120,7 +120,7 @@ say "   This script will not copy files into your hosts. Put V1_0__a.sql and"
 say "   V6_0__f.sql from this directory into $SRC on EVERY node, readable by"
 say "   the login ytserv connects as, then re-run. sge executes scripts"
 say "   through psql, and for a git source through git, so both binaries must"
-say "   be on every node (sge_worker.md section 1)."
+say "   be on every node (an internal note)."
 for n in $NODES; do
 	say "   $n: $SRC listed from the node is the operator's to check"
 done
@@ -178,7 +178,7 @@ say
 
 say "== undo =="
 say "   Nothing undoes an applied version: there is no down migration, and"
-say "   sge's rollback is inside a script (sge_worker.md section 8). sw_t"
+say "   sge's rollback is inside a script (an internal note). sw_t"
 say "   carries columns a and f from here on. What CAN be undone is the"
 say "   switch, which stops rolls cluster-wide:"
 say

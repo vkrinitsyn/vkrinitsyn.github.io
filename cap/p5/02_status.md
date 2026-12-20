@@ -55,7 +55,7 @@ corrected together, in both editions.
   short because `yui` touches `ytctl` in three places; that is the evidence,
   not a gap to fill.
 - Outline corrections: the shared row is AES-256-GCM (`YTC2`), not "AES-256"
-  over blocks; the plan's "`ytcluster_ui/README.md` §ytctl TUI" is headed "One
+  over blocks; the plan's "an internal note TUI" is headed "One
   config with ytctl's TUI".
 - One finding about the provisioning route was left out of the book and this
   file under R4 (a weakness, not a mechanism) and reported to the author

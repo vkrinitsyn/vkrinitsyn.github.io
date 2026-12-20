@@ -354,7 +354,7 @@ export CFG_LEASE=... CFG_PLAIN=...
 
 The amend rule, the mutual exclusion, the rollback decision of 2026-10-16 and
 the rejection of waiting and wound-wait are chapter 18's §The lease, and what
-it refuses, from `yt-cluster/pre-checkin.md`. The ten-check-in run length, the
+it refuses, from an internal note. The ten-check-in run length, the
 two-second window, the four tables and the lease's two levels are the same
 section. The 20.77, 23.07 and 16.14 ms transaction costs and the 2,500 µs
 remote check-in are chapter 18's §Three prices for one check-in. The 3.03 write

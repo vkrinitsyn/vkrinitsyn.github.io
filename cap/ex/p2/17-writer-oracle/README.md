@@ -208,7 +208,7 @@ A twelve-row fixture exercises the judge's arithmetic and nothing else.
 server starts with `max_prepared_transactions` at 0, so it exercises the restart;
 the install that needs no restart because the setting is already high enough is
 **not in a suite yet**, and neither is Enterprise Linux or the PGDG packaging.
-**Shipped** statement of its own holes, `yt-cluster/migration.md`.
+**Shipped** statement of its own holes, an internal note.
 
 ## Source
 
@@ -225,5 +225,5 @@ physical copy's own checks. `yt-cluster-lite/tests/nightly/results.yaml` for the
 `migrate` suite at 145 checks, 0 failed, 31 minutes on the runs of 2026-11-30
 and 2026-12-01; `yt-cluster-lite/tests/nightly/nightly.sh` line 240 for `migrate`
 being named in `COV_EXEMPT`, with the reason in the comment above it.
-`yt-cluster/migration.md` for the paths the suite does not cover.
+an internal note for the paths the suite does not cover.
 `ex/README.md` defines the four classes.

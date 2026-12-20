@@ -43,7 +43,7 @@ chapter needs.
    supporting evidence is negative and comes from the consumer: ytserv rejects
    `diff_doc`'s own `txt::Mismatch` for text columns because 'its patch
    applies by line index without checking what the line holds, so it cannot
-   tell a clean apply from an overwrite' (`yt-cluster/ytserv/merge.md` §2.3).
+   tell a clean apply from an overwrite' (an internal note).
    Also states plainly what the library does not provide: `apply_mut` is
    documented as non-transactional with partial updates possible
    (`diff-doc-rs/src/lib.rs`), so 'transactional' is the caller's transaction,
@@ -117,7 +117,7 @@ chapter needs.
    `proto/diff_doc.proto`'s `Mismatches` or as one JSON string
    (`tests/apply/mod.rs::mismatches_display_as_json`), and `diff-doc-rs/c/`
    applies in C what Rust produced, which is how the PostgreSQL extension gets
-   `yt_diff_apply` and `yt_diff_apply_bson` (`yt-cluster/bson.md` §§1-4).
+   `yt_diff_apply` and `yt_diff_apply_bson` (an internal note-4).
 
 10. **How the law is tested: paired cases, 3000 seeded rounds, and a 90%
     gate**
@@ -135,19 +135,19 @@ chapter needs.
 11. **Use one, shipped: the schema gate compares a node's schema with the
     leader's**
     The first in-cluster use, and the one that is shipped (S0,
-    `yt-cluster/topology-todo.md`; `rdbm.md` line 43).
-    `ytserv/src/state/schema.rs` builds each table's schema as a generic
+    an internal note; an internal note line 43).
+    internal code builds each table's schema as a generic
     document, takes `Mismatch::new(leader, mine)`, returns Clear on length
     zero, and otherwise reads the differing column names off the serialised
     hunks (`columns_in_diff`, deliberately off the wire shape rather than the
     typed struct), with a verdict TTL and the rule that a column SchemaGuard
     would amend is no block. Note honestly: this use needs the diff and its
     paths, not the commutation test - before any data is compared
-    (`diff-doc-rs/README.md` NOTE, `sge_worker.md` §§5, 7).
+    (`diff-doc-rs/README.md` NOTE, an internal note).
 
 12. **Use two: documents - and the three places the cluster merges in its own
     code instead**
-    The corrected version of the plan's second use. `ytserv/merge.md` is
+    The corrected version of the plan's second use. an internal note is
     explicit that the jsonb path diff is computed on `serde_json::Value`,
     **not** diff_doc's `GenericValue`, whose untagged `Numeric` reads `"1"`
     and `1` alike and would drop a string-to-number change (§2); that
@@ -161,7 +161,7 @@ chapter needs.
 13. **Proven on real nodes, and what the first run found**
     The integration evidence, with its history, from
     `yt-cluster-lite/tests/topology/96_jsonb_merge.sh`: the first run failed for
-    the right reason - `ClusterCommitMerge` was declared in `cluster.proto`,
+    the right reason - `ClusterCommitMerge` was declared in internal code,
     surfaced by `yt_info`, and read by nothing, so the apply was a
     whole-column compare-and-set; two writers on disjoint keys failed each
     other's precondition, the later matched zero rows, logged `[cas-miss]` and
@@ -179,7 +179,7 @@ chapter needs.
     non-transactional and can partially apply (`src/lib.rs`), so
     transactionality is borrowed from the caller; an element's identity in a
     list is its index, so a concurrent middle insert is caught only when the
-    value now at that index differs (`ytserv/merge.md` §2.1); whether a write
+    value now at that index differs (an internal note); whether a write
     commutes is a fact about the schema's shape and only its owner knows,
     which is why p1/16 keeps the merge opt-in and narrow; and no source says
     how often real patches intersect, nor what a producer should do with a
@@ -237,10 +237,10 @@ chapter needs.
   merge appears nowhere in that file except 'no forked or patched Postgres'.
   The merge framing the chapter actually inherits is in the written chapter
   `cap/p1/16-consistency-as-configuration.md` (lines 186-211) and in
-  `yt-cluster/ytserv/merge.md`. The plan row should be corrected to name
+  an internal note. The plan row should be corrected to name
   those.
 - 'Two writers on one `jsonb` document' as a use of this library is only
-  partly true. `ytserv/merge.md` §2 says the jsonb path diff is computed on
+  partly true. an internal note says the jsonb path diff is computed on
   `serde_json::Value` and **not** on diff_doc's `GenericValue`, for a stated
   reason (its untagged `Numeric` reads "1" and 1 alike and would drop a
   string-to-number change), and §2.3 says `merge_text` is **not**
@@ -256,7 +256,7 @@ chapter needs.
 - The schema gate is described in the plan and the README as the place where
   the law is used; the code uses `Mismatch::new` and `len() == 0` plus the
   hunks' paths, and never calls `is_intersect` or `intersections`
-  (`ytserv/src/state/schema.rs`). It is a use of the diff, not of the
+  (internal code). It is a use of the diff, not of the
   commutation test, and the chapter must not present it as the latter.
 - Nothing supports an implied claim that most real writes commute or that
   refusals are rare. p1/16 says the opposite in spirit: whether a write
@@ -276,11 +276,11 @@ is_intersect / is_intersect2 rules, PathRange, touched, pointer) and its head
 (Hunk::apply); src/vec_processor.rs head (compute_vec_diff, the minimisation
 and the Clone-already-in-place case); Cargo.toml, version.md,
 proto/diff_doc.proto, c/Makefile, locales/error.yml lines 165-224,
-.github/workflows/{ci.yml,audit.yml}. Cluster side: yt-cluster/ytserv/merge.md
-(25.7K, read §§1, 2, 2.1, 2.2, 2.3, 2.4, 2.5); yt-cluster/bson.md §§1-5;
-yt-cluster/ytserv/src/state/schema.rs (the diff_doc call sites and their
+.github/workflows/{ci.yml,audit.yml}. Cluster side: an internal note
+(25.7K, read §§1, 2, 2.1, 2.2, 2.3, 2.4, 2.5); an internal note-5;
+internal code (the diff_doc call sites and their
 surrounding comments); greps confirming the consumer set in
-ytserv/ytpgc/ytcluster-types; topology-todo.md and rdbm.md for the S0 shipped
+internal code; an internal note and an internal note for the S0 shipped
 status. Tests: yt-cluster-lite/tests/topology/96_jsonb_merge.sh (25K; read the
 130-line header, the section map and the 'THE merge property' block with the
 55409/40409 argument); 96b_merge_more.sh exists (22K) and was not read in
@@ -292,7 +292,7 @@ cap/p4/01-the-glue-moved-into-the-database.md (15.8K, the contract-publishing
 discipline this chapter inherits); yt/pillars.md pillar 28;
 cap/p4/16-commuting-patches-*.md and 16_status.md, which already exist as
 step-1 stubs carrying the contract. Two notes on provenance: cap.md §3.3 is
-not a merge-rule source (see unsupported); and yt-cluster/diff-doc-rs/ is a
+not a merge-rule source (see unsupported); and internal code is a
 byte-identical sibling checkout of the library at the same 1.1.0 - the plan's
 diff-doc-rs/ is the one to cite. Nothing the plan's row names was missing
 except the cap.md section.

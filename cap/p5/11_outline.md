@@ -26,7 +26,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    The whole built mechanism is one gate per message - `{"need": 2, "alias":
    "queue"}` at `/approval/{queue}`, votes put at `/approval/{queue}/{key}`,
    release into the queue at the count (`etcd/approval.md` §§The keys, The
-   definition); `ytcluster_ui/nocode.md` §1 states the limit in one line: "One
+   definition); an internal note states the limit in one line: "One
    approval gate per message, not a multi-step flow".
 
 3. **Six levels, and why the interface may not invent a seventh**
@@ -35,7 +35,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    scale, `labac::APPROVAL_ACTIONS`); the asymmetries are rules, not omissions
    - an approval is never taken back, to approve is not to veto, a veto drops
    the approvals collected, an override restarts the voting from zero
-   (`etcd/approval.md` §Who may what; `ytcluster_ui/TODO.txt` [flows], the
+   (`etcd/approval.md` §Who may what; internal code [flows], the
    owner's notes of 2026-11-16 and 2026-11-18).
 
 4. **Nothing of BPMN runs: the status, stated before the design**
@@ -45,20 +45,19 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    its own caption says "BPMN-style" and never "BPMN"; approvals themselves
    are built and tested in etcd 0.25 but **not in YT**, because ytserv does
    not build etcds with `approvals` until etcd `auth` is adopted
-   (`etcd/agent.md` §Approvals - not adopted yet; `ytcluster_ui/nocode.md`
-   §1).
+   (`etcd/agent.md` §Approvals - not adopted yet; an internal note).
 
 5. **BPMN as an exchange format, and the subset that maps onto a flow**
    Import and export, not execution: user task to an approval or form step,
    service and script task to a script step, exclusive gateway to branch one,
    parallel gateway to branch all, sub-process to a sub-flow, timer to sleep;
    elements outside the subset refused by name; a user task's form-js JSON
-   converted to a form row (`ytcluster_ui/nocode.md` §4.3 and §6.2 phase P8,
+   converted to a form row (an internal note phase P8,
    which also adds candidate groups and completion count).
 
 6. **Why there is no BPMN engine here: size, and licences**
    Flowable and Camunda are Java services and a BPMN engine is large, so YT
-   needs a subset only (`ytcluster_ui/nocode.md` §3 Complexity); Camunda 8
+   needs a subset only (an internal note Complexity); Camunda 8
    moved to the Camunda License 1.0 in 8.6 and bpmn-js and form-js ship under
    the bpmn.io licence, not an SPDX one, known for requiring its watermark to
    stay visible and unread as of 2026-11-25 (`nocode.md` §2 table, §7 Q2) -
@@ -69,11 +68,11 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    The stored artifact is OpenFlow (YAML in git, JSON in a row), the executor
    is YT's own in Rust, steps run as Python on rppd and as SQL by the caller's
    role, and an approval step is an etcd gate; BPMN is a second spelling of
-   the same document, not the source of truth (`ytcluster_ui/nocode.md` §4.1,
+   the same document, not the source of truth (an internal note,
    §6.1 Where the code goes, §6.2 P5).
 
 8. **What a step needs that the gate does not have**
-   `ytcluster_ui/nocode.md` §5 R5 lists the absences by name - steps, order,
+   an internal note R5 lists the absences by name - steps, order,
    branches, deadlines, escalation, groups per step, a self-approval check -
    and assigns each: order and branches to the executor (P5), candidate groups
    to signon ACL entries on the per-step queue `<flow>.<step>`, a timer
@@ -84,9 +83,9 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 9. **Editor, run view, inbox - and how a step reaches a person**
    The three screens are one line of plan each and none exists: P7 gives "the
    flow editor, run view, my-tasks inbox (approve, veto with a reason, the
-   form)" and P8 the BPMN editing (`ytcluster_ui/nocode.md` §6.2), while yui
+   form)" and P8 the BPMN editing (an internal note), while yui
    today is phase 1 - six views, about 1,400 lines, clusters, stats, sign-in,
-   DPoP (`nocode.md` §1; `ytcluster_ui/vue-plan.md` §5, where phases 2-8 are
+   DPoP (`nocode.md` §1; an internal note phases 2-8 are
    Ext JS screens and no phase mentions flows); a step reaches a person
    through signon's notify with a signed resume link (`nocode.md` P6), carried
    by one of signon's five channels or a built-in template whose body can hold
@@ -94,7 +93,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    template); and the plan contradicts itself about the console -
    `nocode.md`'s head says the no-code UI is yui's web only and "ytctl's TUI
    keeps its own screens and gets none of it" (2026-11-25), while
-   `ytcluster_ui/TODO.txt` [flows] (2026-11-16) still prices "TUI: the inbox,
+   internal code [flows] (2026-11-16) still prices "TUI: the inbox,
    sign / approve" at 500-800 lines.
 
 10. **The sign-off is a row; the state key is not the record**
@@ -103,8 +102,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     `etcd/agent.md` §Approvals says of it plainly: "it shows, it decides
     nothing" - the durable record is `yt_nc_signoff` (account, time, the hash
     of what was signed), one of five schema_guard tables with a history table
-    by R3's own rule (`ytcluster_ui/nocode.md` §6.1), kept in a cluster
-    transaction (`ytcluster_ui/TODO.txt` [flows]).
+    by R3's own rule (an internal note), kept in a cluster
+    transaction (internal code [flows]).
 
 11. **The interface decides nothing: provider groups become levels in three
     tables**
@@ -130,7 +129,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     `dbinvent-infogr/demos/approvals.md`; the end-to-end `nocode/` suite that
     would cover a two-step BPMN process, two of three approving, a veto, an
     override and self-approval refused is phase T, not written
-    (`ytcluster_ui/nocode.md` §6.2).
+    (an internal note).
 
 13. **Where the argument fails**
     Concedes: the chapter's title names a format the system does not read; the
@@ -164,7 +163,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   demonstrate the exchange it describes.
 - No interface artifact for approvals: no wireframe, screenshot, route list or
   JSON shape for the flow editor, run view or my-tasks inbox. vue-plan.md §6
-  documents JSON shapes for phase 1 only, and ytcluster_ui/locales was not
+  documents JSON shapes for phase 1 only, and internal code was not
   checked for approval vocabulary.
 - The bpmn.io licence text was never fetched (nocode.md §7 Q2 says so), so
   decision D9 - bpmn-js in yui against yui's own step editor - cannot be
@@ -204,12 +203,12 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 - The plan row's own sources do not carry the chapter's subject.
   etcd/approval.md (4,650 bytes) contains no mention of BPMN, flows, steps,
   deadlines or an editor; the BPMN material is entirely in
-  ytcluster_ui/nocode.md (§§2, 3, 4.3, 5 R5, 6.2 P8, 6.4 D9, 6.5, 7 Q2) and
-  ytcluster_ui/TODO.txt [flows], neither of which the plan's row names. The
+  an internal note (§§2, 3, 4.3, 5 R5, 6.2 P8, 6.4 D9, 6.5, 7 Q2) and
+  internal code [flows], neither of which the plan's row names. The
   row needs correcting rather than the chapter widening.
 - An approval-process editor in yui, in any form. P8 offers two candidate
   editors and picks neither; yui's built UI is six views with no flow, form or
-  approval screen (nocode.md §1, ytcluster_ui/README.md §done/TODO).
+  approval screen (nocode.md §1, an internal note).
 - Any claim that BPMN is executed, interpreted or validated by YT.
   dbinvent-infogr/demos/approvals.md states the opposite in terms, and is the
   reason its own caption reads "BPMN-style".
@@ -229,19 +228,19 @@ it says nothing about BPMN, flows or an interface). Part 3 ch. 16 is a stub
 only: cap/p3/16-approvals-as-a-flow.md exists as a planned-not-written file,
 so it is a forward reference, not a source.  The plan's "Where the source
 material is" table is wrong for this chapter. It routes "everything else" to
-yt-cluster/, but every Part 5 source lives in the sibling repo ytcluster_ui/ :
+internal code, but every Part 5 source lives in the sibling repo internal code :
 nocode.md (34,486 bytes), vue-plan.md (52,070), TODO.txt (6,843), README.md
-(7,800), sso.sample.toml. yt-cluster/TODO.md line 172 points to
+(7,800), sso.sample.toml. an internal note line 172 points to
 ../ytcluster_ui/nocode.md itself. Recommend adding a ytcluster_ui row to that
-table. There is no nocode.md, vue-plan.md or ytcluster_ui/ under yt-cluster/.
-Sources this chapter actually rests on, beyond the row: ytcluster_ui/nocode.md
+table. There is no nocode.md, vue-plan.md or internal code under internal code
+Sources this chapter actually rests on, beyond the row: an internal note
 - §1 What YT has (the etcds-approvals row carries the "not in YT yet" and "one
 gate per message" statements), §2 The candidates (licences for Flowable,
 Camunda 8, bpmn-js, form-js, BPMN 2.0/OMG), §3 By the four measures, §4.3 the
 BPMN subset mapping, §5 R5 (the absences and the design, owner 2026-11-25),
 §6.1-6.5 (where the code goes, phases P4-P8/T with lines, days and tokens,
 milestone 4, decisions D9, other projects that change incl. etcd minor
-0.26.0), §7 Q1-Q2. ytcluster_ui/TODO.txt lines 31-68, the [flows] block - the
+0.26.0), §7 Q1-Q2. internal code lines 31-68, the [flows] block - the
 richest single statement of the approval semantics and the only place the TUI
 inbox is priced; owner-dated 2026-11-16 and 2026-11-18, so older than
 nocode.md and overridden by it on "web only". etcd/agent.md - line 52,
@@ -263,9 +262,9 @@ yt-cluster-lite/tests/demo/approvals/ holds the built demo (Cargo.toml on etcds
 lines, the `apv` binary with idp and desk subcommands, prepare.sh, run.sh,
 director.sh, pane.sh, pay_release.py) - the only approval interface that
 exists in any repo, and it is a terminal prompt.  Also checked and found empty
-of this subject: ytcluster_ui/vue-plan.md (phases 0-9 are Ext JS screen ports;
+of this subject: an internal note (phases 0-9 are Ext JS screen ports;
 no flow, approval or inbox phase; phase 1 is the only one in the tree),
-ytcluster_ui/README.md (no approval content; its §done is "cluster level
+an internal note (no approval content; its §done is "cluster level
 access, runtime stat"), and a repo-wide search for bpmn/camunda/zeebe in etcd
 (no matches) and yt-cluster (one match, TODO.md line 172, pointing at
 nocode.md). sge-approval.yml (2,919 bytes) is an SGE schema file, unrelated to

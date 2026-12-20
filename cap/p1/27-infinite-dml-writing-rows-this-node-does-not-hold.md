@@ -372,16 +372,6 @@ cluster that is still being written to.
 
 ## Sources
 
-- `yt-cluster/infinite-dml.md` - the whole design: the revision-fourteen
-  decisions, the scope and the three settings with their refusals, the error codes
-  the native table answers, the objects and their lifecycle, the instead-of
-  trigger's routing table, the pull function with its specification and its five
-  steps, the windows and the drop, the consensus concessions, the four phases with
-  their test criteria, and the list of considered-and-dropped alternatives with
-  the open questions.
-- `yt-cluster/topology.md` - the "not propagated means not readable" rule this
-  chapter is the exception to, and the rejection of query forwarding and
-  read-through caching that makes it the only one.
 - `cap/p1/19-virtual-dynamic-partitioning.md` and
   `cap/p1/21-sharding-and-placement-you-can-plan-against.md` - the derived party
   and the placement rule whose owners a forwarded write is sized over.

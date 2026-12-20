@@ -19,8 +19,8 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    -> `RppdConfig.df_url`, mirroring `ch_url` exactly, empty by default so
    rppd never binds `DF`; the cluster runs no query engine at all - no
    `datafusion`, `ballista*` or `arrow*` crate anywhere in `Cargo.lock`.
-   Backed by yt-cluster/df-todo.md §0.9 and §1,
-   yt-cluster/ytserv/src/rmc.rs:301,941,2302 ([df]), and rppd/README.md
+   Backed by an internal note,
+   internal code,941,2302 ([df]), and rppd/README.md
    §DataFusion / Ballista client (requires the `datafusion` cargo feature and
    `pip install ballista`).
 
@@ -33,8 +33,8 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    `db_source`, `stable{}`, `complete` - and settles that `complete` is the
    field that must be read: false when a peer has no resolvable address, or a
    routing rule has no placement map behind it. From
-   yt-cluster/ytserv/src/state/placement.rs (module doc, `row_json`,
-   `placement_report`) and df-todo.md §§0.4, 0.10; the `host` field is there
+   internal code (module doc, `row_json`,
+   `placement_report`) and an internal note; the `host` field is there
    because a planner needs somewhere to connect and that lives in the `N`
    rows, not in `az_map`.
 
@@ -45,7 +45,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    ignoring `ignore_col` projects columns the cluster never compares, and
    `db_source` means the rows may not live in the database the config row is
    registered under - `partition_layout` resolves the connection against it,
-   not against the key's first segment. df-todo.md §0.5; placement.rs:235-237
+   not against the key's first segment. an internal note; placement.rs:235-237
    and the unit test
    `filter_and_ignore_travel_so_a_scan_matches_what_replicates`.
 
@@ -58,8 +58,8 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    converging, so two executors scanning at the same instant legitimately
    disagree about them - not wrong rows, an inconsistent cut. placement.rs
    `stabilize_window_for` and its [mpp] comment,
-   yt-cluster/ytserv/src/state/recon.rs:104,131 (`DEF_RECON_TIMEOUT_MULT =
-   10`), rmc.rs:1054 (`0 = 10x SQL timeout`, Cluster scope), and the closing
+   internal code,131 (`DEF_RECON_TIMEOUT_MULT =
+   10`), internal code (`0 = 10x SQL timeout`, Cluster scope), and the closing
    note of *Where Rows Live* Part 08.
 
 5. **The predicate the cluster will not claim**
@@ -82,7 +82,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    differently. `az_node_uuid` is plannable because the column value *is* the
    owner; `ring_hash` is not, and the strategy is named in the row for exactly
    that reason. The ring epoch pinned at reshape boundaries is the cheap fix
-   and is **not designed**. df-todo.md §0.3 (partition.rs:272, :483),
+   and is **not designed**. an internal note (internal code, :483),
    placement.rs test
    `ring_hash_is_named_so_a_planner_can_refuse_to_slice_on_it`.
 
@@ -94,7 +94,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
    stall every cluster commit behind it for its duration; the caller still
    waits on its response channel, the state machine does not. The cost is
    published rather than hidden: a planner should cache the layout for the
-   life of a query. yt-cluster/ytserv/src/state/mod.rs:1682-1700 ([mpp]) and
+   life of a query. internal code ([mpp]) and
    placement.rs §Cost; *Where Rows Live* Part 07 states it as the rule.
 
 8. **The refusals name the fallback**
@@ -142,14 +142,14 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
     `datafusion_url` carrying a password is refused and presents as an absent
     binding (rppd never sees it), the deb cannot declare a PyPI dependency,
     and the python client is labelled pre-alpha upstream. 98_mpp_df.py header
-    comments, rmc.rs:2303 ([url-secret]), df-todo.md §3 and §8.4.
+    comments, internal code ([url-secret]), an internal note
 
 12. **One catalog, and the second one nobody built**
     Settles what was designed and deliberately abandoned. `PartitionRef`,
     `CfgPartitionGroup`, `PartitionKey`, `HashPartition`, `RangePartition`,
-    `ListPartition`, `OwnerPartition`: all absent from `cluster.proto`; what
+    `ListPartition`, `OwnerPartition`: all absent from internal code; what
     exists is `AzShardCfgTabl` + the `asz` oneof, normalised once as
-    `ShardPolicy` (partition.rs:86, `ShardPolicy::of` at :111), and 'don't
+    `ShardPolicy` (internal code, `ShardPolicy::of` at :111), and 'don't
     build a second catalog - one source of truth, two consumers' survives
     better served by it. Transparent registration via a listener on
     `upgrade_cfg_table_cache` was unachievable on every installed cluster
@@ -157,20 +157,20 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
     2026-09-18 to install it post-start, with the consequence that the catalog
     pauses rather than diverges during a partition and must never read 'no
     rows' as authoritative. Auto-expose against an opt-in flag is still an
-    open decision. df-todo.md §§0.2, 0.6, 4, 8.1.
+    open decision. an internal note
 
 13. **Where the argument fails**
     Concedes the real things: the layout is cut by integer primary-key range
     and nowhere by placement, so 'planning against placement' means the
     planner is *told* the placement and must join the two surfaces itself -
-    df-todo.md §0.7's step 'slice by `AZ_NODE_UUID`' is not implemented;
+    an internal note's step 'slice by `AZ_NODE_UUID`' is not implemented;
     nothing in any source shows DataFusion reading `yt_info('P')` or applying
     `stable_window_sec`, and 97_mpp.sh runs every partial on the leader rather
     than on the holders; there is no measurement of the MPP path anywhere -
     the tests assert that the partials sum correctly, never that they are
     faster than one node; the only working DataFusion source is a CSV the
     function writes; no DB role or RLS story exists for the provider path
-    (df-todo.md §8.3); and the `hashtext` fallback the refusal offers is
+    (an internal note); and the `hashtext` fallback the refusal offers is
     suggested and never tested.
 
 14. **What follows**
@@ -178,7 +178,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
     Turso, the lite node) where there is no second engine to plan against at
     all; Part 2 owns the schema the provider reads; Part 3 owns the
     access-control question this chapter leaves open. Names the ordering
-    df-todo.md §0.9 settles - link (done), package `ballista`, placement
+    an internal note settles - link (done), package `ballista`, placement
     catalog (done), slice by az, physical MPP - and records that the embedded
     local `SessionContext` of §6's Phase 1 is off the path because it was
     never about MPP.
@@ -199,7 +199,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
   function wrote with `copy_expert`, and the cost of that extract is not
   measured or even estimated.
 - No az-dimension slicing. The layout surface cuts only by integer primary-key
-  range; df-todo.md §0.7's step 3 (slice by `AZ_NODE_UUID`, the dimension that
+  range; an internal note's step 3 (slice by `AZ_NODE_UUID`, the dimension that
   is actually stable) has no implementation and no test, so there is no worked
   example of a plan cut along placement.
 - No ring epoch. The fix that would make `RING_HASH` plannable is described in
@@ -209,7 +209,7 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
   cannot declare it; the only standing-up procedure in any source is a test
   fixture that pip-installs a 58 MB wheel on each node and runs scheduler and
   executor on loopback. Nothing describes a supported deployment.
-- No security or role story for the provider path. df-todo.md §8.3 (dedicated
+- No security or role story for the provider path. an internal note (dedicated
   read-only role against reusing the sync trigger's role; no RLS story) is an
   open question with no decision and no LABAC coverage in Part 3's sources.
 - No composite-key or non-integer-key partitioning. The refusal names a
@@ -237,13 +237,13 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
   sources is parallelism over partitions of one node's copy (97_mpp.sh runs
   the partials on the leader; 98_mpp_df.py over CSVs in one container).
   Nothing fans a scan out to distinct holders.
-- df-todo.md §0.1's blocker - 'placement needs the `Copy{table, lo, hi,
+- an internal note's blocker - 'placement needs the `Copy{table, lo, hi,
   snapshot}` stream, which is not built' - cannot be stated as current. It is
-  dated 2026-09-18 and the shipped reshape (`ytserv/src/state/reshape.rs`) and
+  dated 2026-09-18 and the shipped reshape (internal code) and
   stage job, with `70_reshape.sh` green in the 2026-11-30 nightly, contradict
   it. The chapter should not repeat it without re-checking.
 - The 'inversion' narrative as this chapter's own. *Where Rows Live* Part 07's
-  correction of df-todo.md §6 (full redundancy makes parallelism free rather
+  correction of an internal note (full redundancy makes parallelism free rather
   than pointless; the sharded table is the hard case) is already published as
   Part 1 chapter 19's section 'Why a table with no placement rule is the easy
   case'. It is available as a one-line cross-reference, not as material for a
@@ -251,8 +251,8 @@ Projected 23 K characters across 14 sections; the sources carry the chapter.
 
 ## On the sources
 
-Both named sources exist and were read in full. `df-todo.md` is
-yt-cluster/df-todo.md, 26.8 K; identical copies sit in yt-cluster-next/, and
+Both named sources exist and were read in full. an internal note is
+an internal note, 26.8 K; identical copies sit in yt-cluster-next/, and
 yt-pgxt-mvp4/ and yt-pgxt-skv/ differ by ~100 bytes. It carries its own
 supersession notice: §§1-8 are the 2026-07-21 record, §0 (2026-09-18)
 overrides their load-bearing premise, so §§2 and 6 must be cited as superseded
@@ -260,15 +260,15 @@ analysis and never as current state. *Where Rows Live* Part 07 ('The payoff -
 query', with its closing constraint in Part 08) has no copy in the site repo;
 it is dbinvent.github.io/where-rows-live.md, lines 314-400.  Neither named
 source is where most of this chapter's substance lives, so four unnamed
-sources were read and carry it: yt-cluster/ytserv/src/state/placement.rs (639
+sources were read and carry it: internal code (639
 lines, the implementation of both surfaces, with a module doc that states the
 contract and 18 unit tests that fix it);
 yt-cluster-lite/tests/topology/95_partition.sh, 97_mpp.sh, 98_mpp_df.sh and
 98_mpp_df.py (the three live checks, with long explanatory headers recording
-what previously passed while measuring nothing); yt-cluster/ytserv/src/rmc.rs
+what previously passed while measuring nothing); internal code
 ([df] markers: `datafusion_url` default empty, Cluster scope, a URL with a
-password refused) and ytserv/src/state/mod.rs:1682-1700 (the spawned arm); and
-yt-cluster/ytserv/src/state/recon.rs:104,131 for the stability window the
+password refused) and internal code (the spawned arm); and
+internal code,131 for the stability window the
 planner shares with the repair. The nightly status is
 yt-cluster-lite/tests/nightly/results.yaml, run 20261130-040041: topology-py 347/0,
 every suite green, so 95, 97 and 98_mpp_df can be cited as tested rather than
@@ -289,7 +289,7 @@ cluster does not run, the field-by-field placement row, the stability window
 that is a number and not a predicate, and the end-to-end test's workaround
 that is really a design constraint. Nothing about Ballista, `datafusion_url`,
 the ring epoch or the invalid-JSON escaper fix appears anywhere in the written
-chapters yet. One note not used: df-todo.md §0.10 records that `yt_info`
+chapters yet. One note not used: an internal note records that `yt_info`
 emitted invalid JSON for every module and that `W` had done so since the
 schema gate was built, fixed with an RFC 8259 escaper. It is good material but
 belongs to Part 1 chapter 29 or Part 2's gate chapter, not here; it is left

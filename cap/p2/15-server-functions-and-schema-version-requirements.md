@@ -478,11 +478,6 @@ Project material:
   column's arrival on the cluster side. `topology/38_sge_worker.sh` is the roll's
   end-to-end check named above: its W18 to W25 are the cross-node comparisons and
   its W22 is the refusal while a roll runs.
-- `yt-cluster/sge_worker.md`, status header 2026-11-04 at sge 2.3.0 and ytserv
-  1.20 - the script kinds (§4), the compatibility rule and expand/contract (§6),
-  the per-node history and the cross-node checks with what refuses them (§7),
-  the Not built list (§10). It carries nothing about server functions: one
-  incidental mention of an rppd job.
 - `sge/README.md` - `S` files (§Schema files), the snapshot's limits and its mark
   (§Schema snapshot restriction notice), the cluster's SchemaGuard options (§YT
   Cluster). `sge/src/dbm_files.rs` for the semver parsing and ordering of a

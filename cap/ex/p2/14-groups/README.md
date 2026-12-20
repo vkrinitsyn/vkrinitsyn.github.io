@@ -7,7 +7,7 @@ unattended, with the assertion named. The cluster half is
 group (`topology/run_a.sh`, `PART_2`): W24c for one group over differing texts,
 W25g for two groups with the outlier's text, W25h for the `diff -u` between
 them, and W26d for a CI reading the groups through its own role. The unit half
-is `ytserv/src/state/sge_worker_test.rs`, run by `cargo test --workspace` in the
+is internal code, run by `cargo test --workspace` in the
 nightly's `unit` suite. `view.sql` is the view as the product writes it, quoted
 from source and **not run from this directory at all**; `groups.sql` and
 `diff-groups.sh` are the reader's side driven by `psql`, and they **were not
@@ -33,7 +33,7 @@ chapter's sentence about it.
 
 ### The view, and the five things in its three lines
 
-**Shipped**, `ytserv/src/state/sge_worker.rs`, `check_view_sql`. `view.sql`
+**Shipped**, internal code, `check_view_sql`. `view.sql`
 holds it verbatim; this is what to read out of it.
 
 | column | from | what it is |
@@ -102,7 +102,7 @@ it at seven, and no source gives the reading cost at any stated cluster size.
 
 Nothing in `ytserv` or `sge` diffs one group against another. The view is
 **replaced in place, made again only where it must be, and never a reason a roll
-or a check stops** (**shipped**, `sge_worker.md` section 7). **W25h** closes the
+or a check stops** (**shipped**, an internal note). **W25h** closes the
 loop by doing the diff in the test itself: `group_diff()` selects the reference
 body, selects each non-reference body, and runs `diff -u` between them, and the
 assertion is that the output contains `+CREATE INDEX sw_one_ix`.
@@ -122,7 +122,7 @@ Three properties of the view's own lifecycle, all **shipped** in
 The first of those is the inertness made structural: a check writes its rows
 into the table and a failure to create the view stops nothing. `ytserv` logs it
 and goes on - `[sge-ci] <db>: the view <schema>.<table>_check_groups not made`
-(**shipped**) - and `sge_worker_test.rs` asserts the grant statements are
+(**shipped**) - and internal code asserts the grant statements are
 written with `IF to_regclass('ops.hist_check_groups') IS NOT NULL THEN` for the
 same reason: "a view not made stops none of it".
 
@@ -152,7 +152,7 @@ columns and the view's columns between them have nowhere to put one.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`ytserv/src/state/sge_worker.rs`, `ytserv/src/state/sge_worker_test.rs` and
+internal code, internal code and
 `yt-cluster-lite/tests/topology/38_sge_worker.sh`. To run them:
 
 ```sh
@@ -222,13 +222,13 @@ group or none, rather than printing an empty diff.
 
 ## Source
 
-`ytserv/src/state/sge_worker.rs` - `check_view_sql` for the view's eight
+internal code - `check_view_sql` for the view's eight
 columns, its `WHERE md5 IS NOT NULL` and its `GROUP BY`; `check_table_sql` for
 the check table it reads; `sge_check_finish` for the `nullif($5, '')` that
 leaves a textless node's md5 NULL and for the grant statements' `to_regclass`
 guard; `check_outcome` and `CheckOutcome::msg()` for the reference being the
 majority md5 and, on a tie, the origin's.
-`ytserv/src/state/sge_worker_test.rs` -
+internal code -
 `a_dump_is_a_check_with_its_groups` for every property of the view's SQL,
 `a_check_compares_what_nodes_answered` for the reference and the tie, and
 `the_ci_role_adds_an_operators_row_and_reads` for the two grants.
@@ -236,7 +236,7 @@ majority md5 and, on a tie, the origin's.
 differing texts, W25g for two groups and the outlier's own text, W25h and its
 `group_diff()` helper for the `diff -u`, W26b and W26d for what the CI's role
 may read.
-`yt-cluster/sge_worker.md` section 7 for the groups being replaced in place and
+an internal note for the groups being replaced in place and
 never a reason a roll or a check stops, for the texts staying on the origin, for
 the last 20 checks, and for a difference stopping nothing. Section 12 gap 5 for
 the reviewer reading seven texts to find two, which is the gap this view closes.

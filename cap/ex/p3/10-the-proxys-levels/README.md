@@ -81,5 +81,5 @@ when it finishes.
 
 The test names and the run are the nightly's `deps` log of the run
 `20261204-050027`; what each test checks is read from `ytproxy`'s
-`src/security_test.rs` and `src/server/tests.rs` (MIT), and its default
+internal code and internal code (MIT), and its default
 features from its manifest.

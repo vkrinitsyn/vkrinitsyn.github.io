@@ -18,8 +18,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    Settles the problem the chapter exists for: on one node `source_dir` is
    enough, because the thing that runs and the thing that is recorded are the
    same files on the same disk; across a roll "a folder" names a different
-   byte string on every node, and the roll needs one. Backed by sge_worker.md
-   §3 ("Put it on the node you start from"; the origin's copy is what rolls)
+   byte string on every node, and the roll needs one. Backed by an internal note ("Put it on the node you start from"; the origin's copy is what rolls)
    against sge/README.md §Usage, where `source_dir=./sql` is the whole
    single-node contract.
 
@@ -30,7 +29,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    found wins, and a zip beside git is the zip because sge refuses the two
    together; and filters, version parsing, checksums and history read a
    directory on disk and cannot tell where it came from, so a source cannot
-   change which scripts run or how they are recorded. sge_worker.md §3 table,
+   change which scripts run or how they are recorded. an internal note table,
    sge/README.md §§Git/zip ("One source"), sge/src/dbm_zip.rs module doc and
    its test `zip_and_git_together_are_refused`.
 
@@ -62,7 +61,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    resolves `source_git_ref` to its whole commit before the roll starts, every
    node deploys that commit and holds it in its own row's `script_tag`, and a
    node fetches it by hash, then by every branch, so a commit on a non-default
-   branch is still found. sge_worker.md §3 "One revision per roll"; tested by
+   branch is still found. an internal note "One revision per roll"; tested by
    `yt-cluster-lite/tests/topology/38_sge_worker.sh` W13 (branch moves during the
    roll), W13b (the next commit's column is absent on every node) and W13c
    (one commit on every row).
@@ -89,7 +88,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    unconfirmed member gets nothing; a node silent for 30 s is dropped and the
    next asked, and no sender for 30 s fails the row and halts the roll. A row
    written on a node without the file is refused with the reason on the row,
-   and another file at that path elsewhere is not used. sge_worker.md §3 "The
+   and another file at that path elsewhere is not used. an internal note "The
    transfer"; tested by 38_sge_worker.sh W11 (refused from a node without it),
    W11e (nothing written at the operator's path), W11f-g (the origin's scripts
    beat another file on a peer) and W11i (the origin killed mid-roll, the
@@ -101,7 +100,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    there with its files sorted and no timestamps, so the same files make the
    same archive and the same tag; hidden files stay out (a checkout's `.git`)
    and a symlink is refused; the origin runs from the archive too, not from
-   the folder. sge_worker.md §3 "A folder"; tested by 38_sge_worker.sh W12
+   the folder. an internal note "A folder"; tested by 38_sge_worker.sh W12
    (refused from a node without the folder), W12b (zipped and carried to every
    node) and W12d (one archive tag on every row).
 
@@ -111,7 +110,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
    or the commit), the archive's whole md5, and the bytes transferred, with
    the origin's row saying what it sent - and "the same `checksum` on every
    node's row is the same scripts" is the one sentence an operator needs.
-   sge_worker.md §3 "On the row"; the notify message's `commit` field carries
+   an internal note "On the row"; the notify message's `commit` field carries
    the same value (§5 "Notifying"), and 38_sge_worker.sh W11d/W11k/W12d assert
    the tag, md5 and size agree on every row.
 
@@ -127,11 +126,11 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
     and runs ssh with `BatchMode=yes` so a missing or passphrased key fails
     instead of waiting. The `*_secret` convention is real but belongs to
     delivery, not to the source: `bridge_to_secret` names a store secret for
-    the bridge's HTTPS or Kafka call. sge_worker.md §2 ("Never in the row", "A
+    the bridge's HTTPS or Kafka call. an internal note ("Never in the row", "A
     login in a URL") and §5 "Notifying"; sge/src/dbm_git.rs `redact`,
     `without_userinfo`, `ssh_command`, with
     `credentials_in_a_url_reach_neither_logs_nor_the_cache_dir` and
-    `ssh_never_waits_for_a_passphrase_nobody_can_type`; yt-cluster/secrets.md
+    `ssh_never_waits_for_a_passphrase_nobody_can_type`; an internal note
     §"The rule" for why a secret's *name* is not a secret.
 
 11. **Designed, not built: a fetched source, and a signed archive**
@@ -148,8 +147,8 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
     not the scripts, and the designed content-addressed archive is explicitly
     unsigned, with node keys and AZ signatures named as material already
     present. sge/README.md §"Next: blob and S3 storage" and §Packages,
-    sge/src/dbm_zip.rs module doc, sge_worker.md §10 "Not built",
-    yt-cluster/rdbm.md §4 and §6 ("Archives are unsigned"; the file's own
+    sge/src/dbm_zip.rs module doc, an internal note "Not built",
+    an internal note ("Archives are unsigned"; the file's own
     first line is "Analysis only - nothing here is implemented").
 
 12. **Where the argument fails**
@@ -163,17 +162,17 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
     check stays on the node that made it, so the CI must name one node's host
     and not the DNS alias; `psql` and, for a git source, `git` must be on
     every node, with no named test for the missing-binary case; and none of
-    this orders a migration against in-flight DML - sge_worker.md §10 says not
+    this orders a migration against in-flight DML - an internal note says not
     to roll a schema change through a cluster under heavy write load on the
-    tables it touches. Sources: sge_worker.md §§3, 5 "A CI's plan, review and
-    roll", 10; rdbm.md §§3, 6.
+    tables it touches. Sources: an internal note "A CI's plan, review and
+    roll", 10; an internal note
 
 13. **What follows**
     Points forward without restating: chapter 11 takes the same commit through
     dry run, plan and approval, chapter 13 is the roll itself and `sg_history`
     as the operator interface, chapter 14 is the state check and the halted
     roll, and chapter 17 collects what is verified against what is not wired.
-    Backed by the plan's own Part 2 table and by sge_worker.md §§4, 5, 7, 8,
+    Backed by the plan's own Part 2 table and by an internal note,
     which are those chapters' sources.
 
 ## What no source provides
@@ -193,18 +192,18 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
 - Nothing on archive retention for the shipped path. "Only the latest is kept"
   under `<fs_dir>/sge-zip/<md5>/` means the row can name an archive whose
   bytes no longer exist anywhere in the cluster. The sources name retention as
-  a gap only for the *designed* archive store (rdbm.md §6), never for the zip
+  a gap only for the *designed* archive store (an internal note), never for the zip
   source that actually ships, so the chapter has to raise it itself.
 - No operating procedure for the credential files. `source_git_credentials`
   and `source_git_ssh_key` are "file paths, the file on every node" and that
   is the whole instruction: no owner, no mode (compare `node.key`, 0600, which
-  secrets.md states), no placement tool, no rotation, no statement of what
+  an internal note states), no placement tool, no rotation, no statement of what
   happens on a node that joins later and lacks the file. This is the chapter's
   weakest practical spot and no source fills it.
 - No named test for a missing `git` or `psql` binary on one node mid-roll.
-  sge_worker.md §1 states the requirement; 38_sge_worker.sh asserts nothing
+  an internal note states the requirement; 38_sge_worker.sh asserts nothing
   about its violation, so the failure shape is unknown.
-- md5 is never justified. Nothing in sge, sge_worker.md or rdbm.md discusses
+- md5 is never justified. Nothing in sge, an internal note or an internal note discusses
   why md5 rather than a collision-resistant hash for the archive tag and the
   transfer check, nor states that it is not a trust boundary. The book must
   say this on its own, as analysis, and tag it accordingly.
@@ -222,7 +221,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
 - "HTTP archive" - no HTTP or S3 script source exists. sge/README.md §"Next:
   blob and S3 storage" and sge/src/dbm_zip.rs specify it in detail and both
   end with the same sentence: nothing of it is built. Separately,
-  sge_worker.md §10 records that YT Cluster has no HTTP way *in* either -
+  an internal note records that YT Cluster has no HTTP way *in* either -
   starting a roll takes a database connection. The chapter can publish the
   design, tagged **design**, and must not let it read as a third shipped
   source.
@@ -230,7 +229,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
   the sources are on sge's own distribution (the apt repository key,
   `sge-latest.tar.gz.sha256`, a detached `.sig` by the repository key,
   sge/README.md §Packages), which authenticates the tool, not the scripts it
-  applies. A signed script archive is an explicit open gap: rdbm.md §6,
+  applies. A signed script archive is an explicit open gap: an internal note,
   "Archives are unsigned. yt already has node keys (`ConfigModule::Keys`) and
   az signatures, so signing a manifest digest is available, not new work" - in
   a file whose first line is "Analysis only - nothing here is implemented". If
@@ -242,9 +241,9 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
   credentials are kept out of the replicating config row by using ytserv's own
   database login, by keeping `source_git_credentials` and `source_git_ssh_key`
   as file paths whose files the operator places per node, and by refusing an
-  https URL that carries a login at the statement (sge_worker.md §2). The
+  https URL that carries a login at the statement (an internal note). The
   `*_secret` convention is genuine - `bridge_to_secret`,
-  `clickhouse_password_secret`, module B's `secret` for S3, with secrets.md
+  `clickhouse_password_secret`, module B's `secret` for S3, with an internal note
   stating that a secret's *name* is not a secret - but in this chapter's scope
   it governs the notification bridge, not the script source. Even the designed
   blob/S3 source says credentials "come from the environment the platform's
@@ -252,7 +251,7 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
   `*_secret` row. The thesis row needs rewording.
 - The thesis omits a shape that ships and is tested: `source_dir` on the
   origin, zipped there deterministically and carried as an archive
-  (sge_worker.md §3; 38_sge_worker.sh W12). This is the shape an operator with
+  (an internal note; 38_sge_worker.sh W12). This is the shape an operator with
   a checkout on one box will actually use, and it is the one the plan's "git,
   zip or HTTP archive" does not name. Proposed as section 8 regardless, since
   it is supported; flagged here so the plan row can be widened to match
@@ -260,30 +259,30 @@ Projected 27 K characters across 13 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full: yt-cluster/sge_worker.md (51.9 K; §0, §1, §2 incl. the \"Never
+Read in full: an internal note (51.9 K; §0, §1, §2 incl. the \"Never
 in the row\" bullet list, §3 and its \"From git\" subsection, §4, §5 incl.
 \"Notifying\" and \"A CI's plan, review and roll\", §10 \"Not
 built\"/\"Tested\", §11); sge/README.md (22.8 K; §§Usage, Schema files,
 Packages, Git as a script source, A zip archive as a script source, Next: blob
-and S3 storage, YT Cluster); yt-cluster/rdbm.md (§§1-6); sge/src/dbm_git.rs
+and S3 storage, YT Cluster); an internal note (§§1-6); sge/src/dbm_git.rs
 (module doc, `redact`, `without_userinfo`, `userinfo`, `cache_name`,
 `ssh_command`, `materialize`, 21 `#[test]` names); sge/src/dbm_zip.rs (module
 doc incl. §Safety and §\"Next: blob and S3 storage\", 7 `#[test]` names);
 yt-cluster-lite/tests/topology/38_sge_worker.sh (the W1-W27 assertion header and
-the W11/W12/W13 bodies, lines 460-560). Skimmed: yt-cluster/secrets.md §§The
-rule, Roots, YT Cluster; yt-cluster/s3.md §Requirements (module B's `secret`);
+the W11/W12/W13 bodies, lines 460-560). Skimmed: an internal note
+rule, Roots, YT Cluster; an internal note (module B's `secret`);
 sge/examples/ (16 directories; `tag/` is the `script_tag`-override example
 this chapter can cite).  Versions to date the status tags with: sge 2.5.1
-(sge/version.md), ytserv 1.21.7 (yt-cluster/version.md). sge_worker.md's own
+(sge/version.md), ytserv 1.21.7 (an internal note). an internal note's own
 header is dated 2026-11-04 against sge 2.3.0 / ytserv 1.20, so every \"works\"
 row in it is two minor versions behind the tree and the chapter should date
 its claims from the file, not from today.  Disclosure (R4): `sge/**` is MIT
 and `yt-cluster-lite/tests/**` is PolyForm Noncommercial and public - quote both
 freely with attribution, and the unit-test and W-check names are quotable
 verbatim as assertions, which is where most of this chapter's **tested** tags
-come from. `yt-cluster/sge_worker.md`, `rdbm.md`, `secrets.md` and `s3.md` are
+come from. an internal note, an internal note, an internal note and an internal note are
 **internal**: use them for shipped behaviour and mechanism, do not reproduce
-their decision logs, dated deliberations or owner attributions. secrets.md is
+their decision logs, dated deliberations or owner attributions. an internal note is
 additionally §Findings-restricted - this chapter touches only its §\"The
 rule\" and the store-secret row, which are mechanism, and must not reach the
 V1/V2/A8 finding rows.  Not used: vkrinitsyn.github.io/sge/ and /etcd/ site
@@ -304,7 +303,7 @@ in code voice, and every identifier left as it is - `source_zip`,
 `source_git`, `source_dir`, `script_tag`, `checksum`, `size`, `sge_history`,
 `yt_config`, `*_secret`. Closers are the book's fixed «Где довод не работает»
 and «Что дальше».  Size projection: 27,000 characters. Reasoning, not a target
-- the mechanism sources are unusually dense for Part 2 (sge_worker.md §3 alone
+- the mechanism sources are unusually dense for Part 2 (an internal note alone
 is ~3.5 K of compressed prose that expands roughly threefold when its
 conditions are stated, and 28 named unit tests plus 12 named W-checks give
 nearly every claim a **tested** tag, which costs characters), but three

@@ -552,19 +552,12 @@ Also public: `schema_guard/src/security.rs` (MIT) for the security mode's
 default, and `yt/pillars.md` pillar 23, the public sentence this chapter
 qualifies.
 
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/ytserv/skv-secrets.md` §§Threat model, The rules, Key hierarchy,
-What a node holds, Paused, retired, re-admitted, Built and Not built yet;
-`yt-cluster/ytserv/skv.md` §§The leader, Approval; `yt-cluster/secrets.md` §§The
-rule, Roots; `yt-cluster/topology.md` on the unconfigured path;
-`yt-cluster/arch1_22.md` §6 for the person-side enforcement point.
-
 External: none. No standard or named threat-modelling method is cited, because
 the sources cite none for this chapter.
 
 To verify before publication: whether single tenancy is the intended deployment
 assumption; whether the proof transcript's TLS exporter is still planned; and
-that `combined-config.md` gains rows for `skv_secrets` and `peer_tls`, which it
+that the configuration reference gains rows for `skv_secrets` and `peer_tls`, which it
 does not carry today.
 
 <!-- nav -->

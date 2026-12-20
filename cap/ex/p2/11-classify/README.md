@@ -56,7 +56,7 @@ changes that need no fact about the application, which is why it is worth
 having as a list rather than as a principle. The five that are not are the five
 named shapes, and each one is a question about code that only a person can
 answer. Both lists are **shipped** as stated rules, in the same words, in
-`yt-cluster/sge_worker.md` section 6 and in `sge/README.md`.
+an internal note `sge/README.md`.
 
 ### Part 2: no deploy order rescues two of the five
 
@@ -236,7 +236,7 @@ roll's diff file comes from.
   before publication, and nothing here supplies it.
 - **It does not reach the plan.** No verdict appears on the plan-review-apply
   path today: compatibility is left to the reviewer and a contract step reads
-  like any other statement, which is a recorded gap (`sge_worker.md` section
+  like any other statement, which is a recorded gap (an internal note section
   12, gap 7) and **not built**. `ex/p2/10-plan-page/` is the artifact a
   reviewer actually gets.
 - **`before.yaml` and the two after files were written for the book.** They are
@@ -250,7 +250,7 @@ roll's diff file comes from.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 0 for the one rule and section 6 for its
+an internal note for the one rule and section 6 for its
 long version: both categories in the words part 1 uses, the five shapes, the
 statement that `sge` cannot make the classification, expand and contract, and
 the write rule of part 3 with its refusal text. Section 9 for the agent's

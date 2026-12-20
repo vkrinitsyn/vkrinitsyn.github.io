@@ -600,8 +600,6 @@ Public, quotable with attribution:
   `yt-cluster-lite/tests/nightly/`.
 - `signon`'s public CI, the `e2e` workflow's run of 2026-12-04 17:19 UTC at
   1.2.0 with every feature: the notifier's and the templates' tests.
-- `ytproxy/README.md`, Column encryption, Audit: refusals and values that do
-  not open filed as alerts.
 - `etcd/approval.md` (the `etcds` repository, MIT), The keys: the waiting
   message's state is a key to get and watch.
 

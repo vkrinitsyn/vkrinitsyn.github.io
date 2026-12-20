@@ -511,19 +511,6 @@ sixth, the continuous gate against the on-demand check row over one drift, is
 
 Project material:
 
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 at `sge` 2.3.0 and
-  `ytserv` 1.20 - sections 7 and 8 are this chapter entire: the `msg` vocabulary,
-  the timing rules, the three check kinds and their exclusions, the groups view,
-  the refusals, the recovery procedure. Also 5 for the roll and the CI's role, 9
-  for the invariants, 10 for what is not built, and 12's gaps and decisions of
-  2026-11-06 for why the digest and the groups are shaped as they are.
-- `yt-cluster/ytserv/frames.md` - the gate as S0: the compare against the leader
-  as reference, `yt_info('W')` and `yt_schema_diff()` with
-  `suggested_ignore_col`, the verdict table, the two escapes, the 15-minute TTL,
-  and the DDL event trigger built 2026-10-16 at `ytserv` 1.1.99.
-  `yt-cluster/topology-todo.md` section 1.4 for the same gate as shipped code in
-  `ytserv/src/state/schema.rs`; `yt-cluster/df-todo.md`, *Found while verifying*,
-  for `yt_info`'s invalid JSON and the escaper that fixes it.
 - `yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
   the nightly - the halt and its exits (W4, W15 to W17), the checks and their
   refusals (W18 to W22), the row-count groups and the named outlier (W24), the

@@ -345,19 +345,6 @@ wire format, where a standard-library convenience is a genuine bug, and where
 
 ## Sources
 
-- `yt-cluster/az.md` - zones as node groups against shards as row groups; the
-  three layouts and what each would cost; the per-table routing field; the
-  commit-mode guardrail with its rules, its warnings and its zone-counting
-  detail; and the note that the zone and placement configuration modules are
-  not leader-restricted.
-- `yt-cluster/topology-todo.md` §1.1-1.2 - the shipped zone tag and the three
-  enforcement points; the tier row, the direction function and the crossing
-  test; the unwired per-node fields and the decision to delete them.
-- `yt-cluster/topology.md` - the three default-off switches, the collapse rule
-  for an unconfigured cluster, the invariants, and the tier-depth estimates.
-- `yt-cluster/topo-jobs.md` §1 and the owner's rules - zone create and delete
-  as jobs, the delete gap and its precondition, and the ruling that separate
-  leadership means a neighbour cluster.
 - `yt-cluster-lite/tests/topology/README.md` - the zone, tier and write-origin
   checks, and the fixture they run on.
 

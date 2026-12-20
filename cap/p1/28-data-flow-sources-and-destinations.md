@@ -294,17 +294,6 @@ last thing this part has to be honest about before it concludes.
   its three implementation choices; the etcd interface and the principle behind
   it; the placement surface's authoritative flag with the under-reporting
   argument; and the stabilised-data constraint.
-- `yt-cluster/clickhouse-cluster.md` - the analytical store's cluster definition
-  as a configuration row, applied without a restart, with the per-node outcome
-  and the encrypted secret beside it.
-- `yt-cluster/s3.md` - the blob offload: its built status and the implementation
-  it was tested against, the one-way scope and why large objects are excluded,
-  the five modes with their acknowledgement and durability behaviour, the orphan
-  deletion's three conditions, the credential rule, and the spill directory's
-  constraints.
-- `yt-cluster/df-todo.md` - the engine integration as analysis, its own record of
-  what is no longer true after the topology was built, and the constraint that
-  the live-peer-set hash has no stable query-time predicate.
 - `cap/p1/16-consistency-as-configuration.md` - the four commit-time fields this
   chapter was handed.
 

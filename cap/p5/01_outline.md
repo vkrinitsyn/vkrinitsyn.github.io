@@ -38,7 +38,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
    json_to_recordset, the second filtered to name = 'config'; and a union of
    yt_info('riode'), yt_info('t') and public.yt_config. The UI's data access
    is query text against a view and one function, not an administrative
-   protocol. Source: ytcluster_ui/README.md §TODO.
+   protocol. Source: an internal note
 
 4. **The face is a PostgreSQL client, and the connection is the whole
    integration**
@@ -46,7 +46,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
    and the unit ytctl --ui writes passes --db 'postgresql://...' over a unix
    socket plus --config public.ytcc_cfg, --uuid and --key: there is no agent,
    no control port and no second wire between the face and the cluster.
-   Source: ytcluster_ui/README.md, head matter and §Run as a service.
+   Source: an internal note, head matter and §Run as a service.
 
 5. **The database's own metadata is the form definition**
    nocode.md §1 states it flatly: "no form needs writing to exist in yui" - a
@@ -55,7 +55,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
    pg_proc arguments with empty fields taking defaults, and a stored form only
    overrides the generated one. TODO.txt [apps] draws the consequence the
    thesis needs: "a new editable table is rows, not a release". Sources:
-   ytcluster_ui/nocode.md §1, ytcluster_ui/TODO.txt [apps].
+   an internal note [apps].
 
 6. **Two faces over one row: a terminal and a browser that must not disagree**
    README §One config with ytctl's TUI: yui and ytctl's ratatui TUI read and
@@ -65,7 +65,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
    port until yui's first start supplies them. nocode.md §1's reuse table
    ports the TUI editors' queries, scope rule and confirms rather than their
    code, which is the test of a view: two independent drawings of one row.
-   Sources: ytcluster_ui/README.md, ytcluster_ui/nocode.md §1.
+   Sources: an internal note, an internal note
 
 7. **The UI was replaced wholesale, and the cluster did not notice**
    On 2026-11-14 the Ext JS 7.8 client - 5,801 lines of JavaScript in 13
@@ -75,7 +75,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
    file from disk, and YUI_REQUIRE_WEB=1 makes a missing UI a build failure
    for the packages. Nothing in the cluster changed with it: that is the
    payoff of keeping the control surface out of the face. Sources:
-   ytcluster_ui/README.md §The web UI, vue-plan.md §§0-1 and its 2026-11-14
+   an internal note web UI, vue-plan.md §§0-1 and its 2026-11-14
    note, TODO.txt [web].
 
 8. **The console's own state is an encrypted blob, and two tools write it**
@@ -122,7 +122,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
     line is two items long (cluster level access, runtime stat); the Ext JS
     screens the Vue app lacks are out of the product until vue-plan.md phases
     2-8 port them, and TODO.txt expects most of those phases to be replaced by
-    plan C applications instead. Sources: ytcluster_ui/web/src/views/,
+    plan C applications instead. Sources: internal code,
     nocode.md §1, README.md §§done, TODO, vue-plan.md §5.
 
 12. **Where the argument fails**
@@ -133,7 +133,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
     maximum or choices, so a generated form cannot validate and the type has
     to be added to those rows (nocode.md §1); yt_config_effective parses under
     pglast but has never run, and a node installed at 0.5 before it has
-    neither the view nor an upgrade script (yt-cluster/combined-config.md); a
+    neither the view nor an upgrade script (an internal note); a
     database connection is the whole authorization, and the README's own cons
     say one node reached is potentially everything reached, with no group
     access and no admin-versus-user separation before --sso; F7 keeps /api/v1
@@ -166,7 +166,7 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
   and line counts from vue-plan.md and the web/src/views listing, so any
   figure in this chapter has to be drawn from code rather than from the
   running UI, and must be labelled as such.
-- ytcluster_ui/README.md never states which PostgreSQL role or privileges yui
+- an internal note never states which PostgreSQL role or privileges yui
   needs, so "a database connection is the whole authorization" can be stated
   qualitatively but not bounded - the chapter cannot say what a compromised
   yui can and cannot do.
@@ -219,22 +219,22 @@ Projected 22 K characters across 14 sections; the sources carry the chapter.
 ## On the sources
 
 The plan names only two sources for this row - pillar 22 (two lines in
-vkrinitsyn.github.io/yt/pillars.md) and ytcluster_ui/README.md (7.8 K). Those
+vkrinitsyn.github.io/yt/pillars.md) and an internal note (7.8 K). Those
 two alone make a 9-10 K chapter. The skeleton above also uses three further
 files in the same named repository, which the part's own plan rows already
-name for later chapters: ytcluster_ui/vue-plan.md (52 K; §§0, 1, 3, 4, 5, 7,
-8), ytcluster_ui/nocode.md (34.5 K; §1 only here, §§2-6 belong to ch07-08) and
-ytcluster_ui/TODO.txt (6.8 K), plus a directory listing of
-ytcluster_ui/web/src/views/ and ytcluster_ui/version.md (0.4.0).  Ground truth
+name for later chapters: an internal note (52 K; §§0, 1, 3, 4, 5, 7,
+8), an internal note (34.5 K; §1 only here, §§2-6 belong to ch07-08) and
+internal code (6.8 K), plus a directory listing of
+internal code and an internal note (0.4.0).  Ground truth
 for the read surface is yt-cluster-lite/ytpgc/yt_cluster--1.21.sql, lines
 528-558: three views (yt_tables_cfg, yt_help_with_defaults,
 yt_config_effective) and, across the file, 29 distinct named functions in 34
 CREATE FUNCTION statements (the extra five are overloads).
 yt_help_with_defaults, which the ytcluster_ui README names without saying
-where it lives, exists nowhere under yt-cluster/ - the extension's SQL is in
+where it lives, exists nowhere under internal code - the extension's SQL is in
 yt-cluster-lite/ytpgc/, which is the path Part 1 ch11 already cites. A copy
 also sits in a yt-cluster-lite worktree under .claude/worktrees/; cite the
-repository file, not the worktree.  yt-cluster/combined-config.md is the
+repository file, not the worktree.  an internal note is the
 status source for yt_config_effective ("parses (pglast) but has not run"; a
 0.5 install made before it has no such view and no upgrade script) and for
 decision D12, which chose yt_info prefixes plus the view over a new SQL entry
@@ -254,7 +254,7 @@ handlers, 36 static, 1 unmounted; 102 handler attributes), line counts and
 findings F1-F12 are "facts as observed" on that date and must be tagged with it.
 vue-plan.md §8 D6 is decided (owner, 2026-11-11); D1-D5 are open.  One
 plan/source naming mismatch, noted for ch02 rather than fixed here: the plan's
-ch02 row cites "ytcluster_ui/README.md §ytctl TUI", and the section is actually
+ch02 row cites "an internal note TUI", and the section is actually
 headed "One config with ytctl's TUI". No source named for this chapter is
 missing.
 

@@ -28,7 +28,7 @@ it is the only thing in the program:
 > a row carries every column of the node it was written on, and **a member
 > never drops a column it does not have**
 
-**Shipped**, decided 2026-10-12 and strict - `yt-cluster/sge_worker.md` section 6
+**Shipped**, decided 2026-10-12 and strict - an internal note
 and the *Today* section of `sge/rollout.md`. The consequence the chapter argues
 from is that "backward compatible" is a statement about *reading* and
 replication is stricter than reading: a nullable column the application never
@@ -114,12 +114,12 @@ column, and the leader - migrated last - never fails a write at all.
 That last line is the operationally useful one. The roll order puts the leader
 last, so the node most applications write through is the node whose writes keep
 committing for the whole window. **Shipped** - the order is the origin, then the
-followers, the leader last, `sge_worker.md` section 5.
+followers, the leader last, an internal note
 
 ### What a real cluster says when the write fails
 
 The refusal is the ordinary party refusal, not a schema error. **Shipped**, the
-format strings are in `ytserv/locales/en.yml`:
+format strings are in internal code:
 
 | line 1226 | `no response from any nodes on PREPARE` |
 | line 1227 | `YT-E1831 party short: %{received} of %{sent} member(s) committed, %{need} needed - a member left the party at its statement (stopped?) - retry` |
@@ -132,7 +132,7 @@ this directory**, because nothing here was run against a server.
 ### The operator's obligation, and the design that would remove it
 
 For the length of a roll, either pause writes to the changing table or let the
-application retry. **Shipped** instruction, `sge_worker.md` section 6; there is
+application retry. **Shipped** instruction, an internal note; there is
 no cluster-side quiesce of a single table. A forced roll with writes to the
 changed tables paused is **design**, decided 2026-12-01 in `sge/rollout.md`
 answer 8, alongside the relaxation of the strictness rule itself - answer 7,
@@ -192,7 +192,7 @@ party can, and it has not been run.
 this chapter says no source publishes, and a model with ticks instead of seconds
 cannot supply it. The lower bound the chapter derives - a roll is serial, so the
 window is at least the sum of the per-node runs, plus 30 s for each node that is
-away - is **derived** from the mechanism in `sge_worker.md` section 5 and is not
+away - is **derived** from the mechanism in an internal note not
 measured here.
 
 **It uses INSERT only.** `32_schema_change.sh` also asserts UPDATE and DELETE
@@ -201,18 +201,18 @@ columns and the dropped-column defect it found behaved differently for each
 (`yt_cluster.c`, deb 1.18.84). That belongs to `ex/p2/12-expand-contract/`.
 
 **It says nothing about ordering.** Which side of a subterm a migration lands on
-is the harder problem and is **not built** - `sge_worker.md` section 10 and
-`yt-cluster/rdbm.md` section 3, a file headed "Analysis only - nothing here is
+is the harder problem and is **not built** - an internal note and
+an internal note file headed "Analysis only - nothing here is
 implemented". A model of column shape cannot speak to it.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 0, section 5 and section 6 - the one rule, the
+an internal note 5 and section 6 - the one rule, the
 roll order, the strictness decision of 2026-10-12, the two things that hold, and
 the operator's obligation. `yt-cluster-lite/tests/topology/32_schema_change.sh` - its
 header states the mixed-window write rule in full, and its S2 is the assertion
 this program's I1 and I2 model; `topology/run_a.sh` lines 145 to 147 for the hold
-of 2026-10-12. `ytserv/locales/en.yml` lines 1226 to 1228 for the refusal's
+of 2026-10-12. internal code lines 1226 to 1228 for the refusal's
 format strings. `sge/rollout.md`, *Today* and answers 7 and 8, for the design
 that would relax the rule and the forced roll with writes paused, both dated
 2026-12-01 and unbuilt. `yt-cluster-lite/tests/it_init.sql` for what a fresh node

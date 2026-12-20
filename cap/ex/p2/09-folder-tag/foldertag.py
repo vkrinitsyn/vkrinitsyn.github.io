@@ -13,7 +13,7 @@ visible rather than asserted.
 
   python3 foldertag.py
 
-This is a model of `zip_folder` in yt-cluster/ytserv/src/state/sge_worker.rs,
+This is a model of `zip_folder` in internal code,
 transcribed by hand from that function: the sorted walk, the hidden files left
 out, the symlink refused, deflate, and one fixed timestamp on every entry. The
 archives it writes are not claimed to be byte-for-byte the archives sge builds
@@ -37,7 +37,7 @@ import tempfile
 import time
 import zipfile
 
-# yt-cluster/ytserv/src/state/sge_worker.rs, zip_folder: one fixed time on every
+# internal code, zip_folder: one fixed time on every
 # entry, which is zip::DateTime::default() - the zero of the DOS date field
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 FILE_MODE = 0o100644

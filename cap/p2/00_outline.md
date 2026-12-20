@@ -191,7 +191,7 @@ step 3, not by the articles, and ~15-20 K of the gain is contingent on sge
   whether two rolls in two databases may run at once, is still unanswered:
   2.13's recorded gap, 00_rollout.md's open ruling 6, with the per-target row
   lock in sge/src/dbm_log.rs load_all as the only primitive.
-- Observability of a roll. 91_otel.sh exports no sge metric, alerts.md puts
+- Observability of a roll. 91_otel.sh exports no sge metric, an internal note puts
   sge outside the sink, and the external read-out article 05 proposes is
   unavailable by construction - logdb* is on the worker's refuse list under
   'Not part of a roll' and refused at the statement. 2.17 records the absence;

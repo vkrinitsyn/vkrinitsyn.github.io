@@ -73,16 +73,16 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    rows what it is for, durability, ordering, how it is lost, how it is
    duplicated, backpressure, who pays for the backlog, and what absence means.
    Every cell from `etcd/queue.md`, `etcd/agent.md` §§Supported API, Queues,
-   Known gaps, and `yt-cluster/alerts.md` §§Principles, Channel limits - no
+   Known gaps, and an internal note limits - no
    cell derived.
 
 6. **A notice where a message was needed: the missed edge**
    The cost in one direction, from three places `etcd/agent.md` §In YT Cluster
    states outright: the `feed.<event>` prefix route - "the leader watches it
    and applies the puts in their order; a delete is not applied, and puts
-   during a change of leader may be missed"; the schema map (`labac_sync.rs`)
+   during a change of leader may be missed"; the schema map (internal code)
    - "a key is put only when its value changed", so a watcher sees differences
-   and never history; and the peer brought back by `state/etcd_peers.rs` -
+   and never history; and the peer brought back by internal code -
    "What the peer missed stays missed." Settled: the watch path has three
    documented places where an event is simply gone, and none of them produces
    an error for the reader.
@@ -110,7 +110,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    beside it.
 
 9. **Alerts: the row is the floor, `notified` is the join**
-   `yt-cluster/alerts.md`, status in the sentence - its own first line is
+   an internal note, status in the sentence - its own first line is
    "Design of 2026-11-05 ... Nothing here is built." §What exists:
    `StateMachine::alert()` is the one sink, logs first and persists second,
    holds a repeat back for 5 minutes (`REPEAT_AFTER`), never fails the caller;
@@ -127,7 +127,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    row.
 
 10. **The message is a summary of the row, and that is the design**
-    `yt-cluster/alerts.md` §Principles 5-6, §Rules, §Channel limits: no
+    an internal note 5-6, §Rules, §Channel limits: no
     customer data by default - a message carries class, source, subject, node
     and count unless a channel has `detail` on, while `pk` and `detail` stay
     in the row; 200 alerts in a minute are a digest, not 200 messages; group
@@ -142,8 +142,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     to a stored message is data loss.
 
 11. **Why neither `NOTIFY` nor the queue is the alert transport**
-    `yt-cluster/alerts.md` §Libraries, "Not used, and why": "`NOTIFY`, or the
-    etcd queue as the base: `alert.rs` already says why. One is ephemeral, the
+    an internal note, "Not used, and why": "`NOTIFY`, or the
+    etcd queue as the base: internal code already says why. One is ephemeral, the
     other optional. Either can be added on top." §Where it goes shows what
     optional means in the build - `yt_alert`, dispatch, webhook, Slack, Teams,
     Telegram are in the regular `ytserv`; publishing to an etcd queue is a
@@ -156,11 +156,11 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     that a build feature can switch off cannot be anyone's floor.
 
 12. **Who watches the watcher: the only contract that survives the cluster**
-    `yt-cluster/alerts.md` §Who sends and §Who watches the watcher, with the
+    an internal note sends and §Who watches the watcher, with the
     owner's Decisions 1 and 5: the leader sends and a node that finds no
     leader sends for itself, marked so, because "the leader only" is silent
     when there is no leader, "the moment alerts matter most" (option C, a
-    forward over a new `rg.proto` call, built in steps from A); a node down is
+    forward over a new internal code call, built in steps from A); a node down is
     filed by the leader from the ping loop under a new `Node` source; the
     leader down by the next leader once elected; and the whole cluster down or
     its network cut by an outside monitor, which takes the nodes from the
@@ -181,21 +181,21 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     mean anything (the S3 ticket)? Must it outlive a restart (`etcd/queue.md`,
     memory only; `etcd/agent.md` §Known gaps)? Is exactly one consumer the
     right number (`queue.md`, one consumer per message, no balancing between
-    them)? May it be coalesced (`alerts.md` §Principle 6, the digest)? Who
+    them)? May it be coalesced (an internal note 6, the digest)? Who
     pays for the backlog (`agent.md` §Known gaps, nothing bounds the waiting
     messages; `queue.md`, the 5 s consumer and 2 s watcher drops)? With the
     answers mapped back to the three surfaces of section 5.
 
 14. **Where the argument fails**
     Concedes four real things. The chapter's best worked example is a design
-    document - every delivery claim in `yt-cluster/alerts.md` is Design as of
+    document - every delivery claim in an internal note is Design as of
     2026-11-05, and only the row floor is tested (`topology/85_alert.sh`).
     Neither contract has a measured number here, so "the cost of confusing
     them" is published as mechanism and not priced the way ch 1.16 priced its
     levels with three test runs; the latency argument is ch 4.08's. "The row
     is the floor" is weaker than it sounds: `yt_alert` is node-local and not
     replicated, a peer's alerts are invisible to other nodes, and a node being
-    down files no alert at all today (`alerts.md` §What exists). And the
+    down files no alert at all today (an internal note exists). And the
     durable-log answer is still not in this part - it is the bridge of ch 4.10
     to the log you already run, not a replacement for it (`etcd/agent.md`,
     `bridge.md`).
@@ -225,7 +225,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   nearest thing is 85_alert.sh's own header note that the sink was built and
   unit-tested while no live scenario exercised it.
 - PostgreSQL LISTEN/NOTIFY's own limits (payload ceiling, the queue's size,
-  loss on a disconnected listener) are nowhere in the source set: alerts.md
+  loss on a disconnected listener) are nowhere in the source set: an internal note
   calls it "ephemeral" in four words and stops. One paragraph of the
   PostgreSQL manual is needed, and it is outside the named sources.
 - No check exercises the notification contract's failure modes: nothing in
@@ -233,7 +233,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   prefix-watch put lost during a change of leader, or a delete event the feed
   route does not apply. 93_etcd.sh covers the happy stream and peer catch-up.
   Those claims are therefore Shipped (read from src 0.21.4) and not Tested.
-- alerts.md gives no message text and no payload per channel - the settings
+- an internal note gives no message text and no payload per channel - the settings
   table is "Example layout only" and the stub-receiver test
   (topology/85_alert.sh, extended) is planned - so the chapter cannot show
   what an alert message actually looks like on any wire.
@@ -253,7 +253,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
   mechanism and the documented gap; it cannot do what ch 1.16 did with three
   test runs, and the plan's thesis should be read as cost-in-mechanism.
 - A shipped notification delivery path. The chapter's headline worked example
-  is Design: alerts.md's first line says nothing in it is built, so no
+  is Design: an internal note's first line says nothing in it is built, so no
   sentence may present a channel, a digest, a route, a silence or the leader
   fallback as behaviour.
 - Exactly-once, or de-duplication, on either path. Neither source offers it;
@@ -265,7 +265,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
 - A durable queue. Nothing in the sources persists messages; the only durable
   option named anywhere is the embedder's system-record store for leases and
   lock holders (agent.md), which explicitly does not cover queue messages.
-- Cross-cluster or hierarchical notification. alerts.md Decision 7 is "Each on
+- Cross-cluster or hierarchical notification. an internal note Decision 7 is "Each on
   its own: nothing crosses the link", and per-database routes are deferred by
   Decision 6, so a reader wanting either gets a stated deferral and nothing
   more.
@@ -276,7 +276,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full: etcd/queue.md (9,994 B) and yt-cluster/alerts.md (11,960 B) -
+Read in full: etcd/queue.md (9,994 B) and an internal note (11,960 B) -
 the two sources PLAN.md §4 Part 4 row 09 names; both exist at the paths the
 plan's \"Where the source material is\" table gives. Read as supporting
 evidence from the same subsystem, because queue.md itself defers to it for the
@@ -294,8 +294,8 @@ third-party etcd-client, via etcd/examples/yxetcd.rs), 92b_rppd_breaker.sh (B2
 a transition notice reaches notify_q; B4 no event dropped while the breaker
 was open; B5 a poison message lands in dlq and only then is acknowledged),
 85_alert.sh (a split-vote row is blocked and filed to yt_alert). The etcd-skv/
-duplicate of queue.md was not used, per the plan. yt-cluster/health.md was
-checked only to confirm alerts.md answers its open item 3, \"Alert
+duplicate of queue.md was not used, per the plan. an internal note was
+checked only to confirm an internal note answers its open item 3, \"Alert
 transport\". Orientation: cap/p4/00-part.md,
 cap/p4/01-the-glue-moved-into-the-database.md (15.8 K, written - its
 four-contract table is what section 5 narrows),

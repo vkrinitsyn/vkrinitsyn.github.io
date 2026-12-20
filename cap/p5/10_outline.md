@@ -29,7 +29,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    `Authentication`, HttpOnly, `Secure`, `SameSite=Strict`, seven-day max age,
    and re-issued by the refresh route which re-reads the group now and never
    trusts the token's. No script reads it and no `Authorization` header
-   carries it. Source: `ytcluster_ui/src/ytc/auth.rs` (`Claims`, `new_token`,
+   carries it. Source: internal code (`Claims`, `new_token`,
    `refresh_token`, cookie build), `src/ytc/config.rs` (`ALGORITHM`,
    `purpose_key`, `SESSION_COOKIE`).
 
@@ -42,7 +42,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    subject's version moves. `psql` can hold a token and cannot sign; that is
    the whole reason this chapter has two answers rather than one. Source:
    `signon/README.md` §LABAC (the token, `issue`/`current`),
-   `ytproxy/README.md` §Subjects, `yt-cluster/arch1_22.md` §6.
+   an internal note, an internal note
 
 4. **Proof of possession, as RFC 9449 defines it**
    Settles the standard against which the implementation is then read: a proof
@@ -62,7 +62,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    request carries `DPoP: <proof>` with `htm`, `htu`, `iat`, `jti`; the server
    checks the signature against the JWK it stored for that login and not the
    one in the proof's header, which is the detail that makes the check mean
-   anything. Source: `ytcluster_ui/web/src/dpop.ts`, `web/src/api.ts` (`send`,
+   anything. Source: internal code, `web/src/api.ts` (`send`,
    `login`), `src/ytc/auth.rs` (`DPoPClaims`, `verify_dpop_key`,
    `authenticate`).
 
@@ -72,7 +72,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    is kept separately (`SentTarget`, `sent_target`) and the proof is compared
    against path and query as sent, while `htu_target` strips the origin and
    the fragment from the proof's own claim. Both halves are covered by yui's
-   own unit tests. Source: `ytcluster_ui/src/ytc/http.rs` (`SentTarget`, the
+   own unit tests. Source: internal code (`SentTarget`, the
    trailing-slash test), `src/ytc/auth.rs` (`htu_target`,
    `a_dpop_target_is_the_full_path_with_its_query`).
 
@@ -82,10 +82,10 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    its time window; the shipped code now keeps each `jti` with its `iat`,
    accepts an `iat` within 30 s either way, drops entries after 60 s and
    refuses a second use with 401. The test asserts all three refusals - a
-   replay, another query, an old `iat`. Source: `ytcluster_ui/src/ytc/auth.rs`
+   replay, another query, an old `iat`. Source: internal code
    (`DPOP_SEEN`, `verify_dpop_key`,
    `a_dpop_proof_is_bound_to_its_query_and_used_once`),
-   `ytcluster_ui/vue-plan.md` §4.1 for the earlier state.
+   an internal note for the earlier state.
 
 8. **Which threat each mechanism answers**
    The table the chapter exists to produce: a token in a log or a browser
@@ -104,8 +104,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    yui serves TLS itself with rustls on the certificate in its instance
    config, and a console put behind plain HTTP has no key pair, therefore no
    proof, and silently keeps only the cookie. Source:
-   `ytcluster_ui/web/src/dpop.ts` (`generateKeypair`),
-   `ytcluster_ui/src/http.rs` (`tls_config`), `ytcluster_ui/README.md` §The
+   internal code (`generateKeypair`),
+   internal code (`tls_config`), an internal note
    web UI.
 
 10. **The key is registered per login, in memory**
@@ -116,8 +116,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     is registered the check does not run at all, which is what keeps an older
     client working. Whether the binding should be per session and whether it
     should survive a restart is recorded as undecided. Source:
-    `ytcluster_ui/src/ytc/auth.rs` (`DPOP_KEYS`, `verify_dpop` early return,
-    `logout`), `ytcluster_ui/vue-plan.md` §§4.1, 7, 8 (behaviour and the open
+    internal code (`DPOP_KEYS`, `verify_dpop` early return,
+    `logout`), an internal note (behaviour and the open
     decision, described not quoted - R4).
 
 11. **A verifier that cannot mint**
@@ -130,8 +130,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     being able to issue - and the algorithm is the key's, never the token's,
     which is the rule that closes the substitution class RFC 8725 is about.
     Source: `signon/README.md` §Keys and what the tables keep (1.2.0),
-    `ytproxy/README.md` §security `token_key_file`,
-    `ytcluster_ui/src/ytc/config.rs` (`ALGORITHM`), standards (RFC 8725).
+    an internal note `token_key_file`,
+    internal code (`ALGORITHM`), standards (RFC 8725).
 
 12. **What an operator console actually needs**
     The chapter's verdict, derived and labelled as derived: the browser
@@ -142,9 +142,9 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     program takes a service account - client credentials, an API key or a
     PostgreSQL password; and `psql` gets a bearer token whose only mitigations
     are TLS, a short TTL and version invalidation. Source:
-    `ytcluster_ui/vue-plan.md` §4.3 (the two tools compared),
-    `yt-cluster/ytctl/workflow.md` §W8, `signon/README.md` §Service accounts,
-    `ytproxy/README.md` §Subjects.
+    an internal note (the two tools compared),
+    an internal note, `signon/README.md` §Service accounts,
+    an internal note
 
 13. **Where the argument fails**
     The real concessions: nothing here is covered by the public test estate -
@@ -158,7 +158,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     cannot do is protect the operator from the service they signed in to,
     because the enforcement point can always act as the person. Source: the
     code cited above, the absence of UI checks in `yt-cluster-lite/tests/`,
-    `yt-cluster/secrets.md` (the merged review's note that DPoP does not guard
+    an internal note (the merged review's note that DPoP does not guard
     the person from the enforcement point).
 
 14. **What follows**
@@ -168,7 +168,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     and not built; LABAC in the interface, where the token's claims decide
     what a user may see and the UI is explicitly not the thing that decides;
     and audit, which records the acts these tokens authorise. Source:
-    `ytcluster_ui/TODO.txt` §flows (design), PLAN §4 Part 5 rows 11-13.
+    internal code (design), PLAN §4 Part 5 rows 11-13.
 
 ## What no source provides
 
@@ -207,9 +207,9 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   bearer-versus-proof material. Its only token content is the labac JWT (the
   subject's id and version, the etcd key that invalidates a stale one) and the
   SQL-rewrite path. The plan's source row for this chapter should be corrected
-  to `ytcluster_ui/src/ytc/auth.rs`, `web/src/dpop.ts`, `web/src/api.ts`,
-  `src/ytc/http.rs`, `ytcluster_ui/vue-plan.md`, `signon/README.md` and
-  `ytproxy/README.md`, with `arch1_22.md` demoted to the labac-claims
+  to internal code, `web/src/dpop.ts`, `web/src/api.ts`,
+  `src/ytc/http.rs`, an internal note, `signon/README.md` and
+  an internal note, with `arch1_22.md` demoted to the labac-claims
   reference.
 - "Which one an operator console needs" is asserted by no document. No source
   states a verdict; it is derived from the two consoles' actual surfaces (yui
@@ -232,7 +232,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   the removed Ext JS UI. Status is "in the shipped code, unit-tested", not
   "announced in a release".
 - Password hashing is stated two ways by two sources and only one is current:
-  `ytctl/workflow.md` §W8 says SHA3-512 with a salt, while the code hashes
+  an internal note says SHA3-512 with a salt, while the code hashes
   with Argon2id and re-hashes a legacy SHA3 hash at the next successful login.
   If the chapter touches passwords at all it must cite the code and flag the
   doc as stale; better, leave passwords to ch. 09 and keep this chapter on
@@ -246,20 +246,20 @@ editorial rules; `cap/p5/00-part.md`; `cap/p5/10-jwt-against-dpop.md` and
 and `ru/p1/16` for the canonical Russian section names «Где довод не работает»
 and «Что дальше»); `cap/p4/01-the-glue-moved-into-the-database.md` in full, as
 the model for publishing a subsystem's own contract. Primary technical ground
-truth: `ytcluster_ui/src/ytc/auth.rs` (1,562 lines - `Claims`,
+truth: internal code (1,562 lines - `Claims`,
 `TOKEN_LIFE_SECS`, the private `Authentication` cookie, `authenticate`,
 `DPoPClaims`, `htu_target`, `DPOP_SEEN`, `verify_dpop`/`verify_dpop_key`,
 `login`, `logout`, `refresh_token`, and the three DPoP tests),
 `src/ytc/config.rs` (`ALGORITHM = HS256`, `purpose_key`), `src/ytc/http.rs`
 (`SentTarget`, `sent_target`, the trailing-slash test, `tls_config`),
 `web/src/dpop.ts` (64 lines, the whole client), `web/src/api.ts` (`send`,
-`login`), `ytcluster_ui/README.md`, `ytcluster_ui/TODO.txt` §flows,
-`ytcluster_ui/vue-plan.md` §§4.1-4.4, 6.1, 7, 8,
-`ytcluster_ui/release-notes/0.4.0.md`; `signon/README.md` §§Architecture,
+`login`), an internal note, internal code,
+an internal note-4.4, 6.1, 7, 8,
+an internal note; `signon/README.md` §§Architecture,
 Without a browser, LABAC, Service accounts, Keys and what the tables keep,
-Tests; `ytproxy/README.md` §security and §Subjects; `yt-cluster/arch1_22.md`
-(labac JWT, security modes) and `yt-cluster/ytctl/workflow.md` §W8;
-`yt-cluster/secrets.md` (the two DPoP mentions only);
+Tests; an internal note; an internal note
+(labac JWT, security modes) and an internal note;
+an internal note (the two DPoP mentions only);
 `vkrinitsyn.github.io/yt/pillars.md` (23, 24, 25). Checked for absence: `grep
 -i dpop` over `signon` markdown and `src` - none; over `yt-cluster-lite/tests`
 markdown - none, so the public test estate covers nothing in this chapter. Two
@@ -268,7 +268,7 @@ R4 judgements the author should settle before this chapter is written. First,
 one use of that file is the merged review's note that DPoP does not guard a
 person from ytproxy, which is a design position rather than a weakness, and
 the fixed G30 entry is deliberately left out. Second,
-`ytcluster_ui/vue-plan.md` is an internal design document, so its finding
+an internal note is an internal design document, so its finding
 table and open-decision list are described as shipped behaviour and an
 undecided design point, never quoted, with no owner names or deliberation
 dates - but the behaviour itself (the registered key is per login, in memory,

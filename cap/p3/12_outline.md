@@ -188,7 +188,7 @@ chapter needs.
     (`sge/release-notes/2.5.1.md`) and no mapping rule covers it cross-vendor
     (`schema_guard/yaml.md` §Its source); and rolling a declaration node by
     node is planned in YT Cluster, not built (`sge/README.md` §YT Cluster),
-    while `sge_worker.md` says nothing about the security pass at all.
+    while an internal note says nothing about the security pass at all.
 
 15. **What follows**
     Hands chapter 13 the encrypted column and the `labac_groups` row that keys
@@ -225,7 +225,7 @@ chapter needs.
   deploy after the table pass and before the foreign keys, and warns at length
   that a rolling migration runs a mixed schema; nothing anywhere says what a
   mixed schema means for a table that gains or loses a policy mid-roll, which
-  is the obvious operational question. `sge_worker.md` - Part 2's main source
+  is the obvious operational question. an internal note - Part 2's main source
   - does not mention `security`, `labac` or `lsr`.
 - No published dump round-trip. That a declaration is read back from the
   registry and written out again is stated in `schema_guard/agent.md` and
@@ -280,8 +280,8 @@ schema_guard/yaml.md, schema_guard/version.md; sge/README.md (full, esp.
 2.5.1.md, sge/agent.md, sge/src/lib.rs (a_schema_files_security_is_deployed),
 sge/version.md; signon/schema_labac.yaml (full), signon/README.md §§LABAC,
 Groups that encrypt columns; yt-cluster-lite/tests/labac/README.md (full),
-schema.yaml (full), 30_setup.sh; yt-cluster/arch1_22.md §6 and the Levels/Mode
-records; yt-cluster/secrets.md (targeted); vkrinitsyn.github.io/yt/pillars.md
+schema.yaml (full), 30_setup.sh; an internal note Levels/Mode
+records; an internal note (targeted); vkrinitsyn.github.io/yt/pillars.md
 (18, 19, 20); house style from cap/p1/16-consistency-as-configuration.md
 (headings) and cap/p4/01-the-glue-moved-into-the-database.md (read in full).
 PLAN CORRECTION NEEDED (R4). The plan's disclosure table does not list
@@ -305,12 +305,12 @@ FerrisKey 0.10.0, built on signon 1.1 and schema_guard_tokio 2.5 from
 crates.io. Built but not in a release (schema_guard_tokio 2.6.0, "Not
 published yet"): declared encrypted columns, `labelAdmin`, and the keyless
 `labac:sql:6` SQL part. Design, not built: node-by-node rolling of the
-declaration, and (per arch1_22.md) the approval scale for flows with etcd,
-rppd and signon.  R4 BOUNDARIES OBSERVED. `yt-cluster/arch1_22.md` is
+declaration, and (per an internal note) the approval scale for flows with etcd,
+rppd and signon.  R4 BOUNDARIES OBSERVED. an internal note is
 internal: its §6 and the Levels and Mode records are dated decision logs with
 owner attributions, used here for understanding only - every behavioural claim
 above is also carried by `schema_guard/README.md`, a release note, or a named
-test, which is what the chapter will cite. `yt-cluster/secrets.md` §Findings
+test, which is what the chapter will cite. an internal note
 is mechanisms-only: it records V1 (the labac key formerly copied in plain into
 `labac.key` of every database) as fixed 2026-11-26, and this chapter takes
 from it only the forward-looking mechanism - that labac's SQL part at
@@ -319,7 +319,7 @@ extension's session lock instead. The weakness is not published. `signon` is
 internal: the chapter describes its shipped behaviour and quotes
 `schema_labac.yaml`'s column descriptions as structure, not as a decision log.
 No key, certificate or credential was read.  ONE SOURCE NOT FOUND where the
-plan implies it. `sge_worker.md` - Part 2's main source and the natural place
+plan implies it. an internal note - Part 2's main source and the natural place
 for the rolling story - contains no match for `security`, `labac`, `lsr` or
 `rls`. That is the single real hole behind this chapter's "carried by Schema
 Guard" thesis and is listed in both gaps and unsupported.  ADEQUACY NOTE. The

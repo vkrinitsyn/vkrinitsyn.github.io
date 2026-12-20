@@ -5,7 +5,7 @@
 -- statement 1 has to be asked of every node separately, while statement 2 is
 -- the one row that answers for the roll.
 --
--- All of it shipped, yt-cluster/sge_worker.md sections 5 and 7.
+-- All of it shipped, an internal note
 
 -- 1. this node's own part. `target` is the node's own uuid; a node reads only
 --    rows naming itself, which is what makes a physical copy safe - the rows

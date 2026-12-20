@@ -556,10 +556,6 @@ Public, quotable with attribution (the `rppd` repository, version 0.2.23, commit
   (the due time, the walk, the arrival writes, the new master's view);
   `rd_queue.rs`; `rd_config.rs` `execute` (the gate order, no time limit on a
   call) and `reload_stale`; `rd_monitor.rs` `pick_node`; `metrics.rs`.
-- `rppd`'s CI, run 46928313824 of 2026-12-02
-  (`gh run view 46928313824 -R vkrinitsyn/rppd --log`): the unit tests of
-  `breaker`, `shaper`, `cadence` and `rd_queue`, nine jobs, no failure.
-  `rppd/e2e/run.sh`, which exercises none of the three.
 - crates.io lists `rppd` 0.2.23.
 
 Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommercial):

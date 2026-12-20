@@ -8,7 +8,7 @@ assertion groups in the nightly's second topology group (`topology/run_a.sh`,
 that cannot write its row, W17 for one never told the roll finished, and W27g to
 W27k for a row of another commit written while a roll halted. `V2_0__block.sql`
 is that test's own script verbatim. The unit half is
-`ytserv/src/state/sge_worker_test.rs`, run by `cargo test --workspace` in the
+internal code, run by `cargo test --workspace` in the
 nightly's `unit` suite. `halt.sh`, `retry.sql` and `abandon.sql` are the same
 sequence driven by `psql` instead of the repository's fixture helpers, and they
 **were not run**: the authoring machine has no PostgreSQL, no container runtime
@@ -58,8 +58,8 @@ about that by staging the one that is tested.
 
 ### The six words, and the one with no target
 
-**Shipped**, `sge_worker.md` section 7, and the constants are in
-`ytserv/src/state/sge_worker.rs`:
+**Shipped**, an internal note the constants are in
+internal code:
 
 | `msg` | constant | what it says |
 |---|---|---|
@@ -295,7 +295,7 @@ a rehearsal having been run**.
 
 The quoted half needs nothing: it is read out of
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` and
-`ytserv/src/state/sge_worker_test.rs`. To run them:
+internal code. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker
@@ -353,7 +353,7 @@ rows of the version, which is what makes it an abandon rather than a local edit.
 
 - **Nothing here was run**, so no row, reason, timing or transcript in this
   README came from a cluster. Every statement quoted is quoted from the test,
-  from the source, or from `sge_worker.md`.
+  from the source, or from an internal note.
 - **Two of the three causes the chapter names.** A lock and a constraint
   violation appear in no test, no error code and no sample row in any source
   here, and `halt.sh` stages neither. Whether they have been seen on a cluster
@@ -375,17 +375,17 @@ rows of the version, which is what makes it an abandon rather than a local edit.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 8, *Recovering a halted roll*, for the two
+an internal note, *Recovering a halted roll*, for the two
 exits, the 15 s pickup, the operator's row going back to `yt:roll` for a node
 that could not write one, deletion not being an abandon and its one use, the
 stale `halted` row needing every node to answer, and the rule against marking a
 row done that did not apply. Section 7 for the six `msg` values, the no-deadline
 rule and the 60 s a node says it cannot start. Section 9 for the three
 invariants.
-`ytserv/src/state/sge_worker.rs` - `MSG_ROLL` through `MSG_ABANDONED` for the
+internal code - `MSG_ROLL` through `MSG_ABANDONED` for the
 six words and for `MSG_HALTED`'s own comment on why the cluster worker writes
 it; `LEAD_CHECK` = 15 s and `UNRUN_SHOWN` = 60 s for the two timings.
-`ytserv/src/state/sge_worker_test.rs` - `one_node_at_a_time_a_failure_halts`,
+internal code - `one_node_at_a_time_a_failure_halts`,
 `what_a_leader_takes_over`, `a_finished_roll_a_node_was_not_told_of`,
 `a_newer_row_of_a_halted_or_done_version_is_held`,
 `a_node_heard_of_a_halt_by_its_rows`, `a_version_rolls_at_what_it_is_deployed_at`

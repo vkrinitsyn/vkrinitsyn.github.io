@@ -7,7 +7,7 @@ second topology group (`topology/run_a.sh`, `PART_2`): W19 and W20 for the
 snapshot, W24 and W24d for the plan, W25 to W25k for the dump. `V97_0__cnt.sql`
 and `V97_1__cn.sql` are that test's own two scripts, and every `create`,
 `alter` and `drop` in `stage.sql` and `depths.sh` is a statement the test makes.
-The unit half is `ytserv/src/state/sge_worker_test.rs`, run by `cargo test
+The unit half is internal code, run by `cargo test
 --workspace` in the nightly's `unit` suite. `depths.sh` is the same five
 scenarios driven by `psql` instead of the repository's fixture helpers and it
 **was not run**: the authoring machine has no PostgreSQL, no container runtime
@@ -52,7 +52,7 @@ the README says so again below.
 
 **A plan** is `sge plan` on each node's own connection, with the scripts a roll
 would use - the same archive or commit, or the commit the row names
-(**shipped**, `sge_worker.md` section 7). The nodes compare the statements and,
+(**shipped**, an internal note). The nodes compare the statements and,
 from the digest, what each script does to the schema of that node's database and
 what could not be read.
 
@@ -193,7 +193,7 @@ and the failure is the answer.
 
 The quoted half needs nothing: it is read out of
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` and
-`ytserv/src/state/sge_worker_test.rs`. To run them:
+internal code. To run them:
 
 ```sh
 cargo test -p ytserv state::sge_worker
@@ -266,7 +266,7 @@ difference on every node is not a difference. `unstage.sql` is all
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 7, *Comparing every node: a plan, a snapshot
+an internal note, *Comparing every node: a plan, a snapshot
 and a dump*, for all three kinds, their exclusions, the dump's prerequisites and
 the ten seconds of lock patience. Section 12 gaps 3 and 4 for the snapshot seeing
 little and for the row counts being a false alarm. `sge/README.md`, *Schema
@@ -274,7 +274,7 @@ snapshot restriction notice*, for what a snapshot holds, and `sge/version.md`
 line 1 for 2.6.0, published 2026-12-02, that adds a column's index.
 `sge/src/dbm_digest.rs` line 611 for the plan's questions, each in a read-only
 transaction with `lock_timeout = '10s'` and `statement_timeout = '60s'`.
-`ytserv/src/state/sge_worker_test.rs` -
+internal code -
 `a_plan_is_compared_without_the_rows_it_counts`,
 `a_plan_compares_without_what_is_a_nodes_own`,
 `a_dump_is_compared_without_what_each_run_makes_its_own`,

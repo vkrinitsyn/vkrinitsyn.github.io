@@ -6,7 +6,7 @@ twenty-seven assertion groups on the roll and runs unattended in the nightly's
 second topology group (`topology/run_a.sh`, `PART_2`, line 50); W1, W2c, W3 and
 W7 are the four this directory is built from, and `V1_0__a.sql` and
 `V6_0__f.sql` are that test's own scripts verbatim. `trigger.sql` is the
-product's own SQL from `ytserv/src/state/sge_worker.rs`. `one_row.sh` is the
+product's own SQL from internal code. `one_row.sh` is the
 same sequence driven by `psql` instead of the repository's fixture helpers, and
 it **was not run**: the authoring machine has no PostgreSQL, no container
 runtime and no cluster, so **no output is shown in this directory**.
@@ -39,7 +39,7 @@ one `insert`, then rows appearing one at a time, then the order they appeared in
 Empty, there are no rolls and the worker is off. Once it holds one, every node
 creates the history table and its trigger in each of its databases, a node that
 joins later too, and the `sge` row of `yt_info('E')` moves from `off` to `idle`.
-**Shipped**, `yt-cluster/sge_worker.md` section 2. **Tested** as three separate
+**Shipped**, an internal note **Tested** as three separate
 assertions:
 
 | assertion | what it settles |
@@ -72,7 +72,7 @@ outcome, which is chapter 14's subject.
 
 `trigger.sql` is what the row wakes, and the reason it is worth reading in full
 is that its one condition is the entire entry point. **Shipped**,
-`ytserv/src/state/sge_worker.rs`, `trigger_sql()`; **tested** by the unit test
+internal code, `trigger_sql()`; **tested** by the unit test
 `the_trigger_wakes_for_an_operators_row_alone`, which asserts the generated text
 carries `NEW.msg = 'yt:roll'`, the `sge.rolling` guard, `AFTER INSERT` and
 `pg_notify('yt_sge'`.
@@ -174,7 +174,7 @@ It will not copy files into your hosts either. Everything after that it does.
 
 **Nothing here was run**, so no timing, no row count and no transcript in this
 README came from a cluster. Every statement quoted is quoted from the test, from
-`sge_worker.md` or from `sge_worker.rs`.
+an internal note or from internal code.
 
 **It does not price anything.** The chapter says what a roll costs is unknown,
 and this directory adds nothing to that: no source publishes a per-node duration
@@ -196,7 +196,7 @@ rule.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 1 for the two workers and the `psql` and
+an internal note - section 1 for the two workers and the `psql` and
 `git` dependency, section 2 for module `M`, the config rows and the refusals,
 section 5 for starting a roll, the origin, the trigger, the 5 s look, the move
 and the order, section 7 for the reading surfaces, section 10 for the absent
@@ -206,10 +206,10 @@ assertion groups; W1, W2, W2b, W2c, W2d, W3 and W7 are the ones used here, and
 `V1_0__a.sql` and `V6_0__f.sql` are its own scripts.
 `yt-cluster-lite/tests/topology/run_a.sh` line 50 for its nightly membership, and
 `topology/env.sh` lines 169 to 172 for the deterministic node uuid.
-`ytserv/src/state/sge_worker.rs` - `trigger_sql()` for `trigger.sql`, and `TICK`
-for the 5 s look; `ytserv/src/state/sge_worker_test.rs` -
+internal code - `trigger_sql()` for `trigger.sql`, and `TICK`
+for the 5 s look; internal code -
 `the_trigger_wakes_for_an_operators_row_alone` and `the_order_of_a_roll`, both
 `#[test]` functions in the product's own source, compiled and run by `cargo test`
-in `ytserv`. `ytserv/src/state/stat.rs`, the `DetailInfo` arm, for the `self` row
+in `ytserv`. internal code, the `DetailInfo` arm, for the `self` row
 the scripts read a node's uuid from. `yt-cluster-lite/tests/it_init.sql` for what a
 fresh node needs before any of this. `ex/README.md` defines the four classes.

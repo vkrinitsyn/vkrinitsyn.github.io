@@ -111,7 +111,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
    one namespace and is compared against `--target`, and an empty version part
    parses as 0.0.0; `sge/src/dbm_files.rs` (`FileFilter::parse_type`,
    `semver_parse`, the test `flyway_file_names_parse`) and
-   `yt-cluster/rdbm.md` §1 for `source_type||version` as the single ordered
+   an internal note for `source_type||version` as the single ordered
    key (analysis, dated 2026-09-19, re-check before citing).
 
 10. **An S file runs on every pass, and is recorded only when it changed
@@ -164,14 +164,13 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 13. **The cluster declares its own schemas rather than migrating them**
     Settles where the non-versioned path is used inside the product with each
     use's status stated - `schema_guard_tokio` is a linked dependency of
-    ytserv (`ytserv/Cargo.toml`, `^2.6`) and the node-schema gate built on
+    ytserv (internal code, `^2.6`) and the node-schema gate built on
     `load_info_schema`/`PgTable` compares nodes before any data compare
-    (`yt-cluster/rdbm.md` §2, recorded working, with a stale `^1.10` figure
+    (an internal note working, with a stale `^1.10` figure
     beside it), while rppd's own tables are declared in `rppd.yaml` and
     applied in process by `schema_guard_tokio::migrate_opt` over
-    `rppd::get_schema_def(schema)` - which `yt-cluster/resilience.md`
-    §Configuration (D4) records as existing and called by nothing, and
-    `yt-cluster/combined-config.md` confirms as the intended shape; the reason
+    `rppd::get_schema_def(schema)` - which an internal note (D4) records as existing and called by nothing, and
+    an internal note confirms as the intended shape; the reason
     given there is the append-only rule, a database predating the columns gets
     them and nothing is dropped.
 
@@ -265,9 +264,9 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 - Nothing on review cost. The chapter's own conclusion is that a schema file
   is code and must be reviewed like code; no source offers guidance, a
   checklist, or an account of what reviewing a 3,000-line declaration is like.
-- yt-cluster/rdbm.md needs re-checking before it is cited: labelled analysis,
+- an internal note needs re-checking before it is cited: labelled analysis,
   dated 2026-09-19, and its ^1.10 figure for the linked crate is three minor
-  versions behind ytserv/Cargo.toml's ^2.6. Whether the S0 schema gate still
+  versions behind internal code's ^2.6. Whether the S0 schema gate still
   works as described is an open question for the author.
 - Version caveats the prose must carry: schema_guard/agent.md documents 2.4.0
   while that repo is 2.6.0 (release-notes/2.6.0.md adds declared encrypted and
@@ -278,7 +277,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
   CORRECTED 2026-12-02: sge's released version is 2.6.0, and the two crates
   these numbers belong to are separate - schema_guard_tokio, built in the
   schema_guard repository, and schema_guard, published from sge and on
-  crates.io at 2.6.0 since that day. ytserv/Cargo.toml line 145 pins
+  crates.io at 2.6.0 since that day. internal code line 145 pins
   schema_guard 2.6.0 as sge. 2.6.1 is documentation only and moves no claim
   about what sge does, so no caveat in the prose rests on it.
 - PLAN.md says p4old/README.md records which chapters each article feeds. That

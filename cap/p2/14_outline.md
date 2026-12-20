@@ -19,7 +19,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    to each node, a node reads only rows naming itself, `sge info` answers for
    one node, and the cluster picture exists either over gRPC or as a
    comparison - so "checking state" is N per-node answers put side by side,
-   never one status query. `yt-cluster/sge_worker.md` §7 opening and §5; the
+   never one status query. an internal note opening and §5; the
    inventory of what an operator may look at is collected in
    `cap/p2/00_rollout.md` §What is shipped today (shipped).
 
@@ -29,7 +29,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    whether a quiet row is work in progress or wreckage: a `yt:pending` row
    with no run is abandoned and a leader takes it up, a roll has no deadline,
    and `pg_terminate_backend` on `application_name = 'sge-roll'` is the only
-   way to end a script that never returns. `yt-cluster/sge_worker.md` §7; the
+   way to end a script that never returns. an internal note; the
    idle state asserted in `yt-cluster-lite/tests/topology/38_sge_worker.sh` W19e
    (shipped, tested).
 
@@ -39,7 +39,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    lands in, and the row ending `yt:same` or `yt:differs <nodes>; no answer:
    <nodes>; failed: <node> <why>` - with the proof that it applies nothing: no
    node grows a row of its own and `ok` stays false.
-   `yt-cluster/sge_worker.md` §7 §Comparing every node; `38_sge_worker.sh`
+   an internal note §Comparing every node; `38_sge_worker.sh`
    W18, W18d, W18e (shipped, tested).
 
 4. **Three depths, and what each one cannot see**
@@ -49,7 +49,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    tables, columns, defaults, keys and owners only; a dump is `pg_dump
    --schema-only --no-subscriptions`, so an index, constraint, trigger,
    function, view, grant or policy made on one node alone finally shows.
-   `yt-cluster/sge_worker.md` §7 and §12 gap 3; `sge/README.md` §Schema
+   an internal note gap 3; `sge/README.md` §Schema
    snapshot restriction notice; `38_sge_worker.sh` W19c-d, W20, W25c, W25e-i
    (shipped, tested).
 
@@ -63,7 +63,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    is now" and under writes every node read as `yt:differs` with identical
    statements, while comparing statements alone would have let a node where a
    versioned script does something else read as the same.
-   `yt-cluster/sge_worker.md` §7, §12 gap 4 and design 3 and design 6;
+   an internal note gap 4 and design 3 and design 6;
    `38_sge_worker.sh` W24, W24b, W24d, W25c, W25d, W18c (shipped, tested;
    stated as a settled rule, never as §12's deliberation, per PLAN.md R4).
 
@@ -72,7 +72,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    the nodes that have it, which one is the reference, one text, and `texts`
    for the case where one group holds per-node variants; the diff between
    groups is the reader's `diff -u`, which is why seven nodes and two plans is
-   two texts to read rather than seven. `yt-cluster/sge_worker.md` §7 and §12
+   two texts to read rather than seven. an internal note
    gap 5 / design 5; `38_sge_worker.sh` W24c, W25g, W25h (shipped, tested).
 
 7. **No answer is never the same**
@@ -81,7 +81,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    failed after 10 minutes; a check during a roll, a halt or a pending node is
    refused outright with `refused` on record, because the nodes differ by
    design then; and a roll asked for during a check waits for it.
-   `yt-cluster/sge_worker.md` §7; `38_sge_worker.sh` W21, W21b, W22, W22a
+   an internal note; `38_sge_worker.sh` W21, W21b, W22, W22a
    (shipped, tested).
 
 8. **A check stops nothing, and the node it names is a question, not an
@@ -92,7 +92,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    not versions - and when a check does name a node, the author's own answer
    is organisational before it is technical, "why did an unaccounted-for table
    appear?", not a mechanism for recording an accepted difference.
-   `yt-cluster/sge_worker.md` §7 and §5 §A CI's plan, review and roll;
+   an internal note §A CI's plan, review and roll;
    `38_sge_worker.sh` W19f, W19g (shipped, tested);
    `cap/p4old/06-migrating-from-flyway-and-liquibase.md` §Сравнение с
    процессом деплоя (asserted - and it narrows the gap rather than closing it:
@@ -110,8 +110,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    READ ONLY read and the cluster dump, not to a roll, which has no deadline
    at all. `cap/p4old/04-from-pet-project-to-production.md` §Фаза 1 - Деплой
    базы (asserted, pre-cluster); `schema_guard/src/table.rs` RPT1/RPT2 and
-   `append`, `sge/src/dbm_digest.rs:610`, `yt-cluster/sge_worker.md`
-   §SchemaGuard options on a cluster and §7 (shipped). The one cause a named
+   `append`, `sge/src/dbm_digest.rs:610`, an internal note options on a cluster and §7 (shipped). The one cause a named
    test exercises is none of the three: `38_sge_worker.sh` W4 halts a roll on
    a table that already exists on one node.
 
@@ -125,7 +124,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     every node holding rows of that version and start a later one, deleting
     them being no abandon; plus the lost-message case, where a leader turns a
     stale `halted` row done within 15 seconds once every node's own row says
-    done. `yt-cluster/sge_worker.md` §8 and §5 §A failure and §7;
+    done. an internal note §A failure and §7;
     `38_sge_worker.sh` W4, W4b, W4d-h, W15, W15b, W16, W16c, W17, W27h-j
     (shipped, tested).
 
@@ -149,7 +148,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     `deploy` and the unit test
     `a_changed_version_script_is_refused_only_with_checksum_on`,
     `sge/src/main.rs` `act`, `sge/src/i18n/en_clc.yaml` (shipped, tested);
-    `yt-cluster/sge_worker.md` §8 closing, §9 invariants 1-3 and §Reporting
+    an internal note closing, §9 invariants 1-3 and §Reporting
     honestly. Two limits stated with it: the edit puts a file back, not a body
     - nothing records which function body a node runs - and an `S` schema
     changed in place without a version bump leaves nothing addressable to go
@@ -179,20 +178,20 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     and a deploy interrupted mid-run have nothing to reverse, and are the
     halted-roll subject; the completed-but-wrong roll is the case the chapter
     would otherwise drop. Nothing in `sge` or the worker reverses an applied
-    version (`yt-cluster/sge_worker.md` §10).
+    version (an internal note).
 
 13. **Two signals, not one: the live gate against the check you ask for**
     Unchanged (baseline 13), and this chapter's alone by
     `cap/p2/00_outline.md`'s ruling against five claimants: `yt_info('W')` and
-    `state/schema.rs` are continuous and narrow - the columns of synced
+    internal code are continuous and narrow - the columns of synced
     tables, agreed before any checksum, a column one node still has held out
     of comparison until a contract has rolled everywhere - while the check
     rows are on demand, whole-schema, read-only and stop nothing; with the
     defect worth stating, `W` emitting invalid JSON since the gate was built
     because three fields were spliced into JSON hunks with a bare `%s`, fixed
-    with an RFC 8259 escaper. `yt-cluster/topology-todo.md` §1.4;
-    `yt-cluster/sge_worker.md` §12 and §6 §Expand / contract;
-    `yt-cluster/df-todo.md` §Found while verifying (shipped; the fix needs a
+    with an RFC 8259 escaper. an internal note;
+    an internal note §Expand / contract;
+    an internal note while verifying (shipped; the fix needs a
     rebuilt `.so`).
 
 14. **Where the argument fails**
@@ -209,7 +208,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     membership; `with_ddl_retry` is off by default and covers declared tables
     only; and the endorsed edit restores a file, not an installed body, so a
     node whose function was hand-patched reads as matching at every depth but
-    `pg_dump`. `yt-cluster/sge_worker.md` §7, §10, §11; `cap/p4old/04-...md`;
+    `pg_dump`. an internal note; `cap/p4old/04-...md`;
     `cap/p2/00_rollout.md` §What is shipped today.
 
 15. **What follows**
@@ -297,7 +296,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 - Nothing supports treating `yt:differs` as a gate: the sources are explicit
   that it stops nothing, and no option, setting or practice makes a difference
   block a later roll.
-- The nightly claim comes from `sge_worker.md` §Tested, not from a result
+- The nightly claim comes from an internal note from a result
   file: the status is "covered by a named public check", not "observed passing
   in the nightly", unless the author confirms.
 - The summary this pass was given says sge has five subcommands; the code has

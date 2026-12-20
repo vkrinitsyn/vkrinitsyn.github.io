@@ -527,15 +527,6 @@ Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommerci
   proof without the app key and the RSA crate dropped for OpenSSL key types; an
   approved node restarting re-admitted by proof.
 
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/ytserv/skv-secrets.md` on the rules, the key hierarchy, why a master
-key beside the app key, the crypto suite, genesis, the handoff and its two
-doors, what a node holds, restart, pause and retirement, the comparison of the
-three keys (reworded for the current build), what is built, the app key's
-scope, and the choices of curve, of who runs genesis and of a second door;
-`yt-cluster/ytserv/skv.md` on the node key, the approval and the restart door;
-`yt-cluster/secrets.md` on a per-user or per-group key as a requirement.
-
 External: none.
 
 To verify before publication: whether an installation gives every node its own

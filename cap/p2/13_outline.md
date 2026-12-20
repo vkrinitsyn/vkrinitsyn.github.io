@@ -24,7 +24,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    per script never say `yt:roll`, so a roll cannot fan out; nothing happens
    at all until module `M` holds a row, when ytserv creates the history table
    and its trigger in every database on every node and `yt_info('E')` moves
-   from `off` to `idle` - yt-cluster/sge_worker.md §5 "Starting one" and §2,
+   from `off` to `idle` - an internal note "Starting one" and §2,
    tested by yt-cluster-lite/tests/topology/38_sge_worker.sh W1, W2, W3, W3g (a row
    targeting no node of the cluster starts nothing).
 
@@ -37,7 +37,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    another's database credentials or sees another's rows - nodes ask each
    other over gRPC - and the connection is the one setting ytserv already
    connects by, so `psql` (and `git` for a git source) must exist on every
-   node - yt-cluster/sge_worker.md §1 (table "cluster worker / local worker")
+   node - an internal note (table "cluster worker / local worker")
    and §5 "The move".
 
 3. **The origin applies first, the leader last**
@@ -47,7 +47,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    and if the origin is the leader the roll starts on the leader; the reason
    is stated, not implied - a leader taking DDL locks is the most expensive
    stall and the node you least want broken, and by the time it is reached the
-   change has been proven on every follower - yt-cluster/sge_worker.md §5 "The
+   change has been proven on every follower - an internal note "The
    order"; measured by timestamp in 38_sge_worker.sh W3c/W3d (origin first,
    leader last) and W7b (the leader as origin starts there).
 
@@ -60,7 +60,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    itself, so the rows a physical copy brings from its source are not its own;
    the `msg` vocabulary (`yt:roll`, `yt:pending`, `yt:done`, `yt:failed`,
    `yt:failed halted <node>`, `yt:abandoned`) is introduced here and read back
-   in chapter 14 - yt-cluster/sge_worker.md §5 "The move" and the `msg` table
+   in chapter 14 - an internal note "The move" and the `msg` table
    in §7.
 
 5. **Serial, not parallel, on purpose**
@@ -69,7 +69,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    migrated rather than an arbitrary one - the sentence that makes the
    recovery procedure of chapter 14 possible at all; the price is that a
    roll's wall-clock cost is the sum of the nodes, not the maximum -
-   yt-cluster/sge_worker.md §5 "Serial, not parallel, on purpose".
+   an internal note "Serial, not parallel, on purpose".
 
 6. **A node that is away is waited thirty seconds, then taken later**
    Liveness without giving up correctness: the cluster worker waits 30 s for a
@@ -78,7 +78,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    stays `yt:roll` with every other node done; a node brought back picks its
    part up, and nodes that disagree on the last version done are themselves a
    roll to finish - which is how a node that joined later catches up -
-   yt-cluster/sge_worker.md §5 "A node that is away" and "A worker that dies";
+   an internal note "A node that is away" and "A worker that dies";
    tested by 38_sge_worker.sh W6, W6b (not finished while it is away), W6c,
    W6d.
 
@@ -89,7 +89,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    nothing moves on if the failed node then goes down and so a roll of another
    version is refused; a node that cannot even write its row answers with a
    failure for 60 s, which halts the roll in the database's own words -
-   yt-cluster/sge_worker.md §5 "A failure" and §7; tested by 38_sge_worker.sh
+   an internal note "A failure" and §7; tested by 38_sge_worker.sh
    W4 (the leader is never reached), W4f/W4g (the failed node stopped, the
    leader still knows it is halted), W16/W16a/W16b. Recovery itself is chapter
    14.
@@ -101,7 +101,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    **abandoned** (a row in the table never updated as completed), and takes
    over with itself as the origin; if the origin died before any other node
    was told, nothing else changed and its row is found when it returns -
-   yt-cluster/sge_worker.md §5 "A worker that dies"; tested by
+   an internal note "A worker that dies"; tested by
    38_sge_worker.sh W5 (origin killed mid-roll, the others finish; back, its
    own part stands and its request row closes) and the nemesis run W10 (a node
    killed, one paused, one cut off, two down together, writes going on: every
@@ -117,7 +117,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    node running again does not apply one twice; the exception is stated: a
    script that *ended* with no ytserv left to write its row has none and runs
    again, and if it cannot run twice the roll halts there for its operator -
-   yt-cluster/sge_worker.md §5 "A worker that dies"; tested by
+   an internal note "A worker that dies"; tested by
    38_sge_worker.sh W14 (ytserv killed between two scripts: each script
    applied exactly once on every node, the orphaned `psql` ended, no false
    failure).
@@ -130,7 +130,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     resolve; and the concession in the source's own words: the schema is still
     mixed, only for a shorter time, every node takes the DDL locks together so
     none serves writes to that table meanwhile, and a bad migration reaches
-    every node - yt-cluster/sge_worker.md §5 "All at once"; tested by
+    every node - an internal note "All at once"; tested by
     38_sge_worker.sh W8 (together: a spread under 12 s with each node sleeping
     6 s), W8c-W8f (one node fails, the others finish), W9/W9b/W9d (a named
     table together, an unnamed one still in turn).
@@ -146,7 +146,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     abandoned; another commit of a version some node runs or ran; a commit git
     cannot fetch or a version sge cannot read, caught on the origin before any
     node runs; and rows waiting their turn go oldest first, one that waits
-    holding none behind it - yt-cluster/sge_worker.md §5 "Refused" bullet
+    holding none behind it - an internal note "Refused" bullet
     list; tested by 38_sge_worker.sh W4c, W22, W27. The plan/approval half of
     §5 is chapter 11's.
 
@@ -163,7 +163,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     add the row before the app, wait on the message or poll `yt_info('E')` and
     the rows, then deploy, with only a backward-compatible change going before
     the app and the contract step as its own roll afterwards -
-    yt-cluster/sge_worker.md §5 "Notifying" and "From an outside CI",
+    an internal note "Notifying" and "From an outside CI",
     corroborated for the queue's at-least-once memory-only nature by
     etcd/bridge.md.
 
@@ -176,14 +176,14 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     applies `S` scripts under - the cluster applies and checks by one setting;
     a roll started from the leader runs the gate the other way round, with the
     nodes not yet migrated holding the table out of comparison until the roll
-    is done - yt-cluster/sge_worker.md §2 "SchemaGuard options on a cluster"
+    is done - an internal note "SchemaGuard options on a cluster"
     and §10 "Tested"; asserted in
     yt-cluster-lite/tests/topology/32_schema_change.sh S3, S5, S9, and connected
     back to Part 1 ch. 23's schema gate.
 
 14. **Where the argument fails**
     Real concessions, each from a source that states it: the roll is **not**
-    ordered against in-flight DML - sge_worker.md §10 says `rdbm.md` §3 is
+    ordered against in-flight DML - an internal note says an internal note is
     right that this is the real correctness problem and the current
     integration does not address it, and warns against rolling a change under
     heavy write load on the tables it touches; there is no HTTP way in, so
@@ -192,7 +192,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     crashed the node; nothing between a reviewed plan and the roll is tracked,
     so a database changed in between is simply rolled as any roll is (§12
     Design, decision 2); an all-at-once failure leaves an arbitrary mixed
-    state by design; and a halted roll reaches no alert channel - alerts.md
+    state by design; and a halted roll reaches no alert channel - an internal note
     lists sge among the sources that do **not** reach `alert()`, with sge
     failures as item 4 of the order of work, so an operator who polls nothing
     learns of a halt only from the bridge.
@@ -201,12 +201,12 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     Hands off precisely: chapter 14 takes the same rows as a diagnostic
     surface - `yt_info('E')`'s `sge` line, the per-node `msg` vocabulary, the
     plan, snapshot and `pg_dump` comparisons across every node - and the
-    retry-or-abandon procedure for a halted roll (sge_worker.md §§7, 8);
+    retry-or-abandon procedure for a halted roll (an internal note);
     chapter 15 is what a `rppd` function declares it needs of a schema;
     chapter 17 states what is verified by the nightly and what is not built,
     and §11's own framing closes the chapter: the worker is the pragmatic
     subset that rolls a compatible change across a running cluster safely, and
-    `rdbm.md` remains the design for the part it does not solve.
+    an internal note remains the design for the part it does not solve.
 
 ## What no source provides
 
@@ -219,7 +219,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 - The roll's state machine is drawn in no source. The msg transitions (yt:roll
   -> yt:pending -> yt:done, yt:failed -> halted on every node -> retried or
   abandoned) and who writes each row have to be derived from prose scattered
-  over sge_worker.md §§5, 7, 8 before any figure can be placed.
+  over an internal note before any figure can be placed.
 - The intervals are scattered and nowhere collected: the 5 s row re-read, the
   30 s wait for an away node, the 30 s a zip sender may stall, the 60 s a node
   that cannot write its row keeps answering, the 15 s a leader takes to pick
@@ -239,7 +239,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   test takes from env.sh (a leader and four named followers at minimum); the
   chapter cannot say `on a seven-node cluster this looked like`.
 - No observability beyond rows and logs: `91_otel.sh` exports no sge metric,
-  and alerts.md places sge outside the alert sink, so there is no dashboard or
+  and an internal note places sge outside the alert sink, so there is no dashboard or
   alert surface for a roll to describe - only the gap.
 
 ## In the contract, in no source read
@@ -248,10 +248,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
   is driven by the cluster worker on the **origin** - the node the row was
   written on, leader or not - and the leader enters only when that worker's
   node dies or after an election, taking over with itself as the origin
-  (sge_worker.md §5 `A worker that dies`). The plan's thesis inverts who
+  (an internal note `A worker that dies`). The plan's thesis inverts who
   normally drives a roll.
 - `the scheduler executes`: the word `scheduler` appears in neither
-  sge_worker.md nor rdbm.md. What executes is the target node's own local
+  an internal note nor an internal note. What executes is the target node's own local
   worker calling `sge::migrate` inside ytserv on a thread of its own (§1).
   There is no scheduler component to publish a contract for.
 - `one child row per node` as a fan-out written up front: not supported. Each
@@ -274,7 +274,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 
 ## On the sources
 
-The one named source is yt-cluster/sge_worker.md (51.9 K, header status
+The one named source is an internal note (51.9 K, header status
 `2026-11-04 - sge 2.3.0, ytserv 1.20`; the site copy under
 vkrinitsyn.github.io has none). Its §5 runs lines 260-534, but roughly half of
 that - `A CI's plan, review and roll` and the 90-line GitHub workflow - is
@@ -293,18 +293,18 @@ listed in its header; W3-W10 and W14-W17 are this chapter's, W11-W13 are
 chapter 10's and W18-W27 chapters 11 and 14's). It runs in the nightly and is
 summarised at line 74 of yt-cluster-lite/tests/topology/README.md. Supporting:
 yt-cluster-lite/tests/topology/32_schema_change.sh (header plus S3, S5, S9) for the
-schema gate during the mixed window; yt-cluster/rdbm.md (8.9 K) for the design
+schema gate during the mixed window; an internal note (8.9 K) for the design
 the worker is a subset of; etcd/bridge.md for the queue's memory-only,
-at-least-once character; yt-cluster/alerts.md (lines 34, 182, 201) for the
+at-least-once character; an internal note (lines 34, 182, 201) for the
 fact that sge failures do not reach the alert sink and are design work, not
-shipped. Checked and found irrelevant: yt-cluster/migration.md (migrating an
+shipped. Checked and found irrelevant: an internal note (migrating an
 existing database *into* the cluster, not rolling a schema change), and
 yt/pillars.md (pillars 18 and 20 are schema management and declarative
 adaptation; neither mentions rolling). Not verifiable from here: the gRPC
-surface - sge_worker.md names the services `sge` and `sge_zip` in prose, and
-the only checked-out cluster.proto in the tree (under a yt-cluster worktree)
+surface - an internal note names the services `sge` and `sge_zip` in prose, and
+the only checked-out internal code in the tree (under a yt-cluster worktree)
 contains no sge service, so wire-level naming must stay as the doc words it;
-ytserv's `state/sge_worker.rs` and `state/schema.rs` are cited by the doc but
+ytserv's internal code and internal code are cited by the doc but
 no source tree for them was found under M:/vk-home/git, so every code-level
 claim is **derived from the doc**, not read. House style absorbed from
 cap/p1/16-consistency-as-configuration.md (29.9 K, 13 content H2s plus the two

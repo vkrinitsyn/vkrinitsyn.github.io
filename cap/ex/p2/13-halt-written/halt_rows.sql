@@ -1,4 +1,4 @@
--- Reading a halt. Every statement is from yt-cluster/sge_worker.md sections 7
+-- Reading a halt. Every statement is from an internal note
 -- and 8, and each is run on ONE node: the point of this file is that you run
 -- it on every node in turn and the answers are not the same.
 --

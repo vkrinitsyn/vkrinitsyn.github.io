@@ -2,7 +2,7 @@
 """What fits in the window a node actually reads.
 
 Two numbers are the product's, and nothing here measures them - they are read
-out of ytserv/src/state/sge_worker.rs:
+out of internal code
 
   ROWS_READ   a node's monitor reads the last 200 `yt:` rows of its own history,
               oldest first (`sge_rows`: "order by id desc limit 200")
@@ -15,8 +15,8 @@ given. It models an argument; it exercises no code and reaches no database.
 Run it with: python3 window.py
 """
 
-ROWS_READ = 200      # ytserv/src/state/sge_worker.rs, sge_rows
-CHECKS_KEPT = 20     # ytserv/src/state/sge_worker.rs, CHECKS_KEPT
+ROWS_READ = 200      # internal code, sge_rows
+CHECKS_KEPT = 20     # internal code, CHECKS_KEPT
 
 
 def rolls_in_window(rows_per_roll, checks_kept=CHECKS_KEPT):

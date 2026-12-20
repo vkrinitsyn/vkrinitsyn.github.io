@@ -11,13 +11,13 @@
 -- when it has nowhere to record that it failed.
 --
 -- A node in that state answers with a failure for 60 s (UNRUN_SHOWN in
--- ytserv/src/state/sge_worker.rs), which halts the roll. The reason that
+-- internal code), which halts the roll. The reason that
 -- reaches the operator's row is the database's own words, and W16a asserts
 -- the row contains `does not exist`. That is the one output shape in this
 -- example that nobody chose: it is PostgreSQL's.
 --
 -- The rename is the test's staging of "no such database on it, say", which is
--- how sge_worker.md section 7 puts the case. A real one is a node whose
+-- how an internal note puts the case. A real one is a node whose
 -- database was never created, or dropped, or renamed by someone fixing
 -- something else.
 

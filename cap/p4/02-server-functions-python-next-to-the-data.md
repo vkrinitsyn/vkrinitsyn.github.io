@@ -556,12 +556,6 @@ Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommerci
   traps (the roster sync, the 15 s handover, the read-only transaction);
   `pipeline/02_register.sh`; `pipeline/fn1_src_to_queue.py`.
 
-Internal, read for mechanism and not reproduced: `yt-cluster/combined-config.md`
-on one `rppd` per database, `serve_rppd` and `rppd_schema`, and `yt_info('U')`;
-`ytserv`'s on-commit dispatch, its roster sync and its build of `rppd`;
-`yt-cluster/llm/llm2.md` on the on-commit events and a commit party of every
-node, a code reading.
-
 External: none.
 
 <!-- nav -->

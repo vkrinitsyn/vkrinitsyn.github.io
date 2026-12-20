@@ -30,7 +30,7 @@ that does.
 
 **It is not one query against the cluster, and that is worth stating first.**
 Each node's `sge_history` holds that node's part only. Section 7 of
-`yt-cluster/sge_worker.md` says it in those words, and the code agrees: the
+an internal note says it in those words, and the code agrees: the
 CI's reader function is
 
 ```sql
@@ -42,7 +42,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $y
 $yt_sge$;
 ```
 
-`ci_sql` in `yt-cluster/ytserv/src/state/sge_worker.rs`, **shipped** - one
+`ci_sql` in internal code, **shipped** - one
 table, on the node it runs on, and `checksum` and `size` are not even among
 its columns. So the operator's check is one query run in a loop, which is
 exactly the shape the fixture uses, and `rows.sh` is that loop. A reader
@@ -66,7 +66,7 @@ Ok((file_md5(&path)?, size))
 let sql = format!("update {} set checksum = $1, size = $2 where id = $3", hist);
 ```
 
-**Shipped**, `yt-cluster/ytserv/src/state/sge_worker.rs`, with its own doc
+**Shipped**, internal code, with its own doc
 comment stating the sentence: "the same md5 on every node's row is the same
 scripts". The `path` it measures is the node's own copy under
 `<fs_dir>/sge-zip/<md5>/<name>`, not the operator's `source_zip` path - so the
@@ -234,7 +234,7 @@ than an operator's.
   node will serve at once.
 - **Retention.** How long these rows are kept, and what an operator does with
   a history table that has a year of rolls in it, is on the subsystem's own
-  unsolved list in `yt-cluster/rdbm.md` and is nowhere in this directory.
+  unsolved list in an internal note and is nowhere in this directory.
 
 ## Source
 
@@ -247,12 +247,12 @@ PolyForm Noncommercial and public, run by `nightly/nightly.sh` stage
 `s_topology`. `yt-cluster-lite/tests/it_init.sql` for the configuration rows a
 fresh node needs before any of it.
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`: `sge_note_archive` for the one
+internal code: `sge_note_archive` for the one
 `update` and its doc comment, quoted above; `sge_zip_dir` and `ZIP_STORE` for
 `<fs_dir>/sge-zip`; `sge_zip_ready` for the node's copy being what is
 measured; `zip_tag` for the tag computed before the roll; `ci_sql`'s
 `yt_sge_rows()` for the history being read on the node it runs on, quoted
-above - all **shipped**. `yt-cluster/sge_worker.md` section 3 for the three
+above - all **shipped**. an internal note for the three
 columns as a table and for the sentence "The same `checksum` on every node's
 row is the same scripts"; section 7 for each node's history holding that
 node's part only, and for the `msg` values the operator's row carries;
@@ -266,7 +266,7 @@ file's length on a single-node run - **shipped**, and the reason
 `row_check.sql` distinguishes the two rows by length.
 `ex/p2/01-checksum-clear/` for that encoding recomputed.
 
-`yt-cluster/rdbm.md`, headed "Analysis only - nothing here is implemented",
+an internal note, headed "Analysis only - nothing here is implemented",
 for the content-addressed archive store that would make a manifest digest
 signable, and for the gap list that records archives as unsigned and retention
 as unsolved - **design**, and not built.

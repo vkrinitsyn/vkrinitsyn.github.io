@@ -22,8 +22,8 @@ chapter needs.
    "is this column encrypted" is answered by who the reader is, not by the
    table's DDL. Backed by signon/README.md §"Groups that encrypt columns
    (`labac_groups`)" (l.279), signon/schema_labac.yaml (tableName
-   `labac_groups`, l.247-268), ytproxy/README.md §"Column encryption (feature
-   `colenc`)" (l.315), and yt-cluster/secrets.md §"Subproject: transparent DB
+   `labac_groups`, l.247-268), an internal note §"Column encryption (feature
+   `colenc`)" (l.315), and an internal note §"Subproject: transparent DB
    column encryption" §Main config.
 
 2. **What the group's JSON says about each column**
@@ -32,9 +32,9 @@ chapter needs.
    (the plain column an apply reads from), `version_column` (each row's key
    name), `in_place` (the same column holds plain values to encrypt),
    `recovery`, `type` (what the client sees). The field table is in
-   yt-cluster/secrets.md §Main config; the same shape is published in
-   ytproxy/README.md §Column encryption and parsed as `Decl`/`ColSpec` in
-   ytproxy/src/colenc/map.rs (l.70-160) and signon/src/labac.rs (l.1140-1160).
+   an internal note config; the same shape is published in
+   an internal note encryption and parsed as `Decl`/`ColSpec` in
+   internal code (l.70-160) and signon/src/labac.rs (l.1140-1160).
 
 3. **The declaration holds a secret's name, never a key**
    Settles where the key material actually is: the JSON names a store (skv)
@@ -43,9 +43,9 @@ chapter needs.
    no longer than to the session's next idle point, zeroized when it goes;
    keeping it out of swap and core dumps is the service unit's job
    (`MemorySwapMax=0`, `LimitCORE=0`), with no crate for it in the proxy.
-   Backed by ytproxy/src/colenc/keys.rs (module header, `key_from_secret`),
-   ytproxy/README.md §Column encryption + its `[colenc]`/`[skv]` TOML,
-   ytproxy/release-notes/0.3.0.md, and secrets.md R8.
+   Backed by internal code (module header, `key_from_secret`),
+   an internal note encryption + its `[colenc]`/`[skv]` TOML,
+   an internal note, and an internal note R8.
 
 4. **`enc` is a second level, beside `sal`**
    Two independent gates: a reader needs membership of a group that names the
@@ -53,9 +53,9 @@ chapter needs.
    set by signon's mapping rules or `labac_levels` exactly as `sal` is, so the
    right to decrypt is held apart from the right to reach the row. The scale:
    1 rotate, 2 decrypt, 3 decrypt and encrypt, 4 request apply, 5 request
-   revert, 6 admin. Backed by ytproxy/src/colenc/access.rs (the `ENC` constant
+   revert, 6 admin. Backed by internal code (the `ENC` constant
    and the six levels, `Who::of`), signon/README.md §labac_groups,
-   signon/release-notes/1.2.0.md, and secrets.md §P7 decisions.
+   signon/release-notes/1.2.0.md, and an internal note decisions.
 
 5. **Cumulative levels are weak separation of duties, and that was the
    decision**
@@ -66,7 +66,7 @@ chapter needs.
    alerted, level 1 never getting a plain value back, and level 6 alone
    permitted to update a row's label columns - the last enforced in PostgreSQL
    by column privileges (`labelAdmin`), with the table-level UPDATE revoked on
-   every run. Backed by secrets.md R1, R3, R5 and G4;
+   every run. Backed by an internal note R1, R3, R5 and G4;
    schema_guard/src/table.rs `encryption_sql` (l.229-270) and src/schema.yaml
    `labelAdmin` (l.247); schema_guard/release-notes/2.6.0.md.
 
@@ -78,9 +78,9 @@ chapter needs.
    not open; and on the way out it travels as a pack `YTP1 | statement tag |
    column index | row key | envelope`, so a value is opened only for the
    statement that asked at the column it named. Backed by
-   ytproxy/src/colenc/envelope.rs (module header, `aad`, `seal`) and its
-   envelope_test.rs (`a_value_opens_at_its_place_only`,
-   `each_seal_takes_a_fresh_nonce`), plus secrets.md R4 and R14.
+   internal code (module header, `aad`, `seal`) and its
+   internal code (`a_value_opens_at_its_place_only`,
+   `each_seal_takes_a_fresh_nonce`), plus an internal note R4 and R14.
 
 7. **The column map refuses before a session starts**
    Four refusals that happen at map build, not at query time, and each is a
@@ -90,11 +90,11 @@ chapter needs.
    refuses the column, leaving integer, uuid and text; two groups naming one
    column unalike refuse it until they agree, never picking one by chance; and
    a group whose JSON does not parse has its columns refused with an alert
-   instead of being treated as plain. Backed by ytproxy/src/colenc/map.rs
-   (module header, `PkType`, l.240-250) and map_test.rs
+   instead of being treated as plain. Backed by internal code
+   (module header, `PkType`, l.240-250) and internal code
    (`the_map_joins_groups_and_refuses_what_does_not_agree`,
    `a_key_of_another_type_refuses_the_column`,
-   `a_broken_groups_columns_are_refused`), plus secrets.md G3 and G16.
+   `a_broken_groups_columns_are_refused`), plus an internal note G3 and G16.
 
 8. **What the database and the cluster give up on an encrypted column**
    The real price, stated as losses: no compare, sort, LIKE, index, JSON
@@ -103,10 +103,9 @@ chapter needs.
    cluster-specific losses Part 4's document chapters make concrete - an
    encrypted JSON value merges whole instead of path by path, and the same
    value written on two nodes becomes two different ciphertexts, a divergence
-   the plain copies would not have had. Backed by yt-cluster/secrets.md
+   the plain copies would not have had. Backed by an internal note
    §"Review: encryption in ytproxy" ("What the database can no longer do",
-   "What YT can no longer do") and the refusal list in ytproxy/README.md
-   §Column encryption.
+   "What YT can no longer do") and the refusal list in an internal note encryption.
 
 9. **Apply, revert and rotate are cluster jobs, not a migration script**
    Settles how an existing column is converted: `SELECT
@@ -118,9 +117,9 @@ chapter needs.
    then the leader drives 500-row batches back through the node's ytproxy as
    the job login, so the crypto and the audit take the one code path, with the
    requester's level and groups read again at every batch. Backed by
-   yt-cluster/ytserv/src/state/colenc_job.rs (module header,
-   BATCH/FRESH/FAILURES), ytproxy/src/colenc/job.rs (module header, `Kind`),
-   and secrets.md R7, G2, G6, G9.
+   internal code (module header,
+   BATCH/FRESH/FAILURES), internal code (module header, `Kind`),
+   and an internal note R7, G2, G6, G9.
 
 10. **A column is not encrypted until the older plaintext is gone**
     The caveat the apply job states in its own report: plain values survive in
@@ -129,8 +128,8 @@ chapter needs.
     tool are present, VACUUM FULL where they are not, announced as the job
     starts because it locks the table, confirmed only once every live node has
     said so in `yt_audit`, with a lock timeout and five tries per node. Backed
-    by secrets.md R6, G7, G8 and §"Apply, revert and rotation";
-    yt-cluster/ytserv/src/state/colenc_job.rs (COMPACT_TRIES, the compaction
+    by an internal note R6, G7, G8 and §"Apply, revert and rotation";
+    internal code (COMPACT_TRIES, the compaction
     pass).
 
 11. **Refusal is the default answer, and a value that will not open ends the
@@ -142,11 +141,11 @@ chapter needs.
     one, a search path set in the same statement text, and a `*` that the
     schema map cannot expand; a missing key is an error, never ciphertext
     handed over; a value that does not open ends the session; every refusal is
-    audited and alerted. Backed by ytproxy/src/colenc/plan.rs (module header,
-    "Not built here, refused") and plan_test.rs
+    audited and alerted. Backed by internal code (module header,
+    "Not built here, refused") and internal code
     (`anything_else_on_an_encrypted_column_is_refused`,
     `other_statement_kinds_and_a_search_path_in_the_same_text_are_refused`),
-    plus secrets.md R11, G12, G13. Points forward to ch 14 for the wire-level
+    plus an internal note R11, G12, G13. Points forward to ch 14 for the wire-level
     in/out surface.
 
 12. **What is built, what is covered, and what is not published**
@@ -161,7 +160,7 @@ chapter needs.
     second person, with the node showing only the envelope; and ytproxy 0.3.0,
     signon 1.2.0 and schema_guard_tokio 2.6.0 all say "not published yet",
     while the labac end-to-end rig still builds on signon 1.1 and schema_guard
-    2.5 and therefore exercises none of this. Backed by ytproxy/src/colenc/*,
+    2.5 and therefore exercises none of this. Backed by internal code,
     yt-cluster-lite/tests/topology/34d_colenc.sh,
     yt-cluster-lite/tests/demo/labac/{prepare.sh,director.sh,fixture.sh,schema.yaml},
     yt-cluster-lite/tests/labac/README.md, and the three release-notes files.
@@ -177,9 +176,8 @@ chapter needs.
     application redesign no source works through; in place, a row's state is
     decided by its version column and never by its bytes, so a mis-set version
     column is a wrong answer with no error; and the proxy is by design the
-    single place a plain value exists. Backed by ytproxy/src/colenc/map.rs and
-    source.rs (`recovery` carried, unused), yt-cluster/ytserv/skv-secrets.md
-    §D12, secrets.md R15/G15 and the DPoP note in §"Review against security
+    single place a plain value exists. Backed by internal code and
+    internal code (`recovery` carried, unused), an internal note R15/G15 and the DPoP note in §"Review against security
     best practice", and the absence of any colenc entry in
     yt-cluster-lite/tests/BENCH.md.
 
@@ -190,7 +188,7 @@ chapter needs.
     closed); ch 15 takes the rotate job together with revocation and the
     operator's recovery key; ch 18 takes `yt_audit` as an audit record meant
     to be read. Backed by cap/PLAN.md §4 Part 3 rows 14, 15 and 18, and by
-    secrets.md §"Review: encryption in ytproxy" and R9, which are those
+    an internal note §"Review: encryption in ytproxy" and R9, which are those
     chapters' named sources.
 
 ## What no source provides
@@ -217,7 +215,7 @@ chapter needs.
   sorted or joined on a column and was changed to stop. A working engineer's
   first question - what do I do about the WHERE clause - has no answer in the
   material.
-- No procedure for the divergence the design names. secrets.md states that the
+- No procedure for the divergence the design names. an internal note states that the
   same value written on two nodes becomes two ciphertexts, "a conflict the
   copies would not have had in plain", and then says nothing about how recon
   or the cluster's self-healing resolves one. Part 1's divergence chapters
@@ -232,7 +230,7 @@ chapter needs.
   label-integrity argument. The review table cites these by name but does not
   explain any of them.
 - The `type` field's exact semantics for a binary client are only in code.
-  plain.rs settles that the sealed form is the value's text form for every
+  internal code settles that the sealed form is the value's text form for every
   type but bytea, and that a binary parameter or result is accepted only where
   the binary form is the text's bytes (text, varchar, json, xml), jsonb's
   version-byte form, or bytea's - and refused otherwise. No prose document
@@ -243,10 +241,10 @@ chapter needs.
 - The part-level status warning in PLAN.md §4 Part 3 - "a substantial share of
   the LABAC enforcement story is Design as of 2026-11-21" - does not hold for
   this chapter and the chapter must correct it rather than repeat it. P7 is
-  marked done, the engine exists in ytproxy/src/colenc/ with tests, and the
+  marked done, the engine exists in internal code with tests, and the
   three release-notes files describe it as shipped-but-unpublished. Writing
   this chapter as Design would be false.
-- secrets.md's own sentence "The column encryption is not built: these are
+- an internal note's own sentence "The column encryption is not built: these are
   rules for its design, nothing to work around today unless said" is
   superseded inside the same file by §Subproject's opening "Built (P7,
   2026-11-26)" and by the implementation plan's P7 **done** row. The chapter
@@ -260,21 +258,21 @@ chapter needs.
   and keyed UPDATE, and nothing more.
 - R12's cryptographic erase is a decision with no implementation. The
   `recovery` flag is read by signon (src/labac.rs) and carried through
-  ytproxy's map (src/colenc/map.rs, source.rs) and nothing in the engine acts
+  ytproxy's map (internal code, internal code) and nothing in the engine acts
   on it; the store's recovery wrap is per master-key version
-  (ytserv/skv-secrets.md D12), not per secret. "Without a recovery copy,
+  (an internal note D12), not per secret. "Without a recovery copy,
   deleting the key erases the data for good" cannot be stated as behaviour.
-- A deterministic equality mode is not built. secrets.md's review mentions
+- A deterministic equality mode is not built. an internal note's review mentions
   AES-SIV as the only way to get equality and says to keep it off by default;
   there is no SIV and no deterministic path anywhere in ytproxy. The chapter
   must say equality is not available, not that it is available and
   discouraged.
-- G23 - K rows have no integrity - is left **open** in secrets.md's own review
+- G23 - K rows have no integrity - is left **open** in an internal note's own review
   table. R4 keeps an unpatched weakness out of the book, so the chapter cannot
   use it even though it sits in this work's review, and must stop at the
   mechanism (a changed K row fails its fingerprint check and is refused).
 - The owner's dated decision log, the per-phase token and line estimates, and
-  the named reviewers' finding tables in secrets.md are internal under R4. The
+  the named reviewers' finding tables in an internal note are internal under R4. The
   chapter may carry the resulting rules as mechanism and the status as status;
   it may not reproduce the deliberation, the dates-plus-owner attributions, or
   the open TODO rows.
@@ -283,8 +281,8 @@ chapter needs.
 
 Both sources the plan names exist, at the paths and under the headings it
 gives. signon/README.md §"Groups that encrypt columns (`labac_groups`)" is at
-line 279 of signon/README.md (41,968 bytes); secrets.md §"Subproject:
-transparent DB column encryption" is at line 323 of yt-cluster/secrets.md
+line 279 of signon/README.md (41,968 bytes); an internal note §"Subproject:
+transparent DB column encryption" is at line 323 of an internal note
 (64,179 bytes). Between them they are about 8 K of directly relevant prose,
 and the adjacent §"Review: encryption in ytproxy" (l.280-322), the R1-R19
 best-practice table (l.409-480), §"Repos to modify", §"P7 decisions" and the
@@ -296,17 +294,17 @@ MIT-licensed and therefore publishable under R4 - which also answers, for this
 chapter, the open R4 question about naming internal identifiers:
 `labac_groups`, the `enc` scale, the `YTE1` envelope, `colenc` and its config
 keys are all published in the projects' own public READMEs.  -
-ytproxy/README.md §"Column encryption (feature `colenc`)" (l.315-363) - the
+an internal note §"Column encryption (feature `colenc`)" (l.315-363) - the
 whole contract in one page, with the `[colenc]` TOML. MIT.  -
-ytproxy/src/colenc/ - 3,636 lines over 15 files, each module opening with a
+internal code - 3,636 lines over 15 files, each module opening with a
 doc header that states its rule and cites the review finding it answers; 21
-`#[test]` functions in envelope_test.rs (3), map_test.rs (4), plain_test.rs
-(1), plan_test.rs (10), wire_test.rs (3). The named tests are what the
+`#[test]` functions in internal code (3), internal code (4), internal code
+(1), internal code (10), internal code (3). The named tests are what the
 chapter's Tested claims rest on.  - schema_guard/src/table.rs `encryption_sql`
 + src/schema.yaml (`encrypted`, `labelAdmin`) + release-notes/2.6.0.md - the
 PostgreSQL-side half: the envelope CHECK added NOT VALID, the version column
 made when undeclared, and the REVOKE-then-GRANT of column-level UPDATE each
-run. MIT.  - yt-cluster/ytserv/src/state/colenc_job.rs (372 lines) - the
+run. MIT.  - internal code (372 lines) - the
 leader's side of apply/revert/rotate, with BATCH=500, FRESH=3600 and the
 compaction pass.  Evidence of exercise, with its limits:
 yt-cluster-lite/tests/topology/34d_colenc.sh (104 lines, C1-C5) is in run_a.sh's
@@ -322,11 +320,11 @@ for orientation and not cited as evidence:
 cap/p1/16-consistency-as-configuration.md (house style, the shape of "Where
 the argument fails"), cap/p4/01-the-glue-moved-into-the-database.md (the
 part-contract framing this chapter follows), cap/p3/00-part.md, cap/part3.md,
-yt-cluster/ytserv/skv-secrets.md (D12, for the recovery-wrap finding), and
+an internal note (D12, for the recovery-wrap finding), and
 vkrinitsyn.github.io/yt/pillars.md (only pillar 14 is relevant, and only as
 the store this chapter depends on).  Nothing named by the plan was missing.
 Two things named in the plan's own prose turned out stale rather than absent:
-the part's 2026-11-21 Design warning, and secrets.md's "not built" line - both
+the part's 2026-11-21 Design warning, and an internal note's "not built" line - both
 listed under unsupported.
 
 ## The Russian titles

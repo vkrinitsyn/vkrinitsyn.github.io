@@ -400,9 +400,6 @@ Project material:
 - `yt-cluster-lite/tests/cluster-test1.md`, 2026-09-13 - the same measurements with a
   remote leader, which is where the 2.50 ms checkin stage comes from; the
   contrast is Chapter 18's subject.
-- `yt-cluster/shard.md` - shard and virtual partition design. Use case 1,
-  partition by `user_id` for a set of nodes, is the design document's own first
-  example of an entity boundary.
 - `cap.md` §1 - *Solving CAP: How YT Cluster Navigates the Impossible Triangle*,
   for the framing this chapter narrows.
 

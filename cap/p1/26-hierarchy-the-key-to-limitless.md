@@ -351,14 +351,6 @@ readable*, and it is narrower than it sounds.
 
 ## Sources
 
-- `yt-cluster/topology.md` - the five scaling surfaces with the thousand-node
-  figures, the square-root group size, the three independent switches and the
-  rule that the unconfigured path is the same code, the cross-cluster link
-  relations with their two rules, the already-built per-table routing fields and
-  the not-propagated-not-readable rule, the invariants including the relay role's
-  need for damping, and the open items with the thresholds named as guesses.
-- `yt-cluster/topology-long.md` - the per-surface derivation, the square-root
-  argument in full, and the socket and liveness totals flat against two tiers.
 - `yt-cluster-lite/tests/rmc/results.md` - the three-cluster estate: the run table,
   the four boundary faults, the five dial-rule faults, the final run's phases and
   timings, the write and refusal counts, the regression runs, the unit-test count

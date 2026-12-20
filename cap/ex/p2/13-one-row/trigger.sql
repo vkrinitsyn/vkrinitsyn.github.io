@@ -1,6 +1,6 @@
 -- The trigger that wakes a node, as ytserv creates it.
 --
--- This is the product's own SQL: ytserv/src/state/sge_worker.rs, trigger_sql(),
+-- This is the product's own SQL: internal code, trigger_sql(),
 -- with its two parameters filled in - schema `public`, table `sge_history` -
 -- and the message and channel constants of the same file substituted
 -- (MSG_ROLL, MSG_PLAN, MSG_SNAPSHOT, MSG_DUMP, CHANNEL). Shipped. Nothing in
@@ -36,6 +36,6 @@ CREATE TRIGGER yt_sge_roll AFTER INSERT ON public.sge_history FOR EACH ROW EXECU
 --   contains it and that the constant says `sge.rolling`.
 -- * pg_notify('yt_sge', NEW.id::text). The whole payload is the row's id. The
 --   notification only saves time: each node also looks at its own rows every
---   5 s - TICK in sge_worker.rs - so a row written while its ytserv was down
+--   5 s - TICK in internal code - so a row written while its ytserv was down
 --   is still found, and a notification sent while ytserv was away is not sent
 --   again. Shipped, that comment is on the constant.

@@ -180,7 +180,7 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
     feature's tables absent, a TOML file serves the role mappings while the
     other table operations are skipped. Sources: `signon/README.md` §Without a
     browser and §Architecture; `src/api.rs` (`TOUCH_EVERY`);
-    `yt-cluster/arch1_22.md` decision on signon's tables and the file fallback
+    an internal note decision on signon's tables and the file fallback
     (mechanism only).
 
 12. **What this design deliberately avoids**
@@ -276,9 +276,9 @@ Projected 24 K characters across 15 sections; the sources carry the chapter.
 - A large share of README/DESIGN - the updates-and-news mailing list, double
   opt-in, `mail_log`, the welcome and follow-up mail, the two mail providers,
   the six-language error-code table - is claimed by no Part 3 chapter. Chapter
-  17 covers `alerts.md` and feature `notify`, not this. Either chapter 06
+  17 covers an internal note and feature `notify`, not this. Either chapter 06
   absorbs the account-mail opt-out mechanics or the plan grows a row.
-- An author question for VERIFY.md: `yt-cluster/arch1_22.md` is headed 'Design
+- An author question for VERIFY.md: an internal note is headed 'Design
   only, nothing implemented yet' while its own section 4 marks the signon work
   [done] and tested but uncommitted. Which status the book prints for
   signon-in-YT needs the author's answer, not a guess.
@@ -322,7 +322,7 @@ verify, 60-second cooldown, 5 attempts, src/api.rs TOUCH_EVERY, src/lib.rs
 hourly sweep, src/ratelimit.rs the in-process scope admission); and
 signon/release-notes/{1.0.0,1.0.1,1.1.0,1.2.0}.md, which is where status is
 datable - 1.1.0 on 2026-11-22, 1.2.0 'Not published yet'.
-yt-cluster/arch1_22.md is the only yt-cluster document that mentions signon at
+an internal note is the only yt-cluster document that mentions signon at
 all; it is internal under R4 and carries owner-dated decisions and inline
 author notes, so only two mechanism facts are taken from it (signon's tables
 stay in the database with a TOML file fallback for role mappings, and etcds

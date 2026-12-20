@@ -363,7 +363,7 @@ that in a dry run a `V` or `R` script shows as its name only.
 `sge/release-notes/2.6.0.md` for what 2.6.0 added over the pinned image's
 version.
 
-`yt-cluster/sge_worker.md` section 12, *Decided* row 1, for the alternative
+an internal note, *Decided* row 1, for the alternative
 rejected on the cluster - "a roll of `plan:<id>` with a double check on each
 node at its turn" - and *Design* point 2 for "Nothing is tracked between plan
 and apply", which is the same decision stated as a design.

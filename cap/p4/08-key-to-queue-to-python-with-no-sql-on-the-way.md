@@ -407,15 +407,6 @@ Public, quotable with attribution:
   (`NOTIFY_TIMEOUT`). Test: `route::tests::the_cost_model_holds` and the queue
   tests listed in chapter 07, CI run 47381468400 of 2026-12-04 (`gh run view
   47381468400 -R vkrinitsyn/etcd --log`, `cargo test --all-features`).
-- `rppd` 0.2.23, commit `6f4e781`: `rppd/README.md` (etcd test example, Traffic
-  shaper, Tracing, End-to-end tests); `test_fn_etcd.py`; `rppd/src/rd_etcd.rs`
-  (`watch_merge`, `consume`, `aks`); `rppd/src/rd_rpc.rs` (`message`);
-  `rppd/src/rd_config.rs` (`prepare`, the executor, `queueing`);
-  `rppd/src/cadence.rs` (`cadence_seen`, `PERSIST_SEEN_SEC`);
-  `rppd/src/rd_breaker.rs` (`breaker_done`, `ack`); `rppd/src/rd_monitor.rs`
-  (`pick_node`); `rppd/src/py.rs` (the call's globals, the `etcd3` client);
-  `rppd/src/arg_config.rs` (`consume`, `db_tag`, `qkey`); `rppd/src/metrics.rs`;
-  `rppd-common/protos/rppc.proto` (`DbAction`).
 - `yt-cluster-lite/tests`: `cluster-test3.md` (Baseline, Results, Where the time
   goes), 2026-09-14; `cluster-test1.md` (Is the waste network, protobuf, or Rust
   async?), 2026-09-13; `pipeline/README.md` (the chain, Direct route, Results,

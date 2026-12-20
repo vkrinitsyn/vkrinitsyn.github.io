@@ -621,28 +621,12 @@ Public, quotable with attribution:
   "Auth - not adopted yet": the range check with adjacent grants together, the
   per-range transaction check, the 5-second cache, the approval feature reading
   roles and a subject, and what adopting Auth in YT means.
-- `ytproxy/README.md` (MIT), the security section's Subjects and Levels
-  paragraphs, and `ytproxy/src/security.rs` for the ids a subject's sessions
-  share and the per-session copy; `ytproxy/release-notes/0.2.0.md` for persons
-  and levels in the proxy.
 
 Release notes: `signon/release-notes/1.1.0.md` (2026-11-22: sign-in without a
 browser, key-range permissions and the TOML file, mapping rules and the
 subject's version, the token and the token page for a lower level, 197 tests)
 and `signon/release-notes/1.2.0.md` (published on crates.io 2026-11-29, though
 the note still says "Not published yet": ES256 tokens).
-
-Internal, read for mechanism and not reproduced: `signon/README.md` on the
-architecture, sign-in without a browser and key-range permissions, the file
-fallback, and LABAC's rules, levels, token and one mapping at a time; the
-crate's key-range and LABAC schema files, for every column's description; the
-crate's key-range source and tests, for the range decision and the fallback;
-the crate's LABAC source and tests, for claims, matching, the subject and its
-version, the lock, per-person levels, the token and the asked level;
-`yt-cluster/arch1_22.md` on the `signon` feature, for the subject table and the
-token's place in the cluster; the nightly's `deps` log of the run
-`20261204-050027`, for which of these tests a run executed and for `etcds`' and
-`ytproxy`'s tests that it ran.
 
 <!-- nav -->
 *[&larr; 3.09 LABAC defined](09-labac-defined.md) &middot; [up: Part 3](00-part.md) &middot; [3.11 RLS against LABAC &rarr;](11-rls-against-labac.md)*

@@ -39,14 +39,14 @@ insert into public.sge_history (source, source_type, version, msg)
 values ('roll', 'Y', '1.0', 'yt:roll');
 ```
 
-**Shipped**, `yt-cluster/sge_worker.md` section 5, and **tested** by W3, which is
+**Shipped**, an internal note **tested** by W3, which is
 that statement on a **follower**: the leader is not required, and the node the
 row was written on is the roll's origin. A trigger on `sge_history` wakes that
 node's `ytserv` once the row is committed; the trigger only saves time, because
 each node also looks at its own rows every 5 s, so a row written while its
 `ytserv` was down is still found.
 
-There is **no HTTP way in** - `sge_worker.md` section 10 lists that among what is
+There is **no HTTP way in** - an internal note lists that among what is
 not built. The row is the interface, and the same table carries the roll's
 progress and its outcome.
 
@@ -233,7 +233,7 @@ It will not copy files into your hosts either. Everything after that it does.
 
 **Nothing here was run**, so no timing, no row count and no transcript in this
 README came from a cluster. Every statement quoted is quoted from the test or
-from `sge_worker.md`.
+from an internal note.
 
 **It does not measure the window.** How long a roll takes, and so how long the
 cluster runs two schemas, is published nowhere; this chapter says so and leaves
@@ -256,7 +256,7 @@ is `ex/p2/08-diff-verdict/` - shipped in `sge` 2.6.0.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 1 for what the integration is and is not and
+an internal note - section 1 for what the integration is and is not and
 for the two workers, section 2 for module `M` and the config rows, section 3 for
 where scripts come from, section 5 for starting a roll, the order, the move, the
 30 s wait and the all-at-once setting, section 7 for the message table and the
@@ -266,7 +266,7 @@ section 10 for the absent HTTP way in.
 assertion groups; W1 to W4 are the ones used here, and `V1_0__a.sql` and
 `V2_0__block.sql` are its own scripts. `yt-cluster-lite/tests/topology/run_a.sh`
 `PART_2` for its nightly membership. `yt-cluster-lite/tests/topology/env.sh` lines 169
-to 172 for the deterministic node uuid, and `ytserv/src/state/stat.rs`, the
+to 172 for the deterministic node uuid, and internal code, the
 `DetailInfo` arm, for the `self` row that reports it.
 `sge/README.md` for the tool, its `psql` dependency and the rollback limit.
 `ex/README.md` defines the four classes.

@@ -18,7 +18,7 @@ chapter needs.
 1. **The roadmap has a date, and so does this chapter**
    Settles that every status statement in Part 5 is a snapshot with a
    timestamp, because the source documents say so themselves:
-   `ytcluster_ui/vue-plan.md` §0 opens "Written 2026-11-09 by a read-only
+   an internal note opens "Written 2026-11-09 by a read-only
    analysis. Nothing was built, run, committed or changed except this file",
    and its own note of 2026-11-14 says the server moved from Rocket to axum
    and the Ext JS files were removed *after* the plan was written - so the
@@ -28,7 +28,7 @@ chapter needs.
    of the shipped UI rather than the one being designed.
 
 2. **Works: the Vue app is the UI, and it lives inside the binary**
-   Settles the one unambiguously shipped item: `ytcluster_ui/README.md` §*The
+   Settles the one unambiguously shipped item: an internal note §*The
    web UI: the Vue app, built in* - Vue 3 built by Vite 8 with Rolldown,
    served at `/v`, `/` redirecting there (owner, 2026-11-11); `build.rs`
    compiles every file of `web/dist` into the binary so yui reads no UI file
@@ -54,7 +54,7 @@ chapter needs.
 4. **What phase 1 shipped, and the writes the interface still refuses to
    send**
    Settles the exact functional boundary of the shipped UI, from
-   `ytcluster_ui/web/README.md` §*Phase 1 coverage*: login with the DPoP
+   an internal note §*Phase 1 coverage*: login with the DPoP
    public key, logout, first-Root registration on HTTP 417, cluster list (`GET
    /c/cfg`), node configs and runtime state (`/c/stat/<cid>`, `/c/cfg/<cid>`,
    `/c/tree/<cid>`), light and dark theme, six locales (en, ru, fr, de, zh,
@@ -85,7 +85,7 @@ chapter needs.
 
 6. **Phases 2 to 8 were overtaken before they started**
    Settles that the phase table in the named source is no longer the plan.
-   `ytcluster_ui/TODO.txt` [apps] (owner, 2026-11-16) records plan C: screens
+   internal code [apps] (owner, 2026-11-16) records plan C: screens
    from config - Appsmith's concept, explicitly not its code, with reuse of
    its TypeScript judged impractical - an application being pages of widgets
    over queries kept as rows in a table like `yt_config`, drawn by both yui
@@ -264,7 +264,7 @@ chapter needs.
   The reconciliation does not exist in any source and must be flagged, not
   invented.
 - Part-wide roadmap coverage from the two named sources alone. The plan names
-  `ytcluster_ui/README.md` §§done, TODO and `vue-plan.md`; neither carries the
+  an internal note and `vue-plan.md`; neither carries the
   status of chapters 09-13's subjects. SSO status is in `README.md` §Sign-in
   and `release-notes/0.4.0.md`; LABAC and BPMN status is in `nocode.md` §5
   R4-R5 and `TODO.txt` [flows]; audit-in-the-interface status is in nothing
@@ -280,18 +280,18 @@ chapter needs.
 
 ## On the sources
 
-READ IN FULL OR IN THE RELEVANT PART: `ytcluster_ui/README.md` (7.8 K - the
+READ IN FULL OR IN THE RELEVANT PART: an internal note (7.8 K - the
 web-UI, run-as-a-service, `--sso` and one-config-with-ytctl sections, and the
-thin §§done/TODO); `ytcluster_ui/vue-plan.md` (52 K - §0 tree state, §1 the
+thin §§done/TODO); an internal note (52 K - §0 tree state, §1 the
 30-screen table, §2a-2d the 66 mounted routes plus the unmounted and the
 proposed, §3 the TUI features the web lacks, §4 the auth/config gap and
 options A-D, §5 the ten-phase table and the three gates, §7 findings F1-F12,
-§8 decisions D1-D6); `ytcluster_ui/TODO.txt` (6.8 K - [audit], [web],
-[nocode], [apps] plan C, [flows]); `ytcluster_ui/web/README.md` (3.7 K -
+§8 decisions D1-D6); internal code (6.8 K - [audit], [web],
+[nocode], [apps] plan C, [flows]); an internal note (3.7 K -
 phase-1 coverage and what is not in it, the setup token, the locale check);
-`ytcluster_ui/nocode.md` §§5, 5.1, 6.1-6.5, 7 (the costed phase table, the
-milestones, D1-D9, Q1-Q4); `ytcluster_ui/release-notes/0.4.0.md`;
-`ytcluster_ui/version.md`; `vkrinitsyn.github.io/yt/pillars.md` pillars 22-30.
+an internal note-6.5, 7 (the costed phase table, the
+milestones, D1-D9, Q1-Q4); an internal note;
+an internal note; `vkrinitsyn.github.io/yt/pillars.md` pillars 22-30.
 VERIFIED AGAINST THE LIVE TREE, 2026-11-30 (derived facts, tagged as such in
 the chapter, with the file and line): `/api/v1` is now mounted at
 `src/ytc/mod.rs:160` and its three routes are POST (`src/api/mod.rs:39-43`),
@@ -308,16 +308,16 @@ across `src/`; `.github/workflows/` then held only `audit.yml` (now also
 NEEDED: `PLAN.md` §"Where the source material is" has no row for
 `ytcluster_ui`, so its "everything else -> `../../yt-cluster/`" rule points
 Part 5 at the wrong place. `ytcluster_ui` is its own sibling repository at
-`ytcluster_ui/`, and `README.md`, `TODO.txt`, `vue-plan.md`, `nocode.md`,
+internal code, and `README.md`, `TODO.txt`, `vue-plan.md`, `nocode.md`,
 `sso.sample.toml`, `version.md`, `release-notes/` and `web/README.md` are all
-there - nothing named for Part 5 is under `yt-cluster/`. The plan already
-cites `ytcluster_ui/TODO.txt` for chapter 04, so the repository is known; the
+there - nothing named for Part 5 is under internal code. The plan already
+cites internal code for chapter 04, so the repository is known; the
 location table just needs the row. `combined-config.md` (chapter 06's source)
 was not looked for in this task.  NOT FOUND: no `yui`-related material in
 `yt-cluster-lite/tests/` (a recursive grep there was abandoned after it exceeded
 two minutes on the network drive, so this is "not found within the time
 taken", not "confirmed absent"). The yui suites live in
-`ytcluster_ui/tests/` instead (SUITES.md).
+internal code instead (SUITES.md).
 
 ## The Russian titles
 

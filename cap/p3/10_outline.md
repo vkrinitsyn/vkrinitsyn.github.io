@@ -109,7 +109,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
    `signon/src/labac_test.rs`
    `a_subject_is_made_of_the_claims_and_versioned_by_its_access`,
    `remaps_one_at_a_time_and_rules_that_do_not_read`,
-   `subjects_and_the_acl_in_the_database`; `arch1_22.md` §4 (the subject table
+   `subjects_and_the_acl_in_the_database`; an internal note (the subject table
    replicated, each node reading it locally).
 
 8. **Named levels: the highest rule, and a person's own row above it**
@@ -157,7 +157,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     `verify`, `current`, `MAX_TTL`); `signon/src/labac_test.rs`
     `a_token_carries_the_subject_and_its_version`, `tokens_and_levels`,
     `no_enter_token_under_a_pem`; `signon/README.md` §LABAC the token and
-    §Keys and what the tables keep (1.2.0) "Token keys"; `arch1_22.md` §4 (JWT
+    §Keys and what the tables keep (1.2.0) "Token keys"; an internal note (JWT
     carries the subject's id and version).
 
 11. **A level asked lives in the session, never in the shared ids**
@@ -175,7 +175,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     `signon/src/labac_test.rs` `the_levels_a_call_asks`,
     `the_token_page_and_the_levels_asked`;
     `yt-cluster-lite/tests/labac/40_login.sh` (the asked-level checks and the two
-    403s); `arch1_22.md` §6 (the per-session epoch, the token reaching the
+    403s); an internal note (the per-session epoch, the token reaching the
     proxy by `SET` or as the password).
 
 12. **Groups change at the provider: five people, two modes, the old token
@@ -208,7 +208,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     built on the other - stated here, priced in the next section. Source:
     `signon/schema_permissions.yaml` (read per request); `signon/README.md`
     §Using it; `etcd/agent.md` §Auth (the 5 s cache) and §Known gaps ("a
-    revoked role or session works on for up to 5 s"); `arch1_22.md` §§4-5;
+    revoked role or session works on for up to 5 s"); an internal note-5;
     `yt-cluster-lite/tests/labac/60_regroup.sh` (the sleep and the refusal).
 
 14. **Where the argument fails**
@@ -231,7 +231,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     is then only partly signon's; and the two internal notes disagree on
     whether a person's subject reaches the proxy, the later one recording it
     as built and the public fixture exercising it, both calling the code
-    uncommitted. Source: `arch1_22.md` §§4-6; `etcd/agent.md` §Auth - not
+    uncommitted. Source: an internal note-6; `etcd/agent.md` §Auth - not
     adopted yet, §Known gaps; `signon/README.md` §§Architecture, LABAC (OPA).
 
 15. **What follows**
@@ -240,7 +240,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     enforced - in Rust, in SQL beside row-level security, or as a statement
     rewrite in the proxy - and what each gives up; chapter 12 then makes the
     level a schema artifact. Source: `cap/PLAN.md` §4 Part 3 rows 11-12;
-    `arch1_22.md` §6 (the two modes, `rls` and `lsr`).
+    an internal note (the two modes, `rls` and `lsr`).
 
 ## What no source provides
 
@@ -310,8 +310,8 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 Both sources the plan row names exist and were read. `signon/README.md` is at
 signon/README.md (41,968 bytes); its §permissions is the section headed
 "Without a browser (`signon::api`), and key-range permissions (feature
-`permissions`)", lines 169-205, and §LABAC runs 206-291. `arch1_22.md` is at
-yt-cluster/arch1_22.md (37,366 bytes); the relevant parts are §4 "signon
+`permissions`)", lines 169-205, and §LABAC runs 206-291. an internal note is at
+an internal note (37,366 bytes); the relevant parts are §4 "signon
 `labac` feature" (lines 174-252) and §6 "Security modes, persons and the
 schema map" (lines 253-399).  Beyond the row, five further sources carry this
 chapter and should be added to the plan row: signon/schema_permissions.yaml
@@ -327,18 +327,18 @@ and the 5-second cache); and yt-cluster-lite/tests/labac/ - README.md, signon.js
 whole mapping path and the only place its outcomes are asserted literally.  R4
 handling. `yt-cluster-lite/tests/**` and `etcd/` are public and quotable with
 attribution, so the fixture's rules, people and asserted answers, and the etcd
-Auth contract, can be reproduced. `signon` and `yt-cluster/arch1_22.md` are
+Auth contract, can be reproduced. `signon` and an internal note are
 internal. signon's identifiers are nevertheless safe to name: the crate is
 published and the fixture builds against signon 1.1 from crates.io, so
 `labac_rules`, `role_permissions`, `labac_levels` and `labac_subjects` are
 public API surface, consistent with the plan's "mechanism plus public
-identifiers only" assumption. `arch1_22.md` is a dated decision log with owner
+identifiers only" assumption. an internal note is a dated decision log with owner
 attributions, review counts and uncommitted-work notes: used here for status
 and for the proxy-side mechanism only, never quoted, and its review lists are
 not reproduced. No key, certificate or credential was read; `env.sh` in the
 fixture holds per-run container passwords and is referenced only for the fact
 that they are per-run.  One status conflict to resolve before writing, and it
-belongs in the chapter rather than being smoothed over: §4/§5 of arch1_22.md
+belongs in the chapter rather than being smoothed over: §4/§5 of an internal note
 record that a person's subject through the proxy (a JWT login) is not built,
 while §6, dated a day later, records persons as done in the proxy's own
 security module, and the public fixture drives a person's token end to end in

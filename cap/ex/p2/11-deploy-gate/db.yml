@@ -8,7 +8,7 @@
 # standing and the file should not hide it:
 #
 #   plan, approval, roll, contract   SHIPPED. These four are the sample
-#     workflow of yt-cluster/sge_worker.md section 5, A CI's plan, review and
+#     workflow of an internal note CI's plan, review and
 #     roll, with its own environments, its one-node rule and psql as its only
 #     tool. The contract job is section 5's sentence that the contract step is
 #     its own roll, after the app is out, made into a job.

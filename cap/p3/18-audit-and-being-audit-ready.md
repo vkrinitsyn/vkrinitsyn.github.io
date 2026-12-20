@@ -457,9 +457,6 @@ Public, quotable with attribution:
 - YT Cluster release notes 1.21.7 (published 2026-11-28) and YT Cluster lite
   release notes 1.21.7: the append-only audit of encrypted columns, synced by
   `ytctl` with the job table.
-- `ytproxy/README.md` (MIT), sections Rewriting the SQL (the two modes and a
-  person's node user) and Column encryption (the audit, the jobs, the
-  example configuration); `ytproxy`'s audit writer in its source.
 - `signon/schema.yaml` (MIT): the authentication events table and its column
   descriptions; `signon/README.md`, Environment (the forwarded client
   address); `signon`'s audit insert and its comment.
@@ -467,9 +464,6 @@ Public, quotable with attribution:
   the note says it is not): the audit of label and grant changes.
 - `yt-cluster-lite/tests` (PolyForm Noncommercial), the topology script for the
   column encryption's audit table and job approval. Listed; no run cited.
-- Licence files: `yt-cluster/ytctl/LICENSE`, `yt-cluster-lite/tests/LICENSE`, and
-  the MIT licences of `yt-cluster-lite`, `ytproxy`, `signon`, `etcd`, `rppd`,
-  `sge` and `diff-doc-rs`.
 - `yt-cluster-lite/SECURITY.md` and `sge/SECURITY.md`: reporting a
   vulnerability and the supported versions.
 - `yt/pillars.md`, pillar 24.

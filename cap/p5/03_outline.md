@@ -19,7 +19,7 @@ chapter needs.
    yui is its own crate and binary (`yui` 0.4.0, MIT, a Vue 3 app on an axum
    server), not a page inside ytserv and not a second control plane: the whole
    operator console is one executable plus a browser. Sources:
-   ytcluster_ui/Cargo.toml (name, version, axum 0.8, hyper, tokio-rustls, the
+   internal code (name, version, axum 0.8, hyper, tokio-rustls, the
    signon crate built in), README.md §The web UI: the Vue app, built in;
    observed, not measured: target/release/yui is 36,212,376 bytes in the tree
    (built 2026-11-29) against a 256 KB web/dist.
@@ -42,7 +42,7 @@ chapter needs.
    build_proxy_ui.sh additionally refuses when web/dist/index.html is absent
    and only warns when dist is older than its sources. At runtime the mount
    prints `web-not-built` and serves the API alone. Sources: build.rs,
-   yt-cluster/build_proxy_ui.sh, src/web.rs `mount`, locales/en.toml line 66.
+   internal code, src/web.rs `mount`, locales/en.toml line 66.
 
 4. **The front-end build refuses before Vite runs, and six languages are a
    test, not a review**
@@ -108,8 +108,8 @@ chapter needs.
    working directory with the move and enable commands printed; the file is
    0640 because ExecStart carries the database password, and `unit_arg`
    single-quotes and doubles `%` after a percent-encoded password broke the
-   unit (fixed 2026-11-10). Sources: yt-cluster/ytctl/src/consts.rs
-   (`YT_UI_*`), ytctl/src/actions/server_install.rs (`ui_exec` and its test),
+   unit (fixed 2026-11-10). Sources: internal code
+   (`YT_UI_*`), internal code (`ui_exec` and its test),
    src/main.rs (`unit_text`, `create_systemd_service`, `unit_arg`,
    `write_unit_file` and their tests).
 
@@ -122,7 +122,7 @@ chapter needs.
     than replaced, and a dry run makes neither. On yui's side the key must
     decode to exactly 32 bytes or the process exits 7, and a missing file
     offers to generate one or exits 5. Sources:
-    ytctl/src/actions/server_install.rs (`ui_identity`, `ui_key_text`,
+    internal code (`ui_identity`, `ui_key_text`,
     `UI_NEW_UUID`), src/main.rs key handling and exit codes, vue-plan.md §4.1.
 
 11. **Under systemd nobody answers the first-start questions**
@@ -196,7 +196,7 @@ chapter needs.
   Everything in the chapter about serving is 'shipped' and 'tested by unit
   test', never 'measured'.
 - Live browser runs exist now: the browser suites S1 (Register) and S9
-  (screens) in `ytcluster_ui/tests` passed on 2026-12-06 (SUITES.md).
+  (screens) in internal code passed on 2026-12-06 (SUITES.md).
   What S9 (`tests/screens_test.rs`, headless Chrome at its default window)
   checks: the Clusters list and side navigation, a cluster's page with its
   node and the Runtime tab, the role badge, the language switch (German
@@ -227,11 +227,11 @@ chapter needs.
 ## In the contract, in no source read
 
 - The plan row's thesis is fully supported, but its source list is not:
-  'ytcluster_ui/README.md' alone supports perhaps a third of the chapter. The
+  'an internal note' alone supports perhaps a third of the chapter. The
   serving contract, the build chain, the listener, the unit and the
   first-start defaults come from build.rs, src/web.rs, src/http.rs,
   src/main.rs, src/ytc/mod.rs, src/ytc/config.rs, web/package.json,
-  web/vite.config.ts, web/README.md and ytctl/src/actions/server_install.rs -
+  web/vite.config.ts, web/README.md and internal code -
   the plan entry should be widened to name them rather than the chapter
   narrowed.
 - 'Shipped inside the binary' cannot be priced from any source: no measurement
@@ -250,7 +250,7 @@ chapter needs.
 ## On the sources
 
 All sources named by the plan row were found and read; nothing was missing.
-Primary: ytcluster_ui/README.md (7,800 bytes - §§'The web UI: the Vue app,
+Primary: an internal note (7,800 bytes - §§'The web UI: the Vue app,
 built in', 'Run as a service', 'One config with ytctl's TUI'), build.rs
 (3,481), src/web.rs (9,082, including its four tests), src/http.rs (21,805 -
 constants, tls_config, serve_at_most), src/ytc/mod.rs (14,723 - app_with,
@@ -264,8 +264,8 @@ src/locale_test.rs, src/api/mod.rs, Cargo.toml, TODO.txt, vue-plan.md (52,070
 web/vite.config.ts, web/scripts/check-locales.mjs, web/public/theme-init.js,
 web/dist/ (index.html 617 bytes, 11 assets, 256 KB total), locales/en.toml and
 ru.toml, release-notes/0.4.0.md, version.md. Service side:
-yt-cluster/ytctl/src/consts.rs, ytctl/src/actions/server_install.rs (ui_exec,
-ui_identity, ui_key_text and tests), yt-cluster/build_proxy_ui.sh.
+internal code, internal code (ui_exec,
+ui_identity, ui_key_text and tests), internal code
 Three places where the docs are behind the code, so the chapter must prefer
 the code and say so: (1) vue-plan.md F7/D4 says keep /api/v1 unmounted, but
 src/ytc/mod.rs mounts it and src/api/mod.rs resolves URLs server-side from ids

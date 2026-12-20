@@ -618,7 +618,7 @@ Public, quotable with attribution:
 
 Release notes: `signon/release-notes/1.1.0.md` (197 tests with every
 feature) and `1.2.0.md` (published on crates.io 2026-11-29, though the note
-says it is not); `ytproxy/release-notes/0.2.0.md` (492 unit tests with its
+says it is not); ytproxy 0.2.0 (492 unit tests with its
 `labac` feature, the two modes);
 `schema_guard/release-notes/2.5.0.md` (219 tests, 15 on a real PostgreSQL
 server, 9 on the row-level security policies).

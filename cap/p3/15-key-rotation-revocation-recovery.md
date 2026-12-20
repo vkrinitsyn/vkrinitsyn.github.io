@@ -617,19 +617,8 @@ Noncommercial):
   default, retirement, recovery, the CA per version with revocation lists.
 - `release-notes/1.20.8.md` - the rotation of a value and its defaults.
 
-Published release notes: `yt-cluster/release-notes/1.21.7.md` (`ytproxy`
+Published release notes: YT Cluster 1.21.7 (`ytproxy`
 retired as a node; the column encryption's three jobs and their approval).
-Public documentation: `ytproxy/README.md`, section Column encryption (the
-groups' JSON with the current and previous secret and the version column,
-the encryption level, the use count, the jobs).
-
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/ytserv/skv-secrets.md` on the rules, the key hierarchy and its
-versions, genesis, paused, retired and re-admitted nodes, rotation, the
-rotation of a value, the failure table, the operator surface, the
-configuration and what is built; `yt-cluster/secrets.md` on the column
-encryption's configuration and its apply, revert and rotation; the module
-header of the leader's column-encryption jobs in `ytserv`.
 
 External: none.
 

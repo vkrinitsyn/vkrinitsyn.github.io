@@ -150,7 +150,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
     no `TRUNCATE`, so nothing detects a schema change for you; and the node is
     a leaf with one writing az per table, so the mixed-schema problem chapter
     12 prices never arises there because there is no second writer to be mixed
-    with. Backed by yt-cluster/yt-lite.md §6.1, §6.2 and §8.1 and
+    with. Backed by an internal note and
     yt-core/README.md §Limits.
 
 14. **Where the argument fails**
@@ -220,13 +220,13 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
 
 ## In the contract, in no source read
 
-- The plan row's two named sources do not support the chapter. `sqlite.md` is
+- The plan row's two named sources do not support the chapter. an internal note is
   an analysis of SQLite/Turso as a *host for a cluster node* - hooks, virtual
   tables, a closed `cdylib`, the engine choice - and contains nothing about
   one declaration deployed to several engines; its only type content is the
   four-row wire subset (`INTEGER`/`REAL`/`TEXT`/`BLOB` to
   `int8`/`float8`/`text`/`bytea`, §8.6), which is what the replication wire
-  carries, not a schema mapping. `yt-lite.md` carries one line about
+  carries, not a schema mapping. an internal note carries one line about
   `yt-lite-mysql` and the clause 'the schema migrated from the cluster's
   PostgreSQL first', plus the limits. The chapter as contracted has to be
   written from `schema_guard/yaml.md`, `schema_guard/src/mappings/*`,
@@ -244,7 +244,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   SQLite's rebuild is one transaction, and PostgreSQL's is sge's transactional
   deploy - and no source compares the three outcomes or says what an operator
   should do after a half-applied MySQL run.
-- `sqlite.md` cannot be cited as current. yt-lite.md §15 records that its
+- an internal note cannot be cited as current. an internal note records that its
   sections 3, 5, 6 and 8.4 are wrong and 'not yet corrected there' - Turso
   refuses a trigger's write to a virtual table, and SQL `load_extension()` is
   off by default - and that §§8.0, 8.1, 8.4, 8.5 and 9.3 were replaced by the
@@ -252,7 +252,7 @@ Projected 27 K characters across 15 sections; the sources carry the chapter.
   and those belong to Part 4 chapter 13.
 - No source supports a cross-engine story for chapter 13's rolling migration
   or chapter 15's rppd schema-version requirements. The roll is PostgreSQL's
-  alone (`ytserv/src/state/sge_worker.rs`), and yt-lite.md §6.2 lists 'no
+  alone (internal code), and an internal note lists 'no
   cluster-level sge' as a limit of the lite form, so the chapter must not
   imply that the node-by-node roll travels with the schema.
 
@@ -262,7 +262,7 @@ PLAN.md read: §4 'Part 2 - SGE: schema in a cluster' (line 798), the author's
 verbatim outline (the bullet 'hybrid approach - same schema for different DB:
 Postgres, MySQL and SQLite' is this chapter's), and row 16: thesis
 'PostgreSQL, MySQL, SQLite from one declaration, and the honest limits of
-that', sources `sqlite.md`, `yt-lite.md'. Part annotation read at
+that', sources an internal note, an internal note'. Part annotation read at
 cap/p2/00-part.md ('One declaration against PostgreSQL, MySQL and SQLite, with
 the limits of that stated rather than implied'). House style absorbed from
 cap/p1/16-consistency-as-configuration.md (29.9 K, 14 H2) and
@@ -270,14 +270,14 @@ cap/p4/01-the-glue-moved-into-the-database.md (15.8 K, 11 H2), whose job -
 publish each subsystem's own contract rather than let Part 1's guarantees
 travel - is the same job this chapter does for the schema. Russian titles
 modelled on cap/ru/p1/16-consistency-as-configuration.md.  BOTH NAMED SOURCES
-EXIST AND WERE READ IN FULL: yt-cluster/sqlite.md (44,749 bytes, 766 lines,
-dated 'Analysis only, 2026-11-12. No code written.') and yt-cluster/yt-lite.md
+EXIST AND WERE READ IN FULL: an internal note (44,749 bytes, 766 lines,
+dated 'Analysis only, 2026-11-12. No code written.') and an internal note
 (44,825 bytes, 721 lines, a plan of 2026-11-12 with an 'Applied (2026-11-13)'
 section). Neither is about schema portability; see `unsupported`. From
-yt-lite.md this chapter uses only: line 30-32 (`yt-lite-mysql`, yt-core
+an internal note this chapter uses only: line 30-32 (`yt-lite-mysql`, yt-core
 feature `mysql`, 2026-11-19, 'the schema migrated from the cluster's
 PostgreSQL first'), §6.1/§6.2 (leaf only, one writing az per table, 'No
-cluster-level sge'), §8.1 (no DDL hook, no TRUNCATE), §15 (what in sqlite.md
+cluster-level sge'), §8.1 (no DDL hook, no TRUNCATE), §15 (what in an internal note
 is superseded or wrong), §16.4 ('One schema name (embedded)': SQLite has no
 schemas, so two tables of the same name in different schemas above cannot both
 come down).  THE ACTUAL GROUND TRUTH, all read: schema_guard/yaml.md (3,202
@@ -319,13 +319,12 @@ compiled only when someone asks. The live MySQL tests additionally carry
 MySQL as 'tried on a live MySQL 8.0'. Not built: `sge-oracle`; sge's config
 file, data files, compare, digest, git and zip sources on the two new
 binaries; their image and rpm builds ('run once on lab10'). Design/plan only:
-everything in sqlite.md, and the parts of yt-lite.md outside its 'Applied'
+everything in an internal note, and the parts of an internal note outside its 'Applied'
 section.  Two plan defects worth reporting to the author beyond this chapter's
 row: (1) PLAN.md line 739 (Part 4 row 15, 'Hybrid clusters: PostgreSQL, MySQL,
 SQLite') cites 'Part 2 ch. 15', but Part 2 ch. 15 is 'Server functions and
 schema version requirements' - the cross-reference almost certainly means Part
-4 ch. 16, this chapter. (2) Part 4 rows 13-15 own the engine choice (sqlite.md
-§§9.1-9.2), the lite node as a leaf az and the hybrid topology; this skeleton
+4 ch. 16, this chapter. (2) Part 4 rows 13-15 own the engine choice (an internal note-9.2), the lite node as a leaf az and the hybrid topology; this skeleton
 deliberately leaves all three to them and keeps to the schema, so the two
 parts do not argue the same material twice.
 

@@ -5,7 +5,7 @@
 -- Module M of yt_config is the switch. Empty, there are no rolls and the
 -- worker is off; once it holds a row, every node creates the history table
 -- and its trigger in each of its databases, a node that joins later too
--- (shipped, yt-cluster/sge_worker.md section 2). Tested: W1 of
+-- (shipped, an internal note). Tested: W1 of
 -- yt-cluster-lite/tests/topology/38_sge_worker.sh waits for the trigger on every
 -- node, and W1b reads the worker as `idle` afterwards.
 --
@@ -59,7 +59,7 @@ select value
 
 -- 5. undo: emptying module M turns the worker off cluster-wide. It does not
 --    drop the history table, and it does not undo an applied version -
---    nothing does (sge_worker.md section 8).
+--    nothing does (an internal note).
 -- begin;
 -- delete from yt_config where module = 'M';
 -- select yt_complete(true);

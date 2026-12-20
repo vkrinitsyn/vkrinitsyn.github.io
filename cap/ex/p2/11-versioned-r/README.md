@@ -242,7 +242,7 @@ rollback-like move and its impossibility where the schema moved without a
 number. A design position and worked practice under the product's older name,
 for one database; no figure in it is a measurement.
 
-`yt-cluster/sge_worker.md` section 6 for the write rule the derived
+an internal note for the write rule the derived
 consequences above rest on, and `sge/rollout.md` item 7 for the designed
 relaxation a filling trigger would opt out of.
 

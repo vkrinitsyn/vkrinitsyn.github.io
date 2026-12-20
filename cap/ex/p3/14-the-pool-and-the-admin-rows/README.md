@@ -105,6 +105,6 @@ when it finishes.
 
 The test names and the run are the nightly's `deps` log of the run
 `20261204-050027`; what each test checks is read from `ytproxy`'s
-`src/server/tests.rs`, `src/pool/tests.rs`, `src/route/inspect.rs` and
-`src/server/show.rs` (MIT), and which modules its features switch on from
+internal code, internal code, internal code and
+internal code (MIT), and which modules its features switch on from
 `src/lib.rs` and its manifest.

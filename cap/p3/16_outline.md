@@ -21,7 +21,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    all - etcd/release-notes/0.25.0.md, etcd/agent.md §'Approvals - not adopted
    yet', etcd/src/approve_test.rs (9 named unit tests),
    etcd/tests/approvals.rs (3 named integration tests), and the status line in
-   ytcluster_ui/nocode.md §1 ('built and tested in etcd 0.25; not in YT yet').
+   an internal note ('built and tested in etcd 0.25; not in YT yet').
 
 2. **A gated queue holds the message; the producer and the consumer do nothing
    new**
@@ -114,8 +114,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     queue and when it is withdrawn, so the shipped gate leaves no record of
     the decision it enforced; the sign-off row that would keep an account, a
     time and a hash of what was signed is design, not product
-    (etcd/approval.md §The state; the designed table in ytcluster_ui/nocode.md
-    §6.1, used for mechanism only under the plan's disclosure rule). Forwards
+    (etcd/approval.md §The state; the designed table in an internal note for mechanism only under the plan's disclosure rule). Forwards
     to ch. 18.
 
 12. **What has to land before the cluster can use any of it**
@@ -137,7 +136,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     task's completion count, candidate groups as ACL entries at the approve
     level, timers as scheduled functions, the order and the branches the
     executor's business, with self-approval refused added inside etcd's vote
-    (ytcluster_ui/nocode.md §5 R5 and §4; mechanism only, status Design,
+    (an internal note R5 and §4; mechanism only, status Design,
     nothing built). The modelling itself is Part 5 ch. 11.
 
 14. **Where the argument fails**
@@ -234,13 +233,13 @@ lets the gate be tagged tested rather than shipped; signon/README.md §The
 approval scale (`labac::APPROVAL_ACTIONS`, signon 1.1) and
 signon/schema_labac.yaml (the action-level table's description confirms the
 1-6 scale independently of etcd).  The plan's second source, `ytcluster_ui`,
-resolves to ytcluster_ui/nocode.md (34 K, §§1, 4, 5 R5, 6.1, 6.5 read) and
+resolves to an internal note (34 K, §§1, 4, 5 R5, 6.1, 6.5 read) and
 TODO.txt `[flows]`. Both are internal under the plan's disclosure rule, so
 they are used for mechanism only: no owner names, no dated deliberations, no
-phase, line or token estimates, no TODO text quoted. nocode.md §1's own status
+phase, line or token estimates, no TODO text quoted. an internal note's own status
 row is the sentence to lean on, and §5 R5 is the authoritative list of what
 the gate lacks.  Boundary with other chapters, under the one-source-of-truth
-rule: nocode.md §§2-4, 6 and 8 (candidates, the four measures, the phase plan,
+rule: an internal note-4, 6 and 8 (candidates, the four measures, the phase plan,
 SQLPage) belong to Part 5 ch. 07 and 08, and BPMN modelling to Part 5 ch. 11 -
 so this chapter publishes the gate's contract and forwards the drawing. The
 queue contract it inherits is already published in Part 4 ch. 07 from
@@ -249,9 +248,9 @@ invented: no `nocode/` suite in yt-cluster-lite/tests (the directory listing has
 labac, migrate, llm, security, jepsen and others, no nocode); no approval or
 resume template in signon/notify-templates.toml, only the generic `{link_url}`
 per channel; no BPMN file located - a recursive search of the UI repository
-over the network drive timed out, but nocode.md states the BPMN phase is
+over the network drive timed out, but an internal note states the BPMN phase is
 unbuilt, so the absence follows from the doc as well. signon/DESIGN.md
-contains nothing on approvals. signon/priv.key and ytcluster_ui/priv.key were
+contains nothing on approvals. signon/priv.key and internal code were
 not opened.  Path note: `etcd/approval.md` in the plan means etcd/approval.md;
 the site's abridged etcd/README.md (610 bytes) was not used.  Section tail:
 the written chapter will carry the house Examples, Figures and Sources

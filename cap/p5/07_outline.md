@@ -21,7 +21,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    BPMN-style flows with approvals, built on what YT already has (yui, etcds,
    rppd, signon), reusing published formats where they fit, and taking no AGPL
    code; PostgreSQL only, a lite node's SQLite or MySQL out of scope. Source:
-   ytcluster_ui/nocode.md lines 3-9 and §5 R7.
+   an internal note lines 3-9 and §5 R7.
 
 2. **What already exists, so a base only has to supply a definition format**
    The engine pieces are built and the forms exist in part, which is why the
@@ -32,7 +32,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    ytctl's three TUI config editors that already build screens from the
    database's own metadata. What is missing is named exactly: a definition
    format, the same forms in yui, and an executor. Source:
-   ytcluster_ui/nocode.md §1 and its reuse table.
+   an internal note reuse table.
 
 3. **Twenty-three candidates, in one table**
    The candidate table reproduced as the source gives it - project, licence as
@@ -43,7 +43,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    Forms, react-jsonschema-form, SurveyJS, Form.io, form-js), the BPMN 2.0
    standard itself, bpmn-js, and SQLPage; with the source's own rule that
    where a project's docs said nothing the cell says so. Source:
-   ytcluster_ui/nocode.md §2.
+   an internal note
 
 4. **A licence decides more than a feature list**
    The licence column is what removes most of the field, and the removals are
@@ -54,7 +54,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    a licence), bpmn.io's own non-SPDX licence, and Retool closed. What
    survives: Apache-2.0 (Kestra, Flowable, dag-factory, Appsmith,
    react-jsonschema-form), MIT (JSON Forms, SurveyJS's library, Form.io,
-   Baserow's core, SQLPage). Source: ytcluster_ui/nocode.md §2 licence column,
+   Baserow's core, SQLPage). Source: an internal note licence column,
    §4 "Not bases", §7 Q1-Q4.
 
 5. **A format with no spec is a dependency on someone's next release**
@@ -65,7 +65,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    published spec, so reading them ties YT to another product's next release;
    and wmill.yaml is not a flow format at all but the Windmill CLI's sync
    settings over a repo layout - only its idea, forms and flows as files in
-   git synced both ways, is worth keeping. Source: ytcluster_ui/nocode.md §2
+   git synced both ways, is worth keeping. Source: an internal note
    closing note and §3 "Reuse".
 
 6. **The four measures, and what each one actually found**
@@ -78,7 +78,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    reads; OpenFlow's module kinds and per-step controls map one by one onto
    rppd steps, sub-flows and etcd's gate, and JSON Forms' renderers are a
    registry that custom widgets extend; a BPMN engine is large and YT needs a
-   subset only. Source: ytcluster_ui/nocode.md §3.
+   subset only. Source: an internal note
 
 7. **Flows: OpenFlow as the format, the executor ours**
    The first preferred base: a flow is an OpenFlow document - YAML in git,
@@ -88,8 +88,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    suspend step's fields (number of approvals, resume form, groups that may
    approve, self-approval) are to be read against openflow.openapi.yaml, and
    that etcd's gate has need and the groups' levels from signon but no
-   self-approval check yet. Source: ytcluster_ui/nocode.md §4.1, §5 R5;
-   ytcluster_ui/TODO.txt [flows].
+   self-approval check yet. Source: an internal note R5;
+   internal code [flows].
 
 8. **Forms: JSON Schema plus a UI schema, one row per form**
    The second preferred base: one row per form holding the data schema and the
@@ -99,8 +99,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    is what settles it over react-jsonschema-form (Apache-2.0, React only),
    SurveyJS and Form.io, which carry comparable formats but no Vue renderer -
    it takes most of plan C's 2,500-3,500 line renderer off the work. Source:
-   ytcluster_ui/nocode.md §4.2, §2 JSON Forms row, §3 "Complexity";
-   ytcluster_ui/TODO.txt [apps] item 4.
+   an internal note JSON Forms row, §3 "Complexity";
+   internal code [apps] item 4.
 
 9. **BPMN 2.0: import and export, not an engine**
    The third preferred base, deliberately narrower than the others: the subset
@@ -111,7 +111,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    BPMN, with elements outside the subset refused by name and a user task's
    form-js JSON converted to a form row; no engine is built, because Flowable
    and Camunda are Java services and YT needs the subset only. Source:
-   ytcluster_ui/nocode.md §4.3, §3 "Complexity".
+   an internal note "Complexity".
 
 10. **The imports that stay read-only, and the files in git**
     The two bases that are accepted but deferred: Kestra YAML and Airflow
@@ -121,7 +121,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     and flows go to which cluster with ytctl --sync pull|push. Both are marked
     optional in the plan's own phase table (P9, P10), which is how the chapter
     states their status without borrowing chapter 08's content. Source:
-    ytcluster_ui/nocode.md §4.4-4.5, §6.2 rows P9 and P10.
+    an internal note-4.5, §6.2 rows P9 and P10.
 
 11. **SQLPage, measured against the requirements**
     The one candidate given its own evaluation: a Rust web server (actix-web,
@@ -133,7 +133,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     the component and the rows that follow fill it; pages can live in a table
     sqlpage_files instead of files; then the requirement-by-requirement table
     - R1 yes, R2/R3/R6 by hand, R4 only through ytproxy, R5 not at all, R7
-    yes, no-code no, one UI with yui no. Source: ytcluster_ui/nocode.md §8.
+    yes, no-code no, one UI with yui no. Source: an internal note
 
 12. **Why SQLPage was refused, and where it stays**
     The owner's decision of 2026-11-25, with its reasons quoted rather than
@@ -146,8 +146,8 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     sqlpage_files synced like any table. And what replaces it: YAML forms in
     rows generated from the sg schema without a model, drafted or refined by
     calls to the local model and every answer validated before it is saved,
-    which adds 400-800 lines to P1-P2. Source: ytcluster_ui/nocode.md §8
-    verdict and decision; yt-cluster/llm/agent.md for the model service the
+    which adds 400-800 lines to P1-P2. Source: an internal note
+    verdict and decision; an internal note for the model service the
     decision calls.
 
 13. **Where the argument fails**
@@ -163,14 +163,14 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     (D9); no candidate was installed or run, so "complexity" is a line
     estimate and "extensibility" a reading of docs; and popularity, one of the
     four measures, decided nothing - every leader failed the other three.
-    Source: ytcluster_ui/nocode.md lines 3, 11-13, §2 ToolJet row, §6.4 D9,
+    Source: an internal note lines 3, 11-13, §2 ToolJet row, §6.4 D9,
     §7.
 
 14. **What follows**
     Chapter 08 is the plan these bases imply - the five tables, the phases P0
     through P10 with their line, day and token estimates, the four milestones,
     and the nine decisions still open before P1 - and it is labelled Design
-    throughout. Source: ytcluster_ui/nocode.md §6; cap/PLAN.md §4 Part 5 row
+    throughout. Source: an internal note; cap/PLAN.md §4 Part 5 row
     08.
 
 ## What no source provides
@@ -222,7 +222,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
 
 ## On the sources
 
-Primary source is ytcluster_ui/nocode.md (34,486 chars), which is NOT in the
+Primary source is an internal note (34,486 chars), which is NOT in the
 site repo and has no abridged copy there - the PLAN.md source-location table
 does not cover it, so the path is worth adding. The chapter's assigned
 sections measure: §2 The candidates 3,538 chars, §3 By the four measures
@@ -233,10 +233,10 @@ chars, for what a base must supply and what it need not) and §7 \"Open:
 license questions for the owner\" (771 chars, Q1-Q4, which are the unresolved
 half of the licence argument). §5 and §6 belong to chapters 06 and 08 and are
 drawn on only for status labels (P9/P10 optional, phase T not built).
-Secondary, read and usable: ytcluster_ui/TODO.txt (6,843 chars) - [nocode],
+Secondary, read and usable: internal code (6,843 chars) - [nocode],
 [apps] plan C with its per-item line estimates, and [flows], which is where
 \"no code taken from Windmill\" was decided and where the Vue renderer's
-2,500-3,500 lines are costed. yt-cluster/llm/agent.md (35,068 chars) confirms
+2,500-3,500 lines are costed. an internal note (35,068 chars) confirms
 the local model the §8 decision calls is a real, running text-to-SQL service
 (XiYanSQL-QwenCoder-7B GGUF on llama-server behind Caddy with mutual TLS), so
 the drafting step is design over a shipped service rather than design over

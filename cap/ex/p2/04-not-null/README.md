@@ -74,7 +74,7 @@ key. The pair here isolates nullability and leaves every option off.
 
 The cluster's own documentation lists the behaviour among what the defaults do -
 "a NOT NULL the YAML does not have is dropped" (**shipped**,
-`yt-cluster/sge_worker.md` §2) - so it is published as well as tested, and this
+an internal note) - so it is published as well as tested, and this
 is the one place where the author's prose and the shipped code disagree outright:
 the prose says never remove what the file does not mention, and here a
 `NOT NULL` is removed precisely because the file does not mention it.
@@ -151,7 +151,7 @@ dropped `NOT NULL`; `schema_guard/.github/workflows/ci.yml` and `e2e.yml` for th
 `cargo test` runs that make it CI. `schema_guard/src/table.rs` for the
 nullability check, its comment and the primary-key exclusion, and for the absence
 of any `SET NOT NULL`; `schema_guard/src/column.rs` for the `nullable` parse
-default. `yt-cluster/sge_worker.md` §2 for the behaviour as the cluster's own
+default. an internal note for the behaviour as the cluster's own
 documentation lists it. `sge/README.md`, *Schema/Table deploy by definition
 restriction notice*, for what an added `sql` or `constraint` on an existing
 column does not produce. Chapter 2.04 for the argument, and Part 1 chapter 07 for

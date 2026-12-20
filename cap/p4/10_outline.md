@@ -79,7 +79,7 @@ chapter needs.
    reconfigure that makes the prefix local stops a running bridge - while over
    gRPC with no policy nothing is known and nothing refused; `etcd/bridge.md`
    §A key prefix, the `bridge_*` row of `etcd/agent.md`, and the `/secret/`
-   case in `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge in ytserv-all.
+   case in an internal note etcds bridge in ytserv-all.
 
 7. **The JMS mapping, and the listener that needs no broker**
    Settles what a JVM application actually receives: the OASIS
@@ -151,7 +151,7 @@ chapter needs.
     `Config::node` so it dials no etcd port and only the broker, and its state
     a `yt_info('E')` `bridge` row reading `off`, `running #N`, `waiting:` or
     `refused:` with the password masked; `etcd/agent.md` §In YT Cluster,
-    `yt-cluster/ytserv/skv-secrets.md` §The etcds bridge in ytserv-all, and
+    an internal note etcds bridge in ytserv-all, and
     `yt-cluster-lite/tests/release-notes/1.20.8.md`.
 
 13. **What has been run against a real broker, and what has only been read**
@@ -270,7 +270,7 @@ bridge is a client of, including the acknowledge-on-commit rule, ETCD-E052 and
 the forwarded-message gap); `etcd/agent.md` §§What it is, Supported API, Keys,
 the settings table (its `bridge_*` row, `local_only_prefix`, `peer_token` and
 the environment-variable rule for `bridge_listen_password`), Queues,
-ClickHouse queues, In YT Cluster (the `state/bridge.rs` wiring,
+ClickHouse queues, In YT Cluster (the internal code wiring,
 `bridge_to_secret`, the rebuild on rotation, `yt_info('E')` `bridge`, and the
 sge-worker message that a bridge may forward to a CI), Known gaps;
 `etcd/version.md` (0.25.1, "not published yet": the bridge's password from the
@@ -293,7 +293,7 @@ B1-B8 and its tail (the rebuild on a secret put, the password absent from
 every config row and log, the `/secret/` prefix refused) - the only end-to-end
 cluster test, MQTT only, explicitly "by hand" and skipped unless the nodes run
 ytserv-all.  Internal, used for mechanism only per R4:
-`yt-cluster/ytserv/skv-secrets.md` §"The etcds bridge in ytserv-all (built)" -
+an internal note §"The etcds bridge in ytserv-all (built)" -
 the secret-name-not-setting rule, the different rotation semantics of
 `bridge_to_secret` (the value a client takes) against
 `bridge_listen_password_secret` (the value clients have now), the refusal of a

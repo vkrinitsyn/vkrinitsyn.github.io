@@ -5,13 +5,12 @@ What this is: a self-contained model of the receiving end. No database, no
 cluster, no socket, no etcd. It is evidence about the contract's rules, never
 about the product's code.
 
-What it consumes: messages hand-written to the shape yt-cluster/sge_worker.md
-section 5 publishes, plus history rows hand-written to the `msg` vocabulary of
+What it consumes: messages hand-written to the shape an internal note publishes, plus history rows hand-written to the `msg` vocabulary of
 its section 7. NONE OF IT IS CAPTURED TRAFFIC. The schedule below was chosen
 to exercise each rule once, including the two cases a receiver is most likely
 to get wrong.
 
-The contract, shipped, sge_worker.md section 5:
+The contract, shipped, an internal note:
 
   1. Before the app, add the yt:roll row with the version the release needs.
   2. Wait - on the bridge's call, or, with no way to receive one, by asking any
@@ -44,7 +43,7 @@ WAITING = [
     ("app", "1.7", 0, "release D"),
 ]
 
-# The messages that arrive, in arrival order. Shape: sge_worker.md section 5.
+# The messages that arrive, in arrival order. Shape: an internal note
 # `commit` holds what the roll deployed - a whole commit, or an archive's tag,
 # zip:<name>@<12 hex md5>. Every value is a placeholder, not a capture.
 STREAM = [

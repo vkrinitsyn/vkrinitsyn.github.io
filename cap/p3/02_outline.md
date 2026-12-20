@@ -16,17 +16,17 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
 
 1. **There is no single root: seven of them, each held somewhere different**
    The chapter's own named source refutes the word "chain":
-   `yt-cluster/secrets.md` §Roots is a seven-row table - the YT app key (a
+   an internal note is a seven-row table - the YT app key (a
    32-byte key file, or SHA3-256 of `SECRET`), `yui`'s key file, the optional
    YT recovery key, signon's environment, etcds' environment (from the command
-   line until P6, `secrets.md` W3/§Implementation plan), the lite node's
+   line until P6, an internal note W3/§Implementation plan), the lite node's
    `ca.key`, and ytproxy's own files. What the structure actually is, is a
    forest of independent roots, each held by the operator in a different
    place, and only one of them reaches the master key. Settles what an
    operator is actually holding before any mechanism is described.
 
 2. **The four links inside the cluster, in order**
-   The chapter's spine, from `ytserv/skv-secrets.md` §Key hierarchy: app key
+   The chapter's spine, from an internal note hierarchy: app key
    (32 B, out of band) unlocks `node.key` at rest and keys the approval HMAC;
    the per-node P-256 keypair in `<fs_dir>/skv/node.key`, its `SHA256(SPKI
    DER)` fingerprint pinned by a module `K` row, opens `@wrap/<n>/<uuid>`;
@@ -36,7 +36,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    57 unit tests.
 
 3. **A wrap is not an envelope, and the AAD says where each one belongs**
-   Two formats, two jobs, from `ytserv/skv-secrets.md` §Crypto suite: a wrap
+   Two formats, two jobs, from an internal note suite: a wrap
    is `v1 ‖ ver ‖ eph_pub ‖ ct ‖ tag`, ECDH P-256 to one node's public key
    with HKDF-SHA256 and a per-wrap key, nonce zero; an envelope is `v1 ‖ ver ‖
    nonce:12 ‖ ct ‖ tag`, AES-256-GCM under `MK_ver` with a random nonce. The
@@ -48,7 +48,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    config row on any node.
 
 4. **No chain: `MK_(n+1)` is never sealed under `MK_n`**
-   `ytserv/skv-secrets.md` §The rules, the fourth rule verbatim in substance:
+   an internal note rules, the fourth rule verbatim in substance:
    a node holding `MK_n` and every row of the config table still cannot derive
    `MK_(n+1)`. This is the rule that makes retiring a node mean anything at
    all, and it is what distinguishes this design from the key-encrypting-key
@@ -58,18 +58,18 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    The procedure belongs to ch. 15; the invariant belongs here.
 
 5. **Why a master key at all, when every node already has the app key**
-   The three reasons from `ytserv/skv-secrets.md` §Why an MK when every node
+   The three reasons from an internal note an MK when every node
    already has the app key: the app key cannot be taken back - it is in every
    box's `ytserv.env` and a retired box keeps it forever, while an MK version
    is retired in band and the next one is not wrapped for that box; the app
-   key is optional (`topology.md`: no security, no app key), while MK holders
+   key is optional (an internal note: no security, no app key), while MK holders
    are exactly the approved fingerprints; and keeping values under a separate,
    rotatable key means a leaked app key plus a stolen database backup opens
    nothing. Narrowed further by H7 (§Hierarchy and the app key, 2026-10-13):
    the app key is a local instance key, the cluster key is the master key.
 
 6. **Module `K` is a second store, and the app key cannot be taken back**
-   `secrets.md` finding A3 and `ytserv/skv-secrets.md` §Module K and the marg
+   an internal note finding A3 and an internal note K and the marg
    app key, whose five-row comparison (scope, made by, how it reaches a node,
    revocable, what it protects) is the chapter's clearest table. Module `K`
    holds `llm_key`, `llm_cert`, `llm_ca` and `clickhouse` under the app key,
@@ -80,9 +80,9 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
 
 7. **The app key's own root: a key file, or the hash of a typed word**
    Where the chain's top link comes from, and the one weak point the project
-   has left open on purpose. `secrets.md` W1: the app key is
+   has left open on purpose. an internal note W1: the app key is
    `SHA3-256(SECRET)` with no salt and no slow KDF, the fix being a key file
-   of 32 random bytes; and `secrets.md` §Implementation plan, P5 **done**,
+   of 32 random bytes; and an internal note plan, P5 **done**,
    records W1 as explicitly left open - "the app key's derivation from
    `SECRET` changes every K row and node key - its migration a decision of its
    own". A second derivation now exists beside it: `release-notes/1.21.7.md`
@@ -91,7 +91,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    advice that a `SECRET` be random and 32 characters or more.
 
 8. **The master key is wrapped for `ytproxy` as it is for a node**
-   Who the holders are, which is the chain's real boundary. `secrets.md` §R2
+   Who the holders are, which is the chain's real boundary. an internal note
    in detail: ytproxy had no store access, which is why the labac key went
    into the databases in plaintext; as of P3b (done 2026-11-26, reworked
    2026-11-27 to an etcd client only) it holds a P-256 keypair sealed under a
@@ -102,8 +102,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    yt-cluster 1.21.7 and ytproxy 0.3.0.
 
 9. **What the loss of each link costs**
-   The thesis's second half, link by link, from `ytserv/skv-secrets.md`
-   §Threat model §Assets (the "if lost" column: secret values cost the
+   The thesis's second half, link by link, from an internal note model §Assets (the "if lost" column: secret values cost the
    downstream systems they open; an MK version costs every value of that
    version; a node private key costs that node's identity and every MK version
    wrapped for it; the app key costs K material and the power to arm
@@ -116,7 +115,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
    source says so of itself.
 
 10. **What the chain does not protect against, stated**
-    `ytserv/skv-secrets.md` §Threat model, "Out of scope, stated", which is
+    an internal note model, "Out of scope, stated", which is
     unusually frank and belongs in the book as written: ytserv runs as the
     `postgres` OS user under the unit's `User=postgres`, so nothing in the
     design keeps a node's secrets from its own PostgreSQL superuser or from
@@ -126,7 +125,7 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
 
 11. **Fail at boot, not at first read: the canary**
     The operational property that makes a broken chain visible.
-    `ytserv/skv-secrets.md` §The rules ("fail at boot, not at first read") and
+    an internal note rules ("fail at boot, not at first read") and
     §Crypto suite: each version has an X row `@canary/<n>`, an envelope of the
     fixed text `yt-cluster-skv-canary` under `MK_n` with the canary's own name
     as AAD, so a node holding the wrong key says so at startup rather than at
@@ -136,26 +135,25 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
     why.
 
 12. **Off unless configured, mandatory for a hierarchy**
-    The last rule of `ytserv/skv-secrets.md` §The rules: with `skv_secrets =
+    The last rule of an internal note rules: with `skv_secrets =
     false` nothing here runs, no key is generated, no row is written -
     "byte-for-byte today". Then H1 and H2 (§Hierarchy and the app key):
     optional for flat clusters, az and shard, which all pass without it
     (topology 597/0, hier 66/0); mandatory from 2026-10-17 for any upper,
     lower or neighbour relation, a link sign-in being refused on the receiving
     leader without `skv_secrets` and `peer_tls` on in both clusters.
-    `ytserv/features.md` §`link` and §`s3` carry the same gate as a shipped
+    an internal note §`link` and §`s3` carry the same gate as a shipped
     feature condition.
 
 13. **Where the argument fails**
     Real concessions, each from a source: the four-link chain is one of at
-    least five roots and the other four reach no master key (`secrets.md`
-    §Roots); module `K` is an unrevocable second store and the fix is marked
+    least five roots and the other four reach no master key (an internal note); module `K` is an unrevocable second store and the fix is marked
     later, not v1 (A3); W1 is open by decision, so a cluster already running
     on a typed `SECRET` has no migration (§Implementation plan, P5); the
     cost-of-loss table is read from code and never tested (§Threat model, and
-    `secrets.md`'s own "read from the code, not tested"); nothing anywhere is
+    an internal note's own "read from the code, not tested"); nothing anywhere is
     measured, so this chapter prices nothing; and `skv_secrets`, `skv`,
-    `peer_tls` are absent from `combined-config.md`, which R7 makes the single
+    `peer_tls` are absent from an internal note, which R7 makes the single
     source of truth for configuration.
 
 14. **What follows**
@@ -175,25 +173,23 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   consequence but cannot price a single link, and it contributes no row to
   Appendix D.
 - No figure exists. The key hierarchy is an ASCII block in
-  `ytserv/skv-secrets.md` §Key hierarchy and has to be redrawn for step 4;
+  an internal note hierarchy and has to be redrawn for step 4;
   `cap/img/` has nothing for it. This is the one chapter of the part where a
   single diagram does most of the work, so the figure is load-bearing rather
   than decorative.
 - The configuration keys the chapter rests on - `skv`, `skv_secrets`,
   `peer_tls`, `skv_rotate_overlap_sec`, `skv_ca_root` - are absent from
-  `combined-config.md`, which R7 names as the single source of truth for
-  configuration. Only `ytserv/features.md` names `skv_secrets`, and as a
+  an internal note, which R7 names as the single source of truth for
+  configuration. Only an internal note names `skv_secrets`, and as a
   feature-gate condition rather than with a type and a default. No source
   states the default in writing (the design text implies `false`); Appendix B
   has nothing to cite.
-- The cost-of-loss story is derived, not tested. `ytserv/skv-secrets.md`
-  §Threat model is a reading of the code, and `secrets.md` says of its own
+- The cost-of-loss story is derived, not tested. an internal note model is a reading of the code, and an internal note says of its own
   A-findings "read from the code, not tested". No test demonstrates what a
   retired node can still read, or that a backup thief gets only ciphertext, so
   the chapter's central table is reasoning about the mechanism and must be
   labelled as such.
-- No migration exists for the app key's derivation. `secrets.md`
-  §Implementation plan records P5 **done** with W1 left open because changing
+- No migration exists for the app key's derivation. an internal note plan records P5 **done** with W1 left open because changing
   the derivation rewrites every K row and every node key, "its migration a
   decision of its own". The chapter can tell a new operator to use a 32-byte
   key file and can tell an existing one nothing.
@@ -204,21 +200,21 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   `@canary/<n>`) and file paths. The plan's working assumption - mechanism
   plus public identifiers - needs the author's word before this chapter is
   written, not after.
-- No source gives an operator procedure for the roots. `secrets.md` §Roots
+- No source gives an operator procedure for the roots. an internal note
   gives a path and a file mode; nothing says on what medium each of the seven
   roots should be held, how the recovery key is generated or formatted, or how
   two of them are kept apart. The chapter can describe custody as the code
   implements it and not as a practice.
 - pillar 23 is a single marketing sentence and carries no mechanism. As a
   source it is only useful as the claim the chapter has to earn; every
-  mechanical fact in the chapter comes from `secrets.md` and
-  `ytserv/skv-secrets.md` instead.
+  mechanical fact in the chapter comes from an internal note and
+  an internal note instead.
 
 ## In the contract, in no source read
 
 - "Application key" as a cluster-wide link in one chain. The two internal docs
-  disagree and neither resolves it. `secrets.md` §Roots and
-  `ytserv/skv-secrets.md` §Today in the tree make the app key cluster-wide and
+  disagree and neither resolves it. an internal note and
+  an internal note in the tree make the app key cluster-wide and
   identical on every node ("the same on every node, because K rows replicate
   and must open everywhere"), while H7 in §Hierarchy and the app key (decided
   2026-10-13) makes it "a local instance key only... nothing crosses nodes or
@@ -234,38 +230,38 @@ Projected 26 K characters across 14 sections; the sources carry the chapter.
   that. If the plan means cost literally, the plan entry is wrong and should
   be corrected to "what the loss of each exposes" rather than quietly widened.
 - The four named links as the whole picture. The thesis orders roots, master
-  key, node key and application key as one chain, but `secrets.md` §Roots -
+  key, node key and application key as one chain, but an internal note -
   the chapter's own named source - lists roots that reach no master key at
   all: signon's environment, etcds' environment, ytproxy's own files, the lite
   node's `ca.key`, and `yui.key`, which finding A4 calls "a root beside the
   store" and leaves open after P5. Presenting one chain would contradict the
   source the plan points at.
-- The recovery key's shape. `secrets.md` §Roots has "the YT recovery key
-  (optional)" and `ytserv/skv-secrets.md` has D12, the `@wrap/<n>/recovery`
+- The recovery key's shape. an internal note has "the YT recovery key
+  (optional)" and an internal note has D12, the `@wrap/<n>/recovery`
   row and `ytctl --skv-recover --recovery-key <file>`. No source says how the
   key is generated, what the file contains, or where an operator is told to
   keep it. The chapter can name the wrap and must leave the key itself to ch.
   15, which has the same gap.
 - Any claim that the chain is complete for the subsystems Part 3 goes on to
   cover. signon's secrets sit under its own environment and its own hashes
-  (`secrets.md` §signon), not under the master key; ytproxy still keeps
+  (an internal note), not under the master key; ytproxy still keeps
   backend passwords and TLS keys in plain files under its own mode (A7, open,
   low). The chapter cannot say that every secret in the product hangs off the
   master key, because its named source says the opposite in two tables.
 
 ## On the sources
 
-Read in full or in the relevant part: `yt-cluster/secrets.md` (64.2 K, §§The
+Read in full or in the relevant part: an internal note (64.2 K, §§The
 rule, Roots, YT Cluster, yui, etcds, signon, Findings, Possible fixes incl.
 F1, Review against security best practice, R2 in detail, Repos to modify,
 Implementation plan P1-P7, Release notes 2026-11-28);
-`yt-cluster/ytserv/skv-secrets.md` (97.6 K, §§Where this comes from, Scope,
+an internal note (97.6 K, §§Where this comes from, Scope,
 The rules, Today in the tree, Threat model, Key hierarchy, Crypto suite,
 Module K and the marg app key, Failure and recovery, Operator surface, Built,
 Hierarchy and the app key H1-H13, Open decisions D1-D2);
-`yt-cluster/ytserv/skv.md` headings; `vkrinitsyn.github.io/yt/pillars.md`
-(pillar 23 and 14); `yt-cluster/ytserv/features.md` (the `link` and `s3`
-gates); `yt-cluster/release-notes/1.21.7.md` (grep);
+an internal note headings; `vkrinitsyn.github.io/yt/pillars.md`
+(pillar 23 and 14); an internal note (the `link` and `s3`
+gates); YT Cluster 1.21.7 (grep);
 `yt-cluster-lite/tests/topology/34_skv_store.sh` header and asserted list K1-K12;
 file listing of `yt-cluster-lite/tests/topology/` confirming `34_skv_store.sh`,
 `34b_doors.sh`, `34c_session_lock.sh`, `35_skv_mtls.sh`, `36_skv_rppd.sh`,
@@ -275,20 +271,20 @@ closers reused verbatim: «Где довод не работает», «Что �
 `cap/p4/01-the-glue-moved-into-the-database.md` (15.8 K, 10 prose H2s);
 `cap/p3/00-part.md`; the existing stub `cap/p3/02-the-chain-of-protection.md`
 and `02_status.md`.  Source location notes. The chapter's named sources are
-`secrets.md` §§Roots, YT Cluster and pillar 23. Those alone are roughly 6 K of
+an internal note Cluster and pillar 23. Those alone are roughly 6 K of
 tables plus one marketing sentence - thin for a 22 K chapter. The depth comes
-from `ytserv/skv-secrets.md`, which `secrets.md` names in its own header as
+from an internal note, which an internal note names in its own header as
 where the master key's chain is read from, and which PLAN.md does not list for
 this row. I have treated it as in scope because the named source points at it;
 if the author wants the plan row to stay literal, the chapter drops to about
 12 K. PLAN.md's "Where the source material is" table does not cover Part 3, so
-there is no abridged-copy trap here; `secrets.md` exists only in
-`yt-cluster/`.  R4 constraints applied. Both primary files are in the
-**internal** tier (`yt-cluster/**`): the chapter describes shipped behaviour
+there is no abridged-copy trap here; an internal note exists only in
+internal code.  R4 constraints applied. Both primary files are in the
+**internal** tier (internal code): the chapter describes shipped behaviour
 and does not reproduce decision logs, owner attributions or dated
-deliberations verbatim - which rules out most of `skv-secrets.md`'s D1-D16 and
-H1-H13 volume and the whole of `secrets.md`'s review and planning tail as
-quotable text, though they are usable as understanding. `secrets.md` §Findings
+deliberations verbatim - which rules out most of an internal note's D1-D16 and
+H1-H13 volume and the whole of an internal note's review and planning tail as
+quotable text, though they are usable as understanding. an internal note
 is **mechanisms only**: section 9 ("What the loss of each link costs") is
 built from §Threat model's Assets and the two consequence rows of Adversaries,
 not from the V/W/A findings table, and no unpatched weakness or attack path is
@@ -297,11 +293,11 @@ published. The one open weakness the chapter does state - W1, the app key from
 alternative (a 32-byte key file), not as an exploit, and its openness is on
 the record in §Implementation plan P5. Nothing in `signon/priv.key` or any
 key, certificate or credential was read.  Two status hazards a writer of this
-chapter will hit. First, `secrets.md`'s header says "Analysis only: nothing is
+chapter will hit. First, an internal note's header says "Analysis only: nothing is
 built from it (owner, 2026-11-26)", and its own §Implementation plan later
 records P1-P7 all **done** on the same date, with release notes for six repos
 on 2026-11-28 and yt-cluster 1.21.7 published. The later dated lines are the
-live ones. Second, `ytserv/skv-secrets.md` §Today in the tree is a pre-build
+live ones. Second, an internal note in the tree is a pre-build
 snapshot that says the node keypair is `None` everywhere and "there is no
 signing anywhere in the tree", contradicted by the same file's header
 ("Status: **built** ... merged into the main trees 2026-10-13") and its §Built

@@ -311,9 +311,9 @@ and pull request. `sge/README.md`, *A zip archive as a script source*, for
 them, and for the note that stored and deflated entries are read - which is
 what `archives.py` writes.
 
-`yt-cluster/ytserv/src/state/sge_worker.rs` `sge_note_archive` for the roll
+internal code `sge_note_archive` for the roll
 row's hex checksum, which is the column part 4 distinguishes from a script's -
-**shipped**. `yt-cluster/sge_worker.md` section 3 for `source_zip_max_mb`
+**shipped**. an internal note for `source_zip_max_mb`
 applying to what is received and to what is zipped. RFC 2606 for
 `example.invalid`, which this directory does not use but its sibling does -
 **external**.

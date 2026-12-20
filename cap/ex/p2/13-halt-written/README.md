@@ -104,7 +104,7 @@ why `halt_rows.sql` is a file you run on every node in turn rather than once.
 
 A node that cannot even write its row - no such database on it, say - answers
 with a failure for **60 s**, which halts the roll. **Shipped**, section 7; the
-constant is `UNRUN_SHOWN` in `ytserv/src/state/sge_worker.rs`.
+constant is `UNRUN_SHOWN` in internal code.
 
 W16 stages it by renaming the history table away mid-roll, and the three
 assertions are:
@@ -186,7 +186,7 @@ node at the end. `halt_rows.sql` is run with `psql -f`, on each node in turn.
 
 **Nothing here was run**, so no timing, no row count, no error text and no
 transcript in this README came from a cluster. Every statement quoted is quoted
-from the test or from `sge_worker.md`. In particular `does not exist` is quoted
+from the test or from an internal note. In particular `does not exist` is quoted
 as the substring W16a asserts, not as a captured message.
 
 **It does not show what recovery costs.** How long a halted roll leaves a cluster
@@ -213,7 +213,7 @@ shipped in `sge` 2.6.0.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 5 for the halt, the rows it is written on,
+an internal note - section 5 for the halt, the rows it is written on,
 the two reasons for the duplication, the serial roll's known count and the
 refusal list; section 7 for the `msg` vocabulary, the halt's own `halt` row and
 the 60 s answer of a node that cannot write its row; section 8 for retry,
@@ -221,12 +221,12 @@ abandon and the three rules. Status header: 2026-11-04, `sge` 2.3.0 and `ytserv`
 1.20. `yt-cluster-lite/tests/topology/38_sge_worker.sh` - W4, W4b, W4c, W4d, W4e,
 W4f, W4g, W4h, W15, W16, W16a, W16b and W16c, and `V2_0__block.sql` and
 `V80_0__cw.sql` are its own scripts; `topology/run_a.sh` line 50 for its nightly
-membership. `ytserv/src/state/sge_worker.rs` - `MSG_HALTED` and `UNRUN_SHOWN`,
+membership. internal code - `MSG_HALTED` and `UNRUN_SHOWN`,
 whose doc comments state the rule in one line each, and `LEAD_CHECK`.
-`ytserv/src/state/sge_worker_test.rs` - `one_node_at_a_time_a_failure_halts`,
+internal code - `one_node_at_a_time_a_failure_halts`,
 `a_newer_row_of_a_halted_or_done_version_is_held`,
 `a_node_heard_of_a_halt_by_its_rows` and
 `a_halt_is_over_when_the_end_of_the_roll_is_newer_than_it`, `#[test]` functions
 in the product's own source, compiled and run by `cargo test` in `ytserv`.
-`ytserv/src/state/stat.rs`, the `DetailInfo` arm, for the `self` row the scripts
+internal code, the `DetailInfo` arm, for the `self` row the scripts
 read a node's uuid from. `ex/README.md` defines the four classes.

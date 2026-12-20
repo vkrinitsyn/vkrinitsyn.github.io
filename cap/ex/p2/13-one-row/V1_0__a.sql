@@ -8,7 +8,7 @@
 -- about where the roll starts and in what order it moves, and a one-statement
 -- script makes the executed_on timestamps the only thing that varies.
 --
--- Category (1) of sge_worker.md section 6, backward compatible. Say the
+-- Category (1) of an internal note compatible. Say the
 -- classification before the roll starts: that is section 9's invariant for an
 -- agent, and chapter 12 is why it is not optional.
 

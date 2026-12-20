@@ -40,7 +40,7 @@ The reduction keeps four things and drops everything else:
    nodes have the new shape and some the old. The script applies the DDL by hand
    in the worker's own order - the origin, the other follower, the leader last -
    so that a three-node lab needs no worker running to show the case.
-   **Shipped**, `yt-cluster/sge_worker.md` sections 1 and 5.
+   **Shipped**, an internal note
 2. **writes going on beside it**, from every node in turn, one every third of a
    second. Without them the roll is a schema migration and not a correctness
    case.
@@ -158,7 +158,7 @@ on the right side of a subterm - the problem the design analysis calls the real
 correctness problem in a cluster - is **not built**, so there is nothing for an
 assertion to catch. N1 to N4 can all pass on a cluster whose rows have had their
 meaning changed under them on some nodes and not others.
-`yt-cluster/sge_worker.md` section 10 and `yt-cluster/rdbm.md` section 3, the
+an internal note and an internal note
 second being a file whose own third line says nothing in it is implemented.
 
 ## Source
@@ -172,9 +172,9 @@ nightly's `topology-2`, and `yt-cluster-lite/tests/nightly/results.yaml` entry
 `20261130-040041` for that suite's 368 checks.
 `yt-cluster-lite/tests/topology/32_schema_change.sh` - its header, for what "the same
 schema" is taken to mean here and why triggers are left out of the comparison.
-`yt-cluster/sge_worker.md` sections 1, 5, 6 and 10 - DDL off the replication
+an internal note - DDL off the replication
 path, the roll order, the operator's obligation during a roll, and the four
-unbuilt items. `yt-cluster/rdbm.md` section 3 for the ordering problem.
+unbuilt items. an internal note for the ordering problem.
 `yt-cluster-lite/tests/it_init.sql` for what a fresh node needs.
 `ex/p2/12-mixed-window/` for the asymmetry by origin, and
 `ex/p2/17-writer-oracle/` for the three-way judgement. `ex/README.md` defines

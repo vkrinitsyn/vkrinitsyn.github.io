@@ -5,7 +5,7 @@ one staged drift, is in **no test anywhere**, so it was not run and **no output
 of any kind is shown below**. The two halves are each tested separately and are
 cited that way: the gate by `yt-cluster-lite/tests/topology/86_schema_block.sh`, five
 numbered assertions in the nightly's third topology group (`topology/run_a.sh`,
-`PART_3`), and by `ytserv/src/state/schema_test.rs`, run by `cargo test
+`PART_3`), and by internal code, run by `cargo test
 --workspace` in the nightly's `unit` suite; the check row by W20, W21 and W25 of
 `yt-cluster-lite/tests/topology/38_sge_worker.sh`. **What no test joins is the join**
 - there is no assertion anywhere that reads `yt_info('W')` and a check row
@@ -47,10 +47,10 @@ convergence, where the gate clears unaided.
 | the effect | **holds that table out of row comparison** | none at all |
 | refused while a roll runs | no - it still answers | **yes** |
 
-Every cell of the left column is **shipped** - `ytserv/src/state/schema.rs`, as
-S0 of `yt-cluster/ytserv/frames.md` and as shipped code in
-`yt-cluster/topology-todo.md` section 1.4 - and every cell of the right is
-**shipped**, `yt-cluster/sge_worker.md` section 7. The bottom row is the one an
+Every cell of the left column is **shipped** - internal code, as
+S0 of an internal note and as shipped code in
+an internal note - and every cell of the right is
+**shipped**, an internal note The bottom row is the one an
 operator meets in a mixed window: during a roll the check row is refused,
 because the nodes differ by design then, and the gate is the only one of the two
 that will speak.
@@ -60,9 +60,9 @@ that will speak.
 The chapter says `yt_schema_diff('<schema.table>')` returns the fragment as
 `jsonb` or YAML text with a `suggested_ignore_col` list beside it. **There is no
 such function in the shipped source.** `yt_schema_diff` appears in
-`yt-cluster/ytserv/frames.md` and nowhere else: not in `ytserv/src`, not in the
+an internal note and nowhere else: not in internal code, not in the
 extension, not in any test. What ships is the same material delivered as **rows
-of `yt_info('W')`** - `ytserv/src/state/stat.rs`, the `SchemaVersion` arm, which
+of `yt_info('W')`** - internal code, the `SchemaVersion` arm, which
 pushes a `<table>.fragment` row and a `<table>.diff` row for each blocked table
 beside the summary, with the source comment giving the reason: "The fragment is
 long and multi-line, so it is a row per blocked table rather than folded into
@@ -73,8 +73,8 @@ asked for. `read.sql` here asks the way the code answers.
 
 ### What `yt_info('W')` actually returns
 
-**Shipped**, `schema_report()` in `ytserv/src/state/schema.rs` plus the two
-extra rows from `stat.rs`:
+**Shipped**, `schema_report()` in internal code plus the two
+extra rows from internal code:
 
 | row name | value | when |
 |---|---|---|
@@ -85,7 +85,7 @@ extra rows from `stat.rs`:
 | `ignore_sg` | the gate is switched off | cluster-wide |
 | `ignore_sg (<db>)` | one database overrides it | per database |
 
-The two format strings are **shipped**, `ytserv/locales/en.yml` lines 1131 and
+The two format strings are **shipped**, internal code lines 1131 and
 1132, in six languages:
 
 ```text
@@ -103,7 +103,7 @@ would otherwise be told "no discrepancy" about a cluster nothing had looked at.
 
 ### The verdict has five values, and one of them blocks
 
-**Shipped**, the `Verdict` enum in `ytserv/src/state/schema.rs`, and
+**Shipped**, the `Verdict` enum in internal code, and
 `permits_compare` is a single `!matches!(self, Verdict::Differs(_))`:
 
 | verdict | the compare | the gate's answer |
@@ -168,14 +168,14 @@ between a config value and an invisible overlay that can disagree with it.
 | genuinely node-local, or a contract step is still rolling | **the ignore set**, which makes the verdict `Covered` and lets the compare run |
 | one column with two **definitions** | **neither** - that usually means the nodes have been *storing* different things, which converging the definition would hide rather than fix |
 
-The last row is **shipped** in `frames.md`'s own words. The fragment's shape is
-**tested** three ways in `schema_test.rs`:
+The last row is **shipped** in an internal note's own words. The fragment's shape is
+**tested** three ways in internal code:
 `the_fragment_carries_the_pk_plus_the_differing_columns_only` asserts it holds
 `primaryKey: [id]`, the anchor and the differing column and **not** the matching
 one; `the_fragment_marks_what_only_the_leader_has` asserts it says "leader has
 it, this node does not"; and `a_type_conflict_shows_both_definitions` asserts
 both definitions appear. `fragment-as-designed.yaml` here is the example printed
-in `frames.md`, copied so a reader can see the shape - and it is labelled in the
+in an internal note, copied so a reader can see the shape - and it is labelled in the
 file as not a capture, because it is not one.
 
 ### Read it on the drifted follower, never on the leader
@@ -241,7 +241,7 @@ quote, a backslash, a newline or a control character produced output no JSON
 parser accepts. `W`'s own values are diff hunks that are themselves JSON plus a
 YAML fragment full of newlines, so **`W` had been emitting invalid JSON since
 the gate was built**. **Shipped** and recorded in
-`yt-cluster/df-todo.md`, *Found while verifying*, which also says it was
+an internal note, *Found while verifying*, which also says it was
 invisible to the Rust tests twice over: `row_json` produces valid JSON and is
 tested for it, the corruption happened one layer up, and that layer is C.
 
@@ -332,29 +332,29 @@ cluster-wide change and it will not make one silently.
 
 ## Source
 
-`yt-cluster/ytserv/frames.md`, section *S0 - the schema gate*, for the gate as
+an internal note, section *S0 - the schema gate*, for the gate as
 designed: the compare against the leader as reference document, the absence of
 any leader-wins, the fragment carrying the PK plus the differing columns, the
 `suggested_ignore_col` list never applied automatically, the verdict table, the
 two escapes, and the `yt_schema_diff` name this README corrects. Its section on
 what was built 2026-10-16 at `ytserv` 1.1.99 for the `yt_ddl_end` event trigger.
-`yt-cluster/topology-todo.md` section 1.4 for the same gate as shipped code.
-`ytserv/src/state/schema.rs` - the module documentation for why there is no
+an internal note for the same gate as shipped code.
+internal code - the module documentation for why there is no
 leader-wins, for `schema_check` returning `Clear` on the leader and for the
 automatic transient that is refused; the `Verdict` enum and `permits_compare`;
 `VERDICT_TTL` and `DIFFERS_RECHECK`; `schema_report()` for the report's rows and
 `schema_check_all()` for the gate running before it answers;
 `ignore_sg` and `sg_ignore` for the two escapes.
-`ytserv/src/state/stat.rs`, the `SchemaVersion` arm, for the `<table>.fragment`
+internal code, the `SchemaVersion` arm, for the `<table>.fragment`
 and `<table>.diff` rows and for the comment explaining why they are rows.
-`ytserv/src/state/schema_test.rs` - `only_a_differs_verdict_stops_the_compare`,
+internal code - `only_a_differs_verdict_stops_the_compare`,
 `the_gate_passes_what_schemaguard_would_amend_and_nothing_else`,
 `the_fragment_carries_the_pk_plus_the_differing_columns_only`,
 `the_fragment_marks_what_only_the_leader_has`,
 `a_type_conflict_shows_both_definitions`,
 `a_block_is_asked_again_soon_a_clear_verdict_is_kept` and
 `the_gate_lists_its_blocks_and_forgets_a_table`.
-`ytserv/locales/en.yml` lines 1131 and 1132 for the two format strings.
+internal code lines 1131 and 1132 for the two format strings.
 `yt-cluster-lite/tests/topology/86_schema_block.sh` for the five assertions, for why
 the drift has to be on a follower and for the control table.
 `yt-cluster-lite/tests/topology/32_schema_change.sh` S3 and S9 for the gate across a
@@ -363,10 +363,10 @@ the hold of 2026-10-12.
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` W20, W21 and W25 for the check-row
 half: a difference named, a node that did not answer, and the whole schema by
 `pg_dump`.
-`yt-cluster/sge_worker.md` section 7 for the check row, its refusal while a roll
+an internal note for the check row, its refusal while a roll
 runs and the three depths; section 1 for DDL not being replicated, which is why
 one `ALTER TABLE` on one node is the whole drift; section 2 for `C sg_migration`.
-`yt-cluster/df-todo.md`, *Found while verifying*, for `yt_info`'s invalid JSON,
+an internal note, *Found while verifying*, for `yt_info`'s invalid JSON,
 the RFC 8259 escaper and the rebuilt library it needs.
 `ex/p2/12-gate/` is the gate on its own from chapter 12,
 `ex/p1/23-schema-gate/` is it from the detector's side,

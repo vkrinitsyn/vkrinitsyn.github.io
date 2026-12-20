@@ -44,8 +44,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    channel that never blocks the session, warning once per database and
    dropping the row on failure. The guaranteed record is the log; the table is
    the best-effort one, and the chapter states it in that order. Backed by
-   `ytproxy/src/colenc/source.rs` (`Record`, `record`, `write_audit`) and
-   `ytproxy/README.md` §Audit (MIT, public).
+   internal code (`Record`, `record`, `write_audit`) and
+   an internal note (MIT, public).
 
 5. **What is actually recorded: seven actions on one subject**
    `decrypt | encrypt | refuse | label | apply | revert | rotate`, with
@@ -53,17 +53,16 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    count or a range - an audit of the transparent column encryption and of
    nothing else. A refusal and a value that does not open also raise a class-3
    `yt_alert`, and a value that does not open ends the session. Backed by the
-   DDL's comment, `ytproxy/src/server/colenc.rs` and
-   `yt-cluster/release-notes/1.21.7.md` §Transparent column encryption.
+   DDL's comment, internal code and
+   YT Cluster 1.21.7 §Transparent column encryption.
 
 6. **Where the record replaces a second person**
    The `enc` levels are cumulative - 1 rotate through 6 admin, each doing
    every level below - so there is no four-eyes rule: a revert, which is a
    declassification putting plain values back, is performed by one holder of
    level 5 or 6, and what stands in for separation of duties is the audit row
-   plus an alert. Mechanism only, per R4. Backed by `yt-cluster/secrets.md`
-   §Review rows R3, R5, R9, R10 and its P7 phase (done), `signon/README.md`
-   §`labac_groups`, `ytproxy/README.md` §Audit.
+   plus an alert. Mechanism only, per R4. Backed by an internal note rows R3, R5, R9, R10 and its P7 phase (done), `signon/README.md`
+   §`labac_groups`, an internal note
 
 7. **The audit table is also a control channel**
    Each node writes its word on an apply job's compaction as an audit row
@@ -71,8 +70,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    leader finishes the job by counting `DISTINCT who` over those rows - no
    apply is done on the leader's word alone. The record is load-bearing, not
    only evidentiary, which is why losing a row is not purely a paperwork
-   problem. Backed by `yt-cluster/ytserv/src/state/colenc_job.rs`
-   (`colenc_confirm`, `colenc_confirmed`) and `ytproxy/README.md`.
+   problem. Backed by internal code
+   (`colenc_confirm`, `colenc_confirmed`) and an internal note.
 
 8. **No screen reads it; the installer only checks its triggers**
    `yt_audit` appears in the operator tooling only where it is created
@@ -80,9 +79,9 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    step; `ytctl` then counts its two append-only triggers and names how many
    of the two it found. No screen in yui and none in ytctl's TUI selects from
    the table, and neither the Vue plan's nine phases nor the no-code plan's
-   ten add one. Backed by `yt-cluster/ytctl/src/actions/server_config.rs`
-   lines 138-146 and 561-580, `ytctl/src/actions/job_table.rs` lines 50-71,
-   `ytcluster_ui/vue-plan.md` §5, `ytcluster_ui/nocode.md` §6.2.
+   ten add one. Backed by internal code
+   lines 138-146 and 561-580, internal code lines 50-71,
+   an internal note, an internal note
 
 9. **Three other records, three different contracts**
    The table to keep, in the spirit of Part 4 chapter 01: `yt_audit` (synced
@@ -94,7 +93,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    `msg`, `took_sec`); `yt_alert` (node-local, not replicated, newest open
    ones in `yt_info('E')`). Backed by `signon/schema.yaml` §`auth_events` and
    `signon/src/db.rs` `log_event`, `sge/examples/simple/test_result.sql`,
-   `yt-cluster/alerts.md` §What exists.
+   an internal note exists.
 
 10. **The one record the interface does read back**
     `sge_history` through ytctl's SGE screen (`history_table`, `rolls_of`,
@@ -102,8 +101,8 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     revision produced this database - out of `script_tag`; the CI's role is
     granted `yt_sge_request()` and `yt_sge_rows()` and nothing on the history
     table itself. In yui it is planned for phase 6 and not started. Backed by
-    `sge/README.md` §Git, `yt-cluster/sge_worker.md` §5 and §A CI's plan,
-    review and roll, `ytcluster_ui/vue-plan.md` §§2d, 3, 5.
+    `sge/README.md` §Git, an internal note CI's plan,
+    review and roll, an internal note
 
 11. **The approval record is deleted when the approval succeeds**
     The etcd gate's state key carries `by`, `approved`, `recommended`,
@@ -121,7 +120,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     - and `yt_nc_signoff`, keeping the account, the time and the hash of what
     was signed. Decision D6 is open, phases P2 and S1 are not started, and the
     end-to-end suite that would check a history panel is not written. Проект,
-    не построено. Backed by `ytcluster_ui/nocode.md` §5 R3, §6.1, §6.2 (P2,
+    не построено. Backed by an internal note R3, §6.1, §6.2 (P2,
     S1, T), §6.4 D6.
 
 13. **Activity is not audit**
@@ -130,7 +129,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     It answers who is connected now and never what was done. In ytctl it is a
     screen (`tui/ui/activity.rs`); in yui the route `/api/v1/cluster/activity`
     is unmounted behind the URL-handling gate. Backed by
-    `ytcluster_ui/vue-plan.md` §2a, §3 and §5 (gate G3, finding F7).
+    an internal note (gate G3, finding F7).
 
 14. **Where the argument fails**
     Conceded in full: the record covers encrypted columns and authentication
@@ -144,7 +143,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     transcript; and nothing chains or signs a row, so the table is append-only
     against SQL and not tamper-evident. Backed by
     `yt-cluster-lite/yt-core-proto/src/config_test.rs` line 95,
-    `yt-cluster/combined-config.md` §Terms and D6,
+    an internal note,
     `yt-cluster-lite/tests/labac/README.md` (no audit material), and the absence of
     matches for `yt_audit` outside the files named above.
 
@@ -154,8 +153,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     no reader is a backlog item with a table behind it. Names what an operator
     does today - one `select` on any node - and what the no-code phases would
     have to land before an audit view is a screen rather than a query. Backed
-    by `ytcluster_ui/nocode.md` §6.3 milestones and `ytcluster_ui/vue-plan.md`
-    §5, read against Part 5 chapter 01's rule that SQL stays the API.
+    by an internal note milestones and an internal note against Part 5 chapter 01's rule that SQL stays the API.
 
 ## What no source provides
 
@@ -234,18 +232,18 @@ quotable with attribution: `yt-cluster-lite/ytpgc/yt_cluster--1.21.sql` lines
 381-423 (the `yt_audit` DDL, its trigger function and its two triggers) and
 `yt-cluster-lite/release-notes/1.21.7.md`;
 `yt-cluster-lite/yt-core-proto/src/config_test.rs` line 95;
-`ytproxy/README.md` §Audit and `ytproxy/src/colenc/source.rs` (`Record`,
-`record`, `write_audit` at line 398) and `ytproxy/src/server/colenc.rs` (MIT);
+an internal note and internal code (`Record`,
+`record`, `write_audit` at line 398) and internal code (MIT);
 `sge/README.md` and `sge/examples/simple/test_result.sql` (the `sge_history`
 DDL, MIT); `etcd/approval.md` (MIT). Internal, used for understanding and
 described as shipped behaviour only:
-`yt-cluster/ytserv/src/state/colenc_job.rs`,
-`yt-cluster/ytctl/src/actions/server_config.rs`,
-`yt-cluster/ytctl/src/actions/job_table.rs`, `yt-cluster/sge_worker.md`,
-`yt-cluster/alerts.md`, `yt-cluster/combined-config.md`, `signon/` (README.md,
+internal code,
+internal code,
+internal code, an internal note,
+an internal note, an internal note, `signon/` (README.md,
 DESIGN.md §3 item 7, schema.yaml §`auth_events`, src/db.rs, src/routes.rs,
-release-notes/1.2.0.md), `ytcluster_ui/` (README.md, vue-plan.md, nocode.md,
-TODO.txt).  R4 handling that the writer must keep. `yt-cluster/secrets.md` is
+release-notes/1.2.0.md), internal code (README.md, vue-plan.md, nocode.md,
+TODO.txt).  R4 handling that the writer must keep. an internal note is
 the source for section 6, and its R-rows are a review table - the rule is
 mechanisms only. Section 6 therefore states the shipped mechanism (cumulative
 `enc` levels, a revert performed by one person, the audit row and the alert
@@ -253,7 +251,7 @@ that stand in for a second signature) and does not present it as a finding, an
 attack path or an unpatched weakness. The standards R9 names (GDPR art. 30 and
 32, HIPAA 164.312(b), PCI DSS 10, ASVS V7) are what the record was designed
 against and may be cited as such; nothing from the findings column is
-reproduced. `ytcluster_ui/TODO.txt` and the `nocode.md`/`vue-plan.md` decision
+reproduced. internal code and the `nocode.md`/`vue-plan.md` decision
 tables are internal deliberation and are summarised, never quoted - owner
 names and dates stay out.  Status, per R2. `yt_audit` and its append-only
 triggers: shipped (работает), in release 1.21.7, extension SQL 1.21; not
@@ -269,7 +267,7 @@ and no code - not built. The no-code history panel, `yt_nc_signoff` and the
 `sge` `history:` key: design, with D6 open.  Two negative results that the
 chapter rests on, and how they were established. First, `yt_audit` appears
 nowhere in `ytcluster_ui` and only in `server_config.rs` and `job_table.rs`
-under `yt-cluster/ytctl/src` - so no interface reads it. Second, `auth_events`
+under internal code - so no interface reads it. Second, `auth_events`
 appears in signon only in `src/db.rs` (the writer) and one comment in
 `src/routes.rs` - so it has no reader either; the nearest self-service
 read-back is `/account/sessions`. Both are absence-of-match results from

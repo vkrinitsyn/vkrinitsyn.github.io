@@ -94,7 +94,7 @@ say
 say "== 2. the others go on. The 30 s wait is the thing to watch. =="
 say "   The cluster worker waits 30 s for a quick restart when a node does"
 say "   not answer, then takes another node and returns to this one later."
-say "   AWAY_WAIT in ytserv/src/state/sge_worker.rs."
+say "   AWAY_WAIT in internal code"
 i=0
 while [ "$i" -lt 180 ]; do
 	say "   t+${i}s  operator's row: $(op_msg "$NODE_ORIGIN" 5.0)"
@@ -147,7 +147,7 @@ say "   and names the ones that differ."
 say
 
 say "== undo =="
-say "   Nothing undoes an applied version (sge_worker.md section 8). sw_t"
+say "   Nothing undoes an applied version (an internal note). sw_t"
 say "   carries column e from here on; to take it back out, write a NEW"
 say "   forward version that drops it and roll that."
 say "   This script changed no configuration row and restarted nothing but"

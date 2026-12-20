@@ -3,7 +3,7 @@
 --
 -- Run on: the node the roll starts from, for everything up to step 4. Step 4
 -- is the same SELECT on every node, because each node's sge_history holds
--- that node's part only (yt-cluster/sge_worker.md section 7). There is no one
+-- that node's part only (an internal note). There is no one
 -- node that can answer for all of them.
 --
 -- Needs: a running cluster with the sge worker configured, and the repository

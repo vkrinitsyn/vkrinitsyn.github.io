@@ -133,4 +133,4 @@ a column's `sql` appended to its definition is the same file - both
 in `schema_guard/locales/lib.yml`, and the validation itself is
 `load_schema_from_src` in the same file. The declarative feature list the
 chain's refusal is stated in is the product page,
-`dbinvent/scripts/content/sge.mjs` - **asserted**.
+internal code - **asserted**.

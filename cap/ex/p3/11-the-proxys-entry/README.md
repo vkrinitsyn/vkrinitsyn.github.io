@@ -75,6 +75,6 @@ test result: ok. 483 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fi
 
 The test names and the run are the nightly's `deps` log of the run
 `20261204-050027`; what each test checks is read from `ytproxy`'s
-`src/security_test.rs` and `src/server/tests.rs` (MIT). The setting a token is
+internal code and internal code (MIT). The setting a token is
 entered by and the entering function's name, which the tests use, are
 described in words.

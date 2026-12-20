@@ -591,10 +591,6 @@ The envelope's binding is simulated for the store's own envelope in chapter
 
 Public, quotable with attribution:
 
-- `ytproxy/README.md` (MIT), section Column encryption: the groups' JSON,
-  the encryption level and its scale, reads, writes and refusals, the keys'
-  lifetime and use count, the audit and the jobs; section on the store
-  member.
 - `ytproxy`'s unit tests (MIT): the envelope, the map, the plain forms, the
   plan, the wire and the level check.
 - `signon/README.md` (MIT), section Groups that encrypt columns.
@@ -603,18 +599,13 @@ Public, quotable with attribution:
 - `yt-cluster-lite/tests` (PolyForm Noncommercial): the topology script for the
   column encryption's audit table and job approval; the LABAC demonstration.
 
-Release notes: `ytproxy/release-notes/0.3.0.md` (not published) and
-`0.3.1.md` (0.3.0's proxy); `signon/release-notes/1.2.0.md` (published on
+Release notes: ytproxy 0.3.0 (not published) and
+0.3.1 (0.3.0's proxy); `signon/release-notes/1.2.0.md` (published on
 crates.io 2026-11-29, though the note says it is not);
 `schema_guard/release-notes/2.6.0.md` (published on crates.io 2026-11-29 as
 `schema_guard_tokio` 2.6.0, though the note says it is not) and `2.6.1.md`;
-`yt-cluster/release-notes/1.21.7.md` (published 2026-11-28), section
+YT Cluster 1.21.7 (published 2026-11-28), section
 Transparent column encryption.
-
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/secrets.md`, sections on encryption in `ytproxy` and the
-transparent column encryption subproject; the leader's side of the jobs in
-`ytserv`.
 
 <!-- nav -->
 *[&larr; 3.12 Declaring levels in the schema](12-declaring-levels-in-the-schema.md) &middot; [up: Part 3](00-part.md) &middot; [3.14 Filtering input and output &rarr;](14-filtering-input-and-output.md)*

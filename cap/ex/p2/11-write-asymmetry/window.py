@@ -7,7 +7,7 @@
 # IT, so it is evidence about that rule's consequences and never about the
 # product's code. Nothing here is a measurement.
 #
-# The sentence, shipped, yt-cluster/sge_worker.md section 6, the decision of
+# The sentence, shipped, an internal note decision of
 # 2026-10-12 being strict:
 #
 #   A row carries every column of the node it was written on, and a member

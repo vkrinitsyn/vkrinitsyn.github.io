@@ -136,5 +136,5 @@ the note against the feature, the adoption model and the proposed web
 application are the author's articles *Microservices, DevOps and monitoring* and
 *Migrating from Flyway and Liquibase* - **asserted**, and the web application
 **design** and **not built**. The comparison table's "copy of the history
-journal" row is the product page, `dbinvent/scripts/content/sge.mjs` -
+journal" row is the product page, internal code -
 **asserted**.

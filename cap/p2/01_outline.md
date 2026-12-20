@@ -20,7 +20,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    replay of an artifact that already ran - from
    vkrinitsyn.github.io/yt/pillars.md pillar 18, the NOTE block and Key
    features of sge/README.md and the hero copy of
-   dbinvent/scripts/content/sge.mjs, and now adds the author's own one-line
+   internal code, and now adds the author's own one-line
    statement of what both competitors are for (tracking script execution so a
    script is not run twice) from
    cap/p4old/06-migrating-from-flyway-and-liquibase.md §"Разница между ФВ и
@@ -43,7 +43,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    linked list of changesets, no unique version or order required on a schema
    file, one mutable YAML file per database rather than a changelog that grows
    forever, and the declarative side diffed and merged as text - from the
-   Declarative feature list of dbinvent/scripts/content/sge.mjs, with the
+   Declarative feature list of internal code, with the
    mechanism now carried by the next section and the file itself
    forward-referenced to ch. 04.
 
@@ -82,7 +82,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
    transaction's.
 
 6. **The comparison table, read honestly**
-   The ten rows of dbinvent/scripts/content/sge.mjs block #why-us2 sorted into
+   The ten rows of internal code block #why-us2 sorted into
    real capability differences, category differences where "No" means "not
    that tool's job" and the one packaging fact, with two additions: the
    schema-comparison row's competitor half from cap/p4old/06 §"Разница между
@@ -227,7 +227,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
     anywhere prices the dropped JVM; and the articles speak of the product
     under its older name, which the book maps forward and never prints as
     current. Sources: sge/src/dbm_files.rs, sge/src/dbm_log.rs, sge/TODO.md,
-    dbinvent/scripts/content/sge.mjs, cap/p4old/01, 03, 04, 05, 06.
+    internal code, cap/p4old/01, 03, 04, 05, 06.
 
 15. **What follows**
     Hands off what the chapter deliberately does not spend: ch. 03 the script
@@ -246,7 +246,7 @@ Projected 25 K characters across 15 sections; the sources carry the chapter.
 ## What no source provides
 
 - No dated or independent benchmark of the comparison:
-  dbinvent/scripts/content/sge.mjs #why-us2 names no Flyway or Liquibase
+  internal code #why-us2 names no Flyway or Liquibase
   version and carries no date, and the five articles name no version either -
   the extracted cap/p4old/NN-*.md files carry no date line at all, only
   article 01's link to the earlier use1-ru instalment - so nothing establishes

@@ -19,7 +19,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    published the five-mode table, the one-way rule, the `quick` loss risk and
    the orphan check, so this chapter does not repeat them; it adds the
    operating rules and the method. Status comes straight off the source:
-   `yt-cluster/s3.md` line 3 says built (`ytserv/src/state/s3.rs`,
+   an internal note line 3 says built (internal code,
    `yt_s3_blob` in `ytpgc`), tested on RustFS by
    `yt-cluster-lite/tests/topology/39_s3_blob.sh` (29 asserted cases, 44.8 K).
 
@@ -27,12 +27,12 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    The granularity of the decision differs per store and that is the chapter's
    frame: a blob's destination is a per-column mode in `cfgtbl` module `A`, an
    S3 store is one per database in that database's own `yt_config` module `B`
-   (`yt-cluster/s3_dm.md` decision 21; `yt-cluster/combined-config.md` line 95
+   (an internal note decision 21; an internal note line 95
    and line 232 confirm the scope and the refusals), a ClickHouse destination
    is a queue-name prefix (`etcd/clickhouse.md`), and a Mongo document has no
    destination at all because it is BSON bytes in a PostgreSQL column
-   (`yt-cluster/bson.md`). Distinguish this from the intra-cluster placement
-   catalog `yt_info('P')` (`yt-cluster/df-todo.md` §0.10), which answers which
+   (an internal note). Distinguish this from the intra-cluster placement
+   catalog `yt_info('P')` (an internal note), which answers which
    nodes hold a table, not which store holds the bytes.
 
 3. **The object key is computed from the row, and that is the whole read API**
@@ -41,7 +41,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    depend on the session (ISO, UTC) - plus the refusals that follow from it:
    no primary key, a partitioned table, a key column of a type outside
    `pg_catalog`, a generated column, and a later BEFORE trigger that sets the
-   key. `yt-cluster/s3.md` §Upload; `yt-cluster/s3_dm.md` decisions 12 and
+   key. an internal note; an internal note decisions 12 and
    17c, including the advised alternative not taken (checksum in the key plus
    a lookup table).
 
@@ -49,8 +49,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    `NULL`, or a single zero byte when the column is `NOT NULL`; the app reads
    S3, not the column; `pg_dump` and a new node's copy carry only the marker,
    so a backup must include the bucket. The pointer option (`s3://bucket/key`
-   as the column's bytes) was advised and refused: `yt-cluster/s3_dm.md`
-   decision 13, `yt-cluster/s3.md` §Upload.
+   as the column's bytes) was advised and refused: an internal note
+   decision 13, an internal note
 
 5. **The lifecycle rules are mostly rules about what is *not* sent**
    DELETE and TRUNCATE are not sent, as with the ClickHouse sink, so a deleted
@@ -58,15 +58,14 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    consequence and leaves it there. A row's key changing does not move its
    object. Writing `NULL` over a moved blob looks like no change, so emptying
    a blob takes `''`. A moved row written back from a dump leaves the object
-   alone. `yt-cluster/s3.md` §Upload; `yt-cluster/s3_dm.md` decisions 14, 16,
+   alone. an internal note; an internal note decisions 14, 16,
    17b.
 
 6. **One bucket rule to set, and one that would delete live data**
    Set a lifecycle rule for incomplete multipart uploads, because a statement
    cancelled during a large `move` leaves parts behind. Do not set an age
    rule: it was first agreed and then dropped, because the object's path is
-   its live path, so an age rule removes live objects. `yt-cluster/s3.md`
-   §Upload (last bullets); `yt-cluster/s3_dm.md` decision 6.
+   its live path, so an age rule removes live objects. an internal note (last bullets); an internal note decision 6.
 
 7. **Backfill: turning a mode on when the rows are already there**
    Small batches, no row lock (the first version's lock stopped writers and
@@ -77,7 +76,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    s doubling to 60 s, rescan 30 s doubling to 1 h, a mode turned off leaves
    those rows as they are, and `yt_info('E')` says why. The stated risk: a
    store that ignores the headers, or a transaction held open, can lose the
-   newer blob. `yt-cluster/s3.md` §Upload; `yt-cluster/s3_dm.md` decisions 17
+   newer blob. an internal note; an internal note decisions 17
    and 17d.
 
 8. **Size: four ceilings for one `bytea`**
@@ -88,7 +87,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    5 GB rather than removed, so nobody reaching the peer port can make a node
    buffer without end; tested to 10 MB and untested above; `RETAIN_MAX` 20,000
    counts records, not bytes; and a mixed-version cluster caps at about 2 MB
-   while it upgrades. `yt-cluster/s3.md` §Upload; `yt-cluster/s3_dm.md`
+   while it upgrades. an internal note; an internal note
    decisions 7 and 8.
 
 9. **Tickets are the only report, and they are off by default**
@@ -99,7 +98,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    S3-compatible stores vary. Off until a setting turns them on, delivery at
    least once, and the queue is memory-only - so a missing `complete` can also
    be a lost ticket, and a consumer that must be sure asks S3 for the object.
-   `yt-cluster/s3.md` §Ticket; `yt-cluster/s3_dm.md` decisions 18 and 19;
+   an internal note; an internal note decisions 18 and 19;
    `etcd/queue.md` for the queue's own contract.
 
 10. **ClickHouse: the placement decision is a queue name**
@@ -114,7 +113,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     least once, which `ReplacingMergeTree` ordered by a message id makes
     harmless; no size limit, so a long outage makes one large request.
     `etcd/clickhouse.md`; the cluster definition as a `yt_config` row is
-    `yt-cluster/clickhouse-cluster.md`.
+    an internal note.
 
 11. **Mongo: the document lives in PostgreSQL, and the collection lives on one
     node**
@@ -128,9 +127,9 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     RSS flat at 25.4 to 25.6 MB, about 26,000 patched documents a second.
     Against that, the cluster-level Mongo story is not a placement choice at
     all - a collection is created on one node only, severe, and
-    `yt-cluster/mongo-document.md` states plainly that every design in it is a
-    proposal and nothing is built. `yt-cluster/bson.md`;
-    `yt-cluster/mongo-document.md` items 1-4;
+    an internal note states plainly that every design in it is a
+    proposal and nothing is built. an internal note;
+    an internal note items 1-4;
     `yt-cluster-lite/tests/topology/29j_bson.sh`.
 
 12. **The decision method, in one table**
@@ -146,10 +145,10 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     cost or latency, so the method is qualitative and there is no size or age
     threshold at which a blob *should* leave PostgreSQL; nothing moves data
     between stores on a schedule, and the age-based bucket rule is the one
-    rule explicitly rejected (`s3_dm.md` decision 6), so there is no tiering
+    rule explicitly rejected (an internal note decision 6), so there is no tiering
     here; nothing flows back from S3, so there is no documented way off it;
-    erasure on request is named and not answered (`s3.md`); `ignore` mode,
-    mount-s3 and installing RustFS from `ytctl` are all deferred (`s3_dm.md`
+    erasure on request is named and not answered (an internal note); `ignore` mode,
+    mount-s3 and installing RustFS from `ytctl` are all deferred (an internal note
     decisions 22, 23, 20); the Mongo cluster path is proposals only; and the
     plan's "watermark" has no data-placement source behind it, which this
     section says rather than quietly dropping.
@@ -171,32 +170,32 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   'decision method' the thesis asks for can therefore only be qualitative -
   which setting, and what you give up - never a threshold.
 - No tiering or archival mechanism exists. Nothing moves data between stores
-  on a schedule or by age, and `s3_dm.md` decision 6 rejects the one bucket
+  on a schedule or by age, and an internal note decision 6 rejects the one bucket
   rule that would have done it by age.
-- No path back. `s3.md` states nothing flows back from S3 into PostgreSQL, and
+- No path back. an internal note states nothing flows back from S3 into PostgreSQL, and
   no source documents how to undo a `move` or migrate off a store.
-- Erasure on request is flagged and unanswered: `s3.md` says DELETE and
+- Erasure on request is flagged and unanswered: an internal note says DELETE and
   TRUNCATE are not sent and that this matters if data must be erased, and
   gives no procedure.
 - No source compares `jsonb` against BSON as a document placement choice.
-  `bson.md` gives the BSON surface and `mongo-document.md` the Mongo gaps, but
+  an internal note gives the BSON surface and an internal note the Mongo gaps, but
   nothing weighs one against the other for a new table.
 - Nothing on S3 server-side encryption, object versioning, or choosing a
   region or bucket layout. KMS appears only as a reason the ETag is unreliable
-  (`s3.md` §identical).
+  (an internal note).
 - No measured ClickHouse ingest numbers in this chapter's own sources;
   `etcd/clickhouse.md` cites `pipeline/etcd_ch_queue_test.py` as a count of
   200 messages, not a rate.
-- `yt-cluster/osi_watermark.md`, named in the plan as a source, contains
+- an internal note, named in the plan as a source, contains
   nothing about data placement (see source_notes), so one of the chapter's
   four named sources contributes zero content.
 
 ## In the contract, in no source read
 
 - "the watermark" in the thesis. No data-placement watermark exists in any
-  source. `osi_watermark.md` is about watermarking a source-code review copy
+  source. an internal note is about watermarking a source-code review copy
   under NDA; the only other watermark in the repository is the timestamp
-  watermark for incremental node catch-up in `yt-cluster/topology-todo.md`,
+  watermark for incremental node catch-up in an internal note,
   which that file lists as **not built** and which belongs to Part 1's
   topology story, not to store placement. The chapter must say this rather
   than invent a watermark.
@@ -208,7 +207,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 - Four stores at equal depth. PostgreSQL and S3 are abundantly sourced;
   ClickHouse is owned by chapter 11 and contributes a contract summary here;
   Mongo as a *store you place data in* is not supported at all -
-  `mongo-document.md` states every cluster-level design in it is a proposal
+  an internal note states every cluster-level design in it is a proposal
   and nothing is built.
 - Any quantitative decision rule. The thesis's "decision method" can be
   published only as a derived qualitative table, labelled derived, because no
@@ -216,17 +215,17 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 
 ## On the sources
 
-Read in full: yt-cluster/s3.md (15.3 K), yt-cluster/s3_dm.md (8.9 K),
-yt-cluster/osi_watermark.md (7.0 K), yt-cluster/bson.md (6.0 K),
-yt-cluster/mongo-document.md (18.5 K), etcd/clickhouse.md (6.5 K),
-yt-cluster/clickhouse-cluster.md (4.8 K). Skimmed: yt-cluster/df-todo.md
-(§0.4, §0.10 placement catalog), yt-cluster/combined-config.md (module B
-scope, lines 39/95/232), yt-cluster/resilience.md (F4, the sink's missing
+Read in full: an internal note (15.3 K), an internal note (8.9 K),
+an internal note (7.0 K), an internal note (6.0 K),
+an internal note (18.5 K), etcd/clickhouse.md (6.5 K),
+an internal note (4.8 K). Skimmed: an internal note
+(§0.4, §0.10 placement catalog), an internal note (module B
+scope, lines 39/95/232), an internal note (F4, the sink's missing
 timeout, fixed 2026-10-13), vkrinitsyn.github.io/yt/pillars.md (p17, p28),
 cap/p4/00-part.md, cap/p4/01-the-glue-moved-into-the-database.md,
 cap/p1/16-consistency-as-configuration.md and the Russian mirror of both for
 heading style.  TWO FINDINGS THE PLAN ENTRY NEEDS.  (1) A named source is
-wrong, not missing. yt-cluster/osi_watermark.md exists but is "Source review
+wrong, not missing. an internal note exists but is "Source review
 for a customer, under NDA" - per-customer watermarks in code comments, an
 open-source comparison tool, reproducible-build goals, NDA terms. It has no
 bearing on data placement. The plan's phrase "with the watermark and lifecycle
@@ -244,7 +243,7 @@ in the column, the lifecycle rules, the backfill worker's conditional-header
 protocol, the four size ceilings, the ticket contract, and the derived
 decision table. Figure 1.28.3 already carries the mode matrix, so this chapter
 should not redraw it.  Status of the material, per the book's R2 vocabulary:
-S3 is **shipped and tested** (s3.md line 3, and
+S3 is **shipped and tested** (an internal note line 3, and
 `yt-cluster-lite/tests/topology/39_s3_blob.sh` asserts 29 cases S1-S29, listed in
 its header and summarised in `yt-cluster-lite/tests/topology/README.md` line 75),
 with `ignore` mode, mount-s3 and `ytctl`-installed RustFS all **not built**.

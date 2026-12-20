@@ -21,9 +21,9 @@ chapter needs.
    constant salt with no KDF, the session is an HS256 JWT in a private cookie,
    and the first account to register becomes Root behind a setup-token file -
    so the pre-SSO login is an access gate, not an account system. Sources:
-   ytcluster_ui/vue-plan.md §'Users'/'Sessions'/'DPoP' (the audit of the
-   ExtJS-era auth model), yt-cluster/secrets.md §yui table and finding W8,
-   ytcluster_ui/src/ytc/auth.rs, ytcluster_ui/README.md §'Run as a service'
+   an internal note §'Users'/'Sessions'/'DPoP' (the audit of the
+   ExtJS-era auth model), an internal note table and finding W8,
+   internal code, an internal note §'Run as a service'
    (the setup token).
 
 2. **One flag, and the doors it closes**
@@ -32,9 +32,9 @@ chapter needs.
    /auth` answer 409, `/auth/check` always answers 401 'do login' and never
    'do register', the first-run 417 is gone, `POST /c/setup/ext` is shut, and
    a setup token an earlier start left beside the key file is emptied rather
-   than left usable. Sources: ytcluster_ui/src/ytc/auth.rs (`authenticate`,
+   than left usable. Sources: internal code (`authenticate`,
    `OwnAccounts`, `first_run_check`, `check_new`, `sync_setup_token`),
-   ytcluster_ui/src/ytc/sso.rs integration test
+   internal code integration test
    `with_sso_a_caller_is_signons_session_and_gets_the_files_group`,
    locales/en.toml `sso-own-accounts-off`.
 
@@ -45,7 +45,7 @@ chapter needs.
    refusal names its place ('map 2: as ...'), and only the one spelling is
    accepted - `--sso file`, `-sso=f`, `--SSO=f` and `--sso-file=f` are errors
    rather than a silent start on yui's own login. Sources:
-   ytcluster_ui/src/ytc/sso.rs (`from_args`, `SsoConfig::parse`, tests
+   internal code (`from_args`, `SsoConfig::parse`, tests
    `the_flag_names_a_file_that_must_be_right` and
    `a_wrong_file_is_refused_with_its_place`), src/main.rs lines 74-82.
 
@@ -55,9 +55,9 @@ chapter needs.
    two, never both - and `as`, the yui group; the first rule that names an
    account wins, so stronger rules go first, and a name appearing in two rules
    stops the start because the second would never be read. Sources:
-   ytcluster_ui/sso.sample.toml, src/ytc/sso.rs (`RuleFile`, `Who`,
+   internal code, src/ytc/sso.rs (`RuleFile`, `Who`,
    `group_of`, test `the_first_rule_that_names_an_account_gives_its_group`),
-   ytcluster_ui/README.md §'Sign-in through signon'.
+   an internal note §'Sign-in through signon'.
 
 5. **Five groups, and the scope three of them must state**
    Settles what each group may do and why the scope cannot be omitted: Root
@@ -66,7 +66,7 @@ chapter needs.
    non-superuser psql, Guest reads the stat UI; admin/oper/user must write
    `clusters = [ids]` or `clusters = "all"`, because yui's own check reads an
    empty list as every cluster - a rule that said nothing would be the widest
-   one there is. Sources: ytcluster_ui/src/ytc/config.rs (`UserClusterGroup`,
+   one there is. Sources: internal code (`UserClusterGroup`,
    `expect`, `check_acc`), src/ytc/sso.rs (`yui_group`, the 'needs
    clusters'/'clusters is empty'/'takes no clusters' refusals).
 
@@ -76,7 +76,7 @@ chapter needs.
    schema_guard, its routes mount at `/api/account`, its housekeeping sweep is
    spawned - and because nothing is shared between signon sites but the code,
    a database another signon site also writes gives yui that site's accounts,
-   roles and sessions. Sources: ytcluster_ui/README.md §'Sign-in through
+   roles and sessions. Sources: an internal note §'Sign-in through
    signon' (first bullet), src/ytc/sso.rs `start`, src/ytc/mod.rs
    `app_with`/`launch`, signon/README.md §Schema and §Architecture,
    signon/DESIGN.md §7 ('cross-site SSO: explicitly not a goal').
@@ -90,7 +90,7 @@ chapter needs.
    and Facebook park a pending identity that finishes only with a mailed
    six-digit code - so without `EMAIL_HOST`/`EMAIL_PROVIDER` their sign-in
    cannot complete and `allow_password` refuses to start at all. Sources:
-   ytcluster_ui/README.md §'Sign-in through signon' (last bullet),
+   an internal note §'Sign-in through signon' (last bullet),
    src/ytc/sso.rs (`mail_configured`, `start`), signon/README.md §Environment
    and §SSO, signon/DESIGN.md §5.
 
@@ -102,7 +102,7 @@ chapter needs.
    `default_group = "guest"` is refused without them because it would
    otherwise admit anyone any provider signs in, and an account with no
    address at all gets no group. Sources: signon/DESIGN.md §5 (2026-10
-   additions), ytcluster_ui/src/ytc/sso.rs (`group_of`, `Denied::Domain`, the
+   additions), internal code (`group_of`, `Denied::Domain`, the
    `needs security.allowed_domains` refusal, `caller`), sso.sample.toml
    §security.
 
@@ -113,7 +113,7 @@ chapter needs.
    at once and nothing is cached in a token - the opposite of the
    JWT-carries-roles pattern signon's design rejects by name; no session is
    401, a session whose account no rule names is 403. Sources:
-   ytcluster_ui/src/ytc/sso.rs (`Sso::caller` and the test's suspend/delete
+   internal code (`Sso::caller` and the test's suspend/delete
    assertions), signon/README.md §'Using it' (`CurrentUser` re-reads roles per
    request), signon/DESIGN.md §1 ('claims that carry verified and roles').
 
@@ -124,7 +124,7 @@ chapter needs.
     HttpOnly/SameSite=Lax/Secure cookie plus yui's origin guard, which refuses
     any non-GET/HEAD/OPTIONS request whose Origin is not in `allowed_origins`,
     including an unreadable one or two of them, while a request with no Origin
-    (a tool) goes through. Sources: ytcluster_ui/src/ytc/sso.rs
+    (a tool) goes through. Sources: internal code
     (`origin_guard`, `origin`, the odd-origin test cases), src/ytc/auth.rs
     (`authenticate`, `verify_dpop_key`), signon/DESIGN.md §4 (cookies, and the
     guard's two exemptions).
@@ -137,7 +137,7 @@ chapter needs.
     a permission list, it accepts an account root only if it is a path of this
     site and a provider href only under that root, it shows 'no access' for a
     403 rather than guessing, and a failed mode read is left unknown instead
-    of falling back to 'own login'. Sources: ytcluster_ui/src/ytc/auth.rs
+    of falling back to 'own login'. Sources: internal code
     `mode`, web/src/api.ts (`isAccountRoot`, `mode`, `providers`),
     web/src/stores/session.ts (`check`, `applyFailure`),
     web/src/views/LoginView.vue.
@@ -149,9 +149,9 @@ chapter needs.
     which is what keeps a mailed code as `HMAC(data key, H1)` and the PKCE
     verifier stored nowhere (secrets.md V4 and V5, both marked fixed) - while
     A4 stays open: `yui.key` is still a root of its own beside the cluster's
-    store. Sources: ytcluster_ui/src/ytc/config.rs (`SIGNON_DATA`,
+    store. Sources: internal code (`SIGNON_DATA`,
     `purpose_key`), src/ytc/mod.rs `launch`, release-notes/0.4.0.md,
-    yt-cluster/secrets.md §yui, §signon and findings V4, V5, A4, W6.
+    an internal note V4, V5, A4, W6.
 
 13. **What is tested, and on what**
     States the status honestly: the file's reading, the group mapping, the
@@ -163,7 +163,7 @@ chapter needs.
     is set (and fails loudly if it is set and unreachable); signon's own
     41-check smoke suite belongs to a site, not to the repository, and no
     measurement of any kind exists for this path. Sources:
-    ytcluster_ui/src/ytc/sso.rs §tests, signon/README.md §Tests.
+    internal code §Tests.
 
 14. **Where the argument fails**
     Concedes what the sources themselves concede: signon does not read an
@@ -176,20 +176,20 @@ chapter needs.
     refusal, and leaves nobody able to change the setup; yui builds signon
     with `oauth` alone, so SAML, the SSO broker and labac are not in this
     binary; and the per-request lookup is a database round trip whose cost is
-    derived, never measured. Sources: ytcluster_ui/README.md §'Sign-in through
+    derived, never measured. Sources: an internal note §'Sign-in through
     signon' (the group bullet), signon/DESIGN.md §7, src/ytc/sso.rs
     (`from_args`, `names_a_root`), locales/en.toml `sso-no-root`,
-    ytcluster_ui/Cargo.toml (signon features),
-    yt-cluster/ytctl/src/actions/server_install.rs.
+    internal code (signon features),
+    internal code
 
 15. **What follows**
     Hands off the three questions this chapter deliberately does not answer:
     the bearer-against-proof-of-possession argument and whether an operator
     console needs DPoP (ch. 10), approvals as a modelled process signed by an
-    account in a signon role (ch. 11, from ytcluster_ui/TODO.txt §flows), what
+    account in a signon role (ch. 11, from internal code), what
     a user at a given level may see and why the UI must not be the thing that
     decides (ch. 12), and the record of who did what (ch. 13). Sources:
-    cap/PLAN.md §4 Part 5 chapter rows 10-13, ytcluster_ui/TODO.txt §[flows].
+    cap/PLAN.md §4 Part 5 chapter rows 10-13, internal code §[flows].
 
 ## What no source provides
 
@@ -211,7 +211,7 @@ chapter needs.
   writes `auth_events` for sign-ins; nothing says what yui writes for a
   cluster change made by a named account, which leaves ch. 13's record
   unanchored here.
-- The table count does not reconcile: ytcluster_ui/README.md says signon makes
+- The table count does not reconcile: an internal note says signon makes
   13 tables in yui's database; signon/schema.yaml holds 12 tables plus the
   `cd_template` template (13 `tableName:` entries). Needs resolving with the
   author rather than rounding.
@@ -225,10 +225,10 @@ chapter needs.
 ## In the contract, in no source read
 
 - A levelled-attribute account of what the UI may see. yui builds signon with
-  `oauth` only (ytcluster_ui/Cargo.toml), so labac's tables and predicates are
+  `oauth` only (internal code), so labac's tables and predicates are
   not in this binary; any claim that the console's visibility is driven by
   LABAC is unsupported for Part 5 ch. 09 and belongs to ch. 12 as Design.
-- Importing a provider's own groups. ytcluster_ui/README.md states signon does
+- Importing a provider's own groups. an internal note states signon does
   not read Entra ID or LDAP groups yet; the absence can be stated, but no
   source supports describing an import, a sync or a mapping from a directory.
 - Any third way in. No source supports a client-certificate, Kerberos, PAM or
@@ -249,20 +249,20 @@ chapter needs.
 
 ## On the sources
 
-The plan's row for 5.09 names `ytcluster_ui/README.md` §Sign-in and
-`sso.sample.toml`. Both exist and are the real thing: ytcluster_ui/README.md
+The plan's row for 5.09 names an internal note-in and
+`sso.sample.toml`. Both exist and are the real thing: an internal note
 (7.8 K; the §'Sign-in through signon (--sso)' block is ~3.5 K of dense prose,
-every line on contract) and ytcluster_ui/sso.sample.toml (2.5 K, fully
+every line on contract) and internal code (2.5 K, fully
 commented). PLAN.md §'Where the source material is' is written for Part 4 and
 names neither repo explicitly; both are siblings under and were checked
-present, as were signon/ and yt-cluster/.  The plan's two named sources are
+present, as were signon/ and internal code  The plan's two named sources are
 not enough on their own and I used four more that the row does not name. The
-plan row should be widened to carry them: (1) ytcluster_ui/src/ytc/sso.rs -
+plan row should be widened to carry them: (1) internal code -
 835 lines, about 550 of implementation with the design stated in doc comments
 and 285 of tests, including the one integration test; this is the
 authoritative source for every claim in sections 3, 4, 5, 8, 9, 10 and 13 and
 no prose source covers the refusals it enumerates. (2)
-ytcluster_ui/src/ytc/auth.rs, src/ytc/mod.rs, src/ytc/config.rs, src/main.rs,
+internal code, src/ytc/mod.rs, src/ytc/config.rs, src/main.rs,
 Cargo.toml, locales/en.toml and locales/ru.toml - the switch, the group
 lattice, the key derivation, the start sequence, the five operator messages in
 six languages (ru.toml gives the Russian edition its terminology directly).
@@ -271,13 +271,13 @@ and what the tables keep', §Schema, §Tests, §SSO) and DESIGN.md (17.7 K; §1
 what it keeps, §4 security invariants, §5 OAuth2/SSO with the nOAuth
 paragraph, §7 deliberately not built) - the only sources for what signon
 actually is; the plan names them for ch. 12, not ch. 09. (4)
-yt-cluster/secrets.md (64 K; §yui, §signon, findings V1, V3, V4, V5, A4, W6,
-W8) and ytcluster_ui/release-notes/0.4.0.md - the key chain and the open gap.
-Also used: ytcluster_ui/web/src/{api.ts, stores/session.ts,
+an internal note (64 K; §yui, §signon, findings V1, V3, V4, V5, A4, W6,
+W8) and an internal note - the key chain and the open gap.
+Also used: internal code, stores/session.ts,
 views/LoginView.vue, router.ts, dpop.ts} for section 11; vue-plan.md
-§§'Users'/'Sessions'/'DPoP' for section 1; ytcluster_ui/TODO.txt §[flows] for
-the hand-off; yt-cluster/ytctl/src/actions/server_install.rs to confirm the
-installed unit carries no `--sso` (grep over ytctl/src for 'sso|signon'
+§§'Users'/'Sessions'/'DPoP' for section 1; internal code §[flows] for
+the hand-off; internal code to confirm the
+installed unit carries no `--sso` (grep over internal code for 'sso|signon'
 returns nothing relevant).  One thing to correct in the plan: PLAN.md §'Source
 volume per part' calls Part 5 the thinnest (~95 KB of ytcluster_ui, nocode,
 vue-plan) and says it needs the most original writing. For this chapter that
@@ -286,7 +286,7 @@ plan's count leaves out src/ytc/sso.rs, signon's two documents and secrets.md.
 5.09 is one of the best-evidenced chapters in the part and needs almost no
 outside standard; the standards chapter next door (5.10, JWT against DPoP) is
 where RFC 7519 and RFC 9449 belong.  Unverified claim carried into the chapter
-as a VERIFY tag rather than prose: ytcluster_ui/README.md's '13 tables'
+as a VERIFY tag rather than prose: an internal note's '13 tables'
 against signon/schema.yaml's 12 tables plus one template. Status language for
 the whole chapter: shipped and unit-tested throughout; the end-to-end path
 tested only where a scratch Postgres is reachable (`SIGNON_TEST_DB`); yui

@@ -7,7 +7,7 @@ still open at that moment, brings the node back and asserts the row closes; the
 test runs unattended in the nightly's second topology group
 (`topology/run_a.sh`, `PART_2`, line 50), and `V5_0__e.sql` is its own script
 verbatim. `clocks.md` is the six intervals with the constants that carry them,
-read out of `ytserv/src/state/sge_worker.rs`. `away.sh` is the same sequence
+read out of internal code. `away.sh` is the same sequence
 driven by `psql`, and it **was not run**: the authoring machine has no
 PostgreSQL, no container runtime and no cluster, so **no output is shown in this
 directory**.
@@ -36,8 +36,8 @@ gets wrong: is this roll stuck, or is it open?
 
 A node that does not answer is waited **30 s** - for a quick restart - and then
 the cluster worker takes another node and returns to this one later. **Shipped**,
-`yt-cluster/sge_worker.md` section 5; the constant is `AWAY_WAIT` in
-`ytserv/src/state/sge_worker.rs`, whose doc comment states the same rule.
+an internal note; the constant is `AWAY_WAIT` in
+internal code, whose doc comment states the same rule.
 
 The unit test `a_node_away_is_waited_for_then_returned_to` asserts it on the
 function that decides each move, with the clock passed in so the two branches
@@ -86,7 +86,7 @@ asked is not evidence of disagreement.
 ### The six clocks
 
 `clocks.md` is the collection, which is **derived**: the chapter says no document
-gathers them, each is stated in `sge_worker.md` where it matters, and the
+gathers them, each is stated in an internal note where it matters, and the
 worker's constants carry the same six values with doc comments that restate
 them. The file names the constant for each and says what it looks like when it
 is the reason nothing seems to be happening. It also carries the one that is not
@@ -173,18 +173,18 @@ by any script here.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 5 for the 30 s wait, the rule that the roll
+an internal note - section 5 for the 30 s wait, the rule that the roll
 is not finished until the away node has it, the serial choice, and nodes that
 disagree being a roll to finish; section 7 for the reading surfaces, the `<n> of
 <m>` line and the absence of a deadline; section 8 for the 15 s a leader takes.
 Status header: 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` - W6, W6b, W6c and W6d, and
 `V5_0__e.sql` is its own script; `topology/run_a.sh` line 50 for its nightly
-membership. `ytserv/src/state/sge_worker.rs` - `TICK`, `AWAY_WAIT`, `ZIP_STALL`,
+membership. internal code - `TICK`, `AWAY_WAIT`, `ZIP_STALL`,
 `UNRUN_SHOWN`, `LEAD_CHECK`, `CHECK_LIMIT`, `POLL` and `RPC_MS`, with their doc
-comments, for `clocks.md`. `ytserv/src/state/sge_worker_test.rs` -
+comments, for `clocks.md`. internal code -
 `a_node_away_is_waited_for_then_returned_to`, `what_a_leader_takes_over` and
 `the_order_of_a_roll`, `#[test]` functions in the product's own source, compiled
-and run by `cargo test` in `ytserv`. `ytserv/src/state/stat.rs`, the `DetailInfo`
+and run by `cargo test` in `ytserv`. internal code, the `DetailInfo`
 arm, for the `self` row the scripts read a node's uuid from. `ex/README.md`
 defines the four classes.

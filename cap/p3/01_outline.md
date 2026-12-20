@@ -20,8 +20,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    X rows (sealed secrets) replicate to every node, the master key MK_n lives
    in the memory of every approved node, and each node keeps a P-256 private
    key on its own disk - so the blast radius of one host is the cluster's, by
-   design rather than by accident. Backed by yt-cluster/ytserv/skv-secrets.md
-   §§Threat model/Assets and Key hierarchy, and yt-cluster/secrets.md §YT
+   design rather than by accident. Backed by an internal note model/Assets and Key hierarchy, and an internal note
    Cluster (the 'kept in' and 'in a database' columns).
 
 2. **Two threat models in one part: the box and the person**
@@ -30,9 +29,9 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    against boxes and the network, enforced by the ytserv leader and the join
    gate (ch. 02-05, 15); row and column access against an authenticated
    person, enforced in ytproxy by design (ch. 06-14). Backed by
-   yt-cluster/ytserv/skv-secrets.md §Threat model/Adversaries (box-shaped rows
-   only) and yt-cluster/arch1_22.md §6 'Security modes, persons and the schema
-   map' plus yt-cluster/secrets.md §Review against security best practice
+   an internal note model/Adversaries (box-shaped rows
+   only) and an internal note 'Security modes, persons and the schema
+   map' plus an internal note against security best practice
    ('ytproxy is the enforcement point by design').
 
 3. **The one rule the rest of the part is checked against**
@@ -42,7 +41,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    sha256 only for 32 random bytes; the name of a secret is not a secret. And
    the definition that gives it teeth - 'a database' means every PostgreSQL
    and SQLite table, the cluster WAL and etcd's KV. Verbatim the owner's rule
-   in yt-cluster/secrets.md §The rule.
+   in an internal note rule.
 
 4. **The assets, and what losing each one costs**
    Four assets with where each lives and what its loss opens: secret values
@@ -51,7 +50,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    in X rows) cost every value of that version; the node private key costs
    that node's identity and every MK version wrapped for it; the app key costs
    module K material and the power to arm approvals. Directly from the Assets
-   table of yt-cluster/ytserv/skv-secrets.md §Threat model.
+   table of an internal note model.
 
 5. **Seven roots, and every one of them is in an operator's hands**
    Settles that no chain in this system terminates in a service - every one
@@ -60,7 +59,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    YT recovery key, signon's environment, etcds' startup unit, the lite node's
    ca.key, ytproxy's files. Each is named with what it opens, which is the
    inventory chapters 02 and 03 then walk link by link. From the Roots table
-   of yt-cluster/secrets.md.
+   of an internal note
 
 6. **The adversaries, and what each one cannot do**
    The chapter's centre: nine adversary classes, each with can / cannot, in
@@ -69,7 +68,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    rppd function code, PostgreSQL superuser, root, thief of a database backup.
    The 'cannot' column is the actual claim of the design and it is stated as
    reasoning read from the code, not as a tested result. From the Adversaries
-   table of yt-cluster/ytserv/skv-secrets.md §Threat model, with the
+   table of an internal note model, with the
    app-key-in-a-child-process case (Y5) cited as fixed in P0 per its §Built.
 
 7. **Out of scope, said plainly: root and the postgres user**
@@ -79,7 +78,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    it does keep them from is enumerated in the same breath - other OS users,
    ordinary database roles, the network, unapproved nodes, retired nodes and
    stolen backups. Quoted from the 'Out of scope, stated' paragraph of
-   yt-cluster/ytserv/skv-secrets.md §Threat model.
+   an internal note model.
 
 8. **A stolen backup is ciphertext, and grep is how that is checked**
    Settles why the backup thief is the one adversary with a cheap, mechanical
@@ -89,7 +88,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    yt_info('X') asserted to list a secret's name and version and never its
    value. Backed by yt-cluster-lite/tests/topology/34_skv_store.sh (assertions K6,
    K7) and the same assertion in the test plan of
-   yt-cluster/ytserv/skv-secrets.md §Tests.
+   an internal note
 
 9. **A retired node keeps what it has already read**
    The asymmetry of revocation, stated as the design states it rather than as
@@ -100,8 +99,8 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
    the reason a master key exists at all beside the app key: the app key
    cannot be taken back, so module K material (LLM key and certificates, the
    ClickHouse password) is changed rather than revoked. From
-   yt-cluster/ytserv/skv-secrets.md §§Why an MK when every node already has
-   the app key, Built (P5), and yt-cluster/secrets.md finding A3's mechanism.
+   an internal note an MK when every node already has
+   the app key, Built (P5), and an internal note finding A3's mechanism.
 
 10. **Admission is the boundary, and an approval is one comparison**
     Settles what the operator's approval actually buys - it binds a
@@ -113,7 +112,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     it does not: an operator who approves without comparing, which is trust on
     first use and is to be called that in the prompt; the holder of the app
     key who can also reach the leader's unix socket; and a plaintext data
-    plane. From yt-cluster/ytserv/skv-secrets.md §What an approval protects
+    plane. From an internal note an approval protects
     against; exercised by yt-cluster-lite/tests/topology/98_skv_join.sh and
     34_skv_store.sh.
 
@@ -129,7 +128,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     in the proof transcript is listed Not built yet, and a closed transport
     still does not close an uncompared approval, a compromised node, or a
     leaked app key used on the leader's box. From
-    yt-cluster/ytserv/skv-secrets.md §§The relay, What peer_tls closes, Built
+    an internal note relay, What peer_tls closes, Built
     (P7), Not built yet; tested by yt-cluster-lite/tests/topology/35_skv_mtls.sh
     (M1-M8, including a cold start with TLS required and a rotation under
     load).
@@ -141,8 +140,8 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     copy - require UPDATE on yt_config, while the read commands stay open; and
     ytserv's unix socket answers its own OS user and root only, by the peer's
     credentials. Backed by yt-cluster-lite/tests/topology/34b_doors.sh (D1-D3) with
-    ytserv's usd_proxy_test.rs named for the socket check, and the privilege
-    rule in yt-cluster/secrets.md §Findings as the control it now is.
+    ytserv's internal code named for the socket check, and the privilege
+    rule in an internal note as the control it now is.
 
 13. **The default configuration has none of this**
     The status statement the whole part is read against, and the one a reader
@@ -152,9 +151,9 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
     security means no app key at all, in which case the node key sits plain on
     disk by design. So the threat model has two configurations, and the
     adversary tables describe only one of them. From the 'Off unless
-    configured' rule in yt-cluster/ytserv/skv-secrets.md §The rules,
-    SecurityMode { Off (the default), .. } in yt-cluster/arch1_22.md §6, and
-    yt-cluster/topology.md line 53.
+    configured' rule in an internal note rules,
+    SecurityMode { Off (the default), .. } in an internal note
+    an internal note line 53.
 
 14. **Where the argument fails**
     Real concessions, each traceable: the model is read from the code and the
@@ -194,7 +193,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
   bug list (Jepsen, 51 findings, already public). The equivalent for security
   exists only in internal documents that R4 withholds, so this chapter cannot
   buy credibility the way Part 1's chapters do.
-- The person-side threat model is not written as one. arch1_22.md section 6
+- The person-side threat model is not written as one. an internal note
   gives mechanisms, owner decisions and review outcomes, but no adversary list
   for an authenticated person - so section 2's split and section 15's forward
   promise rest on the plan's chapter mapping rather than on a document that
@@ -209,7 +208,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
   and root out of scope only makes sense on a node nobody else administers,
   and no source says that in those words - the reader has to be told the
   assumption the chapter is standing on.
-- combined-config.md carries no skv_secrets row (it has skv, module X and
+- an internal note carries no skv_secrets row (it has skv, module X and
   --skv-approve), so the knob's default - the single most load-bearing status
   fact in the chapter - has no entry in the configuration reference that R7
   makes the one source of truth for configuration.
@@ -227,7 +226,7 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
   the sources' threat model is about key material and secrets, not about
   writes. No document models an adversary who abuses the multi-writer write
   path itself.
-- A compromised approved node has no modelled consequence set. skv-secrets.md
+- A compromised approved node has no modelled consequence set. an internal note
   names it as something peer_tls does not close and stops there - nothing says
   what such a node can do to rows, to the roster, to a cluster transaction or
   to a term.
@@ -252,20 +251,20 @@ Projected 23 K characters across 15 sections; the sources carry the chapter.
 ## On the sources
 
 THE PLAN'S SOURCE ROW IS WRONG AND SHOULD BE CORRECTED. PLAN.md section 4 Part
-3 gives chapter 01 the sources "written; secrets.md section The rule". The
-actual ground truth is yt-cluster/ytserv/skv-secrets.md, which contains a
+3 gives chapter 01 the sources "written; an internal note rule". The
+actual ground truth is an internal note, which contains a
 written threat model of its own - sections Threat model (Assets; Adversaries;
 What an approval protects against; What a plaintext peer transport leaves
 open; The relay; What peer_tls closes), The rules, Scope, Key hierarchy,
 Built, Not built yet - and it is ~98 K. The chapter is therefore far less
 "original writing" than the plan's volume table assumes for Part 3. Recommend
-the row be corrected to "yt-cluster/ytserv/skv-secrets.md sections Threat
-model, The rules, Scope, Built; secrets.md sections The rule, Roots;
-arch1_22.md section 6; topology.md; pillars 23-24;
+the row be corrected to "an internal note
+model, The rules, Scope, Built; an internal note rule, Roots;
+an internal note; an internal note; pillars 23-24;
 yt-cluster-lite/tests/topology/34*, 35_skv_mtls.sh, 98_skv_join.sh", in the same
 spirit as the plan's own 2026-11-30 correction of the Part 4 chapter 01
-contract.  R4 COMPLIANCE, DELIBERATE. Both secrets.md and skv-secrets.md are
-internal, and secrets.md section Findings (V1-V6, A1-A8, W1-W8) and section
+contract.  R4 COMPLIANCE, DELIBERATE. Both an internal note and an internal note are
+internal, and an internal note (V1-V6, A1-A8, W1-W8) and section
 Review against security best practice (R1-R19) are mechanisms-only material
 under R4. This skeleton names no unpatched weakness, no scanner finding and no
 attack path: section 11 states the relay as a property (a proof shows
@@ -291,7 +290,7 @@ API. DESIGN / REQUIREMENT ONLY: the per-user and per-group private secret ("a
 requirement to come"), and transparent column encryption (its whole review is
 "rules for its design, nothing to work around today"). OFF BY DEFAULT:
 skv_secrets off means nothing runs and no key is generated; schema_guard's
-SecurityMode default is Off; and topology.md line 53 says no security means no
+SecurityMode default is Off; and an internal note line 53 says no security means no
 app key at all, in which case node.key is plain on disk by design (not a
 defect).  PUBLIC, QUOTABLE EVIDENCE (yt-cluster-lite/tests is PolyForm
 Noncommercial; quote with attribution): topology/34_skv_store.sh (genesis,
@@ -299,7 +298,7 @@ put/get/rm, the app-key MAC on every changing call, K6 plaintext in no config
 row on any node, K7 yt_info('X') never returns a value,
 rotation/retirement/recovery), 34b_doors.sh (D1-D3, UPDATE on yt_config
 required for the changing yt_info commands; the socket check is ytserv's
-usd_proxy_test.rs because the image has no second OS login),
+internal code because the image has no second OS login),
 34c_session_lock.sh (L1-L10, the extension's session lock), 34d_colenc.sh,
 35_skv_mtls.sh (M1-M8, mutual TLS, cold start with TLS required, rotation
 under load), 36_skv_rppd.sh, 36b_skv_bridge.sh, 98_skv_join.sh. There is no

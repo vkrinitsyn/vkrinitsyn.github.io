@@ -97,7 +97,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    holds records of its own, and every node ends on the same mig_hot.
 
 8. **What the migration test does not run**
-   Unchanged. yt-cluster/migration.md names its own holes in the sentence
+   Unchanged. an internal note names its own holes in the sentence
    rather than a footnote: the suite's first server starts at
    max_prepared_transactions = 0, so it exercises the restart path and the
    no-restart install "is not in a suite yet"; EL and the PGDG packages are
@@ -105,21 +105,20 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    and the way back out is covered in parts only - retirement under load in
    rmc/ and topo/ t7, the purge and DROP EXTENSION in lxc/ - with Part 1
    chapter 11 carrying the author's correction about the sharded case, cited
-   here rather than restated, and migration.md's own stale "not yet as one run
+   here rather than restated, and an internal note's own stale "not yet as one run
    under load" wording not repeated.
 
 9. **Not built: nothing orders a migration against in-flight DML**
    REVISED to record the status and hand the design over.
-   yt-cluster/sge_worker.md section 10 states the gap plainly - a migration
+   an internal note states the gap plainly - a migration
    landing on the wrong side of a subterm does not corrupt rows, it corrupts
    their meaning, on some nodes and not others - and gives the operating
    instruction that follows; section 11 adds that the worker is "not enough to
-   order a migration against concurrent writes", and yt-cluster/rdbm.md
-   section 3 is the design that exists for it. New: sge/rollout.md is now the
+   order a migration against concurrent writes", and an internal note is the design that exists for it. New: sge/rollout.md is now the
    authoritative change request, dates itself 2026-12-01 and says "nothing is
    built yet"; sge/TODO.md item 00 records sge's own half as built at 2.6.0
    and unpublished (sge diff, the snapshot's indexes and mark) with YT
-   Cluster's half open, and nothing in yt-cluster/ or yt-cluster-lite/tests/
+   Cluster's half open, and nothing in internal code or yt-cluster-lite/tests/
    references diff_before or diff_after. The compatibility rules, the trial
    node, the refusal and the forced all-at-once roll are the two reserved
    chapters' subject (PLAN's author note of 2026-11-30, cap/p2/00_rollout.md):
@@ -128,19 +127,18 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 10. **Not built: no way in, and no view out**
     REVISED, and carries the new material's one genuinely new inventory row.
     Two absences the part has been conflating. There is no HTTP way in, so
-    starting a roll takes a database connection (yt-cluster/sge_worker.md
-    section 10) - stated once in 2.13 and reduced here to a status row. And
+    starting a roll takes a database connection (an internal note) - stated once in 2.13 and reduced here to a status row. And
     there is no read-out either:
     cap/p4old/05-microservices-devops-and-monitoring.md proposes a web
     application over the external copy of the deploy history showing which
     environment is at which schema version, and nothing serves it - sge info
-    "returns one node's deployment status as JSON" (sge_worker.md section 7),
+    "returns one node's deployment status as JSON" (an internal note),
     the yt:plan / yt:snapshot / yt:dump texts stay on the node the row was
     written on, and logdb* sits under "Not part of a roll" in the worker's
-    refused-key list (sge_worker.md section 2), so the external copy the
+    refused-key list (an internal note), so the external copy the
     design rests on is refused for a roll at the statement. Status: design,
     asserted by the author, not built; the --logdb mechanism itself is 2.02's
-    and is cited, not restated. Beside it: rdbm.md sections 4 and 5 design
+    and is cited, not restated. Beside it: an internal note design
     schema archives, deltas and promotion between environments and none exists
     (a roll carrying a script zip is not that), and mutate() was declared but
     left todo!() so that a peer calling it crashed the node, removed in ytserv
@@ -153,7 +151,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     with its R2 status and the chapter that owns the mechanism, nothing
     restated: the secret store exists and the script source deliberately does
     not use it, for a stated reason (2.09's rule, one row here, cited from
-    yt-cluster/sge_worker.md sections 2 and 3); the schema format's
+    an internal note); the schema format's
     schema-level functions: and procedures: blocks parse, validate and do
     nothing (schema_guard/src/schema.yaml, "reserved for future usage - not
     yet implemented"; schema_guard/agent.md trap 8, "Parsed but not acted on";
@@ -192,7 +190,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     and its R tag, while NOT NULL, foreign keys, CHECK constraints and special
     SQL are still out. So the limit that chose yt:dump over pg_dump
     --schema-only for the cross-node whole-schema compare
-    (yt-cluster/sge_worker.md section 7, section 12 gap 3) is narrower than it
+    (an internal note 12 gap 3) is narrower than it
     was when that choice was made; 2.08 owns the catalog limit and its list
     needs this correction, and this section cites it and records the status.
 
@@ -210,7 +208,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     whether a column is still read is a fact about application code, while
     nothing in the cluster reads the file yet. NEW: the status table this
     chapter inherits is dated 2026-11-04 at sge 2.3.0 and ytserv 1.20
-    (yt-cluster/sge_worker.md header) while the repository is at sge 2.6.0 and
+    (an internal note header) while the repository is at sge 2.6.0 and
     the nightly published 1.21.9, so some rows the chapter carries are older
     than the code. And the one problem section 10 calls the real correctness
     problem in a cluster has no check at all, because nothing orders it.
@@ -218,8 +216,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 15. **What follows**
     REVISED - hands the part over three ways rather than one. What Part 2
     leaves the operator doing by hand in rows (a yt:roll row, a yt:plan row,
-    reading yt_info('E') and sge_history, from yt-cluster/sge_worker.md
-    sections 5 and 7); what the two reserved chapters take, named and not
+    reading yt_info('E') and sge_history, from an internal note); what the two reserved chapters take, named and not
     invented - restricting a roll to the cluster, judging node and version
     compatibility, and acting on an incompatible verdict (PLAN section 4's
     author note of 2026-11-30, cap/p2/00_rollout.md, sge/rollout.md); and what
@@ -244,26 +241,26 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   calls covered is covered on my reading of a test's header comment and
   nothing more.
 - No coverage figure for the worker itself. sge has 93% of its lines under
-  cargo llvm-cov; ytserv's state/sge_worker.rs has no separate figure, and the
+  cargo llvm-cov; ytserv's internal code has no separate figure, and the
   instrumented nightly measures the whole Rust workspace with migrate and
   jepsen excluded.
 - No independent operator. Every run cited was run by this project on its own
   hardware; no source records a rolling migration performed on a production
   cluster by anyone else, nor a failure report from one.
 - No defect history for the schema path. Part 1 chapter 25 could name nine
-  topology defects and Jepsen's 51 findings; nothing in sge_worker.md, sge/ or
+  topology defects and Jepsen's 51 findings; nothing in an internal note, sge/ or
   yt-cluster-lite/tests collects the schema path's own historical defects in that
   form, so this chapter cannot do defect-first what the house style prefers.
 - Almost no evidence for engines other than PostgreSQL. MySQL rests on one
   live MySQL 8.0 trial with no suite behind it, SQLite on the embedded use in
   yt-lite, Oracle on nothing; no cross-engine matrix test exists (sge/TODO.md
   names one as wanted).
-- The two install paths migration.md marks untested - the no-restart install,
+- The two install paths an internal note marks untested - the no-restart install,
   and EL/PGDG - have no source saying what covering them would take, so the
   chapter can name the hole but not price it.
 - NEW: nothing in any source says what the designed cross-environment web view
   would read on a cluster. Article 05 names the want; logdb* is refused at the
-  statement in module M (sge_worker.md section 2) and the environment-variable
+  statement in module M (an internal note) and the environment-variable
   route is a silent bypass the same section warns about, so the chapter can
   state the absence and cannot price it or sketch a route.
 - NEW: sge diff's verdict is unexercised beyond one unit test.
@@ -276,7 +273,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   series as source material. The two provenance rows this pass gains are
   therefore the author's own prior statement of intent, not a dated roadmap,
   and the chapter must not present them as the latter.
-- The option refuse list in sge_worker.md section 2 (which keys are not part
+- The option refuse list in an internal note (which keys are not part
   of a roll) is owned by no Part 2 outline. 2.13 owns roll-row refusals, not
   module M's key refusals. This chapter needs one clause of it for the logdb
   row and should flag the list as unassigned rather than take it.
@@ -284,19 +281,19 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 ## In the contract, in no source read
 
 - PLAN row 17's "the per-node execution loop ... not wired yet" is still
-  contradicted by the sources. sge_worker.md's status table marks the worker,
+  contradicted by the sources. an internal note's status table marks the worker,
   its trigger, its gRPC calls and the archive transfer as working and tested
   by topology/38_sge_worker.sh, and the nightly runs it. Correct the row
   rather than write it as given.
 - PLAN row 17's "the secret store ... not wired yet" has no designed feature
-  behind it. Nothing in sge_worker.md, secrets.md or sge/ describes a planned
+  behind it. Nothing in an internal note, an internal note or sge/ describes a planned
   route from a roll's git credentials into the secret store. What the sources
   support is a deliberate choice with a stated reason - db_password never in a
   row, credentials left as file paths because the config row replicates, a
   token in the git URL refused at the statement - so this is an absence, not
   an unfinished wiring job.
 - Any claim that a rolling migration is safe under concurrent writes to the
-  tables it touches. sge_worker.md sections 10 and 11, rdbm.md section 3 and
+  tables it touches. an internal note section 3 and
   sge/rollout.md's own Today section all say the opposite.
 - Any figure for cluster size, table size or duration at which the roll has
   been demonstrated. The sources name 4 to 6 nodes in LXC and docker and no
@@ -310,7 +307,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   arrangement the design assumes is unavailable to a roll by construction. The
   chapter must not present the view as a near-term cluster feature.
 - NEW: that a compatibility verdict now closes Part 2's central gap. sge diff
-  exists at 2.6.0 and TODO.md marks it unpublished; nothing in yt-cluster/ or
+  exists at 2.6.0 and TODO.md marks it unpublished; nothing in internal code or
   yt-cluster-lite/tests/ reads diff_before or diff_after; rollout.md dates itself
   2026-12-01 and says "nothing is built yet". The cluster half is design, and
   it is the reserved chapters' subject, not this one's.
@@ -330,7 +327,7 @@ that is genuinely a different absence from the six-times-recorded \"no HTTP
 way in\": it proposes a web application over the external copy of the deploy
 history showing which environment is at which schema version, and nothing
 serves a read-out - sge info answers for one node as JSON
-(yt-cluster/sge_worker.md section 7), the check texts stay on the origin node,
+(an internal note), the check texts stay on the origin node,
 and logdb* is refused at the statement under \"Not part of a roll\" (section
 2), so the external copy the design rests on is unavailable to a roll; status
 design, asserted by the author. Article 03 is marginal as promised and changed

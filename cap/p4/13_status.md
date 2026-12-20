@@ -28,8 +28,8 @@ all `success`. `yt-cluster-lite/tests`: `hier/run_all.sh`, headers of
 20261204-080407,20261204-050027}/suites.tsv`;
 `nightly/logs/20261204-133615/hier.log` (grep); `release-notes/1.21.8.md`.
 `rppd/rppd/Cargo.toml` (grep `rppde`, `lib-embedded`). Internal, mechanism
-only: `yt-cluster/ytserv/Cargo.toml` 1-30, `ytserv/src/main.rs` (grep),
-`yt-cluster/yt-lite.md` §§8, 15, `yt-cluster/sqlite.md` §9.
+only: internal code 1-30, internal code (grep),
+an internal note, an internal note
 External: Turso `COMPAT.md`, `README.md`, `core/translate/insert.rs` and
 `bindings/rust/src/*` at tag `v0.9.0-pre.6` (`gh api`, 2026-12-04); the local
 Turso clone at `0.9.0-pre.5` for `testing/system/vtab.test` 60-85 and
@@ -56,13 +56,13 @@ in 0.00 s, which are skips and are not counted. The `turso` feature is not a
 | The same store in MySQL's SQL backs `yt-lite-mysql` | **shipped** - `lite.rs` `Dialect`; `yt-core/Cargo.toml` feature `mysql`, `[[bin]] yt-lite-mysql` |
 | Without a database the library keeps rows in memory | **shipped** - `yt-core/README.md` head (README statement; not traced in code) |
 | Turso form: the application spawns the link on its own runtime; neither embedded form listens on a port | **shipped** - `yt-core/README.md` §Inside an application (`tokio::spawn(leaf::run(...))`); `leaf.rs` header |
-| `ytserv` has two `[[bin]]` targets, no `[lib]`; tokio main with 10 workers; SIGINT/SIGTERM/SIGHUP handlers; `process::exit`; pid file; statics and process-wide logging | **shipped** (internal, mechanism) - `ytserv/Cargo.toml` 15-26; `ytserv/src/main.rs` 170, 196, 291-330, 383-385, `static` grep |
+| `ytserv` has two `[[bin]]` targets, no `[lib]`; tokio main with 10 workers; SIGINT/SIGTERM/SIGHUP handlers; `process::exit`; pid file; statics and process-wide logging | **shipped** (internal, mechanism) - internal code 15-26; internal code 170, 196, 291-330, 383-385, `static` grep |
 | `rppd` publishes `rppde` with `lib-embedded`; ytserv embeds it that way | **shipped** - `rppd/rppd/Cargo.toml` 11, 84-85, 108 |
 | ytpgc uses row triggers plus PRE_COMMIT/COMMIT/ABORT transaction callbacks and a subtransaction callback | **shipped** - `ytpgc/src/yt_cluster.c` 321, 325, 493, 547, 610, 647, 1135 |
 | SQLite: `preupdate_hook` gives old/new; non-zero `commit_hook` turns COMMIT into ROLLBACK; `rollback_hook`; `wal_hook` after commit in WAL | **asserted** (SQLite's docs) - `c3ref/preupdate_blobwrite.html`, `c3ref/commit_hook.html`, `c3ref/wal_hook.html` ("invoked ... after the commit has taken place") |
 | Turso COMPAT marks commit, rollback, update, preupdate and wal hooks "No" | **shipped** (Turso's doc) - `COMPAT.md` @`v0.9.0-pre.6` lines 705-710 |
 | Turso supports CREATE TRIGGER; has per-connection CDC via `PRAGMA capture_data_changes_conn`; the node does not use it | **shipped** - `COMPAT.md` 117, 301; **derived** non-use - no `capture_data_changes` in `lite.rs`/`turso.rs` |
-| A trigger-fed virtual-table extension on Turso is not built | **not built** - reason: Turso refuses the shape (next row); `yt-lite.md` §8.2 for mechanism |
+| A trigger-fed virtual-table extension on Turso is not built | **not built** - reason: Turso refuses the shape (next row); an internal note for mechanism |
 | Turso refuses a trigger's write to a virtual table, "unsafe use of virtual table" | **shipped** (Turso) - `core/translate/insert.rs` @`v0.9.0-pre.6` 306-307 (`program.trigger.is_some() && table.virtual_table().is_some()`) |
 | Turso's own test asserts it (`trigger-insert-into-writable-vtab`) and that triggers on virtual tables cannot be created | **shipped** (Turso test, not run here) - clone `testing/system/vtab.test` 60-78 |
 | `load_extension(X)` partial "Only Turso-native extensions, not SQLite .so/.dll"; `sqlite3_load_extension`, `sqlite3_enable_load_extension` absent | **shipped** (Turso's doc) - `COMPAT.md` @pre.6 364, 837-838 |
@@ -136,8 +136,8 @@ in 0.00 s, which are skips and are not counted. The `turso` feature is not a
 | SQLite leaf "98 checks, as the pg and Turso leaves" | **asserted** - `yt-cluster-lite/tests/release-notes/1.21.8.md` 11-13; no log read |
 | Outbox has no cap; only passed rows deleted | **derived** - `lite.rs` (no size check; `passed` 876-887) |
 | No measured numbers for any embedded form | **derived** - no recorded run of `87_load.sh` in `yt-cluster-lite/tests` |
-| No conflict queue, no compare-and-set, no rejected-rows table at the edge; nothing above takes part in the leaf's commit | **not built** - absent from `lite.rs`; `yt-core/README.md` §Limits; (design reasoning: `yt-lite.md` §15, internal) |
-| Guard trigger for down-only tables; outbox bound; hook-based capture | **not built** - absent from source; guard listed in `yt-lite.md` §8.3 (internal) and not in code |
+| No conflict queue, no compare-and-set, no rejected-rows table at the edge; nothing above takes part in the leaf's commit | **not built** - absent from `lite.rs`; `yt-core/README.md` §Limits; (design reasoning: an internal note) |
+| Guard trigger for down-only tables; outbox bound; hook-based capture | **not built** - absent from source; guard listed in an internal note (internal) and not in code |
 
 ## Where the source disagrees with the outline
 
@@ -149,11 +149,11 @@ in 0.00 s, which are skips and are not counted. The `turso` feature is not a
   `unsafe`, mimalloc and `ExtensionApi` version claims dropped (third-party
   internals, not in Turso's docs read).
 - Outline §5 "a batch always holds whole local transactions" (from
-  `yt-lite.md` §8.3): the code makes each outbox row its own position and
+  an internal note): the code makes each outbox row its own position and
   batches by row count (`collect`, `LIMIT`). Not claimed.
 - Outline §10 "a change read within two seconds": true for the service form;
   the SQLite-dialect store reads A rows each one-second turn.
-- `yt-lite.md` §8.3/8.4 (guard trigger, `yt_node` table) disagree with the
+- an internal note (guard trigger, `yt_node` table) disagree with the
   code (no guard, `yt_config`). Followed the code.
 - `sqlpkg.json` `symbols` lists six functions and omits `yt_migrate`, which
   `lib.rs` registers.

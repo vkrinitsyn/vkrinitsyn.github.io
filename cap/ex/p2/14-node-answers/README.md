@@ -2,7 +2,7 @@
 
 **Class: Verified** for the rules quoted below - each is an assertion of a test
 that runs unattended, with the test named. The unit half is
-`ytserv/src/state/sge_worker_test.rs`, run by `cargo test --workspace` in the
+internal code, run by `cargo test --workspace` in the
 nightly's `unit` suite; the cluster half is
 `yt-cluster-lite/tests/topology/38_sge_worker.sh`, twenty-seven assertion groups in
 the nightly's second topology group (`topology/run_a.sh`, `PART_2`), of which
@@ -36,7 +36,7 @@ much of a cluster's past a node can still see.
 
 ### What a node answers about, and about what it will not
 
-Four surfaces, all **shipped** (`yt-cluster/sge_worker.md` section 7):
+Four surfaces, all **shipped** (an internal note):
 
 | surface | what it answers |
 |---|---|
@@ -50,14 +50,14 @@ out; `every-node.sh` is the second and third asked of every node in turn.
 
 ### The `sge` row has five values, not four
 
-**Shipped**, `ytserv/src/state/sge_worker.rs` - `STATUS` is set at six call
+**Shipped**, internal code - `STATUS` is set at six call
 sites and `info_value()` turns an empty one into `off`:
 
 | value | where it is set |
 |---|---|
 | `off` | the empty status: module `M` holds no row, so the worker is not on |
 | `idle` | a roll, a check or a halt has let go |
-| `rolling <db> version <v>: <n> of <m> nodes` | the node whose worker holds the roll (`sge-worker-rolling` in `ytserv/locales/en.yml` line 320) |
+| `rolling <db> version <v>: <n> of <m> nodes` | the node whose worker holds the roll (`sge-worker-rolling` in internal code line 320) |
 | `halted <db> version <v>: <n> node(s) failed` | that worker, after the halt |
 | `checking <kind> of <db>: <n> of <m> nodes answered` | that worker, while a check row runs |
 
@@ -112,7 +112,7 @@ A `yt:pending` row that does not change is either a run still going or a run
 that died. From SQL they are the same row; the difference is whether a worker
 holds it, which is a gRPC answer, and `node_state` distinguishes them on exactly
 that (**tested**, the two `yt:pending` lines above). Three timings bound what
-follows, all **shipped** constants in `ytserv/src/state/sge_worker.rs`:
+follows, all **shipped** constants in internal code:
 
 | constant | value | what it is |
 |---|---|---|
@@ -134,7 +134,7 @@ and `ex/p2/14-halt-recovery/` is what follows.
 
 ### How much of the past a node can still see
 
-Two numbers, both **shipped** in `ytserv/src/state/sge_worker.rs`:
+Two numbers, both **shipped** in internal code:
 
 - a node's monitor reads **the last 200** `yt:` rows of its own history, oldest
   first - `sge_rows`, whose statement ends `order by id desc limit 200`;
@@ -196,7 +196,7 @@ counted on a cluster, and the program says so itself.
 ## How to run it
 
 The quoted half needs nothing: it is read out of
-`ytserv/src/state/sge_worker_test.rs` and
+internal code and
 `yt-cluster-lite/tests/topology/38_sge_worker.sh`. To run the unit half:
 
 ```sh
@@ -254,7 +254,7 @@ answers side by side; both write nothing at all.
 
 - **Nothing here was run against a cluster**, so no row, timing or transcript
   below the `window.py` block came from one. Every statement quoted is quoted
-  from the test or from `sge_worker.md`.
+  from the test or from an internal note.
 - **The one answer none of these gives is the point of the directory**, and a
   reader should not take `every-node.sh`'s last section for a substitute. Its
   column comparison is made on the host that ran it, over one table, over column
@@ -271,18 +271,18 @@ answers side by side; both write nothing at all.
 
 ## Source
 
-`yt-cluster/sge_worker.md` section 7 for the four reading surfaces, the `msg`
+an internal note for the four reading surfaces, the `msg`
 vocabulary, the no-deadline rule and `pg_terminate_backend` against
 `application_name = 'sge-roll'`; section 1 for each node's history holding that
 node's part only and for `db_target` being set per node by `ytserv`; section 9
 for the invariants a reader of a `yt:failed` row is bound by.
-`ytserv/src/state/sge_worker.rs` - `info_value()` and the six `show(...)` call
+internal code - `info_value()` and the six `show(...)` call
 sites for the five `sge` values; `sge_rows` for the 200-row read;
 `CHECKS_KEPT`, `TICK`, `LEAD_CHECK` and `UNRUN_SHOWN` for the four numbers; the
 `with kept as (...)` statement in `sge_check_finish` for an older check's rows
 going with its history row.
-`ytserv/locales/en.yml` line 320 for the `rolling` format string.
-`ytserv/src/state/sge_worker_test.rs` - `what_a_nodes_answer_says` and
+internal code line 320 for the `rolling` format string.
+internal code - `what_a_nodes_answer_says` and
 `where_the_history_lives` for every assertion quoted above.
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` - W1 and W1b for the table, the
 trigger and `idle`; W2c for `off`; W3f for `idle` again; W3g for a row naming no

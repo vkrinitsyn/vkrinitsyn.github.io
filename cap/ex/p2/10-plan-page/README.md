@@ -71,7 +71,7 @@ compatibility verdict, and there is no field for one: neither
 "compatible" in any form (**shipped**, both files read entire). Chapter 12 is
 the rule a reviewer holds in their head instead; marking the incompatible
 statements on the digest is listed as a later intention in
-`yt-cluster/sge_worker.md` section 12, *Later* (**design**), and
+an internal note, *Later* (**design**), and
 `ex/p2/08-diff-verdict/` is where a verdict does exist - in `sge diff`, outside
 the artifact anybody approves.
 
@@ -426,7 +426,7 @@ PostgreSQL server installed that makes the server-backed ones **tested**.
 `sge/README.md`, the *GitHub Actions* sample workflow, for `--jira_prefix`
 described in the tool's own documentation - "groups the plan by the tickets in
 the scripts' comments (`PROJ-123`); without it, by table" - and for the page
-going onto `$GITHUB_STEP_SUMMARY`. `yt-cluster/sge_worker.md` section 12,
+going onto `$GITHUB_STEP_SUMMARY`. an internal note,
 *Later*, for marks on the digest as an intention (**design**), and its *Gaps*
 row 7 for the classification left to the reviewer.
 

@@ -18,7 +18,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    Settles the part's premise in its strongest form: while node 3 of 6
    migrates, three nodes have the new schema, three the old, and application
    traffic is served by both; there is no window in which this is untrue and
-   shortening it does not make it safe - yt-cluster/sge_worker.md §0 ("The one
+   shortening it does not make it safe - an internal note ("The one
    rule") and the opening of §6.
 
 2. **DDL does not travel on the replication path, and must not**
@@ -26,7 +26,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    changes between nodes that already agree on a schema, and a DDL statement
    pushed down that path arrives as data, not as structure - so a migration is
    a second distributed protocol rather than a cluster write.
-   yt-cluster/sge_worker.md §1 ("Is not"), restated in the header of
+   an internal note ("Is not"), restated in the header of
    yt-cluster-lite/tests/topology/32_schema_change.sh.
 
 3. **A roll is a row, a worker, and one ordinary sge run per node**
@@ -36,7 +36,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    before the leader, serially, and each node applies to its own database with
    an ordinary sge run keeping only its own history rows; scripts travel as a
    zip or folder carried from the origin, or as one git commit cloned per node
-   - yt-cluster/sge_worker.md §1 and §5. Mechanism detail is ch13's.
+   - an internal note Mechanism detail is ch13's.
 
 4. **Backward compatible is a statement about reading; replication is
    stricter**
@@ -47,7 +47,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    response from any nodes); writes originated on not-yet-migrated nodes
    commit and replicate fine, a failed write leaves nothing behind on any
    node, and nothing fails once every node has the change -
-   yt-cluster/sge_worker.md §6 "Writes to the changing table, while it rolls",
+   an internal note "Writes to the changing table, while it rolls",
    asserted as S2 in yt-cluster-lite/tests/topology/32_schema_change.sh.
 
 5. **Two categories are safe; the third breaks both halves of the cluster**
@@ -58,14 +58,14 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    column still read, renaming in place, NOT NULL without a default, narrowing
    a type or tightening a constraint, changing a function signature - breaks
    the nodes that have not migrated and equally the ones that have -
-   yt-cluster/sge_worker.md §6 and "What breaks".
+   an internal note and "What breaks".
 
 6. **The tool cannot classify your migration, because the question is about
    code**
    Settles where the obligation sits: whether a column is still read is a fact
    about application code, not about the database, so sge cannot detect an
    unsafe change and the classification has to be stated by a human or an
-   agent before the roll starts - yt-cluster/sge_worker.md §6 ("sge cannot
+   agent before the roll starts - an internal note ("sge cannot
    detect this for you"), §9 invariant 4 and its reporting rule, and §12 gap
    7, which records that the review path has no classification step either.
 
@@ -76,7 +76,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    an explicit V…sql script, never a YAML schema, because SchemaGuard YAML
    only adds and amends and the schema gate holds a column one node still has
    out of comparison until the drop has rolled everywhere -
-   yt-cluster/sge_worker.md §6 "Expand / contract". The long version is ch12.
+   an internal note "Expand / contract". The long version is ch12.
 
 8. **A table whose nodes disagree is held out of comparison, and that is the
    consistency you lose**
@@ -89,8 +89,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    restart; yt_info('W') names the table, the differing column and a usable
    ignore_col suggestion; while the gate holds a table, recon neither compares
    nor repairs its rows, converging the schema clears the gate on its own, and
-   writes are not refused by it - yt-cluster/rdbm.md §2,
-   yt-cluster/topology-todo.md §1.4 and its S0 row,
+   writes are not refused by it - an internal note,
+   an internal note S0 row,
    yt-cluster-lite/tests/topology/86_schema_block.sh assertions 1-5,
    32_schema_change.sh S3/S5, and cap/p1/23 where the gate was first named.
 
@@ -102,16 +102,16 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    exactly one total order and a schema change belongs in it rather than in a
    side channel; the current integration does not address this, and the
    operating instruction is not to roll a schema change under heavy write load
-   on the tables the migration touches - yt-cluster/rdbm.md §3 and
-   yt-cluster/sge_worker.md §10. Status: not built.
+   on the tables the migration touches - an internal note and
+   an internal note Status: not built.
 
 10. **Pillar 19 promises more than is wired, and this is where that is said**
     Settles a contradiction between the product claim and the subsystem's own
     doc: pillar 19 says each migration is ordered against ordinary writes on
-    every node of the cluster, while sge_worker.md §10 and §11 say that is
-    precisely the part the worker does not do and the part rdbm.md exists to
+    every node of the cluster, while an internal note say that is
+    precisely the part the worker does not do and the part an internal note exists to
     solve - vkrinitsyn.github.io/yt/pillars.md p19 against
-    yt-cluster/sge_worker.md §§10-11. Marketing claim versus stated status,
+    an internal note-11. Marketing claim versus stated status,
     resolved in favour of the doc.
 
 11. **Starting a roll takes a database connection, and the history is the only
@@ -121,8 +121,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     node's part only and no node sees another's rows or needs another's
     credentials, target scopes history per database and environment so
     promotion is already in the data model, and checksum is what makes a
-    version immutable - yt-cluster/sge_worker.md §§1, 5, 7, 10 and
-    yt-cluster/rdbm.md §1.
+    version immutable - an internal note and
+    an internal note
 
 12. **What the nightly actually proves**
     Settles the evidence line for the part: 38_sge_worker.sh rolls end to end
@@ -134,11 +134,11 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     a NOT NULL column with a default and the contract step; 86_schema_block.sh
     covers the gate's five assertions - yt-cluster-lite/tests/topology/README.md
     rows for 32, 38 and 86, the three scripts themselves, and
-    yt-cluster/sge_worker.md §10 "Tested". Status: tested, in the nightly.
+    an internal note "Tested". Status: tested, in the nightly.
 
 13. **Where the argument fails**
     Concedes, from the sources: ytserv shells out to psql and git on every
-    node, which rdbm.md §2 says it must not do, and the local worker needs a
+    node, which an internal note says it must not do, and the local worker needs a
     thread of its own because that call blocks; the cross-node snapshot
     compare sees only column names, types and the primary key, so NOT NULL,
     foreign keys, unique and check constraints, indexes, triggers, functions,
@@ -147,8 +147,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     between rolls scripts nobody reviewed; sge_all_at_once deliberately widens
     the mixed window; two rolls started in the same moment are the operator's
     to avoid; and nothing undoes an applied version - sge has transactional
-    rollback inside a script, not a down migration - yt-cluster/sge_worker.md
-    §§2, 5 "All at once", 10, 12 gaps 1-3 and 6, yt-cluster/rdbm.md §§2, 6,
+    rollback inside a script, not a down migration - an internal note "All at once", 10, 12 gaps 1-3 and 6, an internal note,
     sge/README.md "Key features".
 
 14. **What follows**
@@ -170,7 +169,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   log with pass counts for the topology suite of the kind Part 1 ch25 had (231
   tests, nine defects).
 - No cluster-supported way to quiesce writes to one table for the length of a
-  roll. sge_worker.md §6 tells the application to pause writes or retry; no
+  roll. an internal note tells the application to pause writes or retry; no
   feature in any source does it, and the chapter has to say the operator owns
   that.
 - No undo path. Nothing in sge or the worker reverses an applied version
@@ -208,17 +207,17 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   states the wider claim as his position.
 - "Each migration is ordered against ordinary writes on every node"
   (yt/pillars.md pillar 19) is not supported by any source and is denied by
-  sge_worker.md §10. It is a Design goal in rdbm.md §3, not a built property.
+  an internal note It is a Design goal in an internal note a built property.
 - The plan's part-level framing that a schema change "has to be ordered
   against ordinary writes on every node" (cap/p2/00-part.md) is likewise
   Design. The sources support the opposite operating instruction: do not roll
   under heavy write load on the tables touched.
 - Any claim that the cluster's consensus or total order covers schema.
-  sge_worker.md §1 and §11 and rdbm.md §3 all say a roll is a delayed sync
+  an internal note §3 all say a roll is a delayed sync
   over gRPC outside the WAL; the WAL-ordered migration is unimplemented
   analysis dated 2026-09-19.
 - Content addressing, archives, deltas and dev-to-prod promotion as working
-  features: rdbm.md §§4-5 design them and §6 lists them as gaps; mutate() was
+  features: an internal note-5 design them and §6 lists them as gaps; mutate() was
   declared, was todo!() (a peer calling it crashed the node) and is removed
   (ytserv 1.1.83); config module 'W' is reserved with no row schema. All of
   this is "not built" and belongs to ch17 as status rather than to ch01 as
@@ -226,19 +225,19 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
 
 ## On the sources
 
-The plan names only sge_worker.md §0 and §6 for this chapter. I read the whole
-file (yt-cluster/sge_worker.md, 51,918 bytes: §0 the one rule, §1 what the
+The plan names only an internal note for this chapter. I read the whole
+file (an internal note, 51,918 bytes: §0 the one rule, §1 what the
 integration is and is not, §2 config and the psql dependency, §5 rolling, §6
 backward compatibility, §7 checking state, §9 the agent invariants, §10 not
-built and tested, §11 relationship to rdbm.md, §12's gap table) because §0 and
+built and tested, §11 relationship to an internal note, §12's gap table) because §0 and
 §6 alone are about 4 KB of prose and would support a 10 K chapter at most,
 while the part's opening chapter has to publish the subsystem's real contract
 the way cap/p4/01 does. Added, all inside the corpus the plan assigns to Part
-4 ("everything else -> yt-cluster/"): yt-cluster/rdbm.md (8,856 bytes, headed
+4 ("everything else -> internal code"): an internal note (8,856 bytes, headed
 "Analysis only - nothing here is implemented", written 2026-09-19 - the source
 for the DML-ordering argument and for every not-built item);
-yt-cluster/topology-todo.md §1.4 and its S0 row (the schema gate is shipped,
-state/schema.rs); yt-cluster-lite/tests/topology/32_schema_change.sh (its header is
+an internal note S0 row (the schema gate is shipped,
+internal code); yt-cluster-lite/tests/topology/32_schema_change.sh (its header is
 the clearest written statement of the mixed-window write rule, with assertions
 S1-S6 and S9), 86_schema_block.sh (the gate's three-valued verdict, Unknown
 never blocks, five assertions) and yt-cluster-lite/tests/topology/README.md rows
@@ -250,10 +249,10 @@ single node to a cluster, and whose "What follows" does not reach schema
 deployment), cap/p1/23-divergence-and-how-a-copy-is-repaired.md (where the
 gate first appears), cap/p4/01-the-glue-moved-into-the-database.md (the
 pattern for publishing a contract rather than inheriting Part 1's),
-cap/p2/00-part.md, cap/p1/16 for section shape. yt-cluster/migration.md was
+cap/p2/00-part.md, cap/p1/16 for section shape. an internal note was
 read and is not this chapter's: it is migrating a running PostgreSQL into the
 cluster, a different subject. Version skew to date-stamp when writing:
-sge_worker.md's status header says sge 2.3.0 / ytserv 1.20 as of 2026-11-04,
+an internal note's status header says sge 2.3.0 / ytserv 1.20 as of 2026-11-04,
 while sge/README.md already documents 2.4.0 (sge-sqlite, sge-mysql, library
 without default features) - so the integration doc and the tool doc are not on
 the same release. One more thing the chapter should carry from the status

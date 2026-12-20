@@ -5,7 +5,7 @@
 # NOT RUN for the book: the authoring machine has no cluster, no container
 # runtime and no PostgreSQL. No output of this script appears in the README.
 #
-# This is the review half of the sample workflow in yt-cluster/sge_worker.md
+# This is the review half of the sample workflow in an internal note
 # section 5, reduced to one shell script so that it can be run at a prompt. The
 # workflow there is a self-hosted GitHub runner that reaches one node, with
 # `psql` as its only tool; nothing else is needed here either.

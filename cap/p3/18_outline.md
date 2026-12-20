@@ -18,7 +18,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    Settles the chapter's frame: who, what, when, never the value - and the
    obligations the project's own security review names against that
    requirement (GDPR art. 30 and 32, HIPAA 164.312(b), PCI DSS 10, OWASP ASVS
-   V7), from `yt-cluster/secrets.md` R9; the standards themselves are the
+   V7), from an internal note R9; the standards themselves are the
    part's permitted background, and the chapter states up front that there is
    no single record but four with different contracts.
 
@@ -39,15 +39,15 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    the upgrade path keeps an existing table as it is and only warns
    (`ytpgc/yt_cluster--0.5--1.21.sql`), so `ytctl` checks both trigger names
    exist and writes them when the extension did not -
-   `yt-cluster/ytctl/src/actions/job_table.rs`,
-   `ytctl/src/actions/server_config.rs`, the finding behind it in `secrets.md`
+   internal code,
+   internal code, the finding behind it in an internal note
    (G10).
 
 4. **Why the record never holds the value**
    The leak surface that forces it: `log_statement`,
    `log_min_error_statement`, pg_stat_statements, pg_stat_activity,
    auto_explain and pgaudit, a custom setting read back by `current_setting`,
-   and a value inside an error's DETAIL - `yt-cluster/secrets.md` §Where a
+   and a value inside an error's DETAIL - an internal note a
    secret shows in PostgreSQL; the conclusion the chapter settles is that a
    trail recording values would be a second copy of the plaintext, which is
    why pgaudit is not the substitute a compliance checklist assumes.
@@ -56,8 +56,8 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    ytproxy records each decrypt, encrypt, label update, job request and
    refusal to the log and, with `audit_url` (a peer-authenticated socket
    login, no password), to `yt_audit` of the statement's database -
-   `ytproxy/README.md` §Column encryption; ytserv writes action `compact` with
-   `via = 'ytserv'` - `yt-cluster/ytserv/src/state/colenc_job.rs`; the
+   an internal note encryption; ytserv writes action `compact` with
+   `via = 'ytserv'` - internal code; the
    extension grants no privilege on the table at all: the operator grants
    INSERT to the audit login and SELECT to its readers (the DDL comment in
    `yt_cluster--1.21.sql`).
@@ -66,8 +66,8 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    An apply job is finished only once every live node has written its own
    `compact` word into the synced `yt_audit` and the leader reads them back
    with `SELECT DISTINCT who, detail ... WHERE action = 'compact'` -
-   `yt-cluster/ytserv/src/state/colenc_job.rs`, the fix for the finding that
-   an apply was once declared on the leader's compaction alone (`secrets.md`
+   internal code, the fix for the finding that
+   an apply was once declared on the leader's compaction alone (an internal note
    G7); so the record is load-bearing for correctness, not decoration, and a
    node that is down is named rather than assumed.
 
@@ -77,7 +77,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    `requested_by`, `approved_by` and a `history` of one line per transition;
    `yt_alert` deliberately node-local and not replicated, with `resolved` set
    rather than the row deleted - all three from
-   `yt-cluster-lite/ytpgc/yt_cluster--1.21.sql`, with `yt-cluster/alerts.md`
+   `yt-cluster-lite/ytpgc/yt_cluster--1.21.sql`, with an internal note
    for what an alert then does (grouping, repeat, silence, the outside monitor
    that calls `yt_info`); chapter 17 owns the channels, this section owns why
    an alert is not an audit record.
@@ -86,7 +86,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
    `who` is signon's account id, while PostgreSQL itself sees ytproxy's own
    login in `rls` mode (`rls_login` entered per person with
    `yt_session_enter(role, claims)`) or one of the person's PostgreSQL group
-   roles in `lsr` - `ytproxy/README.md` §[security], `signon/README.md`
+   roles in `lsr` - an internal note §[security], `signon/README.md`
    §LABAC, `yt-cluster-lite/tests/labac/README.md`; settles that the database's
    native logs identify the proxy or a group, so `yt_audit` is the only place
    the person appears, and a client that bypasses ytproxy produces no row at
@@ -115,7 +115,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
     and no code path for it was found in `signon/src`.
 
 11. **Audit-ready in the other sense: the code, under either license**
-    Pillar 24's claim and the licence it rests on: `yt-cluster/ytctl/LICENSE`
+    Pillar 24's claim and the licence it rests on: internal code
     - the `ytctl` and `ytserv` packages under PolyForm Noncommercial 1.0.0 or
     a DBinvent commercial licence, the `yt_cluster` extension MIT from the
     public `yt-cluster-lite` - plus the repositories a reviewer reads with no
@@ -129,7 +129,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
     comparison tool and a byte-for-byte rebuild of the shipped binaries - and
     the project's own words are that open source remains the goal and that
     today almost no file carries the notice, so this is **design**, not
-    product (`yt-cluster/osi_watermark.md`, mechanism level only per R4); what
+    product (an internal note, mechanism level only per R4); what
     is verifiable now without asking anyone is the coordinated-disclosure
     policy and supported-version table (`yt-cluster-lite/SECURITY.md`,
     `sge/SECURITY.md`), the published Jepsen findings, and the scan results
@@ -210,7 +210,7 @@ Projected 20 K characters across 14 sections; the sources carry the chapter.
 - Pillar 24's "open to audit at any time" for `ytctl` and `ytserv`. The
   project's own plan says the server source is source-available under
   agreement and that open source is still the goal, with almost no file
-  carrying the required notice today (`yt-cluster/osi_watermark.md`). Only the
+  carrying the required notice today (an internal note). Only the
   extension and the public crates are open now, and the chapter must say so.
 - Signon's "audit of label and grant changes"
   (`signon/release-notes/1.2.0.md`, a release not yet published). No insert,
@@ -232,21 +232,21 @@ sources the plan's row does not name, all read for this outline:
 `yt_alert` and `yt_config` DDL with its comments - public MIT, so quotable
 verbatim), `yt-cluster-lite/ytpgc/yt_cluster--0.5--1.21.sql` (the upgrade
 path's warnings), `yt-cluster-lite/release-notes/1.21.7.md`,
-`ytproxy/README.md` §§[security] and Column encryption (`audit_url`, what is
-recorded, the `yt_alert` copy), `yt-cluster/ytserv/src/state/colenc_job.rs`
+an internal note §§[security] and Column encryption (`audit_url`, what is
+recorded, the `yt_alert` copy), internal code
 (the `compact` row written and read back),
-`yt-cluster/ytctl/src/actions/{job_table.rs,server_config.rs}` (the trigger
-check and DDL), `yt-cluster/secrets.md` §§Where a secret shows in PostgreSQL,
-Subproject, R9/G7/G10, P7, `yt-cluster/alerts.md`, `yt-cluster/ytctl/LICENSE`
-(the dual-licence text), `yt-cluster/osi_watermark.md`,
+internal code,internal code}` (the trigger
+check and DDL), an internal note a secret shows in PostgreSQL,
+Subproject, R9/G7/G10, P7, an internal note, internal code
+(the dual-licence text), an internal note,
 `signon/{README.md,DESIGN.md,schema.yaml,release-notes/1.2.0.md,src/db.rs}`,
 `etcd/approval.md`, `yt-cluster-lite/SECURITY.md`, `sge/SECURITY.md`,
 `yt-cluster-lite/tests/README.md`. Recommend the PLAN.md row for 3.18 be corrected
-to that list. R4 constraints observed in the skeleton: `secrets.md`'s review
+to that list. R4 constraints observed in the skeleton: an internal note's review
 tables are an internal dated decision log and mechanisms-only material, so
 sections 1, 3 and 6 take the mechanism and the fixed outcome and the chapter
 prints no open finding (G23 is open and stays out) and no attack path;
-`osi_watermark.md` is internal and describes an unbuilt process, so section 12
+an internal note is internal and describes an unbuilt process, so section 12
 says only that per-customer review copies, an open comparison tool and a
 reproducible build are planned, and deliberately prints none of the marking
 mechanics, which publication would defeat. Four questions for `VERIFY.md`: (1)

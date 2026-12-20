@@ -257,7 +257,7 @@ from the existing mirrored edition (`cap/ru/p1/16-...md`): «Где довод �
 simply names two of the eight files the chapter needs, and
 `etcd/queue-p2p-route.md`, `yt-cluster-lite/tests/pipeline/README.md`,
 `yt-cluster-lite/tests/cluster-test3.md`, `yt-cluster-lite/tests/BENCH.md` and
-`rppd/README.md` should be added to it. Nothing was read from `yt-cluster/`
+`rppd/README.md` should be added to it. Nothing was read from internal code
 internals for this chapter, so R4's internal-source constraint does not bite
 here; all five main sources are in the public-or-quotable column.
 

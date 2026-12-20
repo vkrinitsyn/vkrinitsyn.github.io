@@ -468,7 +468,7 @@ of its own is the refusal. All of that is **design** - the code is written
 against sge 2.6.0 and is waiting for a release, no public check has run the
 setting, and the topology test that would run it has not run - so no run is
 cited for any of it, and nothing in the loader knows the setting is there. The
-history row keyed by its name alone no source answers, and `sge_worker.md`
+history row keyed by its name alone no source answers, and the worker's design note
 mentions ETL, CSV and dictionaries nowhere, so that half of the question goes
 forward rather than being settled here.
 
@@ -554,8 +554,6 @@ Project material:
   measurement, and it names the tool by its former name. Article 03's closing
   section for the position on schema rollback behind the obfuscate-on-load
   entry.
-- `yt-cluster/sge_worker.md` - read for this chapter and carrying nothing: no
-  mention of ETL, CSV or dictionaries anywhere in the file.
 
 To verify before publication: whether `etl: file:` is accepted anywhere, which
 the `designed/` fixture in `ex/p2/07-data-file-or-etl/` settles; whether the

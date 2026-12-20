@@ -561,8 +561,6 @@ Public, quotable with attribution:
   `20261029-132954`, `20261130-003001`; release notes 0.18.81, 1.19.0,
   1.20.2, 1.20.6, 1.20.7.
 - `yt-cluster-lite` (MIT): `ytpgc/test_bson.sql`, `ytpgc/yt_cluster--1.21.sql`.
-- `diff-doc-rs` (MIT): CI run `46789997666` (2026-12-02) and e2e run
-  `47387410075` (2026-12-04), job `c`.
 - The project's pillar 28, "Non-blocking concurrent document operations".
 
 Internal, read for mechanism and not reproduced: the server's design of the

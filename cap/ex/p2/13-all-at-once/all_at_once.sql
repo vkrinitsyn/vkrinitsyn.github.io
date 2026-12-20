@@ -4,7 +4,7 @@
 -- It is a `C` row of yt_config, not a module `M` row, and that is the point
 -- worth noticing first: module `M` is what sge is told, `C` is what the
 -- cluster keeps for itself. sge NEVER SEES this setting. Shipped,
--- yt-cluster/sge_worker.md sections 2 and 5.
+-- an internal note
 --
 -- Run on one node, through the sync path, so it reaches every node.
 
@@ -33,7 +33,7 @@ insert into public.sge_history (source, source_type, version, msg)
 values ('roll', 'Y', '1.6', 'yt:roll');
 
 -- How the match is made, shipped and asserted by the unit test
--- all_at_once_by_cluster_or_table in ytserv/src/state/sge_worker_test.rs:
+-- all_at_once_by_cluster_or_table in internal code
 --
 --   value ''                      source 'roll'           -> in turn
 --   value '*'                     source 'roll'           -> together

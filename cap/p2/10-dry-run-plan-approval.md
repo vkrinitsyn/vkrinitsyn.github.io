@@ -485,11 +485,6 @@ Project material:
   and that nothing classifies a change as backward compatible, its closing
   section the diff file and verdict built at 2.6.0, with
   `sge/src/dbm_rollout.rs` and `sge/src/dbm_rollout_test.rs`, eight tests.
-- `yt-cluster/sge_worker.md`, 52 K, status header 2026-11-04 - section 5 for the
-  plan and roll of one named commit, the CI's role and the refusals; 7 for what a
-  check compares; 10 for what is not built; 12 for the gaps and the decisions
-  behind the comparison basis and the role. With
-  `yt-cluster-lite/tests/topology/38_sge_worker.sh`, W18 to W27 in the nightly.
 - The author's own articles, design position and worked practice rather than
   measurement: `cap/p4old/04-from-pet-project-to-production.md` for the Omnitool
   production requirements and the deploy failures with their down-propagation

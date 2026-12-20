@@ -10,7 +10,7 @@
 -- other mode, and the difference is the whole of what the mode gives up: in
 -- turn, this halts the roll with the leader untouched; all at once, it stops
 -- nothing. The other nodes finish, the worker notifies, and the result is the
--- operator's problem. Shipped, sge_worker.md section 5.
+-- operator's problem. Shipped, an internal note
 --
 -- Read with the two payoffs the serial roll is chosen for. The first - every
 -- node not currently migrating is up and serving - is gone here by design:

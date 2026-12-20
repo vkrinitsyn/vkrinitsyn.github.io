@@ -607,27 +607,19 @@ statement a language model writes is **design**, and has no example.
 
 Public, quotable with attribution:
 
-- `ytproxy/README.md` (MIT), sections Session state, Rewriting the SQL (its
-  security part and the lsr rewrite) and Column encryption.
 - `ytproxy`'s source documentation (MIT): the module notes of the rewrite and
   of the column encryption's plan, wire, envelope and plain-form modules; the
   session's handling of the level, the token and a change of role; the login's
   handling of a token; the admin endpoint's rows.
 - `ytproxy`'s unit tests (MIT) for the plan, the wire, the envelope and the
   plain forms.
-- `ytproxy/Cargo.toml`: the parser and its version.
 - `schema_guard`'s table code (MIT): the encrypted column's CHECK.
 - the public LABAC environment in `yt-cluster-lite/tests` (PolyForm
   Noncommercial), its README: both modes give the same rows.
 
-Release notes: `ytproxy/release-notes/0.3.0.md` (not published) and
-`0.3.1.md` (0.3.0's proxy); `schema_guard/release-notes/2.6.0.md` and
+Release notes: ytproxy 0.3.0 (not published) and
+0.3.1 (0.3.0's proxy); `schema_guard/release-notes/2.6.0.md` and
 `2.6.1.md`.
-
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/secrets.md`, sections on encryption in `ytproxy` and the
-transparent column encryption subproject; the leader's side of the jobs in
-`ytserv`.
 
 <!-- nav -->
 *[&larr; 3.13 Column encryption](13-column-encryption.md) &middot; [up: Part 3](00-part.md) &middot; [3.15 Key rotation, revocation, recovery &rarr;](15-key-rotation-revocation-recovery.md)*

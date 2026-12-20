@@ -57,7 +57,7 @@ Source::Git => {
 }
 ```
 
-`sge_source_tag` in `yt-cluster/ytserv/src/state/sge_worker.rs`, whose own
+`sge_source_tag` in internal code, whose own
 doc comment says it: "What a roll starting here deploys, known before it
 starts". `resolve_git` is three lines in `sge/src/dbm_yt.rs` and returns
 `materialize(...).map(|g| g.commit)` - the whole commit, not the short form.
@@ -119,7 +119,7 @@ assert!(row_commit(c, &Source::Zip("/a.zip".into())).unwrap_err().contains("not 
 ```
 
 `a_row_names_a_whole_commit_of_git` in
-`yt-cluster/ytserv/src/state/sge_worker_test.rs` - **tested**, in the
+internal code - **tested**, in the
 nightly. Four things in nine lines: 40 hex digits or 64 for a sha256
 repository, nothing shorter, a branch name is not a commit, a string that
 reads as a git option is not a commit, and a commit is refused outright when
@@ -142,8 +142,7 @@ repository to every node, *then* waits for the rest. A node that resolved
 second script, and W13b would read `1:1`.
 
 **Why `sort -u` across six rows is the right check.** Each node's
-`sge_history` holds that node's part only - `yt-cluster/sge_worker.md`
-section 7 states it, and `yt_sge_rows()` confirms it in code: it reads
+`sge_history` holds that node's part only - an internal note states it, and `yt_sge_rows()` confirms it in code: it reads
 `FROM {schema}.{table}` on the node it runs on. So there is no single query
 that answers for the cluster, and the fixture's loop over nodes is not
 laziness. `ex/p2/09-row-check/` is that loop as an operator's tool.
@@ -239,7 +238,7 @@ psql -c "select yt_info('E')"      # JSON; the sge row says rolling, idle or hal
   placement, rotation, and a node that joins the cluster later without the
   file: none of that is in any source read for the chapter, and no example
   can invent it. The node key's own mode is stated in
-  `yt-cluster/secrets.md`, which is the comparison these files lack.
+  an internal note, which is the comparison these files lack.
 - **A pull request's head from a fork.** The derived row in the table above
   has no test behind it, here or anywhere.
 - **What a roll does when a node lacks `git`.** The failure shape is not
@@ -269,15 +268,14 @@ lines the worker calls. `sge/locales/git.yml` for SGE-E511's words.
 `sge/.github/workflows/coverage.yml` for the whole `cargo test` on every push
 and pull request.
 
-`yt-cluster/ytserv/src/state/sge_worker.rs`: `sge_source_tag` for the resolve
+internal code: `sge_source_tag` for the resolve
 before the roll, quoted above, and `sge_row_tag` for a CI's commit being
 fetched and checked at the same point rather than at the first node's run;
 `yt_sge_rows()` in `ci_sql` for the history being read on the node it runs on
-- **shipped**. `yt-cluster/ytserv/src/state/sge_worker_test.rs`
+- **shipped**. internal code
 `a_row_names_a_whole_commit_of_git` and `only_a_commit_is_a_ref` -
 **tested**, in the nightly (`yt-cluster-lite/tests/nightly/nightly.sh`, `s_unit`:
-`cargo test --workspace` in `yt-cluster`). `yt-cluster/sge_worker.md`
-section 3, *From git*, for "One revision per roll" and the two cache
+`cargo test --workspace` in `yt-cluster`). an internal note, *From git*, for "One revision per roll" and the two cache
 behaviours in prose; section 7 for each node's history holding that node's
 part only; section 2 for the credential rules.
 

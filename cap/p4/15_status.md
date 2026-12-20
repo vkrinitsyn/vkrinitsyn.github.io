@@ -27,8 +27,8 @@ max 1.21.0, created 2026-11-14, features `default`, `lite`, `service`,
 80); `nightly/logs/20261204-175924/build.log` and
 `20261204-133615/build.log` (grep: deb of 8 binaries, `yt-lite` and no
 `yt-lite-mysql`); no lite or mysql test in any of the four nightly runs'
-logs (grep). Internal, mechanism only: `yt-cluster/yt-lite.md` sections 6,
-8, 16; `yt-cluster/TODO.md` item 15 and the idea "MySQL under a regular
+logs (grep). Internal, mechanism only: an internal note,
+8, 16; an internal note item 15 and the idea "MySQL under a regular
 node". External: MySQL 8.0 Reference Manual pages `create-trigger.html`,
 `trigger-syntax.html`, `implicit-commit.html`,
 `innodb-auto-increment-handling.html`, `user-variables.html`,
@@ -114,11 +114,11 @@ node". External: MySQL 8.0 Reference Manual pages `create-trigger.html`,
 | Embedded: one file; MySQL: URL's database; PostgreSQL service: one of several | **shipped** - `yt-core/README.md` §yt-lite, §Beside MySQL; `mysql.rs` header |
 | Write from another database refused at `modify`, `0A000: YT-E056 ...` | **shipped** - `service.rs` `modify`; `pg.rs` `one_database`; `locales/en.yml` line 72; **tested** - `pg::tests::a_row_that_does_not_fit_here_is_refused`, `coverage` `47476676017` |
 | Full-version features (document merged by path, `yt_merge`, `yt_llm_query`) refused `YT-E057` | **shipped** - `pg.rs` `full_version`; `service.rs`; `lite.rs` `value`; `locales/en.yml` line 73 |
-| Cluster keys table config by database, schema, table; lite sends one `cluster_db` | **shipped** (internal mechanism) - `yt-lite.md` 16.3; `lite.rs` `entity`, `service.rs` `modify` |
+| Cluster keys table config by database, schema, table; lite sends one `cluster_db` | **shipped** (internal mechanism) - an internal note 16.3; `lite.rs` `entity`, `service.rs` `modify` |
 | Socket `.s.YT.<port>`; pid file keeps a second node off | **shipped** - `yt-core/README.md` §yt-lite |
 | SQLite non-TEMP trigger reaches its own database only | **asserted** (SQLite's docs) - "CREATE TRIGGER" §2.1 |
 | Multi-database transactions atomic only when journal_mode is not WAL | **asserted** (SQLite's docs) - "ATTACH DATABASE" |
-| The limit is a stub; registry and combined config not public | **shipped** (internal mechanism) - `yt-lite.md` 16.6 |
+| The limit is a stub; registry and combined config not public | **shipped** (internal mechanism) - an internal note 16.6 |
 | Rows for another cluster database skipped, counted `rows_not_held_here` | **shipped** - `pg.rs` header; `lite.rs` `apply_batch` |
 
 ## Writers
@@ -137,7 +137,7 @@ node". External: MySQL 8.0 Reference Manual pages `create-trigger.html`,
 
 | Claim | Status |
 |---|---|
-| One writing az per table; no conflict handling across a link | **design** - `yt-lite.md` 6.1 (internal); ch. 14 |
+| One writing az per table; no conflict handling across a link | **design** - an internal note 6.1 (internal); ch. 14 |
 | One hop; cluster sends every routed table of the az in every database, no source filter | **shipped** - `yt-core/README.md` §Limits; `pg.rs` header; `TODO.md` item 15 (internal) |
 | No read-only guard on down-tables | **not built** - `yt-core/README.md` §Limits; `yt-sqlite/README.md` §Limits |
 | Document merged path by path refused on a leaf `YT-E057` | **shipped** - `lite.rs` `value`; `pg.rs` line 545 |
@@ -169,9 +169,9 @@ node". External: MySQL 8.0 Reference Manual pages `create-trigger.html`,
 
 ## Outline points changed or dropped
 
-- §4: "replaced the four-type subset sqlite.md proposed" dropped (history).
+- §4: "replaced the four-type subset an internal note proposed" dropped (history).
 - §5: "two tables of the same name in different schemas cannot both come
-  down" (yt-lite.md 16.4) contradicted by `local_name`: `s1.t`, `s2.t` are
+  down" (an internal note 16.4) contradicted by `local_name`: `s1.t`, `s2.t` are
   distinct. Stated as derived the other way.
 - §8: design's "rows for another database name refused on the link" -
   shipped code skips and counts them. Followed the source.

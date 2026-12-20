@@ -29,7 +29,7 @@ chapter this size.
    written against, and the reason is one line of `rppd/rppd/rppd.yaml` lines
    224-241 - a repeatable `R__name.sql` can differ in content inside one
    version, so a version number cannot say which R ran; with the script-kind
-   table in `yt-cluster/sge_worker.md` §4 and `sge/README.md` §Schema files.
+   table in an internal note and `sge/README.md` §Schema files.
    Shipped as columns.
 
 3. **`required_version`: NULL, V, R, B - and the sentence printed next to the
@@ -77,7 +77,7 @@ chapter this size.
    (`sge/src/hl_table.yaml`), the cluster-wide answer is reachable only by
    asking - `yt_info('E')`'s `sge` row, or a `yt:plan`/`yt:snapshot` row that
    polls every node and ends `yt:same` or `yt:differs <nodes>`
-   (`yt-cluster/sge_worker.md` §§5, 7) - so a gate honouring 'what the whole
+   (an internal note) - so a gate honouring 'what the whole
    cluster has deployed' would have to take the minimum across nodes and
    nothing computes that number. Derived. The mixed window itself stays with
    chapters 12-14, and node-against-node compatibility is handed to the
@@ -89,7 +89,7 @@ chapter this size.
    migration, never with it' - is an UPDATE of `rppd_function.code` when the
    code is a server function, and `min_schema_version` is exactly the ordering
    that would stop step 2 landing before step 1 on a node that has not got
-   there yet; from `yt-cluster/sge_worker.md` §6 Expand / contract and the
+   there yet; from an internal note Expand / contract and the
    same warning in `sge/README.md` §YT Cluster. The sequence is chapter 12's;
    this chapter only places the function deploy in it.
 
@@ -112,7 +112,7 @@ chapter this size.
     comes from and is columns only, read by no code in `rppd/rppd/src`;
     `schema_git_tag` is a revision of the schema repository, not the code's;
     and `sge_history.script_tag` is the revision that produced this database -
-    from `rppd/rppd/rppd.yaml` §[rppd-git], `yt-cluster/sge_worker.md` §3 From
+    from `rppd/rppd/rppd.yaml` §[rppd-git], an internal note From
     git and `sge/src/hl_table.yaml`. Two repositories, four tags, and reading
     one as the other is the mistake this chapter exists to prevent.
 
@@ -134,7 +134,7 @@ chapter this size.
     The procedure that satisfies the previous section's requirement with what
     exists, assembled and labelled derived: ask every node with a `yt:plan` or
     snapshot row and take the lowest version and the common `script_tag`
-    (`yt-cluster/sge_worker.md` §7 Comparing every node), compare those
+    (an internal note Comparing every node), compare those
     against the function's two columns in SQL before the UPDATE of `code`, set
     `test_level` so the shape is exercised on the master (`rppd/README.md`
     §§What a function requires, Test a function), and keep the table's GRANTs
@@ -162,7 +162,7 @@ chapter this size.
     proved from the per-node execution loop and the secret store that are not
     wired, and these columns belong on the second list; the reserved
     compatibility chapter takes node-against-node, which this chapter hands
-    it. From the plan's rows for 16 and 17, `yt-cluster/sge_worker.md` §10 Not
+    it. From the plan's rows for 16 and 17, an internal note Not
     built and `p2/00_rollout.md` ruling 1.
 
 ## What no source provides
@@ -193,7 +193,7 @@ chapter this size.
   cover install-time requirements only.
 - No statement of what a function should do when it finds the old shape:
   whether a server function is expected to be schema-adaptive in the sense of
-  `sge_worker.md` §6(2), and with what idiom.
+  an internal note(2), and with what idiom.
 - Article 06 closes only the 'why' half of section 11. It states the
   requirement and supplies no mechanism, no version grammar, no failure
   behaviour and no date, and it predates the cluster, so it cannot be cited
@@ -213,7 +213,7 @@ chapter this size.
   chapter can publish the declaration, the requirement, the intended contract
   as design and the one built gate of the same shape (`runtime`); it cannot
   deliver a refusal that exists.
-- `sge_worker.md`, the plan's second named source for this chapter, contains
+- an internal note, the plan's second named source for this chapter, contains
   nothing about rppd functions or schema version requirements - one incidental
   mention of 'as with an rppd job'. It supports the roll, the version, the
   history table and the mixed-schema rule, which chapters 12-14 own.
@@ -231,7 +231,7 @@ chapter this size.
   the columns but must not describe a git-sourced body as something that
   happens.
 - Pillar 19's 'each migration is ordered against ordinary writes on every
-  node' - unsupported for the shipped integration (`sge_worker.md` §10) and,
+  node' - unsupported for the shipped integration (an internal note) and,
   per `p2/00_outline.md`, not this chapter's to raise; dropped from section 13
   in this pass rather than restated.
 - Nothing in article 06 supports a cluster claim of any kind. Its CI/CD

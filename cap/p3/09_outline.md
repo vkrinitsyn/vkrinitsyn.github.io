@@ -17,7 +17,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
 1. **LABAC ships in signon and is tested there; everything outside signon is
    dated separately**
    Status before model, as the part's warning requires: built and tested in
-   signon (yt-cluster/arch1_22.md §4, "[done] ... 181 tests with every
+   signon (an internal note, "[done] ... 181 tests with every
    feature, 85 with the defaults", 2026-11-21), 27 test functions in
    signon/src/labac_test.rs, feature-gated (`labac`), and the release that
    adds the `enc` level is not published yet (signon/release-notes/1.2.0.md,
@@ -36,7 +36,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
    clearance ... users with higher level automatically having access to lower
    level resources" and the answer "not a list of groups as all departments,
    but compare with access level" - a second kind of access beside dml, ANDed
-   with it (yt-cluster/arch1_22.md, §"[done] Levels - the security access
+   with it (an internal note, §"[done] Levels - the security access
    level, sal").
 
 4. **The subject is what labac knows of a person**
@@ -65,7 +65,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
    no rule and no row is 0, and 0 reaches no row of a table that declares the
    level, as does a row whose level is NULL (signon/src/labac.rs `SAL`,
    `level_name_ok`, `effective_levels`; schema_labac.yaml `labac_levels`;
-   arch1_22.md levels bullets). `enc`, chapter 13's, is the proof that the
+   an internal note levels bullets). `enc`, chapter 13's, is the proof that the
    name is reusable.
 
 7. **A level asked for is never above your own**
@@ -75,7 +75,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
    labac.level[.name]`; the query parser decodes percent-encoding first and
    refuses a key that starts as a level's and is not one, rather than dropping
    it (signon/src/labac.rs `asked_levels`, `asked_from_query` with its [review
-   2026-11-22] note; README §LABAC; arch1_22.md "The level asked"; tests
+   2026-11-22] note; README §LABAC; an internal note "The level asked"; tests
    `the_levels_a_call_asks`, `tokens_and_levels`,
    `the_token_page_and_the_levels_asked` in src/labac_test.rs).
 
@@ -96,7 +96,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
    label gives nothing there; the attribute condition is then dropped from the
    statement and only the levels are compared - "a reviewer of every
    department, below the top secret rows" (signon/src/labac.rs `ANY`,
-   `any_level`, `any`; README §LABAC; arch1_22.md "All of a kind"; test
+   `any_level`, `any`; README §LABAC; an internal note "All of a kind"; test
    `an_entry_on_every_resource`).
 
 10. **What a level buys over plain ABAC: one comparison instead of a list of
@@ -117,7 +117,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
     override 6 on the same scale, so to approve is not yet to veto; a kind may
     set its own with `set_action`; what an approval is of, and what a veto
     does, is the caller's (signon/src/labac.rs `APPROVAL_ACTIONS` doc; README
-    §LABAC; test `the_approval_scale`) - while arch1_22.md's levels section
+    §LABAC; test `the_approval_scale`) - while an internal note's levels section
     still lists the approval scale's use in flows with etcd, rppd and signon
     as not built, which is chapter 16's subject.
 
@@ -145,14 +145,14 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
 14. **Where the argument fails**
     Real concessions from the sources: ordinal cumulative levels are no
     separation of duties - one person may decrypt, rotate and abolish
-    (yt-cluster/secrets.md R3, accepted rather than fixed); label integrity
+    (an internal note R3, accepted rather than fixed); label integrity
     lives outside the model, since a row's writer could lower its level, and
     the answer is admin-only label columns and column privileges, not LABAC
-    itself (secrets.md R1, Bell-LaPadula no-write-down named there); `reach`
+    itself (an internal note R1, Bell-LaPadula no-write-down named there); `reach`
     enumerates only resources that have rows, so an entry on an unregistered
     id reaches nothing ([review 2026-11-21] in signon/src/labac.rs); a token
     is stale the moment the version moves, but who notices depends on a hook
-    the embedder writes, and arch1_22.md's part-5 note has ytproxy re-reading
+    the embedder writes, and an internal note's part-5 note has ytproxy re-reading
     on a timer instead of watching the key; nothing anywhere measures the
     level compare against an id list; and LABAC appears in none of the 30
     pillars (vkrinitsyn.github.io/yt/pillars.md has no mention), so it is a
@@ -162,7 +162,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
     Hands off precisely: chapter 10 the mapping rules and the subject's
     version in the token, 11 the three places this model can be enforced, 12
     how a table declares a level through `security: {schemaPath: {dml, sal,
-    ...}}` and Schema Guard's modes (schema_guard/src/security.rs; arch1_22.md
+    ...}}` and Schema Guard's modes (schema_guard/src/security.rs; an internal note
     "[done] The mode"), 13 the `enc` level and the groups that encrypt
     columns, 16 the approval scale as a flow, 18 the `Why` answer as an audit
     record.
@@ -175,7 +175,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
   HashMaps loaded by `load_acl`). The chapter can argue shape, not cost.
 - No standards framing inside any source. NIST SP 800-162 (ABAC), RBAC and
   Bell-LaPadula/MLS are nowhere in signon's docs; the only standards cited
-  near this material are in secrets.md's review table (OWASP ASVS V4, NIST SP
+  near this material are in an internal note's review table (OWASP ASVS V4, NIST SP
   800-53 AC-5/AC-6) and they are about label integrity, not about the level
   model. The 'why a level' half must import that background and mark it as
   background.
@@ -186,7 +186,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
   clearance scheme changes (levels are smallint with no migration story, and
   `labac_levels` rows are per person and per name).
 - Dated status is inconsistent across sources and no source restates it at one
-  date: arch1_22.md's 2026-11-21 part-5 note lists 'a person's subject through
+  date: an internal note's 2026-11-21 part-5 note lists 'a person's subject through
   ytproxy (a JWT login)' as not built, while the 2026-11-22 fixture in
   yt-cluster-lite/tests/labac runs a person's token through ytproxy in both modes;
   signon 1.2.0 is 'not published yet'. The chapter must date each claim to the
@@ -205,7 +205,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
   as defined by anyone, and none measures the difference. Any efficiency
   sentence beyond 'this is the shape of the generated condition' is derived at
   best.
-- A threat-model justification for levels. secrets.md touches no-write-down
+- A threat-model justification for levels. an internal note touches no-write-down
   and separation of duties only as review findings about labels and encryption
   levels; no source argues that levels close a threat that attributes leave
   open.
@@ -214,7 +214,7 @@ Projected 28 K characters across 15 sections; the sources carry the chapter.
   readiness (24), so the chapter cannot present the model as part of the
   published pillar set.
 - Any claim that the approval scale is in use. The constant, its per-kind
-  override and a test exist in signon; arch1_22.md's levels section still
+  override and a test exist in signon; an internal note's levels section still
   lists the flows that would consume it as not built.
 
 ## On the sources
@@ -227,8 +227,8 @@ what the tables keep (1.2.0)' (README is 42.0 K; the LABAC section itself is
 signon/src/labac.rs (61.8 K - module header, Rule, Subject, the level
 functions, Acl, Opa, LabacConfig); signon/src/labac_test.rs (48.5 K, 27 test
 functions, names listed); signon/release-notes/1.2.0.md and version.md;
-yt-cluster/arch1_22.md §4 'signon labac feature' and '[done] Levels - the
-security access level, sal' plus '[done] The mode'; yt-cluster/secrets.md
+an internal note 'signon labac feature' and '[done] Levels - the
+security access level, sal' plus '[done] The mode'; an internal note
 (greps for labac/level: the encryption level table, R1/R3/R5/R7, P3a/P7 status
 rows, V1); schema_guard/src/security.rs header and its `SQL` constant, and the
 asserted policy text in schema_guard/src/labac_test.rs;

@@ -52,7 +52,7 @@ expected landing.
   of its sections duplicate 4.20; and one of its two named sources contributes
   two lines about the LLM.
 - 4.18 Data placement: PostgreSQL, ClickHouse, Mongo, S3 - 24 K across four
-  named stores of which one source (osi_watermark.md) contributes zero
+  named stores of which one source (an internal note) contributes zero
   content, the thesis's 'watermark' does not exist in the subject at all,
   Mongo-as-store is unbuilt, and ClickHouse belongs to 4.11. It is a two-store
   chapter wearing a four-store title.
@@ -62,8 +62,7 @@ expected landing.
   chapter's best argument - a regression the feature caught - does not exist
   in any source.
 - 4.13 Embedded configuration: SQLite and Turso - 27 K nominal, but its single
-  named source is declared replaced or wrong in seven sections by yt-lite.md
-  §15, its framing ('embedded configuration') appears in no source, three of
+  named source is declared replaced or wrong in seven sections by an internal note framing ('embedded configuration') appears in no source, three of
   its mechanisms are also owned by 4.14 and 4.15, and its rig produced no
   recorded run, so R3 cannot be satisfied anywhere in it.
 - 4.05 Cadence, circuit breaker, traffic shaper - 27 K, and the one chapter
@@ -141,7 +140,7 @@ expected landing.
   once as a leaf property.
 - The engine choice and Turso's maturity: 4.13 'Turso's maturity is part of
   the choice' + 'The engine table, need by need' and 4.15 'Four forms of one
-  node, one store trait' + the sqlite.md §9.2 recommendation both audits flag
+  node, one store trait' + the an internal note recommendation both audits flag
   as superseded. Owner: 4.13.
 - Type and schema mapping across the boundary: 4.13 'The type question: a
   fixed subset, then the column's own PostgreSQL type' and 4.15 'Types cross
@@ -267,7 +266,7 @@ the outbox capture, the one-database limit, the type mapping and the
 no-conflict rule exactly one owner each; today each is told three times. (4)
 KEEP 4.12 and 4.18 but widen them from their own gap lists rather than
 merging: 4.12 absorbs the Ballista deployment story and the az-dimension
-refusal now sitting in 4.03's gaps; 4.18 drops osi_watermark.md and the Mongo
+refusal now sitting in 4.03's gaps; 4.18 drops an internal note and the Mongo
 store, and becomes PostgreSQL-versus-S3 with a one-page ClickHouse contract
 cited from 4.11. (5) KEEP 4.19 as a short argument chapter (20-25 K, Part 1's
 ten-argument-chapter mould) and make its subject the refutation it actually

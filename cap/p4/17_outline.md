@@ -20,8 +20,8 @@ chapter needs.
    `jsonb` column written with plain SQL, a `documentdb_core.bson` column, and
    the MongoDB wire protocol through DocumentDB's gateway - and that all three
    end in the same receiver-side path merge in ytserv. Backed by
-   `yt-cluster/ytserv/merge.md` §§1 and 2.4, `yt-cluster/bson.md` §1, and
-   `yt-cluster/mongo-document.md` §What works today (a document written
+   an internal note, an internal note
+   an internal note works today (a document written
    through any node's gateway reaches every node and changes to different
    paths merge). Status in the sentence: jsonb merge shipped and tested
    (release notes `yt-cluster-lite/tests/release-notes/0.18.81.md`), BSON columns
@@ -36,8 +36,7 @@ chapter needs.
    through `yt_info('a:<table>')`; and that nothing on the wire changes - the
    trigger already sends the old and new full image of every changed column,
    so cluster WAL, relay, `on_commit_*` sinks and recon keep receiving whole
-   documents and every receiver recomputes the same path set. From `merge.md`
-   §§1 and the config table at its head, plus `topology/96_jsonb_merge.sh` §0,
+   documents and every receiver recomputes the same path set. From an internal note config table at its head, plus `topology/96_jsonb_merge.sh` §0,
    which asserts in band that merge is actually on because every later
    assertion would also pass with the feature off.
 
@@ -51,7 +50,7 @@ chapter needs.
    for everything else. Also the deliberate choice of `serde_json::Value` over
    diff-doc's `GenericValue`, whose untagged numeric variant reads `"1"` and
    `1` alike and would drop a string-to-number change from the set. All from
-   `merge.md` §2.
+   an internal note
 
 4. **Arrays merge by position, by append or by key - and the middle insert
    refuses**
@@ -67,7 +66,7 @@ chapter needs.
    element identity instead. The honest limit stated in the source: an
    element's identity is its index, so a concurrent middle insert is caught
    only when the value now at that index differs from what the writer read.
-   From `merge.md` §§2.1 and 5; e2e cases in
+   From an internal note; e2e cases in
    `yt-cluster-lite/tests/topology/96b_merge_more.sh` (c) with c4 and c5 marked not
    yet run in the script's own header.
 
@@ -83,7 +82,7 @@ chapter needs.
    turns every changed number of the table into a counter, floats converge
    only up to rounding, an increment is not idempotent so a physical copy
    re-pulling subterms applies it twice ([apply-idem]), and an out-of-range
-   result aborts the party. From `merge.md` §2.2 and the statement forms in
+   result aborts the party. From an internal note statement forms in
    §3; tested by `96b_merge_more.sh` (a).
 
 6. **A DocumentDB document merges by its paths too**
@@ -99,7 +98,7 @@ chapter needs.
    it holds another change at other paths, so both land, written with keys
    sorted and `_id` first so every node that applied the same two writes holds
    the same bytes; a path both changed is an intersect, 55409 in the party and
-   `[merge-miss]` after the commit. From `merge.md` §2.4; shipped in 1.20.6
+   `[merge-miss]` after the commit. From an internal note; shipped in 1.20.6
    with the cargo feature `documentdb` in the default build
    (`release-notes/1.20.6.md`).
 
@@ -117,7 +116,7 @@ chapter needs.
    clean and fuzzed, and the measured memory result - 200,000
    patch-plus-round-trip-plus-two-refusals iterations in one backend left RSS
    at 25.4 to 25.6 MB, about 26,000 patched documents a second. All from
-   `yt-cluster/bson.md` §§1-5; the on-node check is
+   an internal note-5; the on-node check is
    `yt-cluster-lite/tests/topology/29j_bson.sh`, whose header records it as written
    2026-10-29 without a run.
 
@@ -133,7 +132,7 @@ chapter needs.
    instead of a dropped warning; and that refusal is party-scoped, so
    `cluster_commit=all` is what buys strict refusal while under `half` the
    node holding the conflicting value may simply not be in the party. Counted
-   as `merge_refused` in `yt_info('E')`. From `merge.md` §§4, 4.1, 4.2, 4.3;
+   as `merge_refused` in `yt_info('E')`. From an internal note;
    the staged e2e proof is `96_jsonb_merge.sh` §3, which creates the
    divergence out of band precisely because racing it is a coin flip.
 
@@ -151,7 +150,7 @@ chapter needs.
    the transaction` only where a retry merges onto the older write
    (increments, text patches, disjoint paths), `55409 ... do not retry; review
    the row` where it would silently overwrite. So both writes land, one of
-   them retried by the driver. From `merge.md` §§4.4 and 4.5, `pillars.md` 28,
+   them retried by the driver. From an internal note, `pillars.md` 28,
    and `96_jsonb_merge.sh`'s retry loop.
 
 10. **One document, every node writing it: three commit levels measured**
@@ -186,7 +185,7 @@ chapter needs.
     two transactions writing one path under it leave no right copy - the
     higher subterm's copy wins, the row blocks on the cluster's sync until the
     copies agree, and same-term writes are resolved by hand. Backed by
-    `merge.md` §2.5 and by the six `merge_async` runs of 2026-10-29 that
+    an internal note the six `merge_async` runs of 2026-10-29 that
     reported `counters_match_on_every_node: no` before the ones that reported
     yes.
 
@@ -204,12 +203,12 @@ chapter needs.
     index on a merge collection with a message naming the reason, which is
     Design and not built; the workaround in the source is a plain rule, slower
     writes and 40001 retries, and losing path merging on that collection. From
-    `yt-cluster/mongo-document.md` §3.
+    an internal note
 
 13. **The MongoDB API is a document surface, not a cluster: eight open items**
     Settles what a reader may and may not build on, by publishing the
     subsystem's own gap list the way Part 1 published each setting's price.
-    `mongo-document.md`'s own opening: all designs in it are proposals and
+    an internal note's own opening: all designs in it are proposals and
     nothing is built. The eight, with severity: a collection created by an
     implicit insert exists on one node only and nothing warns (severe); a new
     collection is not synced - without the two sync triggers and the
@@ -240,7 +239,7 @@ chapter needs.
     change is not identifiable from the file; the MongoDB comparison crosses
     runs and memory limits, since the baseline was measured in
     `20261029-024939` at `mem: 3g` and was not re-run in the two authoritative
-    runs; the merge was declared in `cluster.proto`, printed by `yt_info` and
+    runs; the merge was declared in internal code, printed by `yt_info` and
     read by nothing for a period, and the test written to catch that was
     itself structurally incapable of running (`topology/PLAN.md` F3, T3, T4);
     `29j_bson.sh` and `96b`'s keyed-array cases c4 and c5 are recorded as not
@@ -252,7 +251,7 @@ chapter needs.
 15. **What follows**
     Settles the hand-off: chapter 18 is where a document should live at all -
     PostgreSQL, ClickHouse, Mongo or S3, with the watermark and lifecycle
-    rules (`s3.md`, `s3_dm.md`, `osi_watermark.md`, `bson.md`); Part 2 chapter
+    rules (an internal note, an internal note, an internal note, an internal note); Part 2 chapter
     09 is the schema side of the same diff library; Part 1 chapter 23's
     `diff_data` is the row-level cousin that reconciles two databases after
     the fact rather than keeping two writers from needing it. Also names the
@@ -299,7 +298,7 @@ chapter needs.
   receiver's path diff against a whole-value compare-and-set on the same row,
   so the chapter cannot say what turning `merge` on costs a table that never
   has a conflict.
-- No document-size bound. `merge.md` gives a 4M-cell bound for the text merge
+- No document-size bound. an internal note gives a 4M-cell bound for the text merge
   and a 64-element bound before an array goes 3-way, but no statement of how
   large a `jsonb` or BSON document the path merge is practical on.
 - No read side. Change streams are listed as not looked at, and `writeConcern`
@@ -322,21 +321,21 @@ chapter needs.
   Only `cluster_commit=all` or a 2PC party makes the statement true at commit
   time, and only `all` makes the refusal strict (a refusal is party-scoped).
 - "MongoDB API" as a usable cluster surface. The thesis's framing implies a
-  Mongo-compatible cluster; `mongo-document.md` states in its own first lines
+  Mongo-compatible cluster; an internal note states in its own first lines
   that all eight designs in it are proposals and nothing is built, and that a
   collection, an index, a user and the TTL job are per node. The chapter can
   publish the document-data claim and the gap list; it cannot publish a
   MongoDB-API cluster.
 - pillar 28 as support for the BSON path. The pillar names `jsonb` only. The
-  DocumentDB document merge is supported by `merge.md` §2.4, `bson.md` and
+  DocumentDB document merge is supported by an internal note, an internal note and
   `release-notes/1.20.6.md`, so the chapter must cite those and not lean on
   the pillar for the Mongo surface.
 - A same-path write that merges rather than refuses, for documents. The only
   same-path composition in the sources is numeric: `merge_all_fields` /
-  `merge_inc` deltas, and `merge.md` §2.4 says the leader compares two
+  `merge_inc` deltas, and an internal note says the leader compares two
   document changes with "no increments". So the chapter cannot offer a
   document-level same-path merge of any kind.
-- `mongo-document.md` as a source for a measured Mongo-API throughput claim.
+- an internal note as a source for a measured Mongo-API throughput claim.
   Its "what works today" section is explicit that "read" means read from
   source and not run, that the setup was done by hand on each node on one
   collection with one document, and that the comparison script
@@ -345,9 +344,9 @@ chapter needs.
 ## On the sources
 
 Named sources, all read in full unless noted. (1)
-`yt-cluster/mongo-document.md`, 18,516 bytes - exists, and is the chapter's
+an internal note, 18,516 bytes - exists, and is the chapter's
 spine for the gap list. Note the plan names it bare; it lives in
-`yt-cluster/`, not in a sibling repo, so R4's internal treatment applies: it
+internal code, not in a sibling repo, so R4's internal treatment applies: it
 is a dated design-and-decision document with blockers B1-B8 and owner
 questions Q1-Q10, and the chapter should carry mechanism and status, not
 reproduce the question list or attribute decisions to a person. (2)
@@ -358,10 +357,10 @@ is chapter 4.16's material; 4.17 uses only its BSON feature, the
 pillar 28 in `vkrinitsyn.github.io/yt/pillars.md` - read; it is the claim this
 chapter both delivers and corrects.  Sources the plan does not name but which
 the thesis cannot be written without, all found and read:
-`yt-cluster/ytserv/merge.md` (25,698 bytes) - the whole merge design and the
+an internal note (25,698 bytes) - the whole merge design and the
 only statement of §2.4 DocumentDB documents, §2.5 `merge_async`, §3 the
 statements, §4 the refusals, §4.5 `[wait-die]`, §5 keyed arrays;
-`yt-cluster/bson.md` (5,996 bytes) - the three SQL functions, the
+an internal note (5,996 bytes) - the three SQL functions, the
 extended-JSON mapping, the test files and the memory measurement;
 `yt-cluster-lite/tests/mongodb/README.md` (4,619) and `results.yaml` (57,715, 22
 runs) - the only measured numbers for this chapter, including a run dated
@@ -374,13 +373,13 @@ finding and the subterm-hole coin flip); `release-notes/0.18.81.md`,
 `1.19.0.md` and `1.20.6.md` for shipped-version status.  Checked and found not
 to overlap: Part 1 chapter 16 names the `merge` field and defers the mechanism
 to chapter 23, and Part 1 chapter 23 does not in fact describe it (its subject
-is frames, checksums and repair), so `merge.md` arrives essentially
+is frames, checksums and repair), so an internal note arrives essentially
 unconsumed. Part 4 chapter 16 is still a stub and carries the diff-doc-rs
 theory, so this chapter should assume the commute law and the refusal rule and
 spend its length on the surface, the measurements and the gaps. `cap.md` §3.3,
 cited by the plan for chapter 16, is about programmable synchronisation rules
 and contains no merge rule; it is not a source for 17.
-`yt-cluster/diff-doc-rs/` is a vendored copy - `diff-doc-rs/` is the one to
+internal code is a vendored copy - `diff-doc-rs/` is the one to
 cite.
 
 ## The Russian titles

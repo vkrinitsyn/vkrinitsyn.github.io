@@ -659,27 +659,18 @@ Public, quotable with attribution:
   Built on `signon` 1.1 and Schema Guard 2.5; run by hand, not in the nightly.
 - the cluster's integration suite in `yt-cluster-lite/tests`, its session-lock
   script: what the lock sets, refuses and restores on a node.
-- `ytproxy/README.md` (MIT), sections Rewriting the SQL and its security
-  part: the two modes, the entry for a person, subjects, a person's node user,
-  levels, the schema map, the rewrite and what it cannot see.
 - `schema_guard/README.md` (MIT), section Row access: the deploy's mode, the
   SQL part, the policies, the hidden parent, the refused path.
 
-Release notes: `ytproxy/release-notes/0.2.0.md` (row access in two modes, 492
-unit tests, the known gaps), `0.3.0.md` and `0.3.1.md` (the row-level security
+Release notes: ytproxy 0.2.0 (row access in two modes, 492
+unit tests, the known gaps), 0.3.0 and 0.3.1 (the row-level security
 mode entered with the lock, no key read from a database);
 `schema_guard/release-notes/2.5.0.md` (2026-11-22: declarations, the modes,
 the policies, 219 tests), `2.6.0.md` and `2.6.1.md` (the SQL part with no key);
-`yt-cluster/release-notes/1.21.7.md` (2026-11-28: the session lock and what it
+YT Cluster 1.21.7 (2026-11-28: the session lock and what it
 refuses, no LABAC key in a database); `signon/release-notes/1.2.0.md`
 (published on crates.io 2026-11-29, though the note still says "Not published
 yet": the SQL part with no key, ES256 tokens).
-
-Internal, read for mechanism and not reproduced: `signon/README.md` on LABAC,
-the evaluator and the approval scale, and on the SQL half;
-`yt-cluster/secrets.md` on the row-level security mode as a role switch and
-on where a value shows in PostgreSQL; `yt-cluster/arch1_22.md` on the
-`signon` feature and on the security modes, persons and the schema map.
 
 <!-- nav -->
 *[&larr; 3.10 Mapping roles to attributes](10-mapping-roles-to-attributes.md) &middot; [up: Part 3](00-part.md) &middot; [3.12 Declaring levels in the schema &rarr;](12-declaring-levels-in-the-schema.md)*

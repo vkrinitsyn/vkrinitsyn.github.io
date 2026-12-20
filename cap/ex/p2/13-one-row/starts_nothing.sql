@@ -41,7 +41,7 @@ delete from public.sge_history where target = 'nobody';
 -- 3. The rows sge writes for its own scripts. An ordinary sge run records
 --    each script in the same table, and none of those rows says yt:roll -
 --    `msg like 'yt:%'` is exactly what separates the worker's vocabulary from
---    sge's own history. Shipped, sge_worker.md section 5: "The rows sge
+--    sge's own history. Shipped, an internal note: "The rows sge
 --    writes for its scripts never say yt:roll, so a roll cannot fan out."
 --    This is the statement that shows the separation:
 select msg, count(*)

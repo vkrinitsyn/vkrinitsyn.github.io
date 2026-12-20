@@ -19,10 +19,10 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    row in one database's config table: one of the module letters ytserv reads
    (`SCNKZGAJXYBMUF`), a name of at most 80 characters, and a text value that
    may be a scalar setting, a JSON object or list, a sealed secret or a base64
-   protobuf - `yt-cluster/combined-config.md` ("Module letters", the natural
-   key D6), `yt-cluster/ytctl/src/tui/db.rs` (`CONFIG_MODULES`,
+   protobuf - an internal note ("Module letters", the natural
+   key D6), internal code (`CONFIG_MODULES`,
    `ConfigTableRow`, `fetch_config_rows`),
-   `yt-cluster/ytserv/src/state/recovery.rs:112` (the `name` column is
+   internal code (the `name` column is
    `varchar(80)`).
 
 2. **The database states a cell's default and its help, and nothing about its
@@ -30,9 +30,9 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    `yt_info('D')`, `yt_info('h')` and `yt_help_with_defaults` give name,
    module, default and description only - no type, minimum, maximum or choices
    - so a "typed view" over a cell is typed by the editor, not by the catalog:
-   `ytcluster_ui/nocode.md` §5 R1 and §1 ("no type, minimum, maximum or
-   choices yet"), `yt-cluster/ytctl/src/tui/db.rs` (`fetch_defaults`,
-   `fetch_help`, `with_defaults`), `ytcluster_ui/README.md` §TODO (the four
+   an internal note R1 and §1 ("no type, minimum, maximum or
+   choices yet"), internal code (`fetch_defaults`,
+   `fetch_help`, `with_defaults`), an internal note (the four
    queries an editor would read).
 
 3. **What the editor refuses outright, and what it only asks about**
@@ -40,7 +40,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    letter ytserv reads, an empty or over-80-character name, a name with a
    space, an empty value (a delete is `[d]`) and an add onto a row the editor
    already holds; A, M and Z carry an `edit_warning` the operator confirms,
-   and every delete is confirmed - `yt-cluster/ytctl/src/tui/config_table.rs`
+   and every delete is confirmed - internal code
    with its own unit tests (`a_row_needs_a_module_letter_a_name_and_a_value`,
    `the_warning_comes_with_an_a_m_or_z_row_only`).
 
@@ -49,9 +49,9 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    Node setting to `C <name>@<uuid>` in the catalog, a Database setting to
    that database's own config table, and refuses Runtime state and a name that
    names no setting; `row_scope_problem` is the same rule applied to a
-   hand-typed row - `yt-cluster/ytctl/src/tui/db.rs` (`setting_target`),
+   hand-typed row - internal code (`setting_target`),
    `.../config_table.rs` (`row_scope_problem` and its test),
-   `yt-cluster/combined-config.md` (the scope table, phase 6's `[e]` in the
+   an internal note (the scope table, phase 6's `[e]` in the
    Config view, built 2026-10-16).
 
 5. **One scope rule, three places that enforce it**
@@ -59,8 +59,8 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    (exit 34 on a users database's misplaced row or a catalog C row that names
    no setting) and in ytserv itself, which refuses such a row at the trigger
    on the origin and leaves it written-but-unapplied when it arrives by apply
-   - `yt-cluster/ytctl/src/actions/config_lint.rs` (its header states the
-   rule), `yt-cluster/combined-config.md` (phase 3's `re_config_db`, phase 4,
+   - internal code (its header states the
+   rule), an internal note (phase 3's `re_config_db`, phase 4,
    finding B4).
 
 6. **A JSON cell opens as a table of paths**
@@ -68,16 +68,16 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    (`services[0].port`), an empty object or list a leaf of its own, `e` edits
    a value, `a` adds a path, `d` removes one, `w` writes the whole value back
    as compact JSON, and a typed value is read as JSON when it parses and as a
-   string otherwise - `yt-cluster/ytctl/src/tui/json_value.rs` (`leaves`,
+   string otherwise - internal code (`leaves`,
    `render_path`, `parse_path`, `value_of`, `JsonPopup`), the editor
-   `ytcluster_ui/nocode.md` §5.1 names as the one to bring to the web.
+   an internal note names as the one to bring to the web.
 
 7. **Two refusals that make the write-back safe**
    `w` refuses a write that would rewrite the text the popup opened with
    (duplicate keys, a number written another way - defect L14) and a write
    onto a row whose stored value changed since the popup opened, a row that is
    gone counted as changed (L15): compare-and-refuse rather than
-   last-write-wins - `yt-cluster/ytctl/src/tui/json_value.rs`
+   last-write-wins - internal code
    (`rewrite_problem`, `stored_changed`, `write_json`, `stored_row_value`) and
    the two tests named for those tags.
 
@@ -89,7 +89,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    the value was echoed to the status line and the log - is fixed point by
    point with tests, a K row that does not open with this key is refused
    before its popup, and `t` (the value as text) is refused for a K row -
-   `yt-cluster/ytctl/src/tui/openssl_enc.rs`, `.../config_table.rs`
+   internal code, `.../config_table.rs`
    (`stored_value`, `shown_value`), `.../json_value.rs` (`is_sealed`, the `t`
    key).
 
@@ -98,9 +98,9 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
    synced table a member refuses it and the status line says to write from the
    leader; from there the row travels like any replicated row - the
    `yt_synchronize` trigger with its database, the leader gate for the CFGLC
-   modules, then `re_config` - `yt-cluster/ytctl/src/tui/db.rs`
+   modules, then `re_config` - internal code
    (`write_config_row`, `write_setting`), `.../config_table.rs`
-   (`write_config_row`'s error text), `yt-cluster/combined-config.md` ("How a
+   (`write_config_row`'s error text), an internal note ("How a
    config write travels today", "Leader-only modules across databases").
 
 10. **An empty value is a delete, and a delete is a fall-back**
@@ -110,8 +110,8 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     different questions: `yt_info('c:<name>')` returns the effective value,
     its source and every layer, while the `yt_config_effective` view exists in
     the extension script, parses, and has never been run -
-    `yt-cluster/ytctl/src/tui/db.rs` (`write_setting`, `fetch_setting`,
-    `setting_row`, `fetch_effective`), `yt-cluster/combined-config.md` (D12,
+    internal code (`write_setting`, `fetch_setting`,
+    `setting_row`, `fetch_effective`), an internal note (D12,
     "The combination rule").
 
 11. **The same editor in the browser is not built**
@@ -119,10 +119,10 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     writes exactly eleven fields of one table's sync config while reading none
     of them back; the config table editor, the JSON value editor, the function
     form and the databases view are vue-plan phase 7, "Not started", and
-    nocode's P2 - `ytcluster_ui/vue-plan.md` §3 (the feature-gap table) and §5
-    (the phase table), `ytcluster_ui/src/ytc/tabl.rs` (`TableConfigRequest`,
-    ten fields plus `cluster_commit`), `ytcluster_ui/nocode.md` §§1, 6.2,
-    `ytcluster_ui/TODO.txt` `[apps]` item 6 ("the yt_config editor (TUI
+    nocode's P2 - an internal note (the feature-gap table) and §5
+    (the phase table), internal code (`TableConfigRequest`,
+    ten fields plus `cluster_commit`), an internal note,
+    internal code `[apps]` item 6 ("the yt_config editor (TUI
     [cfgedit]) as the first application from config").
 
 12. **The planned cell views, by what the cell holds**
@@ -133,7 +133,7 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     `$ref` resolves from `yt_nc_form` with no cycles and a depth limit - with
     the serving rules that go with them (content type, `nosniff`, a sandboxed
     frame, a size limit, SVG as a download only, an S3-backed column read
-    through ytserv by an API still to add) - `ytcluster_ui/nocode.md` §5.1 and
+    through ytserv by an API still to add) - an internal note and
     R8.
 
 13. **The operator's own config is one cell too, and the save that used to
@@ -145,9 +145,8 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     vue-plan's severe finding F1 - a web save dropping ytctl's
     `monitor_sample_sec`, `environment`, `pg_port` and `is_self` under the
     older ECB blob - is closed by each side keeping the other's unknown fields
-    - `yt-cluster/ytctl/src/tui/model.rs` `[ytcc2]`,
-    `ytcluster_ui/src/ytc/config.rs` `[ytcc2]`, `ytcluster_ui/vue-plan.md`
-    §§4.1, 4.3, 7 (F1), `ytcluster_ui/README.md` §"One config with ytctl's
+    - internal code `[ytcc2]`,
+    internal code `[ytcc2]`, an internal note (F1), an internal note §"One config with ytctl's
     TUI".
 
 14. **Where the argument fails**
@@ -161,16 +160,15 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
     under one app key for the whole instance; and the editor that exists is a
     terminal popup, which is the opposite of what this part's title promises -
     `.../config_table_cov_test.rs`, `.../json_value_cov_test.rs`,
-    `yt-cluster/combined-config.md` (phases 3, 6, 7 status),
-    `ytcluster_ui/nocode.md` §5 R4 and §6.4 D8, `ytcluster_ui/vue-plan.md`
-    §4.2.
+    an internal note (phases 3, 6, 7 status),
+    an internal note R4 and §6.4 D8, an internal note
 
 15. **What follows**
     Chapter 06 turns from how a cell is changed safely to which cells an
     operator must set at all - the minimum configuration and the defaults that
     should not be changed casually - and chapter 07 takes up the no-code base
     this chapter's planned renderers depend on: `cap/PLAN.md` §4 Part 5 rows
-    06 and 07, `yt-cluster/combined-config.md`.
+    06 and 07, an internal note.
 
 ## What no source provides
 
@@ -195,12 +193,12 @@ Projected 22 K characters across 15 sections; the sources carry the chapter.
   against the table it reads; the only cluster-level statement is "write from
   the leader".
 - No source gives the config table's shipped DDL in one place: the column
-  widths are reconstructed from a comment in `ytserv/src/state/recovery.rs`
+  widths are reconstructed from a comment in internal code
   and from `ytctl` test fixtures (one of which creates `name varchar(250)`),
   while the real `CREATE TABLE IF NOT EXISTS` lives in the extension script
   (`ytpgc/yt_cluster--<version>.sql`), which is not in the checkout read here.
 - No per-node comparison view exists for config cells.
-  `ytcluster_ui/README.md` §TODO asks for "per node, with compare to cluster,
+  an internal note asks for "per node, with compare to cluster,
   previous and defaults values"; nothing implements previous values, so the
   chapter cannot describe an undo or a diff.
 
@@ -244,7 +242,7 @@ p5/05-configuration-as-rows-edited-safely.md, p5/05_status.md, ru/p5/05-*.md
 p1/16-consistency-as-configuration.md and ru/p1/16 (house style and the
 Russian section-title register); p4/01-the-glue-moved-into-the-database.md
 (the "publish each subsystem's real contract" frame).  The plan's `nocode.md`
-is ytcluster_ui/nocode.md (34.5 K, 2026-11-25; §5.1 itself is only about 3.5 K
+is an internal note (34.5 K, 2026-11-25; §5.1 itself is only about 3.5 K
 and is the plan's single named source for this chapter). Also read in that
 repo: README.md (7.8 K - the real one, with the Vue-in-binary, service,
 `--sso` and "One config with ytctl's TUI" sections), TODO.txt (`[apps]`,
@@ -253,13 +251,13 @@ model and F1, §5 phase table, §6 JSON shapes), src/ytc/tabl.rs
 (`TableConfigRequest`), src/ytc/config.rs (`[ytcc2]`,
 `DEFAULT_CFG_SCHEMA_TABLE_NAME`), src/main.rs (`DEFAULT_TABLE_NAME =
 "ytcc_cfg"`), version.md (0.4.0).  The chapter's real ground truth for a
-working editor is code, not prose: yt-cluster/ytctl/src/tui/config_table.rs
+working editor is code, not prose: internal code
 (495 lines, the `[cfgedit]` editor), json_value.rs (711 lines, the `[json]`
 sub-cell editor), db.rs (`CONFIG_MODULES`, `ConfigTableRow`,
 `fetch_config_rows/defaults/help/setting`, `setting_target`, `write_setting`,
 `write_config_row`), openssl_enc.rs (`[kcrypt]`), model.rs (`[ytcc2]`),
-features.rs, plus yt-cluster/ytctl/src/actions/config_lint.rs and
-server_config.rs, and yt-cluster/combined-config.md (89 K: terms, module
+features.rs, plus internal code and
+server_config.rs, and an internal note (89 K: terms, module
 letters, the write path, findings B1-B12, the scope table and combination
 rule, `yt_info`, ytctl changes, tests, phase logs 3/4/6/7/8, D12). Pillars 22
 and 25 read at vkrinitsyn.github.io/yt/pillars.md.  Named-source notes: the
@@ -269,13 +267,13 @@ at ("ytctl's `[json]` editor brought to the web"). `health.md` and `alerts.md`
 (chapter 04's sources) were not needed here. The config table's shipped DDL
 was not found in this checkout: ytpgc/ holds only src/, and the `CREATE TABLE
 IF NOT EXISTS` is in the extension script referenced from
-ytctl/src/actions/server_config.rs:32; the `varchar(80)` name width comes from
-a comment in ytserv/src/state/recovery.rs:112. Two defect classes are dated
+internal code; the `varchar(80)` name width comes from
+a comment in internal code Two defect classes are dated
 and fixed with tests on 2026-11-09 (S4, W9, L14, L15) and the ytcc2 format is
 an owner's pick of 2026-11-26, so both are current rather than historical;
 vue-plan.md's F1 description of the blob (AES-256 ECB, SHA3-512) is superseded
 by ytcc2 in both binaries, and the field-loss half of F1 is closed by the
-unknown-field catch-all in ytcluster_ui/src/ytc/config.rs.
+unknown-field catch-all in internal code
 
 ## The Russian titles
 

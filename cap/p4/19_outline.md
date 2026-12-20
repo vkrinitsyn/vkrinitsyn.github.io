@@ -21,10 +21,10 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    dependency on DNS. What actually exists is narrower and more checkable - a
    responder inside every `ytserv` that serves one private zone from the peer
    registry the ping loop already maintains, compiled in by default (`dns` is
-   in `ytserv/Cargo.toml` `default`) and off until `serve_dns` is set.
+   in internal code `default`) and off until `serve_dns` is set.
    Sources: cap/p4/01-the-glue-moved-into-the-database.md §Where the argument
-   fails; yt-cluster/dns.md §The idea; yt-cluster/ytserv/Cargo.toml;
-   yt-cluster/ytserv/README.md §Enabling Built-in Services.
+   fails; an internal note idea; internal code;
+   an internal note Built-in Services.
 
 2. **What the responder serves: three record types, one label, and NXDOMAIN
    for the rest**
@@ -34,7 +34,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    question REFUSED; a fixed TTL of 60 s (`DNS_TTL`); no `SOA`, no `NS`, no
    `SRV`, no `PTR`, no `TXT`, no recursion and no zone transfer, so the zone
    cannot be delegated from a parent and negative answers carry no caching
-   bound. Source: yt-cluster/ytserv/src/state/dns.rs
+   bound. Source: internal code
    (`ClusterDnsHandler::handle_request`, `DNS_TTL`, `build_no_records`).
 
 3. **The names: an alias, the cluster UUID in three forms, each node's UUID in
@@ -46,10 +46,10 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    is first because it is what a CNAME points at; an alias is kept whole with
    no short form invented for it. Cluster-UUID names require C `cluster` to be
    set - without it only the alias answers. Sources:
-   yt-cluster/ytserv/src/state/dns.rs (`uuid_labels`, `node_labels`, and the
+   internal code (`uuid_labels`, `node_labels`, and the
    unit tests `uuid_answers_under_three_forms`,
-   `short_and_empty_names_are_not_uuids`); yt-cluster/ytserv/src/rmc.rs (the
-   `[cluster-id]` check); yt-cluster/dns.md §Pre-connection discovery.
+   `short_and_empty_names_are_not_uuids`); internal code (the
+   `[cluster-id]` check); an internal note-connection discovery.
 
 4. **The CNAME is the elected leader, and nothing re-points it by hand**
    Settles the one thing the address set cannot express - which node currently
@@ -60,8 +60,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    than a stale write target. Two edges stated here: the glue record is
    IPv4-only, and an `ANY` query returns the CNAME together with the A records
    - the RFC 1034 "nothing else at a CNAME" case the doc claims to have
-   avoided. Sources: yt-cluster/ytserv/src/state/dns.rs (`Matched::Cluster`,
-   the `leader.filter(...)`, `want_a`/`want_aaaa`); yt-cluster/dns.md §Option
+   avoided. Sources: internal code (`Matched::Cluster`,
+   the `leader.filter(...)`, `want_a`/`want_aaaa`); an internal note
    1 and its RFC 1034 paragraph.
 
 5. **The answer is the ping loop's membership, one tick behind**
@@ -71,11 +71,11 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    peer in `Na`, `Paused`, `Down` or `Unconfirmed` is dropped while a `Spare`
    is published; loopback and `0.0.0.0` addresses are filtered; the node's own
    host name is resolved once and cached because `lookup_host` blocks and this
-   runs every tick. Sources: yt-cluster/ytserv/src/state/dns.rs
-   (`refresh_records`, `resolve_self`); yt-cluster/ytserv/src/rmc.rs
-   (`ping_tick_sleep_ms: 1230`); yt-cluster/ytserv/src/state/ping_test.rs
+   runs every tick. Sources: internal code
+   (`refresh_records`, `resolve_self`); internal code
+   (`ping_tick_sleep_ms: 1230`); internal code
    (`a_round_of_a_node_that_serves_dns_refreshes_its_records`);
-   yt-cluster/dns.md §How it works.
+   an internal note it works.
 
 6. **A linked cluster's nodes are not this cluster's addresses**
    Settles the cross-cluster boundary and tells the defect honestly: until
@@ -84,7 +84,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    signed-in link still held at `0.0.0.0` - were published under this
    cluster's names. The finding was made by reading the code rather than by a
    run, and the exclusion now sits in the refresh. Sources:
-   yt-cluster/ytserv/src/state/dns.rs (the `[tpl2]` `external` filter);
+   internal code (the `[tpl2]` `external` filter);
    yt-cluster-lite/tests/rmc/results.md §Smaller findings and the 0.20.10 fix row;
    yt-cluster-lite/tests/release-notes/0.18.81.md.
 
@@ -95,8 +95,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    and which also means the server never rotates. The "standard DNS
    round-robin gives clients load distribution" claim therefore rests entirely
    on the client's or the stub resolver's own behaviour, not on anything this
-   responder does. Sources: yt-cluster/ytserv/src/state/dns.rs (`ips.sort()`
-   and its comment); yt-cluster/dns.md §Client-side load balancing.
+   responder does. Sources: internal code (`ips.sort()`
+   and its comment); an internal note-side load balancing.
 
 8. **The port is the first thing an operator has to decide**
    Settles the operating surface: `serve_dns` is false by default and is a
@@ -107,11 +107,11 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    the same reason, since systemd-resolved and Bonjour intercept `.local`; a
    bind failure is `YT-E1812`/`YT-E1813` and a server that could not start is
    simply absent from `yt_info('E')`, which is how an operator sees it at all.
-   Sources: yt-cluster/ytserv/src/rmc.rs (defaults and the setting-scope
-   table); yt-cluster/dns.md §Implementation choices;
-   yt-cluster/ytserv/features.md (the `dns` capability row, "Started and
-   stopped at once"); yt-cluster/ytserv/locales/en.yml;
-   yt-cluster/ytctl/src/tui/features.rs.
+   Sources: internal code (defaults and the setting-scope
+   table); an internal note choices;
+   an internal note (the `dns` capability row, "Started and
+   stopped at once"); internal code;
+   internal code
 
 9. **UDP, TCP, and the answer that stops fitting at about twenty-five nodes**
    Settles the wire: both sockets are bound, UDP carries essentially
@@ -120,8 +120,8 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
    the code and doc both put at roughly 25 nodes - with a 5 s idle timeout and
    a 4 KiB buffer. This is also where the published article is behind the
    code, since it still says "UDP only". Sources:
-   yt-cluster/ytserv/src/state/dns.rs (`start_dns_server`,
-   `DNS_TCP_TIMEOUT_SEC`, `DNS_TCP_BUF`); yt-cluster/dns.md §UDP and TCP;
+   internal code (`start_dns_server`,
+   `DNS_TCP_TIMEOUT_SEC`, `DNS_TCP_BUF`); an internal note;
    vkrinitsyn.github.io/yt/dns.md §Implementation choices.
 
 10. **What the cluster will not resolve for itself**
@@ -132,7 +132,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     once took a whole node down at startup - so the roster must carry
     addresses or names that some other resolver already answers. The
     dependency did not disappear; it moved to bootstrap. Sources:
-    yt-cluster/ytserv/src/rmc.rs (the `[roster]` comment);
+    internal code (the `[roster]` comment);
     yt-cluster-lite/tests/rmc/results.md §Smaller findings ("The harness writes
     addresses"); yt-cluster-lite/tests/release-notes/0.18.81.md.
 
@@ -145,7 +145,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     2 ms same-zone against 15 ms cross-zone figure is the one Part 1 chapter
     01 already used in its round-trip accounting, so it is cited there rather
     than restated. All of this is client code the cluster does not ship.
-    Sources: yt-cluster/dns.md §§Option 1, Option 2, Option 3, When to use
+    Sources: an internal note 1, Option 2, Option 3, When to use
     which; cap/p1/01-the-theorem-and-the-trap.md.
 
 12. **A DNS row committed at run time used to freeze the node**
@@ -158,10 +158,10 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     term was elected without one of them, rated severe. The restart now runs
     on a task of its own, holding the DNS task lock so two changes in a row
     restart in order, and the old sockets are gone before the new one binds.
-    Sources: yt-cluster/ytserv/src/state/mod.rs (`restart_dns` and the
-    `dns_changed` block); yt-cluster/ytserv/src/state/mod_test.rs
+    Sources: internal code (`restart_dns` and the
+    `dns_changed` block); internal code
     (`a_dns_row_committed_at_run_time_does_not_freeze_the_node`, which fails
-    in 10 s on the old code); yt-cluster/ytctl/test-report-2026-11-09.md
+    in 10 s on the old code); an internal note
     finding F1 (mechanism only, per R4).
 
 13. **Where the argument fails**
@@ -178,7 +178,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
     latency" is asserted with no before-and-after anywhere. Sources:
     yt-cluster-lite/tests/topology/PLAN.md Group 7 and the directory listing of
     yt-cluster-lite/tests/topology; vkrinitsyn.github.io/yt/dns.md against
-    yt-cluster/ytserv/src/state/dns.rs; yt-cluster/dns.md closing paragraph.
+    internal code; an internal note closing paragraph.
 
 14. **What follows**
     Hands over to chapter 20, where the local language model picks a SQL
@@ -193,7 +193,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   change is reflected; the `dns_port` collision with avahi is avoided by
   configuration, not luck") is listed in yt-cluster-lite/tests/topology/PLAN.md
   Group 7, and there is no such script among the 73 in that directory. So the
-  three timing claims in yt-cluster/dns.md - a stopped node gone from every
+  three timing claims in an internal note - a stopped node gone from every
   answer in ~4 s, back within 3 s, a forced handover re-pointing the CNAME on
   all three nodes within 4 s - have no test document, no node identities, no
   RTT and no rig conditions, and cannot be printed as measurements under R3.
@@ -225,7 +225,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   answer, so there is no documented way to discover an upper, lower or
   neighbour cluster by name, although `tpl2` links exist and the relay uses
   them.
-- The command `yt_info('e:<node>')`, used in yt-cluster/dns.md as the
+- The command `yt_info('e:<node>')`, used in an internal note as the
   forced-handover step for its CNAME measurement, appears in no other source I
   could find in yt-cluster or yt-cluster-lite/tests, so the exact form is
   uncorroborated and should not be printed as a recipe without checking it
@@ -246,7 +246,7 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   vkrinitsyn.github.io/yt/dns.md offers "Blue/green cluster migration -
   redirect traffic by changing one DNS record", "re-point the CNAME during
   migrations, failovers, or blue/green deployments" and "DR failover: CNAME
-  switches to DR cluster". In `ytserv/src/state/dns.rs` the CNAME target is
+  switches to DR cluster". In internal code the CNAME target is
   computed from the elected leader's UUID on every refresh; there is no stored
   CNAME, no second zone, and no operation that re-points it. The repo copy of
   the doc has already corrected this to leader routing; the site copy has not.
@@ -256,19 +256,19 @@ Projected 24 K characters across 14 sections; the sources carry the chapter.
   distribution comes from the resolver or the client.
 - "Improved failure detection latency" (closing paragraph of both docs) - no
   baseline, no after, no document.
-- The line-count claim. yt-cluster/dns.md says "under 300 lines of Rust", the
-  site page says "under 250"; `ytserv/src/state/dns.rs` is 422 lines, about
+- The line-count claim. an internal note says "under 300 lines of Rust", the
+  site page says "under 250"; internal code is 422 lines, about
   379 of them outside the test module. None of the three can be printed as
   given.
 - "DNS answers no cluster names" without C `cluster` (the `[cluster-id]` log
-  line in rmc.rs). The refresh still appends `cluster_alias`, so
+  line in internal code). The refresh still appends `cluster_alias`, so
   `local.pgcluster.lan` continues to answer; only the UUID forms are absent.
   The log line overstates it, and the chapter should state the mechanism
   rather than quote the message.
 
 ## On the sources
 
-Both named sources exist and were read in full: yt-cluster/dns.md (17.5 K) and
+Both named sources exist and were read in full: an internal note (17.5 K) and
 vkrinitsyn.github.io/yt/dns.md (14.9 K). They are two versions of one article
 and they disagree: the repo copy has leader-targeted CNAMEs, UDP+TCP, port
 5354, the avahi warning, the sorted-answer and off-peer rules, and three
@@ -277,25 +277,24 @@ CNAME-for-migration. The repo copy matches the implementation, so it is the
 authoritative one and the divergence is itself chapter content (the site page
 is the published claim and is stale).  Because the two docs alone would not
 support a contract chapter, I also read the implementation and its tests, as
-Part 1 did: yt-cluster/ytserv/src/state/dns.rs (422 lines, 5 unit tests, the
-single ground truth for the record contract), ytserv/src/state/mod.rs
+Part 1 did: internal code (422 lines, 5 unit tests, the
+single ground truth for the record contract), internal code
 (`restart_dns`, the `dns_changed` block, `dns_task`),
-ytserv/src/state/mod_test.rs
+internal code
 (`a_dns_row_committed_at_run_time_does_not_freeze_the_node`),
-ytserv/src/state/ping_test.rs
-(`a_round_of_a_node_that_serves_dns_refreshes_its_records`), ytserv/src/rmc.rs
+internal code
+(`a_round_of_a_node_that_serves_dns_refreshes_its_records`), internal code
 (`SmCfg` defaults - `serve_dns: false`, `dns_port: 5353`, `ping_tick_sleep_ms:
 1230` - the setting-scope table, and the `[roster]` and `[cluster-id]`
-comments), ytserv/Cargo.toml (`dns` is a default feature), ytserv/features.md
-(the `dns` capability row and "Started and stopped at once"), ytserv/README.md
-§DNS Server, ytserv/locales/en.yml (`YT-E1812`, `YT-E1813`),
-ytctl/src/tui/features.rs, and combined-config.md (one line, the Node module
+comments), internal code (`dns` is a default feature), an internal note
+(the `dns` capability row and "Started and stopped at once"), an internal note Server, internal code (`YT-E1812`, `YT-E1813`),
+internal code, and an internal note (one line, the Node module
 row).  From the public test repo: yt-cluster-lite/tests/topology/PLAN.md Group 7
 (the planned `32_dns.sh`, absent from the directory's 73 scripts),
 yt-cluster-lite/tests/rmc/results.md (the 0.20.10 fix row and "Found reading the
 code, not by a run" in §Smaller findings),
 yt-cluster-lite/tests/release-notes/0.18.81.md.  Internal material used for
-mechanism only, per R4: yt-cluster/ytctl/test-report-2026-11-09.md finding F1
+mechanism only, per R4: an internal note finding F1
 (the severe freeze). I would state the mechanism, the fix and the named unit
 test, and not reproduce the lab's node labels or dated deliberation.  Checked
 and found to contain nothing for this chapter:

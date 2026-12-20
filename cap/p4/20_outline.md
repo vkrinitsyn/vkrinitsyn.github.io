@@ -21,9 +21,9 @@ chapter needs.
    signatures; the answer's `type` is `sql`|`ch`|`df`|`data`; the record's
    shape is named by the caller (`AS t(country text, orders bigint)`) because
    the column names are the model's; neither function is PUBLIC and EXECUTE is
-   granted per role. Backed by `yt-cluster/llm/agent.md` §In the database:
+   granted per role. Backed by an internal note the database:
    yt_llm() (the two-function table and the three worked calls) and
-   `yt-cluster/llm/llm2.md` §2.3.
+   an internal note
 
 2. **Three lists, one per engine**
    Settles what the node knows before it asks anything: `sql` = tables this
@@ -34,9 +34,9 @@ chapter needs.
    `llm_topology_ttl_sec`; the df list is offered only when a python with
    `datafusion` imports and the ch list only when module K row `clickhouse`
    answers; a name in two lists appears once, in the order sql → df → ch.
-   Backed by `llm2.md` §1.5 (the list table), §3.1 (the two
+   Backed by an internal note (the list table), §3.1 (the two
    `system.tables`/`system.columns` queries and the hide rule), §9
-   (`llm/catalog.rs`), and the `list` table in
+   (internal code), and the `list` table in
    `yt-cluster-lite/tests/llm/report.md` §How a node answers a question.
 
 3. **The catalog goes to the model, never a row**
@@ -48,7 +48,7 @@ chapter needs.
    values, so no row leaves the database in a prompt, and never an extension
    table, because `yt_config` holds module K. Measured prompt size ~330 tokens
    without sample values against ~630 with. Backed by `agent.md` §In the
-   database steps 1-2 and the lab run of 2026-09-29, `llm2.md` §2.1 and §3.2
+   database steps 1-2 and the lab run of 2026-09-29, an internal note
    (the ClickHouse block, Sorting Key not Primary Key).
 
 4. **The model picks tables; the node picks the engine**
@@ -57,8 +57,8 @@ chapter needs.
    table references with `sqlparser` (PostgreSQL dialect then ClickHouse; CTEs
    and table functions left out) and reads which list those names are in -
    sql-only → sql, df plus sql → df, ch-only → ch, ch mixed with the others →
-   no engine joins across. Backed by `llm2.md` §2.2 (the routing table), §6
-   decision 1, §9 (`llm/route.rs`, sqlparser 0.63), and `report.md` step 3:
+   no engine joins across. Backed by an internal note (the routing table), §6
+   decision 1, §9 (internal code, sqlparser 0.63), and `report.md` step 3:
    "The model picks tables; it never picks where a statement runs."
 
 5. **Never a partial number**
@@ -68,7 +68,7 @@ chapter needs.
    table in no list - invented, or ring-hash - is refused by name. The refusal
    text itself is the deliverable, quoted from the test: R2's "not whole on
    this node, and DataFusion on another holder or over shards is not built
-   yet" and R4's "no stable split exists". Backed by `llm2.md` §2.2
+   yet" and R4's "no stable split exists". Backed by an internal note
    Fallback-else-refuse and §6 decision 4, `report.md` ("One rule runs through
    all of it: never a partial number" and the two verbatim refusals).
 
@@ -80,8 +80,8 @@ chapter needs.
    so) and refused otherwise; a ring-hash table is on no list at all because
    owners follow the live ring, so ClickHouse's same-named table answers as a
    table of its own and a question needing the PostgreSQL one is refused.
-   Backed by `llm2.md` §1.2 (the class table) and §1.5,
-   `yt-cluster/df-todo.md` §0.3 (no stable query-time predicate; the ring
+   Backed by an internal note (the class table) and §1.5,
+   an internal note (no stable query-time predicate; the ring
    epoch is a cheap fix, not yet designed), `report.md` §What shards change.
 
 7. **Two flows, one switch**
@@ -90,7 +90,7 @@ chapter needs.
    v1's single call over every list, where the table choice inside the SQL
    *is* the categorization; the route model answers tables, never a target,
    and its JSON is forced by `response_format` with an enum of the lists' own
-   names, at most 8, `max_tokens` 128. Backed by `llm2.md` §2 (the flow
+   names, at most 8, `max_tokens` 128. Backed by an internal note (the flow
    diagram), §2.4, §9.1 (the categorize call: the enum schema, the final
    prompt line added after 3 of ~40 answers came back as whitespace, the one
    retry then the fallback to the single call).
@@ -103,7 +103,7 @@ chapter needs.
    one, XiYanSQL named the ClickHouse table wrong in both tries and the node
    refused, while Qwen2.5-Coder-7B got it right; and `{"sql": …}` as
    `response_format` turned 243 tokens and 68 s of prose into 45 tokens and 14
-   s. Backed by `llm2.md` §2.4, §2.5 (the six-call table), §9.2, and
+   s. Backed by an internal note (the six-call table), §9.2, and
    `agent.md` §Additional models (the recommended set with parameters, RAM and
    the reason for each).
 
@@ -117,7 +117,7 @@ chapter needs.
    so the model never writes code that runs. One retry with the error text
    appended, then a refusal carrying both statements. Backed by `agent.md`
    §Checks on the generated statement and its closing §Model quality warning,
-   `llm2.md` §3.4, §4.5, §9.1 (sql answers checked too in llm2 mode).
+   an internal note (sql answers checked too in llm2 mode).
 
 10. **Who the statement runs as, and where the rows come from**
     Settles the identity and the read path for each engine: PostgreSQL and the
@@ -129,7 +129,7 @@ chapter needs.
     a per-question 0700 directory removed after the answer, capped by
     `llm_df_max_bytes`; `column_desc` is always PostgreSQL types, mapped from
     ClickHouse's and from Arrow's. Backed by `agent.md` §In the database step
-    4 and the read-only-role note, `llm2.md` §3.5 (the type map), §4.4 (the
+    4 and the read-only-role note, an internal note (the type map), §4.4 (the
     script template and the Arrow map), §4.5, §9.1.
 
 11. **No time limit, and a cancel that reaches the model**
@@ -143,7 +143,7 @@ chapter needs.
     removes its directory. Measured: the model wait ended at 1.0 s, a blocked
     page cancelled 0.2 s after its caller. Backed by `agent.md` §No time
     limits, but a cancel goes all the way (the four numbered steps and the
-    logged messages) and its cluster test entries, `llm2.md` §3.5, §4.5, §9.1.
+    logged messages) and its cluster test entries, an internal note
 
 12. **The answer is kept, so the rows ask no model**
     Settles why a question costs one model call and not two: every llm2 answer
@@ -154,7 +154,7 @@ chapter needs.
     different statement the third time. A kept answer is reused only while the
     lists are unchanged; a ClickHouse table that came or went makes the
     question new. Paging after the statement took 0.1-0.4 s against 9-19 s for
-    the statement. Backed by `llm2.md` §2.3, §9.1, and `report.md` §Time.
+    the statement. Backed by an internal note `report.md` §Time.
 
 13. **The model box, and the cluster's side of it as rows**
     Settles the deployment that makes pillar 15's "no GPU on every node" true:
@@ -168,13 +168,13 @@ chapter needs.
     JSON object, all encrypted with the node's app key and K read on every
     question so a change needs no restart. Backed by `agent.md` §How it works,
     §Configuration notes, the two config tables and the `openssl`/`CREATE
-    USER` recipes; `llm2.md` §3.3, §7; `vkrinitsyn.github.io/yt/pillars.md`
+    USER` recipes; an internal note; `vkrinitsyn.github.io/yt/pillars.md`
     pillar 15.
 
 14. **Where the argument fails**
     Concedes, from the sources: the title's "glue" is not a glue - llm2 is
     read-only and translates one question into one read statement, nothing
-    orchestrates, writes or configures (`llm2.md` §0); no engine joins across,
+    orchestrates, writes or configures (an internal note); no engine joins across,
     so a question spanning PostgreSQL and ClickHouse is refused rather than
     answered (§2.2); P4 and P5 are not built, so "answered where the data
     lives" fails precisely when the data does not live whole anywhere
@@ -182,7 +182,7 @@ chapter needs.
     on a ring epoch); the ClickHouse fallback was designed, reviewed and
     documented yet broken on every path that took it until ytserv 0.19.7,
     because no test had a table that reached it (`report.md` §What the test
-    found, `llm2.md` §9.1); a seconds-to-a-minute answer on CPU is not an
+    found, an internal note); a seconds-to-a-minute answer on CPU is not an
     interactive surface (`agent.md` §Additional models); revocation has no
     CRL, so dropping one client means a new CA and re-issuing every
     certificate (`agent.md` §Adding a client); and the model is still a model
@@ -195,7 +195,7 @@ chapter needs.
     checks on three nodes, the per-question engine and timing table, the route
     model's 2-of-6 flip between identical calls, the three runs of the day)
     from `yt-cluster-lite/tests/llm/results.md`, and the LABAC guardrail for
-    ClickHouse and DataFusion that `yt-cluster/arch1_22.md` records as
+    ClickHouse and DataFusion that an internal note records as
     described in signon's README and built later - Design, not code. Also
     points back to chapter 11 for ClickHouse as a shadow cluster and chapter
     12 for DataFusion against a declared topology, which this chapter uses as
@@ -204,12 +204,12 @@ chapter needs.
 ## What no source provides
 
 - No accuracy figure on any question set larger than ten questions. `agent.md`
-  §Model quality says outright that `response.sql` is "one sample, not a
-  benchmark", and `llm2.md` §2.4 defers model choice to "an evaluation, not a
+  §Model quality says outright that internal code is "one sample, not a
+  benchmark", and an internal note defers model choice to "an evaluation, not a
   decision made here". The chapter can describe the mechanism's guards but
   cannot say how often the mechanism produces a right answer; even chapter
   21's source is one run of ten questions.
-- Nothing on scale of the catalog. `llm2.md` §9.1 notes the target's model
+- Nothing on scale of the catalog. an internal note notes the target's model
   sees the whole list "while that list has at most 30 tables" and the route
   enum caps at 8 names, but no source says what the prompt, the latency or the
   accuracy do at 300 tables or a wide `search_path`. A reader with a real
@@ -238,7 +238,7 @@ chapter needs.
   `llm/locales` and the book's own mirrored Russian edition make it an obvious
   question.
 - No measured case of `llm_df_max_bytes` firing, and no stated behaviour when
-  it does: `llm2.md` §4.5 calls it "a disk limit, not a timeout" and stops
+  it does: an internal note calls it "a disk limit, not a timeout" and stops
   there.
 - No procedure for CA replacement on a live multi-node cluster. `agent.md`
   gives the single-host recipe (delete `ssl/`, re-run `prepare`, re-issue,
@@ -248,7 +248,7 @@ chapter needs.
 ## In the contract, in no source read
 
 - "LLM as glue" - the chapter's own title. No source supports the model gluing
-  subsystems, orchestrating anything, or writing anything. `llm2.md` §0 opens
+  subsystems, orchestrating anything, or writing anything. an internal note opens
   with "llm2 is **read-only**" and is explicit that yt has already dispatched
   the data and llm2 changes neither the placement nor the pipelines. The
   supported claim is narrower and should be the chapter's: plain language in,
@@ -257,12 +257,12 @@ chapter needs.
   "therefore the queue is consistent".
 - "chosen by where the data lives" holds only where the data lives *whole*
   somewhere the asked node can reach. P4 (DataFusion on another holder) and P5
-  (DataFusion across shards) are not built (`llm2.md` §5, §9.1), so for a
+  (DataFusion across shards) are not built (an internal note), so for a
   pinned shard the choice is ClickHouse-or-refusal and for a ring-hash shard
   the PostgreSQL table is simply unanswerable. The thesis as written promises
   a routing decision; two of the five placement classes get a refusal instead.
 - The thesis's "a DataFusion script" is supported as an artifact but not as a
-  portable one. `llm2.md` §4.4 says the `script` in a statement answer is the
+  portable one. an internal note says the `script` in a statement answer is the
   template that copies for itself so it can run as an rppd server function,
   while §9.1 says the built path has ytserv copy the partitions and the
   subprocess only compute. So the script a caller is shown and the code the
@@ -271,7 +271,7 @@ chapter needs.
 - Nothing supports a multi-step or agentic use of the model: no source has the
   model calling a tool, reading its own result, correcting itself beyond the
   single documented retry with the error text, or joining across engines
-  (explicitly refused, `llm2.md` §2.2).
+  (explicitly refused, an internal note).
 - No source supports a claim that the mechanism is suitable for an end user
   rather than an engineer. Column names are the model's own and vary between
   runs (`results.md`), the caller must declare the record's types, and the
@@ -283,8 +283,8 @@ chapter needs.
 ## On the sources
 
 All four named sources exist and were read in full. Paths, corrected against
-the plan's shorthand: `llm/agent.md` is yt-cluster/llm/agent.md (35,068 bytes,
-read whole) and `llm/llm2.md` is yt-cluster/llm/llm2.md (40,879 bytes, read
+the plan's shorthand: an internal note is an internal note (35,068 bytes,
+read whole) and an internal note is an internal note (40,879 bytes, read
 whole) - both under yt-cluster, not in a repo of their own.
 `yt-cluster-lite/tests/llm/report.md` is yt-cluster-lite/tests/llm/report.md (13,387
 bytes, read whole). `yt/llm.md` is vkrinitsyn.github.io/yt/llm.md (13,780
@@ -297,18 +297,18 @@ yt-cluster-lite/tests/llm/results.md and yt-cluster-lite/tests/llm/README.md, to
 boundary with chapter 21 - results.md owns the per-question grading table, the
 three runs of 2026-09-30 and the anatomy of the shadowing bug, so this chapter
 should quote the two refusal texts and the 9-19 s range and leave the
-measurement to 21. yt-cluster/df-todo.md §0.3 for the ring-epoch claim
+measurement to 21. an internal note for the ring-epoch claim
 RING_HASH rests on. vkrinitsyn.github.io/yt/pillars.md pillar 15 ("Natural
 language to SQL, available today. No GPU on every node - one model box on the
 side serves the whole cluster"), the only pillar this chapter answers to;
 pillar 16 (MPP) and 17 (ClickHouse) belong to chapters 11 and 12.
-yt-cluster/arch1_22.md was grepped: it mentions the LLM guardrail three times,
+an internal note was grepped: it mentions the LLM guardrail three times,
 all saying it is described in signon's README and built later - that is
 chapter 21's Design admission and there is nothing else in it for chapter 20.
 cap/p4/01-the-glue-moved-into-the-database.md and
 cap/p1/16-consistency-as-configuration.md read for house style and section
 shape; cap/ru/p1/16 for the register of the Russian titles.  Dating and status
-discipline the chapter must carry. `llm2.md` is two documents in one file:
+discipline the chapter must carry. an internal note is two documents in one file:
 §0-§8 is the plan of 2026-09-28 and §9 is what was built on 2026-09-29, with
 §9.1 enumerating where the build differs from the plan. Several §1-§4
 statements are superseded and must not be quoted as current: §1.3 describes
@@ -316,9 +316,9 @@ ClickHouse as lab12 only, 26.8.4.11, one shard, which §9.3 replaces with three
 shards and Keeper on all three; §1.4's "no test fanned out" and "packaging:
 none" predate the build; §4.3's `ts_col` is left empty by `placement_report`
 and §9.1 says it was not needed on this node. Claims marked *(code reading)*
-in `llm2.md` §8 have not been run and are outside this chapter anyway. Version
+in an internal note have not been run and are outside this chapter anyway. Version
 numbers: the fallback fix is `route::decide_written`, shipped as yt-cluster
-0.16.7 / ytserv 0.19.7; `llm2.md` §9.1 once writes "never ran until ytserv
+0.16.7 / ytserv 0.19.7; an internal note once writes "never ran until ytserv
 0.19.7" and once "0.19.7", consistent with results.md, but `agent.md`'s lab
 section tracks the package number (0.16.7) - use both numbers together or the
 reader cannot match the two documents. Status by the book's ladder: P1-P3
@@ -326,7 +326,7 @@ reader cannot match the two documents. Status by the book's ladder: P1-P3
 docker 2026-09-30), the latencies and GPU-memory figures **measured**, the
 per-engine guards **shipped**, P4 and P5 **not built**, the LABAC guardrail
 **design**. One small unresolved detail: §3.4 specifies `EXPLAIN AST` as the
-ClickHouse check while §9's file table credits `llm/ch.rs` with "EXPLAIN AST
+ClickHouse check while §9's file table credits internal code with "EXPLAIN AST
 and EXPLAIN PLAN" - say "parses and plans it", as report.md does, rather than
 naming one statement.
 

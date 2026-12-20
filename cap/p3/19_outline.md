@@ -34,7 +34,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    both with `enforce = true`, `refresh_sec = 2` and the run's
    `token_key_file`; sources: yt-cluster-lite/tests/labac/env.sh (header, image
    pins, ports), labac/README.md (the ASCII path), labac/10_up.sh,
-   labac/30_setup.sh (the generated ytproxy.toml)
+   labac/30_setup.sh (the generated internal code)
 
 3. **The smallest site signon can be mounted in**
    signon is a library, so a site must decide what a sign-in gives:

@@ -120,14 +120,14 @@ corrected together, in both editions.
 
 | Claim | Status |
 |---|---|
-| The crate is a linked dependency of the cluster daemon, which is why the node schema gate can read a node's columns and primary key at all | **shipped** - `ytserv/Cargo.toml` depends on `schema_guard_tokio` and on `schema_guard` as a library. The gate itself is chapter 14's |
+| The crate is a linked dependency of the cluster daemon, which is why the node schema gate can read a node's columns and primary key at all | **shipped** - internal code depends on `schema_guard_tokio` and on `schema_guard` as a library. The gate itself is chapter 14's |
 | The cluster's migration options are a configuration row the tool reads with its cluster flag on | **tested** - `sge/README.md` §YT Cluster has it as `yt_cluster = true` reading the `C sg_migration` row of the config table, and case Y1 of `sge/e2e/run.sh` exercises it: a three-node YT Cluster from the published `dbinvent/yt:1.21`, each node's row set to `with_size_cut`, sge run against each node's own database a node at a time, all three narrowing the column; a standalone PostgreSQL with no such row refuses the same narrowing with `SG-E044`. Run `46928947673` of 2026-12-02, eight Y1 assertions among the 51, none failed. Y1 is also the regression test for one of 2.6.0's three fixes: `yt_cluster` and `yt_config_table` were ignored as unknown before it, so the cluster's `sg_migration` row went unread and a narrowing under `with_size_cut` was refused - **shipped**, `sge/release-notes/2.6.0.md` §Fixed, and the cost of it is chapters 12 and 13's to tell |
 | The server-function subsystem declares its own tables in a YAML file compiled into its binary and applies them in process, with triggers excluded and failfast off, so a destructive difference is skipped rather than fatal and a missing column leaves its feature off instead of failing a startup | **shipped** - `rppd/rppd/src/schema.rs`: `migrate` with `exclude_triggers: true, without_failfast: true`, and `upgrade` logging a failure rather than failing the startup |
-| The reason recorded for choosing this over hand-written DDL is the append-only rule itself | **shipped** - `yt-cluster/resilience.md` §Configuration (D4): "a database that predates the columns gets them and nothing is dropped" |
-| Built 2026-10-13, in that subsystem's 0.2.14 | **shipped** - `yt-cluster/resilience.md` §Phases, item 1: "Built 2026-10-13 (rppd 0.2.14)". The D4 decision text beside it still reads that the call "exists today and nothing calls", which the code has overtaken |
+| The reason recorded for choosing this over hand-written DDL is the append-only rule itself | **shipped** - an internal note (D4): "a database that predates the columns gets them and nothing is dropped" |
+| Built 2026-10-13, in that subsystem's 0.2.14 | **shipped** - an internal note 1: "Built 2026-10-13 (rppd 0.2.14)". The D4 decision text beside it still reads that the call "exists today and nothing calls", which the code has overtaken |
 | The nightly asserts on every node that the five tables exist and that a column only the YAML declares is present | **tested** - `yt-cluster-lite/tests/topology/92_rppd.sh`, check R0: five table names in `information_schema.tables`, and the column `secret_names` on `rppd_function` |
 | Re-applying one declaration on every node of a multi-writer cluster lands the same schema on each, for one narrowing across three nodes; the tool connects to no peer | **shipped** for the no-peer half - `sge/README.md` §YT Cluster, which also records node-by-node rolling as planned in the cluster rather than in the tool. The convergence half is **tested** as far as case Y2 of `sge/e2e/run.sh` goes and no further: on the three nodes of that run each node's `sge_history` holds S1, S2 and S3, and the snapshots of the nodes on 5442 and 5443 are md5-identical, comments stripped, to the snapshot of the node on 5441 - five Y2 assertions of run `46928947673`, 2026-12-02. One column narrowed under `with_size_cut`, a node at a time, three nodes: no other node count, no two rolls at once, no ordering across groups, and the wider argument is still chapter 12's |
-| While a roll is open, a row that leaves the roll's new column at its constant default is applied on a node that has not got the column yet, so a write on a migrated node that touches none of it commits on every node - where before, the first node to gain a new column failed every write naming it until the roll was done | **design**, and the code exists: the behaviour is specified in `sge/rollout.md`, which is documentation and changes nothing the `sge` command does; the cluster daemon's code for it is written, and written against the released 2.6.0 library - `ytserv/Cargo.toml` line 145 pins `schema_guard` 2.6.0 under the name `sge`; it is in no release; and no public check covers any of it. `yt-cluster-lite/tests/topology/38b_rollout.sh`, the topology test that would cover it, has not run, so **no run id exists for it and none is cited**. The author's decision of 2026-12-02 settles the tag. The gate's other rules, the verdict, the trial node, `min_cluster_size`, the forced roll and the eight YT-E195x messages are not this chapter's: they belong to chapters 12, 13, 14 and 17 |
+| While a roll is open, a row that leaves the roll's new column at its constant default is applied on a node that has not got the column yet, so a write on a migrated node that touches none of it commits on every node - where before, the first node to gain a new column failed every write naming it until the roll was done | **design**, and the code exists: the behaviour is specified in `sge/rollout.md`, which is documentation and changes nothing the `sge` command does; the cluster daemon's code for it is written, and written against the released 2.6.0 library - internal code line 145 pins `schema_guard` 2.6.0 under the name `sge`; it is in no release; and no public check covers any of it. `yt-cluster-lite/tests/topology/38b_rollout.sh`, the topology test that would cover it, has not run, so **no run id exists for it and none is cited**. The author's decision of 2026-12-02 settles the tag. The gate's other rules, the verdict, the trial node, `min_cluster_size`, the forced roll and the eight YT-E195x messages are not this chapter's: they belong to chapters 12, 13, 14 and 17 |
 
 ## Where the argument fails
 
@@ -162,9 +162,9 @@ here is 2.6.0, the released one; 2.6.1 carries `rollout.md` and a version line
 and adds no code, so it moves no row above and no claim about what `sge` does.
 
 `sge/agent.md` carries the same header figure with a later state section dated
-2026-11-23. `ytserv/Cargo.toml` pins `schema_guard_tokio` at `^2` and, at line
+2026-11-23. internal code pins `schema_guard_tokio` at `^2` and, at line
 145, the library `schema_guard` at 2.6.0 under the name `sge`, so the daemon is
-built against the released library; the `^1.10` figure in `yt-cluster/rdbm.md` -
+built against the released library; the `^1.10` figure in an internal note -
 itself labelled analysis and dated 2026-09-19 - is stale, and no version is
 printed from it.
 
@@ -210,7 +210,7 @@ release being atomic, and the account of it belongs to chapter 17.
   reverses nothing - is right.
 - Whether the author stands by the rollback position, and whether
   backup-deploy-restore is practice or a command the tool should grow.
-- Whether the D4 decision text in `yt-cluster/resilience.md` should be corrected
+- Whether the D4 decision text in an internal note should be corrected
   to match its own phase note and the shipped `rppd/rppd/src/schema.rs`.
 - Whether the three collisions that pass unremarked, and the same-name refusal
   itself, are worth a case each in `sge/e2e/run.sh` beside E2. That is the one

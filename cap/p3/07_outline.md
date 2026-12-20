@@ -38,7 +38,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    whole second - and returns the role and groups as they are now, not as the
    token says them. Sources: signon/src/service.rs (`current`, `claims`),
    signon/src/service_test.rs (`a_token_stops_with_its_account`),
-   yt-cluster/arch1_22.md §4 review 2026-11-21.
+   an internal note review 2026-11-21.
 
 4. **The algorithm is the key's, never the token's**
    An EC P-256 private key in PKCS#8 PEM signs ES256 and the checker holds
@@ -47,7 +47,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    different algorithm is refused, and the clock leeway is 5 s rather than the
    library's minute. Sources: signon/src/jwt_key.rs, signon/src/service.rs
    (`issue`, `claims`), signon/README.md §Keys and what the tables keep
-   (1.2.0), yt-cluster/secrets.md A5/R13.
+   (1.2.0), an internal note A5/R13.
 
 5. **An API key is looked up by its hash, never compared**
    `rotate_api_key` returns an `sk_…` string once and stores only its SHA-256;
@@ -81,7 +81,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    program is evaluated exactly as a person is, except that a machine's
    subject version never moves and no `SubjectHook` fires for it. Sources:
    signon/src/service.rs (`subject`, `group_list`), signon/README.md
-   §Architecture point 3, yt-cluster/arch1_22.md §4 (a person's version bump
+   §Architecture point 3, an internal note (a person's version bump
    through the hook).
 
 9. **In the proxy, a machine is its database user name**
@@ -89,16 +89,16 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
    groups by the account name, which is the session's database user; the set
    is re-read every `refresh_sec` (30 s in the sample config) and merged
    rather than replaced, and the node session runs as the account's `pg_role`.
-   Sources: ytproxy/README.md §[security] and §Subjects,
-   ytproxy/src/rewrite_labac.rs (`read`, the only call into
-   `signon::service`), yt-cluster/arch1_22.md §4 Part 5.
+   Sources: an internal note §[security] and §Subjects,
+   internal code (`read`, the only call into
+   `signon::service`), an internal note Part 5.
 
 10. **The cluster's own jobs hold service accounts**
     The column-encryption apply and revert jobs are machines with accounts:
     ytserv signs in to ytproxy as a signon service account of its own at `enc`
     level 6, the leader checks the requester's own `enc` level at approval,
     and every audit row names the requester - the one worked example of a
-    machine identity inside the product. Sources: yt-cluster/secrets.md §P7
+    machine identity inside the product. Sources: an internal note
     decisions (The job's login; the signon row, R7), signon/README.md §Groups
     that encrypt columns.
 
@@ -112,7 +112,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     fallback when PostgreSQL does not answer - here the program proves a
     person's credentials, not its own. Sources: signon/README.md §Without a
     browser (`signon::api`), signon/release-notes/1.1.0.md,
-    yt-cluster/arch1_22.md decisions of 2026-11-21.
+    an internal note decisions of 2026-11-21.
 
 12. **What the token does not say**
     The claim set is `sub, name, role, groups, iat, exp` - no issuer, no
@@ -143,7 +143,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
     anywhere; a machine's frozen subject version means a group change reaches
     the proxy only on its timer, with ids dropped after three missed reads;
     and an HS256 key lets whoever checks a token also mint one. Sources:
-    ytproxy/README.md §§auth_file/Subjects, ytproxy/src (only `all_enabled` is
+    an internal note (only `all_enabled` is
     called), signon/src/service.rs, signon/src/jwt_key.rs.
 
 15. **What follows**
@@ -172,7 +172,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   account's PostgreSQL sign-in reaching an audit row, which is awkward beside
   chapter 18's promise.
 - No key-distribution story for the service token key. ytproxy's
-  `token_key_file` is signon's *labac* token key, and secrets.md R2 plans for
+  `token_key_file` is signon's *labac* token key, and an internal note R2 plans for
   both keys to arrive through the secret store instead; who holds the service
   token key's public half, and how it gets there, is stated nowhere.
 - No guidance on choosing among the three. No source says which way suits
@@ -189,7 +189,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
 ## In the contract, in no source read
 
 - The thesis's three ways are each fully supported, but the PostgreSQL
-  password's *checker* is not: signon's README and arch1_22.md both say
+  password's *checker* is not: signon's README and an internal note both say
   ytproxy checks it, and ytproxy's own README and source show it
   authenticating clients from its `[[users]]`/`auth_file` verifiers and
   calling only `signon::service::all_enabled`. The chapter must present
@@ -202,7 +202,7 @@ Projected 21 K characters across 15 sections; the sources carry the chapter.
   OAuth2 authorization server. There is one grant, no scopes, no audience, no
   introspection and no revocation endpoint; RFC 8705, `private_key_jwt` and
   DPoP can appear only as standards background explicitly marked as not built.
-- `yt-cluster/arch1_22.md` opens with "Design only, nothing implemented yet"
+- an internal note opens with "Design only, nothing implemented yet"
   and later marks §4 [done] but uncommitted as of 2026-11-21. Its design-note
   status is superseded by signon's tagged 1.1.0/1.2.0 releases, so the chapter
   must take status from the release notes and the git tags, and should not
@@ -223,12 +223,12 @@ handler); signon/src/service_test.rs (4 tests; two `#[tokio::test]` ones
 return early without `test_pool`); signon/src/jwt_key.rs (the ES256/HS256
 rule); signon/DESIGN.md §4 Security invariants and §7 Deliberately not built;
 signon/release-notes/1.1.0.md (service accounts shipped 2026-11-22, 197 tests
-with all features) and version.md; yt-cluster/arch1_22.md (37,366 bytes - head
+with all features) and version.md; an internal note (37,366 bytes - head
 decisions, §4 signon labac incl. the service-accounts answer and both
-2026-11-21 reviews, §6 security modes); ytproxy/README.md §[skv], §[security],
+2026-11-21 reviews, §6 security modes); an internal note §[skv], §[security],
 §Subjects, §A person's node user, and the auth_file/SCRAM-passthrough
-paragraphs; ytproxy/src/rewrite_labac.rs (`read`);
-yt-cluster-lite/tests/labac/README.md §Notes; yt-cluster/secrets.md (the
+paragraphs; internal code (`read`);
+yt-cluster-lite/tests/labac/README.md §Notes; an internal note (the
 repos-to-modify table and §P7 decisions, The job's login);
 vkrinitsyn.github.io/yt/pillars.md (checked: pillars 14, 23, 24 exist; none
 covers machine identity, so no pillar is cited in this chapter). House style
@@ -239,12 +239,12 @@ cap/p3/00-part.md. Notes on sourcing: (1) PLAN.md §"Where the source material
 is" does not list signon - it is its own sibling repo at signon, and that is
 where the 42 K README and DESIGN.md are; there is no abridged site copy of it
 to confuse with the real one. (2) The plan names only `signon/README.md`
-§Service accounts and `arch1_22.md`; §Service accounts is ~1.6 K characters,
+§Service accounts and an internal note; §Service accounts is ~1.6 K characters,
 far too thin on its own, so I went to the module, its tests, the schema file
 and the release notes for the mechanism, and to ytproxy and the labac estate
 for who consumes it - all named per section above. (3) Verified by grep across
-ytproxy/, etcd/, rppd/, sge/, schema_guard/ and yt-cluster-lite/: the only
-consumer of `signon::service` anywhere is ytproxy/src/rewrite_labac.rs:118
+internal code, etcd/, rppd/, sge/, schema_guard/ and yt-cluster-lite/: the only
+consumer of `signon::service` anywhere is internal code
 (`all_enabled`); `service::current`, `by_api_key` and `by_pg_password` have no
 caller outside signon's own tests. That negative result is the chapter's main
 concession and belongs in the status paragraph, not only in "Where the

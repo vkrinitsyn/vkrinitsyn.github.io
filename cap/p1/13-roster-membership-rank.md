@@ -358,26 +358,8 @@ with their output in their `README.md`. `ex/README.md` defines the classes.
 
 ## Sources
 
-- `yt-cluster/health.md` - node states and the Spare state machine, the two
-  thresholds and the hysteresis between them, the age measured from the
-  leader's closed-subterm ring, the pause grant and `force`, the ping payload
-  and the Backup/Reserve answer, the party count as it stands and the designed
-  replacement, and the configuration gates around live rank. Cited at
-  mechanism level.
-- `yt-cluster/combined-config.md` - the lettered configuration modules, module
-  N's row format, the leader-only write rule, module J for pending joins and
-  module K for approved keys, and retirement as a deleted row.
-- `yt-cluster/ytserv/membership.md` - the electorate as the self-reported
-  Follower set, the cold start's wait and its split-vote case, the rule that
-  one term has one leader and where a candidate's term number comes from, and
-  the unresolved-host rule that keeps a member in every majority.
-- `yt-cluster/az.md` - the audit of what reads `min_cluster_size`: the
-  cold-start election, a refused pause, a zone split, single-node mode, and
-  not the write path.
 - `yt-cluster-lite/tests/jepsen/` summary of findings - 46, 11, 24 and 8 with their
   severities and fixes. Public, and fixed before publication.
-- `yt-cluster/rmc/` - the membership-change notes behind the designed party
-  count, cited only for the fact that it is specified and unwritten.
 
 <!-- nav -->
 *[&larr; 1.12 No single entry point: RAFT, terms, subterms](12-no-single-entry-point-raft-terms-subterms.md) &middot; [up: Part 1](00-part.md) &middot; [1.14 The write path, statement by statement &rarr;](14-the-write-path-statement-by-statement.md)*

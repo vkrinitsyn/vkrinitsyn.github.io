@@ -504,8 +504,6 @@ Project material:
   each situation and the ten traps marked verified in the code; `src/schema.yaml`
   for the keys reserved and not implemented; `yaml.md` for the claim that the
   format aggregates changes from several committers.
-- `yt-cluster/sge_worker.md`, status of 2026-11-04 - the `NOT NULL` dropped under
-  the cluster's defaults, and the settings that are not part of a roll.
 - `sge/rollout.md` - the roll across a cluster: the diff file carried among the
   roll's own scripts, the trial follower, the verdict taken before any node
   moves, and the gate under which a write that leaves a new column alone

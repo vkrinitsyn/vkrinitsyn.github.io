@@ -18,28 +18,28 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    The whole screen is parsed from `SELECT yt_info::text FROM yt_info('e')`,
    the same for `('t')`, and one `pg_stat_database`/`pg_stat_activity` sample
    - there is no private channel and no agent. Backed by
-   `yt-cluster/ytctl/src/tui/db.rs` (`probe_node`, `node_report`,
+   internal code (`probe_node`, `node_report`,
    `fetch_recon_status`), the identical pair in
-   `ytcluster_ui/src/api/yt_info.rs`, and `SAMPLE_SQL` / `ACTIVITY_SQL` in
-   `ytcluster_ui/src/api/sampler.rs` (copied from
-   `yt-cluster/ytctl/src/tui/monitor_sampler.rs`).
+   internal code, and `SAMPLE_SQL` / `ACTIVITY_SQL` in
+   internal code (copied from
+   internal code).
 
 2. **Every node speaks for itself, not through the node you are connected to**
    Each node is probed on its own URL, so the table shows each node's own word
    rather than the leader's view of it; a node that answers SQL but not
    `yt_info` reads "no report" (no extension, or ytserv down) and is not
    counted unreachable; 3 s per node overall, 2 s to connect, so one dead node
-   cannot hold the screen. Backed by `ytctl/src/tui/db.rs` `probe_node` and
-   `ytcluster_ui/src/api/yt_info.rs` `probe_node`/`pool_within`, with the row
-   colours in `ytctl/src/tui/ui/monitoring.rs` `node_style`.
+   cannot hold the screen. Backed by internal code `probe_node` and
+   internal code `probe_node`/`pool_within`, with the row
+   colours in internal code `node_style`.
 
 3. **One colour per node: the worse of two ladders**
    `attention()` is `max(monitor class, cluster-state class)` over a
    five-value ladder whose declared order puts **Unknown between Info and
    Warn** - not reported is worse than "on its way" and better than a warning,
    and that ordering is the one design decision the five-second read rests on.
-   Backed by `ytctl/src/tui/db.rs` (`HealthLevel`, `level()`, `state_level()`,
-   `attention()`) and `ytcluster_ui/src/api/yt_info.rs` (same types,
+   Backed by internal code (`HealthLevel`, `level()`, `state_level()`,
+   `attention()`) and internal code (same types,
    `level_name` in `src/api/mod.rs`).
 
 4. **The node table: eight columns, and a term per node**
@@ -47,20 +47,20 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    the node itself reports (`addr`), the node count is in the panel title so a
    row the terminal height cuts is noticed, and Term is per node - the screen
    shows terms disagreeing rather than one cluster term. Backed by
-   `ytctl/src/tui/ui/monitoring.rs` `render`, the
+   internal code `render`, the
    `state`/`term`/`self`/`leader`/`addr` rows in
-   `yt-cluster/ytserv/src/state/stat.rs`, and `is_leader()` (`self == leader`)
+   internal code, and `is_leader()` (`self == leader`)
    plus the Conflict/Collision/Unconfirmed → Warn mapping in
-   `ytctl/src/tui/db.rs`.
+   internal code.
 
 5. **"ok" from a monitor that is off means nothing**
    The `health` row carries a `(mon on|off)` tail; `monitor_off()` turns the
    whole report to Unknown rather than Ok, and the trends panel refuses to
    draw a ring the monitor is no longer filling, because ytserv keeps the last
-   ring it wrote. Backed by `ytserv/src/state/stat.rs` (the `health` row's
-   `(mon ...)` suffix, `health_monitor` gate), `ytctl/src/tui/db.rs`
+   ring it wrote. Backed by internal code (the `health` row's
+   `(mon ...)` suffix, `health_monitor` gate), internal code
    `monitor_off()`/`level()`, and the `.filter(|h| !h.monitor_off())` in
-   `ytctl/src/tui/ui/monitoring.rs` `render_trends`.
+   internal code `render_trends`.
 
 6. **Eleven metrics, their slope, and the time to the threshold**
    The monitor samples OS, PostgreSQL and cluster signals every
@@ -69,10 +69,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    slope`, and raises a **pre-warn** while the level is still OK if the eta
    falls inside `health_lookahead_sec` (1800); the eleven series and the alert
    strip on screen are exactly the eleven the row carries. Backed by
-   `yt-cluster/health.md` §§1, 4, 4.1, `ytserv/src/state/health.rs`
+   an internal note, internal code
    (`HISTORY_MAX = 60`, `evaluate`, `history_row`'s eleven-series array,
    `ring_restarts`), and `TRENDS`/`trend_row`/`alert_strip` in
-   `ytctl/src/tui/ui/monitoring.rs`.
+   internal code.
 
 7. **Lag is a missed-subterm count; a blocked row is a refusal**
    The chart labelled "Lag (missed)" is `wal_gap`, the cluster-WAL analogue
@@ -81,7 +81,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    SQLSTATE `55000`, asserted end to end from a deliberate split vote. Backed
    by `health.md` §1 (the WAL group and its analogue), the
    `data_version.*.missed`, `recon.outdated`, `recon.blocked.*` and
-   `divergent` rows in `ytserv/src/state/stat.rs`, and
+   `divergent` rows in internal code, and
    `yt-cluster-lite/tests/topology/85_alert.sh` (55000 read from the error's own
    field, not from its text).
 
@@ -92,9 +92,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    running shows the rollup; `needs_attention()` fires only on a non-zero
    `divergent` or any blocked row. The asymmetry worth stating: this panel is
    one node's `yt_info('e')` on the connected pool, while the table above it
-   is every node's. Backed by `ytctl/src/tui/ui/monitoring.rs` `render_recon`,
-   `ReconStatus::is_off`/`needs_attention` in `ytctl/src/tui/db.rs`, and the
-   single-pool `fetch_recon_status` call in `ytctl/src/tui/app.rs`.
+   is every node's. Backed by internal code `render_recon`,
+   `ReconStatus::is_off`/`needs_attention` in internal code, and the
+   single-pool `fetch_recon_status` call in internal code.
 
 9. **There are two alert lists, and the dashboard reads the shorter one**
    The screen reads `health.alert.*` - the monitor's live verdict, recomputed
@@ -102,9 +102,9 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
    summary and `alert.*` rows, with class 2/3, six sources, 5-minute
    de-duplication and a `resolved` column; no ytctl or yui screen parses
    `alerts` or `alert.*` at all. Backed by the alert block in
-   `ytserv/src/state/stat.rs`, `ytserv/src/state/alert.rs` (`Class`, `Source`
+   internal code, internal code (`Class`, `Source`
    - including `Split`, `REPEAT_AFTER`, `alert_list`), the match arms of
-   `NodeHealth::from_rows` in `ytctl/src/tui/db.rs` (`health.alert.` only),
+   `NodeHealth::from_rows` in internal code (`health.alert.` only),
    and `alerts.md` "What exists".
 
 10. **`rank` is computed, published, and read by nothing**
@@ -114,8 +114,8 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     on|off)`; neither ytctl's `NodeHealth` nor yui's copy has a match arm for
     it, so the thesis's first item is a number with no display. Backed by
     `health.md` §§2, 3 (the three facts, the two gates default 0),
-    `ytserv/src/state/stat.rs` (the `health.rank` push), and the field lists
-    in `ytctl/src/tui/db.rs` and `ytcluster_ui/src/api/yt_info.rs`.
+    internal code (the `health.rank` push), and the field lists
+    in internal code and internal code.
 
 11. **The sampler is the dashboard's own, and it runs on every screen**
     Transactions per second is a counter step between two reads, not a gauge:
@@ -124,10 +124,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     only from a node's second read; the interval steps 0/5/15/30/60 s, the
     ring holds 240 points (an hour at 15 s), and sampling continues whatever
     screen is open, while the health probes refresh only on Monitoring, every
-    five ticks of one second. Backed by `ytctl/src/tui/monitor_sampler.rs`
+    five ticks of one second. Backed by internal code
     (`SAMPLE_STEPS`, `RING`, `DEFAULT_SAMPLE_SEC`, `Series::push`), the
-    `AppEvent::Tick` arm in `ytctl/src/tui/app.rs`, and
-    `EventHandler::new(1000)` in `ytctl/src/tui/mod.rs`.
+    `AppEvent::Tick` arm in internal code, and
+    `EventHandler::new(1000)` in internal code.
 
 12. **The web dashboard: the API is mounted, the screens are not drawn**
     Three POST routes under `/api/v1` carry a cluster id and a node id in the
@@ -136,10 +136,10 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     with the node named `host:port`, statement literals masked to `'?'` and
     cut to 200 characters, and 64 nodes per request refused rather than
     truncated; the Vue app calls only `/c/cfg`, `/c/stat`, `/c/tree` and has
-    no monitoring view at all. Backed by `ytcluster_ui/src/api/mod.rs` (route
+    no monitoring view at all. Backed by internal code (route
     table, `MAX_NODES`, `node_label`), `src/api/cluster.rs`
     (`mask_statement`), `vue-plan.md` F7 and phase 5 "Not started", and
-    `ytcluster_ui/web/src/api.ts` plus the `web/src/views/` listing.
+    internal code plus the `web/src/views/` listing.
 
 13. **Alert delivery is designed, not built**
     Nothing leaves the node today: `yt_alert` is node-local, unreplicated,
@@ -149,7 +149,7 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
     and source, digests storms, and answers "who watches the watcher" with an
     outside monitor that takes the nodes from the built-in DNS and calls
     `yt_info` over Postgres - no outbound heartbeat, URL or secret. Backed by
-    `yt-cluster/alerts.md` throughout (its own first line: nothing here is
+    an internal note throughout (its own first line: nothing here is
     built).
 
 14. **Where the argument fails**
@@ -233,37 +233,37 @@ Projected 26 K characters across 15 sections; the sources carry the chapter.
 ## On the sources
 
 PLAN.md's row 04 names three sources; two of them carry the chapter and the
-third barely touches it.  - `yt-cluster/health.md` (17.3 K) is the substantive
+third barely touches it.  - an internal note (17.3 K) is the substantive
 source: the pgEdge check catalogue it borrows, the three facts about the
 frozen `rank`, Part A's composite pressure, Part B's sampler/ring/slope/eta
 design, the rollout table, the open questions. Status in it is explicit and
 mixed: Part A and Part B are both marked "SHIPPED (uncommitted)" as of
 2026-09-10, proactive failover "built (2026-10-13)", and the `Ps.class` wire
-flag and `prev_party` deprioritising "Not built". - `yt-cluster/alerts.md` (12
+flag and `prev_party` deprioritising "Not built". - an internal note (12
 K) is entirely Design - "Nothing here is built" is its second line - but it is
 the only source for the record-to-message story, the who-sends decision, and
-the outside monitor. - `ytcluster_ui/TODO.txt` (6.8 K) contains **nothing
+the outside monitor. - internal code (6.8 K) contains **nothing
 about the dashboard**. Its four entries are a RUSTSEC ignore, the Ext JS
 removal, the no-code plan pointer, and the long `[apps]`/`[flows]` plans that
 belong to chapters 07, 08 and 11. Row 04 should probably cite
-`ytcluster_ui/vue-plan.md` and `ytcluster_ui/src/api/` instead; I have used
-those, and `ytcluster_ui/README.md` for the "done: cluster level access,
+an internal note and internal code instead; I have used
+those, and an internal note for the "done: cluster level access,
 runtime stat (nodes, but cluster)" line.  Sources the row does not name but
-the chapter needs, all read: - `yt-cluster/ytctl/src/tui/ui/monitoring.rs`
+the chapter needs, all read: - internal code
 (555 lines) - the dashboard as it actually exists, including three render
-tests. - `yt-cluster/ytctl/src/tui/ui/monitoring_cov_test.rs`,
-`ytctl/src/tui/db.rs` (`HealthLevel`, `NodeHealth`, `HealthHistory`,
-`ReconStatus`, `probe_node`), `ytctl/src/tui/monitor_sampler.rs`,
-`ytctl/src/tui/app.rs` (the Tick arm, `probe_node_status`),
-`ytctl/src/tui/mod.rs`, `ytctl/src/tui/ui/status_bar.rs`,
-`ytctl/src/tui/ui/node_info.rs`. - `yt-cluster/ytserv/src/state/stat.rs` (the
+tests. - internal code,
+internal code (`HealthLevel`, `NodeHealth`, `HealthHistory`,
+`ReconStatus`, `probe_node`), internal code,
+internal code (the Tick arm, `probe_node_status`),
+internal code, internal code,
+internal code. - internal code (the
 `yt_info('E')` rows: `state`, `term`, `self`, `leader`, `addr`, `recon*`,
-`health*`, `alerts`/`alert.*`, `data_version.*`), `ytserv/src/state/health.rs`
-(516 lines, 7 tests), `ytserv/src/state/alert.rs`. -
-`yt-cluster/ytcluster-types/src/lib.rs` - `ConfigModule::DetailInfo = b'E'`,
+`health*`, `alerts`/`alert.*`, `data_version.*`), internal code
+(516 lines, 7 tests), internal code. -
+internal code - `ConfigModule::DetailInfo = b'E'`,
 which is the letter the dashboard's reads use. -
-`ytcluster_ui/src/api/{mod,health,cluster,sampler,yt_info}.rs` (1,329 lines
-with tests), `ytcluster_ui/web/src/api.ts`, `web/src/views/`. -
+internal code,health,cluster,sampler,yt_info}.rs` (1,329 lines
+with tests), internal code, `web/src/views/`. -
 `yt-cluster-lite/tests/topology/85_alert.sh` (204 lines) - the one live test that
 reaches this chapter's material.  Four corrections the chapter must carry
 rather than repeat: 1. **`vue-plan.md` is stale on the API.** It records
@@ -277,7 +277,7 @@ stale against 1,329. 2. **`health.md` §4.1 says the ring default is 40 samples
 documented as 15 min of trend. Cite the constant, not §4.1. 3. **`alerts.md`
 lists five sources (recon, health, config, meter, apply); `alert.rs` has six**
 - `Source::Split`, split-brain, a term two leaders issued subterms of at once.
-4. **`ytcluster_ui/README.md`'s top section is older than the rest of the
+4. **an internal note's top section is older than the rest of the
 file**: its "basic data concept" cons ("no group access, no admin - user
 access") are contradicted further down by the `--sso` group rules and by
 `UserClusterGroup` in `src/api/mod.rs`. Not this chapter's subject, but do not

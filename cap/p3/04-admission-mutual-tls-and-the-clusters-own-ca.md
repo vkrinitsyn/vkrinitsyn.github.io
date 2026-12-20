@@ -609,21 +609,9 @@ Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommerci
 
 Also public: `yt/pillars.md` pillar 23, the sentence this chapter qualifies.
 
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/ytserv/skv.md` on the decisions, the configuration, the joiner, the
-leader and its view, the pending row, the node key, the approval, the restart
-door and the approved-key record; `yt-cluster/ytserv/skv-secrets.md` on what an
-approval protects against, what a plaintext transport leaves open, the relay,
-what `peer_tls` closes, the crypto suite, the operator surface, the
-configuration, what is built, the hierarchy and the app key, and the choice of a
-trust model for the transport; `yt-cluster/yt-lite.md` on the lite node's CA;
-`yt-cluster/ytserv/locales/en.yml` for the settings' descriptions and the
-transport's two errors. The certificate's contents are read from
-the build.
-
 External: none cited beyond TLS 1.3 itself.
 
-To verify before publication: that `combined-config.md` gains rows for
+To verify before publication: that the configuration reference gains rows for
 `skv_secrets` and `peer_tls`.
 
 <!-- nav -->

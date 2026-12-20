@@ -12,12 +12,12 @@
 #      against the new schema: a nullable column added, a table, an index or a
 #      view added, a type widened, an optional function parameter added.
 #      Neither that nor schema-adaptive code deployed first means it is not a
-#      roll.                 (yt-cluster/sge_worker.md section 6, sge/README.md)
+#      roll.                 (an internal note)
 #   2. Replication. A row carries every column of the node it was written on,
 #      and a member never drops a column it does not have, so once a node has a
 #      new column a write there fails until every member has it. A write from a
 #      node that has not migrated names only shared columns and commits.
-#                      (sge_worker.md section 6, decided 2026-10-12, strict)
+#                      (an internal note 2026-10-12, strict)
 #   3. Data files. The NULL escaping that lets a CSV tell an absent string from
 #      an empty one is applied only to a nullable text column, so a nullability
 #      flip changes what an already shipped file means.

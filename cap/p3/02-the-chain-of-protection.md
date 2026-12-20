@@ -517,26 +517,17 @@ Public, quotable with attribution (`yt-cluster-lite/tests`, PolyForm Noncommerci
   proof without the app key, links refused without the store and TLS, the app
   key removed from child processes.
 
-Published release notes: `yt-cluster/release-notes/1.21.7.md` (`ytproxy` a
+Published release notes: YT Cluster 1.21.7 (`ytproxy` a
 member of the secret store; the stretched derivation; the advice on a
-passphrase) and `ytproxy/release-notes/0.3.0.md` (the proxy's key, enrollment
+passphrase) and ytproxy 0.3.0 (the proxy's key, enrollment
 and reads from the mirror).
-
-Internal design documents, read for mechanism and not reproduced:
-`yt-cluster/secrets.md` on the roots, the cluster's secrets and the proxy as a
-store member; `yt-cluster/ytserv/skv-secrets.md` on the rules, the key
-hierarchy and its versions, the crypto suite, genesis, the handoff, restart,
-rotation, the comparison of the three keys (reworded for the current build),
-failure and recovery, what is built, the app key's scope, recovery and the one
-master key per cluster; `yt-cluster/ytserv/skv.md` on the node key and the
-approval.
 
 External: none.
 
 To verify before publication: whether an installation gives every node the
 same app key, since the design treats it as a node's own and the proxy's
 enrollment checks a secret the leader and the proxy share; and that
-`combined-config.md` gains rows for `skv_secrets` and `peer_tls`.
+the configuration reference gains rows for `skv_secrets` and `peer_tls`.
 
 <!-- nav -->
 *[&larr; 3.01 A threat model for a multi-writer cluster](01-a-threat-model-for-a-multi-writer-cluster.md) &middot; [up: Part 3](00-part.md) &middot; [3.03 Master key against node key &rarr;](03-master-key-against-node-key.md)*

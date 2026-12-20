@@ -436,19 +436,6 @@ guessed.
 
 ## Sources
 
-- `yt-cluster/topo-jobs.md` - the job layer and its rules; the move as a job
-  with targets, fill and flip; the stale definition, the detach and the purge
-  rule; split and combine with the cut, the switch and their preconditions;
-  approval from above and participation locks; the phase findings, including
-  the non-holder log gap, the skipped fan-out, the self-routing defect and the
-  fill-versus-write race; and the fault suite.
-- `yt-cluster/topology-todo.md` §2.2, §2.2b, §2.2c and §2.6f - the three bugs
-  between the copy existing and a row moving; the flip-signal options and the
-  reason content won; the locally cleared request row and the duplicate
-  configuration rows; and the observability rebuild with its one unexplained
-  run.
-- `yt-cluster/topology.md` §Invariants - never two writers, the party spanning
-  two groups during a move, and the collapse rule.
 - `yt-cluster-lite/tests/topology/README.md` - the placement-move check and what its
   three added assertions exist to distinguish.
 

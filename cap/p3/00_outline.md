@@ -34,7 +34,7 @@ per-chapter length.
 - 3.18 Audit, and being audit-ready - lowest projection in the part (20 K) and
   the weakest base. Both named sources fail it: labac/README.md never mentions
   yt_audit, and pillar 24 is contradicted by the project's own
-  osi_watermark.md. There is no audit of a row-access decision anywhere, no
+  an internal note. There is no audit of a row-access decision anywhere, no
   public check asserting a yt_audit row was written, no retention or purge
   story, no tamper evidence, no read-back example, no access model for the
   table, signon's label-and-grant audit is not shipped, and approvals delete
@@ -72,16 +72,16 @@ per-chapter length.
   Absorb 3.07 into it so one chapter carries people and machines.
 - 3.02 The chain of protection - 26 K whose central fact is contradicted
   between its own two sources: whether a cluster runs one app key or one per
-  node (skv-secrets.md H7 against its own "Today in the tree", with the
+  node (an internal note H7 against its own "Today in the tree", with the
   fixtures matching neither). Its payoff section, "what a compromise of each
   costs", cannot be delivered as a cost by any source, and its "one chain"
-  framing contradicts secrets.md, which lists roots reaching no master key at
+  framing contradicts an internal note, which lists roots reaching no master key at
   all. Overlaps 3.03 on four sections. Merge the two.
 - 3.17 Notifications - 26 K carrying three statuses, no pillar to hang on, and
   a plan row that pairs two things no source connects: nothing in the tree
   depends on signon, and ytserv has no reqwest. No measurement, no test of
   delivery (85_alert.sh tests filing; the stub receivers are future work), no
-  settings reference (alert.* is absent from combined-config.md and the names
+  settings reference (alert.* is absent from an internal note and the names
   are decided at build time), yt_alert's DDL reconstructed from an INSERT, one
   of the five channels with unchecked limits, no threat model for the outbound
   path, no level on the table, and no account of anyone operating it. It can
@@ -264,7 +264,7 @@ per-chapter length.
 - Appendix B, which R7 makes the single source of truth for configuration, has
   nothing for this part. skv, skv_secrets, peer_tls, skv_ca_root,
   skv_rotate_overlap_sec, skv_reseal_batch, skv_approve_ttl_sec and every
-  alert.* row are absent from combined-config.md (3.01, 3.02, 3.04, 3.17 all
+  alert.* row are absent from an internal note (3.01, 3.02, 3.04, 3.17 all
   report it). The defaults the chapters turn on cannot be cited.
 - Appendix A has no Russian terminology for this part's coined vocabulary -
   envelope, pack, fail closed, label, decrypt, refuse, apply, revert, rotate,
@@ -299,7 +299,7 @@ per-chapter length.
   chapter says so (3.01).
 - signon's account-mail surface - the updates list, double opt-in, mail_log,
   welcome and follow-up mail, two providers, the six-language error-code table
-  - is claimed by no chapter. 3.06 flags it and 3.17 covers alerts.md and
+  - is claimed by no chapter. 3.06 flags it and 3.17 covers an internal note and
   signon::notify, not account mail.
 - SCIM provisioning and deprovisioning has no owner: 3.08's audit recommends
   it stay out, 3.10 has no worked SCIM example, and no row names it.

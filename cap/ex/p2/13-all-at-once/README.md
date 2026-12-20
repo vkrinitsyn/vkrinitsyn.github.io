@@ -34,8 +34,7 @@ One setting, four rolls, and two numbers that only mean something as a pair.
 ### It is a `C` row, so `sge` never sees it
 
 The mode is set in `yt_config` as a `C` row - the cluster's own - not as a module
-`M` row, which is what `sge` is told. **Shipped**, `yt-cluster/sge_worker.md`
-sections 2 and 5. A roll's scripts, its history rows and its `sge` invocation are
+`M` row, which is what `sge` is told. **Shipped**, an internal note A roll's scripts, its history rows and its `sge` invocation are
 identical in both modes; only who is told, and when, differs.
 
 ```sql
@@ -199,7 +198,7 @@ of it is built.
 
 ## Source
 
-`yt-cluster/sge_worker.md` - section 2 for the `C` rows and what `sge` is and is
+an internal note - section 2 for the `C` rows and what `sge` is and is
 not told, section 5 for the all-at-once mode, the match by the row's `source`, a
 failure stopping nothing, and the three sentences on what the mode does not
 change; section 5's serial paragraph for the two payoffs it gives up. Status
@@ -207,10 +206,10 @@ header: 2026-11-04, `sge` 2.3.0 and `ytserv` 1.20.
 `yt-cluster-lite/tests/topology/38_sge_worker.sh` - W8, W8b, W8c, W8d, W8e, W8f, W8g,
 W9, W9b, W9c and W9d, and the four scripts are its own; `topology/env.sh` line 60
 for the six-node fixture; `topology/run_a.sh` line 50 for its nightly
-membership. `ytserv/src/state/sge_worker_test.rs` -
+membership. internal code -
 `all_at_once_by_cluster_or_table` and `all_at_once_a_failure_stops_nothing`,
 `#[test]` functions in the product's own source, compiled and run by `cargo test`
-in `ytserv`. `ytcluster-types/protos/cluster.proto`, `SgeRoll`, for
+in `ytserv`. internal code, `SgeRoll`, for
 `all_at_once` and `source` travelling with the roll between nodes.
 `sge/rollout.md` answer 8, 2026-12-01, for the forced roll with writes paused,
 which is design and not built. `ex/README.md` defines the four classes.

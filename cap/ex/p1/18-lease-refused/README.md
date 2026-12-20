@@ -395,7 +395,7 @@ The heuristic's conditions and thresholds, the statement-and-key-type table,
 the twenty-second horizon, the half-a-term bound, the hundred-key cap, the two
 lease kinds at two levels, the removal of the global arming knob, and that the
 lease has no throughput measurement are chapter 18's §The lease, and what it
-refuses, from `yt-cluster/pre-checkin.md`. The seven tables with their levels,
+refuses, from an internal note. The seven tables with their levels,
 their question 3 answers and their workloads are chapter 17's. The
 strongest-level rule is chapter 16's. The 62.0 tps is chapter 18's own best
 measured row and the 3.03 statements is `ex/p1/18-three-checkins/prices.py`'s

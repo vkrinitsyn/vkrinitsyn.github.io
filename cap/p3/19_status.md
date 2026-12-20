@@ -18,7 +18,7 @@ UTC, rerun, `topology-3` and `hier` read, its deb's file list and SBOMs read).
 No run of `yt-cluster-lite/tests/labac/` exists in `results.yaml`, `coverage.yaml`,
 `nightly.sh`, the test repository's README or any committed file found, so
 no labac row is **tested**; those rows are tagged **asserted** (the scripts'
-own assertions, read from their text). `yt-cluster/ytserv/skv-secrets.md`
+own assertions, read from their text). an internal note
 was not opened (file name rule), so the 2026-10-13 store record is carried
 from `15_status.md`, not re-read. No GitHub workflow run was read.
 
@@ -34,12 +34,12 @@ from `15_status.md`, not re-read. No GitHub workflow run was read.
 | None of the 2026-12-04 runs published: other suites failed | **tested** - `results.yaml` runs `20261204-050027`, `20261204-080407` (`result: fail`, `published: null`, `topology-2` failed) |
 | The run of 2026-11-30 passed every suite, the gate, and published 1.21.9 | **tested** - `results.yaml` run `20261130-040041` steps and `published` |
 | `34_skv_store.sh`, the mutual-TLS, function-secret and bridge scripts are not in the nightly's groups | **shipped** - `topology/run_a.sh` `PART_1` to `PART_4` (none lists `34_skv_store.sh`, `35_skv_mtls.sh`, `36_skv_rppd.sh`, `36b_skv_bridge.sh`) |
-| The store's record: green on a four-node fixture on 2026-10-13 | **derived** - carried from `15_status.md` (its source `yt-cluster/ytserv/skv-secrets.md` §Built, Tests: 63/0 and 32/0), not re-read here; chapters 02 to 05 |
+| The store's record: green on a four-node fixture on 2026-10-13 | **derived** - carried from `15_status.md` (its source an internal note: 63/0 and 32/0), not re-read here; chapters 02 to 05 |
 | The run of 05:00 was forced and tested every watched project | **tested** - `results.yaml` run `20261204-050027` (`changed: ["force"]`); `nightly/nightly.sh` `s_deps` (a forced run tests every one of `DEPS_REPOS`) |
 | `signon` 87, `ytproxy` 483 and 1, `etcds` 198 and 1, Schema Guard's crate 208, `sge` 150 and 10, all passed | **tested** - `logs/20261204-050027/deps.log` `test result` lines per project |
 | Library and binary tests, default features; integration tests not included | **shipped** - `nightly.sh` `s_deps` comment (`--lib --bins`, "no integration test") and `deps.log` headers (`cargo test --workspace --lib --bins`) |
 | `signon` 1.1.0: 197 tests with every feature | **shipped** - `signon/release-notes/1.1.0.md` §Tested |
-| `ytproxy` 0.2.0: 492 unit tests with `labac` | **shipped** - `ytproxy/release-notes/0.2.0.md` §Tested |
+| `ytproxy` 0.2.0: 492 unit tests with `labac` | **shipped** - ytproxy 0.2.0 §Tested |
 | Schema Guard 2.5.0: 219 tests, 15 on a real PostgreSQL, 9 on RLS policies | **shipped** - `schema_guard/release-notes/2.5.0.md` §Tested |
 | The leveled-access suite runs seven scripts in order | **shipped** - `yt-cluster-lite/tests/labac/run_all.sh` |
 | It is absent from the nightly's suite list, results file and coverage file; no run committed | **derived** - `grep -c labac` = 0 in `nightly/nightly.sh`, `results.yaml`, `coverage.yaml`, `coverage.md`, `yt-cluster-lite/tests/README.md`; no labac log name in `nightly/logs/` |
@@ -75,7 +75,7 @@ from `15_status.md`, not re-read. No GitHub workflow run was read.
 | Regroup: 9 call sites, 15 checks; alice, dave, carol outcomes; 28000; wait 5 s for a 2 s re-read | **asserted** - `labac/60_regroup.sh` |
 | Revocation by re-mapping; version moves; three staleness windows are chapter 10's | **derived** - `60_regroup.sh` header; chapter 10 |
 | 125 checks in a full run (2 + 7 + 13 + 88 + 15) | **derived** - counts from `20_ferriskey.sh`, `30_setup.sh`, `40_login.sh`, `50_queries.sh`, `60_regroup.sh` |
-| Every binary of the package gets a CycloneDX 1.5 SBOM at the build; a project without a license stops the build | **shipped** - `nightly/nightly.sh` build step comment and the `deb-sbom.py` failure line |
+| Every binary of the package gets a CycloneDX 1.5 SBOM at the build; a project without a license stops the build | **shipped** - `nightly/nightly.sh` build step comment and the internal code failure line |
 | The 1.21.11 deb carries eight SBOMs (ytctl, ytserv, ytserv-all, ytproxy, yui, yt-lite, diff_data, the extension), every component with a license, plus `lib-licenses.txt`, `THIRD-PARTY-LICENSES.txt`, the CPython license | **tested** - the file list and the SBOMs' `specVersion` and components read from `logs/20261204-080407/yt-cluster_1.21.11_amd64-pg18.deb`; build step passed in that run |
 | That build was not published | **tested** - `results.yaml` run `20261204-080407` |
 | Lite: SBOM per project from cargo metadata, the extension's Debian libraries, remade on a dependency change, one replaced commit on a branch | **shipped** - `yt-cluster-lite/SBOM.md`; `.github/workflows/sbom.yml` header and triggers; `tools/sbom.py` module comment |

@@ -85,8 +85,8 @@ pass. With one, they make a schema of their own and drop it at the end.
 
 ## Source
 
-`ytproxy/src/colenc/` (MIT): the test modules of the envelope, the map, the
+internal code (MIT): the test modules of the envelope, the map, the
 plain forms, the plan and the wire, and the tests in the access check, the
-job request and the source; the feature list in `ytproxy/Cargo.toml`. The
+job request and the source; the feature list in internal code. The
 absence of these tests from the nightly is read from the `ytproxy` section of
 the `deps` log of the run `20261204-050027`.
